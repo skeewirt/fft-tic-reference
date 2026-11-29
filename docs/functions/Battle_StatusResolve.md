@@ -22,7 +22,7 @@ Applies the pending status adds and removes of one battle unit: filters them, cl
 
 ## State touched
 
-- Calls: [Mem_CopyChecked](Mem_CopyChecked.md), [Battle_StatusRefresh](Battle_StatusRefresh.md), [Battle_StatusApply](Battle_StatusApply.md), [sub_1403052DC](sub_1403052DC.md)
+- Calls: [Mem_CopyChecked](Mem_CopyChecked.md), [Status_FilterPendingSets](Status_FilterPendingSets.md), [Battle_StatusRefresh](Battle_StatusRefresh.md), [Battle_StatusApply](Battle_StatusApply.md)
 - Reads: [UnitWorkRecord.status_effective](../structs/UnitWorkRecord.md#status_effective)
 - Writes: [UnitWorkRecord.charge_counter](../structs/UnitWorkRecord.md#charge_counter)
 

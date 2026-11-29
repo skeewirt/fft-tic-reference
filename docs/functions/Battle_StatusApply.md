@@ -31,7 +31,7 @@ against the unit's innate/immunity sets. Handles the two team-changing statuses.
 
 ## State touched
 
-- Calls: [Battle_StatusRefresh](Battle_StatusRefresh.md), [BattleUnit_SetStatusVisual](BattleUnit_SetStatusVisual.md)
+- Calls: [Status_FilterPendingSets](Status_FilterPendingSets.md), [Battle_StatusRefresh](Battle_StatusRefresh.md), [BattleUnit_SetStatusVisual](BattleUnit_SetStatusVisual.md)
 
 ## Referenced by
 

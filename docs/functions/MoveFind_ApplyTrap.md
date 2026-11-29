@@ -25,7 +25,7 @@ Applies the trap of a unit's tile to the unit as an action result.
 
 ## State touched
 
-- Calls: [MoveFind_ProbeTile](MoveFind_ProbeTile.md)
+- Calls: [MoveFind_ProbeTile](MoveFind_ProbeTile.md), [Status_FilterPendingSets](Status_FilterPendingSets.md)
 
 ## Referenced by
 

@@ -3,7 +3,7 @@
 - **Kind:** observed behaviour
 - **Scope:** engine
 - **Area:** [Battle](../areas/battle.md)
-- **Affects:** [Battle_StatusResolve](../functions/Battle_StatusResolve.md), [sub_1403052DC](../functions/sub_1403052DC.md), [Battle_StatusApply](../functions/Battle_StatusApply.md), [Battle_StatusRefresh](../functions/Battle_StatusRefresh.md), [Formula_56_StatusOnlyApplication](../functions/Formula_56_StatusOnlyApplication.md), [Battle_ResolveAction](../functions/Battle_ResolveAction.md), [Battle_SaveCapture](../functions/Battle_SaveCapture.md), [Battle_RestoreCapture](../functions/Battle_RestoreCapture.md), [sub_140210AF0](../functions/sub_140210AF0.md)
+- **Affects:** [Battle_StatusResolve](../functions/Battle_StatusResolve.md), [Status_FilterPendingSets](../functions/Status_FilterPendingSets.md), [Battle_StatusApply](../functions/Battle_StatusApply.md), [Battle_StatusRefresh](../functions/Battle_StatusRefresh.md), [Formula_56_StatusOnlyApplication](../functions/Formula_56_StatusOnlyApplication.md), [Battle_ResolveAction](../functions/Battle_ResolveAction.md), [Battle_SaveCapture](../functions/Battle_SaveCapture.md), [Battle_RestoreCapture](../functions/Battle_RestoreCapture.md), [sub_140210AF0](../functions/sub_140210AF0.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 

@@ -46,7 +46,7 @@ changes, EXP/level changes, status sets/clears and the death check. This is the 
 
 ## State touched
 
-- Calls: [Battle_StatusResolve](Battle_StatusResolve.md), [Battle_AwardActorJp](Battle_AwardActorJp.md)
+- Calls: [Battle_StatusResolve](Battle_StatusResolve.md), [Status_FilterPendingSets](Status_FilterPendingSets.md), [Battle_AwardActorJp](Battle_AwardActorJp.md)
 
 ## Referenced by
 

@@ -20,11 +20,12 @@ The target's element affinities applied to R+6: absorb, null, half, weak and the
 
 ## State touched
 
-- Calls: [Formula_ZeroResult](Formula_ZeroResult.md)
+- Calls: [Status_FilterPendingSets](Status_FilterPendingSets.md), [Formula_ZeroResult](Formula_ZeroResult.md)
 
 ## Referenced by
 
 - Called by: [Formula_99_SpeedTimesWeaponPower](Formula_99_SpeedTimesWeaponPower.md), [Formula_PhysAttackFull](Formula_PhysAttackFull.md)
+- Resolves registries: [ElementBits](../registries/ElementBits.md)
 
 ## Notes
 

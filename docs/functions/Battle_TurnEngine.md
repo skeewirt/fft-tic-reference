@@ -39,7 +39,7 @@ It returns an action code `slot | 0x100/0x200/0x300/0x400` (or `0xFF00` on the l
 
 ## State touched
 
-- Calls: [BTurn_StatusFlags](BTurn_StatusFlags.md), [BTurn_OnTurnStartStatus](BTurn_OnTurnStartStatus.md), [sub_14030D1CC](sub_14030D1CC.md), [BTurn_IsUnitDone](BTurn_IsUnitDone.md), [BTurn_FinishUnit](BTurn_FinishUnit.md), [AbilityAction_GetRecord](AbilityAction_GetRecord.md), [SceneVar_Read](SceneVar_Read.md), [SceneVar_Write](SceneVar_Write.md)
+- Calls: [Status_FilterPendingSets](Status_FilterPendingSets.md), [BTurn_StatusFlags](BTurn_StatusFlags.md), [BTurn_OnTurnStartStatus](BTurn_OnTurnStartStatus.md), [sub_14030D1CC](sub_14030D1CC.md), [BTurn_IsUnitDone](BTurn_IsUnitDone.md), [BTurn_FinishUnit](BTurn_FinishUnit.md), [AbilityAction_GetRecord](AbilityAction_GetRecord.md), [SceneVar_Read](SceneVar_Read.md), [SceneVar_Write](SceneVar_Write.md)
 
 ## Referenced by
 

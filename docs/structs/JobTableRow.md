@@ -30,10 +30,10 @@ One 49-byte row of the stock job table: skillset, always-on abilities, equipment
 | <a id="move"></a>`0x18` | move | `uint8` | V | Base Move. |
 | <a id="jump_and_flag"></a>`0x19` | jump_and_flag | `uint8` | V | Bits 0..6: base Jump. Bit 7: copied to bit 0x40 of unit byte +81 (meaning not known). |
 | <a id="evade"></a>`0x1A` | evade | `uint8` | V | Class evade in percent. |
-| <a id="status_permanent"></a>`0x1B` | status_permanent | `uint8[5]` | I | Status set kept permanently (by analogy with the original record layout); zero for all generic jobs. |
-| <a id="status_immune"></a>`0x20` | status_immune | `uint8[5]` | I | Status set the job is immune to; zero for all generic jobs. |
-| <a id="status_at_start"></a>`0x25` | status_at_start | `uint8[5]` | I | Status set applied at battle start; zero for all generic jobs. |
-| <a id="elements"></a>`0x2A` | elements | `uint8[4]` | I | Element sets: absorb, cancel, half, weak (original order); zero for all generic jobs. |
+| <a id="status_permanent"></a>`0x1B` | status_permanent | `uint8[5]` | V | Status set the unit always has (status s = bit 0x80 >> (s & 7) of byte s >> 3): UnitWork_ApplyJobRow copies it to unit work +0x57 (innate_status_a), which Status_FilterPendingSets keeps from being removed. Zero for all generic jobs. |
+| <a id="status_immune"></a>`0x20` | status_immune | `uint8[5]` | V | Status set the unit is immune to: copied to unit work +0x5C (innate_status_b), which Status_FilterPendingSets drops from every pending add. Zero for all generic jobs. |
+| <a id="status_at_start"></a>`0x25` | status_at_start | `uint8[5]` | V | Status set the unit starts the battle with: copied to unit work +0x61 (status_effective). Zero for all generic jobs. |
+| <a id="elements"></a>`0x2A` | elements | `uint8[4]` | V | Element masks absorb, null, half, weak (bits as ElementBits): copied to unit work +0x76..+0x79, which Formula_ElementAffinity reads in that order. Zero for all generic jobs. |
 | <a id="look_shape"></a>`0x2E` | look_shape | `uint8` | V | Sprite shape id of the job for units whose marker byte is 130 (monsters and special characters); copied to unit work +399 and returned by the preview shape resolver. 0 for generic jobs, whose shape comes from the marker and job. |
 | <a id="look_palette"></a>`0x2F` | look_palette | `uint8` | V | Palette byte for marker-130 units, copied to unit work +400. 0 for generic jobs. |
 | <a id="species"></a>`0x30` | species | `uint8` | I | Species or family byte copied to unit +398; the four Dragon formulas accept values 15 and 16. 0 for generic jobs. |
@@ -41,6 +41,7 @@ One 49-byte row of the stock job table: skillset, always-on abilities, equipment
 ## Referenced by
 
 - Described by tables: [JobTable](../tables/JobTable.md)
+- Resolves registries: [ElementBits](../registries/ElementBits.md)
 
 ## Open questions
 

@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 427, Structures: 71, Globals: 50, Registries: 4, File formats: 1, Flows: 7, Observed behaviours: 81, Tables: 89.
+Functions: 427, Structures: 71, Globals: 50, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 81, Tables: 89.
 
 ## Functions (427)
 
@@ -272,6 +272,7 @@ Functions: 427, Structures: 71, Globals: 50, Registries: 4, File formats: 1, Flo
 | [SortieScreen_ShowAreaBoxes](../functions/SortieScreen_ShowAreaBoxes.md) | `0x140147C24` | Shows as many portrait boxes in each area of the deployment screen as the area's count, by playing the Team component's states. |
 | [StatsPanel_Build](../functions/StatsPanel_Build.md) | `0x14022AC18` | Builds the detailed stats panel (display script 6): draws its numbers into VRAM and places its sprite cells. |
 | [StatsScreen_Task](../functions/StatsScreen_Task.md) | `0x1402E1890` | Task of the legacy stats screen: builds its eighteen cell primitives and the stat number strips, then waits for a close. |
+| [Status_FilterPendingSets](../functions/Status_FilterPendingSets.md) | `0x1403052DC` | Filters the pending status add and remove sets of the acting unit (g_BattleActingUnit) in its result block (g_BattleActionBlock +29 add, +34 remove; five bytes each, the 40-bit status layout) and returns the sum of th... |
 | [Status_ListCategory](../functions/Status_ListCategory.md) | `0x1400FAAB4` | Returns the list category of a status from its UIStatusEffect text row: 1 a gain, 2 an ailment, anything else not listed. |
 | [Status_ListSortKey](../functions/Status_ListSortKey.md) | `0x1400FAB3C` | Returns the sort key of a status in the Status screen lists, from its UIStatusEffect text row. |
 | [StatusList_BuildFromResultBlock](../functions/StatusList_BuildFromResultBlock.md) | `0x1402791FC` | Lists the statuses a result block adds and removes, as one byte per status, sorted by display priority. |
@@ -354,7 +355,6 @@ Functions: 427, Structures: 71, Globals: 50, Registries: 4, File formats: 1, Flo
 | [sub_1402EA58C](../functions/sub_1402EA58C.md) | `0x1402EA58C` | The second item command list builder: it assembles the list of items a unit may use in battle and labels each entry with its count. |
 | [sub_1402FE1D0](../functions/sub_1402FE1D0.md) | `0x1402FE1D0` | A battle unit panel builder that also handles the small per-slot status icons next to each equipment row. |
 | [sub_140304F44](../functions/sub_140304F44.md) | `0x140304F44` | Answers what a map tile contains: it bounds-checks a tile coordinate and returns the element/terrain flags packed for that tile. |
-| [sub_1403052DC](../functions/sub_1403052DC.md) | `0x1403052DC` | Filters the pending add / remove status sets of the current action against the target's immunities and the status property table; returns how many bits remain. |
 | [sub_1403067D0](../functions/sub_1403067D0.md) | `0x1403067D0` | Post-dispatch step for the physical formulas (id below 7): it filters the pending status set, checks the defender's state and flags the result. |
 | [sub_1403095E4](../functions/sub_1403095E4.md) | `0x1403095E4` | Executes a reaction ability: builds the result record the reaction causes from the reaction id in the word at 0x14186AFF0, or refuses an id it does not handle. |
 | [sub_1403099B0](../functions/sub_1403099B0.md) | `0x1403099B0` | Resolves one battle action: copies the 20-byte action, sets up per-command data, dispatches the formula and runs the post steps. |
@@ -567,7 +567,7 @@ Functions: 427, Structures: 71, Globals: 50, Registries: 4, File formats: 1, Flo
 | [xmmword_141876E90](../globals/xmmword_141876E90.md) | `0x141876E90` | `EquipPanelBlock` | The field equip screens' 64-byte copy of the selected party record bytes +0x30..+0x6F; its hand words at +0x24 are a raw copy of g_PartyUnits +0x54..+0x5C. |
 | [xmmword_141D3B880](../globals/xmmword_141D3B880.md) | `0x141D3B880` | `EquipPanelBlock` | The battle module's copy of the same 64-byte record slice (+0x30..+0x6F), with its five hand words at +0x24; read by the battle panel sub_140399A64. |
 
-## Registries (4)
+## Registries (5)
 
 | Name | Summary |
 |---|---|
@@ -575,6 +575,7 @@ Functions: 427, Structures: 71, Globals: 50, Registries: 4, File formats: 1, Flo
 | [BattleStatusPanelVariants](../registries/BattleStatusPanelVariants.md) | The four variants of the alternate battle unit status panel built by `Battle_UnitStatusFillAlt`. |
 | [BattleVoiceSuppressReason](../registries/BattleVoiceSuppressReason.md) | The result of BattleVoice_IsSuppressed: 0 speak, or the reason a line is not spoken. |
 | [EffectSequenceHandlers](../registries/EffectSequenceHandlers.md) | The 23 sequence kind handlers of the battle effect sequence: the kind byte at +3 of an effect sequence entry indexes this pointer table, and EffectSequence_Run calls the handler once per frame with the entry as the cu... |
+| [ElementBits](../registries/ElementBits.md) | The bit of each of the eight elements in an element mask (one byte). |
 
 ## File formats (1)
 

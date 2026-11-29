@@ -28866,6 +28866,23 @@
       },
       "doc": "docs/functions/StatusVoice_SpeakEvent.md"
     },
+    "Status_FilterPendingSets": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:db9b982384d652629522a69cf0bc2791908c9c10a35ce57275de32ac3ca48083",
+            "size": 550
+          },
+          "rva": "0x3052dc",
+          "size": 550
+        }
+      },
+      "doc": "docs/functions/Status_FilterPendingSets.md"
+    },
     "Status_ListCategory": {
       "area": "battle",
       "builds": {
@@ -41088,23 +41105,6 @@
         }
       },
       "doc": "docs/functions/sub_140304F44.md"
-    },
-    "sub_1403052DC": {
-      "area": "battle",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 0,
-            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            "insn_count": 48,
-            "mnemonics": "sha256:db9b982384d652629522a69cf0bc2791908c9c10a35ce57275de32ac3ca48083",
-            "size": 550
-          },
-          "rva": "0x3052dc",
-          "size": 550
-        }
-      },
-      "doc": "docs/functions/sub_1403052DC.md"
     },
     "sub_1403055F0": {
       "area": "formulas",
