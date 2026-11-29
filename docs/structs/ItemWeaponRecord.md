@@ -20,13 +20,14 @@ The 8-byte weapon sub-record of an item whose category kind is 0 or 5 (sub_1402B
 | <a id="byte3"></a>`0x3` | byte3 | `uint8` | V | Read by no function of the game (the current-action copy of the record has no reference to this byte); 0xFF in every stock row. |  |
 | <a id="power"></a>`0x4` | power | `uint8` | V | Copied to the unit's right / left hand power. |  |
 | <a id="evade"></a>`0x5` | evade | `uint8` | V | Copied to the unit's right / left hand evade. |  |
-| <a id="element"></a>`0x6` | element | `uint8` | I | Element bits. |  |
+| <a id="element"></a>`0x6` | element | `uint8` | V | Element mask in the bits of ElementBits: every stock weapon named for an element carries that element's bit (Flame Rod 0x80 Fire, Thunder Rod 0x40, Ice Rod 0x20, Air Knife 0x10 Wind, Snowmelt Bomb 0x04 Water, Holy Lance 0x02 Holy); 17 stock weapons have one, none has two. |  |
 | <a id="inflict"></a>`0x7` | inflict | `uint8` | I | Index of a 6-byte added-effect record (128 records). |  |
 
 ## Referenced by
 
 - Described by tables: [ItemWeaponRecords](../tables/ItemWeaponRecords.md), [ItemWeaponRecordsHigh](../tables/ItemWeaponRecordsHigh.md)
 - Observed behaviours: [AttackWeaponReach](../behaviors/AttackWeaponReach.md), [RecordBytesTheGameNeverReads](../behaviors/RecordBytesTheGameNeverReads.md)
+- Resolves registries: [ElementBits](../registries/ElementBits.md)
 
 ## Notes
 

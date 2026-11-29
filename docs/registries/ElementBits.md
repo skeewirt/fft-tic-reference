@@ -2,13 +2,13 @@
 
 - **Kind:** registry
 - **Area:** [Battle](../areas/battle.md)
-- **Resolved by:** [Formula_ElementAffinity](../functions/Formula_ElementAffinity.md), [JobTableRow](../structs/JobTableRow.md), [UnitWorkRecord](../structs/UnitWorkRecord.md)
+- **Resolved by:** [Formula_ElementAffinity](../functions/Formula_ElementAffinity.md), [JobTableRow](../structs/JobTableRow.md), [UnitWorkRecord](../structs/UnitWorkRecord.md), [ItemWeaponRecord](../structs/ItemWeaponRecord.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-The bit of each of the eight elements in an element mask (one byte). The same bits are used by an ability's element (ability action row `action_element`), by the four element sets of a job row and the five of an equipment attribute record, and by the unit work masks absorb / null / half / weak at +0x76..+0x79, which `Formula_ElementAffinity` tests against the attack's element.
+The bit of each of the eight elements in an element mask (one byte). The same bits are used by an ability's element (ability action row `action_element`), by the four element sets of a job row and the five of an equipment attribute record, and by the unit work masks absorb / null / half / weak at +0x76..+0x79, which `Formula_ElementAffinity` tests against the attack's element. The element byte of a weapon record uses them too: the stock weapons named for an element carry its bit (Flame Rod 0x80, Thunder Rod 0x40, Ice Rod 0x20, Air Knife 0x10, Snowmelt Bomb 0x04, Holy Lance 0x02).
 
 ## Entries
 
