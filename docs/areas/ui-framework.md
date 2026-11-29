@@ -2,7 +2,7 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 813, Structures: 139, Globals: 8, Registries: 20, File formats: 7, Flows: 7, Observed behaviours: 31, Tables: 234.
+Functions: 813, Structures: 139, Globals: 8, Registries: 20, File formats: 7, Flows: 7, Observed behaviours: 36, Tables: 234.
 
 ## Functions (813)
 
@@ -1028,7 +1028,7 @@ Functions: 813, Structures: 139, Globals: 8, Registries: 20, File formats: 7, Fl
 | [TitleMenuAction](../flows/TitleMenuAction.md) | From a press on a title menu row to the action: the button event reaches the agent, which dispatches on the row's kind. |
 | [UIAgentLifecycle](../flows/UIAgentLifecycle.md) | From the manager's construction to its teardown: the 184-byte manager is built once, fills a 54-slot agent vector, attaches addons to agents, ticks them each frame, changes their states, and finally deletes every agen... |
 
-## Observed behaviours (31)
+## Observed behaviours (36)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1037,8 +1037,10 @@ Functions: 813, Structures: 139, Globals: 8, Registries: 20, File formats: 7, Fl
 | [BattleHudAndUnitFields](../behaviors/BattleHudAndUnitFields.md) | the Jobs screen and a battle's first turn | What the game shows from the Jobs screen into a battle, as seen live. |
 | [BattleTextOverlaysAndPreview](../behaviors/BattleTextOverlaysAndPreview.md) | battle: event dialogue, notice banner, attack / item preview, deployment placement | Where the battle's dialogue, notices and action preview are drawn, how placement works, and what the preview numbers meant in play, as seen live. |
 | [BookPageTextIsReadFromTheNovelTableOfPageTable](../behaviors/BookPageTextIsReadFromTheNovelTableOfPageTable.md) | engine (book reader) | A book's pages are the rows of one of five Novel tables, chosen by the Book page_table value; the page number is the row key and the text is the row's string. |
+| [ChronicleStateOfTheRealmHasNoFocus](../behaviors/ChronicleStateOfTheRealmHasNoFocus.md) | Main menu > Chronicle > State of the Realm | The Chronicle's State of the Realm screen (ffto_bravestory_situation_map) is shown with no focused widget and no cursor: the story so far (Present / Past) and the whereabouts of the people, footer Back / Zoom. |
 | [ClearMarkAppearsOnFourScreens](../behaviors/ClearMarkAppearsOnFourScreens.md) | engine (Zodiac Stone, Events, Chronicle period, glossary) | Four tables carry a one-byte clear_mark column; each shows a node 'Clear' that plays 'Enable' when the byte is set and 'Disable' otherwise. |
 | [CursorGloveBob](../behaviors/CursorGloveBob.md) | finger cursor (the glove on the Job Tree) | The glove's idle bob: a 40-frame, looping, position track on the IconHand node of the Hand component, played on the UI frame time, sampled as an integer, and added to the glove's glide only in the node matrices. |
+| [EnhancedScreensSkipOldWindowTables](../behaviors/EnhancedScreensSkipOldWindowTables.md) | engine | The executable still holds the cell lists, number field records and menu nodes of the old window code (equipment, stats and battle unit panels, unit status numbers, the old menu tree), but the Enhanced screens do not ... |
 | [GlossaryPagesAreMetRowsOfOneEntry](../behaviors/GlossaryPagesAreMetRowsOfOneEntry.md) | engine (glossary) | A glossary entry is a first key; its rows (second key) are pages that appear as their user_situation is met, and a row flagged replaces_previous overwrites the page before it instead of being a page of its own. |
 | [GuideBarLayout](../behaviors/GuideBarLayout.md) | the footer button guide bar | The guide bar shows one UIButtonGuide key at a time: up to 8 slots, left ones first then right ones from x 1920; a sub-row mask hides sub-rows. |
 | [GuideListsAndAutoShowRule](../behaviors/GuideListsAndAutoShowRule.md) | engine (tutorials and lessons) | A guide's window type, category and bit number decide where it is listed, where its seen or unlocked bit lives and when it opens by itself. |
@@ -1049,6 +1051,8 @@ Functions: 813, Structures: 139, Globals: 8, Registries: 20, File formats: 7, Fl
 | [ListGadgetInputPath](../behaviors/ListGadgetInputPath.md) | why a list cursor moves only when the screen calls the list input | A list gadget's cursor moves by pad or keyboard only when the screen's input handler calls the list's own input; the Left / Right branches of the settings screen return before that call. |
 | [LocationsListTabIndex](../behaviors/LocationsListTabIndex.md) | engine (world map Locations list) | The Locations list's current tab is a dword at +1840 of the list addon: three tabs, 0..2, each with its own record list. |
 | [MovieSkipKinds](../behaviors/MovieSkipKinds.md) | engine (movies) | Classic movies and the first four movies end on one press; the enhanced story movies open the pause window, from which they can be skipped. |
+| [OutfitterAmountWrapsAndCaps](../behaviors/OutfitterAmountWrapsAndCaps.md) | Outfitter > Buy > amount window | The amount window of an Outfitter purchase starts at 1 and steps by 1 with up / down, wrapping at both ends. |
+| [OutfitterPlainBuyConfirmHasTwoButtons](../behaviors/OutfitterPlainBuyConfirmHasTwoButtons.md) | Outfitter > Buy / Sell > confirm | A purchase or sale chosen from the Outfitter's Buy or Sell list is confirmed with two buttons, Buy / Cancel or Sell / Cancel, the cursor on the first. |
 | [SettingsCloseSavesSystemFile](../behaviors/SettingsCloseSavesSystemFile.md) | what closing the settings screen writes | Closing the settings screen requests a settings save, and the save rewrites the SYSTEM save file with the settings and the save manager's bytes +656..+895, among them the game-cleared byte. |
 | [TextNodeDrawGate](../behaviors/TextNodeDrawGate.md) | UI text nodes (GUITextNode_Draw) | GUITextNode_Draw returns before drawing unless a byte at node +0xCC is non-zero, a byte at +0x91 is zero, the string size at +0xE8 is non-zero and a font-table / font-set lookup returns true. |
 | [TitleAndSaveListScreens](../behaviors/TitleAndSaveListScreens.md) | title screens, Continue / Load Game save list | The screens between launch and a loaded game, the keys they take, and how the save list is built, as seen live. |
@@ -1059,6 +1063,7 @@ Functions: 813, Structures: 139, Globals: 8, Registries: 20, File formats: 7, Fl
 | [UIStateClock](../behaviors/UIStateClock.md) | every UIB state (timeline) | How the clock of a UI state runs: real elapsed time per UI frame (never less than 1/60 s), summed in single precision, frame = time * 60.0 as a float; the end or a loop resets frame and time and drops the overshoot. |
 | [UiTableColumnsNeverRead](../behaviors/UiTableColumnsNeverRead.md) | engine (table readers) | No code reads the first dword of UIKeyAssign, UIPadDefine, Icon, SystemBonusEntitlement, UIButtonGuide, BattleVoiceGroupRate and the other UI rows read here; the tables DebugMap (78) and DebugFIdSound (89) are never f... |
 | [WidgetRootsAreLayers](../behaviors/WidgetRootsAreLayers.md) | every UI widget (the Job Tree, the finger cursor, the footer guides) | Every widget's root component is drawn into its own layer record, whether or not it has an effect: the renderer's feature byte at r+606621 is 1 from the initialiser and the widget byte at +83 is 1 for all 51 widgets o... |
+| [WorldMapFooterTravelHereOrEnterSettlement](../behaviors/WorldMapFooterTravelHereOrEnterSettlement.md) | World map, cursor on a settlement | With the map cursor on a settlement, the footer offers 'Travel Here' (and 'Center on Ramza') when Ramza stands elsewhere, and 'Enter Settlement' when he stands on it. |
 | [WorldMapLocationsAndBattleEntry](../behaviors/WorldMapLocationsAndBattleEntry.md) | world map free roam, Locations list, travel to a battleground, battle deployment | How a battle is entered from the world map, and which screens and memory fields show it, as seen live. |
 | [WorldMapObjectiveLineIsTheNearestCaptionRow](../behaviors/WorldMapObjectiveLineIsTheNearestCaptionRow.md) | engine (world map) | The objective line of the world map is the caption of the current progress row, or of the nearest earlier row of the same first key whose sets_objective byte is set. |
 | [WorldMapRoutesAndLocationsFollowProgress](../behaviors/WorldMapRoutesAndLocationsFollowProgress.md) | engine (world map) | Routes are shown, hidden and greyed by the story progress row; a route grows between its two end points, forward or reversed; locations go into three lists by locations_list and are positioned by map_x / map_y. |

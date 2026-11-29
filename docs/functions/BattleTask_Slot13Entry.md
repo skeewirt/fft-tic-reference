@@ -43,6 +43,10 @@ owner.
 
 - Calls: [sub_140226E44](sub_140226E44.md), [Battle_UnitStatusFillAlt](Battle_UnitStatusFillAlt.md)
 
+## Referenced by
+
+- Observed behaviours: [EnhancedScreensSkipOldWindowTables](../behaviors/EnhancedScreensSkipOldWindowTables.md)
+
 ## Notes
 
 Record 2 (`{sub_140227558, -, -, this}`) is only a candidate for the Wait program, by elimination: it adds no message

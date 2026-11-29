@@ -26,6 +26,10 @@ Builds an item list screen: it initialises the screen-state record selected by a
 
 - Calls: [ItemIcon_Set](ItemIcon_Set.md), [sub_140243330](sub_140243330.md), [sub_140242AFC](sub_140242AFC.md)
 
+## Referenced by
+
+- Observed behaviours: [EnhancedScreensSkipOldWindowTables](../behaviors/EnhancedScreensSkipOldWindowTables.md)
+
 ## Notes
 
 - V: read the constructor prologue and the list loop, as part of the item text research.
