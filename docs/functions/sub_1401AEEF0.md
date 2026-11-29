@@ -4,7 +4,7 @@
 - **Area:** [Items and shops](../areas/items.md)
 - **Prototype:** `?` (an equip detail refresh)`
 - **Callers:** none found as a direct call (installed as a UI method)
-- **Callees:** 22 sites, including `sub_1400D6FB0` (poach block), `sub_1402890C0`, `EquipDetail_Refresh`, `sub_1402B8B00`
+- **Callees:** 22 sites, including `sub_1400D6FB0` (poach block), `Item_MenuCategory`, `EquipDetail_Refresh`, `sub_1402B8B00`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -23,7 +23,7 @@ Refreshes the equip and possession detail panel for one item, including its shop
 
 ## State touched
 
-- Calls: [sub_1400D6FB0](sub_1400D6FB0.md), [sub_1402890C0](sub_1402890C0.md), [EquipDetail_Refresh](EquipDetail_Refresh.md)
+- Calls: [sub_1400D6FB0](sub_1400D6FB0.md), [Item_MenuCategory](Item_MenuCategory.md), [EquipDetail_Refresh](EquipDetail_Refresh.md)
 - Reads: [g_ItemNewFlags](../globals/g_ItemNewFlags.md), [g_PoachersDenStock](../globals/g_PoachersDenStock.md)
 
 ## Notes

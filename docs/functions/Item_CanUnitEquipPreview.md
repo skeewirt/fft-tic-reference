@@ -4,7 +4,7 @@
 - **Area:** [Unit data](../areas/unit-data.md)
 - **Prototype:** `int Item_CanUnitEquipPreview(short job, unsigned short id)`
 - **Callers:** `sub_140396D08`, `sub_140396FEC`
-- **Callees:** `sub_1402890C0` (Item_MenuCategory), `Item_GetRecord`, `sub_14039EA84`
+- **Callees:** `Item_MenuCategory` (Item_MenuCategory), `Item_GetRecord`, `sub_14039EA84`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -31,7 +31,7 @@ item.
 
 ## State touched
 
-- Calls: [sub_1402890C0](sub_1402890C0.md), [Item_GetRecord](Item_GetRecord.md)
+- Calls: [Item_MenuCategory](Item_MenuCategory.md), [Item_GetRecord](Item_GetRecord.md)
 - Reads: [ItemRecord.equip_category](../structs/ItemRecord.md#equip_category)
 
 ## Referenced by

@@ -132,6 +132,6 @@ Functions: 71, Structures: 4, Globals: 2, Registries: 1, Flows: 9, Observed beha
 
 | Name | Storage | NXD table id | Rows | Summary |
 |---|---|---|---|---|
-| [FastForwardMultipliers](../tables/FastForwardMultipliers.md) | Executable (constant) |  | 3 entries of 4 bytes | Game steps per displayed frame by fast-forward level: 1, 3, 5 (GlobalWork_GetSpeedMultiplier). |
+| [FastForwardMultipliers](../tables/FastForwardMultipliers.md) | Executable (constant) |  | 3 entries of 4 bytes | Game steps per displayed frame by fast-forward level: 1, 3, 5 (GlobalWork_GetSpeedMultiplier reads rows 1 and 2 only: level 0, and any level outside 1..2, runs one step without reading the table). |
 | [SceneTaskTable](../tables/SceneTaskTable.md) | Executable (constant) |  | 16 entries of 8 bytes (scene task ids 0..15) | The 16-entry table of scene task handlers that the two scene loops call once per frame. |
 | [SteamApiImportSlots](../tables/SteamApiImportSlots.md) | Executable |  | 11 rows of 8 bytes (the tail of the import table) | Import address slots of eleven functions of the Steam API library (find or create user interface, unregister call result, context init, get user handle, restart app if necessary, API init, register / unregister callba... |

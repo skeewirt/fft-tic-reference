@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2578 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2579 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -45,7 +45,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_AITurnRun](Battle_AITurnRun.md) | `0x14038A468` | [Battle](../areas/battle.md) | Runs one AI trial: applies the candidate action on the preview unit table, lets the turn engine play on (up to 255 steps), scores the outcome and restores the engine state. |
 | [Battle_ApplyActionResult](Battle_ApplyActionResult.md) | `0x14030A488` | [Battle](../areas/battle.md) | Applies the pending action result of one unit to that unit: HP/MP damage and healing, stat changes, Brave/Faith changes, EXP/level changes, status sets/clears and the death check. |
 | [Battle_AwardActorJp](Battle_AwardActorJp.md) | `0x14030C7C4` | [Battle](../areas/battle.md) | Gives the acting battle unit its JP for the current job and reports whether its job level changed (for the level-up message). |
-| [Battle_AwardUnitJp](Battle_AwardUnitJp.md) | `0x14028338C` | [Battle](../areas/battle.md) | Awards job JP to a battle unit after an action: it validates the unit, resolves its job index and JP amount, applies the award and reports the amount. |
+| [Battle_AwardUnitJp](Battle_AwardUnitJp.md) | `0x14028338C` | [Battle](../areas/battle.md) | Gives the acting battle unit the EXP and JP of the action in play and every other battle unit its share of the JP, and reports what was given. |
 | [Battle_BuildEntryUnits](Battle_BuildEntryUnits.md) | `0x14030428C` | [Unit data](../areas/unit-data.md) | Builds the battle units of the current battle from its 16 entries: fetches the entry block, lets the battle's OverrideEntryData rows overwrite the entries, then places the units. |
 | [Battle_BuildRosterTeam](Battle_BuildRosterTeam.md) | `0x140270CE4` | [Battle](../areas/battle.md) | Fills the live 21-slot battle unit table (`g_BattleUnitTable`, `0x141853CE0`, stride 512) from a 5-entry spawn list, one team at a time. |
 | [Battle_CommandTask](Battle_CommandTask.md) | `0x140202B08` | [Battle](../areas/battle.md) | The per-frame player battle command task: advances the turn engine, claims the active unit, and puts up the command menu (Move / Abilities / Wait / Status) or hands the unit to the AI. |
@@ -1131,6 +1131,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Item_IsInCategory](Item_IsInCategory.md) | `0x1402B8EE8` | [Items and shops](../areas/items.md) | Tests whether an item belongs to a given menu category, accepting the matching category or one exactly seven apart. |
 | [Item_IsOwned](Item_IsOwned.md) | `0x140100F78` | [Items and shops](../areas/items.md) | Answers whether the party owns an item, either in the inventory or equipped on one of the 54 units. |
 | [Item_IsValidId](Item_IsValidId.md) | `0x1402B8EBC` | [Items and shops](../areas/items.md) | The stock validity test for an item id: one contiguous low range plus a five-id high range. |
+| [Item_MenuCategory](Item_MenuCategory.md) | `0x1402890C0` | [Items and shops](../areas/items.md) | The menu category of an item (0..5): the group the shop and inventory lists filter by. |
 | [Item_SellPrice](Item_SellPrice.md) | `0x1402874A8` | [Items and shops](../areas/items.md) | Returns the gil a shop pays for one unit of an item: half its record price, with a floor of one. |
 | [ItemCell_BindIconAndName](ItemCell_BindIconAndName.md) | `0x14029BEC4` | [UI framework](../areas/ui-framework.md) | Binds an item's icon image and name text to a cell's parts; a missing Item-en row leaves both unset. |
 | [ItemCell_SetItem](ItemCell_SetItem.md) | `0x14029ADE4` | [UI framework](../areas/ui-framework.md) | Fills an item cell (icon image and name text) for an item id: formats the small item icon path and hands it with the id to ItemCell_BindIconAndName. |
@@ -1969,7 +1970,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_140288590](sub_140288590.md) | `0x140288590` | [Unit data](../areas/unit-data.md) | Equips one item into a party slot: it validates the id, returns the old item to the inventory and writes the masked id into the slot; for a one-handed weapon it may swap the two hand words. |
 | [sub_140288788](sub_140288788.md) | `0x140288788` | [Unit data](../areas/unit-data.md) | Validates whether a unit can equip an id in a slot and whether the other hand's weapon conflicts with it; returns 1 for a legal pick, 0 for a legal-but-not-needed pick, and a negative value for a refusal. |
 | [sub_1402888E8](sub_1402888E8.md) | `0x1402888E8` | [Unit data](../areas/unit-data.md) | Sets a party unit's job, returns the old equipment to the inventory and, when asked, equips the best available set for the new job. |
-| [sub_1402890C0](sub_1402890C0.md) | `0x1402890C0` | [Items and shops](../areas/items.md) | The menu group of an item from its category. |
 | [sub_14028916C](sub_14028916C.md) | `0x14028916C` | [Unit data](../areas/unit-data.md) | Writes one word into a party unit's ability slots (primary skillset, secondary skillset, reaction, support, movement) and re-derives the unit's state, used by the Status screen's ability lists and the combat sets when... |
 | [sub_14028A474](sub_14028A474.md) | `0x14028A474` | [Job tree](../areas/job-tree.md) | Builds a list of the first 24 ability slots of a party unit's job, tagging each id with display bits, in 9 modes selected by a6. |
 | [sub_14028A8B0](sub_14028A8B0.md) | `0x14028A8B0` | [Job data](../areas/job-data.md) | Builds the ability list of a job-screen ability page for the selected party unit: the rows of the unit's own job plus the jobs 75..92, optionally sorted by a name-row order key. |
@@ -2481,6 +2481,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Unit_InitAbilitiesFromJob](Unit_InitAbilitiesFromJob.md) | `0x1402771C8` | [Unit data](../areas/unit-data.md) | Sets a unit work record's skillset and innate ability words from its job row (head read: the skillset choice and the innate copy). |
 | [Unit_InitBattleStatusState](Unit_InitBattleStatusState.md) | `0x140278E0C` | [Battle](../areas/battle.md) | Sets up the status state of a unit that has just been built into the battle: the applied set, the countdowns and the KO counter. |
 | [Unit_InitJobJp](Unit_InitJobJp.md) | `0x1402770BC` | [Unit data](../areas/unit-data.md) | A new unit's starting JP in one job: the GeneralJob curve's value at the job's level plus a random part. |
+| [Unit_LevelUpFromExp](Unit_LevelUpFromExp.md) | `0x140278AD8` | [Battle](../areas/battle.md) | Gives a battle unit one level when its EXP has reached 100, and drops the rest of its EXP. |
 | [Unit_ListItemCommandItems](Unit_ListItemCommandItems.md) | `0x14030E680` | [Battle](../areas/battle.md) | Builds the item list for the Item command: it takes the usable ability list of the command's skill set and rewrites each of the fourteen item abilities into the item id the command offers. |
 | [Unit_ListThrowableItems](Unit_ListThrowableItems.md) | `0x14030E7B4` | [Battle](../areas/battle.md) | Builds the candidate list for the Throw command: the item ids in the unit's inventory that the game considers throwable, ordered for the menu. |
 | [Unit_LoadEquipmentAndEvade](Unit_LoadEquipmentAndEvade.md) | `0x1402778D4` | [Unit data](../areas/unit-data.md) | Fills the unit work record's weapon and evade bytes (+68..+78) from the job row and the equipped items. |

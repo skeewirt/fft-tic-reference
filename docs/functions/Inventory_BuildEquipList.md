@@ -4,7 +4,7 @@
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `int Inventory_BuildEquipList(int16_t unit, int16_t sortWord, char group, uint16_t *out, int unused, uint8_t mode)`
 - **Callers:** sub_1402875A4, sub_140333974, sub_140334A48, sub_1403368C0, sub_140336B88 (twice), sub_140338250, sub_14036C3EC (seven functions)
-- **Callees:** Inventory_AddCount, Item_CountTotal, `sub_1402890C0` (Item_MenuCategory), Item_CanUnitEquip, `sub_140285B10`, ItemOrder_FilterList
+- **Callees:** Inventory_AddCount, Item_CountTotal, `Item_MenuCategory` (Item_MenuCategory), Item_CanUnitEquip, `sub_140285B10`, ItemOrder_FilterList
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -43,7 +43,7 @@ display.
 
 ## State touched
 
-- Calls: [Inventory_AddCount](Inventory_AddCount.md), [Item_CountTotal](Item_CountTotal.md), [sub_1402890C0](sub_1402890C0.md), [Item_CanUnitEquip](Item_CanUnitEquip.md), [sub_140285B10](sub_140285B10.md), [ItemOrder_FilterList](ItemOrder_FilterList.md)
+- Calls: [Inventory_AddCount](Inventory_AddCount.md), [Item_CountTotal](Item_CountTotal.md), [Item_MenuCategory](Item_MenuCategory.md), [Item_CanUnitEquip](Item_CanUnitEquip.md), [sub_140285B10](sub_140285B10.md), [ItemOrder_FilterList](ItemOrder_FilterList.md)
 - Reads: [g_InventoryCounts](../globals/g_InventoryCounts.md)
 - Writes: [MenuListWord.cannot_equip](../structs/MenuListWord.md#cannot_equip), [MenuListWord.item_id](../structs/MenuListWord.md#item_id)
 

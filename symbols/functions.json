@@ -19363,6 +19363,23 @@
       },
       "doc": "docs/functions/Item_IsValidId.md"
     },
+    "Item_MenuCategory": {
+      "area": "items",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:900f3b1d862201a97dca549546a3f6bf3384bce1cf968fc088818a7818a160e6",
+            "insn_count": 48,
+            "mnemonics": "sha256:99aac3432a5fe4af862f0a80315f4eac68c0864f29f3968db8ba308585211749",
+            "size": 170
+          },
+          "rva": "0x2890c0",
+          "size": 170
+        }
+      },
+      "doc": "docs/functions/Item_MenuCategory.md"
+    },
     "Item_SellPrice": {
       "area": "items",
       "builds": {
@@ -34017,6 +34034,23 @@
       },
       "doc": "docs/functions/Unit_InitJobJp.md"
     },
+    "Unit_LevelUpFromExp": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:34a5a33bf0c1487bb1be4a8b514a962c77ae092ca0e23e60c5ab0952f571ac46",
+            "insn_count": 23,
+            "mnemonics": "sha256:a804619fa09cbae1b0aebf92203d4ac5eee79ccd4b1ba539299941c1a9c86b80",
+            "size": 73
+          },
+          "rva": "0x278ad8",
+          "size": 73
+        }
+      },
+      "doc": "docs/functions/Unit_LevelUpFromExp.md"
+    },
     "Unit_ListItemCommandItems": {
       "area": "battle",
       "builds": {
@@ -39694,23 +39728,6 @@
         }
       },
       "doc": "docs/functions/sub_1402888E8.md"
-    },
-    "sub_1402890C0": {
-      "area": "items",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 1,
-            "calls": "sha256:900f3b1d862201a97dca549546a3f6bf3384bce1cf968fc088818a7818a160e6",
-            "insn_count": 48,
-            "mnemonics": "sha256:99aac3432a5fe4af862f0a80315f4eac68c0864f29f3968db8ba308585211749",
-            "size": 170
-          },
-          "rva": "0x2890c0",
-          "size": 170
-        }
-      },
-      "doc": "docs/functions/sub_1402890C0.md"
     },
     "sub_14028916C": {
       "area": "unit-data",

@@ -4,7 +4,7 @@
 - **Area:** [Items and shops](../areas/items.md)
 - **Prototype:** `int Shop_BuildItemList(unsigned short unit, short shop, unsigned short category, unsigned short *out, int mode, int sort)`
 - **Callers:** sub_140287D9C, sub_1402D7640, sub_14036A9D8, sub_14036C3EC, sub_14036E5DC
-- **Callees:** EventVar_Read, `sub_1402890C0` (Item_MenuCategory), Item_GetRecord, Item_CanUnitEquip, PoachersDen_AddStock, `sub_140285B10`
+- **Callees:** EventVar_Read, `Item_MenuCategory` (Item_MenuCategory), Item_GetRecord, Item_CanUnitEquip, PoachersDen_AddStock, `sub_140285B10`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -42,7 +42,7 @@ story-progress gate, a menu-category filter and an optional equipment check, and
 
 ## State touched
 
-- Calls: [EventVar_Read](EventVar_Read.md), [sub_1402890C0](sub_1402890C0.md), [Item_GetRecord](Item_GetRecord.md), [Item_CanUnitEquip](Item_CanUnitEquip.md), [PoachersDen_AddStock](PoachersDen_AddStock.md), [sub_140285B10](sub_140285B10.md)
+- Calls: [EventVar_Read](EventVar_Read.md), [Item_MenuCategory](Item_MenuCategory.md), [Item_GetRecord](Item_GetRecord.md), [Item_CanUnitEquip](Item_CanUnitEquip.md), [PoachersDen_AddStock](PoachersDen_AddStock.md), [sub_140285B10](sub_140285B10.md)
 - Reads: [g_PartyUnits](../globals/g_PartyUnits.md), [g_PoachersDenStock](../globals/g_PoachersDenStock.md), [ItemRecord.shop_progress](../structs/ItemRecord.md#shop_progress), [g_MenuList](../globals/g_MenuList.md)
 - Writes: [MenuListWord.cannot_equip](../structs/MenuListWord.md#cannot_equip), [MenuListWord.item_id](../structs/MenuListWord.md#item_id)
 

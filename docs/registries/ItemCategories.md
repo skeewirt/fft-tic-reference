@@ -2,14 +2,14 @@
 
 - **Kind:** registry
 - **Area:** [Items and shops](../areas/items.md)
-- **Resolved by:** [Item_FindCategoryIndex](../functions/Item_FindCategoryIndex.md), [Item_CategoryFirstId](../functions/Item_CategoryFirstId.md), [Item_IsInCategory](../functions/Item_IsInCategory.md), [sub_1402890C0](../functions/sub_1402890C0.md)
+- **Resolved by:** [Item_FindCategoryIndex](../functions/Item_FindCategoryIndex.md), [Item_CategoryFirstId](../functions/Item_CategoryFirstId.md), [Item_IsInCategory](../functions/Item_IsInCategory.md), [Item_MenuCategory](../functions/Item_MenuCategory.md)
 - **Values stored in:** [ItemRecord](../structs/ItemRecord.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-The item categories: the stock first-id thresholds of Item_FindCategoryIndex, the record kind of each category (which sub-record table it has) and the menu group sub_1402890C0 gives it. Categories c and c + 7 are the low and high id ranges of one family (Item_IsInCategory treats them as one).
+The item categories: the stock first-id thresholds of Item_FindCategoryIndex, the record kind of each category (which sub-record table it has) and the menu group Item_MenuCategory gives it. Categories c and c + 7 are the low and high id ranges of one family (Item_IsInCategory treats them as one).
 
 ## Entries
 

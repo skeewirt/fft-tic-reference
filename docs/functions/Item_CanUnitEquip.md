@@ -4,7 +4,7 @@
 - **Area:** [Unit data](../areas/unit-data.md)
 - **Prototype:** `int Item_CanUnitEquip(unsigned short id, short job, void *equipFlags)`
 - **Callers:** `Inventory_BuildEquipList`, `Shop_BuildItemList` (two sites), `UnitWork_BuildForSlot`, `sub_140288788`, `sub_1402C20F0`, `sub_14036AC38` (six functions, seven sites)
-- **Callees:** `sub_1402890C0` (Item_MenuCategory), `Item_GetRecord`, `BitReader_ReadBits`
+- **Callees:** `Item_MenuCategory` (Item_MenuCategory), `Item_GetRecord`, `BitReader_ReadBits`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -32,7 +32,7 @@ game special-cases.
 
 ## State touched
 
-- Calls: [sub_1402890C0](sub_1402890C0.md), [Item_GetRecord](Item_GetRecord.md)
+- Calls: [Item_MenuCategory](Item_MenuCategory.md), [Item_GetRecord](Item_GetRecord.md)
 - Reads: [ItemRecord.equip_category](../structs/ItemRecord.md#equip_category)
 
 ## Referenced by

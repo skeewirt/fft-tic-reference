@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 427, Structures: 71, Globals: 50, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 81, Tables: 89.
+Functions: 428, Structures: 71, Globals: 50, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 81, Tables: 89.
 
-## Functions (427)
+## Functions (428)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -23,7 +23,7 @@ Functions: 427, Structures: 71, Globals: 50, Registries: 5, File formats: 1, Flo
 | [Battle_AITurnRun](../functions/Battle_AITurnRun.md) | `0x14038A468` | Runs one AI trial: applies the candidate action on the preview unit table, lets the turn engine play on (up to 255 steps), scores the outcome and restores the engine state. |
 | [Battle_ApplyActionResult](../functions/Battle_ApplyActionResult.md) | `0x14030A488` | Applies the pending action result of one unit to that unit: HP/MP damage and healing, stat changes, Brave/Faith changes, EXP/level changes, status sets/clears and the death check. |
 | [Battle_AwardActorJp](../functions/Battle_AwardActorJp.md) | `0x14030C7C4` | Gives the acting battle unit its JP for the current job and reports whether its job level changed (for the level-up message). |
-| [Battle_AwardUnitJp](../functions/Battle_AwardUnitJp.md) | `0x14028338C` | Awards job JP to a battle unit after an action: it validates the unit, resolves its job index and JP amount, applies the award and reports the amount. |
+| [Battle_AwardUnitJp](../functions/Battle_AwardUnitJp.md) | `0x14028338C` | Gives the acting battle unit the EXP and JP of the action in play and every other battle unit its share of the JP, and reports what was given. |
 | [Battle_BuildRosterTeam](../functions/Battle_BuildRosterTeam.md) | `0x140270CE4` | Fills the live 21-slot battle unit table (`g_BattleUnitTable`, `0x141853CE0`, stride 512) from a 5-entry spawn list, one team at a time. |
 | [Battle_CommandTask](../functions/Battle_CommandTask.md) | `0x140202B08` | The per-frame player battle command task: advances the turn engine, claims the active unit, and puts up the command menu (Move / Abilities / Wait / Status) or hands the unit to the AI. |
 | [Battle_FindUnitNodeAt](../functions/Battle_FindUnitNodeAt.md) | `0x140260824` | Returns the scene object for a unit standing at a tile coordinate, preferring the current actor when several objects match. |
@@ -419,6 +419,7 @@ Functions: 427, Structures: 71, Globals: 50, Registries: 5, File formats: 1, Flo
 | [Unit_GetVoicePatternId](../functions/Unit_GetVoicePatternId.md) | `0x1401EDD50` | Returns the voice pattern id of a unit: from its job row, else by a rule over the CharaName rows. |
 | [Unit_HasStatusGroup](../functions/Unit_HasStatusGroup.md) | `0x140278FA8` | Tests whether a unit carries any status of one of the ten party-wide status groups by ANDing its five status bytes against that group's five-byte mask. |
 | [Unit_InitBattleStatusState](../functions/Unit_InitBattleStatusState.md) | `0x140278E0C` | Sets up the status state of a unit that has just been built into the battle: the applied set, the countdowns and the KO counter. |
+| [Unit_LevelUpFromExp](../functions/Unit_LevelUpFromExp.md) | `0x140278AD8` | Gives a battle unit one level when its EXP has reached 100, and drops the rest of its EXP. |
 | [Unit_ListItemCommandItems](../functions/Unit_ListItemCommandItems.md) | `0x14030E680` | Builds the item list for the Item command: it takes the usable ability list of the command's skill set and rewrites each of the fourteen item abilities into the item id the command offers. |
 | [Unit_ListThrowableItems](../functions/Unit_ListThrowableItems.md) | `0x14030E7B4` | Builds the candidate list for the Throw command: the item ids in the unit's inventory that the game considers throwable, ordered for the menu. |
 | [Unit_MouseHitTest](../functions/Unit_MouseHitTest.md) | `0x1401F6E7C` | Tests the mouse position against the hit areas of the units on the field. |

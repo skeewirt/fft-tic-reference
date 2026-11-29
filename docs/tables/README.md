@@ -137,7 +137,7 @@ Where the game keeps its data tables, NXD files and the fixed tables inside the 
 | [EventWorkBufferPointers](EventWorkBufferPointers.md) | Executable (initialised data) |  | 8 rows of 8 bytes | Descriptor {flags, count, 8 buffer pointers} of event work buffers. |
 | [FaceG2dEntryByFace](FaceG2dEntryByFace.md) | Executable (constant) |  | 206 entries of 4 bytes | g2d (pack) entry number per face number 0..205 for the HD layer (row 0 -1, rows 155..158 -1); four readers, each bounding the face with 0xCD. |
 | [FaceSlotShapeIds](FaceSlotShapeIds.md) | Executable |  | 82 rows of 4 bytes | Sprite shape number for each dialogue face slot below 0x52. |
-| [FastForwardMultipliers](FastForwardMultipliers.md) | Executable (constant) |  | 3 entries of 4 bytes | Game steps per displayed frame by fast-forward level: 1, 3, 5 (GlobalWork_GetSpeedMultiplier). |
+| [FastForwardMultipliers](FastForwardMultipliers.md) | Executable (constant) |  | 3 entries of 4 bytes | Game steps per displayed frame by fast-forward level: 1, 3, 5 (GlobalWork_GetSpeedMultiplier reads rows 1 and 2 only: level 0, and any level outside 1..2, runs one step without reading the table). |
 | [FastForwardStates](FastForwardStates.md) | Executable (filled at run time) |  | 256 bytes | Whether fast-forward is allowed in each battle state; filled from the GameModeTypes NXD table. |
 | [FormulaHandlers](FormulaHandlers.md) | Executable |  | 106 rows of 8 bytes | Dispatch table of the 106 ability formula handlers. |
 | [FrameSetsDefault](FrameSetsDefault.md) | Executable |  | 142 rows of 8 bytes | Sprite frame sets of the widget animations, the default (language 1) variant. |

@@ -26,7 +26,7 @@ Brings the saved order list of one menu group in line with what the party owns: 
 
 ## State touched
 
-- Calls: [Item_IsValidId](Item_IsValidId.md), [Item_CountTotal](Item_CountTotal.md), [sub_140286070](sub_140286070.md), [sub_140286160](sub_140286160.md), [sub_1402890C0](sub_1402890C0.md), [ItemOrder_Remove](ItemOrder_Remove.md)
+- Calls: [Item_IsValidId](Item_IsValidId.md), [Item_MenuCategory](Item_MenuCategory.md), [Item_CountTotal](Item_CountTotal.md), [sub_140286070](sub_140286070.md), [sub_140286160](sub_140286160.md), [ItemOrder_Remove](ItemOrder_Remove.md)
 
 ## Referenced by
 

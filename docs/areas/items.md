@@ -25,6 +25,7 @@ Functions: 106, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [Item_IsInCategory](../functions/Item_IsInCategory.md) | `0x1402B8EE8` | Tests whether an item belongs to a given menu category, accepting the matching category or one exactly seven apart. |
 | [Item_IsOwned](../functions/Item_IsOwned.md) | `0x140100F78` | Answers whether the party owns an item, either in the inventory or equipped on one of the 54 units. |
 | [Item_IsValidId](../functions/Item_IsValidId.md) | `0x1402B8EBC` | The stock validity test for an item id: one contiguous low range plus a five-id high range. |
+| [Item_MenuCategory](../functions/Item_MenuCategory.md) | `0x1402890C0` | The menu category of an item (0..5): the group the shop and inventory lists filter by. |
 | [Item_SellPrice](../functions/Item_SellPrice.md) | `0x1402874A8` | Returns the gil a shop pays for one unit of an item: half its record price, with a floor of one. |
 | [ItemIcon_FormatLargePath](../functions/ItemIcon_FormatLargePath.md) | `0x1400FC0D8` | Writes the texture-parts path of an item's large icon: Icon row 12 ('equip_item/textureparts/ei_%03d_uitx') formatted with the item id. |
 | [ItemIcon_FormatSmallPath](../functions/ItemIcon_FormatSmallPath.md) | `0x1400FC14C` | Writes the texture-parts path of an item's small icon: Icon row 13 ('equip_item_s/textureparts/ei_s_%03d_uitx') formatted with the item id. |
@@ -68,7 +69,6 @@ Functions: 106, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [sub_140286C8C](../functions/sub_140286C8C.md) | `0x140286C8C` | Fills an item descriptor from the record table and the sub-record that matches the item's category. |
 | [sub_1402875A4](../functions/sub_1402875A4.md) | `0x1402875A4` | The alternate candidate filler: it builds the five equip candidates from the equipment inventory list (mode 3, no bit-14 marks), sorts each category's stack list and copies the chosen ids into the output. |
 | [sub_140287D9C](../functions/sub_140287D9C.md) | `0x140287D9C` | Builds the Outfitter's candidate list for the selected unit and shop: five category lists are merged, ordered, and the first four output words are marked with bit 15 when they differ from the live and override words. |
-| [sub_1402890C0](../functions/sub_1402890C0.md) | `0x1402890C0` | The menu group of an item from its category. |
 | [sub_14028B180](../functions/sub_14028B180.md) | `0x14028B180` | Compares two item ids by one named record field and returns a signed ordering value. |
 | [sub_14028B354](../functions/sub_14028B354.md) | `0x14028B354` | Produces the numeric sort key of one item for one field. |
 | [sub_14028B510](../functions/sub_14028B510.md) | `0x14028B510` | Marks the items sold in any open shop. |
@@ -186,7 +186,7 @@ Functions: 106, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 
 | Name | Summary |
 |---|---|
-| [ItemCategories](../registries/ItemCategories.md) | The item categories: the stock first-id thresholds of Item_FindCategoryIndex, the record kind of each category (which sub-record table it has) and the menu group sub_1402890C0 gives it. |
+| [ItemCategories](../registries/ItemCategories.md) | The item categories: the stock first-id thresholds of Item_FindCategoryIndex, the record kind of each category (which sub-record table it has) and the menu group Item_MenuCategory gives it. |
 | [ItemClassNumbers](../registries/ItemClassNumbers.md) | The item class numbers (item class n is allowed to a job when bit 7 - n % 8 of byte n / 8 of its exe.job equip_flags is set; the class is the equip_category of the item's exe.item row) with their names. |
 
 ## Flows (2)

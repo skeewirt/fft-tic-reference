@@ -21,7 +21,7 @@ Equipment attribute record.
 | <a id="status_b"></a>`0xA` | status_b | `uint8[5]` | V | ORed into unit work +0x5C (innate_status_b): statuses the wearer is immune to. |
 | <a id="status_c"></a>`0xF` | status_c | `uint8[5]` | V | ORed into unit work +0x61 (status_effective): statuses at battle start. |
 | <a id="elements"></a>`0x14` | elements | `uint8[5]` | V | ORed into unit work +0x76..+0x7A: absorb, null, half and weak element masks (Formula_ElementAffinity) and a fifth mask (I: strengthen). |
-| <a id="flag25"></a>`0x19` | flag25 | `uint8` | ? | Non-zero sets bit 0x800 of unit work +504; meaning not known. |
+| <a id="flag25"></a>`0x19` | flag25 | `uint8` | V | JP Boost from the equipment: non-zero sets bit 0x800 of unit work +504, and Battle_AwardUnitJp multiplies the acting unit's JP by 1.5 when that bit is set (the support ability JP Boost sets unit +153 bit 0x40 instead, x 3 / 2 in integers). In stock only attribute row 80 sets it. |
 
 ## Referenced by
 

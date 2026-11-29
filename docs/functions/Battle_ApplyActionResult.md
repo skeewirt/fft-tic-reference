@@ -24,7 +24,7 @@ changes, EXP/level changes, status sets/clears and the death check. This is the 
   `0x14030A638`.
 - V: applies result byte +20 to `+0x3A` Speed (cap 50), +21 to `+0x41` (cap -1 = none), +22 to `+0x38` PA,
   +23 to `+0x39` MA (cap 99), +24 to `+0x2B` Brave (cap 100, sign in bit 7), +25 to `+0x2D` Faith (cap 100).
-- V: result +42 is applied to `+0x28` (EXP) as a signed byte (bit 7 = subtract); afterwards `sub_140278AD8` is
+- V: result +42 is applied to `+0x28` (EXP) as a signed byte (bit 7 = subtract); afterwards `Unit_LevelUpFromExp` is
   called: at 100 EXP the level byte `+0x29` goes up by one (cap 99) and EXP resets to 0.
 - V: result +43 != 0 calls `Battle_AwardActorJp`; result +18 bit 7 = level down, bit 8 = level up (handled
   through `sub_140278C1C`).
