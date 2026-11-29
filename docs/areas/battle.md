@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 428, Structures: 71, Globals: 50, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 81, Tables: 89.
+Functions: 429, Structures: 72, Globals: 50, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 82, Tables: 89.
 
-## Functions (428)
+## Functions (429)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -13,6 +13,7 @@ Functions: 428, Structures: 71, Globals: 50, Registries: 5, File formats: 1, Flo
 | [Action_SetWeaponItem](../functions/Action_SetWeaponItem.md) | `0x1403098CC` | Fills the weapon item id of a battle action from the acting unit's equipped weapon, with 255 standing for empty hands and zero written for an empty or out-of-range id. |
 | [ActiveUnit_OverheadMark](../functions/ActiveUnit_OverheadMark.md) | `0x140265284` | Places the overhead mark of the active unit. |
 | [Ai_ActionWorthOnUnit](../functions/Ai_ActionWorthOnUnit.md) | `0x14038B34C` | Tells the AI whether the action in g_AiCurrentAction is worth trying on unit `slot`: 0 no, 1 yes, 2 yes (a stronger case). |
+| [Ai_BuildUnitProfile](../functions/Ai_BuildUnitProfile.md) | `0x1403167E4` | Builds one unit's AI profile (16 bytes in g_AiUnitProfiles): its standing order from the battle entry and three counts over its candidate actions. |
 | [Ai_StatusLastsTurns](../functions/Ai_StatusLastsTurns.md) | `0x14038BAB4` | Tells the battle AI whether a unit has a status and will still have it after the given number of its turns. |
 | [Ai_SurveyTargets](../functions/Ai_SurveyTargets.md) | `0x14031FD40` | Before planning, goes over every unit and every action in the acting unit's action list and notes what those actions could do to each unit (hurt it, help it), then marks which of its own actions are worth planning with. |
 | [Ai_UnitTurnStep](../functions/Ai_UnitTurnStep.md) | `0x14031F130` | Runs one step of an AI-controlled unit's decision (several frames per turn) and, when it is done, writes the chosen move and action. |
@@ -114,6 +115,7 @@ Functions: 428, Structures: 71, Globals: 50, Registries: 5, File formats: 1, Flo
 | [BattleRange_MarkWeaponReach](../functions/BattleRange_MarkWeaponReach.md) | `0x14027EFC0` | Marks in the range-mark array the tiles one unit's weapon reaches from its tile: picks the weapon, seeds the unit's tile and runs one of three shape routines chosen by the weapon's flag byte. |
 | [BattleRange_SpreadDiamond](../functions/BattleRange_SpreadDiamond.md) | `0x14027EBF8` | Spreads the seeded marks outward one tile per pass for range passes, so every tile within Manhattan distance range of a seed gets a non-zero mark byte 0; heights are not looked at. |
 | [BattleResult_RaiseActionExp](../functions/BattleResult_RaiseActionExp.md) | `0x14030C110` | Sets the EXP the acting unit earns for the action in play, from one target: the level difference plus a base, kept only when it is larger than what an earlier target gave. |
+| [BattleSpoils_Collect](../functions/BattleSpoils_Collect.md) | `0x1402726CC` | Adds up what the units of a battle give when it is won: the item list and the gil of each unit, and the level gil of the battle. |
 | [BattleTask_ActorForecastPanel](../functions/BattleTask_ActorForecastPanel.md) | `0x140229DD4` | Scene task entry for the battle status panel's acting-unit variant B: refreshes the shared status work area, runs the acting unit's pending secondary action, pre-seeds the panel's projected HP/MP and tail-calls Battle... |
 | [BattleTask_Slot13Entry](../functions/BattleTask_Slot13Entry.md) | `0x140229D24` | One battle scene task, started as slot 13 by the battle program records 2, 3 and 6: refreshes scene state, seeds the panel counters and hands the slot to the mode-0 (actor-side) variant of the alternate battle unit st... |
 | [BattleTask_TargetForecastPanel](../functions/BattleTask_TargetForecastPanel.md) | `0x14022A024` | Scene task entry for the battle status panel's target variant B: waits for the acting-unit panel task, refreshes the target's layout, projects the target's HP/MP from the pending result and tail-calls Battle_UnitStatu... |
@@ -379,7 +381,6 @@ Functions: 428, Structures: 71, Globals: 50, Registries: 5, File formats: 1, Flo
 | [sub_14030FCDC](../functions/sub_14030FCDC.md) | `0x14030FCDC` | Finds the position of a unit's status in the 40-entry status display list and returns it, or one of the negative codes for the missing cases. |
 | [sub_14030FE18](../functions/sub_14030FE18.md) | `0x14030FE18` | Answers whether a unit can take its turn: a short predicate over four status flags and the display-list gate. |
 | [sub_1403166C0](../functions/sub_1403166C0.md) | `0x1403166C0` | Resets the shared text-cell buffer and rebuilds the action-name row of every unit in the preview table. |
-| [sub_1403167E4](../functions/sub_1403167E4.md) | `0x1403167E4` | Rebuilds one unit's action row in the shared text buffer: it collects the unit's candidate actions and writes their packed words. |
 | [sub_140316B04](../functions/sub_140316B04.md) | `0x140316B04` | Seeds a unit's candidate action slots for its current command before the action row is written. |
 | [sub_140316D24](../functions/sub_140316D24.md) | `0x140316D24` | Adds a unit's candidate action slots for command a2 (one entry per usable ability, or a fixed set for Throw / Items / Jump) to the AI slot table at word_141872598. |
 | [sub_1403170CC](../functions/sub_1403170CC.md) | `0x1403170CC` | Answers whether a unit may use one ability id: it checks the unit's availability flag and then the learned bit for that id. |
@@ -437,13 +438,14 @@ Functions: 428, Structures: 71, Globals: 50, Registries: 5, File formats: 1, Flo
 | [VramPage_CopyRect](../functions/VramPage_CopyRect.md) | `0x14025FA60` | Copies a rectangle of 16-bit pixels into the 1024 by 512 video page (g_SaveYoxPage) and marks that area for upload. |
 | [WorldEncounter_StartBattle](../functions/WorldEncounter_StartBattle.md) | `0x140248254` | Starts the random battle WorldEncounter_Roll picked: writes the scene variables the battle load reads (the entry, one deployment area and its row) and clears the story event number. |
 
-## Structures (71)
+## Structures (72)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
 | [ActionEntryWord](../structs/ActionEntryWord.md) | 2 | The 16-bit word of a four-byte action entry (the AI and preview form): the action id in bits 0..9 and the acting unit slot in bits 10..15. |
 | [ActionResult](../structs/ActionResult.md) | 48 | The result of one action on one target, filled by the formula handler and read by the result applier, the preview and the messages. |
 | [AiCommandEntry](../structs/AiCommandEntry.md) | 4 | One candidate action of the AI's command table: the ability word (id \| unit slot << 10), the command (skillset) byte it comes from and a flag byte. |
+| [AiUnitProfile](../structs/AiUnitProfile.md) | 16 | One unit's AI profile in g_AiUnitProfiles (21 records, one per battle unit index), built by Ai_BuildUnitProfile: the standing order from the unit's battle entry and three counts over its candidate actions. |
 | [BannerWordRange](../structs/BannerWordRange.md) | 4 | One row of the BannerWordRanges table. |
 | [BattleMainWindow](../structs/BattleMainWindow.md) |  | The battle main window object (UIAddonFFTOBattleMain4): only the fields read so far. |
 | [BattleMenuRowScreenCode](../structs/BattleMenuRowScreenCode.md) | 1 | One row of the BattleMenuRowScreenCodes table. |
@@ -596,7 +598,7 @@ Functions: 428, Structures: 71, Globals: 50, Registries: 5, File formats: 1, Flo
 | [MapRendererBuildPath](../flows/MapRendererBuildPath.md) | How the Enhanced renderer builds the terrain of a battle map: from the map id to the requests for the mesh, the textures and the anim, and which data table rows steer each step. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and dr... |
 
-## Observed behaviours (81)
+## Observed behaviours (82)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -629,6 +631,7 @@ Functions: 428, Structures: 71, Globals: 50, Registries: 5, File formats: 1, Flo
 | [DeploymentRowsOfEachBattle](../behaviors/DeploymentRowsOfEachBattle.md) | engine (battle deployment) | Where a battle's deployment rows come from: a story battle's scenario setup records name one or two rows, a random battle's encounter row names one per arrival road; a row's own map byte is not always the battle's map... |
 | [DeploymentStateLayout](../behaviors/DeploymentStateLayout.md) | engine (battle deployment screen state) | The fields of the deployment screen's state object that hold the capacity, the placed party, the candidate list and the unit being placed. |
 | [EnhancedBattleMapFilesAreNamedByMapId](../behaviors/EnhancedBattleMapFilesAreNamedByMapId.md) | engine (enhanced renderer map load) | The enhanced renderer loads the battle map's mesh and animation by file name built from the map id (three digits at least), and reads one row of the data table 'Map' (registry table 60, keys 0..128) by the map id for ... |
+| [EntryUnitsCarryVictorySpoils](../behaviors/EntryUnitsCarryVictorySpoils.md) | engine (scripted battle entries) | Each unit of a scripted battle can carry one item and some gil that the party gets when the battle is won; the battle also pays gil for the levels of the units it placed on the enemy side. |
 | [EntryUnitsShareADistinctLookBudget](../behaviors/EntryUnitsShareADistinctLookBudget.md) | engine (scripted battle spawn) | While the 16 entry units of a battle are placed, two budgets drop units: at most 9 minus scene variable 57 distinct sprite numbers (the battle's unique-sprite limit of 9 when the variable is 0) and at most 16 minus sc... |
 | [EquipCategory35IsAWiredSwordKind](../behaviors/EquipCategory35IsAWiredSwordKind.md) | engine (items, battle formulas, menus) | Equipment category 35 has no stock item, but the code treats it as a kind of sword: it draws and sounds as a sword, counts as a sword for the sword flag, and the weapon formula gives it its own attack value, physical ... |
 | [EventUnitFaceOfAScenarioRecord](../behaviors/EventUnitFaceOfAScenarioRecord.md) | engine (turn panel portrait) | A scenario setup record can name one event unit and a portrait code: the turn panel shows that unit's small face with the code instead of the face of its look. |

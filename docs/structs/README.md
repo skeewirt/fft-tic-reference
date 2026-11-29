@@ -2,7 +2,7 @@
 
 Runtime records: objects and blocks the game keeps in memory, field by field, with who writes and who reads each field.
 
-542 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
+543 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
 
 | Name | Size (bytes) | Area | Summary |
 |---|---|---|---|
@@ -20,6 +20,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [ActionEntryWord](ActionEntryWord.md) | 2 | [Battle](../areas/battle.md) | The 16-bit word of a four-byte action entry (the AI and preview form): the action id in bits 0..9 and the acting unit slot in bits 10..15. |
 | [ActionResult](ActionResult.md) | 48 | [Battle](../areas/battle.md) | The result of one action on one target, filled by the formula handler and read by the result applier, the preview and the messages. |
 | [AiCommandEntry](AiCommandEntry.md) | 4 | [Battle](../areas/battle.md) | One candidate action of the AI's command table: the ability word (id \| unit slot << 10), the command (skillset) byte it comes from and a flag byte. |
+| [AiUnitProfile](AiUnitProfile.md) | 16 | [Battle](../areas/battle.md) | One unit's AI profile in g_AiUnitProfiles (21 records, one per battle unit index), built by Ai_BuildUnitProfile: the standing order from the unit's battle entry and three counts over its candidate actions. |
 | [AtlasShelf](AtlasShelf.md) | 16 | [Graphics](../areas/graphics.md) | The state of one layer atlas allocator (a shelf / row packer): the cursor in the current row, the start of the row, the height of the row and the page. |
 | [AvailabilityFlag](AvailabilityFlag.md) | 1 | [UI framework](../areas/ui-framework.md) | One row of the GridAvailableTemplate table. |
 | [BannerWordRange](BannerWordRange.md) | 4 | [Battle](../areas/battle.md) | One row of the BannerWordRanges table. |

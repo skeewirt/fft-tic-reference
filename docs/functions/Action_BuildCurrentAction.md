@@ -3,7 +3,7 @@
 - **Address:** `0x140320504`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void Action_BuildCurrentAction(const void *entry)`
-- **Callers:** sub_1403167E4, Ai_SurveyTargets (two sites), sub_14038BC00 (two sites), sub_14038C8F8, sub_14038D1EC, sub_14038D65C
+- **Callers:** Ai_BuildUnitProfile, Ai_SurveyTargets (two sites), sub_14038BC00 (two sites), sub_14038C8F8, sub_14038D1EC, sub_14038D65C
 - **Callees:** Item_GetRecord, `sub_1402B8C74` (Item_GetWeaponRecord), `sub_1402B8E04` (Item_GetChemistRecord), AbilityAction_GetRecord
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -52,7 +52,7 @@ commands resolves the item id and the ability that represents it.
 ## Referenced by
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md)
-- Called by: [Ai_SurveyTargets](Ai_SurveyTargets.md), [sub_1403167E4](sub_1403167E4.md), [sub_14038BC00](sub_14038BC00.md), [sub_14038C8F8](sub_14038C8F8.md), [sub_14038D1EC](sub_14038D1EC.md), [sub_14038D65C](sub_14038D65C.md)
+- Called by: [Ai_BuildUnitProfile](Ai_BuildUnitProfile.md), [Ai_SurveyTargets](Ai_SurveyTargets.md), [sub_14038BC00](sub_14038BC00.md), [sub_14038C8F8](sub_14038C8F8.md), [sub_14038D1EC](sub_14038D1EC.md), [sub_14038D65C](sub_14038D65C.md)
 - Observed behaviours: [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md), [BattleItemsAreUsedThroughItemAbilities](../behaviors/BattleItemsAreUsedThroughItemAbilities.md), [ItemCommandRelation](../behaviors/ItemCommandRelation.md), [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md)
 - Reads tables: [AbilityAux](../tables/AbilityAux.md), [AbilityKind3_JumpReach](../tables/AbilityKind3_JumpReach.md), [AbilityKind4_Charge](../tables/AbilityKind4_Charge.md), [InflictRecords](../tables/InflictRecords.md)
 

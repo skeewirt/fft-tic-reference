@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2579 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2580 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -23,6 +23,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [ActiveUnit_OverheadMark](ActiveUnit_OverheadMark.md) | `0x140265284` | [Battle](../areas/battle.md) | Places the overhead mark of the active unit. |
 | [AdditionalKerning_Lookup](AdditionalKerning_Lookup.md) | `0x1403BA2D4` | [UI framework](../areas/ui-framework.md) | Looks up the (left, right) glyph pair in the .ker table's std::map and returns its extra (x, y) kerning (0 when missing); builds the map first when it is dirty. |
 | [Ai_ActionWorthOnUnit](Ai_ActionWorthOnUnit.md) | `0x14038B34C` | [Battle](../areas/battle.md) | Tells the AI whether the action in g_AiCurrentAction is worth trying on unit `slot`: 0 no, 1 yes, 2 yes (a stronger case). |
+| [Ai_BuildUnitProfile](Ai_BuildUnitProfile.md) | `0x1403167E4` | [Battle](../areas/battle.md) | Builds one unit's AI profile (16 bytes in g_AiUnitProfiles): its standing order from the battle entry and three counts over its candidate actions. |
 | [Ai_StatusLastsTurns](Ai_StatusLastsTurns.md) | `0x14038BAB4` | [Battle](../areas/battle.md) | Tells the battle AI whether a unit has a status and will still have it after the given number of its turns. |
 | [Ai_SurveyTargets](Ai_SurveyTargets.md) | `0x14031FD40` | [Battle](../areas/battle.md) | Before planning, goes over every unit and every action in the acting unit's action list and notes what those actions could do to each unit (hurt it, help it), then marks which of its own actions are worth planning with. |
 | [Ai_UnitTurnStep](Ai_UnitTurnStep.md) | `0x14031F130` | [Battle](../areas/battle.md) | Runs one step of an AI-controlled unit's decision (several frames per turn) and, when it is done, writes the chosen move and action. |
@@ -156,6 +157,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleRange_MarkWeaponReach](BattleRange_MarkWeaponReach.md) | `0x14027EFC0` | [Battle](../areas/battle.md) | Marks in the range-mark array the tiles one unit's weapon reaches from its tile: picks the weapon, seeds the unit's tile and runs one of three shape routines chosen by the weapon's flag byte. |
 | [BattleRange_SpreadDiamond](BattleRange_SpreadDiamond.md) | `0x14027EBF8` | [Battle](../areas/battle.md) | Spreads the seeded marks outward one tile per pass for range passes, so every tile within Manhattan distance range of a seed gets a non-zero mark byte 0; heights are not looked at. |
 | [BattleResult_RaiseActionExp](BattleResult_RaiseActionExp.md) | `0x14030C110` | [Battle](../areas/battle.md) | Sets the EXP the acting unit earns for the action in play, from one target: the level difference plus a base, kept only when it is larger than what an earlier target gave. |
+| [BattleSpoils_Award](BattleSpoils_Award.md) | `0x1402C9F78` | [Items and shops](../areas/items.md) | Gives the party the spoils of a won battle: the units' gil and items, through an award list the victory page shows. |
+| [BattleSpoils_Collect](BattleSpoils_Collect.md) | `0x1402726CC` | [Battle](../areas/battle.md) | Adds up what the units of a battle give when it is won: the item list and the gil of each unit, and the level gil of the battle. |
 | [BattleTask_ActorForecastPanel](BattleTask_ActorForecastPanel.md) | `0x140229DD4` | [Battle](../areas/battle.md) | Scene task entry for the battle status panel's acting-unit variant B: refreshes the shared status work area, runs the acting unit's pending secondary action, pre-seeds the panel's projected HP/MP and tail-calls Battle... |
 | [BattleTask_Slot13Entry](BattleTask_Slot13Entry.md) | `0x140229D24` | [Battle](../areas/battle.md) | One battle scene task, started as slot 13 by the battle program records 2, 3 and 6: refreshes scene state, seeds the panel counters and hands the slot to the mode-0 (actor-side) variant of the alternate battle unit st... |
 | [BattleTask_TargetForecastPanel](BattleTask_TargetForecastPanel.md) | `0x14022A024` | [Battle](../areas/battle.md) | Scene task entry for the battle status panel's target variant B: waits for the acting-unit panel task, refreshes the target's layout, projects the target's HP/MP from the pending result and tail-calls Battle_UnitStatu... |
@@ -2007,7 +2010,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_1402C72B8](sub_1402C72B8.md) | `0x1402C72B8` | [Event system](../areas/event-system.md) | One of the scene-task bodies event opcode 0x78 starts (mode 6): a unit-display scene that also drives the desertion marker, built on the same balloon and unit-marker task skeleton as mode 5. |
 | [sub_1402C8010](sub_1402C8010.md) | `0x1402C8010` | [Items and shops](../areas/items.md) | Sells the equipment a unit owns beyond the 99-per-item cap, the equip-side twin of the inventory overflow pass. |
 | [sub_1402C80D8](sub_1402C80D8.md) | `0x1402C80D8` | [Items and shops](../areas/items.md) | Counts the copies of an item a unit has equipped, used by the equip screens to show whether another copy is available. |
-| [sub_1402C9F78](sub_1402C9F78.md) | `0x1402C9F78` | [Items and shops](../areas/items.md) | Takes a snapshot of the inventory counts that the battle code reads while the item menu is open. |
 | [sub_1402CCEE0](sub_1402CCEE0.md) | `0x1402CCEE0` | [Errands](../areas/errands.md) | Checks the errand state on a world tick: it reads the active errand slots and their delay bytes, ages the eggs, and posts the result message when an errand is due. |
 | [sub_1402CD168](sub_1402CD168.md) | `0x1402CD168` | [UI framework](../areas/ui-framework.md) | Posts a parameterised UI message from a kind and a value, after checking both against the small pair table the message system accepts. |
 | [sub_1402CEEE8](sub_1402CEEE8.md) | `0x1402CEEE8` | [Save data](../areas/save-data.md) | The checkpoint writer: it builds a fresh work copy of the party, stores it in the checkpoint copy, and then overwrites the checkpoint copy's unit area and many other fields with the live state, so the checkpoint holds... |
@@ -2085,7 +2087,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_140311CB0](sub_140311CB0.md) | `0x140311CB0` | [UI framework](../areas/ui-framework.md) | Builds one icon-bearing UI element: it sets the classic item tile from the id, then positions and scales the element. |
 | [sub_140315B10](sub_140315B10.md) | `0x140315B10` | [UI framework](../areas/ui-framework.md) | Builds the elements of an item or effect panel: for ordinary items it sets the classic icon, and for one special category it allocates and fills a block of effect entries. |
 | [sub_1403166C0](sub_1403166C0.md) | `0x1403166C0` | [Battle](../areas/battle.md) | Resets the shared text-cell buffer and rebuilds the action-name row of every unit in the preview table. |
-| [sub_1403167E4](sub_1403167E4.md) | `0x1403167E4` | [Battle](../areas/battle.md) | Rebuilds one unit's action row in the shared text buffer: it collects the unit's candidate actions and writes their packed words. |
 | [sub_140316B04](sub_140316B04.md) | `0x140316B04` | [Battle](../areas/battle.md) | Seeds a unit's candidate action slots for its current command before the action row is written. |
 | [sub_140316C90](sub_140316C90.md) | `0x140316C90` | [Unit data](../areas/unit-data.md) | A thin weapon-record lookup for a unit: it filters the empty and out-of-range ids and returns the weapon sub-record. |
 | [sub_140316D24](sub_140316D24.md) | `0x140316D24` | [Battle](../areas/battle.md) | Adds a unit's candidate action slots for command a2 (one entry per usable ability, or a fixed set for Throw / Items / Jump) to the AI slot table at word_141872598. |

@@ -18,7 +18,7 @@ Inventory counts plus every item worn by a used roster entry, built by sub_14039
 ## Referenced by
 
 - Read by: [sub_14039684C](../functions/sub_14039684C.md), [sub_140396FEC](../functions/sub_140396FEC.md)
-- Written by: [sub_1402C9F78](../functions/sub_1402C9F78.md), [sub_140396174](../functions/sub_140396174.md)
+- Written by: [sub_140396174](../functions/sub_140396174.md)
 
 ## Open questions
 

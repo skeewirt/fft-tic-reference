@@ -13,6 +13,7 @@ byte[21], one per battle unit record: the AI's running number of the unit (0, 1,
 ## Referenced by
 
 - Observed behaviours: [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md)
+- Read by: [Ai_BuildUnitProfile](../functions/Ai_BuildUnitProfile.md)
 
 ## Open questions
 

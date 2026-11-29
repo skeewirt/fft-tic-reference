@@ -22,7 +22,13 @@ One 40-byte entry of a scripted battle's entry block: the description of one uni
 | <a id="birth_day"></a>`0x5` | birth_day | `uint8` | V | Birthday day; out of range = random day. |
 | <a id="brave"></a>`0x6` | brave | `uint8` | V | Brave; above 100 = 45 + random 0..29. |
 | <a id="faith"></a>`0x7` | faith | `uint8` | V | Faith; above 100 = 45 + random 0..29. |
+| <a id="leveled_job"></a>`0x8` | leveled_job | `uint8` | V | Generic job index (0..19) whose level byte 9 sets; 20 or above sets none; ignored when flags bit 5 is set (UnitWork_InitFromSpawnRecord). |
+| <a id="leveled_job_level"></a>`0x9` | leveled_job_level | `uint8` | V | Low nibble: the level given to that job; then every level nibble is OR-ed with the JobNeedLevel row of that job and raised to at least 1 (UnitWork_InitFromSpawnRecord). |
 | <a id="job"></a>`0xA` | job | `uint8` | V | Job id (one byte); copied to work +3 by UnitWork_InitFromSpawnRecord; job 0x97 forces zodiac 0xC. |
+| <a id="secondary_skillset"></a>`0xB` | secondary_skillset | `uint8` | V | Secondary skillset, copied to work +19; 0xFE = the skillset of a random unlocked job (Unit_PickUnlockedJobAtRandom), none when that equals the primary (UnitWork_InitFromSpawnRecord). |
+| <a id="reaction"></a>`0xC` | reaction | `uint16` | V | Equipped reaction ability: Unit_InitAbilitiesFromJob passes it to Unit_BuildRsmAbilityList (work +20) and, when below 0x1FE, puts it in the starting ability list. |
+| <a id="support"></a>`0xE` | support | `uint16` | V | Equipped support ability, the same way (work +22). |
+| <a id="movement"></a>`0x10` | movement | `uint16` | V | Equipped movement ability, the same way (work +24). |
 | <a id="head"></a>`0x12` | head | `uint8` | V | Starting head item id; 0xFF = empty, 0xFE = default pick (UnitWork_ApplyStartingEquipment). |
 | <a id="body"></a>`0x13` | body | `uint8` | V | Starting body item id; same markers. |
 | <a id="accessory"></a>`0x14` | accessory | `uint8` | V | Starting accessory item id; same markers. |
@@ -30,19 +36,35 @@ One 40-byte entry of a scripted battle's entry block: the description of one uni
 | <a id="second_hand"></a>`0x16` | second_hand | `uint8` | V | Starting item of the second hand; same markers. |
 | <a id="byte_23"></a>`0x17` | byte_23 | `uint8` | V | Copied to work +4 (Unit_ApplySpawnRecord); its meaning is not decoded. |
 | <a id="side_presence"></a>`0x18` | side_presence | `uint8` | V | Copied to work +5 and work +494: bits 0x30 = side, bits 0xC0 = presence at battle start (see Battle_PlaceEntryUnits). |
-| <a id="byte_28"></a>`0x1C` | byte_28 | `uint8` | V | Becomes work +40; above 99 = random 0..99. |
-| <a id="slot_override"></a>`0x20` | slot_override | `uint8` | V | Becomes work +401 when not 0xFF (else a running counter from 0xFE) (Battle_PlaceEntryUnits). |
-| <a id="tail"></a>`0x21` | tail | `uint8[7]` | V | Bytes +33..+39 are copied to work +407..+413 (Unit_ApplySpawnRecord). |
+| <a id="tile_x"></a>`0x19` | tile_x | `uint8` | V | Starting tile x, copied to work +79 (Battle_PlaceEntryUnits). |
+| <a id="tile_y"></a>`0x1A` | tile_y | `uint8` | V | Starting tile y, copied to work +80. |
+| <a id="layer_facing"></a>`0x1B` | layer_facing | `uint8` | V | Bit 7 = the tile's upper height layer, low bits = facing; merged into work +81 (Battle_PlaceEntryUnits). |
+| <a id="exp"></a>`0x1C` | exp | `uint8` | V | Starting EXP, work +40; above 99 = random 0..99 (Unit_ApplySpawnRecord). |
+| <a id="primary_skillset"></a>`0x1D` | primary_skillset | `uint8` | V | Primary skillset, work +18, when 1..254; else the job's own (UnitWork_InitFromSpawnRecord, Unit_InitAbilitiesFromJob). |
+| <a id="spoils_item"></a>`0x1E` | spoils_item | `uint8` | V | Item the party gets when the battle is won (work +404 as a word; 0 = none): see the behaviour EntryUnitsCarryVictorySpoils. |
+| <a id="spoils_gil"></a>`0x1F` | spoils_gil | `uint8` | V | Gil in hundreds paid when the battle is won (work +406). |
+| <a id="unit_id"></a>`0x20` | unit_id | `uint8` | V | The unit's id in the battle: work +401 when not 0xFF (else a running counter from 0xFE) (Battle_PlaceEntryUnits); byte +36 of another entry names a unit by it. |
+| <a id="ai_tile_x"></a>`0x21` | ai_tile_x | `uint8` | V | Work +407; copied to byte 0 of the unit's AI profile (Ai_BuildUnitProfile). I: a tile x (packed with +34 and bit 7 of +35 as x / y / layer, the way the unit's own tile is). |
+| <a id="ai_tile_y"></a>`0x22` | ai_tile_y | `uint8` | V | Work +408; byte 2 of the AI profile. I: the tile y. |
+| <a id="ai_order"></a>`0x23` | ai_order | `uint8` | V | Work +409; byte 4 of the AI profile, and its bit 7 is byte 1 (I: the tile's layer). Bit 0x08 = an order is set; with it, 0x40 = the target is the unit whose id (+32) equals byte +36 (the order is dropped when none is on the field) and 0x10 = that unit becomes work +493 and the unit's AI mode is 12 (target on the other side) or 14 (same side); bits 0x01 / 0x02 / 0x04 gate three AI action kinds (2, 8, 13) in sub_14038D1EC. |
+| <a id="ai_target_unit"></a>`0x24` | ai_target_unit | `uint8` | V | Work +410; byte 5 of the AI profile: a unit id (see +32), replaced by that unit's table index once found (Ai_BuildUnitProfile). |
+| <a id="ai_byte_37"></a>`0x25` | ai_byte_37 | `uint8` | V | Work +411; byte 6 of the AI profile (read by Ai_SurveyTargets; not decoded). |
+| <a id="ai_flags_38"></a>`0x26` | ai_flags_38 | `uint8` | V | Work +412; byte 7 of the AI profile: with order bit 0x08, bit 0x04 sets the AI mode 17; read by many AI functions (not decoded). |
+| <a id="ai_byte_39"></a>`0x27` | ai_byte_39 | `uint8` | V | Work +413; byte 8 of the AI profile (read by many AI functions; not decoded). |
 
 ## Behavior
 
 - V: OverrideEntry_FillUnitEntry writes level, brave, faith, the guest-record bit, the five item bytes and the presence bits from the OverrideEntryData row (columns level, brave, faith, from_guest_record, head, body, accessory, right_hand, left_hand, presence).
-- V: the bytes +25..+27, +30 and +31 are read by Battle_PlaceEntryUnits into work +79..+81, +404 and +406; their meaning is not decoded.
+- V: Battle_PlaceEntryUnits reads the bytes +25..+27, +30 and +31 back after the build into work +79..+81, +404 (a word) and +406; Unit_ApplySpawnRecord copies +33..+39 into work +407..+413, which Ai_BuildUnitProfile copies into the AI profile.
+
+## Referenced by
+
+- Observed behaviours: [EntryUnitsCarryVictorySpoils](../behaviors/EntryUnitsCarryVictorySpoils.md)
 
 ## Notes
 
-Detail and evidence: the function sheets Unit_ApplySpawnRecord, OverrideEntry_FillUnitEntry and Battle_PlaceEntryUnits.
+Detail and evidence: the function sheets Unit_ApplySpawnRecord, UnitWork_InitFromSpawnRecord, Unit_InitAbilitiesFromJob, OverrideEntry_FillUnitEntry, Battle_PlaceEntryUnits, BattleSpoils_Collect and Ai_BuildUnitProfile.
 
 ## Open questions
 
-? the bytes +8, +9, +11..+17 other than those listed, +25..+27, +29..+31 as a whole.
+? the meaning of +23 (work +4); ? the AI profile bytes 6..8 (+37..+39) and the AI modes 12, 14 and 17; ? where the loaded entry data comes from (g_BattleEntrySource +8).

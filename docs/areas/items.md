@@ -8,6 +8,7 @@ Functions: 106, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 
 | Name | Address | Purpose |
 |---|---|---|
+| [BattleSpoils_Award](../functions/BattleSpoils_Award.md) | `0x1402C9F78` | Gives the party the spoils of a won battle: the units' gil and items, through an award list the victory page shows. |
 | [EquipDetail_BuildCategoryLines](../functions/EquipDetail_BuildCategoryLines.md) | `0x1400F94DC` | Builds the text of the equipment detail category lines (UIStatusEffectCategory, nxd 56) for the equipment attribute record in the third argument. |
 | [Inventory_AddCount](../functions/Inventory_AddCount.md) | `0x1402847F8` | Adds a signed delta to the owned count of one item id and returns the new count, or zero when the id is outside the accepted range. |
 | [Inventory_AddWithOverflow](../functions/Inventory_AddWithOverflow.md) | `0x140101058` | Adds to an item's owned count with the game's 99 cap, sells the excess for gil, and appends a four-field record of the transaction to a caller-supplied vector. |
@@ -81,7 +82,6 @@ Functions: 106, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [sub_1402C60E4](../functions/sub_1402C60E4.md) | `0x1402C60E4` | Reconciles a unit's equipment words with the inventory: every equipped item is counted, duplicates beyond the cap are sold, and the unit's slots are cleared afterwards. |
 | [sub_1402C8010](../functions/sub_1402C8010.md) | `0x1402C8010` | Sells the equipment a unit owns beyond the 99-per-item cap, the equip-side twin of the inventory overflow pass. |
 | [sub_1402C80D8](../functions/sub_1402C80D8.md) | `0x1402C80D8` | Counts the copies of an item a unit has equipped, used by the equip screens to show whether another copy is available. |
-| [sub_1402C9F78](../functions/sub_1402C9F78.md) | `0x1402C9F78` | Takes a snapshot of the inventory counts that the battle code reads while the item menu is open. |
 | [sub_1402EEC2C](../functions/sub_1402EEC2C.md) | `0x1402EEC2C` | Sums the prices of the five items a party unit has equipped and adds a fixed base amount. |
 | [sub_14030CF38](../functions/sub_14030CF38.md) | `0x14030CF38` | Adds an item's sale value to the gil total: a quarter of the item price, added to scene variable 44 and clamped. |
 | [sub_14031EF70](../functions/sub_14031EF70.md) | `0x14031EF70` | Initialises the item order state at the start of a game: it terminates the five saved item order lists, clears the whole equipment order block, terminates its five lists, and re-creates the sort-field lists the menu s... |

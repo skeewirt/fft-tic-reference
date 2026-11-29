@@ -117,6 +117,15 @@
       },
       "doc": "docs/globals/g_AiUnitNumber.md"
     },
+    "g_AiUnitProfiles": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x1872ed8"
+        }
+      },
+      "doc": "docs/globals/g_AiUnitProfiles.md"
+    },
     "g_AiUnitTraits": {
       "area": "",
       "builds": {

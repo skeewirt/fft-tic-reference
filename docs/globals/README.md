@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-229 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+230 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -19,6 +19,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_AiLookAheadSave20](g_AiLookAheadSave20.md) | `0x141872374` | `battle ai` | 20 bytes per AI number (room for 16, next data at 0x1418724B4): unit bytes saved by sub_14038AED4 and put back by sub_14038B104 around the AI's look-ahead in Battle_AITurnRun (16 bytes + a dword). |
 | [g_AiLookAheadSave8](g_AiLookAheadSave8.md) | `0x1418724F8` | `battle ai` | 8 bytes per AI number (room for 16, next data at 0x141872578): the short save of sub_14038AED4 / sub_14038B104 (their mode 1). |
 | [g_AiUnitNumber](g_AiUnitNumber.md) | `0x141873038` | `battle ai` | byte[21], one per battle unit record: the AI's running number of the unit (0, 1, 2... over the records whose +0x01 is not 0xFF; 0xFF = not present), written by sub_1403166C0; the index of the AI's per-number tables (g... |
+| [g_AiUnitProfiles](g_AiUnitProfiles.md) | `0x141872ED8` | `battle` | 21 x 16 bytes, one per battle unit index: the AI profile Ai_BuildUnitProfile builds (+0..+2 a tile from the battle entry, +4..+8 the entry's order bytes, +9 / +10 highest and lowest of an action byte, +11..+13 three c... |
 | [g_AiUnitTraits](g_AiUnitTraits.md) | `0x141872E20` | `battle ai` | 8 bytes per AI number (room for 16; the AI unit pointer follows at 0x141872EA0): flags built by sub_140316B04 from the unit's two equipped items (+4 the item id read by sub_140316D24); read by Action_BuildCurrentAction. |
 | [g_Application](g_Application.md) | `0x140C6AD30` | `object *` | Application object passed to App_RunFrame, Game_Main and the application vfuncs. |
 | [g_BattleActingUnit](g_BattleActingUnit.md) | `0x14186AF68` | `ptr` | Pointer to the unit record the current battle action is worked out on: the TARGET of the action (the unit hit), although the name says acting; its byte at +0x97 carries the reaction flags and its byte at +0x61 the ite... |
