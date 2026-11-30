@@ -2,9 +2,9 @@
 
 NXD table accessors, the table registry and other game-data lookups.
 
-Functions: 60, Structures: 112, Globals: 2, Registries: 3, File formats: 5, Flows: 3, Observed behaviours: 14, Tables: 116.
+Functions: 59, Structures: 112, Globals: 2, Registries: 3, File formats: 5, Flows: 3, Observed behaviours: 14, Tables: 116.
 
-## Functions (60)
+## Functions (59)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -58,7 +58,6 @@ Functions: 60, Structures: 112, Globals: 2, Registries: 3, File formats: 5, Flow
 | [sub_140243A60](../functions/sub_140243A60.md) | `0x140243A60` | The scene text formatter: it composes a text node from a format string and the shared argument vector. |
 | [sub_1402EC9D0](../functions/sub_1402EC9D0.md) | `0x1402EC9D0` | The menu-side text-id command thunk. |
 | [sub_140332B48](../functions/sub_140332B48.md) | `0x140332B48` | Returns the string pool that belongs to a text kind; the kind selects a pool, which is prepared and then returned by pointer. |
-| [TextKind25_LoadPool](../functions/TextKind25_LoadPool.md) | `0x140284098` | Loads the text pool that serves text kind 25 (base 0xC800): it sizes the buffer from the current pool count, allocates it, and reads one of five sectors into it. |
 | [TextTag_CountedNounArticle](../functions/TextTag_CountedNounArticle.md) | `0x1400F3F94` | Counted-noun text tag builder that first adds an article or form string from a per-language table. |
 | [TextTag_CountedNounForms](../functions/TextTag_CountedNounForms.md) | `0x1400F4200` | Counted-noun text tag builder that adds a form string chosen by two record bytes. |
 | [TextTag_CountedNounIndexed](../functions/TextTag_CountedNounIndexed.md) | `0x1400F4558` | Counted-noun text tag builder that indexes a per-language form table with three record bytes. |

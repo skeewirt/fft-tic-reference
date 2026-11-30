@@ -1173,6 +1173,23 @@
       },
       "doc": "docs/functions/BattleControl_FrameUpdate.md"
     },
+    "BattleEntry_LoadFile": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:f0c0e21a8f248e3fdc0c806fe09ce7cd1b982dc7074a11f247a6760147773533",
+            "insn_count": 48,
+            "mnemonics": "sha256:da718e93b5edeb9aee10f1c8bcd4c51443a0f43ae3ff64f1b84b67f397ca1265",
+            "size": 210
+          },
+          "rva": "0x284098",
+          "size": 210
+        }
+      },
+      "doc": "docs/functions/BattleEntry_LoadFile.md"
+    },
     "BattleFormation_DrawUnits": {
       "area": "graphics",
       "builds": {
@@ -29341,23 +29358,6 @@
         }
       },
       "doc": "docs/functions/TexHeader_ValidateCopy.md"
-    },
-    "TextKind25_LoadPool": {
-      "area": "data",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 2,
-            "calls": "sha256:f0c0e21a8f248e3fdc0c806fe09ce7cd1b982dc7074a11f247a6760147773533",
-            "insn_count": 48,
-            "mnemonics": "sha256:da718e93b5edeb9aee10f1c8bcd4c51443a0f43ae3ff64f1b84b67f397ca1265",
-            "size": 210
-          },
-          "rva": "0x284098",
-          "size": 210
-        }
-      },
-      "doc": "docs/functions/TextKind25_LoadPool.md"
     },
     "TextTag_CountedNounArticle": {
       "area": "data",

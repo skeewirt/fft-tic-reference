@@ -29,7 +29,7 @@ The 16 spawn entries (40 bytes each, 640 bytes) of the current battle inside the
 
 ## Notes
 
-I: the entry data is the battle placement data (ENTD in the original game) loaded behind g_BattleEntrySource +8; its file and loader were not traced.
+The entry data behind g_BattleEntrySource +8 is loaded by BattleEntry_LoadFile from one of five files of the game data pack (behaviour BattleEntryDataIsFiveFilesByKey); the entry layout is the struct BattleSpawnEntry.
 
 ## Open questions
 

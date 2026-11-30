@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 429, Structures: 72, Globals: 50, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 82, Tables: 89.
+Functions: 430, Structures: 72, Globals: 50, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 82, Tables: 89.
 
-## Functions (429)
+## Functions (430)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -88,6 +88,7 @@ Functions: 429, Structures: 72, Globals: 50, Registries: 5, File formats: 1, Flo
 | [BattleCommand_CommitCursor](../functions/BattleCommand_CommitCursor.md) | `0x1402EB874` | Closes a battle command list: normalises its entries and stores the cursor row. |
 | [BattleCommand_StoreCursorRow](../functions/BattleCommand_StoreCursorRow.md) | `0x1402EB828` | Remembers the cursor row of the current battle command menu for the acting unit. |
 | [BattleControl_FrameUpdate](../functions/BattleControl_FrameUpdate.md) | `0x1401EA110` | Per-frame update of the battle control object; its first part sets the fast-forward level in battle straight from the held buttons. |
+| [BattleEntry_LoadFile](../functions/BattleEntry_LoadFile.md) | `0x140284098` | Loads the battle entry file that holds the current battle's unit entries: one of five files of the game data pack, chosen by the battle key. |
 | [BattleLabel_ShowReactionSignal](../functions/BattleLabel_ShowReactionSignal.md) | `0x14014BFFC` | Draws a plain text label (a BattleSignal title) over a unit, in the TextReaction node. |
 | [BattleLabel_ShowStatusSignal](../functions/BattleLabel_ShowStatusSignal.md) | `0x14014B87C` | Draws a styled status label over a unit: the BattleSignal row's title with the icon of the status that names the row. |
 | [BattleLoad_ClearPartyReserve](../functions/BattleLoad_ClearPartyReserve.md) | `0x14033D7E4` | Battle load step (state 1) that sets three script data pointers and writes scene variable 57 = 0. |

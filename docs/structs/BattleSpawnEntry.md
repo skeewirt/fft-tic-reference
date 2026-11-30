@@ -63,8 +63,8 @@ One 40-byte entry of a scripted battle's entry block: the description of one uni
 
 ## Notes
 
-Detail and evidence: the function sheets Unit_ApplySpawnRecord, UnitWork_InitFromSpawnRecord, Unit_InitAbilitiesFromJob, OverrideEntry_FillUnitEntry, Battle_PlaceEntryUnits, BattleSpoils_Collect and Ai_BuildUnitProfile.
+The entries come from the battle entry files (BattleEntry_LoadFile, behaviour BattleEntryDataIsFiveFilesByKey). Detail and evidence: the function sheets Unit_ApplySpawnRecord, UnitWork_InitFromSpawnRecord, Unit_InitAbilitiesFromJob, OverrideEntry_FillUnitEntry, Battle_PlaceEntryUnits, BattleSpoils_Collect and Ai_BuildUnitProfile.
 
 ## Open questions
 
-? the meaning of +23 (work +4); ? the AI profile bytes 6..8 (+37..+39) and the AI modes 12, 14 and 17; ? where the loaded entry data comes from (g_BattleEntrySource +8).
+? the meaning of +23 (work +4); ? the AI profile bytes 6..8 (+37..+39) and the AI modes 12, 14 and 17.
