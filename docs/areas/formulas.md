@@ -2,9 +2,9 @@
 
 The battle formula functions, dispatched by formula id.
 
-Functions: 153, Observed behaviours: 1.
+Functions: 154, Observed behaviours: 1.
 
-## Functions (153)
+## Functions (154)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -153,6 +153,7 @@ Functions: 153, Observed behaviours: 1.
 | [Formula_TargetStatusPhys](../functions/Formula_TargetStatusPhys.md) | `0x140305DF0` | The target's status modifiers against a physical hit. |
 | [Formula_ZeroResult](../functions/Formula_ZeroResult.md) | `0x140305504` | The stock no-effect result: nothing happens and the reason is 5 (nullified). |
 | [Formula_Zodiac](../functions/Formula_Zodiac.md) | `0x140305178` | The zodiac compatibility step on A: raises or lowers it by the pair of signs. |
+| [Knockback_PickLandingLayer](../functions/Knockback_PickLandingLayer.md) | `0x140304F44` | For a knockback: picks the height layer of the tile a target is pushed onto, and works out how far it falls. |
 | [Rng_Percent](../functions/Rng_Percent.md) | `0x140278E68` | Draws a battle random number and tells whether it reaches a threshold on a given scale. |
 | [sub_1400FA94C](../functions/sub_1400FA94C.md) | `0x1400FA94C` | Fills an effect description (out) from a usable item's or an action's added-effect record. |
 | [sub_1403055F0](../functions/sub_1403055F0.md) | `0x1403055F0` | Seeds the attack and defence bytes of the formula working area from the attacker's hands and accessory before a physical formula runs. |

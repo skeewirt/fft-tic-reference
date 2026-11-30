@@ -20706,6 +20706,23 @@
       },
       "doc": "docs/functions/KeyTrack_FindKey.md"
     },
+    "Knockback_PickLandingLayer": {
+      "area": "formulas",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:588f14d2b78f3d692c02408ed3f089901dd9f2011ac47665db832d4e07d8fbeb",
+            "insn_count": 48,
+            "mnemonics": "sha256:bc74368a749f44c629a94e68ac756ae87ab6fbe09a6edee3d8a6f4459539f70f",
+            "size": 489
+          },
+          "rva": "0x304f44",
+          "size": 489
+        }
+      },
+      "doc": "docs/functions/Knockback_PickLandingLayer.md"
+    },
     "Launcher_DrawControlsPage": {
       "area": "ui-framework",
       "builds": {
@@ -41173,23 +41190,6 @@
         }
       },
       "doc": "docs/functions/sub_14030476C.md"
-    },
-    "sub_140304F44": {
-      "area": "battle",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 1,
-            "calls": "sha256:588f14d2b78f3d692c02408ed3f089901dd9f2011ac47665db832d4e07d8fbeb",
-            "insn_count": 48,
-            "mnemonics": "sha256:bc74368a749f44c629a94e68ac756ae87ab6fbe09a6edee3d8a6f4459539f70f",
-            "size": 489
-          },
-          "rva": "0x304f44",
-          "size": 489
-        }
-      },
-      "doc": "docs/functions/sub_140304F44.md"
     },
     "sub_1403055F0": {
       "area": "formulas",

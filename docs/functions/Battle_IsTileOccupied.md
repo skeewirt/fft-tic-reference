@@ -3,7 +3,7 @@
 - **Address:** `0x140282A7C`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Battle_IsTileOccupied(int x, int y, int layer, int flags)`
-- **Callers:** sub_14027192C, sub_140271AC0, sub_140271D80, sub_140271EFC, sub_140280170, sub_1402804D8, sub_140281A64, sub_140304F44
+- **Callers:** sub_14027192C, sub_140271AC0, sub_140271D80, sub_140271EFC, sub_140280170, sub_1402804D8, sub_140281A64, Knockback_PickLandingLayer
 - **Callees:** Unit_HasStatusGroup
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -32,7 +32,7 @@ Tests a map tile for the targeting cursor: bounds, terrain passability, the unit
 
 ## Referenced by
 
-- Called by: [MoveFind_ProbeTile](MoveFind_ProbeTile.md), [sub_140271AC0](sub_140271AC0.md), [sub_140271EFC](sub_140271EFC.md)
+- Called by: [Knockback_PickLandingLayer](Knockback_PickLandingLayer.md), [MoveFind_ProbeTile](MoveFind_ProbeTile.md), [sub_140271AC0](sub_140271AC0.md), [sub_140271EFC](sub_140271EFC.md)
 
 ## Notes
 
