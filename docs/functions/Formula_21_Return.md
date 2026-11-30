@@ -23,7 +23,7 @@ Return: a magic hit check that resets the target's CT.
 
 ```text
 Hit check: (MA + X) × [×4/3 MagicAttackUp] × [×2/3 Shell]
- × [×3/2 Sleep] × Zodiac(50-150%) × Faith(caster×target/10000)
+ × [×3/2 Chicken or Toad] × Zodiac(50-150%) × Faith(caster×target/10000)
  (no element boost)
 On success: apply status effect (CT reset)
 ```

@@ -23,7 +23,7 @@ MA x Y physical: the full magic chain applied to a physical-style attack.
 
 ```text
 Damage = MA × Y × [×5/4 element] × [×4/3 caster boost]
- × [×2/3 Shell] × [×3/2 Sleep] × Zodiac(50-150%)
+ × [×2/3 Shell] × [×3/2 Chicken or Toad] × Zodiac(50-150%)
  × [weather] × [element absorb/weak]
 capped at 32767, then counter + status check
 (MULTIPLICATIVE, uses MA not PA)

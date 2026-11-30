@@ -23,7 +23,7 @@ Gravity damage: a percentage of the target's maximum HP, gated by a magic hit ch
 
 ```text
 Damage = (Y × target_MaxHP + 99) / 100
-Hit check: (MA + X) × [×4/3 MagicAttackUp] × [×2/3 Shell] × [×3/2 Sleep]
+Hit check: (MA + X) × [×4/3 MagicAttackUp] × [×2/3 Shell] × [×3/2 Chicken or Toad]
  × Zodiac(50-150%) × Faith(caster×target/10000)
  must pass for damage to apply
 ```

@@ -25,7 +25,7 @@ Draw Out damage: MA x Y through the magic chain, with weather and element checks
 ```text
 MA = caster MA, Y = ability_Y
 Damage = MA × Y × [×5/4 element] × [×4/3 caster boost]
- × [×2/3 Shell] × [×3/2 Sleep] × Zodiac(50-150%)
+ × [×2/3 Shell] × [×3/2 Chicken or Toad] × Zodiac(50-150%)
  × [weather] × [element absorb/weak]
 ```
 

@@ -26,7 +26,7 @@ Geomancy: MA and an averaged Y through the magic chain, with a terrain element.
 PA = MA
 Y = (ability_Y + caster PA) / 2
 Damage = MA × Y through the magic chain
- (element, caster boost, Shell, Sleep, Zodiac, weather, element)
+ (element, caster boost, Shell, Chicken / Toad, Zodiac, weather, element)
 ```
 
 ## Notes

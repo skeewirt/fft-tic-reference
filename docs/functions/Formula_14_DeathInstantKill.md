@@ -24,7 +24,7 @@ Instant death: a magic hit check followed by percentage-of-max-HP damage, with u
 ```text
 Hit = (MA_modified + X_with_zodiac)
  where MA = MA × [×5/4 element] × [×4/3 MagicAttackUp]
- + [×2/3 Shell] × [×3/2 Sleep] (if not Undead bypass)
+ + [×2/3 Shell] × [×3/2 Chicken or Toad] (if not Undead bypass)
  × Zodiac × Faith(caster×target/10000)
 On hit: Damage = (Y × MaxHP + 99) / 100
 Undead → heals instead | Immune → miss | Reflect → bounced

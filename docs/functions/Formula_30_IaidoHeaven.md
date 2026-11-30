@@ -25,7 +25,7 @@ Iaido Heaven: PA is replaced by MA and Y is averaged with MA, then the magic cha
 ```text
 PA = MA, Y = (MA + ability_Y) / 2
 Damage = PA × Y × [×5/4 element] × [×4/3 caster boost]
- × [×2/3 Shell] × [×3/2 Sleep] × Zodiac(50-150%)
+ × [×2/3 Shell] × [×3/2 Chicken or Toad] × Zodiac(50-150%)
  × [weather] × [element absorb/weak]
 capped at 32767, then counter + status check
 ```

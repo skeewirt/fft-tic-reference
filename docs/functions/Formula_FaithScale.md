@@ -16,7 +16,10 @@ Scales R+6 by the caster's and the target's faith: R+6 = R+6 * casterFaith * tar
 
 - V: for the caster (+0x65) bit 0x80 (Faith) sets the faith byte g_FormulaBlock +5 to 100 and bit 0x40 (Atheist) sets it to 0; for the target the same two bits decide g_FormulaBlock +4; otherwise the bytes keep the values Battle_ResolveAction stored.
 - V: then R+6 = R+6 * (+5 byte) * (+4 byte) / 10000.
-- I: the stored bytes are the unit Faith values; the formulas that scale damage or a chance by faith call this block.
+- V: the stored bytes are the units' Faith (+0x2D): Battle_ResolveAction copies the caster's to g_FormulaBlock +5 and the target's to +4 before the formula runs; the formulas that scale damage or a chance by faith call this block (10 callers).
+- V: the bytes keep the values set here (100 or 0), so a later reader in the same action sees them as the faith in use; the test is the same either way.
+- V: R+6 * caster * target is computed in 32 bits from the signed word and divided by 10000 truncating toward zero (imul 0x68DB8BAD, sar 12, plus the sign bit); the word keeps the low 16 bits.
+- V (code scan 2026-11-29, every read of status byte +0x65): Faith and Atheist are tested only here, in Formula_20_GolemShield and in Formula_31_IaidoNether, each with its own copy of the test (sign of the byte for Faith, bit 0x40 for Atheist, Atheist last).
 
 ## Referenced by
 
@@ -24,7 +27,7 @@ Scales R+6 by the caster's and the target's faith: R+6 = R+6 * casterFaith * tar
 
 ## Notes
 
-152 bytes, read whole. Crosscheck: the bit 0x80 tests are sign tests of the status byte (bit 7), so no 0x80 immediate appears.
+152 bytes, read whole. Crosscheck: the bit 0x80 tests are sign tests of the status byte (bit 7), so no 0x80 immediate appears; +0x2D (the unit Faith) is read by Battle_ResolveAction, not here.
 
 ## Open questions
 

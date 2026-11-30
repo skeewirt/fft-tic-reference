@@ -23,7 +23,7 @@ Faith-based status: a magic hit check that applies a status effect and deals no 
 
 ```text
 Hit% = (MA + X) × [×5/4 element] × [×4/3 MagicAttackUp] × [×2/3 Shell]
- × [×3/2 Sleep/Charge] × Zodiac(50-150%)
+ × [×3/2 Chicken or Toad] × Zodiac(50-150%)
  × Faith(caster×target/10000)
  → inflicts status on success (no damage)
 ```

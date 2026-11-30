@@ -24,7 +24,7 @@ Magic damage: MA x Y with elemental, Shell, Zodiac and Faith modifiers. Used by 
 ```text
 Damage = MA × Y × [×5/4 element-boost equip]
  × [×4/3 caster magic boost] × [×2/3 target Shell]
- × [×3/2 target Sleep/Charging]
+ × [×3/2 target Chicken or Toad]
  × Zodiac(50-150%) × Faith(caster×target/10000)
 capped at 32767
 ```

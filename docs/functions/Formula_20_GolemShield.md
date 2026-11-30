@@ -18,6 +18,7 @@ Golem shield: a magic hit check that creates a damage-absorbing barrier.
 - V: Current-build decompilation confirms the chain and arithmetic shown above.
 - V: Current-build symbol size is 175 bytes.
 - V: Typical abilities: Golem.
+- V: the caster's Faith (+0x65 sign) sets g_FormulaBlock +5 to 100 and then Atheist (+0x65 bit 0x40) to 0, the test of Formula_FaithScale inlined; then R+6 = R+6 * that faith / 100 (signed, truncated toward zero). The target's faith plays no part.
 
 ## Calculation
 

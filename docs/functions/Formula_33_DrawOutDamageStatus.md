@@ -25,7 +25,7 @@ Draw Out damage plus status: MA x Y magic damage written to the MP-damage field.
 ```text
 MA = caster MA, Y = ability_Y
 MP damage = MA × Y × [×4/3 caster boost] × [×2/3 Shell]
- × [×3/2 Sleep] × Zodiac(50-150%)
+ × [×3/2 Chicken or Toad] × Zodiac(50-150%)
 ```
 
 ## Notes
