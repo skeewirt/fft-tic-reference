@@ -43,6 +43,7 @@ commands resolves the item id and the ability that represents it.
 - V: a raw id above 1023 cannot reach the function through the packed word, because only ten bits are ever read.
 - I: this builds the AI and preview "current action", not the player's request, because every caller found is an AI
   or command-preview function.
+- V: its estimate of the time until a unit's turn counts from 100 - CT (unit +0x41) divided by the CT gain (+0x40): r8d = 64h at 0x140320665 (then a signed halving) and at 0x140320688 (the other unit path).
 
 ## State touched
 

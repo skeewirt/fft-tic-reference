@@ -28,12 +28,15 @@ It returns an action code `slot | 0x100/0x200/0x300/0x400` (or `0xFF00` on the l
   `+0x2E = 1`, `+0x1BA = 0`, sets phase 10 and `dword_1407B0708 = slot`, returns `slot | 0x100`.
   V (live 2026-11-29): a CT of 142 became 42 at the pick (the write at `0x14030F40E`).
   A unit with `+0x61 & 4` is skipped with CT forced to 99.
-- V: phase 9 (`0x14030F4C8`) is the first turn: highest CT without the 100 threshold (initial CT is 1..99 from
+- V: phase 9 (`0x14030F4C8`): highest CT above the bound in ebx (254, see below; an earlier reading said 'without the 100 threshold') (initial CT is 1..99 from
   `Unit_ApplySpawnRecord`), then the same turn-start writes and `slot | 0x100`.
 - V: phase 3 returns `slot | 0x200` when a unit's `+0x18D` pending-action timer is 0; phase 6 returns `slot | 0x300`
   for units in the finished table; phase 10 returns `slot | 0x100` while the active unit is not done and finishes it
   when `BTurn_IsUnitDone` is true (`0x14030F776`-`0x14030F7A9`).
 - V: the internal loop guard returns `0xFF00` after 1200 steps (compare at `0x14030F7D0`, limit 0x4B0).
+- V: the threshold 99 is an instruction operand loaded three times (r8d = 63h at 0x14030F120 and at the loop re-entry 0x14030F7D9, which phase 1 copies into bp, and at 0x14030F3D8 for the CT a unit with +0x61 & 4 is parked at); the CT the chosen unit keeps is computed at 0x14030F3F6..0x14030F406 (bp x 51EB851Fh, high half >> 5, x 100, subtracted: bp % 100).
+- V: phase 9's pick starts from si = bx, and ebx = 0FEh (the tick cap, set at 0x14030F136) on every pass, so that pick takes only a unit whose CT is above 254.
+- V (seen live 2026-11-30, a random battle with the three 63h operands and the % 100 changed to a threshold of 50): enemies resumed at CT 85 took turns at once and kept 35; a unit that waited (CT 2 + 40) was picked again two ticks later at 54 and kept 4.
 - I: phases 13-19 are the clean-up of the action (status application, removal, charge resolution); see C4.
 - V: phase 4 (the countdown loop with the tests at 0x14030F273 / 0x14030F27D): for every unit present and not Jumping it decrements the countdown bytes +0x66.. of the statuses 24..38 whose bit is in the applied set and not in innate a (tests at 0x14030F273 / 0x14030F27D on their byte 3, +0x1F2 and +0x5A), queues the removal at 0, and runs Status_FilterPendingSets(0).
 - V: phase 19 (0x14030F595): the unit whose turn ended (g_BattleActiveUnit), unless absent, Crystal, KO, Jumping (+0x61 & 0x64), Stone or Chest (+0x62 & 0x81): Battle_ResultReset, then Poison (+0x64 bit 0x80) writes HP damage = max HP >> 3 at block +6 and 0x80 at block +39, else Regen (bit 0x40) writes the heal max HP >> 3 at +8 and 0x40; a non-zero +39 returns `slot | 0x300` (the result is applied), else on to the next phase. Phase 19 sets g_BattleTurnPhase to 15 first; phases 15 (BTurn_QueueTerrainPoison) and 17 (BTurn_QueueInvisibilityEnd) jump to the same `jz` with their own result.
