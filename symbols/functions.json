@@ -24276,6 +24276,23 @@
       },
       "doc": "docs/functions/Party_EggUpkeep.md"
     },
+    "Party_GainGil": {
+      "area": "items",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:bb5e4fb9f7aae0b04a25483a69112aab6f10c06c16dfa250143d68db386fa40a",
+            "insn_count": 39,
+            "mnemonics": "sha256:c5455a5e4e31e34cec433190d04881ae1cf17437479112a4dfaeea474576a735",
+            "size": 127
+          },
+          "rva": "0x30cf38",
+          "size": 127
+        }
+      },
+      "doc": "docs/functions/Party_GainGil.md"
+    },
     "Party_GetSlotState": {
       "area": "unit-data",
       "builds": {
@@ -41479,23 +41496,6 @@
         }
       },
       "doc": "docs/functions/sub_14030CD08.md"
-    },
-    "sub_14030CF38": {
-      "area": "items",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 3,
-            "calls": "sha256:bb5e4fb9f7aae0b04a25483a69112aab6f10c06c16dfa250143d68db386fa40a",
-            "insn_count": 39,
-            "mnemonics": "sha256:c5455a5e4e31e34cec433190d04881ae1cf17437479112a4dfaeea474576a735",
-            "size": 127
-          },
-          "rva": "0x30cf38",
-          "size": 127
-        }
-      },
-      "doc": "docs/functions/sub_14030CF38.md"
     },
     "sub_14030CFB8": {
       "area": "battle",

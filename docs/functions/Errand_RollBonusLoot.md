@@ -19,6 +19,7 @@ On a successful errand (grade 0) picks a treasure or a random bonus and adds its
 - V: for a treasure the category selects a pair from a table: one tier adds JP to every unit and the other sets the bonus gil.
 - V: otherwise, when the bonus-roll word is 1, it rolls 0..99: 60 percent tier 0, 30 percent tier 1, 10 percent tier 2 (loot kind 3), and uses row 3 x (category - 1) + tier of a second pair table in the same way.
 - V: the random value comes from the game's shared xorshift generator (15 bits of its output).
+- V: the roll is rand15 x 100 >> 15; a roll of 40 or more gives tier 0, below 10 tier 2, else tier 1. The two bounds are instruction operands: cmp eax, 28h at 0x1402D3354 and cmp eax, 0Ah at 0x1402D3359 (the first compare is unsigned, jnb).
 
 ## State touched
 

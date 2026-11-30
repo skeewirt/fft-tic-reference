@@ -1426,6 +1426,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Party_CountMasteredJobs](Party_CountMasteredJobs.md) | `0x140348828` | [Job data](../areas/job-data.md) | Counts the generic jobs whose every ability is learned and returns half of that count, capped at 7. |
 | [Party_CountUnitsAtLevel](Party_CountUnitsAtLevel.md) | `0x1400DC698` | [Battle](../areas/battle.md) | True when at least 5 party units have reached a level. |
 | [Party_EggUpkeep](Party_EggUpkeep.md) | `0x140289900` | [Unit data](../areas/unit-data.md) | Per-step upkeep of monster eggs over the 54 save slots: counts down existing eggs and hatches them, and may also create a new egg from a monster that carries an Egg key. |
+| [Party_GainGil](Party_GainGil.md) | `0x14030CF38` | [Items and shops](../areas/items.md) | Adds gil to the party for a unit on the player side: an amount, plus a quarter of an item's price when an item id is given. |
 | [Party_GetSlotState](Party_GetSlotState.md) | `0x140289298` | [Unit data](../areas/unit-data.md) | Returns the availability state of one party slot: usable, absent, blocked or a special job, as a small signed code. |
 | [Party_GetSlotStateSpecial](Party_GetSlotStateSpecial.md) | `0x140289320` | [Unit data](../areas/unit-data.md) | Wrapper around the party slot check that replaces the usable result with the special-job code for jobs 161 and 164. |
 | [Party_GetUnitJobId](Party_GetUnitJobId.md) | `0x1402863E4` | [Job list and unlock](../areas/job-list.md) | Returns the job id of a party member, normalising the generic-unit marker values. |
@@ -2074,7 +2075,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_14030BF04](sub_14030BF04.md) | `0x14030BF04` | [Battle](../areas/battle.md) | Handles a break or destroy effect on a piece of equipment: it finds the item, checks whether it can break, and removes it from the slot. |
 | [sub_14030CAA8](sub_14030CAA8.md) | `0x14030CAA8` | [Battle](../areas/battle.md) | Applies a unit's pending status bits (bitset at unit-state +29..+33) to its status state, subject to immunity and conflict checks. |
 | [sub_14030CD08](sub_14030CD08.md) | `0x14030CD08` | [Battle](../areas/battle.md) | Finds a unit that learns the current ability from the action, rolling the learn chance; returns the unit index or -1. |
-| [sub_14030CF38](sub_14030CF38.md) | `0x14030CF38` | [Items and shops](../areas/items.md) | Adds an item's sale value to the gil total: a quarter of the item price, added to scene variable 44 and clamped. |
 | [sub_14030CFB8](sub_14030CFB8.md) | `0x14030CFB8` | [Battle](../areas/battle.md) | Clears every pending status on a unit and refreshes the status icons. |
 | [sub_14030D1CC](sub_14030D1CC.md) | `0x14030D1CC` | [Battle](../areas/battle.md) | Builds and submits an item request for a reaction, temporarily marking the item as not consumed. |
 | [sub_14030DD8C](sub_14030DD8C.md) | `0x14030DD8C` | [Battle](../areas/battle.md) | Builds a unit's usable ability list for skillset a2 (ids plus cost, value, flag and availability arrays); sibling of sub_14030E368. |

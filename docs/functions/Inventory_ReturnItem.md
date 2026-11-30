@@ -4,7 +4,7 @@
 - **Area:** [Items and shops](../areas/items.md)
 - **Prototype:** `int Inventory_ReturnItem(void *unit, uint16_t item)`
 - **Callers:** sub_1402722D8, Battle_ApplyActionResult (two sites), sub_14030BF04
-- **Callees:** `sub_140278FEC` (Item_CountOwnedAndEquipped), `sub_14030CF38`
+- **Callees:** `sub_140278FEC` (Item_CountOwnedAndEquipped), `Party_GainGil`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -26,18 +26,18 @@ counterpart of the item-consume path and leaves the same store it takes from.
   +0x3524 and +0x3528.
 - V: when the count is below 99 it increments the per-id byte count in the inventory array at `0x1411A7C00` and
   returns 0.
-- V: when the count is 99 or more it calls `sub_14030CF38` with the unit, a zero and the id instead of incrementing, and
+- V: when the count is 99 or more it calls `Party_GainGil` with the unit, a zero and the id instead of incrementing, and
   returns that call's value.
-- I: the count test is the 99-per-stack rule, and `sub_14030CF38` handles the overflow case, because the ordinary
+- I: the count test is the 99-per-stack rule, and `Party_GainGil` handles the overflow case, because the ordinary
   shop-add path uses the same threshold.
 - I: the pair at +0x3524 and +0x3528 is the UI's last-item record, because the same write appears in other inventory
   routines.
 - I: the result applier calls it twice because a result can be undone once per actor and once per target list.
-- ?: what `sub_14030CF38` does with a full stack; it was not read for this sheet.
+- V: with a full stack `Party_GainGil` pays a quarter of the item's price in gil instead (see that sheet).
 
 ## State touched
 
-- Calls: [sub_140278FEC](sub_140278FEC.md), [sub_14030CF38](sub_14030CF38.md)
+- Calls: [sub_140278FEC](sub_140278FEC.md), [Party_GainGil](Party_GainGil.md)
 - Reads: [g_BattleContextGate](../globals/g_BattleContextGate.md)
 - Writes: [g_InventoryCounts](../globals/g_InventoryCounts.md)
 

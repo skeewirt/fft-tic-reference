@@ -36,6 +36,7 @@ Functions: 106, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [ItemTable_GetName](../functions/ItemTable_GetName.md) | `0x1402B892C` | Returns the display name of an item from its Item-en row (nxd table 45), or null when the row is missing. |
 | [ItemTable_GetRowById](../functions/ItemTable_GetRowById.md) | `0x1402B889C` | Returns the Item-en row for an item id through the shared NXD table interface, or null when the row is absent. |
 | [Party_AnyItemBelow99](../functions/Party_AnyItemBelow99.md) | `0x1402D6688` | Answers whether any item held by the party has reached a high count. |
+| [Party_GainGil](../functions/Party_GainGil.md) | `0x14030CF38` | Adds gil to the party for a unit on the player side: an amount, plus a quarter of an item's price when an item id is given. |
 | [PoachersDen_AddStock](../functions/PoachersDen_AddStock.md) | `0x140287564` | Adds a signed delta to the Poachers' Den stock count of one item id and returns the resulting count, clamped to the byte range the store uses; the shop list builder calls it with a zero delta, so in the shop path it i... |
 | [PoachList_Build](../functions/PoachList_Build.md) | `0x1401AFFC4` | Builds the poacher shop's list: one 48-byte entry for each poach id (1..96) with a non-zero held count. |
 | [PoachRow_SetMonsterIcon](../functions/PoachRow_SetMonsterIcon.md) | `0x1402A4508` | Sets the monster icon of a poacher list row. |
@@ -83,7 +84,6 @@ Functions: 106, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [sub_1402C8010](../functions/sub_1402C8010.md) | `0x1402C8010` | Sells the equipment a unit owns beyond the 99-per-item cap, the equip-side twin of the inventory overflow pass. |
 | [sub_1402C80D8](../functions/sub_1402C80D8.md) | `0x1402C80D8` | Counts the copies of an item a unit has equipped, used by the equip screens to show whether another copy is available. |
 | [sub_1402EEC2C](../functions/sub_1402EEC2C.md) | `0x1402EEC2C` | Sums the prices of the five items a party unit has equipped and adds a fixed base amount. |
-| [sub_14030CF38](../functions/sub_14030CF38.md) | `0x14030CF38` | Adds an item's sale value to the gil total: a quarter of the item price, added to scene variable 44 and clamped. |
 | [sub_14031EF70](../functions/sub_14031EF70.md) | `0x14031EF70` | Initialises the item order state at the start of a game: it terminates the five saved item order lists, clears the whole equipment order block, terminates its five lists, and re-creates the sort-field lists the menu s... |
 | [sub_140332C54](../functions/sub_140332C54.md) | `0x140332C54` | A shop row helper: it returns the party's total holding of the item shown in a shop list row, with a flag bit for whether it can be equipped. |
 | [sub_140332C8C](../functions/sub_140332C8C.md) | `0x140332C8C` | The equipped-count twin of the shop row helper: it returns how many copies of the row's item the party has equipped, with the same flag bit. |
