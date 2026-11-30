@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `__int64 BattleTask_ActorForecastPanel(void)`
 - **Callers:** No direct code callers. `g_BattleScriptTable` record 5 (0x140672350) slot 2, started by `BattleAction_RunScript` as scene task slot 12 with tag 19; record 5 comes from the script-5 start site `sub_1401FFC48`.
-- **Callees:** SceneObject_FindByUnitIndex, Ability_GetAuxRecord, sub_140305264, Battle_ExecuteSecondaryAction (through g_TextCommandSlot), SceneCallback_Dispatch, SceneTask_WaitFrame, sub_140226E44, sub_1400E538C, Battle_UnitStatusFillAlt
+- **Callees:** SceneObject_FindByUnitIndex, Ability_GetAuxRecord, Zodiac_PairClass, Battle_ExecuteSecondaryAction (through g_TextCommandSlot), SceneCallback_Dispatch, SceneTask_WaitFrame, sub_140226E44, sub_1400E538C, Battle_UnitStatusFillAlt
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -19,7 +19,7 @@ Scene task entry for the battle status panel's acting-unit variant B: refreshes 
 - V: the acting slot is the high half of `dword_1407DCF98` and the target slot is `word_1407DCFAA`; a value 0..20 selects a 512-byte record of `g_PreviewUnitTable`, a value above 20 yields a null record pointer.
 - V: the acting unit's scene object carries a 20-byte action request at +0x178; the task reads the action type at +0x179 and the ability id from the low 9 bits of the word at +0x17A, and resolves the ability's auxiliary record with `Ability_GetAuxRecord`. It also stores a byte at +0x178; the pseudocode shows an uninitialised register as the source, so that value is not established.
 - V: it clears the two five-byte status sets at `g_BattleControl+693675` and +693680, the word at +693392, and the render-manager bytes at +13501 and +13503.
-- V: it calls `sub_140305264` on the two unit records; that helper compares their zodiac nibbles and writes a small compatibility code to 0x14186AFFC.
+- V: it calls `Zodiac_PairClass` on the two unit records; that helper compares their zodiac nibbles and writes a small compatibility code to 0x14186AFFC.
 - V: it skips the secondary action for a plain attack (action type 3), or when the word at +0x17A is below 368 and the auxiliary record has bit 2 of byte +5 set; in that case it clears the local result pointer and the +6 qword of both result records.
 - V: otherwise it installs `Battle_ExecuteSecondaryAction` in `g_TextCommandSlot` and dispatches mode 3 with the acting record, the target record and the request; the result lands in the target's result record at +0x1BE, whose address it keeps at 0x142FF3CF8.
 - V: it waits two frames and then refreshes the shared status work area with `sub_140226E44`.
@@ -33,7 +33,7 @@ Scene task entry for the battle status panel's acting-unit variant B: refreshes 
 
 ## State touched
 
-- Calls: [SceneObject_FindByUnitIndex](SceneObject_FindByUnitIndex.md), [Ability_GetAuxRecord](Ability_GetAuxRecord.md), [SceneCallback_Dispatch](SceneCallback_Dispatch.md), [SceneTask_WaitFrame](SceneTask_WaitFrame.md), [sub_140226E44](sub_140226E44.md), [Battle_UnitStatusFillAlt](Battle_UnitStatusFillAlt.md)
+- Calls: [SceneObject_FindByUnitIndex](SceneObject_FindByUnitIndex.md), [Ability_GetAuxRecord](Ability_GetAuxRecord.md), [Zodiac_PairClass](Zodiac_PairClass.md), [SceneCallback_Dispatch](SceneCallback_Dispatch.md), [SceneTask_WaitFrame](SceneTask_WaitFrame.md), [sub_140226E44](sub_140226E44.md), [Battle_UnitStatusFillAlt](Battle_UnitStatusFillAlt.md)
 - Reads: [g_PreviewUnitTable](../globals/g_PreviewUnitTable.md), [g_BattleCasterResult](../globals/g_BattleCasterResult.md), [g_BattleActionBlock](../globals/g_BattleActionBlock.md)
 - Writes: [g_TextCommandSlot](../globals/g_TextCommandSlot.md), [g_CharaRenderMgr](../globals/g_CharaRenderMgr.md), [g_BattleControl](../globals/g_BattleControl.md)
 

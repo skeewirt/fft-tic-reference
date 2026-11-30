@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `__int64 MessageWindow_OpenMode1(void)`
 - **Callers:** not recorded
-- **Callees:** sub_140305264, Battle_ExecuteSecondaryAction, sub_1402DF374
+- **Callees:** Zodiac_PairClass, Battle_ExecuteSecondaryAction, sub_1402DF374
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -14,13 +14,13 @@ Opens the legacy unit info message window for the acting unit with the hit chanc
 
 ## Behavior
 
-- V: finds the actor and target units (preview unit table, 512 bytes per unit), runs the damage and result calculation sub_140305264 and, when the action is not a plain secondary action, starts it (task function Battle_ExecuteSecondaryAction).
+- V: finds the actor and target units (preview unit table, 512 bytes per unit), runs the damage and result calculation Zodiac_PairClass and, when the action is not a plain secondary action, starts it (task function Battle_ExecuteSecondaryAction).
 - V: waits two frames, refreshes the preview buffers, clamps the predicted hit points and MP against each unit's maxima and stores them in the window widgets.
 - V: finally calls the panel window builder with mode 1, the eight-row number table 0x1408E52D0 and the actor preview buffer.
 
 ## State touched
 
-- Calls: [sub_1402DF374](sub_1402DF374.md)
+- Calls: [Zodiac_PairClass](Zodiac_PairClass.md), [sub_1402DF374](sub_1402DF374.md)
 
 ## Referenced by
 

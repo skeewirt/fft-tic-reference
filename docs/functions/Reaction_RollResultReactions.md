@@ -23,6 +23,10 @@ When a result is applied, rolls the target's reactions that work on the HP resul
 
 - Calls: [Formula_ReactionPrecheck](Formula_ReactionPrecheck.md), [Rng_Percent](Rng_Percent.md)
 
+## Referenced by
+
+- Observed behaviours: [ReactionsFireAtBravePercent](../behaviors/ReactionsFireAtBravePercent.md)
+
 ## Notes
 
 Read whole in IDA (2026-11-30). sub_14030B4F0 holds the same Mana Shield step (reaction 445, the same 999 cap at 0x14030B9CD) for its own path. The reaction names are nxd Ability rows 444..446. Crosscheck: block +0x18 (the formula id) is the byte at 0x1407B0788, a RIP-relative operand; the Soulbind bit 0x80 is a sign test of the byte.

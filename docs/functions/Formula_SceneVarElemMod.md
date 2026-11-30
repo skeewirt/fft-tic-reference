@@ -16,7 +16,8 @@ Scene-variable element modifier on R+6: damage of some elements is cut or raised
 
 - V: reads SceneVar 35 and the dword 0x140D3A830; nothing happens when bit 0x02 of the dword is set or the variable is below 2.
 - V: with bit 0x01 of the dword the variable is raised by 3. A value of 3 or 4: an ability element bit 0x80 cuts R+6 to 3/4, bit 0x40 raises it to 5/4; a value of 5, 6 or 7: element bit 0x20 raises R+6 to 5/4.
-- I: the variable reads as weather or time of day; the element bits are the ability record's byte +7.
+- I: the variable reads as weather or time of day; the element bits are the ability record's byte +7 (0x80 Fire, 0x40 Lightning, 0x20 Ice): Fire is cut and Lightning raised in weather 3..4, Ice raised in 5..7.
+- V: the Ice raise jumps into the same x 5 / 4 instructions as the Lightning raise (0x1403061AD).
 
 ## State touched
 

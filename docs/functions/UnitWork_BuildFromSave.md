@@ -20,6 +20,7 @@ Builds the 512-byte unit work record C from a save unit record A. It first refre
 - V: clears a set of work fields (words/bytes around C+65, C+396, C+436..443, C+492, C+500), stores the third argument at C+2, then calls UnitWork_CopySaveFields, UnitWork_ApplyJobRow(work, 0) and four more fill helpers.
 - V: the value stored at C+2 is overwritten by UnitWork_CopySaveFields with A+1.
 - V: returns 0 on success.
+- V: it clears the CT +0x41, +0x1B8 and the word +0x1EC of the record it builds (al / ax = 0 at 0x140275BF2..0x140275BFC); for a party unit placed at deployment that record is its battle unit record (a write watch saw it there, 2026-11-30).
 
 ## State touched
 
@@ -28,7 +29,7 @@ Builds the 512-byte unit work record C from a save unit record A. It first refre
 ## Referenced by
 
 - Called by: [SceneUnit_FillSpriteRecord](SceneUnit_FillSpriteRecord.md)
-- Observed behaviours: [WarriorsGuildCandidatesAreMadeEachVisit](../behaviors/WarriorsGuildCandidatesAreMadeEachVisit.md)
+- Observed behaviours: [EveryUnitStartsABattleAtCtZero](../behaviors/EveryUnitStartsABattleAtCtZero.md), [WarriorsGuildCandidatesAreMadeEachVisit](../behaviors/WarriorsGuildCandidatesAreMadeEachVisit.md)
 - Reads tables: [UnitSaveSlots](../tables/UnitSaveSlots.md)
 
 ## Notes

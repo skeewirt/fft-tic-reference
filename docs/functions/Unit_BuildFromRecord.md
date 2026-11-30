@@ -20,6 +20,7 @@ Builds a unit work record from a spawn record: applies the record, sets up job s
 - V: for a unit of team 0..3 the first save record with that team (byte 0 below 4, byte +1 not 0xFF) supplies bits of the word at work+8 (its +5 and +6 bytes).
 - V: the fifth argument (kept in rbp from 0x140275CBF) is passed to UnitWork_InitFromSpawnRecord as its third: the entry's OverrideEntryData row from Battle_PlaceEntryUnits, null from sub_1402841D0 and Battle_RebuildUnitInPlace (2026-11-09).
 - V: UnitWork_ApplyStartingEquipment is called with (work, entry) at the end (rcx is set before the leaf sub_14027788C, which does not write it); the gate is mode not 130 and work +2 above 0x13.
+- V: unless the mode argument (r9d) is 0x82 (a rebuild in place), it clears +0x1EC, the CT +0x41 (mov byte ptr [rcx+41h], 0 at 0x140275CE8), +0x1B8 and +0x1BB, and sets the word +0x18C = 0xFF00: Battle_TurnEngine's start clears the CT of every record again before deployment (seen live 2026-11-30).
 
 ## State touched
 
@@ -29,7 +30,7 @@ Builds a unit work record from a spawn record: applies the record, sets up job s
 
 - Appears in flows: [ScriptedBattleUnitsFromEntries](../flows/ScriptedBattleUnitsFromEntries.md)
 - Called by: [Battle_PlaceEntryUnits](Battle_PlaceEntryUnits.md), [Party_RebuildFromBattleEntry](Party_RebuildFromBattleEntry.md)
-- Observed behaviours: [PreplacedUnitsStartWithOneByteItems](../behaviors/PreplacedUnitsStartWithOneByteItems.md)
+- Observed behaviours: [EveryUnitStartsABattleAtCtZero](../behaviors/EveryUnitStartsABattleAtCtZero.md), [PreplacedUnitsStartWithOneByteItems](../behaviors/PreplacedUnitsStartWithOneByteItems.md)
 
 ## Notes
 

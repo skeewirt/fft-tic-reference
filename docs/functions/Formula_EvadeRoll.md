@@ -28,6 +28,7 @@ The shared evade step of the physical and magic gates: scales the shown hit perc
 ## Referenced by
 
 - Called by: [Formula_05_WeaponAttackNoElement](Formula_05_WeaponAttackNoElement.md)
+- Observed behaviours: [EvadeCountsByAttackSide](../behaviors/EvadeCountsByAttackSide.md)
 
 ## Notes
 

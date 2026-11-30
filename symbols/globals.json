@@ -2025,6 +2025,24 @@
       },
       "doc": "docs/globals/g_ZeroPair.md"
     },
+    "g_ZodiacClassByDistance": {
+      "area": "formulas",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x682f20"
+        }
+      },
+      "doc": "docs/globals/g_ZodiacClassByDistance.md"
+    },
+    "g_ZodiacClassPercent": {
+      "area": "formulas",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x723720"
+        }
+      },
+      "doc": "docs/globals/g_ZodiacClassPercent.md"
+    },
     "qword_141801100": {
       "area": "unit-data",
       "builds": {

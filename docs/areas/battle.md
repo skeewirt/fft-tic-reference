@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 429, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 82, Tables: 89.
+Functions: 430, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 84, Tables: 89.
 
-## Functions (429)
+## Functions (430)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -120,6 +120,7 @@ Functions: 429, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [BattleTask_ActorForecastPanel](../functions/BattleTask_ActorForecastPanel.md) | `0x140229DD4` | Scene task entry for the battle status panel's acting-unit variant B: refreshes the shared status work area, runs the acting unit's pending secondary action, pre-seeds the panel's projected HP/MP and tail-calls Battle... |
 | [BattleTask_Slot13Entry](../functions/BattleTask_Slot13Entry.md) | `0x140229D24` | One battle scene task, started as slot 13 by the battle program records 2, 3 and 6: refreshes scene state, seeds the panel counters and hands the slot to the mode-0 (actor-side) variant of the alternate battle unit st... |
 | [BattleTask_TargetForecastPanel](../functions/BattleTask_TargetForecastPanel.md) | `0x14022A024` | Scene task entry for the battle status panel's target variant B: waits for the acting-unit panel task, refreshes the target's layout, projects the target's HP/MP from the pending result and tail-calls Battle_UnitStatu... |
+| [BattleUI_SetZodiacPercent](../functions/BattleUI_SetZodiacPercent.md) | `0x1400E52CC` | Puts the zodiac percent of a class (the figure beside the hit chance) into the battle panel text. |
 | [BattleUnit_BuildCursorRecord](../functions/BattleUnit_BuildCursorRecord.md) | `0x140281248` | Builds the seven-byte cursor record a unit contributes to the targeting display: slot and flags, level, terrain height and the tile the cursor should sit on. |
 | [BattleUnit_RevealOnField](../functions/BattleUnit_RevealOnField.md) | `0x1402718CC` | Puts a battle unit record that is off the field onto it, without building anything: the record must already exist. |
 | [BattleUnit_SetStatusVisual](../functions/BattleUnit_SetStatusVisual.md) | `0x1401FB064` | Sets or clears a status's visual bits on the unit's scene object: the tint / pose word or the sprite-change word. |
@@ -262,6 +263,8 @@ Functions: 429, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [Party_CountUnitsAtLevel](../functions/Party_CountUnitsAtLevel.md) | `0x1400DC698` | True when at least 5 party units have reached a level. |
 | [PlaceName_GetText](../functions/PlaceName_GetText.md) | `0x1400FB44C` | Returns the text of a PlaceName row (table 85) by its key, or the empty string. |
 | [Poach_GiveResult](../functions/Poach_GiveResult.md) | `0x14030AB70` | Gives the result of a Poach action: an item, or gil when the stock is full, and sends the poach notification. |
+| [Reaction_RollAtCritical](../functions/Reaction_RollAtCritical.md) | `0x14030BE68` | The second reaction helper: the same Brave roll as Reaction_RollOnHpDamage, only for a unit with status bit 0x01 at +0x63, and it stores the reaction id without copying the HP result. |
+| [Reaction_RollOnHpDamage](../functions/Reaction_RollOnHpDamage.md) | `0x14030BE18` | The Brave roll that decides whether a reaction fires; on success it stores the reaction id and the amount the reaction acts on in the action block. |
 | [ResultLabel_QueueFromUnit](../functions/ResultLabel_QueueFromUnit.md) | `0x14026801C` | Fills a unit's label task from the unit's action-result block: which number and text labels to show, and the queue of status labels (BattleSignal ids) for the statuses the action added or removed. |
 | [ResultLabel_ShowNext](../functions/ResultLabel_ShowNext.md) | `0x140266A68` | Shows the next pending label over a unit: a number (HP / MP / stat change), a fixed text, or the next queued status label. |
 | [Scenario_CheckBattleRecord](../functions/Scenario_CheckBattleRecord.md) | `0x14020DFA8` | Finds the scenario setup record of the current event and lets the battle set-up continue only for a battle record. |
@@ -365,8 +368,6 @@ Functions: 429, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [sub_14030B1A0](../functions/sub_14030B1A0.md) | `0x14030B1A0` | The preview twin of sub_1402828E4: works out the MP cost of the action under the cursor and the same refusal codes, without paying. |
 | [sub_14030B278](../functions/sub_14030B278.md) | `0x14030B278` | Checks whether the unit can answer with an automatic item: it picks one of the two item words the unit carries, tests that the item is a usable weapon-slot item, and queues the fixed ability `0x1BF` when the test passes. |
 | [sub_14030B4F0](../functions/sub_14030B4F0.md) | `0x14030B4F0` | Reaction and auto-item path: it picks an item or weapon reaction, builds the action for it and applies it without consuming the item. |
-| [sub_14030BE18](../functions/sub_14030BE18.md) | `0x14030BE18` | The Brave roll that decides whether a reaction fires; on success it stores the reaction id and the amount the reaction acts on in the action block. |
-| [sub_14030BE68](../functions/sub_14030BE68.md) | `0x14030BE68` | The second reaction helper: the same Brave roll as sub_14030BE18, only for a unit with status bit 0x01 at +0x63, and it stores the reaction id without copying the HP result. |
 | [sub_14030BF04](../functions/sub_14030BF04.md) | `0x14030BF04` | Handles a break or destroy effect on a piece of equipment: it finds the item, checks whether it can break, and removes it from the slot. |
 | [sub_14030CAA8](../functions/sub_14030CAA8.md) | `0x14030CAA8` | Applies a unit's pending status bits (bitset at unit-state +29..+33) to its status state, subject to immunity and conflict checks. |
 | [sub_14030CD08](../functions/sub_14030CD08.md) | `0x14030CD08` | Finds a unit that learns the current ability from the action, rolling the learn chance; returns the unit index or -1. |
@@ -600,7 +601,7 @@ Functions: 429, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [MapRendererBuildPath](../flows/MapRendererBuildPath.md) | How the Enhanced renderer builds the terrain of a battle map: from the map id to the requests for the mesh, the textures and the anim, and which data table rows steer each step. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and dr... |
 
-## Observed behaviours (82)
+## Observed behaviours (84)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -637,6 +638,7 @@ Functions: 429, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [EntryUnitsShareADistinctLookBudget](../behaviors/EntryUnitsShareADistinctLookBudget.md) | engine (scripted battle spawn) | While the 16 entry units of a battle are placed, two budgets drop units: at most 9 minus scene variable 57 distinct sprite numbers (the battle's unique-sprite limit of 9 when the variable is 0) and at most 16 minus sc... |
 | [EquipCategory35IsAWiredSwordKind](../behaviors/EquipCategory35IsAWiredSwordKind.md) | engine (items, battle formulas, menus) | Equipment category 35 has no stock item, but the code treats it as a kind of sword: it draws and sounds as a sword, counts as a sword for the sword flag, and the weapon formula gives it its own attack value, physical ... |
 | [EventUnitFaceOfAScenarioRecord](../behaviors/EventUnitFaceOfAScenarioRecord.md) | engine (turn panel portrait) | A scenario setup record can name one event unit and a portrait code: the turn panel shows that unit's small face with the code instead of the face of its look. |
+| [EveryUnitStartsABattleAtCtZero](../behaviors/EveryUnitStartsABattleAtCtZero.md) | engine | Every unit starts a battle with CT 0; the first turn goes to whoever reaches 100 first, so by Speed. |
 | [FormulaHandlerContract](../behaviors/FormulaHandlerContract.md) | The 106 ability formula handlers and the blocks they call | What a formula handler may assume and has to leave behind, read from the stock handlers and from Battle_ResolveAction: the frame it is called in, how it says 'no effect', which result fields go together, why it must n... |
 | [FormulaIdsWithNoHandlerBody](../behaviors/FormulaIdsWithNoHandlerBody.md) | Formula ids 17, 19, 24, 25 and 70 of the formula registry | Five formula ids have no formula of their own: their registry rows point at an empty function, so an action with one of them keeps the reset result (a hit with no amount and no status) and only the post-processing runs. |
 | [FormulaPostHooksAreKeyedByFormulaId](../behaviors/FormulaPostHooksAreKeyedByFormulaId.md) | engine | After a formula handler runs, sub_14030A11C looks the formula byte up in a 106-row hook table (PostBattleCalc) and runs the row's callback, if any: twelve formulas have an Undead rule there. |
@@ -662,6 +664,7 @@ Functions: 429, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [PlayerDeploymentAreaTableHasSevenHundredSixtyEightRows](../behaviors/PlayerDeploymentAreaTableHasSevenHundredSixtyEightRows.md) | engine (battle deployment) | The origin of the player's deployment grid comes from a 12-byte-row table of 768 rows in the executable (row number in the u16 at +10), indexed by the deployment area ids in variables 53 and 54 with no bound check; th... |
 | [PlayModeDamagePercent](../behaviors/PlayModeDamagePercent.md) | engine (play mode) | The play mode (configuration byte +196) is the key of a DifficultyLevel row; the row's four percentages scale the HP and MP damage of every resolved action, one pair for each side of the target and a second pair for c... |
 | [PoisonAndRegenActAtTheEndOfTheUnitsTurn](../behaviors/PoisonAndRegenActAtTheEndOfTheUnitsTurn.md) | engine | Poison and Regen change HP when the turn of the unit ends: Battle_TurnEngine phase 19 writes max HP / 8 as damage (Poison) or as a heal (Regen, only when not poisoned) into the result block of the unit, which the game... |
+| [PoisonAndRegenTakeAnEighth](../behaviors/PoisonAndRegenTakeAnEighth.md) | engine | At the end of a unit's turn Poison deals max HP / 8 and Regen heals max HP / 8 (shifts right by 3; Poison first, then only one of them). |
 | [PseudoEffectWordIsASixteenBitEventOperand](../behaviors/PseudoEffectWordIsASixteenBitEventOperand.md) | engine (effect selection) | An effect word of 512 or more selects a row of the 37-word pseudo effect table (row = word - 512, row 0 when 37 or more) and the effect number is masked to 9 bits; event command class 0x18 sets the word, which the eve... |
 | [RandomBattleModeSelectsTheLightingVariantOfAMapsTextures](../behaviors/RandomBattleModeSelectsTheLightingVariantOfAMapsTextures.md) | engine (map variation, map textures) | A battle started from a random encounter runs MapRow_SelectVariation in its 'random battle' branch, which always yields a kind code from 1 to 6, and the name builder then reads the second name array of each texture ro... |
 | [RandomEncounterRowByte22IsTheBattleMapId](../behaviors/RandomEncounterRowByte22IsTheBattleMapId.md) | engine (random battle start) | A random battle at a battleground takes its battle map from byte 22 of the encounter row, not from a scenario setup record: the row's byte 22 becomes variable 51 when the world-map screen ends, the chosen formation by... |

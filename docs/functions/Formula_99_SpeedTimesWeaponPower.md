@@ -17,7 +17,7 @@ Thrown weapon: damage = the caster's Speed x the weapon's WP through the physica
 
 - V: Formula_ReactionPrecheck first; when it returns 0, the caster's job byte (+3) is not 93 (the Mime: nxd Job row 93) and the target has bit 0x08 at +0x97, the result's hit percent word (+0x2C) = 100 - target Brave (+0x2B).
 - V: when Brave is 100, or (outside a forecast) Rng_Percent(100, Brave) falls under the Brave value, the throw is caught: hit flag 0, result +0x10 (the reaction id) = 450, +0x28 = the item word g_FormulaBlock +0x0A, reason (+2) = 13.
-- V: otherwise, when the hit flag stands: sub_140306C90 (physical evade); A = caster +0x40 (Speed in this layout: sub_140305A48 averages +0x3E with it for knives and bows), B = the weapon power byte 0x1407B07AC.
+- V: otherwise, when the hit flag stands: sub_140306C90 (physical evade); A = caster +0x40 (Speed in this layout: Formula_WeaponAB averages +0x3E with it for knives and bows), B = the weapon power byte 0x1407B07AC.
 - V: then Formula_CasterStatusMods, Formula_TargetPassivePhys, Formula_TargetStatusPhys, Formula_Zodiac, Formula_DamageAB, Formula_ElementAffinity with the weapon element 0x1407B07AE, and Formula_FinalizeAbsorb when the hit stands.
 - I: this is the throw formula: no stock action row names it; the thrown item's data supplies the formula id.
 

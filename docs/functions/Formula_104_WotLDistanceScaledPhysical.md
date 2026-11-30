@@ -22,7 +22,7 @@ Distance-scaled weapon attack: the weapon-type value and WP, with WP + 3 next to
 ## Calculation
 
 ```text
-Gate: sub_140306C90 (physical evade); sub_140305A48 (A = weapon-type value, B = WP)
+Gate: sub_140306C90 (physical evade); Formula_WeaponAB (A = weapon-type value, B = WP)
 Distance = max(|dx|, |dy|) of the two units' tiles (+0x4F, +0x50)
 1: B += 3; 2: B += 1; 3 or more: A = A / 2
 Then element boost, Formula_PhysMods, critical, Damage = A x B, element affinity, absorb, status tail

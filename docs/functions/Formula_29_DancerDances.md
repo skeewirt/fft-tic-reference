@@ -26,7 +26,7 @@ Dances: an X percent roll, then an effect chosen by the ability id: MP or HP dam
 
 ```text
 Fails at once when the target has status byte +0x65 bit 0x10
-Roll: Formula_BardDancerGate (X percent); then sub_140305A48 (A = weapon-type value, B = WP)
+Roll: Formula_BardDancerGate (X percent); then Formula_WeaponAB (A = weapon-type value, B = WP)
 Ability 93: MP damage = A + B; 94: HP damage = A + B
 95 / 96 / 97: Speed / PA / MA change byte = 1 (lower by 1)
 98: Formula_56_StatusOnlyApplication; 99: all-stats byte (R+21) = 0x7F

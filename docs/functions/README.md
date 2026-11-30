@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2584 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2590 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -164,6 +164,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleTask_ActorForecastPanel](BattleTask_ActorForecastPanel.md) | `0x140229DD4` | [Battle](../areas/battle.md) | Scene task entry for the battle status panel's acting-unit variant B: refreshes the shared status work area, runs the acting unit's pending secondary action, pre-seeds the panel's projected HP/MP and tail-calls Battle... |
 | [BattleTask_Slot13Entry](BattleTask_Slot13Entry.md) | `0x140229D24` | [Battle](../areas/battle.md) | One battle scene task, started as slot 13 by the battle program records 2, 3 and 6: refreshes scene state, seeds the panel counters and hands the slot to the mode-0 (actor-side) variant of the alternate battle unit st... |
 | [BattleTask_TargetForecastPanel](BattleTask_TargetForecastPanel.md) | `0x14022A024` | [Battle](../areas/battle.md) | Scene task entry for the battle status panel's target variant B: waits for the acting-unit panel task, refreshes the target's layout, projects the target's HP/MP from the pending result and tail-calls Battle_UnitStatu... |
+| [BattleUI_SetZodiacPercent](BattleUI_SetZodiacPercent.md) | `0x1400E52CC` | [Battle](../areas/battle.md) | Puts the zodiac percent of a class (the figure beside the hit chance) into the battle panel text. |
 | [BattleUnit_BuildCursorRecord](BattleUnit_BuildCursorRecord.md) | `0x140281248` | [Battle](../areas/battle.md) | Builds the seven-byte cursor record a unit contributes to the targeting display: slot and flags, level, terrain height and the tile the cursor should sit on. |
 | [BattleUnit_BuildJobRecord](BattleUnit_BuildJobRecord.md) | `0x1400FCF80` | [Job data](../areas/job-data.md) | Builds the 148-byte job record of battle unit `slot` for the battle panels: its job, levels and JP, through JobRecord_FromJobId. |
 | [BattleUnit_RevealOnField](BattleUnit_RevealOnField.md) | `0x1402718CC` | [Battle](../areas/battle.md) | Puts a battle unit record that is off the field onto it, without building anything: the record must already exist. |
@@ -775,12 +776,14 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Formula_ElemBoostAction](Formula_ElemBoostAction.md) | `0x140305BE8` | [Battle formulas](../areas/formulas.md) | Element boost from the ability's element: A = 5 * A / 4 when the caster's element mask has the ability record's element. |
 | [Formula_ElemBoostWeapon](Formula_ElemBoostWeapon.md) | `0x140305BB8` | [Battle formulas](../areas/formulas.md) | Element boost from the weapon's element: A = 5 * A / 4 when the caster's element mask has the weapon's element. |
 | [Formula_ElementAffinity](Formula_ElementAffinity.md) | `0x140305554` | [Battle formulas](../areas/formulas.md) | The target's element affinities applied to R+6: absorb, null, half, weak and the Oil double. |
+| [Formula_EvadeByAttackSide](Formula_EvadeByAttackSide.md) | `0x140305788` | [Battle formulas](../areas/formulas.md) | Which side the target is hit from (front, side, back) and the evade bytes that count from there. |
 | [Formula_EvadeByteRoll](Formula_EvadeByteRoll.md) | `0x140305130` | [Battle formulas](../areas/formulas.md) | One evade roll of Formula_EvadeRoll: a failed hit stores the miss reason. |
 | [Formula_EvadeRoll](Formula_EvadeRoll.md) | `0x14030588C` | [Battle formulas](../areas/formulas.md) | The shared evade step of the physical and magic gates: scales the shown hit percent by the four evade bytes and rolls each of them. |
 | [Formula_FaithScale](Formula_FaithScale.md) | `0x140306258` | [Battle formulas](../areas/formulas.md) | Scales R+6 by the caster's and the target's faith: R+6 = R+6 * casterFaith * targetFaith / 10000. |
 | [Formula_FinalizeAbsorb](Formula_FinalizeAbsorb.md) | `0x140306224` | [Battle formulas](../areas/formulas.md) | Sets the kind bits of a damage result and turns an absorbed hit into a heal. |
 | [Formula_HealSwap](Formula_HealSwap.md) | `0x140306378` | [Battle formulas](../areas/formulas.md) | Turns the computed amount into a heal, or into damage when the target is Undead. |
 | [Formula_KnockbackCalc](Formula_KnockbackCalc.md) | `0x140304DC0` | [Battle formulas](../areas/formulas.md) | Works out the tile a hit target is knocked back to and queues it as a request. |
+| [Formula_LoadEvadeBytes](Formula_LoadEvadeBytes.md) | `0x1403055F0` | [Battle formulas](../areas/formulas.md) | Loads the hit baseline and the target's four evade bytes before a physical hit is rolled. |
 | [Formula_MagicAvgDamage](Formula_MagicAvgDamage.md) | `0x140306F9C` | [Battle formulas](../areas/formulas.md) | Sets A = MA and B = (MA + Y) / 2, then jumps into the magic damage tail. |
 | [Formula_MagicDamageTail](Formula_MagicDamageTail.md) | `0x140306F4C` | [Battle formulas](../areas/formulas.md) | The tail of every stock magic damage formula: the magic modifier chain on A, the damage, the scene and affinity steps, and the status tail. |
 | [Formula_MagicHitElem](Formula_MagicHitElem.md) | `0x140307028` | [Battle formulas](../areas/formulas.md) | Magic hit chance with the element boost and the faith factor: sets A = MA and B = X, runs the magic modifier chain, then the chance roll. |
@@ -800,6 +803,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Formula_TargetPassivePhys](Formula_TargetPassivePhys.md) | `0x140305D40` | [Battle formulas](../areas/formulas.md) | The target's passive modifiers against a physical hit. |
 | [Formula_TargetStatusMag](Formula_TargetStatusMag.md) | `0x140305E64` | [Battle formulas](../areas/formulas.md) | The target's status modifiers against a magic hit. |
 | [Formula_TargetStatusPhys](Formula_TargetStatusPhys.md) | `0x140305DF0` | [Battle formulas](../areas/formulas.md) | The target's status modifiers against a physical hit. |
+| [Formula_WeaponAB](Formula_WeaponAB.md) | `0x140305A48` | [Battle formulas](../areas/formulas.md) | Scales the working attack by a percentage tied to the equipped item category and stores the result as a 1/100 fraction. |
 | [Formula_ZeroResult](Formula_ZeroResult.md) | `0x140305504` | [Battle formulas](../areas/formulas.md) | The stock no-effect result: nothing happens and the reason is 5 (nullified). |
 | [Formula_Zodiac](Formula_Zodiac.md) | `0x140305178` | [Battle formulas](../areas/formulas.md) | The zodiac compatibility step on A: raises or lowers it by the pair of signs. |
 | [FreeCursor_StepFromSticks](FreeCursor_StepFromSticks.md) | `0x14016D440` | [UI framework](../areas/ui-framework.md) | Moves a screen-space pointer (the finger cursor) from the left stick or from four direction actions and hit-tests what is under it. |
@@ -1465,6 +1469,11 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Prim_QueueKind6Record](Prim_QueueKind6Record.md) | `0x14031E0E8` | [Graphics](../areas/graphics.md) | Appends a kind-6 record (command byte 0xF3, constant 576) built from a rectangle to a draw list bucket. |
 | [Prim_QueueLine](Prim_QueueLine.md) | `0x14031D960` | [Graphics](../areas/graphics.md) | Appends a coloured line primitive to a draw list bucket. |
 | [RangeOverlay_BuildRowMasks](RangeOverlay_BuildRowMasks.md) | `0x140389B50` | [UI framework](../areas/ui-framework.md) | Builds the 18 row words of the range overlay diamond for a given distance. |
+| [Reaction_PickOnHit](Reaction_PickOnHit.md) | `0x14030BBA8` | [Battle formulas](../areas/formulas.md) | Picks the one reaction the target (g_BattleActingUnit) rolls for when a result is applied, from its reaction bits. |
+| [Reaction_RollAtCritical](Reaction_RollAtCritical.md) | `0x14030BE68` | [Battle](../areas/battle.md) | The second reaction helper: the same Brave roll as Reaction_RollOnHpDamage, only for a unit with status bit 0x01 at +0x63, and it stores the reaction id without copying the HP result. |
+| [Reaction_RollOnFormulaValue](Reaction_RollOnFormulaValue.md) | `0x14030BDC0` | [Battle formulas](../areas/formulas.md) | The Brave roll of a reaction Reaction_PickOnHit chose, for a hit whose ability carries the reaction's flag bit. |
+| [Reaction_RollOnHpDamage](Reaction_RollOnHpDamage.md) | `0x14030BE18` | [Battle](../areas/battle.md) | The Brave roll that decides whether a reaction fires; on success it stores the reaction id and the amount the reaction acts on in the action block. |
+| [Reaction_RollOnMpCost](Reaction_RollOnMpCost.md) | `0x14030BEB4` | [Battle formulas](../areas/formulas.md) | The Brave roll of Faith Surge and Absorb MP: only for an action that cost MP. |
 | [Reaction_RollResultReactions](Reaction_RollResultReactions.md) | `0x14030BC64` | [Battle formulas](../areas/formulas.md) | When a result is applied, rolls the target's reactions that work on the HP result itself: Mana Shield (445), Cup of Life (444) and Soulbind (446). |
 | [Recruit_GenerateUnit](Recruit_GenerateUnit.md) | `0x140275310` | [Unit data](../areas/unit-data.md) | Fills a fresh save record with a newly generated unit: identity marker, starting job, birth sign, Brave and Faith, stat accumulators, equipment and sprite palette. |
 | [RenderCommand_Allocate](RenderCommand_Allocate.md) | `0x140069A38` | [Graphics](../areas/graphics.md) | Allocates one command of the given size from the context's current 8 KB command block, writes its type, and returns the pointer. |
@@ -2059,8 +2068,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_1403015A4](sub_1403015A4.md) | `0x1403015A4` | [Event system](../areas/event-system.md) | Builds an event or message record from a text id, choosing a different id range depending on the text id's kind. |
 | [sub_140301ED8](sub_140301ED8.md) | `0x140301ED8` | [Event system](../areas/event-system.md) | Builds the text of an event message. |
 | [sub_14030476C](sub_14030476C.md) | `0x14030476C` | [Graphics](../areas/graphics.md) | State machine of a battle scene load with a second roster build (the checkpoint or rematch path): resets the look pool, builds both rosters, loads their looks and starts the turn engine. |
-| [sub_1403055F0](sub_1403055F0.md) | `0x1403055F0` | [Battle formulas](../areas/formulas.md) | Seeds the attack and defence bytes of the formula working area from the attacker's hands and accessory before a physical formula runs. |
-| [sub_140305A48](sub_140305A48.md) | `0x140305A48` | [Battle formulas](../areas/formulas.md) | Scales the working attack by a percentage tied to the equipped item category and stores the result as a 1/100 fraction. |
 | [sub_140305C18](sub_140305C18.md) | `0x140305C18` | [Battle formulas](../areas/formulas.md) | Applies the three multiplicative modifiers that follow the attack scale: a 4/3 step, a 3/2 step and a final halving. |
 | [sub_1403064D8](sub_1403064D8.md) | `0x1403064D8` | [Battle formulas](../areas/formulas.md) | The shared stat-sap effect: picks which stat byte the formula writes by the ability being resolved. |
 | [sub_1403067D0](sub_1403067D0.md) | `0x1403067D0` | [Battle](../areas/battle.md) | Post-dispatch step for the physical formulas (id below 7): it filters the pending status set, checks the defender's state and flags the result. |
@@ -2073,8 +2080,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_14030B1A0](sub_14030B1A0.md) | `0x14030B1A0` | [Battle](../areas/battle.md) | The preview twin of sub_1402828E4: works out the MP cost of the action under the cursor and the same refusal codes, without paying. |
 | [sub_14030B278](sub_14030B278.md) | `0x14030B278` | [Battle](../areas/battle.md) | Checks whether the unit can answer with an automatic item: it picks one of the two item words the unit carries, tests that the item is a usable weapon-slot item, and queues the fixed ability `0x1BF` when the test passes. |
 | [sub_14030B4F0](sub_14030B4F0.md) | `0x14030B4F0` | [Battle](../areas/battle.md) | Reaction and auto-item path: it picks an item or weapon reaction, builds the action for it and applies it without consuming the item. |
-| [sub_14030BE18](sub_14030BE18.md) | `0x14030BE18` | [Battle](../areas/battle.md) | The Brave roll that decides whether a reaction fires; on success it stores the reaction id and the amount the reaction acts on in the action block. |
-| [sub_14030BE68](sub_14030BE68.md) | `0x14030BE68` | [Battle](../areas/battle.md) | The second reaction helper: the same Brave roll as sub_14030BE18, only for a unit with status bit 0x01 at +0x63, and it stores the reaction id without copying the HP result. |
 | [sub_14030BF04](sub_14030BF04.md) | `0x14030BF04` | [Battle](../areas/battle.md) | Handles a break or destroy effect on a piece of equipment: it finds the item, checks whether it can break, and removes it from the slot. |
 | [sub_14030CAA8](sub_14030CAA8.md) | `0x14030CAA8` | [Battle](../areas/battle.md) | Applies a unit's pending status bits (bitset at unit-state +29..+33) to its status state, subject to immunity and conflict checks. |
 | [sub_14030CD08](sub_14030CD08.md) | `0x14030CD08` | [Battle](../areas/battle.md) | Finds a unit that learns the current ability from the action, rolling the learn chance; returns the unit index or -1. |
@@ -2584,6 +2589,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [WorldRoads_BuildMarkers](WorldRoads_BuildMarkers.md) | `0x140341788` | [Event system](../areas/event-system.md) | Builds the drawable marker points of every open road on the world map. |
 | [WorldRoute_Search](WorldRoute_Search.md) | `0x1402471FC` | [Event system](../areas/event-system.md) | Recursive shortest-route search over the open world-map roads; keeps the best road list. |
 | [WorldWeather_Update](WorldWeather_Update.md) | `0x140304330` | [Event system](../areas/event-system.md) | Updates the world map weather level when the calendar advances. |
+| [Zodiac_PairClass](Zodiac_PairClass.md) | `0x140305264` | [Battle formulas](../areas/formulas.md) | The zodiac class of two units for the preview, stored in dword 0x14186AFFC. |
 | [ZodiacStone_AnyMet](ZodiacStone_AnyMet.md) | `0x14016BC30` | [UI framework](../areas/ui-framework.md) | Tells whether any ZodiacStone row has its user_situation met. |
 | [ZodiacStone_AnyMetAndNew](ZodiacStone_AnyMetAndNew.md) | `0x14016BDB8` | [UI framework](../areas/ui-framework.md) | Tells whether any ZodiacStone row is met and still carries its new mark. |
 | [ZodiacStone_ClearNewMarks](ZodiacStone_ClearNewMarks.md) | `0x14016BF68` | [UI framework](../areas/ui-framework.md) | Clears the new mark of every ZodiacStone row that is met. |

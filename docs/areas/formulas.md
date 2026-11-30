@@ -2,9 +2,9 @@
 
 The battle formula functions, dispatched by formula id.
 
-Functions: 156, Observed behaviours: 1.
+Functions: 161, Globals: 2, Observed behaviours: 3.
 
-## Functions (156)
+## Functions (161)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -127,12 +127,14 @@ Functions: 156, Observed behaviours: 1.
 | [Formula_ElemBoostAction](../functions/Formula_ElemBoostAction.md) | `0x140305BE8` | Element boost from the ability's element: A = 5 * A / 4 when the caster's element mask has the ability record's element. |
 | [Formula_ElemBoostWeapon](../functions/Formula_ElemBoostWeapon.md) | `0x140305BB8` | Element boost from the weapon's element: A = 5 * A / 4 when the caster's element mask has the weapon's element. |
 | [Formula_ElementAffinity](../functions/Formula_ElementAffinity.md) | `0x140305554` | The target's element affinities applied to R+6: absorb, null, half, weak and the Oil double. |
+| [Formula_EvadeByAttackSide](../functions/Formula_EvadeByAttackSide.md) | `0x140305788` | Which side the target is hit from (front, side, back) and the evade bytes that count from there. |
 | [Formula_EvadeByteRoll](../functions/Formula_EvadeByteRoll.md) | `0x140305130` | One evade roll of Formula_EvadeRoll: a failed hit stores the miss reason. |
 | [Formula_EvadeRoll](../functions/Formula_EvadeRoll.md) | `0x14030588C` | The shared evade step of the physical and magic gates: scales the shown hit percent by the four evade bytes and rolls each of them. |
 | [Formula_FaithScale](../functions/Formula_FaithScale.md) | `0x140306258` | Scales R+6 by the caster's and the target's faith: R+6 = R+6 * casterFaith * targetFaith / 10000. |
 | [Formula_FinalizeAbsorb](../functions/Formula_FinalizeAbsorb.md) | `0x140306224` | Sets the kind bits of a damage result and turns an absorbed hit into a heal. |
 | [Formula_HealSwap](../functions/Formula_HealSwap.md) | `0x140306378` | Turns the computed amount into a heal, or into damage when the target is Undead. |
 | [Formula_KnockbackCalc](../functions/Formula_KnockbackCalc.md) | `0x140304DC0` | Works out the tile a hit target is knocked back to and queues it as a request. |
+| [Formula_LoadEvadeBytes](../functions/Formula_LoadEvadeBytes.md) | `0x1403055F0` | Loads the hit baseline and the target's four evade bytes before a physical hit is rolled. |
 | [Formula_MagicAvgDamage](../functions/Formula_MagicAvgDamage.md) | `0x140306F9C` | Sets A = MA and B = (MA + Y) / 2, then jumps into the magic damage tail. |
 | [Formula_MagicDamageTail](../functions/Formula_MagicDamageTail.md) | `0x140306F4C` | The tail of every stock magic damage formula: the magic modifier chain on A, the damage, the scene and affinity steps, and the status tail. |
 | [Formula_MagicHitElem](../functions/Formula_MagicHitElem.md) | `0x140307028` | Magic hit chance with the element boost and the faith factor: sets A = MA and B = X, runs the magic modifier chain, then the chance roll. |
@@ -152,21 +154,33 @@ Functions: 156, Observed behaviours: 1.
 | [Formula_TargetPassivePhys](../functions/Formula_TargetPassivePhys.md) | `0x140305D40` | The target's passive modifiers against a physical hit. |
 | [Formula_TargetStatusMag](../functions/Formula_TargetStatusMag.md) | `0x140305E64` | The target's status modifiers against a magic hit. |
 | [Formula_TargetStatusPhys](../functions/Formula_TargetStatusPhys.md) | `0x140305DF0` | The target's status modifiers against a physical hit. |
+| [Formula_WeaponAB](../functions/Formula_WeaponAB.md) | `0x140305A48` | Scales the working attack by a percentage tied to the equipped item category and stores the result as a 1/100 fraction. |
 | [Formula_ZeroResult](../functions/Formula_ZeroResult.md) | `0x140305504` | The stock no-effect result: nothing happens and the reason is 5 (nullified). |
 | [Formula_Zodiac](../functions/Formula_Zodiac.md) | `0x140305178` | The zodiac compatibility step on A: raises or lowers it by the pair of signs. |
 | [Knockback_PickLandingLayer](../functions/Knockback_PickLandingLayer.md) | `0x140304F44` | For a knockback: picks the height layer of the tile a target is pushed onto, and works out how far it falls. |
+| [Reaction_PickOnHit](../functions/Reaction_PickOnHit.md) | `0x14030BBA8` | Picks the one reaction the target (g_BattleActingUnit) rolls for when a result is applied, from its reaction bits. |
+| [Reaction_RollOnFormulaValue](../functions/Reaction_RollOnFormulaValue.md) | `0x14030BDC0` | The Brave roll of a reaction Reaction_PickOnHit chose, for a hit whose ability carries the reaction's flag bit. |
+| [Reaction_RollOnMpCost](../functions/Reaction_RollOnMpCost.md) | `0x14030BEB4` | The Brave roll of Faith Surge and Absorb MP: only for an action that cost MP. |
 | [Reaction_RollResultReactions](../functions/Reaction_RollResultReactions.md) | `0x14030BC64` | When a result is applied, rolls the target's reactions that work on the HP result itself: Mana Shield (445), Cup of Life (444) and Soulbind (446). |
 | [Rng_Percent](../functions/Rng_Percent.md) | `0x140278E68` | Draws a battle random number and tells whether it reaches a threshold on a given scale. |
 | [sub_1400FA94C](../functions/sub_1400FA94C.md) | `0x1400FA94C` | Fills an effect description (out) from a usable item's or an action's added-effect record. |
-| [sub_1403055F0](../functions/sub_1403055F0.md) | `0x1403055F0` | Seeds the attack and defence bytes of the formula working area from the attacker's hands and accessory before a physical formula runs. |
-| [sub_140305A48](../functions/sub_140305A48.md) | `0x140305A48` | Scales the working attack by a percentage tied to the equipped item category and stores the result as a 1/100 fraction. |
 | [sub_140305C18](../functions/sub_140305C18.md) | `0x140305C18` | Applies the three multiplicative modifiers that follow the attack scale: a 4/3 step, a 3/2 step and a final halving. |
 | [sub_1403064D8](../functions/sub_1403064D8.md) | `0x1403064D8` | The shared stat-sap effect: picks which stat byte the formula writes by the ability being resolved. |
 | [sub_140306C90](../functions/sub_140306C90.md) | `0x140306C90` | Second half of the physical attack setup: it applies the attacker's state modifiers after the hands are read and returns whether the action may continue. |
 | [sub_140306D70](../functions/sub_140306D70.md) | `0x140306D70` | Magic-side counterpart of the physical setup: it seeds the magic working bytes from the caster's hands and accessory. |
+| [Zodiac_PairClass](../functions/Zodiac_PairClass.md) | `0x140305264` | The zodiac class of two units for the preview, stored in dword 0x14186AFFC. |
 
-## Observed behaviours (1)
+## Globals (2)
+
+| Name | Address | Type | Summary |
+|---|---|---|---|
+| [g_ZodiacClassByDistance](../globals/g_ZodiacClassByDistance.md) | `0x140682F20` | `uint8[12]` | The zodiac class of two signs by their distance 0..11: 0, 0, 0, 1, 2, 0, 3, 0, 2, 1, 0, 0 (0 neutral, 1 bad, 2 good, 3 opposite). |
+| [g_ZodiacClassPercent](../globals/g_ZodiacClassPercent.md) | `0x140723720` | `int32[4]` | The zodiac percent of classes 0..3: 100, 75, 125, 100 (classes 4 and 5 are the immediates 50 and 150 beside its two readers). |
+
+## Observed behaviours (3)
 
 | Name | Scope | Summary |
 |---|---|---|
+| [EvadeCountsByAttackSide](../behaviors/EvadeCountsByAttackSide.md) | engine | A physical hit rolls against up to four evade bytes of the target: the accessory's, one per hand (a shield, or a weapon's parry) and the job's (+0x4B). |
 | [FormulaHandlersChooseTheirEffectByAbilityId](../behaviors/FormulaHandlersChooseTheirEffectByAbilityId.md) | engine (battle formulas) | Several shared formula handlers choose their effect by the ability id in the formula block's word +8, and the resolver tests a few single ids, so an ability id none of them lists takes the default branch (usually: no ... |
+| [ReactionsFireAtBravePercent](../behaviors/ReactionsFireAtBravePercent.md) | engine | Every reaction passive fires with a chance equal to the reacting unit's Brave: each one calls Rng_Percent(100, Brave), which fails when (15-bit random x 100) >> 15 reaches Brave. |
