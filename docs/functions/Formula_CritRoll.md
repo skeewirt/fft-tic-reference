@@ -15,6 +15,7 @@ The 4 percent critical hit: marks R+1, adds a random share of A and runs the kno
 ## Behavior
 
 - V: rand15 * 100 below 0x20000 (4 percent): R+1 = 1, A = A + A * rand15 / 32768 with a second random draw, then calls Formula_KnockbackCalc.
+- V: the bonus A * rand15 / 32768 is a signed product rounded toward zero (the sign bits masked to 7FFFh, added, then a shift by 15), added to the 16-bit A.
 - V: Battle_Rand15 (sub_14030D088) returns 0x4000 (its own constant) while g_BattleSimulating is non-zero, so a preview draws the same number every time and the first test (0x4000 * 100 = 1638400) is not below 0x20000: a preview never shows a critical.
 
 ## State touched
