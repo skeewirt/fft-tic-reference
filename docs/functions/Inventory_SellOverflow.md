@@ -4,7 +4,7 @@
 - **Area:** [Items and shops](../areas/items.md)
 - **Prototype:** `bool Inventory_SellOverflow(void)`
 - **Callers:** sub_1402EEE30 (one direct site)
-- **Callees:** Item_CountTotal, Item_SellPrice, sub_140284684, sub_140288590, __report_rangecheckfailure
+- **Callees:** Item_CountTotal, Item_SellPrice, Party_AddGil, sub_140288590, __report_rangecheckfailure
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -23,7 +23,7 @@ Sells down every inventory count above 99 and adds the gil, which is the overflo
 
 ## State touched
 
-- Calls: [Item_CountTotal](Item_CountTotal.md), [Item_SellPrice](Item_SellPrice.md), [sub_140288590](sub_140288590.md)
+- Calls: [Item_CountTotal](Item_CountTotal.md), [Item_SellPrice](Item_SellPrice.md), [Party_AddGil](Party_AddGil.md), [sub_140288590](sub_140288590.md)
 - Reads: [g_InventoryCounts](../globals/g_InventoryCounts.md)
 - Writes: [g_InventoryCounts](../globals/g_InventoryCounts.md)
 

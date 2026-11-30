@@ -24242,6 +24242,23 @@
       },
       "doc": "docs/functions/PartyUnit_WriteBackToSave.md"
     },
+    "Party_AddGil": {
+      "area": "items",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:0e37f30fe2bff4928c893bd6d9765e52d15c78f0448211bb7f422e3b627fc025",
+            "insn_count": 19,
+            "mnemonics": "sha256:566cf89371f5ad2f598dc5a5d8724dff5cb383a0ed8acdf06383cf97ff67c7e0",
+            "size": 59
+          },
+          "rva": "0x284684",
+          "size": 59
+        }
+      },
+      "doc": "docs/functions/Party_AddGil.md"
+    },
     "Party_AnyItemBelow99": {
       "area": "items",
       "builds": {

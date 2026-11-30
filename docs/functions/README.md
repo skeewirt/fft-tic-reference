@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2583 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2584 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1424,6 +1424,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [PagedText_WaitAndClose](PagedText_WaitAndClose.md) | `0x14036D870` | [UI framework](../areas/ui-framework.md) | Step of a screen that only runs the paged text widget until it finishes (table index 2). |
 | [Palette_ConvertToRgba](Palette_ConvertToRgba.md) | `0x14025EB10` | [Graphics](../areas/graphics.md) | Converts a 16- or 256-colour palette of 15-bit words into 32-bit colours with alpha. |
 | [PanelScreen_InitVram](PanelScreen_InitVram.md) | `0x14033D88C` | [UI framework](../areas/ui-framework.md) | Uploads the palette and strips of the second panel screen to VRAM. |
+| [Party_AddGil](Party_AddGil.md) | `0x140284684` | [Items and shops](../areas/items.md) | Adds a signed amount to the party's gil (event variable 44), kept between 0 and 99,999,999; returns the new gil. |
 | [Party_AnyItemBelow99](Party_AnyItemBelow99.md) | `0x1402D6688` | [Items and shops](../areas/items.md) | Answers whether any item held by the party has reached a high count. |
 | [Party_CountMasteredJobs](Party_CountMasteredJobs.md) | `0x140348828` | [Job data](../areas/job-data.md) | Counts the generic jobs whose every ability is learned and returns half of that count, capped at 7. |
 | [Party_CountUnitsAtLevel](Party_CountUnitsAtLevel.md) | `0x1400DC698` | [Battle](../areas/battle.md) | True when at least 5 party units have reached a level. |

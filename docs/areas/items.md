@@ -2,9 +2,9 @@
 
 Item records and categories, and the shops.
 
-Functions: 106, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 13, Tables: 33.
+Functions: 107, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 13, Tables: 33.
 
-## Functions (106)
+## Functions (107)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -35,6 +35,7 @@ Functions: 106, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [ItemOrder_SyncGroup](../functions/ItemOrder_SyncGroup.md) | `0x140285F80` | Brings the saved order list of one menu group in line with what the party owns: a newly owned id is put at the front, an id that is no longer owned is removed, and every other entry keeps its place. |
 | [ItemTable_GetName](../functions/ItemTable_GetName.md) | `0x1402B892C` | Returns the display name of an item from its Item-en row (nxd table 45), or null when the row is missing. |
 | [ItemTable_GetRowById](../functions/ItemTable_GetRowById.md) | `0x1402B889C` | Returns the Item-en row for an item id through the shared NXD table interface, or null when the row is absent. |
+| [Party_AddGil](../functions/Party_AddGil.md) | `0x140284684` | Adds a signed amount to the party's gil (event variable 44), kept between 0 and 99,999,999; returns the new gil. |
 | [Party_AnyItemBelow99](../functions/Party_AnyItemBelow99.md) | `0x1402D6688` | Answers whether any item held by the party has reached a high count. |
 | [Party_GainGil](../functions/Party_GainGil.md) | `0x14030CF38` | Adds gil to the party for a unit on the player side: an amount, plus a quarter of an item's price when an item id is given. |
 | [PoachersDen_AddStock](../functions/PoachersDen_AddStock.md) | `0x140287564` | Adds a signed delta to the Poachers' Den stock count of one item id and returns the resulting count, clamped to the byte range the store uses; the shop list builder calls it with a zero delta, so in the shop path it i... |
