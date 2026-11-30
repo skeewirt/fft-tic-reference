@@ -16,7 +16,8 @@ Fills a fresh save record with a newly generated unit: identity marker, starting
 
 - V: `kind` 0 = male generic (marker 0x80, job 74, flag byte +4 = 0x80), 1 = female generic (marker 0x81, flag 0x40), 3 = marker 0x82 with flag 0x20, job 74; any other value becomes 2 = a story unit (marker 1, job 1, flag 0x80).
 - V: the starting job is always 74 (Squire) for kinds 0, 1 and 3; it is written before the stats and is not read by the roll.
-- V: level byte +29 is 1 (the word at +28 is set to 256); Brave +30 and Faith +31 are each 40 + (31 * rand15 >> 15), so 40 to 70; kind 2 sets both to 70.
+- V: level byte +29 is 1 (the word at +28 is set to 256); Brave +30 and Faith +31 are each 40 + (31 * rand15 >> 15), so 40 to 70; kind 2 sets both to 70 (the jump at 0x14027542B lands on the Faith store with the same 70).
+- V (live 2026-11-29): the Warriors' Guild's candidates come from here: with the Brave and Faith constants, the job byte and the level byte changed in memory (90 + 11, 5 + 6, job 77, level 10), three new candidates at Dorter were level-10 Archers with Brave 93..97 and Faith 5..10.
 - V: birth sign byte +5 is 1 + (365 * rand15 >> 15), then the zodiac sign byte +6 comes from sub_140279328.
 - V: Unit_RollStartingStats(accumulators at +32, +35, +38, +41, +44; kind) rolls HP, MP, SP, PA, MA; the row is the kind, so the roll depends on gender and not on the job.
 - V: the equipment words at +14..+27 are seven 16-bit words copied from bytes 5..11 of the kind's 12-byte start row: kinds 0 and 1 = 157, 186, 255, 19, 255, 255, 255; kind 2 = 157, 186, 208, 19, 255, 255, 255; kind 3 = all 255 (255 means empty).

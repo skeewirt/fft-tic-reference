@@ -20,6 +20,9 @@ Ends one unit's turn: clears the active flag and applies the post-turn CT bonus.
 - V: `r9 = (unit[0x65] & 4) != 0` or `(unit[0x61] & 1) != 0` or `unit[0x1BA] != 0` ("turn given up").
 - V: `unit[0x1B8] = 0`; `ct = unit[0x41] + (dl ? 0 : 20) + (r9 ? 0 : 20)`; `unit[0x41] = min(ct, 60)`.
   So the bonus is 0, 20 or 40, capped at 60 (`0x1403106D9`-`0x1403106F8`, clamp immediate `0x3C`).
+- V (live 2026-11-29, a hardware write watch on a unit's CT byte, with the two 20s and the cap changed in memory to 60, 60 and 200): 
+  a unit that waited without moving or acting had its CT written here from 22 to 142; Battle_TurnEngine then set it to 42
+  (`CT % 100`, write at `0x14030F40E`) when the unit was picked again.
 - V: returns 1.
 
 ## Referenced by
