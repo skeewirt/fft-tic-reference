@@ -143,7 +143,7 @@ Functions: 153, Observed behaviours: 1.
 | [Formula_ReactionPrecheck](../functions/Formula_ReactionPrecheck.md) | `0x14030AF88` | Gate of the reaction-style handlers (Speechcraft, Throw): decides whether the reaction roll applies. |
 | [Formula_RevivePrecheck](../functions/Formula_RevivePrecheck.md) | `0x140309504` | Revive gate: runs the status tail and continues only when a status is pending or the target is Undead. |
 | [Formula_SceneVarElemMod](../functions/Formula_SceneVarElemMod.md) | `0x140306134` | Scene-variable element modifier on R+6: damage of some elements is cut or raised by the battle's scene variable 35. |
-| [Formula_StatusChance19](../functions/Formula_StatusChance19.md) | `0x140306C10` | The chance that a status effect goes with a damage hit: a 19 percent roll (Nanoflare-style id 219 uses a MA difference) that sets R+18 bit 0x200. |
+| [Formula_StatusChance19](../functions/Formula_StatusChance19.md) | `0x140306C10` | The chance that a status effect goes with a damage hit: a 19 percent roll (one ability id, 219, uses a MA difference) that sets R+18 bit 0x200. |
 | [Formula_StatusTailKeepHit](../functions/Formula_StatusTailKeepHit.md) | `0x140306944` | Runs the status application on the inflict record and restores the hit fields it may have touched. |
 | [Formula_StealGate](../functions/Formula_StealGate.md) | `0x14030647C` | The steal and break gate: turns the picked equipment into no effect when it is one of four protected ids or the target is protected. |
 | [Formula_StealGilApply](../functions/Formula_StealGilApply.md) | `0x140305FA8` | Gil theft result: the caster gains and the target loses an amount from level, Speed and Y. |

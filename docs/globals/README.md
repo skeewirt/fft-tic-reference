@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-230 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+232 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -12,6 +12,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_AbilityKind1_ItemByAbility](g_AbilityKind1_ItemByAbility.md) | `0x140785E18` | `uint8[14]` | The Item-command table: 14 bytes, ability 368 + i maps to item 240 + i (items 240..253). |
 | [g_AbilityKind2_ThrowCategory](g_AbilityKind2_ThrowCategory.md) | `0x140789290` | `uint8[12]` | The Throw table: 12 equip-category bytes, ability 382 + i maps to one category. |
 | [g_AbilityMpCost](g_AbilityMpCost.md) | `0x1407B078E` | `uint8` | The MP cost of the action being started or previewed: the action row's cost byte, halved for a unit with the halving passive; zero when no cost applies. |
+| [g_ActionExp](g_ActionExp.md) | `0x1407B078A` | `uint8` | The largest EXP the current action earned over its targets (g_FormulaBlock +0x1A): BattleResult_RaiseActionExp raises it, Battle_AwardUnitJp adds it to the actor's EXP and gives JP only when it is not 0. |
 | [g_ActionItemIdByte](g_ActionItemIdByte.md) | `0x1407B077E` | `uint8` | The item-id byte the battle action resolver leaves for the item formulas: the item id's low byte plus 0x10, so the formulas rebuild the id by adding 0xF0. |
 | [g_AiCommandTable](g_AiCommandTable.md) | `0x141872598` | `AiCommandEntry[16][34]` | The AI's candidate action table: 16 rows (one per AI unit) of 34 four-byte entries; each entry is an ability word and the command (skillset) byte it came from. |
 | [g_AiCurrentAction](g_AiCurrentAction.md) | `0x1418716A0` | `battle ai` | 16 bytes (+0x10 / +0x20 more): the action the AI is looking at, filled by Action_BuildCurrentAction: +0 command, +1 its charge time (I: AbilityAction +12; added to turn counts), +2 ability id (word), +4 a byte (? rang... |
@@ -103,6 +104,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_FaceG2dEntryByFace](g_FaceG2dEntryByFace.md) | `0x140714EA0` | `int32[206]` | g2d (pack) entry number per face number 0..205 for the HD layer (row 0 -1, rows 155..158 -1); four readers, each bounding the face with 0xCD. |
 | [g_FastForwardMultipliers](g_FastForwardMultipliers.md) | `0x140672018` | `int32[3]` | Game steps per displayed frame by fast-forward level: 1, 3, 5 (GlobalWork_GetSpeedMultiplier). |
 | [g_FastForwardStateTable](g_FastForwardStateTable.md) | `0x142FCF730` | `uint8[256]` | Per battle state (index g_BattleState): non-zero = fast-forward allowed. |
+| [g_FloatOneAndHalf](g_FloatOneAndHalf.md) | `0x140722E0C` | `float` | The read-only float 1.5 the code multiplies by: among its 13 code references, Battle_AwardUnitJp's equipment JP Boost (mulss at 0x1402835F3). |
 | [g_FormulaBlock](g_FormulaBlock.md) | `0x1407B0770` | `uint8[16]` | The block the action resolver and the formula handlers share, 0x48 bytes from 0x1407B0770: the request's action type, the ability being worked out (the word at +8, address 0x1407B0778), the weapon or item word, the in... |
 | [g_FrameTimestamp](g_FrameTimestamp.md) | `0x143CD9B68` | `int64 (1/300000 s)` | Latest accepted frame timestamp, written by App_RunFrame and read by the frame limiter. |
 | [g_GameUIManager](g_GameUIManager.md) | `0x143CD9DC8` | `void *` | The game's UI manager object: the movie controller flags are at +0xE0 and the movie host at +200 (record MovieController). |

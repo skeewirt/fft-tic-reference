@@ -54,6 +54,15 @@
       },
       "doc": "docs/globals/g_AbilityMpCost.md"
     },
+    "g_ActionExp": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x7b078a"
+        }
+      },
+      "doc": "docs/globals/g_ActionExp.md"
+    },
     "g_ActionItemIdByte": {
       "area": "battle",
       "builds": {
@@ -872,6 +881,15 @@
         }
       },
       "doc": "docs/globals/g_FastForwardStateTable.md"
+    },
+    "g_FloatOneAndHalf": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x722e0c"
+        }
+      },
+      "doc": "docs/globals/g_FloatOneAndHalf.md"
     },
     "g_FormulaBlock": {
       "area": "battle",

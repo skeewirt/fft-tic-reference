@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-294 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+295 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -132,6 +132,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [JobListBuilderCallersHold24Words](JobListBuilderCallersHold24Words.md) | engine (job list consumers) | JobList_BuildForPartyUnit is called by seven functions and each hands over a buffer sized for the stock list (24 words, 48 bytes); only the Jobs screen's own call uses the 48-word g_RuntimeJobList. |
 | [JobListEntryWordMeaning](JobListEntryWordMeaning.md) | engine (runtime job list) | How JobList_Build fills an entry and what the readers do with its three parts: the id is the low 13 bits the mask keeps, bit 13 means locked for the whole party, and bit 14 means the unit's own job in mode 2 and 'unlo... |
 | [JobNameAndHelpTextTags](JobNameAndHelpTextTags.md) | engine (UI text tags) | The text tags 'jobname' and 'jobhelp' print a Job row's name or help text; each takes a key and a variant, and a variant whose string is empty falls back to the other. |
+| [JobNinetyThreeIsTestedAcrossTheBattleCode](JobNinetyThreeIsTestedAcrossTheBattleCode.md) | engine (battle actions) | Job id 93 (Mime in the stock Job text table) is not a value in one place: the battle code compares a record's byte +3 (a battle unit's job byte) with 93 at about a dozen instructions, in the action, range, reaction, M... |
 | [JobsEquipmentShopScreens](JobsEquipmentShopScreens.md) | Units > Status, Jobs, equipment list, Outfitter (Buy) | Screen identities, cell layouts and the memory handles (job byte, item id, gil) of the world map management screens, as seen live. |
 | [JobTreeCursorNeighbourTable](JobTreeCursorNeighbourTable.md) | engine (Job Tree) | The Job Tree pad cursor does not search the screen for the nearest panel: each job row of the GeneralJob table names, for each of eight pad directions, up to two panels to move to. |
 | [JobTreeHoverFade](JobTreeHoverFade.md) | the focused Job Tree panel while its UnitJob CursorOver state plays | Focusing a panel plays the UnitJob component's CursorOver state at 60 Hz: the ring (UnitSelect) opacity 0 -> 1, the sprite (Unit) scale 1.125 -> 1.2 and the name tag fade in over frames 0 - 6 with the curves of the UI... |

@@ -29,7 +29,7 @@ Applies the resolved action to every target and starts each target's hit motion:
 ## Referenced by
 
 - Called by: [BattleAct_Step](BattleAct_Step.md)
-- Observed behaviours: [BattleKoCountsAndGreatestContribution](../behaviors/BattleKoCountsAndGreatestContribution.md)
+- Observed behaviours: [BattleKoCountsAndGreatestContribution](../behaviors/BattleKoCountsAndGreatestContribution.md), [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md)
 
 ## Notes
 

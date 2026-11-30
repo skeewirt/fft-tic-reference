@@ -10,7 +10,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-The chance that a status effect goes with a damage hit: a 19 percent roll (Nanoflare-style id 219 uses a MA difference) that sets R+18 bit 0x200.
+The chance that a status effect goes with a damage hit: a 19 percent roll (one ability id, 219, uses a MA difference) that sets R+18 bit 0x200.
 
 ## Behavior
 
@@ -18,6 +18,9 @@ The chance that a status effect goes with a damage hit: a 19 percent roll (Nanof
 - V: Rng_Percent(100, chance) false (the roll fell under the chance) sets R+18 bit 0x200.
 - V: returns true when bit 0x200 is clear (no status), and false when g_BattleSimulating is 2.
 - V: the composites run Formula_StatusTailKeepHit only when this returns 0.
+- V: the MA difference reads the byte +0x3F of g_BattleCasterUnit and of g_BattleActingUnit (the target); the three numbers are instruction operands: the id 219 at 0x140306C2B, the 45 at 0x140306C51, the 19 at 0x140306C58.
+- V: ability row 219 has no name and no text in the stock Ability text table (the row is blank).
+- I: so the MA-difference chance serves no stock ability the player sees; every stock damage-with-status ability rolls 19 percent.
 
 ## State touched
 

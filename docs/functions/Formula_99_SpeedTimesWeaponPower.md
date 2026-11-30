@@ -35,6 +35,10 @@ Damage = A x B (caster status, target passive and status, zodiac), element affin
 
 - Calls: [Formula_ReactionPrecheck](Formula_ReactionPrecheck.md), [Rng_Percent](Rng_Percent.md), [sub_140306C90](sub_140306C90.md), [Formula_CasterStatusMods](Formula_CasterStatusMods.md), [Formula_TargetPassivePhys](Formula_TargetPassivePhys.md), [Formula_TargetStatusPhys](Formula_TargetStatusPhys.md), [Formula_Zodiac](Formula_Zodiac.md), [Formula_DamageAB](Formula_DamageAB.md), [Formula_ElementAffinity](Formula_ElementAffinity.md), [Formula_FinalizeAbsorb](Formula_FinalizeAbsorb.md)
 
+## Referenced by
+
+- Observed behaviours: [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md)
+
 ## Notes
 
 Read whole in IDA 2026-11-18 (current build).

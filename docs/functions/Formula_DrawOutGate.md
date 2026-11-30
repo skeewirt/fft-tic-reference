@@ -23,6 +23,10 @@ The Draw Out katana break roll: writes the caster-side result with the broken-or
 
 - Calls: [Rng_Percent](Rng_Percent.md)
 
+## Referenced by
+
+- Observed behaviours: [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md)
+
 ## Notes
 
 102 bytes, read whole. Called by Formula_32 to Formula_35 (the Draw Out formulas).

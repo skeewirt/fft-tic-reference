@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 430, Structures: 72, Globals: 50, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 82, Tables: 89.
+Functions: 430, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 82, Tables: 89.
 
 ## Functions (430)
 
@@ -516,11 +516,12 @@ Functions: 430, Structures: 72, Globals: 50, Registries: 5, File formats: 1, Flo
 | [UiNumberField](../structs/UiNumberField.md) | 32 | One row of the StatusNumbersActorA table and the tables that share its shape. |
 | [WeaponHitSoundCuesRow](../structs/WeaponHitSoundCuesRow.md) | 1 | One row of BattleWeaponHitSoundCues. |
 
-## Globals (50)
+## Globals (52)
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
 | [g_AbilityMpCost](../globals/g_AbilityMpCost.md) | `0x1407B078E` | `uint8` | The MP cost of the action being started or previewed: the action row's cost byte, halved for a unit with the halving passive; zero when no cost applies. |
+| [g_ActionExp](../globals/g_ActionExp.md) | `0x1407B078A` | `uint8` | The largest EXP the current action earned over its targets (g_FormulaBlock +0x1A): BattleResult_RaiseActionExp raises it, Battle_AwardUnitJp adds it to the actor's EXP and gives JP only when it is not 0. |
 | [g_ActionItemIdByte](../globals/g_ActionItemIdByte.md) | `0x1407B077E` | `uint8` | The item-id byte the battle action resolver leaves for the item formulas: the item id's low byte plus 0x10, so the formulas rebuild the id by adding 0xF0. |
 | [g_AiCommandTable](../globals/g_AiCommandTable.md) | `0x141872598` | `AiCommandEntry[16][34]` | The AI's candidate action table: 16 rows (one per AI unit) of 34 four-byte entries; each entry is an ability word and the command (skillset) byte it came from. |
 | [g_BattleActingUnit](../globals/g_BattleActingUnit.md) | `0x14186AF68` | `ptr` | Pointer to the unit record the current battle action is worked out on: the TARGET of the action (the unit hit), although the name says acting; its byte at +0x97 carries the reaction flags and its byte at +0x61 the ite... |
@@ -550,6 +551,7 @@ Functions: 430, Structures: 72, Globals: 50, Registries: 5, File formats: 1, Flo
 | [g_CurrentMapId](../globals/g_CurrentMapId.md) | `0x140784478` | `int` | 32-bit id of the map being loaded or in play, stored by the map load task before it calls Map_LoadBattleData; MapResource_Read indexes the per-map resource pointer tables with it; 0x77777777 means no map; the other re... |
 | [g_EffectCameraBlock](../globals/g_EffectCameraBlock.md) | `0x1411A3860` | `void *` | Pointer to the effect section whose two 21-entry tables of 6-byte word triples (at +5392.. / +5518.. and +5856.. / +5982..) are zeroed and shifted by a RefinedVFXCameraControl row when an effect row is loaded. |
 | [g_FastForwardStateTable](../globals/g_FastForwardStateTable.md) | `0x142FCF730` | `uint8[256]` | Per battle state (index g_BattleState): non-zero = fast-forward allowed. |
+| [g_FloatOneAndHalf](../globals/g_FloatOneAndHalf.md) | `0x140722E0C` | `float` | The read-only float 1.5 the code multiplies by: among its 13 code references, Battle_AwardUnitJp's equipment JP Boost (mulss at 0x1402835F3). |
 | [g_FormulaBlock](../globals/g_FormulaBlock.md) | `0x1407B0770` | `uint8[16]` | The block the action resolver and the formula handlers share, 0x48 bytes from 0x1407B0770: the request's action type, the ability being worked out (the word at +8, address 0x1407B0778), the weapon or item word, the in... |
 | [g_LoadedMapId](../globals/g_LoadedMapId.md) | `0x142FF9EB8` | `int` | 32-bit id of the map the loader last accepted (a map with a block); read by the battle setup and the scene update, which compare it with stock map numbers; cleared by the scene reset |
 | [g_MessageDescriptor](../globals/g_MessageDescriptor.md) | `0x140783210` | `uint8[?]` | The current battle message descriptor: the message word at +0, the item id at +4 and the text id at +8. |

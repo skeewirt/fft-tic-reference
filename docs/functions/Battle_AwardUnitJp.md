@@ -22,6 +22,11 @@ Gives the acting battle unit the EXP and JP of the action in play and every othe
 - V: units flagged +6 bit 0x20 get the EXP but no JP. For the others: base JP = level / 4 + 8 + 2 x the level of the current job (the nibble at +228), 0 when the EXP byte is 0.
 - V: every other battle unit (slots 0..20) gets base / 4 JP in the same job through Unit_AwardJobJp, which keeps only units of the same side (+494 & 0x30) and of the right gender for Bard / Dancer (job index 17 / 18); the battle's JP percent does not apply to this share.
 - V: the acting unit gets base x the battle's JP percent / 100, then x 3 / 2 when +153 has bit 0x40 (the support ability JP Boost), else x 1.5 when +504 has bit 0x800 (JP Boost from an equipment attribute, ItemAttributeRow flag25); reported in byte 1, and the new job level in byte 3 when it changed.
+- V: rounding of the two boosts: the support path multiplies the award by 3 in integers and halves it with a signed shift corrected toward zero (the award is never negative, so it rounds down); the equipment path converts the award to a float, multiplies it by the constant 1.5 at 0x140722E0C (g_FloatOneAndHalf) and truncates. Both give the same award for every award below 2^24.
+- V: the two paths join at 0x1402835FF, where ebp still holds base x the battle's percent (the award before the boost is that / 100) and edi the boosted award.
+- V: only the acting unit's award is boosted: the quarter every other unit gets is given before, from the unboosted base.
+- V: Unit_AwardJobJp receives the whole award; byte 1 of the report gets only its low byte.
+- V: seen live (2026-11-29, battle percent 130): base 10 -> 13 before the boost; base 16 -> 20; base 12 -> 15 with neither flag.
 - V: seen live (2026-11-29, a random battle at Zeklaus Desert, battle percent 130): a level-1 Chemist hitting an enemy got 13 JP and every other unit 2 JP in Chemist.
 - I: this is the battle's per-action award path: it runs from the battle result notifier and writes the per-job totals.
 
