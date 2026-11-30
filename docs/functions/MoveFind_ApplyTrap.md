@@ -19,6 +19,7 @@ Applies the trap of a unit's tile to the unit as an action result.
 - I: kind 0 is Degenerator (a level loss), by elimination.
 - V: kind 1 inflicts status 39 Doom; kind 2 inflicts status 35 Sleep; kind 3 deals damage equal to max HP / 5.
 - I: kinds 1, 2 and 3 are Death Trap, Sleeping Gas and Steel Needle (matched by effect).
+- V: kind 3's damage is the max HP word (+0x32) multiplied by CCCCCCCDh, high half shifted right by 2: max HP / 5 rounded down, stored at result +6 with no clamp (the window is at 0x14030C53B..0x14030C54D).
 - V: kinds 4, 5 and 6 also exist here, but the Move-Find flags only produce kinds 0..3. Each sets one bit of the result's status set (in the bit order of kinds 1 and 2: kind 4 status 16 Oil, kind 5 status 24 Poison, kind 6 status 3 Undead); kind 4 also deals the unit's missing HP (max HP - HP) x a random 95..105 / 100 as damage, at least 1 and at most 999.
 - I: those bits are statuses 16 Oil, 24 Poison and 3 Undead, by the status byte order.
 - V: a status kind first asks Status_FilterPendingSets; when it refuses, the result becomes a miss.
