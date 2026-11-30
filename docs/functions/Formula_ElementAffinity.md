@@ -17,6 +17,9 @@ The target's element affinities applied to R+6: absorb, null, half, weak and the
 - V: with the element byte in cl: target +0x76 mask match sets R+18 bit 0x0400 (absorbed); +0x77 match calls Formula_ZeroResult (nullified); else +0x78 match halves R+6 and +0x79 match sets R+18 bit 0x0800 and doubles R+6.
 - V: in the same non-null branch, element & target +0x63 bit 0x80 (status 16, Oil) sets R+36 bit 0x80 (I: the remove set, status 16 is Oil, so the doubled hit takes Oil away), doubles R+6 and sets R+39 = 8 when Status_FilterPendingSets(0) is non-zero.
 - V: finally the element byte is stored at 0x1407B07BA.
+- V: the Oil test ANDs the element byte with the target's status byte +0x63 and branches on the sign of the result, so only an element with bit 0x80 (Fire) meets Oil (bit 0x80 of +0x63).
+- V: the halving is a signed word halved toward zero (movsx, cdq, sub, sar 1 at 0x140305591); each doubling adds the word to itself (16 bits, wrapping) at 0x1403055B1 and 0x1403055C8; the weakness and the Oil doubling stack (x 4).
+- V (seen live 2026-11-30, Fire on a Black Goblin whose bytes were written between previews, the three factors raised to 300 / 100 / 100 percent): weak 50, halved 16, Oil 16 against 16 with no bit; the preview runs this step before the play mode's x 1.10.
 
 ## State touched
 

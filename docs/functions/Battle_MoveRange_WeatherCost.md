@@ -16,6 +16,7 @@ The movement cost of the weather-dependent terrains: 1, 2 or 3 from event variab
 
 - V: v = SceneVar_Read(35); returns 1 when dword_140D3A830 bit 1 is set or v is below 2.
 - V: adds 3 to v when dword_140D3A830 bit 0 is set; then returns 1 for v below 3 or v = 5, 2 for v = 3 or 6, else 3.
+- V: the two costs are instruction operands: mov al, 3 at 0x14027ADA6 (weather 4, or 7 with the bit) and mov al, 2 at 0x14027ADAA (weather 3 or 6); with bit 0 set weather 2..4 become 5..7, which give the same costs as 2..4 (1, 2, 3).
 - I: variable 35 is the weather (SceneVar_Read's own code packs variables 35 and 36 into variable 34); the names of the values were not read.
 
 ## State touched
