@@ -17,6 +17,7 @@ Turns a work record's five 24-bit stat accumulators and the job row's growth pai
 - V: `work` is the work record (C). The accumulators are 3 bytes each at +123, +126, +129, +132, +135 (order HP, MP, SP, PA, MA); the growth pair for stat i is the C byte at +138+2i and the M byte at +139+2i, copied there from the job row by UnitWork_ApplyJobRow.
 - V: each stat is ((accumulator * M) / divisor) >> 14, at least 1. The divisor is 100 for every stat, except that HP and MP use 10 and a cap of 65535 (instead of 999) when bit 2 of work+6 is set (I: the egg/monster flag).
 - V: caps: HP and MP 999, SP 50, PA and MA 99. The accumulator itself is clamped to 24 bits and written back.
+- V: the HP / MP cap is built as sbb esi, esi / and esi, 0FC18h / add esi, 3E7h (0x140276F06..0x140276F11): 999, or 0xFC18 + 999 = 65535 with the flag. PA / MA 99 is ebx (mov ebx, 63h at 0x140276F89); Speed 50 is cmp eax, 32h / mov edx, 32h (0x140276FEB / 0x140276FF0), before the Speed word at work +0x80 is added.
 - V: destinations: HP max +50 and MP max +54 always; current HP +48 and current MP +52 only when `flags` is 0. SP goes to +58, PA to +56, MA to +57, all three skipped when `flags` bit 0 is set.
   - V: the store instructions are `0x140277082` (current HP), `0x140277078` (max HP), `0x140277058` (current MP), `0x14027704E` (max MP), `0x140277011` (SP), `0x140277048` (PA), `0x14027703E` (MA).
 - V: when bit 1 of work+155 is set, HP is multiplied by 6/5 after the cap (I: a status or equipment effect).

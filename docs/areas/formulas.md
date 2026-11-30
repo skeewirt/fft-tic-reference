@@ -2,12 +2,13 @@
 
 The battle formula functions, dispatched by formula id.
 
-Functions: 154, Observed behaviours: 1.
+Functions: 156, Observed behaviours: 1.
 
-## Functions (154)
+## Functions (156)
 
 | Name | Address | Purpose |
 |---|---|---|
+| [Battle_FallDamage](../functions/Battle_FallDamage.md) | `0x140309540` | The damage a knocked-back unit takes from the fall: (fall / 2 - Jump) x max HP / 10, at most 999. |
 | [Battle_Rand15](../functions/Battle_Rand15.md) | `0x14030D088` | The battle's random number: a 15-bit value, fixed while a forecast runs. |
 | [Formula_01_NormalAttack](../functions/Formula_01_NormalAttack.md) | `0x140307120` | Normal attack: the physical evade gate, then the whole weapon attack (weapon-type value x WP with the physical modifiers, critical and element), and the weapon's status on the 19 percent roll. |
 | [Formula_02_WeaponCastsSpell](../functions/Formula_02_WeaponCastsSpell.md) | `0x140307140` | Weapon attack that can cast a spell: the whole weapon attack, and on the 19 percent status roll the weapon's inflict byte becomes the ability resolved next instead of a status. |
@@ -154,6 +155,7 @@ Functions: 154, Observed behaviours: 1.
 | [Formula_ZeroResult](../functions/Formula_ZeroResult.md) | `0x140305504` | The stock no-effect result: nothing happens and the reason is 5 (nullified). |
 | [Formula_Zodiac](../functions/Formula_Zodiac.md) | `0x140305178` | The zodiac compatibility step on A: raises or lowers it by the pair of signs. |
 | [Knockback_PickLandingLayer](../functions/Knockback_PickLandingLayer.md) | `0x140304F44` | For a knockback: picks the height layer of the tile a target is pushed onto, and works out how far it falls. |
+| [Reaction_RollResultReactions](../functions/Reaction_RollResultReactions.md) | `0x14030BC64` | When a result is applied, rolls the target's reactions that work on the HP result itself: Mana Shield (445), Cup of Life (444) and Soulbind (446). |
 | [Rng_Percent](../functions/Rng_Percent.md) | `0x140278E68` | Draws a battle random number and tells whether it reaches a threshold on a given scale. |
 | [sub_1400FA94C](../functions/sub_1400FA94C.md) | `0x1400FA94C` | Fills an effect description (out) from a usable item's or an action's added-effect record. |
 | [sub_1403055F0](../functions/sub_1403055F0.md) | `0x1403055F0` | Seeds the attack and defence bytes of the formula working area from the attacker's hands and accessory before a physical formula runs. |

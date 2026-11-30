@@ -3,7 +3,7 @@
 - **Address:** `0x14030AF88`
 - **Area:** [Battle formulas](../areas/formulas.md)
 - **Prototype:** `int Formula_ReactionPrecheck(void)`
-- **Callers:** Battle_ApplyActionResult, Formula_42_Speechcraft, sub_140309380, sub_14030B4F0, sub_14030BBA8, sub_14030BC64
+- **Callers:** Battle_ApplyActionResult, Formula_42_Speechcraft, sub_140309380, sub_14030B4F0, sub_14030BBA8, Reaction_RollResultReactions
 - **Callees:** Unit_HasStatusGroup, Unit_GetActionGateState
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -24,7 +24,7 @@ Gate of the reaction-style handlers (Speechcraft, Throw): decides whether the re
 
 ## Referenced by
 
-- Called by: [Formula_99_SpeedTimesWeaponPower](Formula_99_SpeedTimesWeaponPower.md)
+- Called by: [Formula_99_SpeedTimesWeaponPower](Formula_99_SpeedTimesWeaponPower.md), [Reaction_RollResultReactions](Reaction_RollResultReactions.md)
 
 ## Notes
 

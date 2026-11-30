@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2581 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2583 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -50,6 +50,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_BuildEntryUnits](Battle_BuildEntryUnits.md) | `0x14030428C` | [Unit data](../areas/unit-data.md) | Builds the battle units of the current battle from its 16 entries: fetches the entry block, lets the battle's OverrideEntryData rows overwrite the entries, then places the units. |
 | [Battle_BuildRosterTeam](Battle_BuildRosterTeam.md) | `0x140270CE4` | [Battle](../areas/battle.md) | Fills the live 21-slot battle unit table (`g_BattleUnitTable`, `0x141853CE0`, stride 512) from a 5-entry spawn list, one team at a time. |
 | [Battle_CommandTask](Battle_CommandTask.md) | `0x140202B08` | [Battle](../areas/battle.md) | The per-frame player battle command task: advances the turn engine, claims the active unit, and puts up the command menu (Move / Abilities / Wait / Status) or hands the unit to the AI. |
+| [Battle_FallDamage](Battle_FallDamage.md) | `0x140309540` | [Battle formulas](../areas/formulas.md) | The damage a knocked-back unit takes from the fall: (fall / 2 - Jump) x max HP / 10, at most 999. |
 | [Battle_FindUnitNodeAt](Battle_FindUnitNodeAt.md) | `0x140260824` | [Battle](../areas/battle.md) | Returns the scene object for a unit standing at a tile coordinate, preferring the current actor when several objects match. |
 | [Battle_GetEntryBlock](Battle_GetEntryBlock.md) | `0x14028416C` | [Unit data](../areas/unit-data.md) | The 16 spawn entries (40 bytes each, 640 bytes) of the current battle inside the loaded entry data. |
 | [Battle_Init](Battle_Init.md) | `0x14020EF10` | [Battle](../areas/battle.md) | Allocates and resets the battle singletons when a battle starts: BattleControl, post-battle calculator, a 3008-byte battle object, the map-view camera manager, markers and the command menu. |
@@ -1463,6 +1464,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Prim_QueueKind6Record](Prim_QueueKind6Record.md) | `0x14031E0E8` | [Graphics](../areas/graphics.md) | Appends a kind-6 record (command byte 0xF3, constant 576) built from a rectangle to a draw list bucket. |
 | [Prim_QueueLine](Prim_QueueLine.md) | `0x14031D960` | [Graphics](../areas/graphics.md) | Appends a coloured line primitive to a draw list bucket. |
 | [RangeOverlay_BuildRowMasks](RangeOverlay_BuildRowMasks.md) | `0x140389B50` | [UI framework](../areas/ui-framework.md) | Builds the 18 row words of the range overlay diamond for a given distance. |
+| [Reaction_RollResultReactions](Reaction_RollResultReactions.md) | `0x14030BC64` | [Battle formulas](../areas/formulas.md) | When a result is applied, rolls the target's reactions that work on the HP result itself: Mana Shield (445), Cup of Life (444) and Soulbind (446). |
 | [Recruit_GenerateUnit](Recruit_GenerateUnit.md) | `0x140275310` | [Unit data](../areas/unit-data.md) | Fills a fresh save record with a newly generated unit: identity marker, starting job, birth sign, Brave and Faith, stat accumulators, equipment and sprite palette. |
 | [RenderCommand_Allocate](RenderCommand_Allocate.md) | `0x140069A38` | [Graphics](../areas/graphics.md) | Allocates one command of the given size from the context's current 8 KB command block, writes its type, and returns the pointer. |
 | [RenderCommand_ClearTarget](RenderCommand_ClearTarget.md) | `0x140054C24` | [Graphics](../areas/graphics.md) | Render-thread executor of the command type 0 that GUILayer_Composite and RenderContext_ResetFrame queue: clears one render target to the colour stored in the command. |

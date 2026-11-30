@@ -18,11 +18,11 @@ changes, EXP/level changes, status sets/clears and the death check. This is the 
 - V: `slot` must be 0..20 and `rec[1] != 0xFF`; it sets `qword_14186AF68 = rec` and
   `qword_14186AF70 = rec + 0x1BE` (the result block).
 - V: reads `curHP = u16(rec+0x30)`, `maxHP = u16(rec+0x32)`, `curMP = u16(rec+0x34)`, `maxMP = u16(rec+0x36)`.
-- V: `newHP = clamp(curHP + i16(result+8) - i16(result+6), 0, maxHP)`, then capped at 999; writes it back to the HP field at
+- V: `newHP = clamp(curHP + i16(result+8) - i16(result+6), 0, maxHP)` (no 999 here: the result words were capped before, by sub_14030A11C, and max HP by the unit builders; read again 2026-11-30); writes it back to the HP field at
   `0x14030A62F`.
-- V: `newMP = clamp(curMP + i16(result+12) - i16(result+10), 0, maxMP)`, capped 999; writes at
+- V: `newMP = clamp(curMP + i16(result+12) - i16(result+10), 0, maxMP)`; writes at
   `0x14030A638`.
-- V: applies result byte +20 to `+0x3A` Speed (cap 50), +21 to `+0x41` (cap -1 = none), +22 to `+0x38` PA,
+- V: applies result byte +20 to `+0x3A` Speed (cap 50), +21 to `+0x41` (cap -1 = none), +22 to `+0x38` PA (the caps are Unit_ChangeBattleStat's argument: mov r8b, 32h at 0x14030A646, mov r8d, 63h at 0x14030A66F, mov r8b, 63h at 0x14030A686),
   +23 to `+0x39` MA (cap 99), +24 to `+0x2B` Brave (cap 100, sign in bit 7), +25 to `+0x2D` Faith (cap 100).
 - V: result +42 is applied to `+0x28` (EXP) as a signed byte (bit 7 = subtract); afterwards `Unit_LevelUpFromExp` is
   called: at 100 EXP the level byte `+0x29` goes up by one (cap 99) and EXP resets to 0.

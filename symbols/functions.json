@@ -2397,6 +2397,23 @@
       },
       "doc": "docs/functions/Battle_CommandTask.md"
     },
+    "Battle_FallDamage": {
+      "area": "formulas",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:f3138daa008c30879b16a175b88c65321d39064582b2e7d59b99e95e62f58caf",
+            "insn_count": 41,
+            "mnemonics": "sha256:93f6e45b332b821cbc1bde3ca2b15003527b6fe1ee3685c9bf8e5a64b3377e71",
+            "size": 163
+          },
+          "rva": "0x309540",
+          "size": 163
+        }
+      },
+      "doc": "docs/functions/Battle_FallDamage.md"
+    },
     "Battle_FindUnitNodeAt": {
       "area": "battle",
       "builds": {
@@ -24768,6 +24785,23 @@
         }
       },
       "doc": "docs/functions/RangeOverlay_BuildRowMasks.md"
+    },
+    "Reaction_RollResultReactions": {
+      "area": "formulas",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:dc35a48490e504d6b69afa38de0700210963d54cf35996e63b0e252016f36285",
+            "insn_count": 48,
+            "mnemonics": "sha256:31ae249d8763ce5019f502a9c6b7f3c2ac6a3c46b83c732a520e22a795e64da7",
+            "size": 346
+          },
+          "rva": "0x30bc64",
+          "size": 346
+        }
+      },
+      "doc": "docs/functions/Reaction_RollResultReactions.md"
     },
     "Recruit_GenerateUnit": {
       "area": "unit-data",
