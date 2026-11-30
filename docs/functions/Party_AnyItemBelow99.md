@@ -37,6 +37,7 @@ adds the items the party members have equipped, and reports the first id whose t
 ## Referenced by
 
 - Called by: [sub_1402D6914](sub_1402D6914.md)
+- Observed behaviours: [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md)
 
 ## Open questions
 

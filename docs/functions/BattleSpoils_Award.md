@@ -26,7 +26,7 @@ Gives the party the spoils of a won battle: the units' gil and items, through an
 
 ## Referenced by
 
-- Observed behaviours: [EntryUnitsCarryVictorySpoils](../behaviors/EntryUnitsCarryVictorySpoils.md)
+- Observed behaviours: [EntryUnitsCarryVictorySpoils](../behaviors/EntryUnitsCarryVictorySpoils.md), [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md)
 
 ## Notes
 

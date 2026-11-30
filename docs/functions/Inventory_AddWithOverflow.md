@@ -29,6 +29,10 @@ Adds to an item's owned count with the game's 99 cap, sells the excess for gil, 
 - Reads: [g_InventoryCounts](../globals/g_InventoryCounts.md)
 - Writes: [g_InventoryCounts](../globals/g_InventoryCounts.md)
 
+## Referenced by
+
+- Observed behaviours: [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md)
+
 ## Notes
 
 The name is ours (IDB: sub_140101058). The prototype keeps the unused first pointer argument because the id arrives in dx and the report vector in r8; source-level three-argument forms that put the id first do not match the register use.

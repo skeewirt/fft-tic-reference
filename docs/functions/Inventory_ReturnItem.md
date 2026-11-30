@@ -44,6 +44,7 @@ counterpart of the item-consume path and leaves the same store it takes from.
 ## Referenced by
 
 - Called by: [sub_1402722D8](sub_1402722D8.md), [sub_14030BF04](sub_14030BF04.md)
+- Observed behaviours: [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md)
 
 ## Notes
 

@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-295 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+296 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -120,6 +120,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [ItemIdSpace](ItemIdSpace.md) | the item functions and every bound on an item id | Item ids are u16 wherever they are stored for units (roster, party, battle and preview records), but the code bounds them in three ways: the item functions serve 0..0x104 (two stock record arrays split at 0x100), abou... |
 | [ItemMenuListWordMarkOverlapsLargeIds](ItemMenuListWordMarkOverlapsLargeIds.md) | engine (shop and equip list) | A shop or equip list word holds the item id in its low bits and the 'cannot equip' mark in bit 14; an item id can be up to 15 bits wide, so for an id of 16,384 and above the id's own bit 14 and the mark are the same bit. |
 | [ItemRowGrammarBytesAndGates](ItemRowGrammarBytesAndGates.md) | engine (item rows) | Item row bytes +0x18..+0x1B are the four grammar bytes of the counted-noun record; +0x2C gates the 'item owned' story condition and the flagged state of the sell list row. |
+| [ItemStackOfNinetyNineIsCheckedByEachCaller](ItemStackOfNinetyNineIsCheckedByEachCaller.md) | engine | No item may be held more than 99 times (the bag count plus the copies the party wears). |
 | [JobAndAbilityDisplayFlagColumns](JobAndAbilityDisplayFlagColumns.md) | engine (job and ability windows) | Small flag columns of the Job, Ability and JobCommand tables that only change how a window draws. |
 | [JobArrayAccessesPutTheRecordPointerInTheIndexRegister](JobArrayAccessesPutTheRecordPointerInTheIndexRegister.md) | engine (per-unit job arrays) | Nine accesses of the per-unit job arrays are written with the byte offset in the register that stands first in the address and the pointer into the record in the register that stands second, so the record pointer is n... |
 | [JobArraysInThePartyRecordHoldStockIndicesOnly](JobArraysInThePartyRecordHoldStockIndicesOnly.md) | engine (party record) | In the 640-byte party record the per-job arrays are sized for the stock job indices, so an access with a larger index leaves its own array and, from a certain index, the record. |

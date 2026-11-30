@@ -26,7 +26,7 @@ Draws one shop list row: fills it (ShopItemList_FillRow), colours the owned coun
 
 ## Referenced by
 
-- Observed behaviours: [ItemRowGrammarBytesAndGates](../behaviors/ItemRowGrammarBytesAndGates.md)
+- Observed behaviours: [ItemRowGrammarBytesAndGates](../behaviors/ItemRowGrammarBytesAndGates.md), [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md)
 
 ## Open questions
 

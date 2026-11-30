@@ -27,6 +27,10 @@ Sells down every inventory count above 99 and adds the gil, which is the overflo
 - Reads: [g_InventoryCounts](../globals/g_InventoryCounts.md)
 - Writes: [g_InventoryCounts](../globals/g_InventoryCounts.md)
 
+## Referenced by
+
+- Observed behaviours: [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md)
+
 ## Notes
 
 - I: the 99 cap is a game rule carried in the code, not a width; it is separate from the 261 id bound.
