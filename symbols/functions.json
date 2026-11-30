@@ -33728,6 +33728,23 @@
       },
       "doc": "docs/functions/Unit_ApplyLevelGrowth.md"
     },
+    "Unit_ApplyMoveJumpBonuses": {
+      "area": "unit-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 43,
+            "mnemonics": "sha256:0ab383ee838c59921b9aa619d9405b7154fc5e9cb3868e81014c544c665b92cb",
+            "size": 151
+          },
+          "rva": "0x277c58",
+          "size": 151
+        }
+      },
+      "doc": "docs/functions/Unit_ApplyMoveJumpBonuses.md"
+    },
     "Unit_ApplySpawnRecord": {
       "area": "unit-data",
       "builds": {

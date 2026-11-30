@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2580 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2581 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -2460,6 +2460,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [UITitleMenu_BindNodes](UITitleMenu_BindNodes.md) | `0x1401C3EB0` | [UI framework](../areas/ui-framework.md) | The title menu add-on's node binding (vtable slot 4): finds the TitleEnhanced and Menu nodes and the six MenuButton nodes, and tags them for the event handler. |
 | [Unit_ApplyEquipment](Unit_ApplyEquipment.md) | `0x1402779EC` | [Unit data](../areas/unit-data.md) | Adds the armor and attribute contributions of a unit's equipped items to the unit's stats. |
 | [Unit_ApplyLevelGrowth](Unit_ApplyLevelGrowth.md) | `0x140278B24` | [Unit data](../areas/unit-data.md) | Raises a save record's level by a number of levels, growing the five 24-bit stat accumulators at each step from the job row's growth C values. |
+| [Unit_ApplyMoveJumpBonuses](Unit_ApplyMoveJumpBonuses.md) | `0x140277C58` | [Unit data](../areas/unit-data.md) | Adds the Move and Jump bonuses of the unit's movement ability bits to Move (+0x42) and Jump (+0x43) and caps them; with keepHpMp 0 it first fills HP and MP to their max. |
 | [Unit_ApplySpawnRecord](Unit_ApplySpawnRecord.md) | `0x14027612C` | [Unit data](../areas/unit-data.md) | Applies a 40-byte spawn entry to a unit work record before the job and stat build: copies the side and presence byte, picks the save-record path for party and guest units, and sets level, birthday, Brave and Faith wit... |
 | [Unit_AwardJobJp](Unit_AwardJobJp.md) | `0x140283664` | [Job data](../areas/job-data.md) | Adds JP to one job of a battle unit: current JP and total JP (both capped at 9999), recomputes the job's level from the total and rebuilds the unit's unlock mask. |
 | [Unit_BuildAbilityBits](Unit_BuildAbilityBits.md) | `0x140276DF4` | [Unit data](../areas/unit-data.md) | Rebuilds a battle unit's passive-ability bit map from its innate ability words and its equipped reaction, support and movement ability. |

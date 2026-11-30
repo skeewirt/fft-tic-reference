@@ -2,9 +2,9 @@
 
 Unit save, work and party records, stat and growth computation, egg hatching and scripted battle entries.
 
-Functions: 76, Structures: 4, Globals: 6, Registries: 3, Observed behaviours: 7, Tables: 1.
+Functions: 77, Structures: 4, Globals: 6, Registries: 3, Observed behaviours: 7, Tables: 1.
 
-## Functions (76)
+## Functions (77)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -60,6 +60,7 @@ Functions: 76, Structures: 4, Globals: 6, Registries: 3, Observed behaviours: 7,
 | [sub_140396D08](../functions/sub_140396D08.md) | `0x140396D08` | Validates an equip preview against the unit's current equipment: it compares the candidate item with the item already in the slot and with the job's equip rules. |
 | [Unit_ApplyEquipment](../functions/Unit_ApplyEquipment.md) | `0x1402779EC` | Adds the armor and attribute contributions of a unit's equipped items to the unit's stats. |
 | [Unit_ApplyLevelGrowth](../functions/Unit_ApplyLevelGrowth.md) | `0x140278B24` | Raises a save record's level by a number of levels, growing the five 24-bit stat accumulators at each step from the job row's growth C values. |
+| [Unit_ApplyMoveJumpBonuses](../functions/Unit_ApplyMoveJumpBonuses.md) | `0x140277C58` | Adds the Move and Jump bonuses of the unit's movement ability bits to Move (+0x42) and Jump (+0x43) and caps them; with keepHpMp 0 it first fills HP and MP to their max. |
 | [Unit_ApplySpawnRecord](../functions/Unit_ApplySpawnRecord.md) | `0x14027612C` | Applies a 40-byte spawn entry to a unit work record before the job and stat build: copies the side and presence byte, picks the save-record path for party and guest units, and sets level, birthday, Brave and Faith wit... |
 | [Unit_BuildAbilityBits](../functions/Unit_BuildAbilityBits.md) | `0x140276DF4` | Rebuilds a battle unit's passive-ability bit map from its innate ability words and its equipped reaction, support and movement ability. |
 | [Unit_BuildFromRecord](../functions/Unit_BuildFromRecord.md) | `0x140275CA4` | Builds a unit work record from a spawn record: applies the record, sets up job state, abilities and growth, computes the stats and the starting equipment. |
