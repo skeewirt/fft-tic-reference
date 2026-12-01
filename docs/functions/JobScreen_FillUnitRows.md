@@ -23,6 +23,7 @@ Fills the job menu rows for the selected party unit: the static job record, the 
 - V: the routine writes the screen state words at 0x141876B00 and the static record, so a second call refreshes rather than rebuilds.
 - I: the once-only guard is the same pattern the job screen uses on its other pages; the flag byte is the page-initialised marker.
 - ?: which of the four read values maps to which menu column; the column order was not read.
+- V: the help text of a row is 0x6000 + its job; for job 0xA1 it is 0x6000 + 0xA4 when the selected unit's (the table at r15, index g_SelectedUnitIndex) job-level byte +0xC7 has a low nibble of 8 or more; the paths meet at 0x1402B91CD.
 
 ## State touched
 
@@ -31,7 +32,7 @@ Fills the job menu rows for the selected party unit: the static job record, the 
 
 ## Referenced by
 
-- Observed behaviours: [JobListBuilderCallersHold24Words](../behaviors/JobListBuilderCallersHold24Words.md)
+- Observed behaviours: [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md), [JobListBuilderCallersHold24Words](../behaviors/JobListBuilderCallersHold24Words.md)
 - Reads tables: [JobUnitRowsScriptLang0](../tables/JobUnitRowsScriptLang0.md), [JobUnitRowsScriptLang1](../tables/JobUnitRowsScriptLang1.md), [JobUnitRowsScriptLang2](../tables/JobUnitRowsScriptLang2.md), [JobUnitRowsScriptLang3](../tables/JobUnitRowsScriptLang3.md)
 
 ## Notes

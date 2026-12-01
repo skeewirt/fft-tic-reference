@@ -2,9 +2,9 @@
 
 Job table accessors, job records, skillsets, learning and job icon paths.
 
-Functions: 38, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 30, Tables: 15.
+Functions: 40, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 32, Tables: 15.
 
-## Functions (38)
+## Functions (40)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -24,6 +24,8 @@ Functions: 38, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed beh
 | [JobCommandTable_GetRow](../functions/JobCommandTable_GetRow.md) | `0x1400F84F4` | Returns the JobCommand-en row (table 41, cache qword_143CDA2E0). |
 | [JobLearnList_ReadSelectedJp](../functions/JobLearnList_ReadSelectedJp.md) | `0x1402B9384` | The JP the Learn Abilities list shows: the selected party unit's JP in the job the Jobs screen has selected. |
 | [JobList_BuildForPartyUnit](../functions/JobList_BuildForPartyUnit.md) | `0x14028662C` | Builds the job list of one party unit: points the bit reader at its unlock mask and calls JobList_Build with its job, marker and flags. |
+| [JobMenu2_ReadNextLevelJp](../functions/JobMenu2_ReadNextLevelJp.md) | `0x1403928D4` | The second copy of JobMenu_ReadNextLevelJp: the next-level JP threshold of one job row, or a 'no next level' flag at level 8. |
+| [JobMenu_ReadNextLevelJp](../functions/JobMenu_ReadNextLevelJp.md) | `0x1402B9044` | The job screen's next-level JP of one row: the JP threshold of the next level, or a 'no next level' flag at level 8. |
 | [JobRecord_FromJobId](../functions/JobRecord_FromJobId.md) | `0x1400FBB7C` | Builds the 148-byte job record used by the job tree and job-change screens from a job key and the unit's job arrays. |
 | [JobScreen_BuildTabList](../functions/JobScreen_BuildTabList.md) | `0x140367A30` | Builds the list of one tab of the ability screen of the selected party unit into word_142E93E40: tab 1 = the secondary skillsets as (job, skillset) entries, tabs 2..5 = sub_14028A8B0's lists. |
 | [JobScreen_FindJobOfSkillset](../functions/JobScreen_FindJobOfSkillset.md) | `0x140367888` | Finds which job a secondary skillset belongs to for the selected party unit: the first (job, skillset) pair of the unit's secondary list whose skillset matches, else the unit's own job; then hands (job, skillset) on. |
@@ -86,7 +88,7 @@ Functions: 38, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed beh
 |---|---|
 | [ScriptedBattleUnitsFromEntries](../flows/ScriptedBattleUnitsFromEntries.md) | How a scripted battle gets its units: the battle key picks 16 entries, the OverrideEntryData rows of the key overwrite them in place, and battle unit i is built from entry i with row i. |
 
-## Observed behaviours (30)
+## Observed behaviours (32)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -98,11 +100,13 @@ Functions: 38, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed beh
 | [BattlePanelsNameTheJobByte](../behaviors/BattlePanelsNameTheJobByte.md) | engine (battle unit panels) | The battle's unit panels and command screens name a unit's job from its job byte (+3) or from the first listed job whose row holds a skillset, never from a party word. |
 | [BattleRosterCopiesCarryTheBattleSlotAt44](../behaviors/BattleRosterCopiesCarryTheBattleSlotAt44.md) | engine (battle party records) | In battle the party records are copies of battle unit records: PartyUnit_FillFromWorkRecord fills the battle roster records from the battle unit table, writing the unit's battle slot at +44 and its save slot at +0x1E,... |
 | [CombatSetJobBytesAreOnlyCopied](../behaviors/CombatSetJobBytesAreOnlyCopied.md) | engine (party and save records) | The three combat-set job bytes of a unit record (party record +462, +550, +638; save record +380, +468, +556) are never read as a job by the status, equipment or combat-set screens: every access seen is a whole-record... |
+| [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md) | engine | A unit of job 0xA1 (161) uses job row 0xA4 (164) once its level nibble for job index 21 is 8 or more: growth, job row, equipment and evade, abilities and the help text all read row 164 then. |
 | [JobArrayAccessesPutTheRecordPointerInTheIndexRegister](../behaviors/JobArrayAccessesPutTheRecordPointerInTheIndexRegister.md) | engine (per-unit job arrays) | Nine accesses of the per-unit job arrays are written with the byte offset in the register that stands first in the address and the pointer into the record in the register that stands second, so the record pointer is n... |
 | [JobArraysInThePartyRecordHoldStockIndicesOnly](../behaviors/JobArraysInThePartyRecordHoldStockIndicesOnly.md) | engine (party record) | In the 640-byte party record the per-job arrays are sized for the stock job indices, so an access with a larger index leaves its own array and, from a certain index, the record. |
 | [JobCardComesFromTheJobTypeRow](../behaviors/JobCardComesFromTheJobTypeRow.md) | engine (job card art on the Status screen) | The job card (the large faded painting behind the right half of the Status panel) is chosen by the job's JobType row, not by the job row's icon_part (that is the small job icon): Job row +24 names a JobType row, whose... |
 | [JobChangeReachesTheSaveRecordOnlyThroughWriteBack](../behaviors/JobChangeReachesTheSaveRecordOnlyThroughWriteBack.md) | engine (Jobs screen, party and save records) | Changing a unit's job on the Jobs screen changes the save record's job byte (+2) in exactly one place: PartyUnit_WriteBackToSave copies the low byte of the party record's job word (+0x24) into it. |
 | [JobLearnedBitsPointerIsBuiltFromTheUnitRecord](../behaviors/JobLearnedBitsPointerIsBuiltFromTheUnitRecord.md) | engine | The readers of a job's learned bits compute a pointer into the unit record (unit record + 123 + 3 * job index) and hand it to the bit reader, which reads 24 bits = 3 bytes. |
+| [JobLevelsStopAtEight](../behaviors/JobLevelsStopAtEight.md) | engine | A job's level is the number of thresholds of its GeneralJob curve (job_level_jp) that the total JP reaches, counted for levels 1..8 only. |
 | [JobLevelZeroDrawsDashesAndGreysChangeJob](../behaviors/JobLevelZeroDrawsDashesAndGreysChangeJob.md) | engine (Change Job grid and job popup) | A job whose level reads as 0 draws 'Lv. |
 | [JobListBuilderCallersHold24Words](../behaviors/JobListBuilderCallersHold24Words.md) | engine (job list consumers) | JobList_BuildForPartyUnit is called by seven functions and each hands over a buffer sized for the stock list (24 words, 48 bytes); only the Jobs screen's own call uses the 48-word g_RuntimeJobList. |
 | [JobListEntryWordMeaning](../behaviors/JobListEntryWordMeaning.md) | engine (runtime job list) | How JobList_Build fills an entry and what the readers do with its three parts: the id is the low 13 bits the mask keeps, bit 13 means locked for the whole party, and bit 14 means the unit's own job in mode 2 and 'unlo... |

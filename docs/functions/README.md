@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2590 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2591 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1182,6 +1182,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [JobList_SelectEntry](JobList_SelectEntry.md) | `0x14012F7F4` | [Job list and unlock](../areas/job-list.md) | Handler for screen message 128 (a tree panel was clicked): puts the job-change list cursor on cell `idx`, moves the highlight there and switches the list mode. |
 | [JobList_StoreCell](JobList_StoreCell.md) | `0x14012EC5C` | [Job list and unlock](../areas/job-list.md) | Copies a 148-byte job record into cell `index` of the job-change list (addon+0x2280+148*index); `if (index >= 19) return` (cmp at 0x14012EC81). |
 | [JobListScreen_GetCursorIndex](JobListScreen_GetCursorIndex.md) | `0x140116100` | [Job list and unlock](../areas/job-list.md) | Returns the job-change list's current cursor index through the holder object that owns the list addon. |
+| [JobMenu2_ReadNextLevelJp](JobMenu2_ReadNextLevelJp.md) | `0x1403928D4` | [Job data](../areas/job-data.md) | The second copy of JobMenu_ReadNextLevelJp: the next-level JP threshold of one job row, or a 'no next level' flag at level 8. |
+| [JobMenu_ReadNextLevelJp](JobMenu_ReadNextLevelJp.md) | `0x1402B9044` | [Job data](../areas/job-data.md) | The job screen's next-level JP of one row: the JP threshold of the next level, or a 'no next level' flag at level 8. |
 | [JobRecord_FillIconAndGenericFlag](JobRecord_FillIconAndGenericFlag.md) | `0x1400FBEB8` | [Job tree](../areas/job-tree.md) | Looks up the Job row, then the JobType table (id 0xC8) row, and stores an icon id (male/female) at out[0]; out[4] = 'not a generic job' flag. |
 | [JobRecord_FromJobId](JobRecord_FromJobId.md) | `0x1400FBB7C` | [Job data](../areas/job-data.md) | Builds the 148-byte job record used by the job tree and job-change screens from a job key and the unit's job arrays. |
 | [JobScreen_BuildAbilityTabList](JobScreen_BuildAbilityTabList.md) | `0x14028A770` | [Job tree](../areas/job-tree.md) | Builds the ability list of one tab for the party member the job screen has selected, then hands it to the job screen list builder. |
@@ -2191,7 +2193,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_140392800](sub_140392800.md) | `0x140392800` | [Job tree](../areas/job-tree.md) | Job screen reader: it returns the JP the party has in one job and copies the job id into the screen state. |
 | [sub_14039284C](sub_14039284C.md) | `0x14039284C` | [Job tree](../areas/job-tree.md) | Job screen reader: it stores a second value of the same job state block, next to sub_140392800. |
 | [sub_140392884](sub_140392884.md) | `0x140392884` | [Job tree](../areas/job-tree.md) | Job screen reader: it writes the third word of the job state block after mapping the job id. |
-| [sub_1403928D4](sub_1403928D4.md) | `0x1403928D4` | [Job tree](../areas/job-tree.md) | Job screen reader: it converts the party's JP into a job level through Job_GetJpForLevel and stores it. |
 | [sub_14039297C](sub_14039297C.md) | `0x14039297C` | [Job tree](../areas/job-tree.md) | Job screen task: it runs the job page's input loop and calls the four job-state readers to refresh the page. |
 | [sub_140393250](sub_140393250.md) | `0x140393250` | [Items and shops](../areas/items.md) | The item screen's row-icon callback: it maps one list index to the item record's category byte and publishes the two palette bytes and the fixed icon state the row draw reads. |
 | [sub_1403932C8](sub_1403932C8.md) | `0x1403932C8` | [Items and shops](../areas/items.md) | The item screen's second row-icon callback: it takes one list index, masks the table word to an item id and hands it to `ItemIcon_Set`. |

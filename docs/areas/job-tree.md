@@ -2,9 +2,9 @@
 
 The Job Tree screen: JobTree_* and JobRecord_* pages.
 
-Functions: 45, Structures: 4, Flows: 1, Observed behaviours: 7.
+Functions: 44, Structures: 4, Flows: 1, Observed behaviours: 7.
 
-## Functions (45)
+## Functions (44)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -49,7 +49,6 @@ Functions: 45, Structures: 4, Flows: 1, Observed behaviours: 7.
 | [sub_140392800](../functions/sub_140392800.md) | `0x140392800` | Job screen reader: it returns the JP the party has in one job and copies the job id into the screen state. |
 | [sub_14039284C](../functions/sub_14039284C.md) | `0x14039284C` | Job screen reader: it stores a second value of the same job state block, next to sub_140392800. |
 | [sub_140392884](../functions/sub_140392884.md) | `0x140392884` | Job screen reader: it writes the third word of the job state block after mapping the job id. |
-| [sub_1403928D4](../functions/sub_1403928D4.md) | `0x1403928D4` | Job screen reader: it converts the party's JP into a job level through Job_GetJpForLevel and stores it. |
 | [sub_14039297C](../functions/sub_14039297C.md) | `0x14039297C` | Job screen task: it runs the job page's input loop and calls the four job-state readers to refresh the page. |
 | [UIGadgetFFTOJobDetailWindow_SetJob](../functions/UIGadgetFFTOJobDetailWindow_SetJob.md) | `0x1402A7474` | Fills the job detail window for one job record: the name / level texts, the job icon, the Show / Hide / ShowNext states and the up to four innate ability slots (Sp0..Sp3, with Good / Bad colouring: Bad for an ability ... |
 | [UIGadgetFFTOJobDetailWindowWithButton_SetJobArgs](../functions/UIGadgetFFTOJobDetailWindowWithButton_SetJobArgs.md) | `0x1402A7C38` | Slot 8 of the 'with button' job detail window (called from UIGadgetFFTOJobDetailWindow_SetJob through virtual +64): resets the text argument list at w+1168, pushes the job id and a flag, refreshes the text and refits ... |

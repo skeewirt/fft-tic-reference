@@ -14,6 +14,7 @@ Builds the 148-byte job record used by the job tree and job-change screens from 
 
 ## Behavior
 
+- V: the level test is a compare with 8 at 0x1400FBE2B: 8 or more stores 0x20000000 at rec+84 (the 'no next level' value the panels read); below it rec+84 = job_level_jp[level + 1] - the total JP word (for job 0xA1, minus 0x20000000).
 - V: stores the key's job id at rec+72.
 - V: the Job row is taken from the key id (or the key's +36 field when the id is not positive) via JobTable_GetRow; rec+64 receives the row's dword at +44 (icon_part, the job icon number), 0 if no row.
 - V: rec+0..63 receives the display text: a formatted UI text 0x3FA with the job id and a flag (key +32 bit 0x40) for positive ids, or text 0x50 otherwise.
@@ -31,7 +32,7 @@ Builds the 148-byte job record used by the job tree and job-change screens from 
 ## Referenced by
 
 - Called by: [BattleCommand_BuildScreen](BattleCommand_BuildScreen.md), [BattleUnit_BuildJobRecord](BattleUnit_BuildJobRecord.md), [JobScreen_ShowJobAbilities](JobScreen_ShowJobAbilities.md), [UnitInfo_FillFromBattleUnit](UnitInfo_FillFromBattleUnit.md), [sub_14022F868](sub_14022F868.md), [sub_1402C185C](sub_1402C185C.md), [sub_140367AA0](sub_140367AA0.md)
-- Observed behaviours: [BattleCommandHeaderTakesTheUnitsJobByte](../behaviors/BattleCommandHeaderTakesTheUnitsJobByte.md), [BattlePanelJobLineShowsDashesAtLevelZero](../behaviors/BattlePanelJobLineShowsDashesAtLevelZero.md), [BattlePanelsNameTheJobByte](../behaviors/BattlePanelsNameTheJobByte.md), [JobArrayAccessesPutTheRecordPointerInTheIndexRegister](../behaviors/JobArrayAccessesPutTheRecordPointerInTheIndexRegister.md), [JobArraysInThePartyRecordHoldStockIndicesOnly](../behaviors/JobArraysInThePartyRecordHoldStockIndicesOnly.md), [JobLevelZeroDrawsDashesAndGreysChangeJob](../behaviors/JobLevelZeroDrawsDashesAndGreysChangeJob.md)
+- Observed behaviours: [BattleCommandHeaderTakesTheUnitsJobByte](../behaviors/BattleCommandHeaderTakesTheUnitsJobByte.md), [BattlePanelJobLineShowsDashesAtLevelZero](../behaviors/BattlePanelJobLineShowsDashesAtLevelZero.md), [BattlePanelsNameTheJobByte](../behaviors/BattlePanelsNameTheJobByte.md), [JobArrayAccessesPutTheRecordPointerInTheIndexRegister](../behaviors/JobArrayAccessesPutTheRecordPointerInTheIndexRegister.md), [JobArraysInThePartyRecordHoldStockIndicesOnly](../behaviors/JobArraysInThePartyRecordHoldStockIndicesOnly.md), [JobLevelZeroDrawsDashesAndGreysChangeJob](../behaviors/JobLevelZeroDrawsDashesAndGreysChangeJob.md), [JobLevelsStopAtEight](../behaviors/JobLevelsStopAtEight.md)
 
 ## Notes
 

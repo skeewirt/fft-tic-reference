@@ -19,6 +19,7 @@ Sets a unit work record's skillset and innate ability words from its job row (he
 - V: the job id is stored in a stack slot (rsp+0x48) and the four innate ability words at +10 are built from row bytes 1..8 of the row of that stored job, after the (not read here) middle part that handles the unit's team bits and the learned-ability bytes at +162..+227.
 - V: for a unit built from a spawn record, the OverrideEntryData row (third argument) is read: its array at +0x4C (granted_abilities: offset dword +0x4C, count +0x50, i32 elements, low 16 bits used), its array at +0x54 (withheld_abilities: offset +0x54, count +0x58) and its byte +0x9A (free_abilities). List 1 is the spawn record's reaction / support / movement words (below 0x1FE) plus the granted array, list 2 the withheld array.
 - V: both lists and the byte +0x9A are passed to Unit_QueueJobAbilitiesToLearn for each pair of generic jobs (see the behaviour EntryAbilityListsOfPreplacedUnits).
+- V: the job row: job 0xA1 (161) reads row 164 (0xA4) instead when the low nibble of the job-level byte 10 (job index 21) is 8 or more, tested after a compare of the job byte with 0xA1 (battle unit +3, +0xEE; the paths meet at 0x1402771FB with the row in cl).
 - V (2026-11-10): for a human unit (c + 6 & 0xC0) built from a spawn record, its loop over the level bytes c + 228..237 gives job indices 0..19 their starting JP (Unit_InitJobJp) and queues their abilities (Unit_QueueJobAbilitiesToLearn).
 - V: the spawn record's three R / S / M words join the learn queue only below 0x1FE (dx, shared by the three compares at 0x1402772E2, 0x1402772F3, 0x140277307).
 
@@ -29,7 +30,7 @@ Sets a unit work record's skillset and innate ability words from its job row (he
 ## Referenced by
 
 - Called by: [Unit_BuildFromRecord](Unit_BuildFromRecord.md)
-- Observed behaviours: [EntryAbilityListsOfPreplacedUnits](../behaviors/EntryAbilityListsOfPreplacedUnits.md), [NewUnitsGetStartingJpInEveryJob](../behaviors/NewUnitsGetStartingJpInEveryJob.md), [SpawnRecordPassiveWords](../behaviors/SpawnRecordPassiveWords.md)
+- Observed behaviours: [EntryAbilityListsOfPreplacedUnits](../behaviors/EntryAbilityListsOfPreplacedUnits.md), [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md), [NewUnitsGetStartingJpInEveryJob](../behaviors/NewUnitsGetStartingJpInEveryJob.md), [SpawnRecordPassiveWords](../behaviors/SpawnRecordPassiveWords.md)
 
 ## Notes
 

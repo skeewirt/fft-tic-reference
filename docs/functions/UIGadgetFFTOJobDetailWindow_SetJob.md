@@ -14,6 +14,7 @@ Fills the job detail window for one job record: the name / level texts, the job 
 
 ## Behavior
 
+- V: the compare of rec+68 with 8 at 0x1402A75BF: a record level below 8 shows the next level's JP, 8 or more the '--' look (seen live: Job Level 15, To Next Level '--').
 - V (arguments): rec is a 148-byte-style record built by sub_140132B34 from the job list addon record at addon+8832+148*cursor (+19016): copies +0..63 and +64..87, qword +92 (the icon record: dword id, byte hide), byte +100 = addon+19032, byte +101 = source +141 (the 'showUse' byte, see JobTree_FillJobRecords), byte +102 = source +140, byte +103 = (addon byte +19012 is 1, 2 or 3). In the window: rec+68 = job level, rec+72 = job id, rec+92 = icon, rec+101 / +102 = show flags, rec+103 = blank flag.
 - V (rec+103 != 0, 'blank'): for the four text bindings at w+80, +184, +288, +392 (104 bytes each: +16 node, +32 string, +64 argument vector, +96 text id) the string is emptied, the argument vector reset (end = begin), the text id = 80 ('--' per JobTreePanel_FillTexts) and, when the node exists, GUITextNode_SetTextById(node, 80, args). The binding pointer array at w+664 / +672 / +680 is zeroed. Skips the state code and goes on to FillTexts.
 - V (rec+103 == 0): text ids are set to 3882 (binding 0, w+176), 1021 (binding 1, w+280) and 1023 (binding 3, w+488); binding 2 (w+384) gets 1022 when rec+68 (level) < 8, otherwise its string is emptied, its id is 80 and the text is set to '--' (and its pointer slot is 0). The binding pointers w+664 = binding 0, +672 = binding 3, +680 = binding 1, +688 = binding 2 (or 0).
@@ -29,7 +30,7 @@ Fills the job detail window for one job record: the name / level texts, the job 
 
 ## Referenced by
 
-- Observed behaviours: [JobAndAbilityDisplayFlagColumns](../behaviors/JobAndAbilityDisplayFlagColumns.md)
+- Observed behaviours: [JobAndAbilityDisplayFlagColumns](../behaviors/JobAndAbilityDisplayFlagColumns.md), [JobLevelsStopAtEight](../behaviors/JobLevelsStopAtEight.md)
 - Reads tables: [JobTable](../tables/JobTable.md)
 
 ## Notes

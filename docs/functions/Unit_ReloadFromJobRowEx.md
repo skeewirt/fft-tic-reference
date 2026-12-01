@@ -14,17 +14,18 @@ The same re-read of the job row as Unit_BuildInnateStatuses (0x140278688, the pl
 
 ## Behavior
 
+- V: the paths of the 0xA1 test meet at 0x140278954 (the row in eax); r8 = row x 49 is first read at 0x140278969.
 - V: the row is JobTable + 49 * work[3]; job 0xA1 uses row 164 when the low nibble of work+238 is 8 or more.
 - V: the first copies are the same as Unit_BuildInnateStatuses's (+66, +67, +82, +87, +92, +96, +97, +101, +118 from the row).
 
 ## Referenced by
 
 - Called by: [sub_1402855F0](sub_1402855F0.md)
-- Observed behaviours: [StatusBitWritersAndTheRemovalPath](../behaviors/StatusBitWritersAndTheRemovalPath.md)
+- Observed behaviours: [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md), [StatusBitWritersAndTheRemovalPath](../behaviors/StatusBitWritersAndTheRemovalPath.md)
 
 ## Notes
 
-Only the row reads were studied. The row offset is in r8 after 0x140278954 (row stride 49). V: it rewrites Move +0x42 and Jump +0x43 from the job row (+24, +25 & 0x7F) as the plain variant does.
+Only the row reads were studied. The row offset is in r8 after 0x140278954. V: it rewrites Move +0x42 and Jump +0x43 from the job row (+24, +25 & 0x7F) as the plain variant does.
 
 ## Open questions
 

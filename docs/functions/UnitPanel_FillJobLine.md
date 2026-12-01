@@ -14,6 +14,7 @@ Fills the job line of a unit panel from a 148-byte job record: the job icon, the
 
 ## Behavior
 
+- V: the next-level node is skipped when rec+84 is negative (js at 0x14029BA76) or the level rec+68 is 8 or more (the compare with 8 at 0x14029BA7C).
 - V: sets the job icon from rec +64 (JobTreePanel_SetJobIcon).
 - V: the level node: when the level rec +68 is 0 or less it shows UI text 0x9D ("--"); otherwise the level as a number.
 - V: the JP node (rec +76) and the next node (rec +80): UI text 0x50 ("--") when the level is 0 or less or the value is negative; otherwise the number.
@@ -26,7 +27,7 @@ Fills the job line of a unit panel from a 148-byte job record: the job icon, the
 
 ## Referenced by
 
-- Observed behaviours: [BattlePanelJobLineShowsDashesAtLevelZero](../behaviors/BattlePanelJobLineShowsDashesAtLevelZero.md)
+- Observed behaviours: [BattlePanelJobLineShowsDashesAtLevelZero](../behaviors/BattlePanelJobLineShowsDashesAtLevelZero.md), [JobLevelsStopAtEight](../behaviors/JobLevelsStopAtEight.md)
 
 ## Notes
 

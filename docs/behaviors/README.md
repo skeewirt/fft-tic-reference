@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-302 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+304 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -123,6 +123,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [ItemMenuListWordMarkOverlapsLargeIds](ItemMenuListWordMarkOverlapsLargeIds.md) | engine (shop and equip list) | A shop or equip list word holds the item id in its low bits and the 'cannot equip' mark in bit 14; an item id can be up to 15 bits wide, so for an id of 16,384 and above the id's own bit 14 and the mark are the same bit. |
 | [ItemRowGrammarBytesAndGates](ItemRowGrammarBytesAndGates.md) | engine (item rows) | Item row bytes +0x18..+0x1B are the four grammar bytes of the counted-noun record; +0x2C gates the 'item owned' story condition and the flagged state of the sell list row. |
 | [ItemStackOfNinetyNineIsCheckedByEachCaller](ItemStackOfNinetyNineIsCheckedByEachCaller.md) | engine | No item may be held more than 99 times (the bag count plus the copies the party wears). |
+| [Job161UsesRow164AtLevelEight](Job161UsesRow164AtLevelEight.md) | engine | A unit of job 0xA1 (161) uses job row 0xA4 (164) once its level nibble for job index 21 is 8 or more: growth, job row, equipment and evade, abilities and the help text all read row 164 then. |
 | [JobAndAbilityDisplayFlagColumns](JobAndAbilityDisplayFlagColumns.md) | engine (job and ability windows) | Small flag columns of the Job, Ability and JobCommand tables that only change how a window draws. |
 | [JobArrayAccessesPutTheRecordPointerInTheIndexRegister](JobArrayAccessesPutTheRecordPointerInTheIndexRegister.md) | engine (per-unit job arrays) | Nine accesses of the per-unit job arrays are written with the byte offset in the register that stands first in the address and the pointer into the record in the register that stands second, so the record pointer is n... |
 | [JobArraysInThePartyRecordHoldStockIndicesOnly](JobArraysInThePartyRecordHoldStockIndicesOnly.md) | engine (party record) | In the 640-byte party record the per-job arrays are sized for the stock job indices, so an access with a larger index leaves its own array and, from a certain index, the record. |
@@ -131,6 +132,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [JobChangeReachesTheSaveRecordOnlyThroughWriteBack](JobChangeReachesTheSaveRecordOnlyThroughWriteBack.md) | engine (Jobs screen, party and save records) | Changing a unit's job on the Jobs screen changes the save record's job byte (+2) in exactly one place: PartyUnit_WriteBackToSave copies the low byte of the party record's job word (+0x24) into it. |
 | [JobChangeTransitionShapeFromTheListEntryByte](JobChangeTransitionShapeFromTheListEntryByte.md) | engine (Change Job transition sprite) | While a job change plays its light pillar, the Status header figure is drawn in a shape JobScreen_UpdateState asks Unit_ResolvePreviewShape for, passing the Change Job list entry's job as one byte; for a generic unit ... |
 | [JobLearnedBitsPointerIsBuiltFromTheUnitRecord](JobLearnedBitsPointerIsBuiltFromTheUnitRecord.md) | engine | The readers of a job's learned bits compute a pointer into the unit record (unit record + 123 + 3 * job index) and hand it to the bit reader, which reads 24 bits = 3 bytes. |
+| [JobLevelsStopAtEight](JobLevelsStopAtEight.md) | engine | A job's level is the number of thresholds of its GeneralJob curve (job_level_jp) that the total JP reaches, counted for levels 1..8 only. |
 | [JobLevelZeroDrawsDashesAndGreysChangeJob](JobLevelZeroDrawsDashesAndGreysChangeJob.md) | engine (Change Job grid and job popup) | A job whose level reads as 0 draws 'Lv. |
 | [JobListBuilderCallersHold24Words](JobListBuilderCallersHold24Words.md) | engine (job list consumers) | JobList_BuildForPartyUnit is called by seven functions and each hands over a buffer sized for the stock list (24 words, 48 bytes); only the Jobs screen's own call uses the 48-word g_RuntimeJobList. |
 | [JobListEntryWordMeaning](JobListEntryWordMeaning.md) | engine (runtime job list) | How JobList_Build fills an entry and what the readers do with its three parts: the id is the low 13 bits the mask keeps, bit 13 means locked for the whole party, and bit 14 means the unit's own job in mode 2 and 'unlo... |

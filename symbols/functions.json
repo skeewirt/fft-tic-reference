@@ -19822,6 +19822,40 @@
       },
       "doc": "docs/functions/JobList_StoreCell.md"
     },
+    "JobMenu2_ReadNextLevelJp": {
+      "area": "job-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:6412c1247c027b4564424e558cd38edc70aae7dcd95f03af352c578546f7053f",
+            "insn_count": 20,
+            "mnemonics": "sha256:42277280677ac607152aac73a283f6fb4558372f62453cbd1749399e7f31ddd5",
+            "size": 74
+          },
+          "rva": "0x3928d4",
+          "size": 74
+        }
+      },
+      "doc": "docs/functions/JobMenu2_ReadNextLevelJp.md"
+    },
+    "JobMenu_ReadNextLevelJp": {
+      "area": "job-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:6412c1247c027b4564424e558cd38edc70aae7dcd95f03af352c578546f7053f",
+            "insn_count": 20,
+            "mnemonics": "sha256:42277280677ac607152aac73a283f6fb4558372f62453cbd1749399e7f31ddd5",
+            "size": 74
+          },
+          "rva": "0x2b9044",
+          "size": 74
+        }
+      },
+      "doc": "docs/functions/JobMenu_ReadNextLevelJp.md"
+    },
     "JobRecord_FillIconAndGenericFlag": {
       "area": "job-tree",
       "builds": {
@@ -43502,23 +43536,6 @@
         }
       },
       "doc": "docs/functions/sub_140392884.md"
-    },
-    "sub_1403928D4": {
-      "area": "job-tree",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 2,
-            "calls": "sha256:6412c1247c027b4564424e558cd38edc70aae7dcd95f03af352c578546f7053f",
-            "insn_count": 20,
-            "mnemonics": "sha256:42277280677ac607152aac73a283f6fb4558372f62453cbd1749399e7f31ddd5",
-            "size": 74
-          },
-          "rva": "0x3928d4",
-          "size": 74
-        }
-      },
-      "doc": "docs/functions/sub_1403928D4.md"
     },
     "sub_14039297C": {
       "area": "job-tree",

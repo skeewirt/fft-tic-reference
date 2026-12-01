@@ -14,6 +14,7 @@ Fills the texts of one tree panel's name board from its job record: the job icon
 
 ## Behavior
 
+- V: the JP-to-next line is skipped when rec+84 is negative (js at 0x14029B480) or the level rec+68 is 8 or more (the compare with 8 at 0x14029B486).
 - V: when the record's level (rec+68) is <= 0 the Title text takes UI text 157 ('Lv. --') and the level-number text UI text 80 ('--'); otherwise the level values (rec+68 / +76 / +80) are written as text arguments.
 - V: each text node is marked dirty through sub_14028F754 after its text list changes.
 
@@ -24,6 +25,7 @@ Fills the texts of one tree panel's name board from its job record: the job icon
 ## Referenced by
 
 - Called by: [JobTree_SetPanelRecord](JobTree_SetPanelRecord.md), [UIGadgetFFTOJobDetailWindow_SetJob](UIGadgetFFTOJobDetailWindow_SetJob.md)
+- Observed behaviours: [JobLevelsStopAtEight](../behaviors/JobLevelsStopAtEight.md)
 
 ## Notes
 
