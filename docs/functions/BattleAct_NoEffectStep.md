@@ -20,6 +20,8 @@ Applies the resolved action to every target and starts each target's hit motion:
 - V: on the first successful hit it sets the target's +0x1F5 = the actor's slot and adds one to the actor's hit counter at BattleControl + 4 * slot + 0xA94D4 (capped at 9999).
 - V: effect word 512: copies the object's bytes +0x1C4..+0x1C6 to each target and calls sub_14027192C (the sentinel case).
 - V: word 0 (or a weapon flag case): sub_140269790 (the weapon attack motion); otherwise, when +0x1BF is 0, BattleAnim_SelectMotion.
+- V (2026-11-30): the weapon flag case is the scene object's word +0x150 equal to 74, 75 or 76 while bit 0x200 of its flag dword +0x160 is clear, except for a unit of job 93 whose request ability (+0x1A2) is 394; the ability word tested is the scene object's +0x142. So ability 0 (Attack) always plays the weapon motion and never its motion byte.
+- V (2026-11-30): the results are applied (the target loop above) before the motion is chosen, so an action's damage is in the unit records before its animation plays. Seen live: an Attack's HP write (Battle_ApplyActionResult) came before any write to the actor's sprite position; with Attack's motion byte set to 118 in memory the actor did not fly (weapon motion), while Throw Stone (148) with its motion byte set to 118 played the whole Jump landing flight (SequenceCommandsMoveTheSprite) and its damage still landed.
 - V: for each target its action leaves at 0 HP (+0x30) it writes the acting unit's record index (+0x1BC) to the target's +0x1F5 and adds 1 to that record's KO count at g_BattleControl +0xA9494 + 4 x record, capped at 9999 (record BattleKoCountsAndGreatestContribution).
 
 ## State touched

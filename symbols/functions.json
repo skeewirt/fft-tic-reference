@@ -11101,6 +11101,23 @@
       },
       "doc": "docs/functions/FieldSchema_Run.md"
     },
+    "Fixed_Sqrt": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:3adb4cb59d492893010d27f0324edb6ac4cc22a7609e99697309ba3edd1bd257",
+            "insn_count": 13,
+            "mnemonics": "sha256:e82486bbc33c54b7d0de8804f769ad59434cb35943aaf904c000e54e2093c562",
+            "size": 49
+          },
+          "rva": "0x2746e8",
+          "size": 49
+        }
+      },
+      "doc": "docs/functions/Fixed_Sqrt.md"
+    },
     "FontPaletteBlock_Equals": {
       "area": "ui-framework",
       "builds": {
@@ -19856,6 +19873,23 @@
       },
       "doc": "docs/functions/JobList_StoreCell.md"
     },
+    "JobMenu2_BuildJobList": {
+      "area": "job-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:d942daea93b61ec9eef741f4ec56da8db2b4bc9c50a6600578ed48a830954674",
+            "insn_count": 48,
+            "mnemonics": "sha256:2d9a707281f7f47f0f3c97e3363dc14337eb5ccd8b3ae23da119c3fa4e08e8db",
+            "size": 275
+          },
+          "rva": "0x39250c",
+          "size": 275
+        }
+      },
+      "doc": "docs/functions/JobMenu2_BuildJobList.md"
+    },
     "JobMenu2_ReadNextLevelJp": {
       "area": "job-data",
       "builds": {
@@ -22932,6 +22966,108 @@
         }
       },
       "doc": "docs/functions/MoveFind_TakeItem.md"
+    },
+    "MoveProgram_ArcVelocity": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:c58afb38753a950489224804d56f33081494065ae31c316b2c990ac8b164dbe7",
+            "insn_count": 48,
+            "mnemonics": "sha256:5a3cad89b4d7797cc1d609ccb02f0cffb3ee9cf2baff188164463418bba0451a",
+            "size": 168
+          },
+          "rva": "0x317964",
+          "size": 168
+        }
+      },
+      "doc": "docs/functions/MoveProgram_ArcVelocity.md"
+    },
+    "MoveProgram_Fall": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:1695a19103a10aae984dc457607fe430016ab2644d757e972e6231a2c9fd4314",
+            "insn_count": 48,
+            "mnemonics": "sha256:3329e6bcdd0e6070513149710069a820d1f1a22dd37a322807f572bc870bd90e",
+            "size": 479
+          },
+          "rva": "0x317dd8",
+          "size": 479
+        }
+      },
+      "doc": "docs/functions/MoveProgram_Fall.md"
+    },
+    "MoveProgram_HopHome": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:74e49fc2c249aee13ce558818be9432cfa5e515d1e9c2856c4f94196d25a0680",
+            "insn_count": 48,
+            "mnemonics": "sha256:3a52180920e8e48eb645c7651b0e0c308bf1ac96bc76fd8659048b080b30f71d",
+            "size": 514
+          },
+          "rva": "0x318554",
+          "size": 514
+        }
+      },
+      "doc": "docs/functions/MoveProgram_HopHome.md"
+    },
+    "MoveProgram_Rise": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:4684835639da41b2b8712d283ec189db4c33737a764fab9ac4e0c8a5f1ee9580",
+            "insn_count": 48,
+            "mnemonics": "sha256:759d5448f955017ddfec022eeace8b06016ba2e7ed22ead8581438d48fd064be",
+            "size": 250
+          },
+          "rva": "0x317cdc",
+          "size": 250
+        }
+      },
+      "doc": "docs/functions/MoveProgram_Rise.md"
+    },
+    "MoveProgram_RiseWithSound": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:83d00931203e77bad31140ff6812e350e4966c42b8cf23306a01dff4eb2be898",
+            "insn_count": 48,
+            "mnemonics": "sha256:7f3bac4c4104824a5cf4e058166db742d0bb435c8cfce35e66936cf93eb5c796",
+            "size": 261
+          },
+          "rva": "0x318758",
+          "size": 261
+        }
+      },
+      "doc": "docs/functions/MoveProgram_RiseWithSound.md"
+    },
+    "MoveProgram_ToTarget": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:4053541f367116a83b8bbcbb398819e70b112792d2ae0acb9e5d05190ba09075",
+            "insn_count": 48,
+            "mnemonics": "sha256:5280a520ff367ce484e4e84fb91b41e7bce99228e269e68a634cb9a0d557eac7",
+            "size": 443
+          },
+          "rva": "0x3175c0",
+          "size": 443
+        }
+      },
+      "doc": "docs/functions/MoveProgram_ToTarget.md"
     },
     "MovieControl_IdleHint": {
       "area": "ui-framework",
@@ -27982,6 +28118,23 @@
       },
       "doc": "docs/functions/SceneUnit_MeasureRange.md"
     },
+    "SceneUnit_MoveAlongFacing": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 22,
+            "mnemonics": "sha256:3b5af079fcf13821179adb6490b6b3635ba26a5c1e69c116f6a82eaafb93c674",
+            "size": 66
+          },
+          "rva": "0x26b2cc",
+          "size": 66
+        }
+      },
+      "doc": "docs/functions/SceneUnit_MoveAlongFacing.md"
+    },
     "SceneUnit_Oscillate120": {
       "area": "event-system",
       "builds": {
@@ -28117,6 +28270,23 @@
         }
       },
       "doc": "docs/functions/SceneUnit_SetFlag156.md"
+    },
+    "SceneUnit_StartAfterimage": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 13,
+            "mnemonics": "sha256:18a7dadf14451dbf26ffa89227c1c762900466ad1a059aeb2eabf3781e749790",
+            "size": 61
+          },
+          "rva": "0x266728",
+          "size": 61
+        }
+      },
+      "doc": "docs/functions/SceneUnit_StartAfterimage.md"
     },
     "SceneUnit_SwapPlaces": {
       "area": "battle",

@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 433, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 85, Tables: 89.
+Functions: 442, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 85, Tables: 89.
 
-## Functions (433)
+## Functions (442)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -231,6 +231,7 @@ Functions: 433, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [ErrorBanner_Show](../functions/ErrorBanner_Show.md) | `0x14015293C` | Shows a battle refusal message as the timed red banner. |
 | [EventUnitStatus_DispatchActiveIcons](../functions/EventUnitStatus_DispatchActiveIcons.md) | `0x140241080` | For one preview unit of an event scene, sends the status icon updater a message for every status the unit currently has. |
 | [EventUnitStatus_SaveAndHide](../functions/EventUnitStatus_SaveAndHide.md) | `0x140241128` | For an event scene, saves the status state of a unit into the event unit store and clears the statuses the scene must not show. |
+| [Fixed_Sqrt](../functions/Fixed_Sqrt.md) | `0x1402746E8` | Square root of a 20.12 fixed-point number, in 20.12 fixed point. |
 | [Job_ReadLearnedBitsForBattle](../functions/Job_ReadLearnedBitsForBattle.md) | `0x14020D190` | Walks the skillset of a work record's current job and tests each slot's learned bit (3 bytes at C +162 + 3*index). |
 | [Map_LoadBattleData](../functions/Map_LoadBattleData.md) | `0x140251584` | Loads the per-map data of a battle map: its Move-Find row, its draw-index lists and its 4096-byte map block. |
 | [MapAnim_Load](../functions/MapAnim_Load.md) | `0x1400C6D64` | Reads the map's anim file when the RefinedBgAnim rows ask for one. |
@@ -261,6 +262,12 @@ Functions: 433, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [MoveFind_ApplyTrap](../functions/MoveFind_ApplyTrap.md) | `0x14030C39C` | Applies the trap of a unit's tile to the unit as an action result. |
 | [MoveFind_ProbeTile](../functions/MoveFind_ProbeTile.md) | `0x140271D80` | Reports what a battle tile hides: another unit, a Move-Find item not yet taken and a trap kind. |
 | [MoveFind_TakeItem](../functions/MoveFind_TakeItem.md) | `0x140271CA8` | Gives a unit the Move-Find item of its tile: rolls common against rare by Brave and marks the tile taken. |
+| [MoveProgram_ArcVelocity](../functions/MoveProgram_ArcVelocity.md) | `0x140317964` | Works out a ballistic hop between two points: the upward speed, the frame count and the horizontal speed. |
+| [MoveProgram_Fall](../functions/MoveProgram_Fall.md) | `0x140317DD8` | Movement program 13: drops a unit's sprite straight down onto the ground under it, speeding up as it falls. |
+| [MoveProgram_HopHome](../functions/MoveProgram_HopHome.md) | `0x140318554` | Movement program 16: hops a unit's sprite back to the centre of its own tile on a ballistic arc, then clears the Jumping visual. |
+| [MoveProgram_Rise](../functions/MoveProgram_Rise.md) | `0x140317CDC` | Movement program 12: lifts a unit's sprite straight up off the screen, as a Jump takes off. |
+| [MoveProgram_RiseWithSound](../functions/MoveProgram_RiseWithSound.md) | `0x140318758` | Movement program 17: like MoveProgram_Rise, lifts the sprite off the screen with sound cue 0x26; does nothing when the sprite is already up there. |
+| [MoveProgram_ToTarget](../functions/MoveProgram_ToTarget.md) | `0x1403175C0` | Movement programs 4 and 8: carries a unit's sprite in a straight line to its action's target over the program's frame count (8 keeps its height). |
 | [Party_CountUnitsAtLevel](../functions/Party_CountUnitsAtLevel.md) | `0x1400DC698` | True when at least 5 party units have reached a level. |
 | [PlaceName_GetText](../functions/PlaceName_GetText.md) | `0x1400FB44C` | Returns the text of a PlaceName row (table 85) by its key, or the empty string. |
 | [Poach_GiveResult](../functions/Poach_GiveResult.md) | `0x14030AB70` | Gives the result of a Poach action: an item, or gil when the stock is full, and sends the poach notification. |
@@ -271,7 +278,9 @@ Functions: 433, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [Scenario_CheckBattleRecord](../functions/Scenario_CheckBattleRecord.md) | `0x14020DFA8` | Finds the scenario setup record of the current event and lets the battle set-up continue only for a battle record. |
 | [SceneColourPair_WriteVertexColours](../functions/SceneColourPair_WriteVertexColours.md) | `0x14024A6E8` | Writes the scene's two-colour pair (qword_14114A4E8) into the colour entries of four vertices of a render block, a two-colour vertical gradient. |
 | [SceneObjects_StepStates](../functions/SceneObjects_StepStates.md) | `0x14026E194` | Per-update pass over the drawn units: runs three per-unit helpers and, for a unit whose two state bits read 'gone', takes it off the field and releases its drawing. |
+| [SceneUnit_MoveAlongFacing](../functions/SceneUnit_MoveAlongFacing.md) | `0x14026B2CC` | Shifts a unit's sprite offset forward along its facing by a signed amount (a sprite sequence step). |
 | [SceneUnit_Release](../functions/SceneUnit_Release.md) | `0x14026E0F4` | Frees a drawn unit's scene unit (drawing slot) and, when no other drawn unit uses the same look pool record, frees that record too. |
+| [SceneUnit_StartAfterimage](../functions/SceneUnit_StartAfterimage.md) | `0x140266728` | Turns on a unit's afterimage trail: six copies of its sprite that follow its moves. |
 | [SceneUnit_SwapPlaces](../functions/SceneUnit_SwapPlaces.md) | `0x1403038FC` | Swaps two units' places: their scene positions, their tiles and layers, and restarts both units' motion. |
 | [SceneUnits_ReleaseAll](../functions/SceneUnits_ReleaseAll.md) | `0x14020DE64` | Releases every drawn unit (SceneUnit_Release on each node of g_SceneObjectList) after clearing 32 pending dwords and their 8 linked bytes. |
 | [SortieScreen_BindBoxes](../functions/SortieScreen_BindBoxes.md) | `0x140145AC8` | Binds the deployment screen's layout: among its steps, the portrait column's boxes by name (T<area>_<position>) with their faces' Eye and Mouth parts. |

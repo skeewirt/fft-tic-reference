@@ -28,6 +28,7 @@ Converts one state track aimed at a node (target kind 4001, property tags 5001..
 ## Referenced by
 
 - Called by: [UIAnim_PlayStateTracks](UIAnim_PlayStateTracks.md)
+- Observed behaviours: [JobTreeRootStateMovesPanels](../behaviors/JobTreeRootStateMovesPanels.md)
 
 ## Notes
 

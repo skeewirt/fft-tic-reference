@@ -2,7 +2,7 @@
 
 The Job Tree screen: JobTree_* and JobRecord_* pages.
 
-Functions: 44, Structures: 4, Flows: 1, Observed behaviours: 7.
+Functions: 44, Structures: 4, Flows: 1, Observed behaviours: 8.
 
 ## Functions (44)
 
@@ -68,7 +68,7 @@ Functions: 44, Structures: 4, Flows: 1, Observed behaviours: 7.
 |---|---|
 | [JobScreenFrame](../flows/JobScreenFrame.md) | How the Job Tree gets input and a chance to run code each frame: the party-menu scene's frame function runs the current screen's update through a function table, the job screen's update runs the screen dispatch, and t... |
 
-## Observed behaviours (7)
+## Observed behaviours (8)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -78,4 +78,5 @@ Functions: 44, Structures: 4, Flows: 1, Observed behaviours: 7.
 | [JobTreeLockState](../behaviors/JobTreeLockState.md) | every Job Tree panel, for the viewed unit | A panel is in one of three states: Unlock (the viewed unit has the job), LockReleased (it does not, but another party member does: shaded) or LockUnreleased (nobody in the party has it: black silhouette). |
 | [JobTreePanelLookups](../behaviors/JobTreePanelLookups.md) | the per-panel lookups, the pad step and the scrolling root of the Job Tree | The tree is built for panel numbers 0..19. |
 | [JobTreePanelSprite](../behaviors/JobTreePanelSprite.md) | the unit sprite of every Job Tree panel | Each panel shows the viewed unit as that job: the generic sheet of the unit's gender for the 20 tree jobs, the unit's own sprite for its own special job (Ramza's Squire panel). |
+| [JobTreeRootStateMovesPanels](../behaviors/JobTreeRootStateMovesPanels.md) | engine | A position key (tag 5002, duration 0) in a JobTree root state ('Bard' / 'Dancer') moves a panel node: its sprite, pedestal, glove target, pad step and confirm all follow, and the other state's key puts it back; the ar... |
 | [JobTreeViewControl](../behaviors/JobTreeViewControl.md) | what a smooth stick scroll and a zoom of the Job Tree can use | The tree root is one node; its position (scroll) and scale are plain integer / float fields whose change reaches every panel, arrow, label and the finger cursor's target in the same UI pass. |

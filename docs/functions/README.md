@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2595 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2605 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -659,6 +659,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [FaceWidget_SetFace](FaceWidget_SetFace.md) | `0x14028FF34` | [Graphics](../areas/graphics.md) | Points a face widget at the texture of a face number and colour, and restarts its blink. |
 | [FieldSchema_LoadFromNode](FieldSchema_LoadFromNode.md) | `0x1400B059C` | [Save data](../areas/save-data.md) | The load half of the field-schema walker: for each descriptor of a schema it looks a node up by name and decodes it into the record. |
 | [FieldSchema_Run](FieldSchema_Run.md) | `0x1400B024C` | [Save data](../areas/save-data.md) | The generic walker behind the game's save and config records: it takes a table of field descriptors and turns one in-memory record into a tree of named value nodes (or, for the other direction, fills a record from suc... |
+| [Fixed_Sqrt](Fixed_Sqrt.md) | `0x1402746E8` | [Battle](../areas/battle.md) | Square root of a 20.12 fixed-point number, in 20.12 fixed point. |
 | [FontPaletteBlock_Equals](FontPaletteBlock_Equals.md) | `0x1403DCB8C` | [UI framework](../areas/ui-framework.md) | Equality test of two font palette blocks (the first 68 bytes of the 80-byte UIFontSet row) used to find an existing SDFPalette entry before appending a new one. |
 | [FormatArgs_Push](FormatArgs_Push.md) | `0x1400FE4E4` | [Data access](../areas/data.md) | Appends one 264-byte format-argument record to a format-argument vector. |
 | [Formula_01_NormalAttack](Formula_01_NormalAttack.md) | `0x140307120` | [Battle formulas](../areas/formulas.md) | Normal attack: the physical evade gate, then the whole weapon attack (weapon-type value x WP with the physical modifiers, critical and element), and the weapon's status on the 19 percent roll. |
@@ -1184,6 +1185,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [JobList_SelectEntry](JobList_SelectEntry.md) | `0x14012F7F4` | [Job list and unlock](../areas/job-list.md) | Handler for screen message 128 (a tree panel was clicked): puts the job-change list cursor on cell `idx`, moves the highlight there and switches the list mode. |
 | [JobList_StoreCell](JobList_StoreCell.md) | `0x14012EC5C` | [Job list and unlock](../areas/job-list.md) | Copies a 148-byte job record into cell `index` of the job-change list (addon+0x2280+148*index); `if (index >= 19) return` (cmp at 0x14012EC81). |
 | [JobListScreen_GetCursorIndex](JobListScreen_GetCursorIndex.md) | `0x140116100` | [Job list and unlock](../areas/job-list.md) | Returns the job-change list's current cursor index through the holder object that owns the list addon. |
+| [JobMenu2_BuildJobList](JobMenu2_BuildJobList.md) | `0x14039250C` | [Job data](../areas/job-data.md) | Builds the job list of the unit qword_141D3B778 points at into word_143C521A0 (ended by -1) for the job menu whose rows sub_14039297C fills: its own job first, then each unlocked job. |
 | [JobMenu2_ReadNextLevelJp](JobMenu2_ReadNextLevelJp.md) | `0x1403928D4` | [Job data](../areas/job-data.md) | The second copy of JobMenu_ReadNextLevelJp: the next-level JP threshold of one job row, or a 'no next level' flag at level 8. |
 | [JobMenu_ReadNextLevelJp](JobMenu_ReadNextLevelJp.md) | `0x1402B9044` | [Job data](../areas/job-data.md) | The job screen's next-level JP of one row: the JP threshold of the next level, or a 'no next level' flag at level 8. |
 | [JobRecord_FillIconAndGenericFlag](JobRecord_FillIconAndGenericFlag.md) | `0x1400FBEB8` | [Job tree](../areas/job-tree.md) | Looks up the Job row, then the JobType table (id 0xC8) row, and stores an icon id (male/female) at out[0]; out[4] = 'not a generic job' flag. |
@@ -1355,6 +1357,12 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MoveFind_ApplyTrap](MoveFind_ApplyTrap.md) | `0x14030C39C` | [Battle](../areas/battle.md) | Applies the trap of a unit's tile to the unit as an action result. |
 | [MoveFind_ProbeTile](MoveFind_ProbeTile.md) | `0x140271D80` | [Battle](../areas/battle.md) | Reports what a battle tile hides: another unit, a Move-Find item not yet taken and a trap kind. |
 | [MoveFind_TakeItem](MoveFind_TakeItem.md) | `0x140271CA8` | [Battle](../areas/battle.md) | Gives a unit the Move-Find item of its tile: rolls common against rare by Brave and marks the tile taken. |
+| [MoveProgram_ArcVelocity](MoveProgram_ArcVelocity.md) | `0x140317964` | [Battle](../areas/battle.md) | Works out a ballistic hop between two points: the upward speed, the frame count and the horizontal speed. |
+| [MoveProgram_Fall](MoveProgram_Fall.md) | `0x140317DD8` | [Battle](../areas/battle.md) | Movement program 13: drops a unit's sprite straight down onto the ground under it, speeding up as it falls. |
+| [MoveProgram_HopHome](MoveProgram_HopHome.md) | `0x140318554` | [Battle](../areas/battle.md) | Movement program 16: hops a unit's sprite back to the centre of its own tile on a ballistic arc, then clears the Jumping visual. |
+| [MoveProgram_Rise](MoveProgram_Rise.md) | `0x140317CDC` | [Battle](../areas/battle.md) | Movement program 12: lifts a unit's sprite straight up off the screen, as a Jump takes off. |
+| [MoveProgram_RiseWithSound](MoveProgram_RiseWithSound.md) | `0x140318758` | [Battle](../areas/battle.md) | Movement program 17: like MoveProgram_Rise, lifts the sprite off the screen with sound cue 0x26; does nothing when the sprite is already up there. |
+| [MoveProgram_ToTarget](MoveProgram_ToTarget.md) | `0x1403175C0` | [Battle](../areas/battle.md) | Movement programs 4 and 8: carries a unit's sprite in a straight line to its action's target over the program's frame count (8 keeps its height). |
 | [Movie_Start](Movie_Start.md) | `0x1400D8304` | [UI framework](../areas/ui-framework.md) | Starts the playback of a movie from its MovieData row: picks the file, the sound banks, the subtitle window and the controller flags. |
 | [MovieControl_IdleHint](MovieControl_IdleHint.md) | `0x14027A128` | [UI framework](../areas/ui-framework.md) | While a movie plays unpaused, shows the 'Pause' button hint for about 5 seconds after any input. |
 | [MovieControl_PausedTick](MovieControl_PausedTick.md) | `0x14027A1CC` | [UI framework](../areas/ui-framework.md) | Paused frame of the movie overlay: a completed hold with byte +25 set takes the skip (state 3); the pause or back action resumes. |
@@ -1640,6 +1648,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_FillSpriteRecord](SceneUnit_FillSpriteRecord.md) | `0x1402C2520` | [Graphics](../areas/graphics.md) | Builds a work record from the selector-scene unit entry named by the object's byte +180 and fills the object's sprite record (+188) with its preview shape. |
 | [SceneUnit_LoadExtraPage](SceneUnit_LoadExtraPage.md) | `0x14026C2E8` | [Graphics](../areas/graphics.md) | Gives a scene unit one of the two extra sprite pages for its second-sheet frames (special poses such as a punch) and points that page's HD sheet slot at the unit's second sheet entry. |
 | [SceneUnit_MeasureRange](SceneUnit_MeasureRange.md) | `0x1403130C4` | [Event system](../areas/event-system.md) | The callback that opcode 0x87 installs in the global qword_140D40940: it measures a scaled distance from a source unit to a target unit, or to a fixed three-word point when no target unit has a preview index, and retu... |
+| [SceneUnit_MoveAlongFacing](SceneUnit_MoveAlongFacing.md) | `0x14026B2CC` | [Battle](../areas/battle.md) | Shifts a unit's sprite offset forward along its facing by a signed amount (a sprite sequence step). |
 | [SceneUnit_Oscillate120](SceneUnit_Oscillate120.md) | `0x140240A78` | [Event system](../areas/event-system.md) | Runs a 120-frame sequence on one unit: a callback, a helper call, two SceneUnit_ResetAndQueue4 calls with +31 and then -31, waits of 10, 50 and 60 frames, and a final clear of two bytes of the unit's preview record. |
 | [SceneUnit_Release](SceneUnit_Release.md) | `0x14026E0F4` | [Battle](../areas/battle.md) | Frees a drawn unit's scene unit (drawing slot) and, when no other drawn unit uses the same look pool record, frees that record too. |
 | [SceneUnit_ReleasePartner](SceneUnit_ReleasePartner.md) | `0x1401FB398` | [Event system](../areas/event-system.md) | When the unit node's low status bits equal 1, clears the unit's and its partner's status fields and calls the release routine for both. |
@@ -1648,6 +1657,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_RunPlacement](SceneUnit_RunPlacement.md) | `0x140269074` | [Event system](../areas/event-system.md) | Runs the placement setup for one scene object record, using the record's bytes 8 to 11 to choose a table entry and a position table. |
 | [SceneUnit_SetFlag12C](SceneUnit_SetFlag12C.md) | `0x14026CA00` | [Event system](../areas/event-system.md) | The body of opcode 0xA9: clears bit 0x40 of the unit's byte +0x12C (300) and sets it again to bit 0 of byte +8 of the table 305 row selected by the unit's byte +345, when that row exists. |
 | [SceneUnit_SetFlag156](SceneUnit_SetFlag156.md) | `0x14027322C` | [Event system](../areas/event-system.md) | Marks a unit's flag byte at +0x156 as set (0 during event 54) and clears two of its state words. |
+| [SceneUnit_StartAfterimage](SceneUnit_StartAfterimage.md) | `0x140266728` | [Battle](../areas/battle.md) | Turns on a unit's afterimage trail: six copies of its sprite that follow its moves. |
 | [SceneUnit_SwapPlaces](SceneUnit_SwapPlaces.md) | `0x1403038FC` | [Battle](../areas/battle.md) | Swaps two units' places: their scene positions, their tiles and layers, and restarts both units' motion. |
 | [SceneUnit_SyncSpriteFromPool](SceneUnit_SyncSpriteFromPool.md) | `0x14026A1DC` | [Graphics](../areas/graphics.md) | Keeps a scene unit's sprite byte in step with its look pool record, and switches to the four effect sprites 155 to 158 when the unit's effect flags ask for them. |
 | [SceneUnit_TestGroupMember](SceneUnit_TestGroupMember.md) | `0x1402408F0` | [Event system](../areas/event-system.md) | Tests whether unit key 'key' (0 to 20 in the callers' loops) is a member of the group selected by *groupMode. |

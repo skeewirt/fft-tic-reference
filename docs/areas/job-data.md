@@ -2,9 +2,9 @@
 
 Job table accessors, job records, skillsets, learning and job icon paths.
 
-Functions: 40, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 32, Tables: 15.
+Functions: 41, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 33, Tables: 15.
 
-## Functions (40)
+## Functions (41)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -24,6 +24,7 @@ Functions: 40, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed beh
 | [JobCommandTable_GetRow](../functions/JobCommandTable_GetRow.md) | `0x1400F84F4` | Returns the JobCommand-en row (table 41, cache qword_143CDA2E0). |
 | [JobLearnList_ReadSelectedJp](../functions/JobLearnList_ReadSelectedJp.md) | `0x1402B9384` | The JP the Learn Abilities list shows: the selected party unit's JP in the job the Jobs screen has selected. |
 | [JobList_BuildForPartyUnit](../functions/JobList_BuildForPartyUnit.md) | `0x14028662C` | Builds the job list of one party unit: points the bit reader at its unlock mask and calls JobList_Build with its job, marker and flags. |
+| [JobMenu2_BuildJobList](../functions/JobMenu2_BuildJobList.md) | `0x14039250C` | Builds the job list of the unit qword_141D3B778 points at into word_143C521A0 (ended by -1) for the job menu whose rows sub_14039297C fills: its own job first, then each unlocked job. |
 | [JobMenu2_ReadNextLevelJp](../functions/JobMenu2_ReadNextLevelJp.md) | `0x1403928D4` | The second copy of JobMenu_ReadNextLevelJp: the next-level JP threshold of one job row, or a 'no next level' flag at level 8. |
 | [JobMenu_ReadNextLevelJp](../functions/JobMenu_ReadNextLevelJp.md) | `0x1402B9044` | The job screen's next-level JP of one row: the JP threshold of the next level, or a 'no next level' flag at level 8. |
 | [JobRecord_FromJobId](../functions/JobRecord_FromJobId.md) | `0x1400FBB7C` | Builds the 148-byte job record used by the job tree and job-change screens from a job key and the unit's job arrays. |
@@ -88,11 +89,12 @@ Functions: 40, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed beh
 |---|---|
 | [ScriptedBattleUnitsFromEntries](../flows/ScriptedBattleUnitsFromEntries.md) | How a scripted battle gets its units: the battle key picks 16 entries, the OverrideEntryData rows of the key overwrite them in place, and battle unit i is built from entry i with row i. |
 
-## Observed behaviours (32)
+## Observed behaviours (33)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [AJobTypeAbove124HasCardsButNoPartyFlag](../behaviors/AJobTypeAbove124HasCardsButNoPartyFlag.md) | engine (job types, job cards) | A Job row's job type is a 32-bit key of the JobType table, whose row names the Icon rows of the male and female job card. |
+| [BardDancerRefusedBySex](../behaviors/BardDancerRefusedBySex.md) | engine | Bard (job 91, index 17) is refused to units whose flag byte (+6 of a unit, +4 of a save record) has 0x40, Dancer (92, index 18) to units with 0x80; a unit with neither bit (a monster) is refused neither. |
 | [BattleAbilityListReadsLearnedBitsThroughAPointerPastTheGroup](../behaviors/BattleAbilityListReadsLearnedBitsThroughAPointerPastTheGroup.md) | engine (battle ability list) | The battle's usable-ability list builder reads the three learned bytes of a job group from a battle record with the group number in one address register and the record pointer plus twice the group in the other, so for... |
 | [BattleActionJpFormulaAndSpillover](../behaviors/BattleActionJpFormulaAndSpillover.md) | engine (battle JP award) | JP for an action is 8 + 2 x the job level of the acting unit's current job + the unit's level / 4, scaled by an event percentage and by JP Boost; every other unit of the battle gets a quarter of that base amount in th... |
 | [BattleCommandHeaderTakesTheUnitsJobByte](../behaviors/BattleCommandHeaderTakesTheUnitsJobByte.md) | engine (battle Abilities list) | The header of the battle Abilities list (the job name and icon above the commands) is a job record built by sub_140335140: for the unit's own job command it takes the battle unit's job byte (+3); for a secondary comma... |

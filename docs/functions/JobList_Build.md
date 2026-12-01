@@ -16,8 +16,11 @@ Builds the runtime job list `g_RuntimeJobList` (uint16[], length `g_RuntimeJobLi
 
 - V: dst[0] = the viewed unit's own job (flagged 0x4000 if current).
 - V: loop i = 1..21 (stock loop bound: the counter is compared against 0x16 at 0x1402865F1, looping while below): id = i + (i < 20 ? 74 : 140), i.e. 75..93 then 160, 161.
-- V: ids 91/92 (Dancer/Bard pair) are filtered by the unit's gender bit, so only one of the pair is listed.
+- V: ids 91 (Bard) and 92 (Dancer) are filtered by the unit's sex bit, so a unit with one sex bit gets only one of the two.
 - V: availability uses Job_IsLockedForParty(id): result > 0 -> 0x2000, else unflagged. Hidden extras 160/161 pass in this build, so the stock builder emits both (observed live: [..., 93, 160, 161]).
+- V: the compares with 0x5B / 0x5C at 0x14028657C / 0x140286587 leave Bard (91) out for flags byte +3 with 0x40 and Dancer (92) out for 0x80; a unit with neither bit lists both. The menus that read the list rely on it holding exactly one of the two (JobTree_SetPanelRecord's +1 for 92 / 93).
+- V: a job whose unlock bit is clear: mode 3 lists it with 0x2000 when Job_IsLockedForParty answers 1 (0x1402865B9), else 0x4000; mode 2 leaves it out on 1 (0x1402865D7).
+- V (seen live 2026-11-30, raised for a test so that job 76 (Knight): is refused to units with 0x40 and Bard is not, the list read at the call): a unit with flags 0x90 listed 74..91, 93, 160, 161 (Dancer out); one with 0x50 listed 74, 75, 77..93 (no Knight, Bard and Dancer both).
 - V: `info` is not the party record: it carries the job marker (+2), a flags byte (+3: bit 0x20 combined with the hide-from-tree test, bits 0x40 and 0x80 filter jobs 91 and 92) and a byte (+4) that, when non-zero, reduces the list to the unit's own job. The hide-from-tree test is sub_1402CBED4: byte +60 of the Job text-table row is non-zero.
 - V: the bits come from a bit reader over the unit's 3-byte unlock mask (party record +120), most significant bit first, one bit per job index; the first bit (index 0) is read and discarded.
 - V: mode 2 marks the entry equal to the unit's own job 0x4000; a clear bit is skipped when no party unit has the job (Job_IsLockedForParty) and otherwise listed with 0x4000. Mode 3 lists every job and flags a clear bit 0x2000 when no party unit has it, else 0x4000. Other modes skip clear bits.
@@ -35,7 +38,7 @@ Builds the runtime job list `g_RuntimeJobList` (uint16[], length `g_RuntimeJobLi
 ## Referenced by
 
 - Called by: [JobList_BuildForPartyUnit](JobList_BuildForPartyUnit.md), [sub_14028668C](sub_14028668C.md)
-- Observed behaviours: [JobListEntryWordMeaning](../behaviors/JobListEntryWordMeaning.md), [JobTreeLockState](../behaviors/JobTreeLockState.md), [JobTreePanelSprite](../behaviors/JobTreePanelSprite.md), [RuntimeJobListIs48WordsFollowedByAnotherGlobal](../behaviors/RuntimeJobListIs48WordsFollowedByAnotherGlobal.md), [UnlockMaskStreamRunsIntoLearnedBitsPastIndex23](../behaviors/UnlockMaskStreamRunsIntoLearnedBitsPastIndex23.md)
+- Observed behaviours: [BardDancerRefusedBySex](../behaviors/BardDancerRefusedBySex.md), [JobListEntryWordMeaning](../behaviors/JobListEntryWordMeaning.md), [JobTreeLockState](../behaviors/JobTreeLockState.md), [JobTreePanelSprite](../behaviors/JobTreePanelSprite.md), [RuntimeJobListIs48WordsFollowedByAnotherGlobal](../behaviors/RuntimeJobListIs48WordsFollowedByAnotherGlobal.md), [UnlockMaskStreamRunsIntoLearnedBitsPastIndex23](../behaviors/UnlockMaskStreamRunsIntoLearnedBitsPastIndex23.md)
 
 ## Notes
 

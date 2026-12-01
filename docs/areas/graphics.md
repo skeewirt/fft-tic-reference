@@ -2,7 +2,7 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 200, Structures: 53, Globals: 14, Registries: 3, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 2, Flows: 6, Observed behaviours: 56, Tables: 48.
+Functions: 200, Structures: 53, Globals: 14, Registries: 3, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 2, Flows: 6, Observed behaviours: 57, Tables: 48.
 
 ## Functions (200)
 
@@ -348,7 +348,7 @@ Functions: 200, Structures: 53, Globals: 14, Registries: 3, Shaders: 9, Shader p
 | [PartyMenuFaceChain](../flows/PartyMenuFaceChain.md) | How a party unit's face reaches a menu with enhanced graphics: the save record's marker and job give a look index, the index a portrait code, the code a byte and a colour, the byte a face number through the face table... |
 | [UiLayerComposite](../flows/UiLayerComposite.md) | One frame of UI, layer by layer, in the order the game does it: how a widget becomes layers, which target a layer's draws go to, when that target is cleared, what runs on it, and how it is blended onto the frame. |
 
-## Observed behaviours (56)
+## Observed behaviours (57)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -390,6 +390,7 @@ Functions: 200, Structures: 53, Globals: 14, Registries: 3, Shaders: 9, Shader p
 | [RasterizerSnapsTo1_256Px](../behaviors/RasterizerSnapsTo1_256Px.md) | GPU (the test machine's GPU and driver) | Vertex positions are snapped to 1/256 of a pixel (rounded to nearest) before rasterization, so a UI quad at a third of a pixel (the 2/3 screen scale) is drawn from slightly moved corners and samples its texture at sli... |
 | [ResumeLoadsTheLookStateTwice](../behaviors/ResumeLoadsTheLookStateTwice.md) | engine (battle resume) | A battle resumed from a payload copies the payload twice around the scene-variable restore, builds no scene unit but restores the scene-unit records whole, and rebuilds existing scene units from the restored slot and ... |
 | [SceneUnitShapeIsTheQueueWord](../behaviors/SceneUnitShapeIsTheQueueWord.md) | engine (battle unit shape) | A scene unit's shape (sprite byte +0xA) is the sprite word of its load queue entry; a battle unit's shape byte +0x18F is written only by the unit builders and comes back in the battle snapshot, while the save keeps no... |
+| [SequenceCommandsMoveTheSprite](../behaviors/SequenceCommandsMoveTheSprite.md) | engine (battle unit sprites) | A unit's sprite sequence moves the sprite two ways: some commands shift it by fixed amounts from where it stands, and command 0xFF 0xC1 starts a movement program (g_SceneMovePrograms) that carries it to its action's t... |
 | [SixteenColourLimitIsTwoCpuBuilders](../behaviors/SixteenColourLimitIsTwoCpuBuilders.md) | engine (unit sheets) | The 15 colours of a unit sheet (16 with the transparent one) are a property of two CPU routines that expand 4-bit pixels through 16 converted colours; both hand the GPU 32-bit textures, and the battle one already has ... |
 | [SixteenSceneUnitsComeOnlyFromTheLookQueue](../behaviors/SixteenSceneUnitsComeOnlyFromTheLookQueue.md) | engine (battle unit drawing) | A battle unit is drawn through one of 16 scene-unit records, and only SceneUnit_BuildFromQueueEntry creates them, from the 16-entry look queue; with all 16 in use the next unit gets no scene unit. |
 | [SpriteLookupFailuresPastTheTables](../behaviors/SpriteLookupFailuresPastTheTables.md) | engine (sprite readers) | What went wrong in game when a sprite number or job id above the stock range reached a reader: three failures. |

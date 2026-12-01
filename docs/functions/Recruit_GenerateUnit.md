@@ -14,6 +14,8 @@ Fills a fresh save record with a newly generated unit: identity marker, starting
 
 ## Behavior
 
+- V: in the per-job loop job index 17 is skipped for flag 0x40 and 18 for 0x80 (the compares at 0x1402755AD and 0x1402755B9): no starting JP and no level. The loop writes 0x11 to the level byte of every pair it reaches (+0x74 + index / 2), so after it the game clears the skipped job's nibble: 0x80 gives byte +0x7D = 0x01 (Dancer 0, Mime 1, at 0x140275649), 0x40 byte +0x7C = 0x10 (index 16 level 1, Bard 0, at 0x140275652).
+- V (seen live 2026-11-30, called directly into a spare buffer, raised for a test so that job 76 (Knight): is refused to units with 0x40 and Bard is not): kind 1 (flag 0x40) came out with level bytes 11 01 11 .. (Knight 0, Bard 1), kind 0 (0x80) with .. 11 01 at the end (Dancer 0).
 - V: `kind` 0 = male generic (marker 0x80, job 74, flag byte +4 = 0x80), 1 = female generic (marker 0x81, flag 0x40), 3 = marker 0x82 with flag 0x20, job 74; any other value becomes 2 = a story unit (marker 1, job 1, flag 0x80).
 - V: the starting job is always 74 (Squire) for kinds 0, 1 and 3; it is written before the stats and is not read by the roll.
 - V: level byte +29 is 1 (the word at +28 is set to 256); Brave +30 and Faith +31 are each 40 + (31 * rand15 >> 15), so 40 to 70; kind 2 sets both to 70 (the jump at 0x14027542B lands on the Faith store with the same 70).
@@ -31,7 +33,7 @@ Fills a fresh save record with a newly generated unit: identity marker, starting
 
 ## Referenced by
 
-- Observed behaviours: [WarriorsGuildCandidatesAreMadeEachVisit](../behaviors/WarriorsGuildCandidatesAreMadeEachVisit.md)
+- Observed behaviours: [BardDancerRefusedBySex](../behaviors/BardDancerRefusedBySex.md), [WarriorsGuildCandidatesAreMadeEachVisit](../behaviors/WarriorsGuildCandidatesAreMadeEachVisit.md)
 - Resolves registries: [NewUnitStartRows](../registries/NewUnitStartRows.md), [UnitIdentityIds](../registries/UnitIdentityIds.md)
 
 ## Notes

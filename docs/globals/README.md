@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-234 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+236 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -192,7 +192,9 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_SaveSlotCache](g_SaveSlotCache.md) | `0x142C8B970` | `uint8[2008200]` | The fifty-slot image in memory: 50 records of 0x9CE4 bytes, the same bytes the PNG container carries. |
 | [g_SaveWorkCurrent](g_SaveWorkCurrent.md) | `0x142C81C80` | `uint8[40164]` | The live work copy of the running game, one 0x9CE4-byte slot record. |
 | [g_SaveYoxPage](g_SaveYoxPage.md) | `0x142FF9F90` | `uint8[1048576]` | The 1 MB 16-bit image page carried after a battle snapshot. |
+| [g_SceneGravity](g_SceneGravity.md) | `0x1407829CC` | `battle presentation / animation` | int32, 2341 (20.12 fixed point, about 0.57 position units per frame per frame): the gravity of the movement programs and the walk hops; saved and restored with the scene units (SceneUnits_SaveRestore) |
 | [g_SceneIdWord](g_SceneIdWord.md) | `0x141848BB0` | `uint16` | Scene id word; Unit_GetSpriteSetId and SceneUnit_EntryById take the selector branch (scene unit entries) when it is 21, 43, 44 or 51. |
+| [g_SceneMovePrograms](g_SceneMovePrograms.md) | `0x1407B2340` | `battle presentation / animation` | void *[18]: the movement programs a scene unit runs each frame, by its +0x93 (0 = none). |
 | [g_SceneObjectList](g_SceneObjectList.md) | `0x140D3A410` | `SceneObject *` | Head of the scene object list (next pointer at +0). |
 | [g_SceneTaskSlots](g_SceneTaskSlots.md) | `0x14114B150` | `uint8[1512]` | Nine scene-task data records of 0xA8 bytes, parsed from u16 token streams during the battle map setup and captured in a kind-1 snapshot. |
 | [g_SceneUnitSlots](g_SceneUnitSlots.md) | `0x140D30038` | `SceneUnitSlot[16]` | The 16 scene-unit records (stride 0x548); the in-use dword is 8 bytes before each. |

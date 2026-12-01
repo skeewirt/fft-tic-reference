@@ -14,6 +14,7 @@ Marks the abilities of one job as learned in a work record when they appear in a
 
 ## Behavior
 
+- V: job id 91 is skipped for a unit whose byte +6 has 0x40 and 92 for one with the sign bit (0x80), by the compares with 0x5B at 0x14027822C and 0x5C at 0x14027823A.
 - V: index = Job_IdToIndex(job). Job 74 (Squire) is always taken (a story unit's marker job replaces it); any other job must have its unlock bit set (C +159..161 as a 24-bit value tested against 0x800000 >> index).
 - V: jobs 91 / 92 are skipped when C +6 bit 6 / bit 7 are set.
 - V: the skillset is C +18 for the unit's own job, else the job's JobTable row byte 0; for each of the 24 slots whose ability is in the first list, Unit_TryLearnAbility(c, index, slot, ability, guaranteed, charge) runs; then every slot not in the second list.
@@ -28,7 +29,7 @@ Marks the abilities of one job as learned in a work record when they appear in a
 
 ## Referenced by
 
-- Observed behaviours: [EntryAbilityListsOfPreplacedUnits](../behaviors/EntryAbilityListsOfPreplacedUnits.md)
+- Observed behaviours: [BardDancerRefusedBySex](../behaviors/BardDancerRefusedBySex.md), [EntryAbilityListsOfPreplacedUnits](../behaviors/EntryAbilityListsOfPreplacedUnits.md)
 
 ## Open questions
 

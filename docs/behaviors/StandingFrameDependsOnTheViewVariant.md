@@ -21,4 +21,4 @@ A battle unit's sprite runs one sequence at a time (scene unit +0x1FC: motion x 
 
 ## Open questions
 
-? whether the wing swing seen from behind is the sprite's own back-view standing art (not compared with an unchanged game); the sequence command table is not decoded.
+? whether the wing swing seen from behind is the sprite's own back-view standing art (not compared with an unchanged game); the sequence commands read so far: SequenceCommandsMoveTheSprite.

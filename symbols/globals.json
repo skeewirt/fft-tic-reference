@@ -1674,6 +1674,15 @@
       },
       "doc": "docs/globals/g_SaveYoxPage.md"
     },
+    "g_SceneGravity": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x7829cc"
+        }
+      },
+      "doc": "docs/globals/g_SceneGravity.md"
+    },
     "g_SceneIdWord": {
       "area": "graphics",
       "builds": {
@@ -1682,6 +1691,15 @@
         }
       },
       "doc": "docs/globals/g_SceneIdWord.md"
+    },
+    "g_SceneMovePrograms": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x7b2340"
+        }
+      },
+      "doc": "docs/globals/g_SceneMovePrograms.md"
     },
     "g_SceneObjectList": {
       "area": "",
