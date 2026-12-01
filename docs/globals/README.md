@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-236 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+237 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -232,6 +232,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_UnitSaveData](g_UnitSaveData.md) | `0x1411A7D10` | `data` | 54 x 600 bytes; builder sub_140275C70 -> sub_140275B84 -> sub_140276758 |
 | [g_UnitSceneSlotIndex](g_UnitSceneSlotIndex.md) | `0x140822DAC` | `int32[21]` | Scene-unit slot of each battle unit by its unit index (+444), -1 none: written by SceneUnit_BuildFromQueueEntry (a slot taken by another unit clears that unit's entry) and sub_14026A048, cleared by sub_140210AF0, read... |
 | [g_UserSituation](g_UserSituation.md) | `0x143CD9DE0` | `event system` | pointer to the situation store UserSituation_TestCheck reads: a bank flag byte at +16 (bit 0), flag bytes at +72 / +152, dword counters at +24 / +104. |
+| [g_WeaponMotionByKind](g_WeaponMotionByKind.md) | `0x140673890` | `battle presentation / animation` | uint8[24][3]: the attack motion for each weapon kind (the scene unit's byte +0x152) when the target stands lower, level or higher (BattleAnim_SelectWeaponMotion; units of sprite kinds 155..158 always use 62). |
 | [g_ZeroPair](g_ZeroPair.md) | `0x143D12018` | `int32[2]` | A pair of zeros in uninitialised data (no writer; the database shows -1 for it because the bytes are not stored in the file, but the running game reads 0, live 2026-10-30). |
 | [g_ZodiacClassByDistance](g_ZodiacClassByDistance.md) | `0x140682F20` | `uint8[12]` | The zodiac class of two signs by their distance 0..11: 0, 0, 0, 1, 2, 0, 3, 0, 2, 1, 0, 0 (0 neutral, 1 bad, 2 good, 3 opposite). |
 | [g_ZodiacClassPercent](g_ZodiacClassPercent.md) | `0x140723720` | `int32[4]` | The zodiac percent of classes 0..3: 100, 75, 125, 100 (classes 4 and 5 are the immediates 50 and 150 beside its two readers). |

@@ -28033,6 +28033,23 @@
       },
       "doc": "docs/functions/SceneUnit_CallbackSend19.md"
     },
+    "SceneUnit_ClampToGround": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:29f47c442bb09b8f730515ea6565b314639156baff0ae9e66c0e74054ae2b8db",
+            "insn_count": 48,
+            "mnemonics": "sha256:ff70ef422af18f1ebf9ec0fcbd10ab2645681e2df978d9cd82dcb5612b0d9618",
+            "size": 261
+          },
+          "rva": "0x266180",
+          "size": 261
+        }
+      },
+      "doc": "docs/functions/SceneUnit_ClampToGround.md"
+    },
     "SceneUnit_CopyField4C": {
       "area": "event-system",
       "builds": {

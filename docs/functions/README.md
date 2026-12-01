@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2605 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2606 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1643,6 +1643,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_BuildPalette](SceneUnit_BuildPalette.md) | `0x14026C858` | [Event system](../areas/event-system.md) | The body of opcode 0xA8: when the unit exists, builds 16 packed 15-bit words from the table 302 row selected by the unit's byte +343 and passes them to `sub_1402F7594` with the index 3. |
 | [SceneUnit_BuildPoint](SceneUnit_BuildPoint.md) | `0x140272BD0` | [Event system](../areas/event-system.md) | Builds the three-word world point (x, height, z) of a unit from its live record. |
 | [SceneUnit_CallbackSend19](SceneUnit_CallbackSend19.md) | `0x140273810` | [Event system](../areas/event-system.md) | The callback that opcode 0x98 installs in the global qword_140D40940: for one unit key it sends the value 0x13 to the unit's sub-record and returns whether the unit exists. |
+| [SceneUnit_ClampToGround](SceneUnit_ClampToGround.md) | `0x140266180` | [Battle](../areas/battle.md) | Each frame, keeps a battle unit's sprite from sinking below the ground under it, unless it is flagged airborne; also runs a short hover and settle. |
 | [SceneUnit_CopyField4C](SceneUnit_CopyField4C.md) | `0x14022697C` | [Event system](../areas/event-system.md) | Copies three 16-bit words from a unit node into a caller buffer, used by the opcode 0x53 and 0x69 bodies. |
 | [SceneUnit_EntryById](SceneUnit_EntryById.md) | `0x1402EFF34` | [Graphics](../areas/graphics.md) | Returns a scene unit entry of the selector scenes (564 bytes each at 0x1408E6CB0) by its id, or null. |
 | [SceneUnit_FillSpriteRecord](SceneUnit_FillSpriteRecord.md) | `0x1402C2520` | [Graphics](../areas/graphics.md) | Builds a work record from the selector-scene unit entry named by the object's byte +180 and fills the object's sprite record (+188) with its preview shape. |
