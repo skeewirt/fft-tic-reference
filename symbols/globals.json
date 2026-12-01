@@ -171,6 +171,24 @@
       },
       "doc": "docs/globals/g_BattleActionBlock.md"
     },
+    "g_BattleActionWord": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x186aff0"
+        }
+      },
+      "doc": "docs/globals/g_BattleActionWord.md"
+    },
+    "g_BattleActorSlot": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x186aff4"
+        }
+      },
+      "doc": "docs/globals/g_BattleActorSlot.md"
+    },
     "g_BattleCaptureTrackedDateCounters": {
       "area": "",
       "builds": {
