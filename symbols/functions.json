@@ -28373,6 +28373,23 @@
       },
       "doc": "docs/functions/SceneUnit_TintOwnRow.md"
     },
+    "SceneUnit_UpdateMotion": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 7,
+            "calls": "sha256:19ca63ddb5f6c965b73eceb7f2db9bf6ddad159bb0633f36e793528320c23eba",
+            "insn_count": 48,
+            "mnemonics": "sha256:6424cb0d147d481ca20d08a8f1c30082e7fb13edca3127e60ee619ff2342038f",
+            "size": 1477
+          },
+          "rva": "0x26caa4",
+          "size": 1477
+        }
+      },
+      "doc": "docs/functions/SceneUnit_UpdateMotion.md"
+    },
     "SceneUnit_UpdateNearFlag": {
       "area": "event-system",
       "builds": {

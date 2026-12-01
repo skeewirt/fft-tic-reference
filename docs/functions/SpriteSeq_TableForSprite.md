@@ -27,4 +27,4 @@ Read whole in IDA (2026-12-01); was sub_140268EB0. The body layer keeps its tabl
 
 ## Open questions
 
-? what the header word 0x78 of each table counts.
+None recorded.

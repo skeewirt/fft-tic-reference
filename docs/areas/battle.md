@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 444, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 85, Tables: 89.
+Functions: 445, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 85, Tables: 89.
 
-## Functions (444)
+## Functions (445)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -283,6 +283,7 @@ Functions: 444, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [SceneUnit_Release](../functions/SceneUnit_Release.md) | `0x14026E0F4` | Frees a drawn unit's scene unit (drawing slot) and, when no other drawn unit uses the same look pool record, frees that record too. |
 | [SceneUnit_StartAfterimage](../functions/SceneUnit_StartAfterimage.md) | `0x140266728` | Turns on a unit's afterimage trail: six copies of its sprite that follow its moves. |
 | [SceneUnit_SwapPlaces](../functions/SceneUnit_SwapPlaces.md) | `0x1403038FC` | Swaps two units' places: their scene positions, their tiles and layers, and restarts both units' motion. |
+| [SceneUnit_UpdateMotion](../functions/SceneUnit_UpdateMotion.md) | `0x14026CAA4` | Runs a battle unit's sprite for one frame: starts the motion requested at +0x10, or counts down the running sequence's wait and steps it, and runs the unit's movement program. |
 | [SceneUnits_ReleaseAll](../functions/SceneUnits_ReleaseAll.md) | `0x14020DE64` | Releases every drawn unit (SceneUnit_Release on each node of g_SceneObjectList) after clearing 32 pending dwords and their 8 linked bytes. |
 | [SortieScreen_BindBoxes](../functions/SortieScreen_BindBoxes.md) | `0x140145AC8` | Binds the deployment screen's layout: among its steps, the portrait column's boxes by name (T<area>_<position>) with their faces' Eye and Mouth parts. |
 | [SortieScreen_SetArea0Face](../functions/SortieScreen_SetArea0Face.md) | `0x140147D94` | Shows one portrait box of the deployment screen's first area with a unit's face, or hides it (face -1). |

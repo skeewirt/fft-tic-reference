@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2607 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2608 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1663,6 +1663,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_SyncSpriteFromPool](SceneUnit_SyncSpriteFromPool.md) | `0x14026A1DC` | [Graphics](../areas/graphics.md) | Keeps a scene unit's sprite byte in step with its look pool record, and switches to the four effect sprites 155 to 158 when the unit's effect flags ask for them. |
 | [SceneUnit_TestGroupMember](SceneUnit_TestGroupMember.md) | `0x1402408F0` | [Event system](../areas/event-system.md) | Tests whether unit key 'key' (0 to 20 in the callers' loops) is a member of the group selected by *groupMode. |
 | [SceneUnit_TintOwnRow](SceneUnit_TintOwnRow.md) | `0x14026929C` | [Graphics](../areas/graphics.md) | Picks the 16-colour row a scene unit is drawn with and passes it to UnitClut_TintRow with the caller's mode and offsets. |
+| [SceneUnit_UpdateMotion](SceneUnit_UpdateMotion.md) | `0x14026CAA4` | [Battle](../areas/battle.md) | Runs a battle unit's sprite for one frame: starts the motion requested at +0x10, or counts down the running sequence's wait and steps it, and runs the unit's movement program. |
 | [SceneUnit_UpdateNearFlag](SceneUnit_UpdateNearFlag.md) | `0x140273838` | [Event system](../areas/event-system.md) | Sets or clears one flag byte of a unit node by comparing two values from sub_140262808, only when the global mode dword_140782A94 equals 386. |
 | [SceneUnit_ZeroPosAndReset](SceneUnit_ZeroPosAndReset.md) | `0x1402356B0` | [Event system](../areas/event-system.md) | Zeroes the three position words of the unit named by its operands and then calls the unit reset routine on it, with one preview-table byte set to 6 for the duration of that call. |
 | [SceneUnits_ReleaseAll](SceneUnits_ReleaseAll.md) | `0x14020DE64` | [Battle](../areas/battle.md) | Releases every drawn unit (SceneUnit_Release on each node of g_SceneObjectList) after clearing 32 pending dwords and their 8 linked bytes. |
