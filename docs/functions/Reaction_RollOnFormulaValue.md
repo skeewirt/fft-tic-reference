@@ -24,7 +24,7 @@ The Brave roll of a reaction Reaction_PickOnHit chose, for a hit whose ability c
 ## Referenced by
 
 - Called by: [Reaction_PickOnHit](Reaction_PickOnHit.md)
-- Observed behaviours: [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md), [ReactionsFireAtBravePercent](../behaviors/ReactionsFireAtBravePercent.md)
+- Observed behaviours: [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md), [OneOnHitReactionIsPickedByBitOrder](../behaviors/OneOnHitReactionIsPickedByBitOrder.md), [ReactionsFireAtBravePercent](../behaviors/ReactionsFireAtBravePercent.md)
 
 ## Notes
 

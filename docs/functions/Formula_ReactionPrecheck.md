@@ -25,6 +25,7 @@ Gate of the reaction-style handlers (Speechcraft, Throw): decides whether the re
 ## Referenced by
 
 - Called by: [Formula_99_SpeedTimesWeaponPower](Formula_99_SpeedTimesWeaponPower.md), [Reaction_PickOnHit](Reaction_PickOnHit.md), [Reaction_RollResultReactions](Reaction_RollResultReactions.md)
+- Observed behaviours: [OneOnHitReactionIsPickedByBitOrder](../behaviors/OneOnHitReactionIsPickedByBitOrder.md)
 
 ## Notes
 

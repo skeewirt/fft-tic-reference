@@ -30,7 +30,7 @@ Starts the next reaction a result left pending: finds a unit whose reaction word
 ## Referenced by
 
 - Called by: [sub_14038ABA4](sub_14038ABA4.md)
-- Observed behaviours: [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md)
+- Observed behaviours: [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md), [OneOnHitReactionIsPickedByBitOrder](../behaviors/OneOnHitReactionIsPickedByBitOrder.md)
 - Reads tables: [SkillsetTableMonster](../tables/SkillsetTableMonster.md)
 
 ## Notes

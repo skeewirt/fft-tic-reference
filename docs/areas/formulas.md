@@ -2,7 +2,7 @@
 
 The battle formula functions, dispatched by formula id.
 
-Functions: 161, Globals: 2, Observed behaviours: 4.
+Functions: 161, Globals: 2, Observed behaviours: 5.
 
 ## Functions (161)
 
@@ -177,11 +177,12 @@ Functions: 161, Globals: 2, Observed behaviours: 4.
 | [g_ZodiacClassByDistance](../globals/g_ZodiacClassByDistance.md) | `0x140682F20` | `uint8[12]` | The zodiac class of two signs by their distance 0..11: 0, 0, 0, 1, 2, 0, 3, 0, 2, 1, 0, 0 (0 neutral, 1 bad, 2 good, 3 opposite). |
 | [g_ZodiacClassPercent](../globals/g_ZodiacClassPercent.md) | `0x140723720` | `int32[4]` | The zodiac percent of classes 0..3: 100, 75, 125, 100 (classes 4 and 5 are the immediates 50 and 150 beside its two readers). |
 
-## Observed behaviours (4)
+## Observed behaviours (5)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [EvadeCountsByAttackSide](../behaviors/EvadeCountsByAttackSide.md) | engine | A physical hit rolls against up to four evade bytes of the target: the accessory's, one per hand (a shield, or a weapon's parry) and the job's (+0x4B). |
 | [FormulaHandlersChooseTheirEffectByAbilityId](../behaviors/FormulaHandlersChooseTheirEffectByAbilityId.md) | engine (battle formulas) | Several shared formula handlers choose their effect by the ability id in the formula block's word +8, and the resolver tests a few single ids, so an ability id none of them lists takes the default branch (usually: no ... |
+| [OneOnHitReactionIsPickedByBitOrder](../behaviors/OneOnHitReactionIsPickedByBitOrder.md) | engine | Reaction_PickOnHit picks at most one on-hit reaction per result, by a fixed order of the target's reaction bits (unit +0x94..+0x96), behind the gate Formula_ReactionPrecheck; a reaction of the Counter kind then needs ... |
 | [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md) | engine | Battle_ApplyActionResult chooses the on-hit reaction (Counter and the others of Reaction_PickOnHit) before it tests the result's hit byte, so a target an action missed can still have a reaction chosen (seen live: Coun... |
 | [ReactionsFireAtBravePercent](../behaviors/ReactionsFireAtBravePercent.md) | engine | Every reaction passive fires with a chance equal to the reacting unit's Brave: each one calls Rng_Percent(100, Brave), which fails when (15-bit random x 100) >> 15 reaches Brave. |
