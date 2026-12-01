@@ -20,6 +20,7 @@ The scene step that executes the acting object's action: builds the result, sets
 - V (2026-11-12): the unit argument of BattleAct_BuildResult is the byte +0x1BC of the battle unit the object points at (+0x148); BattleAct_BuildResult reads the action's ability word at g_BattleUnitTable + that slot * 0x200 + 0x1A2 for the result word, so at BattleAct_SetupEffect that word is still the action's whole ability id.
 - V: gets the acting scene object with sub_14026079C; when the action has an effect it sets the battle state dword_140C6B1CC = 43 (0x140206BD3: the effect plays, then state 43 runs BattleAct_NoEffectStep's apply loop); with none it calls BattleAct_NoEffectStep at once (0x140206BE6).
 - V: writes the acting unit's animation and state fields and loads the item palettes (ItemSprite_LoadPalettes).
+- V (2026-11-30): the call is ItemSprite_LoadPalettes(object word +0x1C8, object) made after the ability word is copied to +0x142, so at the start of every action the object's held item (+0x150) and animation type (+0x152) are set from the action's item word, and an ability id of 148 or 382..393 sets type 21 whatever the unit holds. Seen live: Throw Stone (148) by a unit holding a sword (item 19) left +0x150 = 0 and +0x152 = 21 for the whole action (behavior WeaponPoseFollowsTheEquipCategory).
 - I: the effect is chosen before the results are applied so the hit or miss can select the impact animation.
 
 ## State touched
