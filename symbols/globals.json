@@ -1827,6 +1827,24 @@
       },
       "doc": "docs/globals/g_SnapshotLookPool.md"
     },
+    "g_SpriteSeqTableOther": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xcfaf68"
+        }
+      },
+      "doc": "docs/globals/g_SpriteSeqTableOther.md"
+    },
+    "g_SpriteSeqTables": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xcf8740"
+        }
+      },
+      "doc": "docs/globals/g_SpriteSeqTables.md"
+    },
     "g_StatusGroupMasks": {
       "area": "battle",
       "builds": {

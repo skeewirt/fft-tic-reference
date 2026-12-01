@@ -29138,6 +29138,23 @@
       },
       "doc": "docs/functions/SpriteRecord_SetPaletteBits.md"
     },
+    "SpriteSeq_TableForSprite": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 11,
+            "mnemonics": "sha256:183332a4be82239f4789f84ddb1af0c0deb229aeb75678c771b262c52e785e41",
+            "size": 46
+          },
+          "rva": "0x268eb0",
+          "size": 46
+        }
+      },
+      "doc": "docs/functions/SpriteSeq_TableForSprite.md"
+    },
     "SpriteShape_ToHdTexture": {
       "area": "graphics",
       "builds": {

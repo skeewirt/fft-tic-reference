@@ -28,6 +28,7 @@ Puts a battle unit on a tile: writes its tile x, y, layer and facing and keeps a
 ## Referenced by
 
 - Called by: [SceneUnit_SwapPlaces](SceneUnit_SwapPlaces.md)
+- Observed behaviours: [SequenceCommandsMoveTheSprite](../behaviors/SequenceCommandsMoveTheSprite.md)
 
 ## Notes
 

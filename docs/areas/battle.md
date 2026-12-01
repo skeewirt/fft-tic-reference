@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 443, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 85, Tables: 89.
+Functions: 444, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 85, Tables: 89.
 
-## Functions (443)
+## Functions (444)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -288,6 +288,7 @@ Functions: 443, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [SortieScreen_SetArea0Face](../functions/SortieScreen_SetArea0Face.md) | `0x140147D94` | Shows one portrait box of the deployment screen's first area with a unit's face, or hides it (face -1). |
 | [SortieScreen_SetArea1Face](../functions/SortieScreen_SetArea1Face.md) | `0x1401480D4` | Shows one portrait box of the deployment screen's second area with a unit's face, or hides it (face -1); SortieScreen_SetArea0Face without the lock icon. |
 | [SortieScreen_ShowAreaBoxes](../functions/SortieScreen_ShowAreaBoxes.md) | `0x140147C24` | Shows as many portrait boxes in each area of the deployment screen as the area's count, by playing the Team component's states. |
+| [SpriteSeq_TableForSprite](../functions/SpriteSeq_TableForSprite.md) | `0x140268EB0` | Returns the sequence table a battle sprite's body plays its sequences from, by the sprite's sequence group. |
 | [StatsPanel_Build](../functions/StatsPanel_Build.md) | `0x14022AC18` | Builds the detailed stats panel (display script 6): draws its numbers into VRAM and places its sprite cells. |
 | [StatsScreen_Task](../functions/StatsScreen_Task.md) | `0x1402E1890` | Task of the legacy stats screen: builds its eighteen cell primitives and the stat number strips, then waits for a close. |
 | [Status_FilterPendingSets](../functions/Status_FilterPendingSets.md) | `0x1403052DC` | Filters the pending status add and remove sets of the acting unit (g_BattleActingUnit) in its result block (g_BattleActionBlock +29 add, +34 remove; five bytes each, the 40-bit status layout) and returns the sum of th... |

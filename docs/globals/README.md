@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-237 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+239 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -209,6 +209,8 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_ShopScreenInitFlag](g_ShopScreenInitFlag.md) | `0x14184A641` | `uint8` | One-shot setup byte of the buy and sell screens: the first entry builds the rows, later entries keep the existing list and scroll position. |
 | [g_SkipRequestSource](g_SkipRequestSource.md) | `0x142FF9EF4` | `uint64` | The skip-request source: its high dword is copied into the fade/skip state by the event runner. |
 | [g_SnapshotLookPool](g_SnapshotLookPool.md) | `0x140822E00` | `LookPoolRecord[15]` | The look pool's copy in the battle snapshot region (0x2FA8A bytes, 15 records); Battle_RestoreSceneVars copies it back to g_LookPool. |
+| [g_SpriteSeqTableOther](g_SpriteSeqTableOther.md) | `0x140CFAF68` | `battle presentation / animation` | the sequence table of sprites whose sequence group (attribute row byte 1) is 5 or more |
+| [g_SpriteSeqTables](g_SpriteSeqTables.md) | `0x140CF8740` | `battle presentation / animation` | five sequence tables of 2056 bytes, one per sequence group of the sprites (SpriteSeq_TableForSprite): a header qword and 256 pointers to the command bytes of sequences 0..255 (motion m = sequences 2m and 2m + 1). |
 | [g_StatusGroupMasks](g_StatusGroupMasks.md) | `0x1411A6A70` | `uint8[10][5]` | The ten party-wide status group masks, five bytes each: a group test ANDs these bytes against the unit status bytes at +0x61..+0x65. |
 | [g_StatusGuestMask](g_StatusGuestMask.md) | `0x1406829E4` | `battle status effects` | 5 bytes (the values 0xEF 0x00 0x31 0x79 0xE2): the statuses a unit whose +0x1B4 byte is negative (a guest or special unit) can still receive. |
 | [g_StatusIconFlags](g_StatusIconFlags.md) | `0x1406735D0` | `uint32[]` | The per-status flag words the status panel update reads: index status+1, no bound check. |
