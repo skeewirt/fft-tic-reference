@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-300 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+302 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -172,6 +172,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [MapVariationChosenBySceneVariables](MapVariationChosenBySceneVariables.md) | engine (Map row variation elements, scene variables 35, 36, 39 and 48) | Which variation element of a map's Map row is drawn is decided once per map load from four scene variables in a story battle, and from the weather and night alone in a random battle. |
 | [MenuListFlagFlow](MenuListFlagFlow.md) | g_MenuList and the three list kinds that reuse it (shop, equip, ability), plus the job list | The two high bits of the 16-bit list words are per-list-kind state, not part of the id: bit 14 is cannot-equip / cannot-learn / current, bit 15 is not written to g_MenuList at all but marks the equip-candidate buffers. |
 | [MidBattleJoinLoadsLooks](MidBattleJoinLoadsLooks.md) | engine (battle join) | A unit that joins mid-battle is queued by Battle_AddJoinedUnit and loaded by running the look loader once per frame until it returns 0; the loader's file reads are synchronous. |
+| [MountsAreTheChocoboJobRange](MountsAreTheChocoboJobRange.md) | engine | A unit may be ridden when its job is 94, 95 or 96 (the Chocobos) and it has no status of group 10. |
 | [MoveFindTakenBitsAreFourPerMapInA128ByteArray](MoveFindTakenBitsAreFourPerMapInA128ByteArray.md) | engine (Move-Find state) | Which hidden tiles of a map have been taken is kept as four bits per map, two maps per byte, in a 128-byte array indexed by scene variable 51 (the current map id): map ids 0..255 fit, and the bytes after the array bel... |
 | [MoveRangeRules](MoveRangeRules.md) | battle: the tiles lit when the Move command opens (and the same builder for the AI and for another unit's range) | Which tiles a unit can stop on: a budget of Move + 1 spreads from its tile by steps and straight jumps under height, headroom, terrain-cost and occupancy rules; a final pass keeps the tiles it may stop on. |
 | [MovieSkipKinds](MovieSkipKinds.md) | engine (movies) | Classic movies and the first four movies end on one press; the enhanced story movies open the pause window, from which they can be skipped. |
@@ -249,6 +250,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [SpriteSheetsAndClassicFilesByNumber](SpriteSheetsAndClassicFilesByNumber.md) | engine (asset loading) | HD sprite sheets are read by number and the loader accepts any number; classic sprite files are read by name only. |
 | [SpriteTablesCanLiveInBlocksOf1300Rows](SpriteTablesCanLiveInBlocksOf1300Rows.md) | engine (sprite number tables) | The game reaches every table indexed by a look number only through a fixed set of instructions and bounds. |
 | [SpriteTablesEndAtSprite169](SpriteTablesEndAtSprite169.md) | engine (sprite number tables) | The tables indexed by sprite number all have 170 rows (sprites 0 to 169); the unit queue and the face readers compare against fixed bounds, so a sprite number above 169 needs every table and every bound to grow. |
+| [StandingFrameDependsOnTheViewVariant](StandingFrameDependsOnTheViewVariant.md) | engine (battle unit sprites) | A battle unit's sprite runs one sequence at a time (scene unit +0x1FC: motion x 2, plus 1 when the unit is seen from behind). |
 | [StatusBitWritersAndTheRemovalPath](StatusBitWritersAndTheRemovalPath.md) | engine | The effective set +0x61 of a unit is written at the end of a fixed group of functions; the applied set is written only from the pending sets, from its own saved copy or derived from +0x61; the game removes a status on... |
 | [StatusesAreFortyBitSetsInEightRegions](StatusesAreFortyBitSetsInEightRegions.md) | engine | A unit's statuses are 40-bit sets (status s = bit 0x80 >> (s & 7) of byte s >> 3) kept in eight regions of the battle unit record: innate a, innate b, the effective set, the applied set, the pending add and remove pai... |
 | [StatusLoopsInflictCopyAndBattleTableLifetime](StatusLoopsInflictCopyAndBattleTableLifetime.md) | engine | The status pipeline (Battle_StatusResolve) runs a filter, a refresh and an apply loop over the status ids in order; the inflict copy of a result is read only by formula 56; the battle task clears the unit table at its... |

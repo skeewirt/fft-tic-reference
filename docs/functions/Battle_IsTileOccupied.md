@@ -10,7 +10,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Tests a map tile for the targeting cursor: bounds, terrain passability, the unit standing there and the large-monster exception for jobs 94..96.
+Tests a map tile for the targeting cursor: bounds, terrain passability, the unit standing there and the mount exception for jobs 94..96 (the Chocobos).
 
 ## Behavior
 
@@ -20,10 +20,9 @@ Tests a map tile for the targeting cursor: bounds, terrain passability, the unit
 - V: cell byte +6 bits 0 and 1 must be clear for the tile to be usable.
 - V: when the flag byte has bit 2, the cell terrain byte +3 must be below 0x20 and its low five bits at most 2.
 - V: it walks the 21 unit records with a stride of 0x200 and returns the slot index of a live unit whose x, y and layer match the tile; the flag byte decides which units can match (bits 0x40, 0x01 and 0x10 test three consecutive marker bytes starting at unit +0x61).
-- V: for a job 94..96 unit (job byte +3) Unit_HasStatusGroup(unit, 0xA) is consulted, and a unit that has that group is skipped.
+- V: for a job 94..96 unit (job byte +3, tested as sub al, 5Eh then a compare with 2 at 0x140282B5D) Unit_HasStatusGroup(unit, 0xA) is consulted, and a unit that has that group is skipped.
 - V: the returns are -2 for a rejected tile, -1 when no unit matches, and on a match the slot index, or byte +0x1B4 masked to 0x1F when that byte is 0x80 or above.
-- I: the job 94..96 branch is a monster-specific exemption, which is why this function appears in the monster-test census.
-- ?: what status group 0xA contains; the mask table was not decoded here.
+- V: jobs 94..96 are the three Chocobo jobs, the units another unit may ride (the same test as in Battle_MoveRangeSetup); status group 10 (g_StatusGroupMasks, built by Status_BuildFlagMasks) is Crystal, KO, Stone, Vampire, Chest, Berserk, Chicken, Toad and Charmed.
 
 ## State touched
 
@@ -33,6 +32,7 @@ Tests a map tile for the targeting cursor: bounds, terrain passability, the unit
 ## Referenced by
 
 - Called by: [Knockback_PickLandingLayer](Knockback_PickLandingLayer.md), [MoveFind_ProbeTile](MoveFind_ProbeTile.md), [sub_140271AC0](sub_140271AC0.md), [sub_140271EFC](sub_140271EFC.md)
+- Observed behaviours: [MountsAreTheChocoboJobRange](../behaviors/MountsAreTheChocoboJobRange.md)
 
 ## Notes
 

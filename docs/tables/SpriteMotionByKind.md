@@ -19,6 +19,10 @@ Motion number per sprite kind class, in two variants chosen by a flag test. Verd
 - V: the class comes from the first byte of a 4-byte record of the sprite kind table at 0x140673300
 - V: the number is passed on to the sprite motion starter
 
+## Referenced by
+
+- Observed behaviours: [StandingFrameDependsOnTheViewVariant](../behaviors/StandingFrameDependsOnTheViewVariant.md)
+
 ## Notes
 
 Our names. Tags: V layout, I meaning.

@@ -18,6 +18,7 @@ The ten party-wide status group masks, five bytes each: a group test ANDs these 
 ## Referenced by
 
 - Described by tables: [StatusGroupMasks](../tables/StatusGroupMasks.md)
+- Observed behaviours: [MountsAreTheChocoboJobRange](../behaviors/MountsAreTheChocoboJobRange.md)
 - Read by: [Unit_HasStatusGroup](../functions/Unit_HasStatusGroup.md)
 
 ## Open questions

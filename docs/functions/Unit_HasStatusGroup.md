@@ -29,6 +29,7 @@ Tests whether a unit carries any status of one of the ten party-wide status grou
 ## Referenced by
 
 - Called by: [Battle_IsTileOccupied](Battle_IsTileOccupied.md), [Battle_MoveRangeSetup](Battle_MoveRangeSetup.md), [Battle_PreviewUnitAction](Battle_PreviewUnitAction.md), [Formula_ReactionPrecheck](Formula_ReactionPrecheck.md)
+- Observed behaviours: [MountsAreTheChocoboJobRange](../behaviors/MountsAreTheChocoboJobRange.md)
 
 ## Notes
 

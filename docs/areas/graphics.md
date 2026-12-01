@@ -2,7 +2,7 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 200, Structures: 53, Globals: 14, Registries: 3, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 2, Flows: 6, Observed behaviours: 55, Tables: 48.
+Functions: 200, Structures: 53, Globals: 14, Registries: 3, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 2, Flows: 6, Observed behaviours: 56, Tables: 48.
 
 ## Functions (200)
 
@@ -348,7 +348,7 @@ Functions: 200, Structures: 53, Globals: 14, Registries: 3, Shaders: 9, Shader p
 | [PartyMenuFaceChain](../flows/PartyMenuFaceChain.md) | How a party unit's face reaches a menu with enhanced graphics: the save record's marker and job give a look index, the index a portrait code, the code a byte and a colour, the byte a face number through the face table... |
 | [UiLayerComposite](../flows/UiLayerComposite.md) | One frame of UI, layer by layer, in the order the game does it: how a widget becomes layers, which target a layer's draws go to, when that target is cleared, what runs on it, and how it is blended onto the frame. |
 
-## Observed behaviours (55)
+## Observed behaviours (56)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -397,6 +397,7 @@ Functions: 200, Structures: 53, Globals: 14, Registries: 3, Shaders: 9, Shader p
 | [SpriteSheetPortraitAndPartFiles](../behaviors/SpriteSheetPortraitAndPartFiles.md) | engine (sprite sheet, classic file and portrait files) | A unit sprite is two HD sheet entries plus a classic file whose first 0x200 bytes are its palettes; a portrait is a texture plus a part file that the game asks for by name. |
 | [SpriteTablesCanLiveInBlocksOf1300Rows](../behaviors/SpriteTablesCanLiveInBlocksOf1300Rows.md) | engine (sprite number tables) | The game reaches every table indexed by a look number only through a fixed set of instructions and bounds. |
 | [SpriteTablesEndAtSprite169](../behaviors/SpriteTablesEndAtSprite169.md) | engine (sprite number tables) | The tables indexed by sprite number all have 170 rows (sprites 0 to 169); the unit queue and the face readers compare against fixed bounds, so a sprite number above 169 needs every table and every bound to grow. |
+| [StandingFrameDependsOnTheViewVariant](../behaviors/StandingFrameDependsOnTheViewVariant.md) | engine (battle unit sprites) | A battle unit's sprite runs one sequence at a time (scene unit +0x1FC: motion x 2, plus 1 when the unit is seen from behind). |
 | [TexelWeights8Bit](../behaviors/TexelWeights8Bit.md) | GPU (the test machine's GPU and driver) | Bilinear filtering weights are the sub-texel fraction rounded to 1/256 (8 bits), not exact: the filtered colour of a texel pair at fraction f uses round(f * 256) / 256. |
 | [TextFillPassDrawnAsOneShape](../behaviors/TextFillPassDrawnAsOneShape.md) | UI text (SDF font runs: the screen title, the job name tag, the level boards) | A text run's fill pass reaches its target as one shape: the fill glyphs are drawn without blending under a depth test (LESS_EQUAL, depth = 1 - the distance at the pixel centre), so where neighbouring glyph quads overl... |
 | [UnitColoursAreATintThenAFade](../behaviors/UnitColoursAreATintThenAFade.md) | engine (battle unit colours) | A battle unit's 16 colours are its palette row put through one tint rule (status tints, ambient light), then moved by the palette manager's timed fades; the result is uploaded to the emulated video memory, where the H... |
