@@ -24,7 +24,7 @@ Turns on a unit's afterimage trail: six copies of its sprite that follow its mov
 
 ## Notes
 
-Read whole in IDA (2026-11-30); was sub_140266728. I: the trail is the streak drawn behind a jumping unit (not checked on screen).
+Read whole in IDA (2026-11-30); was sub_140266728. Seen on screen 2026-11-30 (a recording of a unit rising with the Jump landing motion): the unit is drawn as a vertical streak of copies while it rises and falls.
 
 ## Open questions
 
