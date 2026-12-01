@@ -2,9 +2,9 @@
 
 The 4-byte command language: the handlers EventCmd_Run calls through its class table.
 
-Functions: 57.
+Functions: 58.
 
-## Functions (57)
+## Functions (58)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -33,6 +33,7 @@ Functions: 57.
 | [EventCmd_JumpIfVarEqual](../functions/EventCmd_JumpIfVarEqual.md) | `0x1402F1CF4` | Class 7 handler: jumps (sets jump-pending with the target byte) when event variable 24 equals argument byte 10, and continues otherwise. |
 | [EventCmd_JumpIfVarNotEqual](../functions/EventCmd_JumpIfVarNotEqual.md) | `0x1402F1D54` | Class 8 handler: jumps (sets jump-pending with the target byte) when event variable 24 differs from argument byte 10, and continues otherwise. |
 | [EventCmd_JumpWait](../functions/EventCmd_JumpWait.md) | `0x1402F1B14` | Class 1 handler: sets the jump-pending bit and the wait bit together in the status word. |
+| [EventCmd_PlaceUnit](../functions/EventCmd_PlaceUnit.md) | `0x140240B8C` | Event script step that puts a battle unit straight onto a tile, with a facing, and moves its sprite there. |
 | [EventCmd_PlayDefaultCue](../functions/EventCmd_PlayDefaultCue.md) | `0x1402F2A38` | Class 48 handler: calls sub_14009B2E8 on the object at qword_143CD9B60 with index 0, two float parameters from bytes 9 and 10, and the name "default"; then continues. |
 | [EventCmd_PushHistory](../functions/EventCmd_PushHistory.md) | `0x1402F2BD0` | Class 53 handler: shifts four 16-bit words at 0x141862460, 0x141862462, 0x141862464 and 0x141862466 down by one place and stores byte 9 as the newest word at 0x141862466. |
 | [EventCmd_RandomJump](../functions/EventCmd_RandomJump.md) | `0x1402F2070` | Class 14: picks one of three command bytes at random and sets it as a pending jump value. |

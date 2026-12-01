@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-304 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+305 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -186,6 +186,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [NewGameCadetsJoinFromEntryKey392](NewGameCadetsJoinFromEntryKey392.md) | engine (New Game party, chapter 1 opening) | The six level-1 units of a New Game party besides Ramza are not made by the party reset: they are entries 2..7 of entry key 392 (the unit list of events 7 and 8, map 24), each with bit 0x10 of entry +1, and the event ... |
 | [NewUnitsGetStartingJpInEveryJob](NewUnitsGetStartingJpInEveryJob.md) | engine (starting JP of a new unit) | A new unit (a spawn: battle entries, the New Game party, recruits built by Unit_BuildFromRecord) gets starting JP in every job by the game's own rule for stock jobs (Unit_InitJobJp: the curve's value at the level plus... |
 | [NxdTableRebinding](NxdTableRebinding.md) | loaded nxd tables and the localized reload | An nxd table can take a new file while the game runs: its load callback NxdTable_BindRows may run again on a bound table, and the game's own language switch reloads every localized handle through it. |
+| [OnHitReactionsAreChosenBeforeTheHitTest](OnHitReactionsAreChosenBeforeTheHitTest.md) | engine | Battle_ApplyActionResult chooses the on-hit reaction (Counter and the others of Reaction_PickOnHit) before it tests the result's hit byte, so a target an action missed can still have a reaction chosen; the reaction is... |
 | [OnlyTenDistinctLooksDrawCorrectly](OnlyTenDistinctLooksDrawCorrectly.md) | engine (battle unit looks, Enhanced) | A battle can load up to 15 distinct looks (the look pool), but only the units whose look takes pool records 0..9 draw correctly; looks in records 10..14 draw as scrambled pieces, and a 16th distinct look crashes the g... |
 | [OptimalFittingBuysTheCandidatesMarkedWithBit15](OptimalFittingBuysTheCandidatesMarkedWithBit15.md) | engine (Outfitter Fitting, the Optimal Fitting button) | Optimal Fitting takes five candidate words from sub_140287D9C, which sets bit 15 on every candidate that is neither the unit's current item nor its stored original; the button's loop buys a marked candidate (price add... |
 | [OrderInsideItemGroup](OrderInsideItemGroup.md) | the order of item ids inside one menu group (the item menu, the equip screen and the shop list) | Three rules decide the order, in this priority: the saved order list is the order, membership maintenance inserts a newly owned id at the front and removes a lost one, and an explicit sort replaces the order with a fi... |

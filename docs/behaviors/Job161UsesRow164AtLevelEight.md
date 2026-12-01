@@ -9,7 +9,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-A unit of job 0xA1 (161) uses job row 0xA4 (164) once its level nibble for job index 21 is 8 or more: growth, job row, equipment and evade, abilities and the help text all read row 164 then. The test is written out in twelve places; no other job has such a rule.
+A unit of job 0xA1 (161) uses job row 0xA4 (164) once its level nibble for job index 21 is 8 or more: growth, job row, equipment and evade, abilities and the help text all read row 164 then. The test is written out in eleven places; no other job has such a rule.
 
 ## Behavior
 

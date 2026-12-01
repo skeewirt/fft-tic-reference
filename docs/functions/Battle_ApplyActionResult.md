@@ -43,6 +43,8 @@ changes, EXP/level changes, status sets/clears and the death check. This is the 
 - I: `+0x1B4` bit 7 marks a unit whose 0 HP is final (monster/guest); the exact rule is not decoded.
 - V (2026-11-10): the after-damage reaction chain is the tail of this function (its helper calls are at 0x14030AB03 and 0x14030AB2C). Unless the formula result's type byte (0x1407B0788) is 7 or sub_14030AF88 answers non-zero, it tests the passive bits of the unit held in g_BattleActingUnit in a fixed order: +0x94 bit 0x80 gives reaction 422, 0x40 gives 423, 0x20 gives 424, 0x02 gives 428; +0x95 bit 0x40 gives 431, 0x20 gives 432, 0x10 gives 433, 0x08 gives 434 (through Reaction_RollAtCritical); +0x96 bit 0x40 gives 439 and 0x10 gives 441. The first bit found goes to the Brave-roll helper Reaction_RollOnHpDamage with that id; only one reaction is chosen.
 - V: Reaction_RollOnHpDamage needs the action block's flag byte +39 bit 7, skips the roll in a simulation, and stores the reaction id at block word +16 and copies the HP result (word +6) to word +40; Reaction_RollAtCritical also needs status byte +0x63 mask 0x01. The executor that runs the chosen reaction is sub_1403095E4 (called from Battle_ResolveAction); see AfterDamageReactionChain and PassiveAbilitiesAreAPerUnitBitMap.
+- V (2026-11-30): before any of that, at its start, it calls Reaction_PickOnHit (Counter and the other reactions chosen from the action's own flag byte), and only then returns 0 when the result block's byte 0 (hit) is 0. So the on-hit pick runs for a missed target too, while the HP-damage and critical chain above needs a hit. The chosen reaction is started later by BattleAction_ReleaseCharged (see OnHitReactionsAreChosenBeforeTheHitTest).
+- V (2026-11-30): when the result's flag word +0x12 has bit 0x4000 (a knockback), it calls Unit_FindChargeToCancel(unit, 0); on 1 it sets result byte +0x22 bit 0x08 and the unit's charge counter +0x18D = 0xFF.
 
 ## State touched
 
@@ -52,7 +54,7 @@ changes, EXP/level changes, status sets/clears and the death check. This is the 
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md)
 - Called by: [BattleAct_NoEffectStep](BattleAct_NoEffectStep.md), [Battle_ActorResultLevels](Battle_ActorResultLevels.md), [sub_14020435C](sub_14020435C.md), [sub_14020BFD4](sub_14020BFD4.md)
-- Observed behaviours: [AfterDamageReactionChain](../behaviors/AfterDamageReactionChain.md), [AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget](../behaviors/AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget.md), [PoisonAndRegenActAtTheEndOfTheUnitsTurn](../behaviors/PoisonAndRegenActAtTheEndOfTheUnitsTurn.md)
+- Observed behaviours: [AfterDamageReactionChain](../behaviors/AfterDamageReactionChain.md), [AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget](../behaviors/AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget.md), [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md), [PoisonAndRegenActAtTheEndOfTheUnitsTurn](../behaviors/PoisonAndRegenActAtTheEndOfTheUnitsTurn.md)
 
 ## Notes
 

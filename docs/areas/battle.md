@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 430, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 85, Tables: 89.
+Functions: 433, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 85, Tables: 89.
 
-## Functions (430)
+## Functions (433)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -75,6 +75,7 @@ Functions: 430, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [BattleAction_BuildUnitRequest](../functions/BattleAction_BuildUnitRequest.md) | `0x140283280` | Writes a command and action word into a unit action block, optionally marks the ring, and applies the request through the common wrapper. |
 | [BattleAction_ConfirmCommand](../functions/BattleAction_ConfirmCommand.md) | `0x140203620` | Chooses one of the three command-confirm handlers for the unit under the cursor and records the cursor unit's id. |
 | [BattleAction_GetRangeInfo](../functions/BattleAction_GetRangeInfo.md) | `0x140281C24` | Chooses how an action acquires its range and area: the item path for the item-like command kinds and the ability record path otherwise, filling the caller flags and returning the range result. |
+| [BattleAction_ReleaseCharged](../functions/BattleAction_ReleaseCharged.md) | `0x140282E38` | Starts the next reaction a result left pending: finds a unit whose reaction word is set, builds that reaction as its action request and returns the unit. |
 | [BattleAction_RunScript](../functions/BattleAction_RunScript.md) | `0x140234B3C` | The driver task for the battle presentation programs: reads the current script id from scene block 1, starts up to four sub-tasks defined by that script's 64-byte record, waits for them and repeats, then ends. |
 | [BattleAction_StartScript](../functions/BattleAction_StartScript.md) | `0x140234A94` | Starts one of the seven battle presentation programs (the "scene script" table) and records the acting unit and target for the tasks that program starts. |
 | [BattleAnim_PickProjectile](../functions/BattleAnim_PickProjectile.md) | `0x1401FAD94` | Chooses the projectile of a throw motion by the effect word. |
@@ -271,6 +272,7 @@ Functions: 430, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [SceneColourPair_WriteVertexColours](../functions/SceneColourPair_WriteVertexColours.md) | `0x14024A6E8` | Writes the scene's two-colour pair (qword_14114A4E8) into the colour entries of four vertices of a render block, a two-colour vertical gradient. |
 | [SceneObjects_StepStates](../functions/SceneObjects_StepStates.md) | `0x14026E194` | Per-update pass over the drawn units: runs three per-unit helpers and, for a unit whose two state bits read 'gone', takes it off the field and releases its drawing. |
 | [SceneUnit_Release](../functions/SceneUnit_Release.md) | `0x14026E0F4` | Frees a drawn unit's scene unit (drawing slot) and, when no other drawn unit uses the same look pool record, frees that record too. |
+| [SceneUnit_SwapPlaces](../functions/SceneUnit_SwapPlaces.md) | `0x1403038FC` | Swaps two units' places: their scene positions, their tiles and layers, and restarts both units' motion. |
 | [SceneUnits_ReleaseAll](../functions/SceneUnits_ReleaseAll.md) | `0x14020DE64` | Releases every drawn unit (SceneUnit_Release on each node of g_SceneObjectList) after clearing 32 pending dwords and their 8 linked bytes. |
 | [SortieScreen_BindBoxes](../functions/SortieScreen_BindBoxes.md) | `0x140145AC8` | Binds the deployment screen's layout: among its steps, the portrait column's boxes by name (T<area>_<position>) with their faces' Eye and Mouth parts. |
 | [SortieScreen_SetArea0Face](../functions/SortieScreen_SetArea0Face.md) | `0x140147D94` | Shows one portrait box of the deployment screen's first area with a unit's face, or hides it (face -1). |
@@ -352,7 +354,6 @@ Functions: 430, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [sub_140281488](../functions/sub_140281488.md) | `0x140281488` | Validates a candidate action per command type and, when a3 asks for it, consumes the item or MP; returns -1 invalid, else a small result code (0..3). |
 | [sub_140281A64](../functions/sub_140281A64.md) | `0x140281A64` | Collects target units for a preview action by action id (440, 444, 446 special-cased). |
 | [sub_1402828E4](../functions/sub_1402828E4.md) | `0x1402828E4` | Returns a small action-mode code for a unit from its command flags and its current ability, special-casing ability 367 and job 93. |
-| [sub_140282E38](../functions/sub_140282E38.md) | `0x140282E38` | Walks the 21 preview units and starts each one's pending action. |
 | [sub_14028531C](../functions/sub_14028531C.md) | `0x14028531C` | Copies the selected party unit's five equipment words into a battle unit record and mirrors the two hand words into the save row, all raw. |
 | [sub_1402855F0](../functions/sub_1402855F0.md) | `0x1402855F0` | Fills a 72-byte local record from the selected party unit's words, including the five equipment words copied raw into +0x1A..+0x1E and +0x20..+0x26. |
 | [sub_1402C4D1C](../functions/sub_1402C4D1C.md) | `0x1402C4D1C` | One of the battle unit panel builders: it fills the panel rows for a unit's equipment from the unit's item slots. |
@@ -416,6 +417,7 @@ Functions: 430, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [Unit_BuildInnateStatuses](../functions/Unit_BuildInnateStatuses.md) | `0x140278688` | Builds the three innate status groups of a unit from its job row, its equipment attributes and its permanent extra set, restores the battle-applied set, and refreshes the status display. |
 | [Unit_ChangeBattleStat](../functions/Unit_ChangeBattleStat.md) | `0x14030C080` | Applies one stat change of an action result to a unit stat byte, clamped, and keeps the stat total in step. |
 | [Unit_CheckSpawnTile](../functions/Unit_CheckSpawnTile.md) | `0x140271178` | Answers whether battle record n may stand on its tile: 0 = yes, -1 = no. |
+| [Unit_FindChargeToCancel](../functions/Unit_FindChargeToCancel.md) | `0x140271C50` | Finds the charge a hit unit (or the unit it is linked to) is preparing that a knockback breaks, and optionally cancels it. |
 | [Unit_GetActionGateState](../functions/Unit_GetActionGateState.md) | `0x14030DD1C` | Classifies a battle unit as 1, 0 or 2 from some status and flag bits and the terrain under it. |
 | [Unit_GetReachHeight](../functions/Unit_GetReachHeight.md) | `0x14027EDA4` | The height (in half-steps) the weapon reach rules measure from: the unit's own tile without its water depth, raised when the unit is mounted or floating, with the depth added back for some movement flags. |
 | [Unit_GetVoicePatternId](../functions/Unit_GetVoicePatternId.md) | `0x1401EDD50` | Returns the voice pattern id of a unit: from its job row, else by a rule over the CharaName rows. |
@@ -429,6 +431,7 @@ Functions: 430, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [Unit_ReinitStatusCountdowns](../functions/Unit_ReinitStatusCountdowns.md) | `0x140278600` | Re-initialises the countdown bytes of a unit after its innate status set has been rebuilt: it merges the saved innate status bytes into the effective set and starts a duration for every battle-applied status that has ... |
 | [Unit_ScreenSpan](../functions/Unit_ScreenSpan.md) | `0x1402219F0` | Returns the screen x and the y of a unit's base and of its base plus its shape height. |
 | [Unit_SetChargeStateBits](../functions/Unit_SetChargeStateBits.md) | `0x140279370` | Sets which of the four action states Readying, Jumping, Evading, Performing (statuses 4..7) a unit is in, and the charge counter that goes with it. |
+| [Unit_SetTile](../functions/Unit_SetTile.md) | `0x14027192C` | Puts a battle unit on a tile: writes its tile x, y, layer and facing and keeps a rider and its mount together. |
 | [UnitInfo_FillFromBattleUnit](../functions/UnitInfo_FillFromBattleUnit.md) | `0x1402CBCA0` | Fills the unit information record a battle panel draws (the deployment carousel's unit card, an event's unit preview) from a battle unit record: its job line, face, level, HP / MP / CT, Brave and Faith. |
 | [UnitPage_Task](../functions/UnitPage_Task.md) | `0x1402FAA28` | Task of the legacy unit page: builds the cells and the fifteen number fields of the unit page. |
 | [UnitPanel_FillEffectLine](../functions/UnitPanel_FillEffectLine.md) | `0x140227CF8` | Fills the effect line of the unit status panel (the panel beside the action preview and the AI's target panel) from the current target's result block: damage, recovery, a stat change, or the statuses the action would ... |

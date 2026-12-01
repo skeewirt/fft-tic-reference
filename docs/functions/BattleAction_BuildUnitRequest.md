@@ -3,7 +3,7 @@
 - **Address:** `0x140283280`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int BattleAction_BuildUnitRequest(void *unit, uint8_t command, uint16_t action, int preview)`
-- **Callers:** Battle_PreviewUnitAction, sub_140282E38
+- **Callers:** Battle_PreviewUnitAction, BattleAction_ReleaseCharged
 - **Callees:** BattleRange_MarkRing, BattleAction_ApplyRequest
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -32,7 +32,7 @@ Writes a command and action word into a unit action block, optionally marks the 
 
 ## Referenced by
 
-- Called by: [Battle_PreviewUnitAction](Battle_PreviewUnitAction.md)
+- Called by: [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md), [Battle_PreviewUnitAction](Battle_PreviewUnitAction.md)
 
 ## Notes
 

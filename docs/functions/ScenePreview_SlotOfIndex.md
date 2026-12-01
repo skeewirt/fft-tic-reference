@@ -22,7 +22,7 @@ The reverse of ScenePreview_IndexOfSlot: finds the object whose preview index is
 
 ## Referenced by
 
-- Called by: [EventRef_ResolveSlot](EventRef_ResolveSlot.md), [EventUnitBlock_RunTask](EventUnitBlock_RunTask.md), [sub_14022AA88](sub_14022AA88.md), [sub_140233588](sub_140233588.md)
+- Called by: [EventCmd_PlaceUnit](EventCmd_PlaceUnit.md), [EventRef_ResolveSlot](EventRef_ResolveSlot.md), [EventUnitBlock_RunTask](EventUnitBlock_RunTask.md), [sub_14022AA88](sub_14022AA88.md), [sub_140233588](sub_140233588.md)
 - Called by event opcodes: [0x45](../opcodes/README.md)
 
 ## Notes

@@ -3,7 +3,7 @@
 - **Address:** `0x140281434`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int BattleAction_ApplyRequest(const void *request)`
-- **Callers:** sub_140206CE8, sub_140282E38, BattleAction_BuildUnitRequest, sub_14030FE60, Battle_AITurnRun
+- **Callers:** sub_140206CE8, BattleAction_ReleaseCharged, BattleAction_BuildUnitRequest, sub_14030FE60, Battle_AITurnRun
 - **Callees:** sub_140281488, sub_140279370
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -30,7 +30,7 @@ Wrapper that takes a request whose first byte is a unit slot, points at that uni
 
 ## Referenced by
 
-- Called by: [BTurn_PreviewAction](BTurn_PreviewAction.md), [BattleAction_BuildUnitRequest](BattleAction_BuildUnitRequest.md)
+- Called by: [BTurn_PreviewAction](BTurn_PreviewAction.md), [BattleAction_BuildUnitRequest](BattleAction_BuildUnitRequest.md), [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md)
 
 ## Notes
 

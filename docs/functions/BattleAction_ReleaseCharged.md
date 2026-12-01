@@ -1,0 +1,42 @@
+# BattleAction_ReleaseCharged
+
+- **Address:** `0x140282E38`
+- **Area:** [Battle](../areas/battle.md)
+- **Prototype:** `int BattleAction_ReleaseCharged(uint16_t *reactionOut)`
+- **Callers:** sub_140206344
+- **Callees:** Unit_GetActionGateState, Unit_HasStatusGroup, Mem_CopyChecked, BattleAction_BuildUnitRequest, sub_1402828E4, BattlePreview_BuildAction, sub_1402831D8, BattleAction_ApplyRequest
+
+Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
+
+## Purpose
+
+Starts the next reaction a result left pending: finds a unit whose reaction word is set, builds that reaction as its action request and returns the unit.
+
+## Behavior
+
+- V: returns -1 at once when the attacker slot dword_14186AFF4 is -1.
+- V: walks the 21 unit records in slot order, skipping the attacker, a record with +0x01 = 0xFF, a word +0x1CE of 0, and (unless the word is 440) a unit whose Unit_GetActionGateState is non-zero, that is in status group 4, or any unit while g_BattleSimulating is 1.
+- V: the word +0x1CE (result block +0x10, reaction_id) is the reaction to run; it clears the word and copies the unit's 20-byte request to xmmword_14186AF88 (restored when building fails).
+- V: 442 (Counter), 435, 436 and 437 build a request through BattleAction_BuildUnitRequest: 442 as command 1 with ability 0 (a plain attack), 435 command 11 with the unit's word +0x1E6, 436 command 11 ability 147, 437 command 17 with the ability of the terrain the unit stands on.
+- I: Counter's attack is aimed at the attacker by BattleAction_BuildUnitRequest (not read here).
+- V: 434 builds command 1 and then sets request bytes +1 = 1 and +10 = 5; 440 goes through sub_1402831D8; 441 uses an item on the unit itself: the first of a fixed list of three the party holds, or item 240 for a unit whose side bits (+0x1EE & 0x30) are set.
+- V: any other id runs the reaction ability itself (refused when byte_14067F58A[id] has 0x30) aimed at the reacting unit's own tile; 446 is aimed at the attacker instead.
+- V: on success it writes the reaction id to *reactionOut and returns the reacting unit's slot; with no pending reaction it writes 0 and returns -1.
+
+## State touched
+
+- Calls: [Unit_GetActionGateState](Unit_GetActionGateState.md), [Unit_HasStatusGroup](Unit_HasStatusGroup.md), [Mem_CopyChecked](Mem_CopyChecked.md), [BattleAction_BuildUnitRequest](BattleAction_BuildUnitRequest.md), [sub_1402828E4](sub_1402828E4.md), [BattlePreview_BuildAction](BattlePreview_BuildAction.md), [BattleAction_ApplyRequest](BattleAction_ApplyRequest.md)
+
+## Referenced by
+
+- Called by: [sub_14038ABA4](sub_14038ABA4.md)
+- Observed behaviours: [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md)
+- Reads tables: [SkillsetTableMonster](../tables/SkillsetTableMonster.md)
+
+## Notes
+
+Read whole in IDA (2026-11-30). The name is older than this reading: it starts pending reactions (Counter and the rest), not charged abilities. Its caller sub_140206344 is the battle task step that tries, in order, First Strike (BattleAction_BuildReaction), a check of the attacker, then this. The reacting unit needs no hit: nothing here tests the result's hit flag. The reaction id it stores in word_14186AFF0 is the one sub_1403095E4 later turns into the reaction's own result (through Battle_ResolveAction).
+
+## Open questions
+
+? why 440 is started even when the unit is otherwise held back.

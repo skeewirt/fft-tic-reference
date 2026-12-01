@@ -3,7 +3,7 @@
 - **Address:** `0x140278FA8`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Unit_HasStatusGroup(const void *unit, int group)`
-- **Callers:** sub_140239294, sub_14027ADB8, sub_140282A7C, sub_140282BDC, sub_140282E38, sub_14030AF88, sub_14030AFEC, sub_14030C5A0, sub_14030CD08, sub_14030D1CC, sub_14030EE00, BTurn_StatusFlags, sub_14030FC00, sub_1403888D8, sub_140389554
+- **Callers:** sub_140239294, sub_14027ADB8, sub_140282A7C, sub_140282BDC, BattleAction_ReleaseCharged, sub_14030AF88, sub_14030AFEC, sub_14030C5A0, sub_14030CD08, sub_14030D1CC, sub_14030EE00, BTurn_StatusFlags, sub_14030FC00, sub_1403888D8, sub_140389554
 - **Callees:** none found
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -28,7 +28,7 @@ Tests whether a unit carries any status of one of the ten party-wide status grou
 
 ## Referenced by
 
-- Called by: [Battle_IsTileOccupied](Battle_IsTileOccupied.md), [Battle_MoveRangeSetup](Battle_MoveRangeSetup.md), [Battle_PreviewUnitAction](Battle_PreviewUnitAction.md), [Formula_ReactionPrecheck](Formula_ReactionPrecheck.md)
+- Called by: [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md), [Battle_IsTileOccupied](Battle_IsTileOccupied.md), [Battle_MoveRangeSetup](Battle_MoveRangeSetup.md), [Battle_PreviewUnitAction](Battle_PreviewUnitAction.md), [Formula_ReactionPrecheck](Formula_ReactionPrecheck.md)
 - Observed behaviours: [MountsAreTheChocoboJobRange](../behaviors/MountsAreTheChocoboJobRange.md)
 
 ## Notes

@@ -3,7 +3,7 @@
 - **Address:** `0x140282234`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void BattlePreview_BuildAction(const void *unit)`
-- **Callers:** sub_14028198C, Battle_PreviewUnitAction, sub_140282E38, Battle_ResolveReaction
+- **Callers:** sub_14028198C, Battle_PreviewUnitAction, BattleAction_ReleaseCharged, Battle_ResolveReaction
 - **Callees:** AbilityAction_GetRecord
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -32,7 +32,7 @@ Builds the battle preview block for the action a unit is about to take: the prev
 
 ## Referenced by
 
-- Called by: [Battle_PreviewUnitAction](Battle_PreviewUnitAction.md), [Battle_ResolveReaction](Battle_ResolveReaction.md)
+- Called by: [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md), [Battle_PreviewUnitAction](Battle_PreviewUnitAction.md), [Battle_ResolveReaction](Battle_ResolveReaction.md)
 - Observed behaviours: [FormulaHandlersChooseTheirEffectByAbilityId](../behaviors/FormulaHandlersChooseTheirEffectByAbilityId.md)
 - Reads tables: [CommandKind](../tables/CommandKind.md)
 

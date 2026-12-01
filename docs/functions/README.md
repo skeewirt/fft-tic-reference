@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2591 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2595 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -107,6 +107,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleAction_BuildUnitRequest](BattleAction_BuildUnitRequest.md) | `0x140283280` | [Battle](../areas/battle.md) | Writes a command and action word into a unit action block, optionally marks the ring, and applies the request through the common wrapper. |
 | [BattleAction_ConfirmCommand](BattleAction_ConfirmCommand.md) | `0x140203620` | [Battle](../areas/battle.md) | Chooses one of the three command-confirm handlers for the unit under the cursor and records the cursor unit's id. |
 | [BattleAction_GetRangeInfo](BattleAction_GetRangeInfo.md) | `0x140281C24` | [Battle](../areas/battle.md) | Chooses how an action acquires its range and area: the item path for the item-like command kinds and the ability record path otherwise, filling the caller flags and returning the range result. |
+| [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md) | `0x140282E38` | [Battle](../areas/battle.md) | Starts the next reaction a result left pending: finds a unit whose reaction word is set, builds that reaction as its action request and returns the unit. |
 | [BattleAction_RunScript](BattleAction_RunScript.md) | `0x140234B3C` | [Battle](../areas/battle.md) | The driver task for the battle presentation programs: reads the current script id from scene block 1, starts up to four sub-tasks defined by that script's 64-byte record, waits for them and repeats, then ends. |
 | [BattleAction_StartScript](BattleAction_StartScript.md) | `0x140234A94` | [Battle](../areas/battle.md) | Starts one of the seven battle presentation programs (the "scene script" table) and records the acting unit and target for the tasks that program starts. |
 | [BattleAnim_PickProjectile](BattleAnim_PickProjectile.md) | `0x1401FAD94` | [Battle](../areas/battle.md) | Chooses the projectile of a throw motion by the effect word. |
@@ -516,6 +517,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EventCmd_JumpIfVarEqual](EventCmd_JumpIfVarEqual.md) | `0x1402F1CF4` | [Event commands](../areas/event-commands.md) | Class 7 handler: jumps (sets jump-pending with the target byte) when event variable 24 equals argument byte 10, and continues otherwise. |
 | [EventCmd_JumpIfVarNotEqual](EventCmd_JumpIfVarNotEqual.md) | `0x1402F1D54` | [Event commands](../areas/event-commands.md) | Class 8 handler: jumps (sets jump-pending with the target byte) when event variable 24 differs from argument byte 10, and continues otherwise. |
 | [EventCmd_JumpWait](EventCmd_JumpWait.md) | `0x1402F1B14` | [Event commands](../areas/event-commands.md) | Class 1 handler: sets the jump-pending bit and the wait bit together in the status word. |
+| [EventCmd_PlaceUnit](EventCmd_PlaceUnit.md) | `0x140240B8C` | [Event commands](../areas/event-commands.md) | Event script step that puts a battle unit straight onto a tile, with a facing, and moves its sprite there. |
 | [EventCmd_PlayDefaultCue](EventCmd_PlayDefaultCue.md) | `0x1402F2A38` | [Event commands](../areas/event-commands.md) | Class 48 handler: calls sub_14009B2E8 on the object at qword_143CD9B60 with index 0, two float parameters from bytes 9 and 10, and the name "default"; then continues. |
 | [EventCmd_PushHistory](EventCmd_PushHistory.md) | `0x1402F2BD0` | [Event commands](../areas/event-commands.md) | Class 53 handler: shifts four 16-bit words at 0x141862460, 0x141862462, 0x141862464 and 0x141862466 down by one place and stores byte 9 as the newest word at 0x141862466. |
 | [EventCmd_RandomJump](EventCmd_RandomJump.md) | `0x1402F2070` | [Event commands](../areas/event-commands.md) | Class 14: picks one of three command bytes at random and sets it as a pending jump value. |
@@ -1646,6 +1648,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_RunPlacement](SceneUnit_RunPlacement.md) | `0x140269074` | [Event system](../areas/event-system.md) | Runs the placement setup for one scene object record, using the record's bytes 8 to 11 to choose a table entry and a position table. |
 | [SceneUnit_SetFlag12C](SceneUnit_SetFlag12C.md) | `0x14026CA00` | [Event system](../areas/event-system.md) | The body of opcode 0xA9: clears bit 0x40 of the unit's byte +0x12C (300) and sets it again to bit 0 of byte +8 of the table 305 row selected by the unit's byte +345, when that row exists. |
 | [SceneUnit_SetFlag156](SceneUnit_SetFlag156.md) | `0x14027322C` | [Event system](../areas/event-system.md) | Marks a unit's flag byte at +0x156 as set (0 during event 54) and clears two of its state words. |
+| [SceneUnit_SwapPlaces](SceneUnit_SwapPlaces.md) | `0x1403038FC` | [Battle](../areas/battle.md) | Swaps two units' places: their scene positions, their tiles and layers, and restarts both units' motion. |
 | [SceneUnit_SyncSpriteFromPool](SceneUnit_SyncSpriteFromPool.md) | `0x14026A1DC` | [Graphics](../areas/graphics.md) | Keeps a scene unit's sprite byte in step with its look pool record, and switches to the four effect sprites 155 to 158 when the unit's effect flags ask for them. |
 | [SceneUnit_TestGroupMember](SceneUnit_TestGroupMember.md) | `0x1402408F0` | [Event system](../areas/event-system.md) | Tests whether unit key 'key' (0 to 20 in the callers' loops) is a member of the group selected by *groupMode. |
 | [SceneUnit_TintOwnRow](SceneUnit_TintOwnRow.md) | `0x14026929C` | [Graphics](../areas/graphics.md) | Picks the 16-colour row a scene unit is drawn with and passes it to UnitClut_TintRow with the caller's mode and offsets. |
@@ -1969,7 +1972,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_140281488](sub_140281488.md) | `0x140281488` | [Battle](../areas/battle.md) | Validates a candidate action per command type and, when a3 asks for it, consumes the item or MP; returns -1 invalid, else a small result code (0..3). |
 | [sub_140281A64](sub_140281A64.md) | `0x140281A64` | [Battle](../areas/battle.md) | Collects target units for a preview action by action id (440, 444, 446 special-cased). |
 | [sub_1402828E4](sub_1402828E4.md) | `0x1402828E4` | [Battle](../areas/battle.md) | Returns a small action-mode code for a unit from its command flags and its current ability, special-casing ability 367 and job 93. |
-| [sub_140282E38](sub_140282E38.md) | `0x140282E38` | [Battle](../areas/battle.md) | Walks the 21 preview units and starts each one's pending action. |
 | [sub_14028531C](sub_14028531C.md) | `0x14028531C` | [Battle](../areas/battle.md) | Copies the selected party unit's five equipment words into a battle unit record and mirrors the two hand words into the save row, all raw. |
 | [sub_1402855F0](sub_1402855F0.md) | `0x1402855F0` | [Battle](../areas/battle.md) | Fills a 72-byte local record from the selected party unit's words, including the five equipment words copied raw into +0x1A..+0x1E and +0x20..+0x26. |
 | [sub_140285A6C](sub_140285A6C.md) | `0x140285A6C` | [Unit data](../areas/unit-data.md) | Writes every party unit's record back to its save row. |
@@ -2483,6 +2485,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Unit_CollectJobSkillsetPairs](Unit_CollectJobSkillsetPairs.md) | `0x14028A7C0` | [Job data](../areas/job-data.md) | Lists (job, skillset) pairs of the jobs a party unit can take as its secondary skill: 8-byte entries, 0xFFFF in the second word ends the list. |
 | [Unit_CollectJobSkillsets](Unit_CollectJobSkillsets.md) | `0x1402866E4` | [Job list and unlock](../areas/job-list.md) | Builds the secondary-skillset choice list of a party unit: the skillset byte of every job the unit can take, except its own job and three excluded ids, terminated by 0xFFFF. Returns the count. |
 | [Unit_ComputeStats](Unit_ComputeStats.md) | `0x140276EBC` | [Unit data](../areas/unit-data.md) | Turns a work record's five 24-bit stat accumulators and the job row's growth pairs into the unit's displayed HP, MP, Speed, PA and MA. Called whenever a work record is built or refreshed. |
+| [Unit_FindChargeToCancel](Unit_FindChargeToCancel.md) | `0x140271C50` | [Battle](../areas/battle.md) | Finds the charge a hit unit (or the unit it is linked to) is preparing that a knockback breaks, and optionally cancels it. |
 | [Unit_GetActionGateState](Unit_GetActionGateState.md) | `0x14030DD1C` | [Battle](../areas/battle.md) | Classifies a battle unit as 1, 0 or 2 from some status and flag bits and the terrain under it. |
 | [Unit_GetFaceIndex](Unit_GetFaceIndex.md) | `0x1402896B8` | [Unit data](../areas/unit-data.md) | Maps a unit job and its variant byte to the face index the portrait and unit panel draw. |
 | [Unit_GetReachHeight](Unit_GetReachHeight.md) | `0x14027EDA4` | [Battle](../areas/battle.md) | The height (in half-steps) the weapon reach rules measure from: the unit's own tile without its water depth, raised when the unit is mounted or floating, with the depth added back for some movement flags. |
@@ -2506,6 +2509,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Unit_ScreenSpan](Unit_ScreenSpan.md) | `0x1402219F0` | [Battle](../areas/battle.md) | Returns the screen x and the y of a unit's base and of its base plus its shape height. |
 | [Unit_SetAbilityBit](Unit_SetAbilityBit.md) | `0x140276E5C` | [Unit data](../areas/unit-data.md) | Records one passive ability (a reaction, support or movement ability) in the battle unit's passive-ability bit map; a reaction-range id also becomes the unit's equipped reaction. |
 | [Unit_SetChargeStateBits](Unit_SetChargeStateBits.md) | `0x140279370` | [Battle](../areas/battle.md) | Sets which of the four action states Readying, Jumping, Evading, Performing (statuses 4..7) a unit is in, and the charge counter that goes with it. |
+| [Unit_SetTile](Unit_SetTile.md) | `0x14027192C` | [Battle](../areas/battle.md) | Puts a battle unit on a tile: writes its tile x, y, layer and facing and keeps a rider and its mount together. |
 | [Unit_SpendJp](Unit_SpendJp.md) | `0x1402B9AD0` | [Job data](../areas/job-data.md) | Subtracts the ability's JP cost from the unit's JP of the given job: *(u16 *)(g_PartyUnits[unit] + 2 * Job_IdToIndex(jobId) + 202) -= cost. |
 | [Unit_TryLearnAbility](Unit_TryLearnAbility.md) | `0x1402780B0` | [Unit data](../areas/unit-data.md) | Attempts to mark one ability of a job as learned in a work record, optionally charging JP and rolling the ability's learn chance. |
 | [UnitClut_TintRow](UnitClut_TintRow.md) | `0x1402F7628` | [Graphics](../areas/graphics.md) | The battle side's tint rule: turns one 16-colour palette row into a unit slot's colours in bank 3 of the palette manager. |

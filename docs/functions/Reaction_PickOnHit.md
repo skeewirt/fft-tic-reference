@@ -24,7 +24,7 @@ Picks the one reaction the target (g_BattleActingUnit) rolls for when a result i
 
 ## Referenced by
 
-- Observed behaviours: [ReactionsFireAtBravePercent](../behaviors/ReactionsFireAtBravePercent.md)
+- Observed behaviours: [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md), [ReactionsFireAtBravePercent](../behaviors/ReactionsFireAtBravePercent.md)
 
 ## Notes
 

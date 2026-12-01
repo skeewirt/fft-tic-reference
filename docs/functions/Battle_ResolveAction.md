@@ -51,7 +51,7 @@ the formula handler and leaves a 40-byte result record for the apply step. This 
 
 ## Notes
 
-The request at unit `+0x1A0` is built by `sub_140282E38` for queued/charged abilities and by the battle
+The request at unit `+0x1A0` is built by `BattleAction_ReleaseCharged` for pending reactions (Counter and the rest; read 2026-11-30) and by the battle
 menu for immediate commands (menu path not traced; C3).
 
 ## Open questions
