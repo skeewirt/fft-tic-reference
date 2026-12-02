@@ -22,7 +22,11 @@ Runs a battle unit's sprite for one frame: starts the motion requested at +0x10,
 
 ## State touched
 
-- Calls: [SceneUnit_LoadExtraPage](SceneUnit_LoadExtraPage.md), [EquipSprite_BuildPieces](EquipSprite_BuildPieces.md), [SceneObject_FindBySlot](SceneObject_FindBySlot.md)
+- Calls: [SceneUnit_LoadExtraPage](SceneUnit_LoadExtraPage.md), [SceneUnit_DrawFrame](SceneUnit_DrawFrame.md), [EquipSprite_BuildPieces](EquipSprite_BuildPieces.md), [SceneObject_FindBySlot](SceneObject_FindBySlot.md)
+
+## Referenced by
+
+- Observed behaviours: [ABattleUnitDrawsFourSpriteLayersInItsOrderRow](../behaviors/ABattleUnitDrawsFourSpriteLayersInItsOrderRow.md)
 
 ## Notes
 

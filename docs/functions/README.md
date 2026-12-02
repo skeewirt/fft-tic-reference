@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2608 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2615 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1616,6 +1616,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneObject_FindBySlot](SceneObject_FindBySlot.md) | `0x140260A98` | [Event system](../areas/event-system.md) | Finds the object list node for a slot number. |
 | [SceneObject_FindByUnitIndex](SceneObject_FindByUnitIndex.md) | `0x140260ABC` | [Graphics](../areas/graphics.md) | Walks the scene object list and returns the object whose battle unit record has the given unit index, or null. |
 | [SceneObject_SnapFieldBands](SceneObject_SnapFieldBands.md) | `0x140272B6C` | [Event system](../areas/event-system.md) | Walks the linked list at qword_140D3A410 and sets a 16-bit field of each entry from that entry's low 12 bits of another field; EventScript_Run calls it at the start of the 0xE3 transition path. |
+| [SceneObjects_DrawAll](SceneObjects_DrawAll.md) | `0x14026DEF8` | [Battle](../areas/battle.md) | Each frame, draws every battle unit of the scene object list. |
 | [SceneObjects_StepStates](SceneObjects_StepStates.md) | `0x14026E194` | [Battle](../areas/battle.md) | Per-update pass over the drawn units: runs three per-unit helpers and, for a unit whose two state bits read 'gone', takes it off the field and releases its drawing. |
 | [ScenePad_UpdateRepeat](ScenePad_UpdateRepeat.md) | `0x14023970C` | [Event system](../areas/event-system.md) | Updates the held-button repeat for the second task table. |
 | [ScenePlacement_WriteGroup](ScenePlacement_WriteGroup.md) | `0x140241FF0` | [Event system](../areas/event-system.md) | Writes a 7-byte placement record for each unit of a unit or group that passes the group test against the 21 keys, each record headed from a cell position given by the operands. |
@@ -1639,14 +1640,19 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_ApplyModeAndAction](SceneUnit_ApplyModeAndAction.md) | `0x140241DF8` | [Event system](../areas/event-system.md) | Applies a mode byte to the flag byte of each unit that an id names, then passes an action code to the state helper, and waits for frames when the code is 83, 84 or 85. |
 | [SceneUnit_ApplyStatusTint](SceneUnit_ApplyStatusTint.md) | `0x140269330` | [Graphics](../areas/graphics.md) | Gives a scene unit its colours: a status tint chosen from the unit's flag dword, or the plain row with the ambient light when no tint flag is set. |
 | [SceneUnit_ApplyStatusVisuals](SceneUnit_ApplyStatusVisuals.md) | `0x1401FAF54` | [Graphics](../areas/graphics.md) | Applies a scene unit's status visual set / clear masks and redraws the pose. |
+| [SceneUnit_BuildExtraPageList](SceneUnit_BuildExtraPageList.md) | `0x14026AB20` | [Battle](../areas/battle.md) | Writes a frame's pieces into a piece list for one of the two extra sprite pages (the attack page of the unit that is acting). |
 | [SceneUnit_BuildFromQueueEntry](SceneUnit_BuildFromQueueEntry.md) | `0x14026EB74` | [Graphics](../areas/graphics.md) | Builds the scene unit of one look queue entry: takes a scene-unit slot, claims the look pool record of the sprite, picks the palette row, loads the pool's palette and frames, sets the HD sheet slot and links the unit ... |
 | [SceneUnit_BuildPalette](SceneUnit_BuildPalette.md) | `0x14026C858` | [Event system](../areas/event-system.md) | The body of opcode 0xA8: when the unit exists, builds 16 packed 15-bit words from the table 302 row selected by the unit's byte +343 and passes them to `sub_1402F7594` with the index 3. |
 | [SceneUnit_BuildPoint](SceneUnit_BuildPoint.md) | `0x140272BD0` | [Event system](../areas/event-system.md) | Builds the three-word world point (x, height, z) of a unit from its live record. |
 | [SceneUnit_CallbackSend19](SceneUnit_CallbackSend19.md) | `0x140273810` | [Event system](../areas/event-system.md) | The callback that opcode 0x98 installs in the global qword_140D40940: for one unit key it sends the value 0x13 to the unit's sub-record and returns whether the unit exists. |
 | [SceneUnit_ClampToGround](SceneUnit_ClampToGround.md) | `0x140266180` | [Battle](../areas/battle.md) | Each frame, keeps a battle unit's sprite from sinking below the ground under it, unless it is flagged airborne; also runs a short hover and settle. |
 | [SceneUnit_CopyField4C](SceneUnit_CopyField4C.md) | `0x14022697C` | [Event system](../areas/event-system.md) | Copies three 16-bit words from a unit node into a caller buffer, used by the opcode 0x53 and 0x69 bodies. |
+| [SceneUnit_Draw](SceneUnit_Draw.md) | `0x14026D200` | [Battle](../areas/battle.md) | Draws one battle unit: its body and its up to three other sprite layers, in the order of the unit's row of tbl_SceneSlotPermutations. |
+| [SceneUnit_DrawFrame](SceneUnit_DrawFrame.md) | `0x14026AE1C` | [Battle](../areas/battle.md) | Fills a battle unit's body piece list for one frame of its sprite: the frame's pieces, their sheet page and palette, and the frame's angle. |
+| [SceneUnit_DrawList](SceneUnit_DrawList.md) | `0x140261B14` | [Battle](../areas/battle.md) | Draws the pieces of one piece list of a battle unit. |
 | [SceneUnit_EntryById](SceneUnit_EntryById.md) | `0x1402EFF34` | [Graphics](../areas/graphics.md) | Returns a scene unit entry of the selector scenes (564 bytes each at 0x1408E6CB0) by its id, or null. |
 | [SceneUnit_FillSpriteRecord](SceneUnit_FillSpriteRecord.md) | `0x1402C2520` | [Graphics](../areas/graphics.md) | Builds a work record from the selector-scene unit entry named by the object's byte +180 and fills the object's sprite record (+188) with its preview shape. |
+| [SceneUnit_FrameRecord](SceneUnit_FrameRecord.md) | `0x14026AC58` | [Battle](../areas/battle.md) | Picks the record of one frame of a battle unit's sprite: the plain one, or its variant for a unit standing in water. |
 | [SceneUnit_LoadExtraPage](SceneUnit_LoadExtraPage.md) | `0x14026C2E8` | [Graphics](../areas/graphics.md) | Gives a scene unit one of the two extra sprite pages for its second-sheet frames (special poses such as a punch) and points that page's HD sheet slot at the unit's second sheet entry. |
 | [SceneUnit_MeasureRange](SceneUnit_MeasureRange.md) | `0x1403130C4` | [Event system](../areas/event-system.md) | The callback that opcode 0x87 installs in the global qword_140D40940: it measures a scaled distance from a source unit to a target unit, or to a fixed three-word point when no target unit has a preview index, and retu... |
 | [SceneUnit_MoveAlongFacing](SceneUnit_MoveAlongFacing.md) | `0x14026B2CC` | [Battle](../areas/battle.md) | Shifts a unit's sprite offset forward along its facing by a signed amount (a sprite sequence step). |
@@ -1718,6 +1724,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SoundCue_Play](SoundCue_Play.md) | `0x1402BAA30` | [Event system](../areas/event-system.md) | Plays a sound cue on the first free sound channel of 13..19: remaps the cue with IdRemap_Lookup, drops it when the result is above 0x2B1, and returns the channel used or -1. |
 | [Splash_CreateWindow](Splash_CreateWindow.md) | `0x14002EDC8` | [Application and startup](../areas/app-startup.md) | Creates the splash window: loads a bitmap resource, registers a window class and shows a centred window of the bitmap's size. |
 | [SpriteAnim_Step](SpriteAnim_Step.md) | `0x14038EDD4` | [UI framework](../areas/ui-framework.md) | Advances one opening / title sprite animation by a tick and queues the cells of its current frame. |
+| [SpriteFrames_TableForSprite](SpriteFrames_TableForSprite.md) | `0x140268E80` | [Battle](../areas/battle.md) | Returns the body frame table of a sprite's frame group. |
 | [SpriteId_ToShape](SpriteId_ToShape.md) | `0x140274028` | [Unit rendering](../areas/unit-rendering.md) | Maps a scene sprite id (the value Unit_GetSpriteSetId hands to event and scene code) to a sprite shape number. |
 | [SpriteRecord_Fill](SpriteRecord_Fill.md) | `0x1400FB2A4` | [Unit rendering](../areas/unit-rendering.md) | Writes the sprite record fields and derives the pose id from the slot argument. |
 | [SpriteRecord_SetPaletteBits](SpriteRecord_SetPaletteBits.md) | `0x1400FB328` | [Unit rendering](../areas/unit-rendering.md) | Sets frame/palette flag bits at record+12 and the selected palette index at +24 from small tables (word_140672CF8/D7A/D98). |

@@ -1071,6 +1071,15 @@
       },
       "doc": "docs/globals/g_HdWeaponSheetEntry.md"
     },
+    "g_HeldItemSpriteTables": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd37390"
+        }
+      },
+      "doc": "docs/globals/g_HeldItemSpriteTables.md"
+    },
     "g_HelpIdSlot": {
       "area": "items",
       "builds": {
@@ -1845,6 +1854,24 @@
       },
       "doc": "docs/globals/g_SnapshotLookPool.md"
     },
+    "g_SpriteFrameTableOther": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xcff898"
+        }
+      },
+      "doc": "docs/globals/g_SpriteFrameTableOther.md"
+    },
+    "g_SpriteFrameTables": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xcfb770"
+        }
+      },
+      "doc": "docs/globals/g_SpriteFrameTables.md"
+    },
     "g_SpriteSeqTableOther": {
       "area": "",
       "builds": {
@@ -2141,6 +2168,24 @@
         }
       },
       "doc": "docs/globals/tbl_ObtainedBookIds.md"
+    },
+    "tbl_SceneSlotPermutations": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x6736b0"
+        }
+      },
+      "doc": "docs/globals/tbl_SceneSlotPermutations.md"
+    },
+    "tbl_SpritePieceAngles": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x673850"
+        }
+      },
+      "doc": "docs/globals/tbl_SpritePieceAngles.md"
     },
     "tbl_StatusBattleSignal": {
       "area": "",

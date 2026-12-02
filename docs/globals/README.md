@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-241 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+246 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_BitReaderPtr](g_BitReaderPtr.md) | `0x143C49BF8` | `ptr` | current byte pointer for BitStream_ReadBits |
 | [g_BitReaderReset](g_BitReaderReset.md) | `0x142FF3CA7` | `flag` | set to 1 to restart BitStream_ReadBits at bit 7 of the first byte |
 | [g_BookProgressWords](g_BookProgressWords.md) | `0x1411A756E` | `UI system` | 5 words at a 56-byte stride, one per book (id 0..4): a progress or bookmark value of the reading shelf; Book_ShowGuide picks guide 15005 when the word of the book is above 0, else 15004; sub_1401662B0 reads it too (me... |
-| [g_CharaRectSizeTable](g_CharaRectSizeTable.md) | `0x140673940` | `uint16[]` | Width and height of a frame rectangle by its size code, in 8-pixel units (width at 2 * code, height at 2 * code + 4 words): read by CharaRender_DrawFrame. |
+| [g_CharaRectSizeTable](g_CharaRectSizeTable.md) | `0x140673940` | `uint32[16][2]` | Width and height of a sprite piece by its size code, in 8-pixel units (two dwords a code): 0 1x1, 1 2x1, 2 2x2, 3 2x3, 4 3x1, 5 3x2, 6 3x3, 7 4x1, 8 4x2, 9 4x3, 10 4x4, 11 4x5, 12 5x2, 13 5x4, 14 6x6, 15 7x7. |
 | [g_CharaRenderer](g_CharaRenderer.md) | `0x143CC96B8` | `CharaRenderer *` | The unit sprite renderer: 36-byte job records at +0 (4096, count +147456), sub-objects at +148080 .. +148144 (+148128 LUT manager, +148136 target state, +148144 config: size 256, ground (128, 192), scale 2.0f, then 25... |
 | [g_CharaRenderMgr](g_CharaRenderMgr.md) | `0x143CD9DC0` | `CharaRenderMgr *` | UI-side manager of the unit render slots: 112-byte slot entries at +14920 (slot id = panel + 80 for the job tree). |
 | [g_ChargeMotionPairs](g_ChargeMotionPairs.md) | `0x1406735A8` | `battle action data` | 2 bytes per charge type of g_AbilityAnim: +0 the motion sub_140206C14 sets, +1 the motion BattleAnim_SetChargeMotion sets (each + 1; 0 = none) |
@@ -125,6 +125,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_HdSlotClut](g_HdSlotClut.md) | `0x143CC9CB0` | `uint16[379]` | Palette id of each single-texture slot of the battle HD layer. |
 | [g_HdSlotEntry](g_HdSlotEntry.md) | `0x143CC96C0` | `int32[379]` | Sheet entry of each single-texture slot of the battle HD layer (-1 none): the cache key of HdLayer_BuildTextures with g_HdSlotClut. |
 | [g_HdWeaponSheetEntry](g_HdWeaponSheetEntry.md) | `0x142E7FEB4` | `int32` | The g2d entry the battle HD layer's sheet group 2 (held weapons) reads; sub_140260CF0 sets it to 161 whenever it emits a piece of kind 9, and HdLayer_BindSheetTexture reads it for slots 91..106. |
+| [g_HeldItemSpriteTables](g_HeldItemSpriteTables.md) | `0x140D37390` | `battle presentation / animation` | two blocks of 6208 bytes for the sprite layers of held items, each a frame table (4160 bytes) followed by a sequence table (2048 bytes, 256 pointers to sequence bytes: pose and wait pairs and 0xFF commands). |
 | [g_HelpIdSlot](g_HelpIdSlot.md) | `0x1418736B4` | `int32` | The item help-id slot of the shop detail panel: 0x6800 plus the per-item help word when the table word is non-zero, -1 when the item has no help. |
 | [g_InputModule](g_InputModule.md) | `0x143CD9EE8` | `void *` | The UI input module: a copy of the device state at +8, 256 action rows of 48 bytes at +1360 (record InputActionRow), the context mask at +13720. |
 | [g_InventoryCounts](g_InventoryCounts.md) | `0x1411A7C00` | `uint8[261]` | The party's inventory: one count per item id 0..260, saved with the game. |
@@ -211,6 +212,8 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_ShopScreenInitFlag](g_ShopScreenInitFlag.md) | `0x14184A641` | `uint8` | One-shot setup byte of the buy and sell screens: the first entry builds the rows, later entries keep the existing list and scroll position. |
 | [g_SkipRequestSource](g_SkipRequestSource.md) | `0x142FF9EF4` | `uint64` | The skip-request source: its high dword is copied into the fade/skip state by the event runner. |
 | [g_SnapshotLookPool](g_SnapshotLookPool.md) | `0x140822E00` | `LookPoolRecord[15]` | The look pool's copy in the battle snapshot region (0x2FA8A bytes, 15 records); Battle_RestoreSceneVars copies it back to g_LookPool. |
+| [g_SpriteFrameTableOther](g_SpriteFrameTableOther.md) | `0x140CFF898` | `battle presentation / animation` | the body frame table of sprites whose frame group (attribute row byte 0) is 5 or more |
+| [g_SpriteFrameTables](g_SpriteFrameTables.md) | `0x140CFB770` | `battle presentation / animation` | five body frame tables of 3336 bytes, one per frame group of the sprites (SpriteFrames_TableForSprite): a count and 416 record pointers, frame f at entry f + 1 and its water variant at entry f + 209 (SceneUnit_FrameRe... |
 | [g_SpriteSeqTableOther](g_SpriteSeqTableOther.md) | `0x140CFAF68` | `battle presentation / animation` | the sequence table of sprites whose sequence group (attribute row byte 1) is 5 or more |
 | [g_SpriteSeqTables](g_SpriteSeqTables.md) | `0x140CF8740` | `battle presentation / animation` | five sequence tables of 2056 bytes, one per sequence group of the sprites (SpriteSeq_TableForSprite): a header qword and 256 pointers to the command bytes of sequences 0..255 (motion m = sequences 2m and 2m + 1). |
 | [g_StatusGroupMasks](g_StatusGroupMasks.md) | `0x1411A6A70` | `uint8[10][5]` | The ten party-wide status group masks, five bytes each: a group test ANDs these bytes against the unit status bytes at +0x61..+0x65. |
@@ -244,6 +247,8 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [tbl_AiStatusValue](tbl_AiStatusValue.md) | `0x1407B22F0` | `battle ai` | int16[40]: how much each status (index = status id) is worth to a unit in the AI's score of a simulated outcome, on the scale where full HP is 128: Crystal / KO / Chest -192, Traitor -231, Stone / Vampire -116, Doom -... |
 | [tbl_GlossaryTabCategory](tbl_GlossaryTabCategory.md) | `0x14070E768` | `UI system` | dword per glossary tab: the LoreDictionary_BuildList category of the tab (4 = all). |
 | [tbl_ObtainedBookIds](tbl_ObtainedBookIds.md) | `0x140671EF0` | `UI system` | 5 dwords: the item-obtained ids that stand for books; ItemObtainedPanel_Fill reads the Book row (id - 17) for them and a Collection row (table 121) for every other id. |
+| [tbl_SceneSlotPermutations](tbl_SceneSlotPermutations.md) | `0x1406736B0` | `battle presentation / animation` | int32[24][4]: the 24 orders of a battle unit's four sprite layers (0 = the body, 1..3 = its other layers), by the unit's word +26 (sequence command 0xFF 0xE2 n sets it). |
+| [tbl_SpritePieceAngles](tbl_SpritePieceAngles.md) | `0x140673850` | `battle presentation / animation` | int16[32], 26 used: the angle of a sprite frame by the angle index in its record (byte 0 >> 3), in 1/4096 of a turn about the unit's ground point: 0, 182, 262, 301, 304, 307, 341, 489, 512, 626, 683, 797, 1024, 1365, ... |
 | [tbl_StatusBattleSignal](tbl_StatusBattleSignal.md) | `0x140672CC0` | `battle ui` | uint8[40]: the BattleSignal row of each status id (index = id), 0 = no label: ids 2 KO, 21 Chicken and 22 Toad map to 0 (KO's row is 0; Chicken and Toad have labels of their own, 65 / 66); 24 Poison -> 13. |
 | [xmmword_141876E90](xmmword_141876E90.md) | `0x141876E90` | `EquipPanelBlock` | The field equip screens' 64-byte copy of the selected party record bytes +0x30..+0x6F; its hand words at +0x24 are a raw copy of g_PartyUnits +0x54..+0x5C. |
 | [xmmword_141D3B880](xmmword_141D3B880.md) | `0x141D3B880` | `EquipPanelBlock` | The battle module's copy of the same 64-byte record slice (+0x30..+0x6F), with its five hand words at +0x24; read by the battle panel sub_140399A64. |

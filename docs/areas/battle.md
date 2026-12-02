@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 445, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 86, Tables: 89.
+Functions: 452, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 86, Tables: 89.
 
-## Functions (445)
+## Functions (452)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -277,8 +277,14 @@ Functions: 445, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [ResultLabel_ShowNext](../functions/ResultLabel_ShowNext.md) | `0x140266A68` | Shows the next pending label over a unit: a number (HP / MP / stat change), a fixed text, or the next queued status label. |
 | [Scenario_CheckBattleRecord](../functions/Scenario_CheckBattleRecord.md) | `0x14020DFA8` | Finds the scenario setup record of the current event and lets the battle set-up continue only for a battle record. |
 | [SceneColourPair_WriteVertexColours](../functions/SceneColourPair_WriteVertexColours.md) | `0x14024A6E8` | Writes the scene's two-colour pair (qword_14114A4E8) into the colour entries of four vertices of a render block, a two-colour vertical gradient. |
+| [SceneObjects_DrawAll](../functions/SceneObjects_DrawAll.md) | `0x14026DEF8` | Each frame, draws every battle unit of the scene object list. |
 | [SceneObjects_StepStates](../functions/SceneObjects_StepStates.md) | `0x14026E194` | Per-update pass over the drawn units: runs three per-unit helpers and, for a unit whose two state bits read 'gone', takes it off the field and releases its drawing. |
+| [SceneUnit_BuildExtraPageList](../functions/SceneUnit_BuildExtraPageList.md) | `0x14026AB20` | Writes a frame's pieces into a piece list for one of the two extra sprite pages (the attack page of the unit that is acting). |
 | [SceneUnit_ClampToGround](../functions/SceneUnit_ClampToGround.md) | `0x140266180` | Each frame, keeps a battle unit's sprite from sinking below the ground under it, unless it is flagged airborne; also runs a short hover and settle. |
+| [SceneUnit_Draw](../functions/SceneUnit_Draw.md) | `0x14026D200` | Draws one battle unit: its body and its up to three other sprite layers, in the order of the unit's row of tbl_SceneSlotPermutations. |
+| [SceneUnit_DrawFrame](../functions/SceneUnit_DrawFrame.md) | `0x14026AE1C` | Fills a battle unit's body piece list for one frame of its sprite: the frame's pieces, their sheet page and palette, and the frame's angle. |
+| [SceneUnit_DrawList](../functions/SceneUnit_DrawList.md) | `0x140261B14` | Draws the pieces of one piece list of a battle unit. |
+| [SceneUnit_FrameRecord](../functions/SceneUnit_FrameRecord.md) | `0x14026AC58` | Picks the record of one frame of a battle unit's sprite: the plain one, or its variant for a unit standing in water. |
 | [SceneUnit_MoveAlongFacing](../functions/SceneUnit_MoveAlongFacing.md) | `0x14026B2CC` | Shifts a unit's sprite offset forward along its facing by a signed amount (a sprite sequence step). |
 | [SceneUnit_Release](../functions/SceneUnit_Release.md) | `0x14026E0F4` | Frees a drawn unit's scene unit (drawing slot) and, when no other drawn unit uses the same look pool record, frees that record too. |
 | [SceneUnit_StartAfterimage](../functions/SceneUnit_StartAfterimage.md) | `0x140266728` | Turns on a unit's afterimage trail: six copies of its sprite that follow its moves. |
@@ -289,6 +295,7 @@ Functions: 445, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [SortieScreen_SetArea0Face](../functions/SortieScreen_SetArea0Face.md) | `0x140147D94` | Shows one portrait box of the deployment screen's first area with a unit's face, or hides it (face -1). |
 | [SortieScreen_SetArea1Face](../functions/SortieScreen_SetArea1Face.md) | `0x1401480D4` | Shows one portrait box of the deployment screen's second area with a unit's face, or hides it (face -1); SortieScreen_SetArea0Face without the lock icon. |
 | [SortieScreen_ShowAreaBoxes](../functions/SortieScreen_ShowAreaBoxes.md) | `0x140147C24` | Shows as many portrait boxes in each area of the deployment screen as the area's count, by playing the Team component's states. |
+| [SpriteFrames_TableForSprite](../functions/SpriteFrames_TableForSprite.md) | `0x140268E80` | Returns the body frame table of a sprite's frame group. |
 | [SpriteSeq_TableForSprite](../functions/SpriteSeq_TableForSprite.md) | `0x140268EB0` | Returns the sequence table a battle sprite's body plays its sequences from, by the sprite's sequence group. |
 | [StatsPanel_Build](../functions/StatsPanel_Build.md) | `0x14022AC18` | Builds the detailed stats panel (display script 6): draws its numbers into VRAM and places its sprite cells. |
 | [StatsScreen_Task](../functions/StatsScreen_Task.md) | `0x1402E1890` | Task of the legacy stats screen: builds its eighteen cell primitives and the stat number strips, then waits for a close. |
