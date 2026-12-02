@@ -20,6 +20,8 @@ Reaction_PickOnHit picks at most one on-hit reaction per result, by a fixed orde
 - V (seen live 2026-12-01, a random battle at Zeklaus Desert; tested limit: Counter's id written to a missed target's result word +0x10 as Reaction_RollOnFormulaValue writes it, on both units): a counter-strike that missed its target let the target's reaction be picked too (Formula_ReactionPrecheck passed while the strike resolved), and that reaction stayed pending (+0x1CE = 442) after the turn's action ended, on the unit whose turn it was.
 - V (seen live 2026-12-01): while that counter-strike resolved, g_BattleActorSlot still held the turn's unit (16), g_BattleActionWord read 0 for both the attack and the counter-strike, and every unit's action request (+0x1A0..+0x1AF) read the same as before the strike: no state seen tells the counter-strike from the attack.
 - I (seen live 2026-12-01): a unit's Brave written as 0 read 10 again after the next turns (a Brave under 10 is the Chicken state's).
+- V (code read): neither Battle_ApplyActionResult nor Reaction_PickOnHit, Formula_ReactionPrecheck or Reaction_RollOnFormulaValue tests that the unit the result is applied to is not the turn's acting unit (g_BattleActorSlot); Battle_ApplyActionResult sets g_BattleActingUnit to the record of the slot it is given and calls Reaction_PickOnHit for it.
+- I (seen live 2026-12-01, a random battle at Zeklaus Desert): on an enemy's own turn, Reaction_PickOnHit ran with that enemy as the target, its result's hit byte 0 and the action's flag bit 0x10 set; which of its actions it was was not identified.
 
 ## Open questions
 
