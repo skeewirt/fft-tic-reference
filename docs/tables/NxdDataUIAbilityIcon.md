@@ -17,6 +17,7 @@ Ability icon variants (55). Verdict: engine-data.
 ## Behavior
 
 - V: 55 rows, one key id (0..54); measured over every row of the stock file.
+- V (stock data and seen on screen 2026-12-01): the Ability table column icon picks one of the 55 pictures ui/ffto/icon/ability/texture/a_NNN_uitx; 1..20 are command pictures, 21..54 a shared set the abilities use by what they do: 32 damage (192 rows, Fire, Holy), 54 a harmful status (69: Poison, Stop), 53 a helpful status (23: Protect, Regen), 31 / 30 a stat lowered / raised (Rend Speed / Focus), 47 a reaction that strikes back (Counter, First Strike), 44 a defensive reaction (Parry), 42 support boosts, 38 / 37 Move / Jump +N. No ability has a picture of its own.
 - I: the table role and the column roles are inferred from the table and column names and the measured value ranges; not traced to a reader, except where a column line says V.
 
 ## Notes
