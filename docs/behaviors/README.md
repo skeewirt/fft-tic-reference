@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-309 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+310 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -16,6 +16,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [AfterDamageReactionChain](AfterDamageReactionChain.md) | engine (battle action result) | At the end of Battle_ApplyActionResult the unit held in g_BattleActingUnit is tested for passive reactions in a fixed order; the first one present goes to a Brave-roll helper, and the reaction executor then handles on... |
 | [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md) | engine | An AI-controlled unit weighs statuses in two places, both limited to the 40 statuses of the five status bytes: the test of whether an action is worth trying on a unit compares the action's status bytes (from its infli... |
 | [AJobTypeAbove124HasCardsButNoPartyFlag](AJobTypeAbove124HasCardsButNoPartyFlag.md) | engine (job types, job cards) | A Job row's job type is a 32-bit key of the JobType table, whose row names the Icon rows of the male and female job card. |
+| [AnAbilityKeepsTheWeaponOnlyWithItsFlagBits](AnAbilityKeepsTheWeaponOnlyWithItsFlagBits.md) | engine | For an ability (id below 368, command kinds 0 / 3 / 6), Battle_ResolveAction sets the formula frame's weapon word (g_FormulaBlock +0xA) to the user's weapon and then clears it to 0 unless byte 3 of the ability's actio... |
 | [AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget](AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget.md) | engine | The acting unit's EXP for an action is set while each target's result is applied: Battle_ApplyActionResult passes 'did this target change' to BattleResult_RaiseActionExp, which keeps the largest EXP amount in a global... |
 | [AnEleventhLookDrawsInHdWithItsOwnSheetGroup](AnEleventhLookDrawsInHdWithItsOwnSheetGroup.md) | engine (battle unit looks, Enhanced HD) | Look pool 10 draws correctly in HD as soon as it has a sheet group of its own: the scrambled image of looks past the 10th is only the shared sheet word, and nothing else in the HD path stands in the way. |
 | [AnUnservedIdFromASaveFreezesTheGame](AnUnservedIdFromASaveFreezesTheGame.md) | loading a save whose item ids have no row | The game trusts every id in a save: an equipped item with no item row reaches the unit stat builder, which reads the armor record it does not get and faults inside a game task, freezing the game. |
