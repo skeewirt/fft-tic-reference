@@ -28,7 +28,7 @@ Per-frame pad input for the tree: confirm, back and 8-way cursor movement over t
 ## Referenced by
 
 - Appears in flows: [JobScreenFrame](../flows/JobScreenFrame.md)
-- Observed behaviours: [JobTreeCursorNeighbourTable](../behaviors/JobTreeCursorNeighbourTable.md), [JobTreePanelLookups](../behaviors/JobTreePanelLookups.md), [JobTreeViewControl](../behaviors/JobTreeViewControl.md)
+- Observed behaviours: [JobTreeBardDancerShareAConfirmIndex](../behaviors/JobTreeBardDancerShareAConfirmIndex.md), [JobTreeCursorNeighbourTable](../behaviors/JobTreeCursorNeighbourTable.md), [JobTreePanelLookups](../behaviors/JobTreePanelLookups.md), [JobTreeViewControl](../behaviors/JobTreeViewControl.md)
 
 ## Notes
 

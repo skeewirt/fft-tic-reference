@@ -29,7 +29,7 @@ Stores a job record into the tree panel slot and sets the panel's Lock/Unlock/Lv
 ## Referenced by
 
 - Called by: [JobTree_FillJobRecords](JobTree_FillJobRecords.md)
-- Observed behaviours: [BardDancerRefusedBySex](../behaviors/BardDancerRefusedBySex.md), [JobTreeLockState](../behaviors/JobTreeLockState.md), [JobTreePanelCountLimits](../behaviors/JobTreePanelCountLimits.md), [JobTreePanelLookups](../behaviors/JobTreePanelLookups.md), [JobTreeRootStateMovesPanels](../behaviors/JobTreeRootStateMovesPanels.md), [UnitFigureRenderSlotNumbers](../behaviors/UnitFigureRenderSlotNumbers.md)
+- Observed behaviours: [BardDancerRefusedBySex](../behaviors/BardDancerRefusedBySex.md), [JobTreeBardDancerShareAConfirmIndex](../behaviors/JobTreeBardDancerShareAConfirmIndex.md), [JobTreeLockState](../behaviors/JobTreeLockState.md), [JobTreePanelCountLimits](../behaviors/JobTreePanelCountLimits.md), [JobTreePanelLookups](../behaviors/JobTreePanelLookups.md), [JobTreeRootStateMovesPanels](../behaviors/JobTreeRootStateMovesPanels.md), [UnitFigureRenderSlotNumbers](../behaviors/UnitFigureRenderSlotNumbers.md)
 
 ## Notes
 

@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-312 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+314 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -143,9 +143,11 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [JobNameAndHelpTextTags](JobNameAndHelpTextTags.md) | engine (UI text tags) | The text tags 'jobname' and 'jobhelp' print a Job row's name or help text; each takes a key and a variant, and a variant whose string is empty falls back to the other. |
 | [JobNinetyThreeIsTestedAcrossTheBattleCode](JobNinetyThreeIsTestedAcrossTheBattleCode.md) | engine (battle actions) | Job id 93 (Mime in the stock Job text table) is not a value in one place: the battle code compares a record's byte +3 (a battle unit's job byte) with 93 at about a dozen instructions, in the action, range, reaction, M... |
 | [JobsEquipmentShopScreens](JobsEquipmentShopScreens.md) | Units > Status, Jobs, equipment list, Outfitter (Buy) | Screen identities, cell layouts and the memory handles (job byte, item id, gil) of the world map management screens, as seen live. |
+| [JobTreeBardDancerShareAConfirmIndex](JobTreeBardDancerShareAConfirmIndex.md) | engine | The Job Tree's confirm sends the focused panel as a list index: the panel itself below 18, panel - 1 from 18 on, so Bard's panel (17) and Dancer's (18) both send 17; and the tree's root state ('Bard' / 'Dancer') and i... |
 | [JobTreeCursorNeighbourTable](JobTreeCursorNeighbourTable.md) | engine (Job Tree) | The Job Tree pad cursor does not search the screen for the nearest panel: each job row of the GeneralJob table names, for each of eight pad directions, up to two panels to move to. |
 | [JobTreeHoverFade](JobTreeHoverFade.md) | the focused Job Tree panel while its UnitJob CursorOver state plays | Focusing a panel plays the UnitJob component's CursorOver state at 60 Hz: the ring (UnitSelect) opacity 0 -> 1, the sprite (Unit) scale 1.125 -> 1.2 and the name tag fade in over frames 0 - 6 with the curves of the UI... |
 | [JobTreeLayerList](JobTreeLayerList.md) | the layer slots of a UI frame and, for the Job Tree screen, which component opens each one and how its float rectangle is made | A UI layer is not tied to a component by any pointer: the layer records hold no component link (only the mask component of a masked layer is stored). |
+| [JobTreeLevelBoardsAndDependents](JobTreeLevelBoardsAndDependents.md) | engine | JobTree_RefreshAddon (the tree addon's build, vtable slot 4) writes every requirement's level once, on a board of the required job's panel, and records each panel's dependents (up to 6: arrow node, board, dependent pa... |
 | [JobTreeLockState](JobTreeLockState.md) | every Job Tree panel, for the viewed unit | A panel is in one of three states: Unlock (the viewed unit has the job), LockReleased (it does not, but another party member does: shaded) or LockUnreleased (nobody in the party has it: black silhouette). |
 | [JobTreePanelCountLimits](JobTreePanelCountLimits.md) | engine (Job Tree) | What bounds the number of Job Tree panels: the immediate widths of the count and cap compares, the render slots 80 + panel and the per-panel arrow capacity. |
 | [JobTreePanelLookups](JobTreePanelLookups.md) | the per-panel lookups, the pad step and the scrolling root of the Job Tree | The tree is built for panel numbers 0..19. |
