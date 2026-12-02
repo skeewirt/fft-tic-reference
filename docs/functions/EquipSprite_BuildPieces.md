@@ -23,6 +23,8 @@ Builds the sprite piece records of a unit's held item for one animation frame.
 - V (data, 2026-11-21): the stock strips are 0..28 in steps of 2; per category see behavior HeldWeaponsDrawFromOneSheetPageByAByteRow.
 - V (2026-12-01): each piece's x offset comes from word_140673850; when the unit's draw flags (+0x18) have bit 0x02 the offset is negated, so the held item is drawn mirrored about the hand.
 - V (seen live 2026-12-01): after Rend Power's charge pose (motion 34) the bit stayed set into the next swing, and the sword was drawn beside the hand instead of in it.
+- V (code read 2026-12-01): the held item is its own layer (scene unit +0x240) with its own sequence (layer +4, position +6) from its own table (layer +0x28; the human one has 256 entries); its pose bytes are numbers into the frame table (layer +0x20): frame = layer +20 + the word at frame table [2 * animation type] + the pose byte. So one pose byte names a different picture per weapon type. A body sequence picks the held item's sequence with the command 0xFF 0xF2 1 n (SceneUnit_StepSequence: layer 1, sequence n); the level attacks use n = 2 / 3 for the swords (motion 65), 0x18 / 0x19 for spears and poles (motion 78), 8 / 9 for guns (motion 81).
+- I (seen live 2026-12-01, a tested limit): a sword holder playing the spear's level attack body (sequence 156) with the held item's sequence 0x18, and again with the gun's 8, drew the sword in chopping angles both times: the sword's frames cover the angles of the sword's own motions, and no sword frame points straight ahead.
 
 ## State touched
 
