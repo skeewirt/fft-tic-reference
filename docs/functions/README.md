@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2623 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2624 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -2497,6 +2497,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [UITitle_ShowPlayMode](UITitle_ShowPlayMode.md) | `0x1401C3CE0` | [UI framework](../areas/ui-framework.md) | Hides the title menu add-on and shows the play mode add-on. |
 | [UITitle_StartNewGamePlus](UITitle_StartNewGamePlus.md) | `0x1401C3A28` | [UI framework](../areas/ui-framework.md) | Kind 1 (text 2226, New Game +): fades out and sets agent state 0x201, only when no save request is pending. |
 | [UITitleMenu_BindNodes](UITitleMenu_BindNodes.md) | `0x1401C3EB0` | [UI framework](../areas/ui-framework.md) | The title menu add-on's node binding (vtable slot 4): finds the TitleEnhanced and Menu nodes and the six MenuButton nodes, and tags them for the event handler. |
+| [Unit_ApplyEquipAbilities](Unit_ApplyEquipAbilities.md) | `0x14027788C` | [Unit data](../areas/unit-data.md) | Adds the item classes that the unit's equip support abilities allow to its equipable-class mask, from one byte of fixed bits. |
 | [Unit_ApplyEquipment](Unit_ApplyEquipment.md) | `0x1402779EC` | [Unit data](../areas/unit-data.md) | Adds the armor and attribute contributions of a unit's equipped items to the unit's stats. |
 | [Unit_ApplyLevelGrowth](Unit_ApplyLevelGrowth.md) | `0x140278B24` | [Unit data](../areas/unit-data.md) | Raises a save record's level by a number of levels, growing the five 24-bit stat accumulators at each step from the job row's growth C values. |
 | [Unit_ApplyMoveJumpBonuses](Unit_ApplyMoveJumpBonuses.md) | `0x140277C58` | [Unit data](../areas/unit-data.md) | Adds the Move and Jump bonuses of the unit's movement ability bits to Move (+0x42) and Jump (+0x43) and caps them; with keepHpMp 0 it first fills HP and MP to their max. |

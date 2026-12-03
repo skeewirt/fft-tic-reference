@@ -2,9 +2,9 @@
 
 Unit save, work and party records, stat and growth computation, egg hatching and scripted battle entries.
 
-Functions: 77, Structures: 4, Globals: 6, Registries: 3, Observed behaviours: 8, Tables: 1.
+Functions: 78, Structures: 4, Globals: 6, Registries: 3, Observed behaviours: 8, Tables: 1.
 
-## Functions (77)
+## Functions (78)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -58,6 +58,7 @@ Functions: 77, Structures: 4, Globals: 6, Registries: 3, Observed behaviours: 8,
 | [sub_14034DE90](../functions/sub_14034DE90.md) | `0x14034DE90` | Equipment refresh for the scene and battle unit records: it rewrites the per-slot item-id word at unit +0x1C2 from the party records. |
 | [sub_140396984](../functions/sub_140396984.md) | `0x140396984` | Fills the attribute part of an equip preview: which stats an item would add and which of them the unit already has. |
 | [sub_140396D08](../functions/sub_140396D08.md) | `0x140396D08` | Validates an equip preview against the unit's current equipment: it compares the candidate item with the item already in the slot and with the job's equip rules. |
+| [Unit_ApplyEquipAbilities](../functions/Unit_ApplyEquipAbilities.md) | `0x14027788C` | Adds the item classes that the unit's equip support abilities allow to its equipable-class mask, from one byte of fixed bits. |
 | [Unit_ApplyEquipment](../functions/Unit_ApplyEquipment.md) | `0x1402779EC` | Adds the armor and attribute contributions of a unit's equipped items to the unit's stats. |
 | [Unit_ApplyLevelGrowth](../functions/Unit_ApplyLevelGrowth.md) | `0x140278B24` | Raises a save record's level by a number of levels, growing the five 24-bit stat accumulators at each step from the job row's growth C values. |
 | [Unit_ApplyMoveJumpBonuses](../functions/Unit_ApplyMoveJumpBonuses.md) | `0x140277C58` | Adds the Move and Jump bonuses of the unit's movement ability bits to Move (+0x42) and Jump (+0x43) and caps them; with keepHpMp 0 it first fills HP and MP to their max. |

@@ -34493,6 +34493,23 @@
       },
       "doc": "docs/functions/UnitWork_StoreToSaveSlot.md"
     },
+    "Unit_ApplyEquipAbilities": {
+      "area": "unit-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 27,
+            "mnemonics": "sha256:10214ae3f764253c554f2b52bc5f69a7da6a227d8b1118bd61f6430e3ac0e020",
+            "size": 70
+          },
+          "rva": "0x27788c",
+          "size": 70
+        }
+      },
+      "doc": "docs/functions/Unit_ApplyEquipAbilities.md"
+    },
     "Unit_ApplyEquipment": {
       "area": "unit-data",
       "builds": {
