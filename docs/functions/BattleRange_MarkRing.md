@@ -31,7 +31,7 @@ Marks the outer ring of tiles an action can reach, from the twenty-byte action b
 
 ## Referenced by
 
-- Called by: [BattleAction_BuildUnitRequest](BattleAction_BuildUnitRequest.md)
+- Called by: [BattleAction_BuildUnitRequest](BattleAction_BuildUnitRequest.md), [Battle_StoreActionForMimics](Battle_StoreActionForMimics.md)
 - Observed behaviours: [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md)
 - Reads tables: [TerrainProperties](../tables/TerrainProperties.md)
 

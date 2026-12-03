@@ -28,7 +28,7 @@ Builds the secondary-skillset choice list of a party unit: the skillset byte of 
 ## Referenced by
 
 - Called by: [JobAbilityList_Build](JobAbilityList_Build.md)
-- Observed behaviours: [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md), [JobListBuilderCallersHold24Words](../behaviors/JobListBuilderCallersHold24Words.md), [PerJobSlotStateLayouts](../behaviors/PerJobSlotStateLayouts.md), [SecondarySkillsetListsTakeEveryUnlockedJob](../behaviors/SecondarySkillsetListsTakeEveryUnlockedJob.md), [SpriteLookupFailuresPastTheTables](../behaviors/SpriteLookupFailuresPastTheTables.md)
+- Observed behaviours: [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md), [JobListBuilderCallersHold24Words](../behaviors/JobListBuilderCallersHold24Words.md), [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md), [PerJobSlotStateLayouts](../behaviors/PerJobSlotStateLayouts.md), [SecondarySkillsetListsTakeEveryUnlockedJob](../behaviors/SecondarySkillsetListsTakeEveryUnlockedJob.md), [SpriteLookupFailuresPastTheTables](../behaviors/SpriteLookupFailuresPastTheTables.md)
 
 ## Notes
 

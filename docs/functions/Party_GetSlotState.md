@@ -32,6 +32,7 @@ Returns the availability state of one party slot: usable, absent, blocked or a s
 ## Referenced by
 
 - Called by: [Party_GetSlotStateSpecial](Party_GetSlotStateSpecial.md), [sub_140288788](sub_140288788.md), [sub_1402C20F0](sub_1402C20F0.md)
+- Observed behaviours: [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md)
 
 ## Notes
 

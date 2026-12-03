@@ -31,6 +31,10 @@ and dual-wield cases.
 - Reads: [g_PartyUnits](../globals/g_PartyUnits.md), [g_InventoryCounts](../globals/g_InventoryCounts.md)
 - Writes: [g_PartyUnits](../globals/g_PartyUnits.md), [g_InventoryCounts](../globals/g_InventoryCounts.md)
 
+## Referenced by
+
+- Observed behaviours: [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md)
+
 ## Notes
 
 V: passes the raw party word to Item_IsInCategory and Inventory_AddCount; both mask with 0x3FF internally, so a flagged word's id is preserved here.

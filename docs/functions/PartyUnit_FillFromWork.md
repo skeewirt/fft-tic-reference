@@ -33,7 +33,7 @@ Builds the 640-byte party record B from a work record C and the save record A. B
 ## Referenced by
 
 - Called by: [PartyUnit_ReloadEquipment](PartyUnit_ReloadEquipment.md), [PartyUnit_WriteBackToSave](PartyUnit_WriteBackToSave.md), [UnitWork_BuildForSlot](UnitWork_BuildForSlot.md)
-- Observed behaviours: [CombatSetJobBytesAreOnlyCopied](../behaviors/CombatSetJobBytesAreOnlyCopied.md), [JobArraysInThePartyRecordHoldStockIndicesOnly](../behaviors/JobArraysInThePartyRecordHoldStockIndicesOnly.md), [JobChangeReachesTheSaveRecordOnlyThroughWriteBack](../behaviors/JobChangeReachesTheSaveRecordOnlyThroughWriteBack.md), [PartyJobWordIsSixteenBits](../behaviors/PartyJobWordIsSixteenBits.md), [PartyWriteBackCopiesSecondarySetAndReactionLowByteInOneLoop](../behaviors/PartyWriteBackCopiesSecondarySetAndReactionLowByteInOneLoop.md), [WarriorsGuildCandidatesAreMadeEachVisit](../behaviors/WarriorsGuildCandidatesAreMadeEachVisit.md)
+- Observed behaviours: [CombatSetJobBytesAreOnlyCopied](../behaviors/CombatSetJobBytesAreOnlyCopied.md), [JobArraysInThePartyRecordHoldStockIndicesOnly](../behaviors/JobArraysInThePartyRecordHoldStockIndicesOnly.md), [JobChangeReachesTheSaveRecordOnlyThroughWriteBack](../behaviors/JobChangeReachesTheSaveRecordOnlyThroughWriteBack.md), [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md), [PartyJobWordIsSixteenBits](../behaviors/PartyJobWordIsSixteenBits.md), [PartyWriteBackCopiesSecondarySetAndReactionLowByteInOneLoop](../behaviors/PartyWriteBackCopiesSecondarySetAndReactionLowByteInOneLoop.md), [WarriorsGuildCandidatesAreMadeEachVisit](../behaviors/WarriorsGuildCandidatesAreMadeEachVisit.md)
 
 ## Notes
 

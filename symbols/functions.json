@@ -3145,6 +3145,23 @@
       },
       "doc": "docs/functions/Battle_StatusResolve.md"
     },
+    "Battle_StoreActionForMimics": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:ed553bb8221d1789a371af96f838b134c5dee2be7cca1bce3a6d3d6d17a20a96",
+            "insn_count": 48,
+            "mnemonics": "sha256:b2193458690280ca5a8ecf97958f4409b8c17b5877e1e038f14f0aa277301ea3",
+            "size": 229
+          },
+          "rva": "0x30d0e4",
+          "size": 229
+        }
+      },
+      "doc": "docs/functions/Battle_StoreActionForMimics.md"
+    },
     "Battle_TimelineBuildList": {
       "area": "battle",
       "builds": {

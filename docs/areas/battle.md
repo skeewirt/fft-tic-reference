@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 452, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 86, Tables: 89.
+Functions: 453, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 86, Tables: 89.
 
-## Functions (452)
+## Functions (453)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -60,6 +60,7 @@ Functions: 452, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [Battle_StatusApply](../functions/Battle_StatusApply.md) | `0x14030CAA8` | Converts the pending status sets of one unit's action result block into applied status bits, after filtering them against the unit's innate/immunity sets. |
 | [Battle_StatusRefresh](../functions/Battle_StatusRefresh.md) | `0x14030CA00` | Applies the pending status clears of a unit and recomputes the effective 40-bit status set. |
 | [Battle_StatusResolve](../functions/Battle_StatusResolve.md) | `0x14030C87C` | Applies the pending status adds and removes of one battle unit: filters them, clears, sets, then settles the effects that depend on the new set. |
+| [Battle_StoreActionForMimics](../functions/Battle_StoreActionForMimics.md) | `0x14030D0E4` | As a unit's action starts, stores it for the units of job 93 (the Mime) to copy after the turn; a job-93 unit's own action is not stored. |
 | [Battle_TimelineBuildList](../functions/Battle_TimelineBuildList.md) | `0x1402333E8` | Builds the 40-entry timeline list for the UI and overlays the acting unit's current command preview. |
 | [Battle_TimelineFocusCamera](../functions/Battle_TimelineFocusCamera.md) | `0x140209738` | One pass of the battle timeline's camera-focus step. |
 | [Battle_TimelineRefresh](../functions/Battle_TimelineRefresh.md) | `0x140215E54` | Refreshes the Combat Timeline panel: builds the forecast, copies it into `g_TurnList`, and fills the visible rows (portrait, name, HP/MP, CT) and the scroll position. |
@@ -392,7 +393,7 @@ Functions: 452, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [sub_14030CAA8](../functions/sub_14030CAA8.md) | `0x14030CAA8` | Applies a unit's pending status bits (bitset at unit-state +29..+33) to its status state, subject to immunity and conflict checks. |
 | [sub_14030CD08](../functions/sub_14030CD08.md) | `0x14030CD08` | Finds a unit that learns the current ability from the action, rolling the learn chance; returns the unit index or -1. |
 | [sub_14030CFB8](../functions/sub_14030CFB8.md) | `0x14030CFB8` | Clears every pending status on a unit and refreshes the status icons. |
-| [sub_14030D1CC](../functions/sub_14030D1CC.md) | `0x14030D1CC` | Builds and submits an item request for a reaction, temporarily marking the item as not consumed. |
+| [sub_14030D1CC](../functions/sub_14030D1CC.md) | `0x14030D1CC` | The copy of the stored action by one unit of job 93 (the Mime): run by Battle_TurnEngine phase 14 for each unit phase 13 marked. |
 | [sub_14030DD8C](../functions/sub_14030DD8C.md) | `0x14030DD8C` | Builds a unit's usable ability list for skillset a2 (ids plus cost, value, flag and availability arrays); sibling of sub_14030E368. |
 | [sub_14030E010](../functions/sub_14030E010.md) | `0x14030E010` | Builds the battle command list for a unit: it reads the two command-set bytes, maps each command to its kind and lets the per-kind builder fill the list. |
 | [sub_14030E174](../functions/sub_14030E174.md) | `0x14030E174` | Per-kind list builder: it dispatches on the menu selector to the item list, the throw list, the Arithmeticks list and four more per-command builders. |

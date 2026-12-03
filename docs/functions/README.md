@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2616 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2617 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -92,6 +92,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_StatusApply](Battle_StatusApply.md) | `0x14030CAA8` | [Battle](../areas/battle.md) | Converts the pending status sets of one unit's action result block into applied status bits, after filtering them against the unit's innate/immunity sets. |
 | [Battle_StatusRefresh](Battle_StatusRefresh.md) | `0x14030CA00` | [Battle](../areas/battle.md) | Applies the pending status clears of a unit and recomputes the effective 40-bit status set. |
 | [Battle_StatusResolve](Battle_StatusResolve.md) | `0x14030C87C` | [Battle](../areas/battle.md) | Applies the pending status adds and removes of one battle unit: filters them, clears, sets, then settles the effects that depend on the new set. |
+| [Battle_StoreActionForMimics](Battle_StoreActionForMimics.md) | `0x14030D0E4` | [Battle](../areas/battle.md) | As a unit's action starts, stores it for the units of job 93 (the Mime) to copy after the turn; a job-93 unit's own action is not stored. |
 | [Battle_TimelineBuildList](Battle_TimelineBuildList.md) | `0x1402333E8` | [Battle](../areas/battle.md) | Builds the 40-entry timeline list for the UI and overlays the acting unit's current command preview. |
 | [Battle_TimelineFocusCamera](Battle_TimelineFocusCamera.md) | `0x140209738` | [Battle](../areas/battle.md) | One pass of the battle timeline's camera-focus step. |
 | [Battle_TimelineRefresh](Battle_TimelineRefresh.md) | `0x140215E54` | [Battle](../areas/battle.md) | Refreshes the Combat Timeline panel: builds the forecast, copies it into `g_TurnList`, and fills the visible rows (portrait, name, HP/MP, CT) and the scroll position. |
@@ -2109,7 +2110,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_14030CAA8](sub_14030CAA8.md) | `0x14030CAA8` | [Battle](../areas/battle.md) | Applies a unit's pending status bits (bitset at unit-state +29..+33) to its status state, subject to immunity and conflict checks. |
 | [sub_14030CD08](sub_14030CD08.md) | `0x14030CD08` | [Battle](../areas/battle.md) | Finds a unit that learns the current ability from the action, rolling the learn chance; returns the unit index or -1. |
 | [sub_14030CFB8](sub_14030CFB8.md) | `0x14030CFB8` | [Battle](../areas/battle.md) | Clears every pending status on a unit and refreshes the status icons. |
-| [sub_14030D1CC](sub_14030D1CC.md) | `0x14030D1CC` | [Battle](../areas/battle.md) | Builds and submits an item request for a reaction, temporarily marking the item as not consumed. |
+| [sub_14030D1CC](sub_14030D1CC.md) | `0x14030D1CC` | [Battle](../areas/battle.md) | The copy of the stored action by one unit of job 93 (the Mime): run by Battle_TurnEngine phase 14 for each unit phase 13 marked. |
 | [sub_14030DD8C](sub_14030DD8C.md) | `0x14030DD8C` | [Battle](../areas/battle.md) | Builds a unit's usable ability list for skillset a2 (ids plus cost, value, flag and availability arrays); sibling of sub_14030E368. |
 | [sub_14030E010](sub_14030E010.md) | `0x14030E010` | [Battle](../areas/battle.md) | Builds the battle command list for a unit: it reads the two command-set bytes, maps each command to its kind and lets the per-kind builder fill the list. |
 | [sub_14030E174](sub_14030E174.md) | `0x14030E174` | [Battle](../areas/battle.md) | Per-kind list builder: it dispatches on the menu selector to the item list, the throw list, the Arithmeticks list and four more per-command builders. |
