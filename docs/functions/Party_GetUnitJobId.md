@@ -25,7 +25,7 @@ Returns the job id of a party member, normalising the generic-unit marker values
 
 ## Referenced by
 
-- Called by: [sub_140286A78](sub_140286A78.md), [sub_14028A8B0](sub_14028A8B0.md)
+- Called by: [StatusPreview_FillAbilityRows](StatusPreview_FillAbilityRows.md), [sub_140286A78](sub_140286A78.md), [sub_14028A8B0](sub_14028A8B0.md)
 
 ## Notes
 

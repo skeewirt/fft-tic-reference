@@ -34,6 +34,23 @@
       },
       "doc": "docs/functions/AbilityAction_GetRecord.md"
     },
+    "AbilityRow_FillFromKey": {
+      "area": "job-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:f4c389739191c84fe44631ab94fbb05da263d7d145a699c0cd4fab6df85585f9",
+            "insn_count": 27,
+            "mnemonics": "sha256:df45fc604d87e8ed75de8652d7fc565c3d60af7c3d4acc01d64d6b5d0abe8797",
+            "size": 88
+          },
+          "rva": "0xfb8e4",
+          "size": 88
+        }
+      },
+      "doc": "docs/functions/AbilityRow_FillFromKey.md"
+    },
     "AbilityTable_GetRow": {
       "area": "ability-data",
       "builds": {
@@ -19686,6 +19703,23 @@
       },
       "doc": "docs/functions/JobChange_RunPreviewAnim.md"
     },
+    "JobCommandList_SetRecord": {
+      "area": "job-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 10,
+            "calls": "sha256:b7a975746359e892b928e9de00a66d8a1d8897d3ace2190e0995ab7da0775416",
+            "insn_count": 48,
+            "mnemonics": "sha256:68e734dc83fab45714dfa700aca75c7733031cc7a16867c5e32330ab29607313",
+            "size": 758
+          },
+          "rva": "0x128990",
+          "size": 758
+        }
+      },
+      "doc": "docs/functions/JobCommandList_SetRecord.md"
+    },
     "JobCommandTable_GetRow": {
       "area": "job-data",
       "builds": {
@@ -29579,6 +29613,57 @@
         }
       },
       "doc": "docs/functions/StatusLists_BuildOrder.md"
+    },
+    "StatusPanel_ShowSlotDetail": {
+      "area": "job-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 15,
+            "calls": "sha256:9de8affc69eacd6c8d1b11e43b4752437007f3445d4563e1feec434df451adde",
+            "insn_count": 48,
+            "mnemonics": "sha256:302928123b0bd2f6b7cfb0783985032d4f8da6cce61a2aaf48a22e93e2b29ffb",
+            "size": 771
+          },
+          "rva": "0x335300",
+          "size": 771
+        }
+      },
+      "doc": "docs/functions/StatusPanel_ShowSlotDetail.md"
+    },
+    "StatusPreview_Build": {
+      "area": "job-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:c994c3cc883671d321c2558eb8a56090855cbb464c0b32c9a423d84746f5d53b",
+            "insn_count": 48,
+            "mnemonics": "sha256:1c3531f71c202b480bb7e190b6c71d6116d5d63adb7cb105787972d3fb3077a6",
+            "size": 201
+          },
+          "rva": "0x335074",
+          "size": 201
+        }
+      },
+      "doc": "docs/functions/StatusPreview_Build.md"
+    },
+    "StatusPreview_FillAbilityRows": {
+      "area": "job-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:f2b31a78a4405f92125e2863d5f2c24cc214a4dcb55fa5176a8819e33582b188",
+            "insn_count": 48,
+            "mnemonics": "sha256:403d4c10fe0485c19a886c54697b0504548a68a77f9744d2560f5f60dec93c21",
+            "size": 288
+          },
+          "rva": "0x367768",
+          "size": 288
+        }
+      },
+      "doc": "docs/functions/StatusPreview_FillAbilityRows.md"
     },
     "StatusScreen_BuildLists": {
       "area": "battle",

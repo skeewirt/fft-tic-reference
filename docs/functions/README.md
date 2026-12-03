@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2618 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2623 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -10,6 +10,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Ability_GetJpCost](Ability_GetJpCost.md) | `0x1402CC0AC` | [Ability data](../areas/ability-data.md) | Returns the ability's JP cost: the u16 at Ability row +64 (jp_cost_low \| jp_cost_high << 8); 0xFFFF when the table or row is missing. |
 | [AbilityAction_BuildWorkingCopy](AbilityAction_BuildWorkingCopy.md) | `0x1402BAE24` | [Ability data](../areas/ability-data.md) | Creates the writable ability action table: copies the executable's built-in table of 368 records (20 bytes each) and then overwrites fields from the OverrideAbilityActionData nxd table (id 247). |
 | [AbilityAction_GetRecord](AbilityAction_GetRecord.md) | `0x1402BB060` | [Ability data](../areas/ability-data.md) | Returns a pointer to the 20-byte action record of an ability, building the working table on first use. |
+| [AbilityRow_FillFromKey](AbilityRow_FillFromKey.md) | `0x1400FB8E4` | [Job data](../areas/job-data.md) | Fills the name part of an 88-byte display row from a key {16-bit id, kind byte}: an ability, or a job command when the kind byte is set. |
 | [AbilityTable_GetRow](AbilityTable_GetRow.md) | `0x1400F8474` | [Ability data](../areas/ability-data.md) | Returns the Ability NXD row for an ability id, or null when the table or row is missing. |
 | [Achievement_CounterReached](Achievement_CounterReached.md) | `0x1400DC984` | [UI framework](../areas/ui-framework.md) | Tells whether an achievement's counter has reached its threshold. |
 | [Achievement_LookupTelemetryRow](Achievement_LookupTelemetryRow.md) | `0x1400DEFAC` | [UI framework](../areas/ui-framework.md) | Looks up an achievement's telemetry row (part read). |
@@ -1175,6 +1176,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [JobChange_RunPreviewAnim](JobChange_RunPreviewAnim.md) | `0x140367F38` | [Job list and unlock](../areas/job-list.md) | Runs the job-change preview: builds scratch sprite/palette buffers and drives the change-animation node for the chosen job. |
 | [JobChangeAddon_SetState](JobChangeAddon_SetState.md) | `0x14012FC6C` | [Job list and unlock](../areas/job-list.md) | Switches the job-change list addon (UIAddonFFTOUnitJobChange2) to a new mode and updates focus, tab bar, sprite requests and cursor for that mode. |
 | [JobCommand_SameGroup](JobCommand_SameGroup.md) | `0x1400F7334` | [Job data](../areas/job-data.md) | True when two job command ids are the same command: equal ids, or rows with the same group key. |
+| [JobCommandList_SetRecord](JobCommandList_SetRecord.md) | `0x140128990` | [Job data](../areas/job-data.md) | Hands a command preview to the Status screen's job command window (View Abilities): keeps a copy, fills the detail panel and the window's list of ability rows, and sets the list gadget's count. |
 | [JobCommandTable_GetRow](JobCommandTable_GetRow.md) | `0x1400F84F4` | [Job data](../areas/job-data.md) | Returns the JobCommand-en row (table 41, cache qword_143CDA2E0). |
 | [JobLearnList_ReadSelectedJp](JobLearnList_ReadSelectedJp.md) | `0x1402B9384` | [Job data](../areas/job-data.md) | The JP the Learn Abilities list shows: the selected party unit's JP in the job the Jobs screen has selected. |
 | [JobList_ApplyCellRecord](JobList_ApplyCellRecord.md) | `0x140131E4C` | [Job list and unlock](../areas/job-list.md) | Shows one job record in a job-change cell gadget: star, Active/Deactive/Black state, the unit sprite, the current-job mark and the job text. |
@@ -1749,6 +1751,9 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [StatusList_BuildFromResultBlock](StatusList_BuildFromResultBlock.md) | `0x1402791FC` | [Battle](../areas/battle.md) | Lists the statuses a result block adds and removes, as one byte per status, sorted by display priority. |
 | [StatusList_BuildFromSet](StatusList_BuildFromSet.md) | `0x1402792B0` | [Battle](../areas/battle.md) | Lists the statuses set in a five-byte status set, one byte per status, sorted by display priority. |
 | [StatusLists_BuildOrder](StatusLists_BuildOrder.md) | `0x1400F8E94` | [Items and shops](../areas/items.md) | Once per run, builds the three display-order key lists the equipment detail lines use. |
+| [StatusPanel_ShowSlotDetail](StatusPanel_ShowSlotDetail.md) | `0x140335300` | [Job data](../areas/job-data.md) | Shows the right-hand detail of the Status screen's Equipment & Abilities slot under the cursor; for an ability slot it builds a command preview on its own stack and hands it to the job command window. |
+| [StatusPreview_Build](StatusPreview_Build.md) | `0x140335074` | [Job data](../areas/job-data.md) | Builds the Status screen's command preview of one ability slot: the command's own row, its action rows and the job record. |
+| [StatusPreview_FillAbilityRows](StatusPreview_FillAbilityRows.md) | `0x140367768` | [Job data](../areas/job-data.md) | Fills the ability rows of the Status screen's command preview with the action abilities of a command, as the job sees them, and returns how many it wrote. |
 | [StatusScreen_BuildLists](StatusScreen_BuildLists.md) | `0x140112A04` | [Battle](../areas/battle.md) | Fills the Status screen's two status lists (gains, ailments) from a five-byte status set, sorts them and draws them. |
 | [StatusScreen_DrawLists](StatusScreen_DrawLists.md) | `0x140112B48` | [Battle](../areas/battle.md) | Draws the Status screen's status list: one list item per gain, then per ailment, and the caption of the first. |
 | [StatusScreen_SetCaption](StatusScreen_SetCaption.md) | `0x140113388` | [Battle](../areas/battle.md) | Shows the caption (the help text) of the selected status on the Status screen. |

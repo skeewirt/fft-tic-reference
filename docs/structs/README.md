@@ -2,7 +2,7 @@
 
 Runtime records: objects and blocks the game keeps in memory, field by field, with who writes and who reads each field.
 
-543 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
+545 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
 
 | Name | Size (bytes) | Area | Summary |
 |---|---|---|---|
@@ -17,6 +17,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [AbilityKind5Row](AbilityKind5Row.md) | 1 | [Ability data](../areas/ability-data.md) | Arithmeticks mask. |
 | [AbilityKind6Row](AbilityKind6Row.md) | 1 | [Ability data](../areas/ability-data.md) | Passive ability index. |
 | [AbilityListRow](AbilityListRow.md) | 8 | [Job list and unlock](../areas/job-list.md) | One 8-byte row of the job screen's ability page: word 0 job id, word 1 ability id with flag bits; the list ends with {0, 0xFFFF}. |
+| [AbilityRow](AbilityRow.md) | 88 | [Job data](../areas/job-data.md) | One 88-byte display row of an ability or a job command (name, id, icon, kind) as the Status screen's command preview and its job command window keep them. |
 | [ActionEntryWord](ActionEntryWord.md) | 2 | [Battle](../areas/battle.md) | The 16-bit word of a four-byte action entry (the AI and preview form): the action id in bits 0..9 and the acting unit slot in bits 10..15. |
 | [ActionResult](ActionResult.md) | 48 | [Battle](../areas/battle.md) | The result of one action on one target, filled by the formula handler and read by the result applier, the preview and the messages. |
 | [AiCommandEntry](AiCommandEntry.md) | 4 | [Battle](../areas/battle.md) | One candidate action of the AI's command table: the ability word (id \| unit slot << 10), the command (skillset) byte it comes from and a flag byte. |
@@ -500,6 +501,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [StartupConfig](StartupConfig.md) | 280 | [Application and startup](../areas/app-startup.md) | The 280-byte block that Game_Main fills from the process arguments and the startup parser, then Application_Initialize copies into the application object at +1200. |
 | [StatusIconFlagMaskRow](StatusIconFlagMaskRow.md) | 4 | [Battle](../areas/battle.md) | One row of BattleStatusIconFlagMasks. |
 | [StatusPanelFrameLine](StatusPanelFrameLine.md) | 7 | [Battle](../areas/battle.md) | One row of the StatusPanelFrameLines table. |
+| [StatusPreview](StatusPreview.md) | 1588 | [Job data](../areas/job-data.md) | The Status screen's command preview: 16 ability rows of one command, the command's own row, the job record and the row count; built on the caller's stack and copied into the job command window. |
 | [StatusPropertyRow](StatusPropertyRow.md) | 16 | [Battle](../areas/battle.md) | Properties of one status. |
 | [StringPointerRow](StringPointerRow.md) | 8 | [UI framework](../areas/ui-framework.md) | One row of a string pointer table (ResumeKindNames, SoundPackPathPatterns, UiCoreNameKeys, DeflateErrorMessages). |
 | [SurfacePairConstant](SurfacePairConstant.md) | 2 | [Battle](../areas/battle.md) | One row of the SurfacePairConstants table. |

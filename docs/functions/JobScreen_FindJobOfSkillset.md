@@ -24,6 +24,7 @@ Finds which job a secondary skillset belongs to for the selected party unit: the
 
 ## Referenced by
 
+- Called by: [StatusPreview_Build](StatusPreview_Build.md)
 - Observed behaviours: [SecondarySkillsetListsTakeEveryUnlockedJob](../behaviors/SecondarySkillsetListsTakeEveryUnlockedJob.md)
 
 ## Notes

@@ -27,6 +27,10 @@ Builds the ability list of one tab for the party member the job screen has selec
 - Calls: [Skillset_BuildTabAbilityList](Skillset_BuildTabAbilityList.md)
 - Reads: [g_PartyUnits](../globals/g_PartyUnits.md), [g_SelectedUnitIndex](../globals/g_SelectedUnitIndex.md)
 
+## Referenced by
+
+- Called by: [StatusPreview_FillAbilityRows](StatusPreview_FillAbilityRows.md)
+
 ## Notes
 
 Whole function read (78 bytes).

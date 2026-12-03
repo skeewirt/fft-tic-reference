@@ -2,12 +2,13 @@
 
 Job table accessors, job records, skillsets, learning and job icon paths.
 
-Functions: 41, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 35, Tables: 15.
+Functions: 46, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 35, Tables: 15.
 
-## Functions (41)
+## Functions (46)
 
 | Name | Address | Purpose |
 |---|---|---|
+| [AbilityRow_FillFromKey](../functions/AbilityRow_FillFromKey.md) | `0x1400FB8E4` | Fills the name part of an 88-byte display row from a key {16-bit id, kind byte}: an ability, or a job command when the kind byte is set. |
 | [BattleUnit_BuildJobRecord](../functions/BattleUnit_BuildJobRecord.md) | `0x1400FCF80` | Builds the 148-byte job record of battle unit `slot` for the battle panels: its job, levels and JP, through JobRecord_FromJobId. |
 | [GameState_ResetJobFlags](../functions/GameState_ResetJobFlags.md) | `0x14028433C` | New-game reset that initialises byte_1411A7490: 125 per-jobtype flags (at +21) to 1 and 21 per-generic-job flags (at +0) to (GeneralJob byte +0x78 == 0), then clears a block of party/story state. |
 | [GuiImage_SetIconById](../functions/GuiImage_SetIconById.md) | `0x1402A8F40` | Binds an icon image, chosen by its Icon table key, to a UI image object; used by many screens that show job, command or ability icons. |
@@ -21,6 +22,7 @@ Functions: 41, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed beh
 | [Job_LevelFromTotalJp](../functions/Job_LevelFromTotalJp.md) | `0x140278D5C` | Returns the job level (0..8) a total JP gives: how many of the 8 GeneralJob thresholds it reaches. |
 | [JobAbilityList_Build](../functions/JobAbilityList_Build.md) | `0x1402867BC` | Builds the list of abilities shown for a job (skill-set abilities filtered by tab) for the job screen, learn menu and job-list availability tests. |
 | [JobCommand_SameGroup](../functions/JobCommand_SameGroup.md) | `0x1400F7334` | True when two job command ids are the same command: equal ids, or rows with the same group key. |
+| [JobCommandList_SetRecord](../functions/JobCommandList_SetRecord.md) | `0x140128990` | Hands a command preview to the Status screen's job command window (View Abilities): keeps a copy, fills the detail panel and the window's list of ability rows, and sets the list gadget's count. |
 | [JobCommandTable_GetRow](../functions/JobCommandTable_GetRow.md) | `0x1400F84F4` | Returns the JobCommand-en row (table 41, cache qword_143CDA2E0). |
 | [JobLearnList_ReadSelectedJp](../functions/JobLearnList_ReadSelectedJp.md) | `0x1402B9384` | The JP the Learn Abilities list shows: the selected party unit's JP in the job the Jobs screen has selected. |
 | [JobList_BuildForPartyUnit](../functions/JobList_BuildForPartyUnit.md) | `0x14028662C` | Builds the job list of one party unit: points the bit reader at its unlock mask and calls JobList_Build with its job, marker and flags. |
@@ -36,6 +38,9 @@ Functions: 41, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed beh
 | [Skillset_BuildAbilityList](../functions/Skillset_BuildAbilityList.md) | `0x140275980` | Builds the 24-entry ability list of a skillset into a shared static buffer, keeping only the ability classes the caller's mask allows. |
 | [Skillset_BuildTabAbilityList](../functions/Skillset_BuildTabAbilityList.md) | `0x14028A370` | The 24 abilities of a skillset with every entry outside the tab's id window cleared. |
 | [Skillset_GetAbility](../functions/Skillset_GetAbility.md) | `0x140275860` | Returns the ability id stored in one slot of a skillset, or 0 when the set or slot does not exist. |
+| [StatusPanel_ShowSlotDetail](../functions/StatusPanel_ShowSlotDetail.md) | `0x140335300` | Shows the right-hand detail of the Status screen's Equipment & Abilities slot under the cursor; for an ability slot it builds a command preview on its own stack and hands it to the job command window. |
+| [StatusPreview_Build](../functions/StatusPreview_Build.md) | `0x140335074` | Builds the Status screen's command preview of one ability slot: the command's own row, its action rows and the job record. |
+| [StatusPreview_FillAbilityRows](../functions/StatusPreview_FillAbilityRows.md) | `0x140367768` | Fills the ability rows of the Status screen's command preview with the action abilities of a command, as the job sees them, and returns how many it wrote. |
 | [sub_14028668C](../functions/sub_14028668C.md) | `0x14028668C` | Builds the job list of a unit given as a work record (C), not a party index: it points the bit reader at the work record's unlock mask and calls JobList_Build in mode 1, so the result holds only the jobs the unit has ... |
 | [sub_140286A78](../functions/sub_140286A78.md) | `0x140286A78` | Collects the abilities of a party unit's current job into the list buffer used by the job screen, marking each entry that is available to the unit. |
 | [sub_14028A8B0](../functions/sub_14028A8B0.md) | `0x14028A8B0` | Builds the ability list of a job-screen ability page for the selected party unit: the rows of the unit's own job plus the jobs 75..92, optionally sorted by a name-row order key. |
@@ -50,10 +55,11 @@ Functions: 41, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed beh
 | [UnitWork_FindJobBySkillset](../functions/UnitWork_FindJobBySkillset.md) | `0x14028AC50` | The first job of a work record's job list whose JobTable row holds `skillset`; the record's own job (+3) when none does. |
 | [UnitWork_PackJobLevels](../functions/UnitWork_PackJobLevels.md) | `0x140278DA8` | Rebuilds the packed job-level nibbles of a save record from the unit total-JP array, two jobs per byte. |
 
-## Structures (15)
+## Structures (17)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
+| [AbilityRow](../structs/AbilityRow.md) | 88 | One 88-byte display row of an ability or a job command (name, id, icon, kind) as the Status screen's command preview and its job command window keep them. |
 | [CommandKindRow](../structs/CommandKindRow.md) | 1 | One byte per skillset id. |
 | [JobChangeListAddon](../structs/JobChangeListAddon.md) | 19024 | The Change Job list screen object (the list addon, reached as [[[root]+0x10]+0x58]+0x78 and as field 15 of the screen object): 19 cell records of 148 bytes, 19 cell gadgets of 256 bytes, and the cursor state; every ar... |
 | [JobMasteryIdRow](../structs/JobMasteryIdRow.md) | 4 | One job id. |
@@ -67,6 +73,7 @@ Functions: 41, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed beh
 | [NxdDataJobTypeRow](../structs/NxdDataJobTypeRow.md) | 16 | One row of the nxd.job_type table (data table). |
 | [RuntimeJobListEntry](../structs/RuntimeJobListEntry.md) | 2 | One entry of the Change Job list as built by the game. |
 | [SkillsetRow](../structs/SkillsetRow.md) | 25 | One 25-byte skillset: three bytes of ability bit-9 flags followed by 22 low ability id bytes. |
+| [StatusPreview](../structs/StatusPreview.md) | 1588 | The Status screen's command preview: 16 ability rows of one command, the command's own row, the job record and the row count; built on the caller's stack and copied into the job command window. |
 | [UnitJobFlagsBlock](../structs/UnitJobFlagsBlock.md) | 146 | The job flag block (g_UnitJobFlags). |
 | [UnitMarkerPersonVariable](../structs/UnitMarkerPersonVariable.md) | 4 | One row of the UnitMarkerPersonVariables table. |
 
