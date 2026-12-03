@@ -27,7 +27,7 @@ Cursor moved onto panel `jobIdx`: lights every arrow and label attached to it (i
 ## Referenced by
 
 - Called by: [JobTree_OnEvent](JobTree_OnEvent.md)
-- Observed behaviours: [JobTreePanelLookups](../behaviors/JobTreePanelLookups.md)
+- Observed behaviours: [JobTreeLevelBoardsAndDependents](../behaviors/JobTreeLevelBoardsAndDependents.md), [JobTreePanelLookups](../behaviors/JobTreePanelLookups.md)
 
 ## Notes
 

@@ -26,7 +26,7 @@ Sets the look of one requirement arrow: activates exactly one of the named state
 ## Referenced by
 
 - Called by: [JobTree_OnCursorEnter](JobTree_OnCursorEnter.md), [JobTree_OnCursorLeave](JobTree_OnCursorLeave.md)
-- Observed behaviours: [JobTreeLockState](../behaviors/JobTreeLockState.md)
+- Observed behaviours: [JobTreeLevelBoardsAndDependents](../behaviors/JobTreeLevelBoardsAndDependents.md), [JobTreeLockState](../behaviors/JobTreeLockState.md)
 
 ## Notes
 

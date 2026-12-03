@@ -20247,6 +20247,23 @@
       },
       "doc": "docs/functions/JobTreePanel_FillTexts.md"
     },
+    "JobTreePanel_Init": {
+      "area": "job-tree",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:69c61e5d9ab1df26a479af7a48376ba1d3a6b71e315e65a06e8e0fba4c923bbf",
+            "insn_count": 42,
+            "mnemonics": "sha256:d4be6b85d86201f606cca815af8c7fb3306f18b8e4880801a465e4d8d07d537d",
+            "size": 164
+          },
+          "rva": "0x1334d0",
+          "size": 164
+        }
+      },
+      "doc": "docs/functions/JobTreePanel_Init.md"
+    },
     "JobTreePanel_SetJobIcon": {
       "area": "ui-framework",
       "builds": {

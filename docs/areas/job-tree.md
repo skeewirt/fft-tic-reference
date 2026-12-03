@@ -2,9 +2,9 @@
 
 The Job Tree screen: JobTree_* and JobRecord_* pages.
 
-Functions: 44, Structures: 4, Flows: 1, Observed behaviours: 10.
+Functions: 45, Structures: 4, Flows: 1, Observed behaviours: 10.
 
-## Functions (44)
+## Functions (45)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -29,6 +29,7 @@ Functions: 44, Structures: 4, Flows: 1, Observed behaviours: 10.
 | [JobTree_SetArrowState](../functions/JobTree_SetArrowState.md) | `0x1401347DC` | Sets the look of one requirement arrow: activates exactly one of the named states Lock / Unlock / LockOnCursor / UnlockOnCursor on the line node. |
 | [JobTree_SetLabelState](../functions/JobTree_SetLabelState.md) | `0x1401348B0` | Sets one level-label board: activates exactly one of the named states Hide / ShowLock / ShowUnlock. |
 | [JobTree_SetPanelRecord](../functions/JobTree_SetPanelRecord.md) | `0x14013420C` | Stores a job record into the tree panel slot and sets the panel's Lock/Unlock/LvNum UI states. |
+| [JobTreePanel_Init](../functions/JobTreePanel_Init.md) | `0x1401334D0` | Constructor of one 456-byte panel record of the tree addon: clears the node pointers and empties the requirement and dependent entries. |
 | [sub_140130DF0](../functions/sub_140130DF0.md) | `0x140130DF0` | Input handler of the job-list panel for mode 2 (the main cell grid): confirm / cancel / detail buttons and cursor movement across the 19 cells. |
 | [sub_140131068](../functions/sub_140131068.md) | `0x140131068` | Input handler of the job-list panel for mode 3 (the job action / confirmation list at p+5296..p+5320): confirm / cancel / list movement. |
 | [sub_140131688](../functions/sub_140131688.md) | `0x140131688` | Handles the info / help button (action 0x7E = 126) in the job-list panel: shows a message popup for the cursor cell or emits an addon event. |
@@ -76,7 +77,7 @@ Functions: 44, Structures: 4, Flows: 1, Observed behaviours: 10.
 | [JobTreeBardDancerShareAConfirmIndex](../behaviors/JobTreeBardDancerShareAConfirmIndex.md) | engine | The Job Tree's confirm sends the focused panel as a list index: the panel itself below 18, panel - 1 from 18 on, so Bard's panel (17) and Dancer's (18) both send 17; and the tree's root state ('Bard' / 'Dancer') and i... |
 | [JobTreeCursorNeighbourTable](../behaviors/JobTreeCursorNeighbourTable.md) | engine (Job Tree) | The Job Tree pad cursor does not search the screen for the nearest panel: each job row of the GeneralJob table names, for each of eight pad directions, up to two panels to move to. |
 | [JobTreeHoverFade](../behaviors/JobTreeHoverFade.md) | the focused Job Tree panel while its UnitJob CursorOver state plays | Focusing a panel plays the UnitJob component's CursorOver state at 60 Hz: the ring (UnitSelect) opacity 0 -> 1, the sprite (Unit) scale 1.125 -> 1.2 and the name tag fade in over frames 0 - 6 with the curves of the UI... |
-| [JobTreeLevelBoardsAndDependents](../behaviors/JobTreeLevelBoardsAndDependents.md) | engine | JobTree_RefreshAddon (the tree addon's build, vtable slot 4) writes every requirement's level once, on a board of the required job's panel, and records each panel's dependents (up to 6: arrow node, board, dependent pa... |
+| [JobTreeLevelBoardsAndDependents](../behaviors/JobTreeLevelBoardsAndDependents.md) | engine | JobTree_RefreshAddon (the tree addon's build, vtable slot 4) writes every requirement's level once, on a board of the required job's panel, and records each panel's requirements and dependents (up to 6 each: arrow nod... |
 | [JobTreeLockState](../behaviors/JobTreeLockState.md) | every Job Tree panel, for the viewed unit | A panel is in one of three states: Unlock (the viewed unit has the job), LockReleased (it does not, but another party member does: shaded) or LockUnreleased (nobody in the party has it: black silhouette). |
 | [JobTreePanelLookups](../behaviors/JobTreePanelLookups.md) | the per-panel lookups, the pad step and the scrolling root of the Job Tree | The tree is built for panel numbers 0..19. |
 | [JobTreePanelSprite](../behaviors/JobTreePanelSprite.md) | the unit sprite of every Job Tree panel | Each panel shows the viewed unit as that job: the generic sheet of the unit's gender for the 20 tree jobs, the unit's own sprite for its own special job (Ramza's Squire panel). |

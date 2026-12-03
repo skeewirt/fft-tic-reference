@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2615 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2616 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1222,6 +1222,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [JobTree_SetLabelState](JobTree_SetLabelState.md) | `0x1401348B0` | [Job tree](../areas/job-tree.md) | Sets one level-label board: activates exactly one of the named states Hide / ShowLock / ShowUnlock. |
 | [JobTree_SetPanelRecord](JobTree_SetPanelRecord.md) | `0x14013420C` | [Job tree](../areas/job-tree.md) | Stores a job record into the tree panel slot and sets the panel's Lock/Unlock/LvNum UI states. |
 | [JobTreePanel_FillTexts](JobTreePanel_FillTexts.md) | `0x14029B140` | [UI framework](../areas/ui-framework.md) | Fills the texts of one tree panel's name board from its job record: the job icon (JobTreePanel_SetJobIcon) and the level texts. |
+| [JobTreePanel_Init](JobTreePanel_Init.md) | `0x1401334D0` | [Job tree](../areas/job-tree.md) | Constructor of one 456-byte panel record of the tree addon: clears the node pointers and empties the requirement and dependent entries. |
 | [JobTreePanel_SetJobIcon](JobTreePanel_SetJobIcon.md) | `0x14029B054` | [UI framework](../areas/ui-framework.md) | Formats the job icon image path (j_NNN) of a tree panel from its job record; a LockUnreleased job gets the placeholder icon 24 instead. |
 | [JobTreePanel_SetTextKey](JobTreePanel_SetTextKey.md) | `0x14029BC00` | [UI framework](../areas/ui-framework.md) | Points a name-board text binding at a text key and clears the text node's fixed text id so the keyed text is used. |
 | [JournalDetail_Fill](JournalDetail_Fill.md) | `0x14016B49C` | [UI framework](../areas/ui-framework.md) | Fills the Events detail panel. |

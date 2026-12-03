@@ -24,6 +24,7 @@ Cursor left panel `jobIdx`: puts its arrows and labels back to the resting (not 
 ## Referenced by
 
 - Called by: [JobTree_OnEvent](JobTree_OnEvent.md)
+- Observed behaviours: [JobTreeLevelBoardsAndDependents](../behaviors/JobTreeLevelBoardsAndDependents.md)
 
 ## Open questions
 

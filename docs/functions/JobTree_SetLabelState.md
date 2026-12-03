@@ -25,6 +25,7 @@ Sets one level-label board: activates exactly one of the named states Hide / Sho
 ## Referenced by
 
 - Called by: [JobTree_OnCursorEnter](JobTree_OnCursorEnter.md), [JobTree_OnCursorLeave](JobTree_OnCursorLeave.md)
+- Observed behaviours: [JobTreeLevelBoardsAndDependents](../behaviors/JobTreeLevelBoardsAndDependents.md)
 
 ## Notes
 
