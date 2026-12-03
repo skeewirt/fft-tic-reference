@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 453, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 86, Tables: 89.
+Functions: 454, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 86, Tables: 89.
 
-## Functions (453)
+## Functions (454)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -287,8 +287,10 @@ Functions: 453, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [SceneUnit_DrawList](../functions/SceneUnit_DrawList.md) | `0x140261B14` | Draws the pieces of one piece list of a battle unit. |
 | [SceneUnit_FrameRecord](../functions/SceneUnit_FrameRecord.md) | `0x14026AC58` | Picks the record of one frame of a battle unit's sprite: the plain one, or its variant for a unit standing in water. |
 | [SceneUnit_MoveAlongFacing](../functions/SceneUnit_MoveAlongFacing.md) | `0x14026B2CC` | Shifts a unit's sprite offset forward along its facing by a signed amount (a sprite sequence step). |
+| [SceneUnit_PlayWeaponSound](../functions/SceneUnit_PlayWeaponSound.md) | `0x140269554` | Plays the sound of the unit's weapon: its swing (which = 0) or the sound of the blow on each target (which = 1). |
 | [SceneUnit_Release](../functions/SceneUnit_Release.md) | `0x14026E0F4` | Frees a drawn unit's scene unit (drawing slot) and, when no other drawn unit uses the same look pool record, frees that record too. |
 | [SceneUnit_StartAfterimage](../functions/SceneUnit_StartAfterimage.md) | `0x140266728` | Turns on a unit's afterimage trail: six copies of its sprite that follow its moves. |
+| [SceneUnit_StepSequence](../functions/SceneUnit_StepSequence.md) | `0x14026B310` | Runs one step of a battle unit's body sequence: carries out every 0xFF command up to the next frame entry, then draws that frame and sets its wait. |
 | [SceneUnit_SwapPlaces](../functions/SceneUnit_SwapPlaces.md) | `0x1403038FC` | Swaps two units' places: their scene positions, their tiles and layers, and restarts both units' motion. |
 | [SceneUnit_UpdateMotion](../functions/SceneUnit_UpdateMotion.md) | `0x14026CAA4` | Runs a battle unit's sprite for one frame: starts the motion requested at +0x10, or counts down the running sequence's wait and steps it, and runs the unit's movement program. |
 | [SceneUnits_ReleaseAll](../functions/SceneUnits_ReleaseAll.md) | `0x14020DE64` | Releases every drawn unit (SceneUnit_Release on each node of g_SceneObjectList) after clearing 32 pending dwords and their 8 linked bytes. |
@@ -356,7 +358,6 @@ Functions: 453, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [sub_140237FA4](../functions/sub_140237FA4.md) | `0x140237FA4` | Commits the highlighted command-list cell into the selection message words. |
 | [sub_140238444](../functions/sub_140238444.md) | `0x140238444` | Posts the action-name banner for a unit, with a job-pair special case. |
 | [sub_140248E08](../functions/sub_140248E08.md) | `0x140248E08` | Converts a packed map record into the runtime battle tile table. |
-| [sub_140269554](../functions/sub_140269554.md) | `0x140269554` | Picks the weapon animation for a battle action from the item in the unit's weapon slot and its record category. |
 | [sub_140269BBC](../functions/sub_140269BBC.md) | `0x140269BBC` | Applies the action's look word to the acting unit's scene object. |
 | [sub_14026A508](../functions/sub_14026A508.md) | `0x14026A508` | Decides whether an action's effect word means no ability, treating both 0 and 512 as empty. |
 | [sub_140271AC0](../functions/sub_140271AC0.md) | `0x140271AC0` | Builds the flag word (dword_142FCE878) of tile events that apply to a unit that has just stopped, for sub_14020435C to work through. |

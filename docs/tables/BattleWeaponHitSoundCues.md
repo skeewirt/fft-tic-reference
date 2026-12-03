@@ -6,7 +6,7 @@
 - **Address:** `0x140672C60`
 - **Rows:** 3 rows of 32 bytes
 - **Keyed by:** row 0..2, weapon type 0..31
-- **Read by:** [sub_140269554](../functions/sub_140269554.md)
+- **Read by:** [SceneUnit_PlayWeaponSound](../functions/SceneUnit_PlayWeaponSound.md)
 - **Row layout:** [WeaponHitSoundCuesRow](../structs/WeaponHitSoundCuesRow.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.

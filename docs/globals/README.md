@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-246 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+247 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -12,6 +12,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_AbilityKind1_ItemByAbility](g_AbilityKind1_ItemByAbility.md) | `0x140785E18` | `uint8[14]` | The Item-command table: 14 bytes, ability 368 + i maps to item 240 + i (items 240..253). |
 | [g_AbilityKind2_ThrowCategory](g_AbilityKind2_ThrowCategory.md) | `0x140789290` | `uint8[12]` | The Throw table: 12 equip-category bytes, ability 382 + i maps to one category. |
 | [g_AbilityMpCost](g_AbilityMpCost.md) | `0x1407B078E` | `uint8` | The MP cost of the action being started or previewed: the action row's cost byte, halved for a unit with the halving passive; zero when no cost applies. |
+| [g_ActionEffectBusy](g_ActionEffectBusy.md) | `0x140CDB824` | `battle presentation / animation` | int32: not 0 while an action's effect is busy: each battle frame sets it to 2 when EffectSequence_Run reports a running entry and 0 when not (sub_140210AF0, esi = 2 there), 1 while the effect's data still loads (Event... |
 | [g_ActionExp](g_ActionExp.md) | `0x1407B078A` | `uint8` | The largest EXP the current action earned over its targets (g_FormulaBlock +0x1A): BattleResult_RaiseActionExp raises it, Battle_AwardUnitJp adds it to the actor's EXP and gives JP only when it is not 0. |
 | [g_ActionItemIdByte](g_ActionItemIdByte.md) | `0x1407B077E` | `uint8` | The item-id byte the battle action resolver leaves for the item formulas: the item id's low byte plus 0x10, so the formulas rebuild the id by adding 0xF0. |
 | [g_AiCommandTable](g_AiCommandTable.md) | `0x141872598` | `AiCommandEntry[16][34]` | The AI's candidate action table: 16 rows (one per AI unit) of 34 four-byte entries; each entry is an ability word and the command (skillset) byte it came from. |

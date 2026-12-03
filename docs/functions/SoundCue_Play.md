@@ -3,7 +3,7 @@
 - **Address:** `0x1402BAA30`
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `int SoundCue_Play(uint32_t cue)`
-- **Callers:** EventCmd_AllocSlot, EventChannel_BindStepTask, EventScript_SkipTick, JobScreen_ShowPopup, sub_1400F4BCC, sub_140269554, sub_14026B310, EffectScript_OpRunTimeline, sub_14031CF90 and about 20 more battle effect and UI functions
+- **Callers:** EventCmd_AllocSlot, EventChannel_BindStepTask, EventScript_SkipTick, JobScreen_ShowPopup, sub_1400F4BCC, SceneUnit_PlayWeaponSound, SceneUnit_StepSequence, EffectScript_OpRunTimeline, sub_14031CF90 and about 20 more battle effect and UI functions
 - **Callees:** IdRemap_Lookup, sub_1401D7808, sub_1401D736C
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -25,7 +25,7 @@ Plays a sound cue on the first free sound channel of 13..19: remaps the cue with
 
 ## Referenced by
 
-- Called by: [EffectScript_OpRunTimeline](EffectScript_OpRunTimeline.md), [EffectSequence_SpawnGroup10WithCue](EffectSequence_SpawnGroup10WithCue.md), [EffectSequence_SpawnGroup14Ring](EffectSequence_SpawnGroup14Ring.md), [EffectSequence_SpawnGroup8WithCue](EffectSequence_SpawnGroup8WithCue.md), [EquipSprite_BuildPieces](EquipSprite_BuildPieces.md), [EventChannel_BindStepTask](EventChannel_BindStepTask.md), [EventCmd_AllocSlot](EventCmd_AllocSlot.md), [JobScreen_ShowPopup](JobScreen_ShowPopup.md), [LegacyWorldMenu_FrameStep](LegacyWorldMenu_FrameStep.md), [MoveProgram_RiseWithSound](MoveProgram_RiseWithSound.md), [sub_1400F4BCC](sub_1400F4BCC.md), [sub_140269554](sub_140269554.md)
+- Called by: [EffectScript_OpRunTimeline](EffectScript_OpRunTimeline.md), [EffectSequence_SpawnGroup10WithCue](EffectSequence_SpawnGroup10WithCue.md), [EffectSequence_SpawnGroup14Ring](EffectSequence_SpawnGroup14Ring.md), [EffectSequence_SpawnGroup8WithCue](EffectSequence_SpawnGroup8WithCue.md), [EquipSprite_BuildPieces](EquipSprite_BuildPieces.md), [EventChannel_BindStepTask](EventChannel_BindStepTask.md), [EventCmd_AllocSlot](EventCmd_AllocSlot.md), [JobScreen_ShowPopup](JobScreen_ShowPopup.md), [LegacyWorldMenu_FrameStep](LegacyWorldMenu_FrameStep.md), [MoveProgram_RiseWithSound](MoveProgram_RiseWithSound.md), [SceneUnit_PlayWeaponSound](SceneUnit_PlayWeaponSound.md), [SceneUnit_StepSequence](SceneUnit_StepSequence.md), [sub_1400F4BCC](sub_1400F4BCC.md)
 - Observed behaviours: [SoundCuesAreRemappedBeforeTheyPlay](../behaviors/SoundCuesAreRemappedBeforeTheyPlay.md)
 - Reads file formats: [EffectSoundTracks](../formats/EffectSoundTracks.md), [SoundBankSab](../formats/SoundBankSab.md)
 

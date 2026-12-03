@@ -3,7 +3,7 @@
 - **Kind:** observed behaviour
 - **Scope:** engine (items, battle formulas, menus)
 - **Area:** [Battle](../areas/battle.md)
-- **Affects:** [Formula_WeaponAB](../functions/Formula_WeaponAB.md), [ItemSprite_LoadPalettes](../functions/ItemSprite_LoadPalettes.md), [sub_140269554](../functions/sub_140269554.md), [Unit_ApplyEquipment](../functions/Unit_ApplyEquipment.md), [Item_CanUnitEquip](../functions/Item_CanUnitEquip.md), [EquipDetail_Refresh](../functions/EquipDetail_Refresh.md)
+- **Affects:** [Formula_WeaponAB](../functions/Formula_WeaponAB.md), [ItemSprite_LoadPalettes](../functions/ItemSprite_LoadPalettes.md), [SceneUnit_PlayWeaponSound](../functions/SceneUnit_PlayWeaponSound.md), [Unit_ApplyEquipment](../functions/Unit_ApplyEquipment.md), [Item_CanUnitEquip](../functions/Item_CanUnitEquip.md), [EquipDetail_Refresh](../functions/EquipDetail_Refresh.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -14,7 +14,7 @@ Equipment category 35 has no stock item, but the code treats it as a kind of swo
 ## Behavior
 
 - V: Formula_WeaponAB (the weapon attack value of formulas 1 and 2) has a case for category 35: (physical attack x (100 - the unit's byte +45, Faith)) / 100, at least 1; categories 36..39 match no case and leave the value as it was.
-- V: ItemSprite_LoadPalettes and sub_140269554 map category 35 to 3 (sword) for the attack motion and the hit sound, any other category of 32 or more to 21 (motion) or 1 (sound).
+- V: ItemSprite_LoadPalettes and SceneUnit_PlayWeaponSound map category 35 to 3 (sword) for the attack motion and the hit sound, any other category of 32 or more to 21 (motion) or 1 (sound).
 - V: Unit_ApplyEquipment sets the unit's flag +438 bit 8 for categories 3, 4 and 35.
 - V (seen live 2026-11-23): an item of category 35 in a shop lists under Weapons with its category's name row (nxd UIItemCategory row 35, added) and the category symbol of picture 36 (a pouch); a Squire whose mask has bit 35 lists it among Equippable Weapons, the detail page 3 lights the jobs whose mask has the bit (EquipDetail_Refresh tests bit category of each job row at 0x140786C5A + 9), and in battle the holder's scene object took attack motion type 3 (+338).
 - V (code, seen live 2026-11-23): the Enhanced menus draw an item's category symbol as picture (ui category + 1) of the symbol sheet, the ui category being the item's text row +0x24 (nxd Item ui_item_category): it is loaded, 1 is added and the result is stored in the node's +0xF8, in ShopItemList_FillRow (0x1402A3A86; the item row cell of the shop, Inventory and equipment lists) and EquipDetail_Refresh (0x14029FA53; the detail header, whose name comes from UIItemCategory row ui category, read earlier). These are the only two such loads in the code. Changing that value to 3 at both loads drew the Sword's symbol on an item of ui category 35 in the Inventory and the equipment list, with the name still that of row 35.

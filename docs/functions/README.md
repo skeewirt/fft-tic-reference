@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2617 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2618 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1659,6 +1659,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_MeasureRange](SceneUnit_MeasureRange.md) | `0x1403130C4` | [Event system](../areas/event-system.md) | The callback that opcode 0x87 installs in the global qword_140D40940: it measures a scaled distance from a source unit to a target unit, or to a fixed three-word point when no target unit has a preview index, and retu... |
 | [SceneUnit_MoveAlongFacing](SceneUnit_MoveAlongFacing.md) | `0x14026B2CC` | [Battle](../areas/battle.md) | Shifts a unit's sprite offset forward along its facing by a signed amount (a sprite sequence step). |
 | [SceneUnit_Oscillate120](SceneUnit_Oscillate120.md) | `0x140240A78` | [Event system](../areas/event-system.md) | Runs a 120-frame sequence on one unit: a callback, a helper call, two SceneUnit_ResetAndQueue4 calls with +31 and then -31, waits of 10, 50 and 60 frames, and a final clear of two bytes of the unit's preview record. |
+| [SceneUnit_PlayWeaponSound](SceneUnit_PlayWeaponSound.md) | `0x140269554` | [Battle](../areas/battle.md) | Plays the sound of the unit's weapon: its swing (which = 0) or the sound of the blow on each target (which = 1). |
 | [SceneUnit_Release](SceneUnit_Release.md) | `0x14026E0F4` | [Battle](../areas/battle.md) | Frees a drawn unit's scene unit (drawing slot) and, when no other drawn unit uses the same look pool record, frees that record too. |
 | [SceneUnit_ReleasePartner](SceneUnit_ReleasePartner.md) | `0x1401FB398` | [Event system](../areas/event-system.md) | When the unit node's low status bits equal 1, clears the unit's and its partner's status fields and calls the release routine for both. |
 | [SceneUnit_ResetAndQueue4](SceneUnit_ResetAndQueue4.md) | `0x140270864` | [Event system](../areas/event-system.md) | Resets a unit's state bytes and words and queues an action (code 4) with the given values through sub_1402F7C20. |
@@ -1667,6 +1668,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_SetFlag12C](SceneUnit_SetFlag12C.md) | `0x14026CA00` | [Event system](../areas/event-system.md) | The body of opcode 0xA9: clears bit 0x40 of the unit's byte +0x12C (300) and sets it again to bit 0 of byte +8 of the table 305 row selected by the unit's byte +345, when that row exists. |
 | [SceneUnit_SetFlag156](SceneUnit_SetFlag156.md) | `0x14027322C` | [Event system](../areas/event-system.md) | Marks a unit's flag byte at +0x156 as set (0 during event 54) and clears two of its state words. |
 | [SceneUnit_StartAfterimage](SceneUnit_StartAfterimage.md) | `0x140266728` | [Battle](../areas/battle.md) | Turns on a unit's afterimage trail: six copies of its sprite that follow its moves. |
+| [SceneUnit_StepSequence](SceneUnit_StepSequence.md) | `0x14026B310` | [Battle](../areas/battle.md) | Runs one step of a battle unit's body sequence: carries out every 0xFF command up to the next frame entry, then draws that frame and sets its wait. |
 | [SceneUnit_SwapPlaces](SceneUnit_SwapPlaces.md) | `0x1403038FC` | [Battle](../areas/battle.md) | Swaps two units' places: their scene positions, their tiles and layers, and restarts both units' motion. |
 | [SceneUnit_SyncSpriteFromPool](SceneUnit_SyncSpriteFromPool.md) | `0x14026A1DC` | [Graphics](../areas/graphics.md) | Keeps a scene unit's sprite byte in step with its look pool record, and switches to the four effect sprites 155 to 158 when the unit's effect flags ask for them. |
 | [SceneUnit_TestGroupMember](SceneUnit_TestGroupMember.md) | `0x1402408F0` | [Event system](../areas/event-system.md) | Tests whether unit key 'key' (0 to 20 in the callers' loops) is a member of the group selected by *groupMode. |
@@ -1969,7 +1971,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_14025FC38](sub_14025FC38.md) | `0x14025FC38` | [Save data](../areas/save-data.md) | Copies rows into the 16-bit image page stored in the battle payload. |
 | [sub_140260CF0](sub_140260CF0.md) | `0x140260CF0` | [Unit rendering](../areas/unit-rendering.md) | Updates one unit render slot's transform: rotation, scale and placement from the unit's facing. |
 | [sub_140266890](sub_140266890.md) | `0x140266890` | [Unit rendering](../areas/unit-rendering.md) | Copies a classic item-icon tile state into the unit's icon sprite record, so the unit's item overlay uses that tile. |
-| [sub_140269554](sub_140269554.md) | `0x140269554` | [Battle](../areas/battle.md) | Picks the weapon animation for a battle action from the item in the unit's weapon slot and its record category. |
 | [sub_140269BBC](sub_140269BBC.md) | `0x140269BBC` | [Battle](../areas/battle.md) | Applies the action's look word to the acting unit's scene object. |
 | [sub_14026A508](sub_14026A508.md) | `0x14026A508` | [Battle](../areas/battle.md) | Decides whether an action's effect word means no ability, treating both 0 and 512 as empty. |
 | [sub_14026A7B8](sub_14026A7B8.md) | `0x14026A7B8` | [Unit rendering](../areas/unit-rendering.md) | Refreshes a unit's sprite palette for the item it holds, branching on the unit's current pose/shape. |

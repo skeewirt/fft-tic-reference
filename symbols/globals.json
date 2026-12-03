@@ -54,6 +54,15 @@
       },
       "doc": "docs/globals/g_AbilityMpCost.md"
     },
+    "g_ActionEffectBusy": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xcdb824"
+        }
+      },
+      "doc": "docs/globals/g_ActionEffectBusy.md"
+    },
     "g_ActionExp": {
       "area": "battle",
       "builds": {

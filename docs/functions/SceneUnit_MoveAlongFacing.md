@@ -18,6 +18,7 @@ Shifts a unit's sprite offset forward along its facing by a signed amount (a spr
 
 ## Referenced by
 
+- Called by: [SceneUnit_StepSequence](SceneUnit_StepSequence.md)
 - Observed behaviours: [SequenceCommandsMoveTheSprite](../behaviors/SequenceCommandsMoveTheSprite.md)
 
 ## Notes

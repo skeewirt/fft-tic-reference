@@ -19,7 +19,7 @@ Turns on a unit's afterimage trail: six copies of its sprite that follow its mov
 
 ## Referenced by
 
-- Called by: [MoveProgram_Fall](MoveProgram_Fall.md), [MoveProgram_Rise](MoveProgram_Rise.md), [MoveProgram_RiseWithSound](MoveProgram_RiseWithSound.md)
+- Called by: [MoveProgram_Fall](MoveProgram_Fall.md), [MoveProgram_Rise](MoveProgram_Rise.md), [MoveProgram_RiseWithSound](MoveProgram_RiseWithSound.md), [SceneUnit_StepSequence](SceneUnit_StepSequence.md)
 - Observed behaviours: [SequenceCommandsMoveTheSprite](../behaviors/SequenceCommandsMoveTheSprite.md)
 
 ## Notes

@@ -28305,6 +28305,23 @@
       },
       "doc": "docs/functions/SceneUnit_Oscillate120.md"
     },
+    "SceneUnit_PlayWeaponSound": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:01267ca3ddcca70f55870e30275cc02ee31d4d28508c0310acf5b10dcc43b33e",
+            "insn_count": 48,
+            "mnemonics": "sha256:410d9d0af06f6746ea8f5275e9eb6dede8905b2215b177df333d2aaa85afa818",
+            "size": 401
+          },
+          "rva": "0x269554",
+          "size": 401
+        }
+      },
+      "doc": "docs/functions/SceneUnit_PlayWeaponSound.md"
+    },
     "SceneUnit_Release": {
       "area": "battle",
       "builds": {
@@ -28440,6 +28457,23 @@
         }
       },
       "doc": "docs/functions/SceneUnit_StartAfterimage.md"
+    },
+    "SceneUnit_StepSequence": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 12,
+            "calls": "sha256:647e8d1cf846f36328f42607ce42c6cb3902f523546ec06865ef33ae88ebb50e",
+            "insn_count": 48,
+            "mnemonics": "sha256:bb8d49d87e89905f7f4e8857e83e62b207bd941489bcb236dc6d30db99a5bca4",
+            "size": 2382
+          },
+          "rva": "0x26b310",
+          "size": 2382
+        }
+      },
+      "doc": "docs/functions/SceneUnit_StepSequence.md"
     },
     "SceneUnit_SwapPlaces": {
       "area": "battle",
@@ -39762,23 +39796,6 @@
         }
       },
       "doc": "docs/functions/sub_140266890.md"
-    },
-    "sub_140269554": {
-      "area": "battle",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 3,
-            "calls": "sha256:01267ca3ddcca70f55870e30275cc02ee31d4d28508c0310acf5b10dcc43b33e",
-            "insn_count": 48,
-            "mnemonics": "sha256:410d9d0af06f6746ea8f5275e9eb6dede8905b2215b177df333d2aaa85afa818",
-            "size": 401
-          },
-          "rva": "0x269554",
-          "size": 401
-        }
-      },
-      "doc": "docs/functions/sub_140269554.md"
     },
     "sub_140269BBC": {
       "area": "battle",
