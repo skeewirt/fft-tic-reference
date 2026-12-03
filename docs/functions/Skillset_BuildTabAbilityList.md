@@ -24,6 +24,7 @@ The 24 abilities of a skillset with every entry outside the tab's id window clea
 ## Referenced by
 
 - Called by: [JobScreen_BuildAbilityTabList](JobScreen_BuildAbilityTabList.md), [Job_BuildTabAbilityList](Job_BuildTabAbilityList.md)
+- Observed behaviours: [SkillsetAbilityKindComesFromTheIdNotTheSlot](../behaviors/SkillsetAbilityKindComesFromTheIdNotTheSlot.md)
 
 ## Notes
 

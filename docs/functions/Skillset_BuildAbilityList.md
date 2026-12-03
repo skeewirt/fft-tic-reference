@@ -28,7 +28,7 @@ Builds the 24-entry ability list of a skillset into a shared static buffer, keep
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md)
 - Called by: [JobAbilityList_Build](JobAbilityList_Build.md), [Job_LearnAbilityByMenu](Job_LearnAbilityByMenu.md), [Party_CountMasteredJobs](Party_CountMasteredJobs.md), [Skillset_BuildTabAbilityList](Skillset_BuildTabAbilityList.md), [sub_140226E44](sub_140226E44.md), [sub_1402C4D1C](sub_1402C4D1C.md), [sub_1402DE564](sub_1402DE564.md), [sub_1402FE1D0](sub_1402FE1D0.md), [sub_140316D24](sub_140316D24.md), [sub_14033B420](sub_14033B420.md), [sub_140388EB4](sub_140388EB4.md), [sub_14038BF34](sub_14038BF34.md), [sub_140392620](sub_140392620.md)
-- Observed behaviours: [SkillsetIdsPastTheByte](../behaviors/SkillsetIdsPastTheByte.md)
+- Observed behaviours: [SkillsetAbilityKindComesFromTheIdNotTheSlot](../behaviors/SkillsetAbilityKindComesFromTheIdNotTheSlot.md), [SkillsetIdsPastTheByte](../behaviors/SkillsetIdsPastTheByte.md)
 
 ## Notes
 

@@ -24,6 +24,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 ## Referenced by
 
 - Called by: [ScenarioSetup_ApplyRecord](ScenarioSetup_ApplyRecord.md)
+- Observed behaviours: [LearnedAbilityBitFollowsTheSlot](../behaviors/LearnedAbilityBitFollowsTheSlot.md)
 - Reads tables: [JobTable](../tables/JobTable.md)
 
 ## Notes

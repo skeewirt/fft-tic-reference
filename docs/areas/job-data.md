@@ -2,7 +2,7 @@
 
 Job table accessors, job records, skillsets, learning and job icon paths.
 
-Functions: 41, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 33, Tables: 15.
+Functions: 41, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 35, Tables: 15.
 
 ## Functions (41)
 
@@ -89,7 +89,7 @@ Functions: 41, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed beh
 |---|---|
 | [ScriptedBattleUnitsFromEntries](../flows/ScriptedBattleUnitsFromEntries.md) | How a scripted battle gets its units: the battle key picks 16 entries, the OverrideEntryData rows of the key overwrite them in place, and battle unit i is built from entry i with row i. |
 
-## Observed behaviours (33)
+## Observed behaviours (35)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -114,6 +114,7 @@ Functions: 41, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed beh
 | [JobListEntryWordMeaning](../behaviors/JobListEntryWordMeaning.md) | engine (runtime job list) | How JobList_Build fills an entry and what the readers do with its three parts: the id is the low 13 bits the mask keeps, bit 13 means locked for the whole party, and bit 14 means the unit's own job in mode 2 and 'unlo... |
 | [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md) | engine (battle actions, party records, menus) | Job id 93 (Mime in the stock Job text table) is not a value in one place: the code compares a job with 93 at about 30 instructions, which give the job four rules: it repeats its side's actions in battle, it holds no e... |
 | [JobTreePanelCountLimits](../behaviors/JobTreePanelCountLimits.md) | engine (Job Tree) | What bounds the number of Job Tree panels: the immediate widths of the count and cap compares, the render slots 80 + panel and the per-panel arrow capacity. |
+| [LearnedAbilityBitFollowsTheSlot](../behaviors/LearnedAbilityBitFollowsTheSlot.md) | engine (learned bits) | A unit's learned state of a job is 24 bits, one per slot position of the job's skillset (3 bytes per job, bit 0x80 >> (slot % 8) of byte slot / 8); the bit belongs to the position, whatever kind of ability sits there. |
 | [NewUnitsGetStartingJpInEveryJob](../behaviors/NewUnitsGetStartingJpInEveryJob.md) | engine (starting JP of a new unit) | A new unit (a spawn: battle entries, the New Game party, recruits built by Unit_BuildFromRecord) gets starting JP in every job by the game's own rule for stock jobs (Unit_InitJobJp: the curve's value at the level plus... |
 | [PartyJobWordIsSixteenBits](../behaviors/PartyJobWordIsSixteenBits.md) | engine (party and save records, Jobs screen) | The party record's 16-bit job word (+0x24) carries a job id above 255 through the Jobs screen, the status header and the skillset lookup; only the save record's byte (+2) cannot. |
 | [PartyWriteBackCopiesSecondarySetAndReactionLowByteInOneLoop](../behaviors/PartyWriteBackCopiesSecondarySetAndReactionLowByteInOneLoop.md) | engine (party record to save record) | PartyUnit_WriteBackToSave copies two bytes in one two-pass loop: the low byte of the party record's secondary command word into save +7, then the low byte of the equipped reaction word into save +8; the reaction's hig... |
@@ -122,6 +123,7 @@ Functions: 41, Structures: 15, Globals: 2, Registries: 1, Flows: 1, Observed beh
 | [RuntimeJobListCanLiveInAnyBlockWithinReach](../behaviors/RuntimeJobListCanLiveInAnyBlockWithinReach.md) | engine (runtime job list) | Every reference to g_RuntimeJobList is a 32-bit displacement (four rip-relative `lea`, six reads through the image base plus a sign-extended index), the list is in the zero-filled tail of the data section and no data ... |
 | [RuntimeJobListIs48WordsFollowedByAnotherGlobal](../behaviors/RuntimeJobListIs48WordsFollowedByAnotherGlobal.md) | engine (runtime job list) | g_RuntimeJobList is 96 bytes (48 words) and the next object in memory is g_UIChosenItemId, so the list cannot grow in place; the length is a signed 16-bit word kept at another address. |
 | [SecondarySkillsetListsTakeEveryUnlockedJob](../behaviors/SecondarySkillsetListsTakeEveryUnlockedJob.md) | engine (secondary skillset lists) | Both secondary-skillset collectors build the unit's job list into a 24-word stack buffer, and write into lists that hold 145 entries: the three lists the game builds them into (g_MenuList, g_JobAbilityPairList, JobScr... |
+| [SkillsetAbilityKindComesFromTheIdNotTheSlot](../behaviors/SkillsetAbilityKindComesFromTheIdNotTheSlot.md) | engine (skillset readers) | Outside battle the game sorts a skillset's abilities into action, reaction, support and movement by the ability id, not by the slot that holds it: the 16 / 6 split of a 22-slot set is a convention of the data, and the... |
 | [SortOrderColumnsOfJobAndAbilityTables](../behaviors/SortOrderColumnsOfJobAndAbilityTables.md) | engine (job and ability lists) | The sort_order columns of the Job and Ability tables and the order keys the lists use. |
 | [SpawnedUnitsCarryAOneByteJob](../behaviors/SpawnedUnitsCarryAOneByteJob.md) | engine (spawn records, scripted battle entries) | A spawned unit's job is one byte of its spawn record (+10), copied into the work record's job byte; the scripted-battle table OverrideEntryData has a 32-bit job column, but the copy keeps only its low byte. |
 | [StockJobRowData](../behaviors/StockJobRowData.md) | stock job-related table rows | Facts about the stock job rows of job.en, generaljob and jobtype: unused rows still carry numbers, the generic jobs map to texture part indices, and Ramza's jobs share the Squire's job type. |

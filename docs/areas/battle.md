@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 454, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 86, Tables: 89.
+Functions: 454, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 89, Tables: 89.
 
 ## Functions (454)
 
@@ -145,7 +145,7 @@ Functions: 454, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [BTurn_IsUnitDone](../functions/BTurn_IsUnitDone.md) | `0x140310704` | Decides whether the active unit has nothing left to do this turn, including the two-unit (partner) case. |
 | [BTurn_MarkActionDone](../functions/BTurn_MarkActionDone.md) | `0x1403105B0` | Records that a unit has used its action and ends the turn if the move was already used. |
 | [BTurn_MarkMoveDone](../functions/BTurn_MarkMoveDone.md) | `0x140310548` | Records that a unit has finished its move (and/or given up its action) and ends the turn when everything required is done. |
-| [BTurn_OnTurnStartStatus](../functions/BTurn_OnTurnStartStatus.md) | `0x14030F9A0` | Runs the per-turn status roll at the moment a unit is selected (after `CT % 100`): decides whether the turn is consumed by a status and queues the pending status effects for the action block at `unit + 0x1BE`. |
+| [BTurn_OnTurnStartStatus](../functions/BTurn_OnTurnStartStatus.md) | `0x14030F9A0` | Runs the statuses that act when a unit's turn starts: Reraise, the Doom countdown, the end of Evading, low Brave, and for a KO'd unit its countdown and what it turns into (a Crystal, a Chest, or an Undead unit getting... |
 | [BTurn_PreviewAction](../functions/BTurn_PreviewAction.md) | `0x14030FE60` | Previews what a unit's pending action does to the turn order: applies the request in simulation mode, builds the timeline and puts the unit back as it was. |
 | [BTurn_QueueInvisibilityEnd](../functions/BTurn_QueueInvisibilityEnd.md) | `0x14030C240` | Queues the removal of Invisibility from a unit whose turn has ended, when the other conditions hold. |
 | [BTurn_QueueTerrainPoison](../functions/BTurn_QueueTerrainPoison.md) | `0x14030C2C0` | Queues Poison for a unit that stands on a harmful terrain tile and passes the filter of the status rules. |
@@ -625,7 +625,7 @@ Functions: 454, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [MapRendererBuildPath](../flows/MapRendererBuildPath.md) | How the Enhanced renderer builds the terrain of a battle map: from the map id to the requests for the mesh, the textures and the anim, and which data table rows steer each step. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and dr... |
 
-## Observed behaviours (86)
+## Observed behaviours (89)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -634,9 +634,12 @@ Functions: 454, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [AFailedMeshLoadSkipsEveryLaterRendererStep](../behaviors/AFailedMeshLoadSkipsEveryLaterRendererStep.md) | engine (map renderer) | When MapMesh_Load returns anything but 0 (missing file, oversize, wrong header, ids 15 and 33) the texture, system-texture and anim steps are not run and the mesh set's loaded-id field stays at none; the map block's t... |
 | [AfterDamageReactionChain](../behaviors/AfterDamageReactionChain.md) | engine (battle action result) | At the end of Battle_ApplyActionResult the unit held in g_BattleActingUnit is tested for passive reactions in a fixed order; the first one present goes to a Brave-roll helper, and the reaction executor then handles on... |
 | [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md) | engine | An AI-controlled unit weighs statuses in two places, both limited to the 40 statuses of the five status bytes: the test of whether an action is worth trying on a unit compares the action's status bytes (from its infli... |
+| [AKnockedOutUnitBecomesACrystalAChestOrGetsUp](../behaviors/AKnockedOutUnitBecomesACrystalAChestOrGetsUp.md) | engine | A KO'd unit counts its countdown (+0x07) down at each of its turn starts; at the turn start after it reaches 0 an Undead unit gets up half of the time, and any other becomes a Crystal or a Chest: a Crystal 75 % of the... |
 | [AnAbilityKeepsTheWeaponOnlyWithItsFlagBits](../behaviors/AnAbilityKeepsTheWeaponOnlyWithItsFlagBits.md) | engine | For an ability (id below 368, command kinds 0 / 3 / 6), Battle_ResolveAction sets the formula frame's weapon word (g_FormulaBlock +0xA) to the user's weapon and then clears it to 0 unless byte 3 of the ability's actio... |
 | [AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget](../behaviors/AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget.md) | engine | The acting unit's EXP for an action is set while each target's result is applied: Battle_ApplyActionResult passes 'did this target change' to BattleResult_RaiseActionExp, which keeps the largest EXP amount in a global... |
 | [AttackWeaponReach](../behaviors/AttackWeaponReach.md) | battle: the tiles the Attack command can target, from the equipped weapon or bare hands | Which tiles a unit's basic Attack can target: one weapon is chosen, its flag byte picks one of four shapes (strike, lunge, direct, arc), heights are compared in half-steps, the unit's own tile and some flagged tiles a... |
+| [BattleAbilityListBuffersHold20Words](../behaviors/BattleAbilityListBuffersHold20Words.md) | engine (battle ability list callers) | Two callers of the battle ability list give it a word buffer of 40 bytes (19 entries and the 0xFFFF terminator), followed by another local, and byte side-arrays of 24; the list itself writes at most 16 entries and the... |
+| [BattleAbilityListsReadOnlySlots0To15](../behaviors/BattleAbilityListsReadOnlySlots0To15.md) | engine (battle ability list, enemy AI) | The battle's list of a command's usable abilities, its twin, and the enemy AI's action choice read only slots 0..15 of a skillset; the battle list also appends any id it does not treat as an action, so a passive id in... |
 | [BattleCommandMenuCarriesSetsAsBytes](../behaviors/BattleCommandMenuCarriesSetsAsBytes.md) | engine | The battle command menu works with skillset ids as single bytes at every step: the unit's two set bytes, the byte lists the menu builders write, the kind array, the AI's command table and the command byte of the 20-by... |
 | [BattleEffectsAreOneFilePerNumber](../behaviors/BattleEffectsAreOneFilePerNumber.md) | engine | A battle effect is one self-contained file per effect number (0..511): EffectFile_GetTrackRow gives its pack file and size, the loader reads it into one shared buffer and the effect runs from offsets inside the file. |
 | [BattleEntryDataIsFiveFilesByKey](../behaviors/BattleEntryDataIsFiveFilesByKey.md) | engine (battle unit entries) | The entry key (variable 50) selects 16 entries of 40 bytes: keys 1..127 read from file 224, 128..255 from 225, 256..383 from 226, 384..511 from 227 (81,920 bytes each, 128 keys), and keys 512..591 from file 892 (51,20... |

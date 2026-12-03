@@ -4,37 +4,50 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int __fastcall BTurn_OnTurnStartStatus(int ct, uint8_t *unit)`
 - **Callers:** `Battle_TurnEngine` (`0x14030F40E`)
-- **Callees:** `sub_14030A410`
+- **Callees:** `Battle_ResultReset`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Runs the per-turn status roll at the moment a unit is selected (after `CT % 100`): decides whether the turn is
-consumed by a status and queues the pending status effects for the action block at `unit + 0x1BE`.
+Runs the statuses that act when a unit's turn starts: Reraise, the Doom countdown, the end of Evading, low Brave, and for
+a KO'd unit its countdown and what it turns into (a Crystal, a Chest, or an Undead unit getting up). The result goes to
+the unit's result block at `unit + 0x1BE`.
 
 ## Behavior
 
-- V: computes one LCG step (`xmmword_1408E5FC8`) for the random rolls.
-- V: if `unit[0x61] & 0x30 == 0x20` and `unit[0x63] & 0x20` is set: sets damage = `max HP / 10` (minimum 1),
-  effect bytes `+0x1BE+8`, `+34`, `+36 = 32`, and returns 2.
-- V: when the unit is not being simulated (`g_BattleSimulating == 0`) and `unit[0x61] & 0x20 == 0`, it applies the
-  pending status counters: `unit[0x75]` countdown, `unit[0x61] & 2` -> effect byte 2, `unit[43] < 10` -> poison-like
-  flag, and returns 1 when any pending status was set.
-- V: when the status is "sleep/stop-like" (`unit[0x61] & 0x10`) and the RNG is odd, returns 2 with a queued effect.
-- V: the caller treats a non-zero result with bit 0 set as "consume the turn now" (`Battle_TurnEngine` returns
-  `slot | 0x300`); a result of 2 lets the turn start normally with the effect queued.
+- V: resets the result block (`Battle_ResultReset(unit + 0x1BE)`) and draws one random dword from the global xorshift
+  state (`xmmword_1408E5FC8`); the KO branch reads its bits.
+- V: KO (`+0x61` bit 0x20) without Undead (bit 0x10) and with Reraise (`+0x63` bit 0x20): HP heal = max HP / 10 (at
+  least 1), KO and Reraise into the pending remove (`+0x1BE+34`, `+36` = 0x20), returns 2.
+- V: a unit that is not KO (or any unit while `g_BattleSimulating` is set): Doom (`+0x65` bit 0x01) counts its counter
+  `+0x75` down, and at 1 queues KO (`+0x1BE+29` = 0x20) unless the unit is Undead, returning 3; Evading (`+0x61` bit
+  0x02) is put into the pending remove; Brave (`+0x2B`) below 10 sets bit 0x01 of `+0x1BE+39` and `+24` = 0x81 (I: the
+  low-Brave result); returns 2 when any of these queued something, else 0.
+- V: a KO'd unit (unless `+0x05` bit 0x04 or `+0x06` bits 0x09 are set): while its countdown `+0x07` is not 0 it counts
+  it down and returns 0. At 0: an Undead unit gets up when bit 0 of the random dword is set (KO into the pending remove,
+  HP = 1 + max HP x a 15-bit random / 32768, returns 2). Otherwise it returns 1 and queues a Crystal (`+0x1BE+29` = 0x40)
+  when the random dword meets the mask 0x10, or 0x110 for a unit whose `+0x1EE` has bit 0x08, else a Chest
+  (`+0x1BE+30` = 0x01). So 50 % Undead revival, 50 % Crystal, and 75 % Crystal for the units with that bit.
+- V: `+0x1EE` bit 0x08 is set on every unit built from a party save record (UnitWork_CopySaveFields writes 11 or 8
+  there), so the party's own units turn into a Crystal 75 % of the time and enemies and guests 50 %.
+- V: the caller treats a result with bit 0 set as "consume the turn now" (`Battle_TurnEngine` returns `slot | 0x300`);
+  a result of 2 lets the turn start with the effect queued.
+- V (seen live 2026-12-03, a unit KO'd for a test with its countdown at 1): the countdown went 1 -> 0 at the unit's next
+  turn start and the Crystal or Chest came at the turn start after that; while the unit also had Stop it gained no CT and
+  the countdown stayed at 1.
 
 ## Referenced by
 
 - Called by: [Battle_TurnEngine](Battle_TurnEngine.md)
-- Observed behaviours: [BattleForkDeterminism](../behaviors/BattleForkDeterminism.md), [KoLeavesSomeStatusesOnTheUnit](../behaviors/KoLeavesSomeStatusesOnTheUnit.md)
+- Observed behaviours: [AKnockedOutUnitBecomesACrystalAChestOrGetsUp](../behaviors/AKnockedOutUnitBecomesACrystalAChestOrGetsUp.md), [BattleForkDeterminism](../behaviors/BattleForkDeterminism.md), [KoLeavesSomeStatusesOnTheUnit](../behaviors/KoLeavesSomeStatusesOnTheUnit.md)
 
 ## Notes
 
-The first argument (the CT remainder) is passed but not used in the paths read; the rolls come from the global LCG.
-The Reraise test reads the effective status set.
+The first argument (the CT remainder) is not read. The Undead roll and the crystal roll read different bits of the same
+random dword. The status ids: `+0x61` 0x20 KO, 0x10 Undead, 0x02 Evading; `+0x63` 0x20 Reraise; `+0x65` 0x01 Doom.
 
 ## Open questions
 
-The exact status ids behind `unit[0x61] & 0x20` / `& 0x10` and the effect encoding at `+0x1BE` (C1/C4 territory).
+? what `+0x05` bit 0x04 and `+0x06` bits 0x09 stand for (units whose KO countdown never runs); ? the `+0x1BE+24` value
+0x81 of the low-Brave path.

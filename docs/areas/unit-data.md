@@ -2,7 +2,7 @@
 
 Unit save, work and party records, stat and growth computation, egg hatching and scripted battle entries.
 
-Functions: 77, Structures: 4, Globals: 6, Registries: 3, Observed behaviours: 7, Tables: 1.
+Functions: 77, Structures: 4, Globals: 6, Registries: 3, Observed behaviours: 8, Tables: 1.
 
 ## Functions (77)
 
@@ -114,12 +114,13 @@ Functions: 77, Structures: 4, Globals: 6, Registries: 3, Observed behaviours: 7,
 | [UnitEventFlagBit](../registries/UnitEventFlagBit.md) | The bits of the unit flag word at battle unit +504, which the battle build stores from the entry override row: one bit per flag byte (OverrideEntryData +0x8E..+0x97 and +0x99), plus bit 11 set by the equipment build. |
 | [UnitIdentityIds](../registries/UnitIdentityIds.md) | A unit is identified by its marker (save record +0, the character template), not by its job (+2): the job changes, the marker stays. |
 
-## Observed behaviours (7)
+## Observed behaviours (8)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [EntryAbilityListsOfPreplacedUnits](../behaviors/EntryAbilityListsOfPreplacedUnits.md) | engine (battle unit build) | A pre-placed unit's OverrideEntryData row can name abilities its skillsets start with learned and abilities that the learning pass leaves out, and can turn off the JP cost of the learning. |
 | [EntryGrowthBonusesByPlayMode](../behaviors/EntryGrowthBonusesByPlayMode.md) | engine (battle unit build) | A pre-placed unit's OverrideEntryData row can hold four arrays indexed by the play mode that add to the unit's HP and Speed growth pairs, and one word that adds to its final Speed. |
+| [GeneratedUnitPassivesReadOnlySlots16To21](../behaviors/GeneratedUnitPassivesReadOnlySlots16To21.md) | engine (generated units) | A generated unit's 'random' reaction, support or movement request picks among slots 16..21 of the generic jobs' skillsets only, testing the third learned byte; a passive in another slot is never picked for it. |
 | [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md) | engine (battle unit record) | A battle unit's reactions, supports and movement abilities are kept as an 88-bit map (ids 422..509) in bytes +0x94..+0x9E of its record, rebuilt from the innate ability words and the three equipped words; the game's t... |
 | [PerJobSlotStateLayouts](../behaviors/PerJobSlotStateLayouts.md) | engine (party, battle and save unit records) | Per-job state (learned flags, level nibbles, JP, total JP) sits in several unit layouts at different offsets, indexed by the job slot that Job_IdToIndex returns. |
 | [PreplacedUnitsStartWithOneByteItems](../behaviors/PreplacedUnitsStartWithOneByteItems.md) | engine (scripted battle entries) | A pre-placed unit of a scripted battle takes its starting equipment from one-byte item ids, so no item above id 255 can be a starting item. |

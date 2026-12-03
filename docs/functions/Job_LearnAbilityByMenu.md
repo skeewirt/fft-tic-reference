@@ -28,7 +28,7 @@ Marks an ability as learned in the current party member's record when the player
 
 ## Referenced by
 
-- Observed behaviours: [JobArrayAccessesPutTheRecordPointerInTheIndexRegister](../behaviors/JobArrayAccessesPutTheRecordPointerInTheIndexRegister.md)
+- Observed behaviours: [JobArrayAccessesPutTheRecordPointerInTheIndexRegister](../behaviors/JobArrayAccessesPutTheRecordPointerInTheIndexRegister.md), [LearnedAbilityBitFollowsTheSlot](../behaviors/LearnedAbilityBitFollowsTheSlot.md)
 - Reads tables: [JobTable](../tables/JobTable.md)
 
 ## Notes

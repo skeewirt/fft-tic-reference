@@ -14,7 +14,7 @@ The move-range builder's scratch block at g_MoveRangeScratch, filled by Battle_M
 
 | Offset | Field | Type | Conf | Meaning | Read by | Written by |
 |---|---|---|---|---|---|---|
-| <a id="jump_limit"></a>`0x2` | jump_limit | `uint8` | V | 2 * jump: the largest height difference of one step, in half-steps. | [Battle_MoveRange_CheckStep](../functions/Battle_MoveRange_CheckStep.md) |  |
+| <a id="jump_limit"></a>`0x2` | jump_limit | `uint8` | V | 2 * jump: the largest height difference of one step, in half-steps (Battle_MoveRangeSetup: add al, al at 0x14027B074; seen live 2026-12-03: 6 for a unit with Jump 3). | [Battle_MoveRange_CheckStep](../functions/Battle_MoveRange_CheckStep.md) |  |
 | <a id="jump"></a>`0x4` | jump | `uint8` | V | Unit +0x43 capped at 7; 31 in movement mode 0 or when unit +0x9C has bit 0x02. | [Battle_MoveRange_InitTiles](../functions/Battle_MoveRange_InitTiles.md) |  |
 | <a id="horizontal_jump"></a>`0x5` | horizontal_jump | `uint8` | V | Unit +0x43 capped at 7, halved (before the 31 override): the number of tiles a jump may pass over. | [Battle_MoveRange_ExpandJump](../functions/Battle_MoveRange_ExpandJump.md) |  |
 | <a id="move"></a>`0x6` | move | `uint8` | V | Unit +0x42 capped at 124; the start budget is move + 1 and the spread runs at most this many passes. |  |  |

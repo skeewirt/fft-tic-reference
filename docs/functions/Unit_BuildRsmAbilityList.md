@@ -25,7 +25,7 @@ Answers a reaction / support / movement request of a spawn record: a fixed id is
 
 ## Referenced by
 
-- Observed behaviours: [SpawnRecordPassiveWords](../behaviors/SpawnRecordPassiveWords.md)
+- Observed behaviours: [GeneratedUnitPassivesReadOnlySlots16To21](../behaviors/GeneratedUnitPassivesReadOnlySlots16To21.md), [SpawnRecordPassiveWords](../behaviors/SpawnRecordPassiveWords.md)
 
 ## Notes
 
