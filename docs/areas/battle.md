@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 454, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 89, Tables: 89.
+Functions: 454, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flows: 7, Observed behaviours: 90, Tables: 89.
 
 ## Functions (454)
 
@@ -625,7 +625,7 @@ Functions: 454, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [MapRendererBuildPath](../flows/MapRendererBuildPath.md) | How the Enhanced renderer builds the terrain of a battle map: from the map id to the requests for the mesh, the textures and the anim, and which data table rows steer each step. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and dr... |
 
-## Observed behaviours (89)
+## Observed behaviours (90)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -633,6 +633,7 @@ Functions: 454, Structures: 72, Globals: 52, Registries: 5, File formats: 1, Flo
 | [AbilityLearnedByBeingHit](../behaviors/AbilityLearnedByBeingHit.md) | engine (ability aux flags3 bit 0x20) | An ability whose AbilityAux flags3 has bit 0x20 can be learned by a unit it hits, when the unit's job skillset lists it. |
 | [AFailedMeshLoadSkipsEveryLaterRendererStep](../behaviors/AFailedMeshLoadSkipsEveryLaterRendererStep.md) | engine (map renderer) | When MapMesh_Load returns anything but 0 (missing file, oversize, wrong header, ids 15 and 33) the texture, system-texture and anim steps are not run and the mesh set's loaded-id field stays at none; the map block's t... |
 | [AfterDamageReactionChain](../behaviors/AfterDamageReactionChain.md) | engine (battle action result) | At the end of Battle_ApplyActionResult the unit held in g_BattleActingUnit is tested for passive reactions in a fixed order; the first one present goes to a Brave-roll helper, and the reaction executor then handles on... |
+| [AiCommandTableHolds34EntriesAUnit](../behaviors/AiCommandTableHolds34EntriesAUnit.md) | engine (enemy AI) | The AI keeps one command table row of 34 four-byte entries per AI unit number: the unit's Attack, the usable actions of its primary and then its secondary command, and a closing entry; sub_140316B04 builds the row and... |
 | [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md) | engine | An AI-controlled unit weighs statuses in two places, both limited to the 40 statuses of the five status bytes: the test of whether an action is worth trying on a unit compares the action's status bytes (from its infli... |
 | [AKnockedOutUnitBecomesACrystalAChestOrGetsUp](../behaviors/AKnockedOutUnitBecomesACrystalAChestOrGetsUp.md) | engine | A KO'd unit counts its countdown (+0x07) down at each of its turn starts; at the turn start after it reaches 0 an Undead unit gets up half of the time, and any other becomes a Crystal or a Chest: a Crystal 75 % of the... |
 | [AnAbilityKeepsTheWeaponOnlyWithItsFlagBits](../behaviors/AnAbilityKeepsTheWeaponOnlyWithItsFlagBits.md) | engine | For an ability (id below 368, command kinds 0 / 3 / 6), Battle_ResolveAction sets the formula frame's weapon word (g_FormulaBlock +0xA) to the user's weapon and then clears it to 0 unless byte 3 of the ability's actio... |
