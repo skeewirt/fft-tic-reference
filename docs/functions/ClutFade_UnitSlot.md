@@ -24,7 +24,7 @@ Starts a colour fade on a drawing slot's rows of palette banks 3 and 4 (ClutFade
 
 ## Referenced by
 
-- Called by: [Deployment_Finish](Deployment_Finish.md), [EffectSequence_HitFlashSprites](EffectSequence_HitFlashSprites.md), [EventFade_ApplyToUnitGroup](EventFade_ApplyToUnitGroup.md), [MoveProgram_HopHome](MoveProgram_HopHome.md)
+- Called by: [Deployment_Finish](Deployment_Finish.md), [EffectScript_RunTargetCasterFade](EffectScript_RunTargetCasterFade.md), [EffectScript_RunTargetScreenFade](EffectScript_RunTargetScreenFade.md), [EffectScript_RunTargetUnitsFade](EffectScript_RunTargetUnitsFade.md), [EffectSequence_HitFlashSprites](EffectSequence_HitFlashSprites.md), [EventFade_ApplyToUnitGroup](EventFade_ApplyToUnitGroup.md), [MoveProgram_HopHome](MoveProgram_HopHome.md)
 - Observed behaviours: [TwentyOneUnitsNeedSixPerSlotStoresWidened](../behaviors/TwentyOneUnitsNeedSixPerSlotStoresWidened.md)
 
 ## Open questions

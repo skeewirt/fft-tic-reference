@@ -3,7 +3,7 @@
 - **Address:** `0x14026801C`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `char ResultLabel_QueueFromUnit(__int64 task)`
-- **Callers:** sub_1401FAEE8, Battle_TurnStep, sub_140202E0C, sub_14020435C, sub_1402059AC, sub_14020BFD4, sub_14020CC50, sub_14026B310, sub_14031BA38, sub_14031C674
+- **Callers:** sub_1401FAEE8, Battle_TurnStep, sub_140202E0C, sub_14020435C, sub_1402059AC, sub_14020BFD4, sub_14020CC50, sub_14026B310, EffectScript_StartTimelinePhase, EffectScript_StartTargetPhase
 - **Callees:** ResultLabel_ShowNext
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -30,7 +30,7 @@ Fills a unit's label task from the unit's action-result block: which number and 
 ## Referenced by
 
 - Appears in flows: [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md), [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md)
-- Called by: [SceneUnit_StepSequence](SceneUnit_StepSequence.md)
+- Called by: [EffectScript_StartTargetPhase](EffectScript_StartTargetPhase.md), [EffectScript_StartTimelinePhase](EffectScript_StartTimelinePhase.md), [SceneUnit_StepSequence](SceneUnit_StepSequence.md)
 - Observed behaviours: [HitLabelsAndThePanelEffectLineAreSeparateLists](../behaviors/HitLabelsAndThePanelEffectLineAreSeparateLists.md)
 
 ## Notes

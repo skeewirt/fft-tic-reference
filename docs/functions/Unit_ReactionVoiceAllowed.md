@@ -3,7 +3,7 @@
 - **Address:** `0x1402178C0`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `bool Unit_ReactionVoiceAllowed(uint8_t *unit, ..., int slot)`
-- **Callers:** sub_1401FAEE8, sub_14020CC50, sub_14031BA38, sub_14031C674, sub_14031D010
+- **Callers:** sub_1401FAEE8, sub_14020CC50, EffectScript_StartTimelinePhase, EffectScript_StartTargetPhase, sub_14031D010
 - **Callees:** AbilityTable_GetRow, NxdRegistry_Find, NxdTable_GetRowById, NxdEntry_GetRow, sub_14026A508
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -25,7 +25,7 @@ Answers a yes / no question about a unit's reaction voice line by the rule row o
 
 ## Referenced by
 
-- Called by: [EffectScript_OpRunTargetTimeline](EffectScript_OpRunTargetTimeline.md)
+- Called by: [EffectScript_OpRunTargetTimeline](EffectScript_OpRunTargetTimeline.md), [EffectScript_StartTargetPhase](EffectScript_StartTargetPhase.md), [EffectScript_StartTimelinePhase](EffectScript_StartTimelinePhase.md)
 
 ## Open questions
 

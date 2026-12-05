@@ -3,7 +3,7 @@
 - **Address:** `0x1403823F0`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void __fastcall EffectCamera_SetVector(__int16 mode, __int64 unused, int value, int *vec)`
-- **Callers:** EffectScript_OpRunTimeline, EffectSequence_HitFlashSprites (three calls), sub_140383BFC
+- **Callers:** EffectScript_OpRunTimeline, EffectSequence_HitFlashSprites (three calls), EffectScript_RunTargetCameraKeys
 - **Callees:** none
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -21,7 +21,7 @@ Selects the effect view's target vector by a mode in bits 5..8 of the first argu
 
 ## Referenced by
 
-- Called by: [EffectScript_OpRunTimeline](EffectScript_OpRunTimeline.md), [EffectSequence_HitFlashSprites](EffectSequence_HitFlashSprites.md)
+- Called by: [EffectScript_OpRunTimeline](EffectScript_OpRunTimeline.md), [EffectScript_RunTargetCameraKeys](EffectScript_RunTargetCameraKeys.md), [EffectSequence_HitFlashSprites](EffectSequence_HitFlashSprites.md)
 
 ## Notes
 

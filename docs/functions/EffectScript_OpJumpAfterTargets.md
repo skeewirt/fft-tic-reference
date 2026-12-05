@@ -18,6 +18,10 @@ Effect script opcode 0x1E: jumps once the frame counter has passed the per-targe
 - V: the end = g_EffectCameraBlock +2 + +4 + +10 + +6 x (target count word_141873080 - 1); below it the script goes on, otherwise the offset becomes the word at +2.
 - V: instruction length 4 bytes.
 
+## Referenced by
+
+- Reads file formats: [EffectTimeline](../formats/EffectTimeline.md)
+
 ## Notes
 
 Name is ours (was sub_14031B4A8).

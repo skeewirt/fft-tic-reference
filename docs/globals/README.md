@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-336 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+341 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -100,18 +100,23 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_DeploymentDimmedUnitCount](g_DeploymentDimmedUnitCount.md) | `0x1437A019C` | `battle ui` | dword: how many ids g_DeploymentDimmedUnitIds holds |
 | [g_DeploymentDimmedUnitIds](g_DeploymentDimmedUnitIds.md) | `0x1437A02D0` | `battle ui` | 21 dwords: the event unit ids (unit +401) of the battle units whose flag dword +504 has bit 1 (OverrideEntryData deployment_dimmed), filled by sub_1401EE9B4 (-1 = none), faded dark at deployment start and back at its end |
 | [g_DialogueFaceSlot0](g_DialogueFaceSlot0.md) | `0x142FF9EDC` | `int32[3]` | Dialogue face slot values 0..2 (0x142FF9EDC, EE0, EE4): unmapped portrait codes; Unit_GetSpriteSetId writes slot 0 with the save-record branch's code; read by the event and dialogue face windows. |
-| [g_EffectCameraBlock](g_EffectCameraBlock.md) | `0x1411A3860` | `void *` | Pointer to the effect section whose two 21-entry tables of 6-byte word triples (at +5392.. / +5518.. and +5856.. / +5982..) are zeroed and shifted by a RefinedVFXCameraControl row when an effect row is loaded. |
+| [g_EffectCameraBlock](g_EffectCameraBlock.md) | `0x1411A3860` | `void *` | Pointer to section 7 of the loaded effect file, the timeline (format EffectTimeline: header words, the main timeline, the lead-in and closing tracks and the camera keys); g_EffectTimelineTracks is the same + 8. |
 | [g_EffectChargeEntry](g_EffectChargeEntry.md) | `0x140D405AA` | `battle effects` | uint8: the effect sequence entry Effect_SelectForAbility queued for the charge type (0 = none); EventDataLoad_Poll waits at least 60 frames, writes state 3 into it when the effect file is loaded and waits until the... |
 | [g_EffectDepthScale](g_EffectDepthScale.md) | `0x1407DC6E0` | `graphics` | float: the playing effect's depth range scale (RefinedVFXTexture depth_range_scale; -1.0 when none), set by EffectNxd_LoadRow |
+| [g_EffectEmitters](g_EffectEmitters.md) | `0x1411A3810` | `battle effects` | pointer: section 3 of the loaded effect file, the emitters (EffectEmitter_Spawn and the effect callbacks) |
 | [g_EffectFileBase](g_EffectFileBase.md) | `0x143740220` | `battle action data` | 512 pointers, all set to unk_1418A2E00 by EffectFile_ResetBasePointers: the loaded effect file's address, indexed by effect number (one shared buffer, so one resident effect) |
 | [g_EffectFileTableA](g_EffectFileTableA.md) | `0x1406739C0` | `battle action data` | 512 rows x 8 bytes (file number, size in bytes), indexed by effect number; the table used with the English pack (effect 260 = file 1133, size 45056). |
 | [g_EffectFileTableB](g_EffectFileTableB.md) | `0x1406749C0` | `battle action data` | 512 x 8 bytes, same shape as g_EffectFileTableA with every file number one lower (the other language flag). |
 | [g_EffectNumberPseudo](g_EffectNumberPseudo.md) | `0x1406834B0` | `battle action data` | 37 x s16: effect numbers 0x1C2..0x1E6 of the effect words 512..548 (event-script effects; 512 is also the action result's sentinel) |
+| [g_EffectSection5](g_EffectSection5.md) | `0x1411A3830` | `battle effects` | pointer: section 5 of the loaded effect file: one nibble per frame (two per byte, the even frame in the low nibble), a value 1..9 written to dword_141856714 by the timelines when the section 6 flags ask; the main... |
+| [g_EffectSection6](g_EffectSection6.md) | `0x1411A3828` | `battle effects` | pointer: section 6 of the loaded effect file: byte +0 flags (0x20: the per-target timeline sets dword_141856714 from section 5; 0x40: the main timeline does, from section 5 + 300), byte +4, and the sound slots at +8... |
+| [g_EffectSection8](g_EffectSection8.md) | `0x1411A3808` | `battle effects` | pointer: section 8 of the loaded effect file (0 when absent): its word +10, shifted left by 16, is the sound cue base dword_14114B124 |
 | [g_EffectSequenceActiveHead](g_EffectSequenceActiveHead.md) | `0x1437A62A0` | `battle effects` | word: the first entry of the active list; EffectSequence_AllocEntry puts a new entry here, EffectSequence_Run walks from it |
 | [g_EffectSequenceCurrent](g_EffectSequenceCurrent.md) | `0x14186D768` | `battle effects` | pointer: the entry whose handler EffectSequence_Run is calling; every sequence kind handler reads its entry here |
 | [g_EffectSequenceEntries](g_EffectSequenceEntries.md) | `0x1437A5C40` | `battle effects` | the effect sequence entries, 96 bytes each (struct EffectSequenceEntry), linked by byte +0 (next) and byte +1 (previous); index 0 ends both lists (EffectSequence_AllocEntry, EffectSequence_Run) |
 | [g_EffectSequenceFreeHead](g_EffectSequenceFreeHead.md) | `0x1437A62A4` | `battle effects` | word: the first entry of the free list; EffectSequence_AllocEntry takes it, EffectSequence_Run appends a retired entry at the list's end |
 | [g_EffectSequenceWalkIndex](g_EffectSequenceWalkIndex.md) | `0x1437A62A8` | `battle effects` | dword: the index of the entry EffectSequence_Run is running; after a handler returns 0 it is read again to pick the entry to retire, then set to the next index |
+| [g_EffectTimelineTracks](g_EffectTimelineTracks.md) | `0x1411A3818` | `battle effects` | pointer: section 7 + 8 of the loaded effect file (set by Effect_RunStateMachine with g_EffectCameraBlock = section 7); +2 is the main timeline's length (section +10), the emitter tracks run from +4 (section +12)... |
 | [g_EquipCandidates](g_EquipCandidates.md) | `0x141876C64` | `uint16[5]` | The five candidate equipment words of the equip screen's preview; filled by the picker or zeroed, then read by the caller after the call. |
 | [g_EquipOrderGroup](g_EquipOrderGroup.md) | `0x140D407BA` | `uint8` | The equip screen's order-group byte; cleared when the player picks a row, so the list order follows the chosen row. |
 | [g_EquipScreenInitFlag](g_EquipScreenInitFlag.md) | `0x14184A643` | `uint8` | One-shot setup byte of the equip screen's row-selection path. |

@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 598, Structures: 78, Globals: 62, Registries: 12, File formats: 1, Flows: 11, Observed behaviours: 106, Tables: 92.
+Functions: 611, Structures: 78, Globals: 62, Registries: 12, File formats: 3, Flows: 11, Observed behaviours: 106, Tables: 92.
 
-## Functions (598)
+## Functions (611)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -225,6 +225,10 @@ Functions: 598, Structures: 78, Globals: 62, Registries: 12, File formats: 1, Fl
 | [Effect_SelectForAbility](../functions/Effect_SelectForAbility.md) | `0x140319B50` | Picks the effect number for an effect word and starts the effect. |
 | [Effect_TintByNxdScale](../functions/Effect_TintByNxdScale.md) | `0x1403845C0` | Updates one effect node: copies its position and angle into the node record and sets its colour, scaled by the effect number's table row. |
 | [EffectAnchor_GetPoint](../functions/EffectAnchor_GetPoint.md) | `0x140384240` | Gives an effect's caster (index -1) or target (index 0..) position: a unit's scene position or a tile's centre. |
+| [EffectCamera_FindTargetTimelineKey](../functions/EffectCamera_FindTargetTimelineKey.md) | `0x1403838F4` | Finds the next camera key of the per-target timeline that sets a camera channel: in the lead-in keys, in the main timeline's keys repeated per target, or in the closing keys. |
+| [EffectCamera_FindTimelineKey](../functions/EffectCamera_FindTimelineKey.md) | `0x14038387C` | Finds the next camera key of the main timeline after a frame that sets a camera channel. |
+| [EffectCamera_SetAnglesTarget](../functions/EffectCamera_SetAnglesTarget.md) | `0x140381C08` | Sets the effect camera's target angles from a camera key, by the mode in bits 5..8 of the key's mask. |
+| [EffectCamera_SetFocusTarget](../functions/EffectCamera_SetFocusTarget.md) | `0x140381F50` | Sets the effect camera's target focus point from a camera key, by the mode in bits 5..8 of the key's mask. |
 | [EffectCamera_SetVector](../functions/EffectCamera_SetVector.md) | `0x1403823F0` | Selects the effect view's target vector by a mode in bits 5..8 of the first argument and stores it, with a value and the upper mode bits, in the effect view globals. |
 | [EffectCb_ClearFlagAndWait](../functions/EffectCb_ClearFlagAndWait.md) | `0x14035E2D4` | Effect callback (entry 143 of the effect callback table): on start it clears `byte_140D4003F`; while running it advances the word `word_142FEC530` from 1 to 2. |
 | [EffectCb_EventPointEmitters](../functions/EffectCb_EventPointEmitters.md) | `0x14035DDAC` | Reads a 512-byte table of 3D positions that scripted event commands write into, and every step spawns child effect emitters at positions picked from it according to each emitter record's type number (types 1-12 one... |
@@ -241,7 +245,7 @@ Functions: 598, Structures: 78, Globals: 62, Registries: 12, File formats: 1, Fl
 | [EffectCb_SixRequests](../functions/EffectCb_SixRequests.md) | `0x14035E214` | Effect callback (entry 139 of the effect callback table): on its first call it issues six requests through `EventWork_RunCommand` and moves its state byte to running; on a finish request it resets the state. |
 | [EffectCb_SpiralAtUnit](../functions/EffectCb_SpiralAtUnit.md) | `0x14035E5E8` | Draws the four-fold symmetric spiral of 80 scrolling quads like EffectCb_SpiralOverlay, but centred on the screen position of an anchored scene object (a unit) and accelerating outward. |
 | [EffectCb_SpiralOverlay](../functions/EffectCb_SpiralOverlay.md) | `0x14034CC14` | Draws a screen-space four-fold symmetric spiral or tunnel of 80 scrolling textured quads (20 rings, each copied four times at 90 degree steps) with animated radius, twist, scroll and colour. |
-| [EffectCb_StartTimer](../functions/EffectCb_StartTimer.md) | `0x14035E33C` | Effect callback (entry 148 of the effect callback table): on start it sets one global from the script record and the block at `qword_1411A3818`, zeroes a second and stores 150 in a third. |
+| [EffectCb_StartTimer](../functions/EffectCb_StartTimer.md) | `0x14035E33C` | Effect callback (entry 148 of the effect callback table): on start it sets one global from the script record and the block at `g_EffectTimelineTracks`, zeroes a second and stores 150 in a third. |
 | [EffectCb_SweptSurfaceMesh](../functions/EffectCb_SweptSurfaceMesh.md) | `0x14034DE90` | Draws a spinning, accelerating curved 3D surface (dome, funnel or bowl) built from a quarter turn of 9 points per ring that is repeated four times, with scrolling texture and eased colour. |
 | [EffectCb_SweptSurfaceMeshHalf](../functions/EffectCb_SweptSurfaceMeshHalf.md) | `0x14035C330` | Draws the same spinning curved surface as EffectCb_SweptSurfaceMesh but with 32 quads per buffer. |
 | [EffectCb_TubeMesh8x8](../functions/EffectCb_TubeMesh8x8.md) | `0x14034B9F0` | Draws a spinning tube-like 3D mesh of 8 rings by 8 quads whose radius, height and colour change over time, positioned at a tile or an anchor point. |
@@ -316,6 +320,15 @@ Functions: 598, Structures: 78, Globals: 62, Registries: 12, File formats: 1, Fl
 | [EffectScript_Run](../functions/EffectScript_Run.md) | `0x14031D658` | Runs the opcodes of one effect script until it yields or ends. |
 | [EffectScript_RunColourTracks](../functions/EffectScript_RunColourTracks.md) | `0x14031BE2C` | Runs the colour-fade tracks of the effect timeline: palette fades on the screen, the caster and the targets. |
 | [EffectScript_RunEmitterTracks](../functions/EffectScript_RunEmitterTracks.md) | `0x14031BC8C` | Runs the five emitter tracks of the effect timeline: each track is a list of phases, and the emitter of the running phase is asked to spawn particles. |
+| [EffectScript_RunTargetCameraKeys](../functions/EffectScript_RunTargetCameraKeys.md) | `0x140383BFC` | Moves the camera toward the per-target timeline's next keys for its three channels. |
+| [EffectScript_RunTargetCasterFade](../functions/EffectScript_RunTargetCasterFade.md) | `0x14031CC38` | Runs the per-target timeline's colour track 1 (the caster) for one frame. |
+| [EffectScript_RunTargetEmitterTrack](../functions/EffectScript_RunTargetEmitterTrack.md) | `0x14031C964` | Runs one emitter track of the per-target timeline's lead-in or closing for one frame: starts its phases in turn and spawns the running phase's emitter. |
+| [EffectScript_RunTargetMapLightFade](../functions/EffectScript_RunTargetMapLightFade.md) | `0x14031CE20` | Runs the per-target timeline's colour track 3 (the map's light colours) for one frame. |
+| [EffectScript_RunTargetScreenFade](../functions/EffectScript_RunTargetScreenFade.md) | `0x14031CAF0` | Runs the per-target timeline's colour track 0 (the screen and every unit) for one frame. |
+| [EffectScript_RunTargetSoundTrack](../functions/EffectScript_RunTargetSoundTrack.md) | `0x14031CF90` | Runs one sound track of the per-target timeline's lead-in or closing for one frame. |
+| [EffectScript_RunTargetUnitsFade](../functions/EffectScript_RunTargetUnitsFade.md) | `0x14031CCF0` | Runs the per-target timeline's colour track 2 (the targets) for one frame. |
+| [EffectScript_StartTargetPhase](../functions/EffectScript_StartTargetPhase.md) | `0x14031C674` | Carries out the phase word of a lead-in or closing emitter phase as it starts, for the caster or every target. |
+| [EffectScript_StartTimelinePhase](../functions/EffectScript_StartTimelinePhase.md) | `0x14031BA38` | Carries out the phase word of an emitter phase of the main timeline as it starts: the result label, status visuals and reaction of the target or the caster, an action number for that unit, and a callback slot. |
 | [EffectScriptCtx_Alloc](../functions/EffectScriptCtx_Alloc.md) | `0x14031A994` | Takes a free effect script context (312 bytes) from the free list, starts it at an offset of a script and clears its state. |
 | [EffectScriptCtx_Free](../functions/EffectScriptCtx_Free.md) | `0x14031A840` | Ends an effect script context: frees its particles and buffers, clears it from its parent's child slots and puts it back on the free list. |
 | [EffectSequence_Add](../functions/EffectSequence_Add.md) | `0x140310B64` | Queues one effect sequence entry of an effect kind: the kind byte comes from the effect kind's row of tbl_EffectKindRecords. |
@@ -733,7 +746,7 @@ Functions: 598, Structures: 78, Globals: 62, Registries: 12, File formats: 1, Fl
 | [g_CurrentActionBlock](../globals/g_CurrentActionBlock.md) | `0x1418716A0` | `uint8[?]` | The current-action block Action_BuildCurrentAction fills for the AI and the action preview: command at +0, packed action word at +2, item id at +6, flags at +0x10 and the ability aux flags further in. |
 | [g_CurrentMapId](../globals/g_CurrentMapId.md) | `0x140784478` | `int` | 32-bit id of the map being loaded or in play, stored by the map load task before it calls Map_LoadBattleData; MapResource_Read indexes the per-map resource pointer tables with it; 0x77777777 means no map; the other... |
 | [g_DeploymentCells](../globals/g_DeploymentCells.md) | `0x1437A01F0` | `battle ui` | 25 eight-byte cell records of the loaded deployment area, rebuilt by Deployment_LoadAreaPlacement (record DeploymentCellRecord) |
-| [g_EffectCameraBlock](../globals/g_EffectCameraBlock.md) | `0x1411A3860` | `void *` | Pointer to the effect section whose two 21-entry tables of 6-byte word triples (at +5392.. / +5518.. and +5856.. / +5982..) are zeroed and shifted by a RefinedVFXCameraControl row when an effect row is loaded. |
+| [g_EffectCameraBlock](../globals/g_EffectCameraBlock.md) | `0x1411A3860` | `void *` | Pointer to section 7 of the loaded effect file, the timeline (format EffectTimeline: header words, the main timeline, the lead-in and closing tracks and the camera keys); g_EffectTimelineTracks is the same + 8. |
 | [g_FastForwardStateTable](../globals/g_FastForwardStateTable.md) | `0x142FCF730` | `uint8[256]` | Per battle state (index g_BattleState): non-zero = fast-forward allowed. |
 | [g_FloatOneAndHalf](../globals/g_FloatOneAndHalf.md) | `0x140722E0C` | `float` | The read-only float 1.5 the code multiplies by: among its 13 code references, Battle_AwardUnitJp's equipment JP Boost (mulss at 0x1402835F3). |
 | [g_FormulaBlock](../globals/g_FormulaBlock.md) | `0x1407B0770` | `uint8[16]` | The block the action resolver and the formula handlers share, 0x48 bytes from 0x1407B0770: the request's action type, the ability being worked out (the word at +8, address 0x1407B0778), the weapon or item word, the... |
@@ -774,11 +787,13 @@ Functions: 598, Structures: 78, Globals: 62, Registries: 12, File formats: 1, Fl
 | [ElementBits](../registries/ElementBits.md) | The bit of each of the eight elements in an element mask (one byte). |
 | [SceneUnitDrawFlagBits](../registries/SceneUnitDrawFlagBits.md) | The bits of the scene unit's draw flag word (SceneUnitSlot +0x18). |
 
-## File formats (1)
+## File formats (3)
 
 | Name | Extension | Summary |
 |---|---|---|
+| [EffectFile](../formats/EffectFile.md) |  | One battle effect: a header of 10 dword offsets, nine sections the effect code reads, and the texture section last (two palette banks and a 4-bit picture). |
 | [EffectSoundTracks](../formats/EffectSoundTracks.md) |  | An effect file names its sounds in three places: three sound tracks in section 7 say when, a slot list in section 6 says which value, and section 8 gives the cue base. |
+| [EffectTimeline](../formats/EffectTimeline.md) |  | Section 7 of a battle effect file: 6,280 bytes in every game effect, read through g_EffectCameraBlock (and g_EffectTimelineTracks = + 8). |
 
 ## Flows (11)
 

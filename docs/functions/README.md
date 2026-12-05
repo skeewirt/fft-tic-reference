@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2977 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2990 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -481,6 +481,10 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Effect_SelectForAbility](Effect_SelectForAbility.md) | `0x140319B50` | [Battle](../areas/battle.md) | Picks the effect number for an effect word and starts the effect. |
 | [Effect_TintByNxdScale](Effect_TintByNxdScale.md) | `0x1403845C0` | [Battle](../areas/battle.md) | Updates one effect node: copies its position and angle into the node record and sets its colour, scaled by the effect number's table row. |
 | [EffectAnchor_GetPoint](EffectAnchor_GetPoint.md) | `0x140384240` | [Battle](../areas/battle.md) | Gives an effect's caster (index -1) or target (index 0..) position: a unit's scene position or a tile's centre. |
+| [EffectCamera_FindTargetTimelineKey](EffectCamera_FindTargetTimelineKey.md) | `0x1403838F4` | [Battle](../areas/battle.md) | Finds the next camera key of the per-target timeline that sets a camera channel: in the lead-in keys, in the main timeline's keys repeated per target, or in the closing keys. |
+| [EffectCamera_FindTimelineKey](EffectCamera_FindTimelineKey.md) | `0x14038387C` | [Battle](../areas/battle.md) | Finds the next camera key of the main timeline after a frame that sets a camera channel. |
+| [EffectCamera_SetAnglesTarget](EffectCamera_SetAnglesTarget.md) | `0x140381C08` | [Battle](../areas/battle.md) | Sets the effect camera's target angles from a camera key, by the mode in bits 5..8 of the key's mask. |
+| [EffectCamera_SetFocusTarget](EffectCamera_SetFocusTarget.md) | `0x140381F50` | [Battle](../areas/battle.md) | Sets the effect camera's target focus point from a camera key, by the mode in bits 5..8 of the key's mask. |
 | [EffectCamera_SetVector](EffectCamera_SetVector.md) | `0x1403823F0` | [Battle](../areas/battle.md) | Selects the effect view's target vector by a mode in bits 5..8 of the first argument and stores it, with a value and the upper mode bits, in the effect view globals. |
 | [EffectCb_ClearFlagAndWait](EffectCb_ClearFlagAndWait.md) | `0x14035E2D4` | [Battle](../areas/battle.md) | Effect callback (entry 143 of the effect callback table): on start it clears `byte_140D4003F`; while running it advances the word `word_142FEC530` from 1 to 2. |
 | [EffectCb_EventPointEmitters](EffectCb_EventPointEmitters.md) | `0x14035DDAC` | [Battle](../areas/battle.md) | Reads a 512-byte table of 3D positions that scripted event commands write into, and every step spawns child effect emitters at positions picked from it according to each emitter record's type number (types 1-12 one... |
@@ -497,7 +501,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EffectCb_SixRequests](EffectCb_SixRequests.md) | `0x14035E214` | [Battle](../areas/battle.md) | Effect callback (entry 139 of the effect callback table): on its first call it issues six requests through `EventWork_RunCommand` and moves its state byte to running; on a finish request it resets the state. |
 | [EffectCb_SpiralAtUnit](EffectCb_SpiralAtUnit.md) | `0x14035E5E8` | [Battle](../areas/battle.md) | Draws the four-fold symmetric spiral of 80 scrolling quads like EffectCb_SpiralOverlay, but centred on the screen position of an anchored scene object (a unit) and accelerating outward. |
 | [EffectCb_SpiralOverlay](EffectCb_SpiralOverlay.md) | `0x14034CC14` | [Battle](../areas/battle.md) | Draws a screen-space four-fold symmetric spiral or tunnel of 80 scrolling textured quads (20 rings, each copied four times at 90 degree steps) with animated radius, twist, scroll and colour. |
-| [EffectCb_StartTimer](EffectCb_StartTimer.md) | `0x14035E33C` | [Battle](../areas/battle.md) | Effect callback (entry 148 of the effect callback table): on start it sets one global from the script record and the block at `qword_1411A3818`, zeroes a second and stores 150 in a third. |
+| [EffectCb_StartTimer](EffectCb_StartTimer.md) | `0x14035E33C` | [Battle](../areas/battle.md) | Effect callback (entry 148 of the effect callback table): on start it sets one global from the script record and the block at `g_EffectTimelineTracks`, zeroes a second and stores 150 in a third. |
 | [EffectCb_SweptSurfaceMesh](EffectCb_SweptSurfaceMesh.md) | `0x14034DE90` | [Battle](../areas/battle.md) | Draws a spinning, accelerating curved 3D surface (dome, funnel or bowl) built from a quarter turn of 9 points per ring that is repeated four times, with scrolling texture and eased colour. |
 | [EffectCb_SweptSurfaceMeshHalf](EffectCb_SweptSurfaceMeshHalf.md) | `0x14035C330` | [Battle](../areas/battle.md) | Draws the same spinning curved surface as EffectCb_SweptSurfaceMesh but with 32 quads per buffer. |
 | [EffectCb_TubeMesh8x8](EffectCb_TubeMesh8x8.md) | `0x14034B9F0` | [Battle](../areas/battle.md) | Draws a spinning tube-like 3D mesh of 8 rings by 8 quads whose radius, height and colour change over time, positioned at a tile or an anchor point. |
@@ -575,6 +579,15 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EffectScript_Run](EffectScript_Run.md) | `0x14031D658` | [Battle](../areas/battle.md) | Runs the opcodes of one effect script until it yields or ends. |
 | [EffectScript_RunColourTracks](EffectScript_RunColourTracks.md) | `0x14031BE2C` | [Battle](../areas/battle.md) | Runs the colour-fade tracks of the effect timeline: palette fades on the screen, the caster and the targets. |
 | [EffectScript_RunEmitterTracks](EffectScript_RunEmitterTracks.md) | `0x14031BC8C` | [Battle](../areas/battle.md) | Runs the five emitter tracks of the effect timeline: each track is a list of phases, and the emitter of the running phase is asked to spawn particles. |
+| [EffectScript_RunTargetCameraKeys](EffectScript_RunTargetCameraKeys.md) | `0x140383BFC` | [Battle](../areas/battle.md) | Moves the camera toward the per-target timeline's next keys for its three channels. |
+| [EffectScript_RunTargetCasterFade](EffectScript_RunTargetCasterFade.md) | `0x14031CC38` | [Battle](../areas/battle.md) | Runs the per-target timeline's colour track 1 (the caster) for one frame. |
+| [EffectScript_RunTargetEmitterTrack](EffectScript_RunTargetEmitterTrack.md) | `0x14031C964` | [Battle](../areas/battle.md) | Runs one emitter track of the per-target timeline's lead-in or closing for one frame: starts its phases in turn and spawns the running phase's emitter. |
+| [EffectScript_RunTargetMapLightFade](EffectScript_RunTargetMapLightFade.md) | `0x14031CE20` | [Battle](../areas/battle.md) | Runs the per-target timeline's colour track 3 (the map's light colours) for one frame. |
+| [EffectScript_RunTargetScreenFade](EffectScript_RunTargetScreenFade.md) | `0x14031CAF0` | [Battle](../areas/battle.md) | Runs the per-target timeline's colour track 0 (the screen and every unit) for one frame. |
+| [EffectScript_RunTargetSoundTrack](EffectScript_RunTargetSoundTrack.md) | `0x14031CF90` | [Battle](../areas/battle.md) | Runs one sound track of the per-target timeline's lead-in or closing for one frame. |
+| [EffectScript_RunTargetUnitsFade](EffectScript_RunTargetUnitsFade.md) | `0x14031CCF0` | [Battle](../areas/battle.md) | Runs the per-target timeline's colour track 2 (the targets) for one frame. |
+| [EffectScript_StartTargetPhase](EffectScript_StartTargetPhase.md) | `0x14031C674` | [Battle](../areas/battle.md) | Carries out the phase word of a lead-in or closing emitter phase as it starts, for the caster or every target. |
+| [EffectScript_StartTimelinePhase](EffectScript_StartTimelinePhase.md) | `0x14031BA38` | [Battle](../areas/battle.md) | Carries out the phase word of an emitter phase of the main timeline as it starts: the result label, status visuals and reaction of the target or the caster, an action number for that unit, and a callback slot. |
 | [EffectScriptCtx_Alloc](EffectScriptCtx_Alloc.md) | `0x14031A994` | [Battle](../areas/battle.md) | Takes a free effect script context (312 bytes) from the free list, starts it at an offset of a script and clears its state. |
 | [EffectScriptCtx_Free](EffectScriptCtx_Free.md) | `0x14031A840` | [Battle](../areas/battle.md) | Ends an effect script context: frees its particles and buffers, clears it from its parent's child slots and puts it back on the free list. |
 | [EffectSequence_Add](EffectSequence_Add.md) | `0x140310B64` | [Battle](../areas/battle.md) | Queues one effect sequence entry of an effect kind: the kind byte comes from the effect kind's row of tbl_EffectKindRecords. |

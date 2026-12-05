@@ -15,8 +15,12 @@ Effect script opcode 0x1D: jumps once the frame counter has reached the effect's
 ## Behavior
 
 - V: handler of the effect script table (tbl_EffectScriptHandlers, 120 slots, index = the low 9 bits of the instruction word), called by EffectScript_Run with the 312-byte script context (+6 instruction offset, +8 script base); a result of 1 goes on with the next instruction, 0 yields for the frame.
-- V: while the frame counter (ctx +44) is below the length word (qword_1411A3818 +2) it goes on; otherwise the offset becomes the word at +2.
+- V: while the frame counter (ctx +44) is below the length word (g_EffectTimelineTracks +2) it goes on; otherwise the offset becomes the word at +2.
 - V: instruction length 4 bytes.
+
+## Referenced by
+
+- Reads file formats: [EffectTimeline](../formats/EffectTimeline.md)
 
 ## Notes
 

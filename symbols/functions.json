@@ -7973,6 +7973,74 @@
       },
       "doc": "docs/functions/EffectAnchor_GetPoint.md"
     },
+    "EffectCamera_FindTargetTimelineKey": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:1cbeda8d982b578aa50a097a8151692772265f2beab4b4198f336b578790ff56",
+            "size": 775
+          },
+          "rva": "0x3838f4",
+          "size": 775
+        }
+      },
+      "doc": "docs/functions/EffectCamera_FindTargetTimelineKey.md"
+    },
+    "EffectCamera_FindTimelineKey": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 33,
+            "mnemonics": "sha256:a937f71e8077df010a672d9a153932634fcbced56f23ab58ee648af13e1a71d7",
+            "size": 120
+          },
+          "rva": "0x38387c",
+          "size": 120
+        }
+      },
+      "doc": "docs/functions/EffectCamera_FindTimelineKey.md"
+    },
+    "EffectCamera_SetAnglesTarget": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:8a7b01042d53cb710099d8452d53c00e038aa19c68d7ed966b3df5ed2eb2596d",
+            "insn_count": 48,
+            "mnemonics": "sha256:15799a422f22e0dd165503fe51ee0976139e34d5a83353550e265a51ff14e118",
+            "size": 840
+          },
+          "rva": "0x381c08",
+          "size": 840
+        }
+      },
+      "doc": "docs/functions/EffectCamera_SetAnglesTarget.md"
+    },
+    "EffectCamera_SetFocusTarget": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:b3c85dbf0fc1f52d8f925da9fe157049170ba1a8f49e8925c590634744238253",
+            "insn_count": 48,
+            "mnemonics": "sha256:44674b522930c94be7ec539ab4ad9349b46d20f12a9d4e15bf48034e69fce152",
+            "size": 1182
+          },
+          "rva": "0x381f50",
+          "size": 1182
+        }
+      },
+      "doc": "docs/functions/EffectCamera_SetFocusTarget.md"
+    },
     "EffectCamera_SetVector": {
       "area": "battle",
       "builds": {
@@ -9604,6 +9672,159 @@
         }
       },
       "doc": "docs/functions/EffectScript_RunEmitterTracks.md"
+    },
+    "EffectScript_RunTargetCameraKeys": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:764ad4af161c19d52a1e25ce0993fafa2f596b929c02986660925b1e078a4d02",
+            "insn_count": 48,
+            "mnemonics": "sha256:45b29d33d44cecaaff0c2b002ee3d4e048cf5eb93185e3e3cc0857aa79bd8035",
+            "size": 793
+          },
+          "rva": "0x383bfc",
+          "size": 793
+        }
+      },
+      "doc": "docs/functions/EffectScript_RunTargetCameraKeys.md"
+    },
+    "EffectScript_RunTargetCasterFade": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:6828ac2a97a738150a7b1c151de488999d6eb8800b866c5e7adbf2e8f718f5e4",
+            "insn_count": 48,
+            "mnemonics": "sha256:cd9ed9ef1ebf67ac82fcccd0657f99c2c586901c424ae79bb61ff4f87a6d3015",
+            "size": 184
+          },
+          "rva": "0x31cc38",
+          "size": 184
+        }
+      },
+      "doc": "docs/functions/EffectScript_RunTargetCasterFade.md"
+    },
+    "EffectScript_RunTargetEmitterTrack": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:f106bcc132d6297c2f8a9e1b65353c52e25d5ed3401defc9798e73474a04efad",
+            "insn_count": 48,
+            "mnemonics": "sha256:fea637d302abd3d0448a1d990f14961e2eb930fbd0f06a722d8f58d52bc8498e",
+            "size": 393
+          },
+          "rva": "0x31c964",
+          "size": 393
+        }
+      },
+      "doc": "docs/functions/EffectScript_RunTargetEmitterTrack.md"
+    },
+    "EffectScript_RunTargetMapLightFade": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:ae77cead39987a734b78826369adb8edb2a6fe39626839a7c2f9d95ca39a7cf8",
+            "insn_count": 48,
+            "mnemonics": "sha256:e0c42953493d18599bae15118c448d8d8e8d9854abce9b0cc8159e26760abf03",
+            "size": 365
+          },
+          "rva": "0x31ce20",
+          "size": 365
+        }
+      },
+      "doc": "docs/functions/EffectScript_RunTargetMapLightFade.md"
+    },
+    "EffectScript_RunTargetScreenFade": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:4c1d635639e467865bf789a9432e1ea7780559df5812ba9d5dcb5942df29af1e",
+            "insn_count": 48,
+            "mnemonics": "sha256:412f070cb28c6102c783268b12b231bb43bc5819d5f3b9184d93c0c9c097c47c",
+            "size": 328
+          },
+          "rva": "0x31caf0",
+          "size": 328
+        }
+      },
+      "doc": "docs/functions/EffectScript_RunTargetScreenFade.md"
+    },
+    "EffectScript_RunTargetSoundTrack": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:4f3a56cef3f5edb047e04f8a5dd187adcf980d93d0ec407374311e57bff4f503",
+            "insn_count": 35,
+            "mnemonics": "sha256:ff5d3804cb696e0eb406641b27659371ef132ace2c45024902dd52774ca4a1ff",
+            "size": 125
+          },
+          "rva": "0x31cf90",
+          "size": 125
+        }
+      },
+      "doc": "docs/functions/EffectScript_RunTargetSoundTrack.md"
+    },
+    "EffectScript_RunTargetUnitsFade": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:6828ac2a97a738150a7b1c151de488999d6eb8800b866c5e7adbf2e8f718f5e4",
+            "insn_count": 48,
+            "mnemonics": "sha256:bd9f60e53d5bca5edbfc5da664476ccaddafa0353cbd47214865176a93c9406e",
+            "size": 301
+          },
+          "rva": "0x31ccf0",
+          "size": 301
+        }
+      },
+      "doc": "docs/functions/EffectScript_RunTargetUnitsFade.md"
+    },
+    "EffectScript_StartTargetPhase": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 8,
+            "calls": "sha256:df50c13ca0ea773803dc01c47c1178c9b306beecdab3070329d1b1f66ea7b01b",
+            "insn_count": 48,
+            "mnemonics": "sha256:5cf8ca5557167b013f67398cf45582224ab1b280cdc5373ba625d991be95785d",
+            "size": 749
+          },
+          "rva": "0x31c674",
+          "size": 749
+        }
+      },
+      "doc": "docs/functions/EffectScript_StartTargetPhase.md"
+    },
+    "EffectScript_StartTimelinePhase": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 8,
+            "calls": "sha256:df50c13ca0ea773803dc01c47c1178c9b306beecdab3070329d1b1f66ea7b01b",
+            "insn_count": 48,
+            "mnemonics": "sha256:df6ddbc7faed4f1bace0debb7703f32bc6fe91329d8a6d5cb1c3217c2a68e77c",
+            "size": 420
+          },
+          "rva": "0x31ba38",
+          "size": 420
+        }
+      },
+      "doc": "docs/functions/EffectScript_StartTimelinePhase.md"
     },
     "EffectSequence_Add": {
       "area": "battle",

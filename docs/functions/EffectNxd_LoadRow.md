@@ -32,6 +32,7 @@ Reads the Enhanced parameter row of the current effect from the RefinedVFXTextur
 ## Referenced by
 
 - Observed behaviours: [BattleEffectsAreOneFilePerNumber](../behaviors/BattleEffectsAreOneFilePerNumber.md), [GraphicsScaleGlobalsOfTheEffectRenderer](../behaviors/GraphicsScaleGlobalsOfTheEffectRenderer.md)
+- Reads file formats: [EffectTimeline](../formats/EffectTimeline.md)
 - Reads tables: [NxdDataRefinedVFXCameraControl](../tables/NxdDataRefinedVFXCameraControl.md), [NxdDataRefinedVFXTexture](../tables/NxdDataRefinedVFXTexture.md)
 
 ## Notes

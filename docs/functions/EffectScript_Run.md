@@ -21,6 +21,7 @@ Runs the opcodes of one effect script until it yields or ends.
 
 ## Referenced by
 
+- Reads file formats: [EffectFile](../formats/EffectFile.md)
 - Resolves registries: [EffectScriptOpcodes](../registries/EffectScriptOpcodes.md)
 
 ## Notes

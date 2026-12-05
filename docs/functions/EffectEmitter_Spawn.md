@@ -3,7 +3,7 @@
 - **Address:** `0x1403847D8`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int64 EffectEmitter_Spawn(int16 ctx, int t, int emitter, EffectParticle *parent)`
-- **Callers:** EffectScript_RunEmitterTracks, EffectScript_OpUpdateParticles (child emitters), sub_14031B964, sub_14031C964 and the sub_14034xxx special renderers
+- **Callers:** EffectScript_RunEmitterTracks, EffectScript_OpUpdateParticles (child emitters), sub_14031B964, EffectScript_RunTargetEmitterTrack and the sub_14034xxx special renderers
 - **Callees:** EffectAnchor_GetPoint, SceneObject_FindBySlot, Math_BuildRotationMatrix, Math_RotateTranslateVector, sub_140274B34, sub_140387AD4, BattleMap_GetTileRecord
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -29,7 +29,7 @@ Spawns the particles of one effect emitter at time t: count, position, velocity,
 
 ## Referenced by
 
-- Called by: [EffectCb_EventPointEmitters](EffectCb_EventPointEmitters.md), [EffectCb_EventPointEmitters3](EffectCb_EventPointEmitters3.md), [EffectCb_ParticleEmitterSpawner](EffectCb_ParticleEmitterSpawner.md), [EffectCb_RibbonBurst4x16](EffectCb_RibbonBurst4x16.md), [EffectCb_RibbonBurst8x8](EffectCb_RibbonBurst8x8.md), [EffectCb_RibbonBurstWithHeads](EffectCb_RibbonBurstWithHeads.md), [EffectScript_OpSpawnEmitter](EffectScript_OpSpawnEmitter.md), [EffectScript_OpUpdateParticles](EffectScript_OpUpdateParticles.md), [EffectScript_RunEmitterTracks](EffectScript_RunEmitterTracks.md)
+- Called by: [EffectCb_EventPointEmitters](EffectCb_EventPointEmitters.md), [EffectCb_EventPointEmitters3](EffectCb_EventPointEmitters3.md), [EffectCb_ParticleEmitterSpawner](EffectCb_ParticleEmitterSpawner.md), [EffectCb_RibbonBurst4x16](EffectCb_RibbonBurst4x16.md), [EffectCb_RibbonBurst8x8](EffectCb_RibbonBurst8x8.md), [EffectCb_RibbonBurstWithHeads](EffectCb_RibbonBurstWithHeads.md), [EffectScript_OpSpawnEmitter](EffectScript_OpSpawnEmitter.md), [EffectScript_OpUpdateParticles](EffectScript_OpUpdateParticles.md), [EffectScript_RunEmitterTracks](EffectScript_RunEmitterTracks.md), [EffectScript_RunTargetEmitterTrack](EffectScript_RunTargetEmitterTrack.md)
 
 ## Notes
 

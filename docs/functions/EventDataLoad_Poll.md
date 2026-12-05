@@ -18,7 +18,7 @@ A state machine that starts a table-selected game data read for the current trac
 - V: the state is the byte byte_140D40927. States 0 to 3 are handled below; any other value leaves the result false.
 - V: state 0: sets word_143D1A1B0 (a delay counter) to 60 when byte_140D405AA is non-zero, otherwise to 0. Calls `sub_1402742CC` with the track index, which returns two dwords from the per-language table (dword_1406739C0 and dword_1406739C4 when the language flag at g_LanguageInfo + 8 is non-zero, otherwise dword_1406749C0 and dword_1406749C4) into a first value and a second value. If the second value is 0, it sets word_141D330BC to 1 and reads again. When the second value is then non-zero it calls GameData_ReadSectors(first value, 0, second value, &unk_1418A2E00). It then sets the state to 1 and returns busy.
 - V: state 1: returns busy while the high dword of qword_141856AB0 is non-zero. When it is zero, it sets the state to 2 and returns busy.
-- V: state 2: when word_143D1A1B0 is 0, and byte_140D405AA is non-zero, it writes 3 to the dword at unk_1437A5C48 + 96 times byte_140D405AA. It then sets qword_1411A3828 to v + the dword at v + 24, where v is qword_143740220 indexed by the track index, and sets the state to 3. In either case the result is busy.
+- V: state 2: when word_143D1A1B0 is 0, and byte_140D405AA is non-zero, it writes 3 to the dword at unk_1437A5C48 + 96 times byte_140D405AA. It then sets g_EffectSection6 to v + the dword at v + 24, where v is qword_143740220 indexed by the track index, and sets the state to 3. In either case the result is busy.
 - V: state 3: returns busy while the dword at unk_1437A5C48 + 96 times byte_140D405AA is non-zero. It does not change the state.
 - V: after the state work, when the function has not returned early, it decrements word_143D1A1B0 by 1 if that value is positive.
 - V: the function does not wait by itself. Each call is one poll; the caller repeats it once per frame.
@@ -32,6 +32,7 @@ A state machine that starts a table-selected game data read for the current trac
 ## Referenced by
 
 - Called by event opcodes: [0x8A](../opcodes/README.md)
+- Reads file formats: [EffectFile](../formats/EffectFile.md)
 
 ## Notes
 

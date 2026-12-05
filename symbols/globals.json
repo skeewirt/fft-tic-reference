@@ -873,6 +873,15 @@
       },
       "doc": "docs/globals/g_EffectDepthScale.md"
     },
+    "g_EffectEmitters": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x11a3810"
+        }
+      },
+      "doc": "docs/globals/g_EffectEmitters.md"
+    },
     "g_EffectFileBase": {
       "area": "",
       "builds": {
@@ -908,6 +917,33 @@
         }
       },
       "doc": "docs/globals/g_EffectNumberPseudo.md"
+    },
+    "g_EffectSection5": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x11a3830"
+        }
+      },
+      "doc": "docs/globals/g_EffectSection5.md"
+    },
+    "g_EffectSection6": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x11a3828"
+        }
+      },
+      "doc": "docs/globals/g_EffectSection6.md"
+    },
+    "g_EffectSection8": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x11a3808"
+        }
+      },
+      "doc": "docs/globals/g_EffectSection8.md"
     },
     "g_EffectSequenceActiveHead": {
       "area": "",
@@ -953,6 +989,15 @@
         }
       },
       "doc": "docs/globals/g_EffectSequenceWalkIndex.md"
+    },
+    "g_EffectTimelineTracks": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x11a3818"
+        }
+      },
+      "doc": "docs/globals/g_EffectTimelineTracks.md"
     },
     "g_EquipCandidates": {
       "area": "items",
