@@ -19,7 +19,7 @@ Effect script opcode: runs one effect callback at once.
 
 ## Referenced by
 
-- Called by: [EffectScript_Run](EffectScript_Run.md)
+- Resolves registries: [EffectCallbacks](../registries/EffectCallbacks.md)
 
 ## Notes
 

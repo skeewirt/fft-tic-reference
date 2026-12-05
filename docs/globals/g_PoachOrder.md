@@ -18,8 +18,8 @@ The player-visible order of collected poach types, 97 bytes at the badge block p
 ## Referenced by
 
 - Described by tables: [PoachOrder](../tables/PoachOrder.md)
-- Read by: [sub_1400D6FB0](../functions/sub_1400D6FB0.md), [sub_1401ABE14](../functions/sub_1401ABE14.md)
-- Written by: [GameState_ResetParty](../functions/GameState_ResetParty.md), [sub_1400D6FB0](../functions/sub_1400D6FB0.md)
+- Read by: [PoachRows_ApplySavedOrder](../functions/PoachRows_ApplySavedOrder.md), [PoachStock_Add](../functions/PoachStock_Add.md)
+- Written by: [GameState_ResetParty](../functions/GameState_ResetParty.md), [PoachStock_Add](../functions/PoachStock_Add.md)
 
 ## Open questions
 

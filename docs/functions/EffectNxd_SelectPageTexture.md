@@ -15,7 +15,8 @@ Picks the texture slot for an effect sprite on a refined texture page (6, 7 or 8
 ## Behavior
 
 - V: for pages 6, 7 and 8 returns the effect's own texture slot (10291 / 10307 / 10323 plus the effect) and stores dword_142E7FEE8 / EC / F0 = 2 * effect + 1426.
-- V: stores the unknown_19 flag of the effect row (EffectNxd_HasFlag25) per page in dword_140C6ADA0 / A4 / A8; no reader of those three globals was found.
+- V: stores the effect row's own_texture_wide flag (EffectNxd_HasFlag25) per page in g_RefinedVfxPageFlags (+0 / +4 / +8 for pages 6 / 7 / 8); HdLayer_BuildTextures reads it as the row pitch (512 or 256) of the page's sheet group (15 / 16 / 17).
+- V (seen live 2026-12-05, Ifrit = effect 67): called for page 6 with effect 67, and HdLayer_BuildTextures then read the page-6 flag as 1.
 
 ## State touched
 

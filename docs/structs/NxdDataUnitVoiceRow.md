@@ -14,13 +14,13 @@ One row of the nxd.unit_voice table (data table). The key is not stored in the r
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: empty in every row. |
-| <a id="unknown08"></a>`0x8` | unknown08 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 2, 2 distinct values. |
-| <a id="unknown0c"></a>`0xC` | unknown0c | `int32` | ? | Not decoded. Observed in the stock rows: -1 to 80, 10 distinct values. |
-| <a id="unknown10"></a>`0x10` | unknown10 | `int32` | ? | Not decoded. Observed in the stock rows: 100 in every row. |
-| <a id="unknown14"></a>`0x14` | unknown14 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: empty in every row. |
-| <a id="unknown18"></a>`0x18` | unknown18 | `float32` | ? | Not decoded. Observed in the stock rows: 0 to 1.5, 7 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
+| <a id="unit_voice"></a>`0x8` | unit_voice | `int32` | V | Read in the code: The UnitVoice row whose cue is played instead when the speaker's voice pattern has alternate_lines set (VoicePattern +0x14); 0 = no replacement. Observed in the stock rows: 0 to 2, 2 distinct values. |
+| <a id="cue"></a>`0xC` | cue | `int32` | V | Read in the code: The cue number played from the speaker's unit voice bank (VoicePattern +0x10). Observed in the stock rows: -1 to 80, 10 distinct values. |
+| <a id="chance"></a>`0x10` | chance | `int32` | V | Read in the code: The chance in percent (capped at 100) that the line is spoken; ignored (100) when the request forces the line. Observed in the stock rows: 100 in every row. |
+| <a id="unknown14"></a>`0x14` | unknown14 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
+| <a id="delay"></a>`0x18` | delay | `float32` | V | Read in the code: The delay in seconds before the cue plays; ignored (0) when the request asks for no delay. Observed in the stock rows: 0 to 1.5, 7 distinct values. |
 
 ## Referenced by
 
@@ -32,4 +32,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 7 of 7 columns not decoded.
+None recorded.

@@ -20,6 +20,7 @@ Closes a battle command list: normalises its entries and stores the cursor row.
 ## State touched
 
 - Calls: [EventTask_Terminate](EventTask_Terminate.md)
+- Writes: [g_BattleMenuCursorMemory](../globals/g_BattleMenuCursorMemory.md)
 
 ## Notes
 

@@ -14,8 +14,8 @@ One row of the nxd.chara table (data table). The key is not stored in the row: i
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="chara_color_skin"></a>`0x4` | chara_color_skin | `int32` | V | Read in the code: The character's CharaColorSkin key: 1 lets the unit's sprite palette follow the selected skin (CharaColorSkin rows (1, n), each gated by its user_situation) and gives the status screen a skin switch; 0 gives no choice (palette 0). Observed in the stock rows: 0 to 1, 2 distinct values. |
 
 ## Referenced by
 
@@ -27,4 +27,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 2 of 2 columns not decoded.
+None recorded.

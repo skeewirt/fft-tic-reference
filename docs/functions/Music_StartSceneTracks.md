@@ -25,7 +25,7 @@ Starts a scene's music: resets the event slots, loads the two tracks into music 
 
 ## Referenced by
 
-- Called by: [Scene_StartMusic](Scene_StartMusic.md)
+- Called by: [Deployment_Finish](Deployment_Finish.md), [Scene_StartMusic](Scene_StartMusic.md)
 
 ## Notes
 

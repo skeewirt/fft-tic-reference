@@ -21,6 +21,10 @@ Answers whether the bonus entitlement of a SystemBonusEntitlement row is owned.
 - Calls: [NxdRegistry_Find](NxdRegistry_Find.md), [NxdTable_GetRowById](NxdTable_GetRowById.md), [NxdEntry_GetRow](NxdEntry_GetRow.md)
 - Reads: [EntitlementListNode.owned](../structs/EntitlementListNode.md#owned)
 
+## Referenced by
+
+- Called by: [SystemBonus_Refresh](SystemBonus_Refresh.md)
+
 ## Notes
 
 Name is ours.

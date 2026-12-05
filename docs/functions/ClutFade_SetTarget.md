@@ -30,7 +30,7 @@ Gives one row of a palette bank (or all 16 rows) a new colour to move to, at onc
 
 ## Referenced by
 
-- Called by: [ClutFade_UnitSlotByTerrain](ClutFade_UnitSlotByTerrain.md), [ClutManager_Update](ClutManager_Update.md)
+- Called by: [ClutFade_UnitSlotByTerrain](ClutFade_UnitSlotByTerrain.md), [ClutManager_Update](ClutManager_Update.md), [ResultLabel_AnimateScale](ResultLabel_AnimateScale.md)
 - Observed behaviours: [TwentyOneUnitsNeedSixPerSlotStoresWidened](../behaviors/TwentyOneUnitsNeedSixPerSlotStoresWidened.md), [UnitColoursAreATintThenAFade](../behaviors/UnitColoursAreATintThenAFade.md)
 
 ## Notes

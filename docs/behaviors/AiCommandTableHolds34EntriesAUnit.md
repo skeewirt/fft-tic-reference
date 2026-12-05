@@ -3,7 +3,7 @@
 - **Kind:** observed behaviour
 - **Scope:** engine (enemy AI)
 - **Area:** [Battle](../areas/battle.md)
-- **Affects:** [sub_140316B04](../functions/sub_140316B04.md), [sub_140316D24](../functions/sub_140316D24.md), [sub_1403170CC](../functions/sub_1403170CC.md)
+- **Affects:** [sub_140316B04](../functions/sub_140316B04.md), [Ai_ListUnitCommands](../functions/Ai_ListUnitCommands.md), [sub_1403170CC](../functions/sub_1403170CC.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 

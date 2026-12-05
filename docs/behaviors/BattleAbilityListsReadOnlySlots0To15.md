@@ -3,7 +3,7 @@
 - **Kind:** observed behaviour
 - **Scope:** engine (battle ability list, enemy AI)
 - **Area:** [Battle](../areas/battle.md)
-- **Affects:** [sub_14030E368](../functions/sub_14030E368.md), [sub_14030DD8C](../functions/sub_14030DD8C.md), [sub_140316D24](../functions/sub_140316D24.md), [sub_140388EB4](../functions/sub_140388EB4.md), [sub_14038BF34](../functions/sub_14038BF34.md)
+- **Affects:** [sub_14030E368](../functions/sub_14030E368.md), [sub_14030DD8C](../functions/sub_14030DD8C.md), [Ai_ListUnitCommands](../functions/Ai_ListUnitCommands.md), [sub_140388EB4](../functions/sub_140388EB4.md), [sub_14038BF34](../functions/sub_14038BF34.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 

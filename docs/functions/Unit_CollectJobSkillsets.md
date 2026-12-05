@@ -15,7 +15,7 @@ Builds the secondary-skillset choice list of a party unit: the skillset byte of 
 ## Behavior
 
 - V (decompile): reads the unit's job word at party record +36, then fills a 24-word list with JobList_BuildForPartyUnit(unit, list, 1).
-- V: for each listed job id except the unit's own job, 93, 161 and 164, writes the byte at g_JobTable + 49*id (the skillset byte, row +0) to the output; ids >= 174 (0xAE) use a null row pointer and read address 0 (a null-page read, same finding as J7).
+- V: for each listed job id except the unit's own job, 93, 161 and 164, writes the byte at g_JobTable + 49*id (the skillset byte, row +0) to the output; ids >= 174 (0xAE) use a null row pointer and read address 0 (a null-page read).
 - V: writes 0xFFFF after the last entry and returns the number written.
 - V: of the JobTable fields it reads only the skillset byte (+0).
 - V: jobs 93 (Mime), 161 (0xA1) and 164 (0xA4) are left out of the list by three compares (0x14028673F, 0x14028674A, 0x140286754); Unit_CollectJobSkillsetPairs has the same three (0x14028A81F, 0x14028A82A, 0x14028A834).

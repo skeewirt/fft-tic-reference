@@ -10,11 +10,13 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Advances the slot's classic SEQ animation by one command and, for a frame command, makes sure its atlas texture is loaded (CharaRender_LoadCheck).
+Advances the slot's animation by one step of its CharAnimSeq table and, for a frame command, makes sure its atlas texture is loaded (CharaRender_LoadCheck).
 
 ## Behavior
 
-- V: reads the next (opcode, delay, frame) from the sequence data with sub_1400CC6C0; opcode 1 = show a frame (checks the 44-byte frame cache at renderer+47152), 118 = shift the x offset by a signed byte, 144 = restart the sequence, 149.. = small x offset steps (+1/+2/-1/-2) with the flag word set to 0x800000; other opcodes are not decoded.
+- V: reads the next step (opcode, operand, delay) with CharaAnim_ReadStep (state +64 = opcode, +68 = operand); opcode -1 skips to the next step at once; opcode 1 shows the frame = the operand (state +20) with the frame cache check (44-byte entries at renderer+47152) and keeps the row's delay; 118 adds the signed operand to the word state +38; 144 restarts at step 0; 149 / 150 / 153 / 154 add +1 / +2 / -1 / -2 to the word +38; every other value (0, 148, 152, 102 ...) is a no-op step.
+- V: every step but opcode 1 replaces the delay (state +72) with the float bits 0x800000 (about 1.2e-38, no wait).
+- I: the word at state +38 is the x offset (the reader was not followed).
 
 ## State touched
 
@@ -24,11 +26,12 @@ Advances the slot's classic SEQ animation by one command and, for a frame comman
 
 - Called by: [CharaRenderer_Update](CharaRenderer_Update.md), [CharaSlot_SetParams](CharaSlot_SetParams.md)
 - Observed behaviours: [UnitMovementAnimationTables](../behaviors/UnitMovementAnimationTables.md)
+- Resolves registries: [CharAnimStepOpcodes](../registries/CharAnimStepOpcodes.md)
 
 ## Notes
 
-This renderer (the menus and the job tree) reads its steps from the per-class movement tables through CharaAnim_ReadStep, not from the classic animation file; those tables hold movement animations only (see UnitMovementAnimationTables).
+V: the steps come from the CharAnimSeq tables (nxd, one table per shape class; see CharaAnim_ReadStep), not from classic SEQ bytecode: the earlier statement that the renderer runs the classic SEQ bytecode was wrong for these movement animations. Record: CharAnimStateFields.
 
 ## Open questions
 
-Full opcode table not decoded (?).
+? opcodes other than -1, 1, 118, 144, 149, 150, 153, 154 are no-ops here; what the table rows with them mean (if anything) is open.

@@ -24,6 +24,7 @@ Picks the voice line of an ability from the Ability row's voice list by the requ
 ## Referenced by
 
 - Appears in flows: [BattleVoiceLine](../flows/BattleVoiceLine.md)
+- Called by: [BattleVoice_SpeakAbility](BattleVoice_SpeakAbility.md)
 
 ## Notes
 

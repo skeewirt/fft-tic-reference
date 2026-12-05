@@ -24,6 +24,7 @@ Applies a scene unit's status visual set / clear masks and redraws the pose.
 
 ## Referenced by
 
+- Called by: [SystemBonus_Refresh](SystemBonus_Refresh.md)
 - Observed behaviours: [StatusVisualMasks](../behaviors/StatusVisualMasks.md)
 
 ## Open questions

@@ -33,6 +33,10 @@ ends.
 
 - Calls: [SceneTask_Start](SceneTask_Start.md), [SceneTask_WaitFrame](SceneTask_WaitFrame.md), [SceneTask_Terminate](SceneTask_Terminate.md)
 
+## Referenced by
+
+- Reads tables: [BattleDisplayPrograms](../tables/BattleDisplayPrograms.md)
+
 ## Notes
 
 The tags let the event script wait for a program kind (`SceneTask_FindTag`), e.g. tag 21 for the action

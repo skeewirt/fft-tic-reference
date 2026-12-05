@@ -28,7 +28,7 @@ Scene task 10: the closing task of the alternate scene loop (`SceneLoop_RunAlt`)
 
 ## State touched
 
-- Calls: [UIState_EndTransition](UIState_EndTransition.md), [UIAgent_DetachAddon](UIAgent_DetachAddon.md)
+- Calls: [UIState_BeginTransition](UIState_BeginTransition.md), [UIState_EndTransition](UIState_EndTransition.md), [UIAgent_DetachAddon](UIAgent_DetachAddon.md)
 - Reads: [g_MovieRequestId](../globals/g_MovieRequestId.md), [g_UIStateFade](../globals/g_UIStateFade.md)
 - Writes: [g_UIStateFade](../globals/g_UIStateFade.md)
 

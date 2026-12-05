@@ -15,6 +15,7 @@ Runs the colour-fade tracks of the effect timeline: palette fades on the screen,
 ## Behavior
 
 - V: four tracks in section 7 + 8: +806 durations (x 8 frames) with +971 mode bytes and +872.. colour offsets, +1006 / +1171, +1206 / +1371, +1406 / +1670; a mode byte with bit 7 starts a fade (sub_1402F7A90, sub_1402F7C20 per target unit, sub_1402F5C20 / sub_1402F5428 for the screen).
+- V: third track (qword_1411A3818: durations at +1206, colours at +1272.., mode bytes at +1371): on a step with bit 7 set, when word_141873080[6n + 2] == 0 the slot is the signed byte renderer +148510 (RefinedVFXTexture colour_fade_slot), or word_141873080[6n + 4] when that is negative; then ClutFade_UnitSlot(mode & 0x7F, 8 x duration, slot, r, g, b).
 
 ## Referenced by
 

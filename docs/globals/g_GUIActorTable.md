@@ -13,6 +13,7 @@ Owner (addon) lookup by id; GUIOwners_PostEvent resolves every node owner id her
 ## Referenced by
 
 - Read by: [GUIOwners_PostEvent](../functions/GUIOwners_PostEvent.md)
+- Written by: [GUISystem_CreateSingletons](../functions/GUISystem_CreateSingletons.md)
 
 ## Open questions
 

@@ -21,7 +21,7 @@ Replaces a few face numbers by the face the UI shows for them; every other numbe
 ## Referenced by
 
 - Appears in flows: [PartyMenuFaceChain](../flows/PartyMenuFaceChain.md)
-- Called by: [FaceWidget_SetFace](FaceWidget_SetFace.md), [SortieScreen_SetArea0Face](SortieScreen_SetArea0Face.md), [SortieScreen_SetArea1Face](SortieScreen_SetArea1Face.md)
+- Called by: [FaceWidget_SetFace](FaceWidget_SetFace.md), [SortieConfirmWindow_Fill](SortieConfirmWindow_Fill.md), [SortieScreen_SetArea0Face](SortieScreen_SetArea0Face.md), [SortieScreen_SetArea1Face](SortieScreen_SetArea1Face.md)
 
 ## Notes
 

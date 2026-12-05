@@ -1,0 +1,35 @@
+# Deployment_Finish
+
+- **Address:** `0x1401F014C`
+- **Area:** [Battle](../areas/battle.md)
+- **Prototype:** `void Deployment_Finish(void)`
+- **Callers:** sub_140210AF0
+- **Callees:** SortieConfirm_GetRow, EventVar_Read, sub_140241EC4, sub_140272874, sub_1402F7A90, ClutFade_UnitSlot, Music_StartSceneTracks, EventSlots_ResetAll, SceneTask_WaitFrame
+
+Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
+
+## Purpose
+
+Ends the deployment state (battle state 84): restores what the deployment setup kept, fades the dimmed units back and restarts the scene music.
+
+## Behavior
+
+- V: when there is no SortieConfirm row for event variable 50 kind 3, restores what sub_1401EE9B4 saved in its 21 entries of 24 bytes at manager +2440: scene object word +14 and word +504 (the scene object's own fields, not the unit flag word) and the battle unit's slot byte +1 (scene object +328 -> unit); re-queues the looks (sub_140272874).
+- V: for each id listed in dword_1437A02D0 (count dword_1437A019C) calls EventFade_ApplyToUnitGroup with mode 4 and change 0 (at 0x1401F05E6); resets the fades (sub_1402F7A90, ClutFade_UnitSlot(4, 0, 16, ...)); restarts the scene music (Music_StartSceneTracks).
+
+## State touched
+
+- Calls: [SortieConfirm_GetRow](SortieConfirm_GetRow.md), [EventVar_Read](EventVar_Read.md), [ClutFade_UnitSlot](ClutFade_UnitSlot.md), [Music_StartSceneTracks](Music_StartSceneTracks.md), [EventSlots_ResetAll](EventSlots_ResetAll.md), [SceneTask_WaitFrame](SceneTask_WaitFrame.md)
+- Reads: [g_DeploymentDimmedUnitIds](../globals/g_DeploymentDimmedUnitIds.md), [g_DeploymentDimmedUnitCount](../globals/g_DeploymentDimmedUnitCount.md)
+
+## Referenced by
+
+- Observed behaviours: [DeploymentDimmedUnitsAreSkippedByTheCursor](../behaviors/DeploymentDimmedUnitsAreSkippedByTheCursor.md)
+
+## Notes
+
+Part read only: the notes cover the restore, the fade-back and the music restart; the other calls of the 1718-byte body (UI node states, texture and effect resets) were not read. The name is ours; the fade call is the function sheet EventFade_ApplyToUnitGroup.
+
+## Open questions
+
+? the rest of the body.

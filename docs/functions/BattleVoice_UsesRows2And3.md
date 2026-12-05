@@ -20,6 +20,10 @@ Tells whether a voice line may be swapped for rows 2 or 3.
 
 - Calls: [NxdRegistry_Find](NxdRegistry_Find.md), [NxdTable_GetRowById](NxdTable_GetRowById.md), [NxdEntry_GetRow](NxdEntry_GetRow.md)
 
+## Referenced by
+
+- Called by: [BattleVoice_SpeakAbility](BattleVoice_SpeakAbility.md)
+
 ## Notes
 
 Name is ours.

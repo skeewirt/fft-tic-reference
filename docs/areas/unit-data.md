@@ -2,9 +2,9 @@
 
 Unit save, work and party records, stat and growth computation, egg hatching and scripted battle entries.
 
-Functions: 78, Structures: 4, Globals: 6, Registries: 3, Observed behaviours: 8, Tables: 1.
+Functions: 79, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9, Tables: 1.
 
-## Functions (78)
+## Functions (79)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -45,7 +45,7 @@ Functions: 78, Structures: 4, Globals: 6, Registries: 3, Observed behaviours: 8,
 | [sub_140288590](../functions/sub_140288590.md) | `0x140288590` | Equips one item into a party slot: it validates the id, returns the old item to the inventory and writes the masked id into the slot; for a one-handed weapon it may swap the two hand words. |
 | [sub_140288788](../functions/sub_140288788.md) | `0x140288788` | Validates whether a unit can equip an id in a slot and whether the other hand's weapon conflicts with it; returns 1 for a legal pick, 0 for a legal-but-not-needed pick, and a negative value for a refusal. |
 | [sub_1402888E8](../functions/sub_1402888E8.md) | `0x1402888E8` | Sets a party unit's job, returns the old equipment to the inventory and, when asked, equips the best available set for the new job. |
-| [sub_14028916C](../functions/sub_14028916C.md) | `0x14028916C` | Writes one word into a party unit's ability slots (primary skillset, secondary skillset, reaction, support, movement) and re-derives the unit's state, used by the Status screen's ability lists and the combat sets when... |
+| [sub_14028916C](../functions/sub_14028916C.md) | `0x14028916C` | Writes one word into a party unit's ability slots (primary skillset, secondary skillset, reaction, support, movement) and re-derives the unit's state, used by the Status screen's ability lists and the combat sets... |
 | [sub_1402D5B6C](../functions/sub_1402D5B6C.md) | `0x1402D5B6C` | The Outfitter cancel/restore: for every party unit and every one of its five equipment words, it puts the override word back when the live word is flagged or when an override exists, then clears the override. |
 | [sub_1402D6464](../functions/sub_1402D6464.md) | `0x1402D6464` | Clears one party equipment slot and either refunds a pending purchase or preserves the original word in the per-unit override array. |
 | [sub_1402D64CC](../functions/sub_1402D64CC.md) | `0x1402D64CC` | Puts the override word back into a cleared slot, or clears the slot's override when the slot is not restored. |
@@ -62,11 +62,12 @@ Functions: 78, Structures: 4, Globals: 6, Registries: 3, Observed behaviours: 8,
 | [Unit_ApplyEquipment](../functions/Unit_ApplyEquipment.md) | `0x1402779EC` | Adds the armor and attribute contributions of a unit's equipped items to the unit's stats. |
 | [Unit_ApplyLevelGrowth](../functions/Unit_ApplyLevelGrowth.md) | `0x140278B24` | Raises a save record's level by a number of levels, growing the five 24-bit stat accumulators at each step from the job row's growth C values. |
 | [Unit_ApplyMoveJumpBonuses](../functions/Unit_ApplyMoveJumpBonuses.md) | `0x140277C58` | Adds the Move and Jump bonuses of the unit's movement ability bits to Move (+0x42) and Jump (+0x43) and caps them; with keepHpMp 0 it first fills HP and MP to their max. |
-| [Unit_ApplySpawnRecord](../functions/Unit_ApplySpawnRecord.md) | `0x14027612C` | Applies a 40-byte spawn entry to a unit work record before the job and stat build: copies the side and presence byte, picks the save-record path for party and guest units, and sets level, birthday, Brave and Faith wit... |
+| [Unit_ApplySpawnRecord](../functions/Unit_ApplySpawnRecord.md) | `0x14027612C` | Applies a 40-byte spawn entry to a unit work record before the job and stat build: copies the side and presence byte, picks the save-record path for party and guest units, and sets level, birthday, Brave and Faith... |
 | [Unit_BuildAbilityBits](../functions/Unit_BuildAbilityBits.md) | `0x140276DF4` | Rebuilds a battle unit's passive-ability bit map from its innate ability words and its equipped reaction, support and movement ability. |
 | [Unit_BuildFromRecord](../functions/Unit_BuildFromRecord.md) | `0x140275CA4` | Builds a unit work record from a spawn record: applies the record, sets up job state, abilities and growth, computes the stats and the starting equipment. |
 | [Unit_BuildRsmAbilityList](../functions/Unit_BuildRsmAbilityList.md) | `0x140278358` | Answers a reaction / support / movement request of a spawn record: a fixed id is returned as is, a 'random' request (>= 0x1FE) picks one of the learned RSM abilities of the unit. |
 | [Unit_ComputeStats](../functions/Unit_ComputeStats.md) | `0x140276EBC` | Turns a work record's five 24-bit stat accumulators and the job row's growth pairs into the unit's displayed HP, MP, Speed, PA and MA. Called whenever a work record is built or refreshed. |
+| [Unit_FindByCharacter](../functions/Unit_FindByCharacter.md) | `0x140272538` | Finds a unit by its character number (byte +0 of a unit record) among the battle units, then the absent ones, then the save records, and tells where it is by the return value. |
 | [Unit_GetFaceIndex](../functions/Unit_GetFaceIndex.md) | `0x1402896B8` | Maps a unit job and its variant byte to the face index the portrait and unit panel draw. |
 | [Unit_InitAbilitiesFromJob](../functions/Unit_InitAbilitiesFromJob.md) | `0x1402771C8` | Sets a unit work record's skillset and innate ability words from its job row (head read: the skillset choice and the innate copy). |
 | [Unit_InitJobJp](../functions/Unit_InitJobJp.md) | `0x1402770BC` | A new unit's starting JP in one job: the GeneralJob curve's value at the job's level plus a random part. |
@@ -77,7 +78,7 @@ Functions: 78, Structures: 4, Globals: 6, Registries: 3, Observed behaviours: 8,
 | [Unit_SetAbilityBit](../functions/Unit_SetAbilityBit.md) | `0x140276E5C` | Records one passive ability (a reaction, support or movement ability) in the battle unit's passive-ability bit map; a reaction-range id also becomes the unit's equipped reaction. |
 | [Unit_TryLearnAbility](../functions/Unit_TryLearnAbility.md) | `0x1402780B0` | Attempts to mark one ability of a job as learned in a work record, optionally charging JP and rolling the ability's learn chance. |
 | [UnitWork_ApplyJobRow](../functions/UnitWork_ApplyJobRow.md) | `0x140276C64` | Copies a unit's JobTable row into its work record: skillset, innate abilities, equipment flags, growth pairs, Move/Jump, status groups, elemental groups and the three trailing bytes. |
-| [UnitWork_ApplyStartingEquipment](../functions/UnitWork_ApplyStartingEquipment.md) | `0x140277564` | Seeds a unit work record with its starting equipment while the unit is built from a setup record: the five slot bytes of the setup record are resolved to item ids and the hand slots and the two-handed state are derive... |
+| [UnitWork_ApplyStartingEquipment](../functions/UnitWork_ApplyStartingEquipment.md) | `0x140277564` | Seeds a unit work record with its starting equipment while the unit is built from a setup record: the five slot bytes of the setup record are resolved to item ids and the hand slots and the two-handed state are... |
 | [UnitWork_BuildForSlot](../functions/UnitWork_BuildForSlot.md) | `0x140284F6C` | Builds a unit work record for a party slot from the save record, then applies the job row and the equipment so the caller can read derived stats without touching the live unit. |
 | [UnitWork_BuildFromGuestOrPartyRecord](../functions/UnitWork_BuildFromGuestOrPartyRecord.md) | `0x1402766C8` | Finds the save record a spawn entry names and builds the work record from it. |
 | [UnitWork_BuildFromSave](../functions/UnitWork_BuildFromSave.md) | `0x140275B84` | Builds the 512-byte unit work record C from a save unit record A. It first refreshes the unit's unlock mask inside the save record, then copies and completes the work record. |
@@ -87,46 +88,49 @@ Functions: 78, Structures: 4, Globals: 6, Registries: 3, Observed behaviours: 8,
 | [UnitWork_SetNameKey](../functions/UnitWork_SetNameKey.md) | `0x140277CF0` | Sets a unit's name key (work dword +508) and name string (work +332). |
 | [UnitWork_StoreToSaveSlot](../functions/UnitWork_StoreToSaveSlot.md) | `0x140274EB8` | Writes a work record back into a save record: the unit's slot (a new slot for a recruit), job, flags, equipment and the per-job arrays. |
 
-## Structures (4)
+## Structures (5)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
 | [BattleSpawnEntry](../structs/BattleSpawnEntry.md) | 40 | One 40-byte entry of a scripted battle's entry block: the description of one unit to build. |
 | [PartyUnitRecord](../structs/PartyUnitRecord.md) | 640 | A unit as the party, status and job screens read it (55 records at g_PartyUnitRecords, reached through g_PartyUnits). |
 | [UnitSaveRecord](../structs/UnitSaveRecord.md) | 600 | A unit as the save keeps it (54 records at g_UnitSaveData; copied whole into the save slot at +1304 + 600 n). |
+| [UnitSaveRecordEggFields](../structs/UnitSaveRecordEggFields.md) | 600 | The save record bytes that make a monster an egg (g_UnitSaveData, 600 bytes per record). |
 | [UnitWorkRecord](../structs/UnitWorkRecord.md) | 512 | The working copy of a unit: the 21 battle units (g_BattleUnits) and temporary copies for previews and the job screens. |
 
 ## Globals (6)
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
-| [g_BattleEntrySource](../globals/g_BattleEntrySource.md) | `0x141856930` | `unit data` | 16 bytes: dword +0 the battle key (set from scene variable 50 by BattleLoad_StepFresh, read by Battle_GetEntryBlock and Battle_BuildEntryUnits as the OverrideEntryData key), qword +8 the base of the loaded entry data ... |
-| [g_CurrentSpawnEntry](../globals/g_CurrentSpawnEntry.md) | `0x1411A3868` | `unit data` | Pointer to the spawn entry being built: set by Battle_PlaceEntryUnits and sub_1402841D0 before each Unit_BuildFromRecord; Unit_ApplySpawnRecord copies its bytes +33..+39 into unit +407..+413, and Battle_PlaceEntryUnit... |
+| [g_BattleEntrySource](../globals/g_BattleEntrySource.md) | `0x141856930` | `unit data` | 16 bytes: dword +0 the battle key (set from scene variable 50 by BattleLoad_StepFresh, read by Battle_GetEntryBlock and Battle_BuildEntryUnits as the OverrideEntryData key), qword +8 the base of the loaded entry data... |
+| [g_CurrentSpawnEntry](../globals/g_CurrentSpawnEntry.md) | `0x1411A3868` | `unit data` | Pointer to the spawn entry being built: set by Battle_PlaceEntryUnits and sub_1402841D0 before each Unit_BuildFromRecord; Unit_ApplySpawnRecord copies its bytes +33..+39 into unit +407..+413, and... |
 | [g_SelectedCharaSkin](../globals/g_SelectedCharaSkin.md) | `0x1411A7550` | `uint16` | The selected character skin: its high byte is the skin CharaColorSkin_Resolve returns. |
 | [g_UnitEquipOverride](../globals/g_UnitEquipOverride.md) | `0x14184A680` | `uint16[]` | Five override equipment words per unit, ten bytes per unit index: when the pair is non-zero the equip pickers use it in place of the unit record's own hand words. |
 | [g_UnitSaveData](../globals/g_UnitSaveData.md) | `0x1411A7D10` | `data` | 54 x 600 bytes; builder sub_140275C70 -> sub_140275B84 -> sub_140276758 |
 | [qword_141801100](../globals/qword_141801100.md) | `0x141801100` | `PartyUnitB *` | Pointer to a 640-byte scratch party record (unk_143749CA0). |
 
-## Registries (3)
+## Registries (4)
 
 | Name | Summary |
 |---|---|
 | [NewUnitStartRows](../registries/NewUnitStartRows.md) | The four start rows that Unit_RollStartingStats reads: base and random span of the five stat accumulators in whole raw units, and the seven starting equipment words; a new unit's row is its kind (gender), never its job. |
 | [UnitEventFlagBit](../registries/UnitEventFlagBit.md) | The bits of the unit flag word at battle unit +504, which the battle build stores from the entry override row: one bit per flag byte (OverrideEntryData +0x8E..+0x97 and +0x99), plus bit 11 set by the equipment build. |
 | [UnitIdentityIds](../registries/UnitIdentityIds.md) | A unit is identified by its marker (save record +0, the character template), not by its job (+2): the job changes, the marker stays. |
+| [VoicePatternLinkTags](../registries/VoicePatternLinkTags.md) | The tags of the typed reference in CharaName's link column (VoicePatternSituation_Resolve). |
 
-## Observed behaviours (8)
+## Observed behaviours (9)
 
 | Name | Scope | Summary |
 |---|---|---|
+| [EggsAreCountedDownAndLaidOncePerCalendarStep](../behaviors/EggsAreCountedDownAndLaidOncePerCalendarStep.md) | engine (Egg table, save records) | Once per calendar step every egg record counts down and hatches at 0; then a random roll may add a new egg from a monster parent. |
 | [EntryAbilityListsOfPreplacedUnits](../behaviors/EntryAbilityListsOfPreplacedUnits.md) | engine (battle unit build) | A pre-placed unit's OverrideEntryData row can name abilities its skillsets start with learned and abilities that the learning pass leaves out, and can turn off the JP cost of the learning. |
 | [EntryGrowthBonusesByPlayMode](../behaviors/EntryGrowthBonusesByPlayMode.md) | engine (battle unit build) | A pre-placed unit's OverrideEntryData row can hold four arrays indexed by the play mode that add to the unit's HP and Speed growth pairs, and one word that adds to its final Speed. |
 | [GeneratedUnitPassivesReadOnlySlots16To21](../behaviors/GeneratedUnitPassivesReadOnlySlots16To21.md) | engine (generated units) | A generated unit's 'random' reaction, support or movement request picks among slots 16..21 of the generic jobs' skillsets only, testing the third learned byte; a passive in another slot is never picked for it. |
-| [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md) | engine (battle unit record) | A battle unit's reactions, supports and movement abilities are kept as an 88-bit map (ids 422..509) in bytes +0x94..+0x9E of its record, rebuilt from the innate ability words and the three equipped words; the game's t... |
+| [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md) | engine (battle unit record) | A battle unit's reactions, supports and movement abilities are kept as an 88-bit map (ids 422..509) in bytes +0x94..+0x9E of its record, rebuilt from the innate ability words and the three equipped words; the game's... |
 | [PerJobSlotStateLayouts](../behaviors/PerJobSlotStateLayouts.md) | engine (party, battle and save unit records) | Per-job state (learned flags, level nibbles, JP, total JP) sits in several unit layouts at different offsets, indexed by the job slot that Job_IdToIndex returns. |
 | [PreplacedUnitsStartWithOneByteItems](../behaviors/PreplacedUnitsStartWithOneByteItems.md) | engine (scripted battle entries) | A pre-placed unit of a scripted battle takes its starting equipment from one-byte item ids, so no item above id 255 can be a starting item. |
 | [UnitEventFlagWord](../behaviors/UnitEventFlagWord.md) | engine (battle unit table) | A battle unit's dword +504 holds one bit per OverrideEntryData flag byte (bits 0..10) and bit 11 from the equipment build. |
-| [WarriorsGuildCandidatesAreMadeEachVisit](../behaviors/WarriorsGuildCandidatesAreMadeEachVisit.md) | engine (Warriors' Guild recruit list) | The Warriors' Guild's recruit list is 15 candidate records of 564 bytes at 0x1408E6CB0 (the first 564 bytes of a save record's layout), made by Guild_MakeCandidates each time the guild is opened and never saved; hirin... |
+| [WarriorsGuildCandidatesAreMadeEachVisit](../behaviors/WarriorsGuildCandidatesAreMadeEachVisit.md) | engine (Warriors' Guild recruit list) | The Warriors' Guild's recruit list is 15 candidate records of 564 bytes at 0x1408E6CB0 (the first 564 bytes of a save record's layout), made by Guild_MakeCandidates each time the guild is opened and never saved... |
 
 ## Tables (1)
 

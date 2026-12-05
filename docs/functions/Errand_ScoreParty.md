@@ -22,10 +22,13 @@ Scores the 1 to 3 units sent on an errand and sets the party grade (0 best, 2 wo
 - V: grade from the party total: below 59 gives 2, below 99 gives 1, otherwise 0. Per-unit scores are kept for Errand_ComputeRewards.
 - V: a unit index of 54 or more falls back to a placeholder record.
 - I: the level-score read is probably unintended; a separate rising 3 x 10 table exists in the data block but no code reads it.
+- V: index forms: category[22 c - 22 + col], type[22 t - 22 + col], col = job - 74 for 74..93, 21 for 94 and up, 22 below 74 (col 20 is never used); Brave[5 t - 5 + (B - 1) / 20] and Faith[5 t - 5 + (F - 1) / 20] (0 when the stat is 0); level score = Brave base[10 t - 10 + (L - 1) / 10]. There is no bound on c or t in the code.
+- V: overflow reads with stock records: a type 3 errand with a job below 74 reads the byte just after the type table (byte 0 of the pad after it); a type 2 errand with a level of 51..60 reads the byte after the Brave table; the level term of a type 3 errand always reads the Faith table (2564..2573 of the block at every level).
 
 ## Referenced by
 
 - Called by: [Errand_ComputeRewards](Errand_ComputeRewards.md)
+- Observed behaviours: [ErrandBlobReaders](../behaviors/ErrandBlobReaders.md)
 - Reads tables: [ErrandBlob](../tables/ErrandBlob.md), [ErrandJobFitCategory](../tables/ErrandJobFitCategory.md), [ErrandJobFitType](../tables/ErrandJobFitType.md)
 
 ## Notes

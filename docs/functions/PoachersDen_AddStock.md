@@ -27,7 +27,12 @@ range the store uses; the shop list builder calls it with a zero delta, so in th
 - V: its only direct caller is Shop_BuildItemList, which passes a delta of zero, so the shop path only reads the count.
 - I: the 0..255 clamp mirrors the one-byte count arrays used elsewhere for items, and the wrap to zero on a negative total
   makes the store behave like a saturating counter.
-- ?: the code path that actually adds stock (poaching) is not a direct call from any function in the image.
+- V: nothing in this build adds den stock: the function's address is referenced by no data and called only by
+  Shop_BuildItemList (delta 0); every other reference to the array is a whole-array copy (SaveWork_PackFromLive,
+  SaveWork_UnpackToLive, Battle_SnapshotLiveState both ways, the checkpoint save and restore) or the reset in
+  GameState_ResetParty. A poach goes to the per-poach stores instead (PoachStock_Add, g_PoachCount). So the stock stays
+  as a save or a new game left it (0), the 0..255 clamp is never reached, and the den list Shop_BuildItemList builds
+  for a shop id of 100 or more is empty.
 
 ## State touched
 
@@ -45,5 +50,4 @@ range the store uses; the shop list builder calls it with a zero delta, so in th
 
 ## Open questions
 
-- ?: which routine or script adds den stock during play, given that the only direct caller always passes zero.
-- ?: whether the add path enforces the same 261-id bound that this function enforces.
+None recorded.

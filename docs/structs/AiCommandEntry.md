@@ -16,7 +16,7 @@ One candidate action of the AI's command table: the ability word (id | unit slot
 |---|---|---|---|---|
 | <a id="word"></a>`0x0` | word | `uint16` | V | The ability id in the low bits, the unit's slot << 10 above it (sub_140316D24 writes id \| slot << 10, or slot << 10 alone for an entry with no ability, such as the Arithmeticks and Jump entries). |
 | <a id="command"></a>`0x2` | command | `uint8` | V | The command (skillset) byte the entry came from: 1 for the plain action of sub_140316B04's first entry, the unit's set for sub_140316D24's entries; 0xFF ends the row. |
-| <a id="flags"></a>`0x3` | flags | `uint8` | V | Entry flags: the last entry holds 0x84 here (the word 0x84A9 stored at +2); sub_140316D24 sets bit 0x08 for the fourth list ability of a monster set (0xB0..0xDF) and clears it for the others. The other bits were not read. |
+| <a id="flags"></a>`0x3` | flags | `uint8` | V | Entry flags, copied to g_AiCurrentAction +16 when the action is built: 0x80 usable (cleared by Ai_DropUnneededStatusAction); 0x08 skip (set by Ai_ListUnitCommands for the fourth list ability of a monster set 0xB0..0xDF, tested by Ai_SurveyTargets 0x1403202A7 and Ai_BuildUnitProfile); 0x04 full tile search and no self test (flags4 byte 2 & 0x3C; read by Ai_SearchTargetTiles); 0x02 small or single-target action, forces 0x01; 0x01 = Ai_ActionWorthOnUnit on the user itself said no effect either way (read as +16 & 1 by Ai_PlanActionTargets). The last entry holds 0x84 (the word 0x84A9 stored at +2). |
 
 ## Behavior
 

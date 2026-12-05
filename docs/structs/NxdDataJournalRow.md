@@ -14,8 +14,8 @@ One row of the nxd.journal table (English text table; the other languages share 
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: empty in every row. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
 | <a id="sort_order"></a>`0x8` | sort_order | `int32` | V | Read in the code: Order of the Chronicle Events list: the built list is sorted ascending by this value. Observed in the stock rows: 1 to 117, 117 distinct values. |
 | <a id="user_situation"></a>`0xC` | user_situation | `int32` | M | Measured over every stock row: Every value is a key of nxd.UserSituation. Observed in the stock rows: 3510 to 16000, 61 distinct values. |
 | <a id="title"></a>`0x10` | title | `string (int32 offset)` | M | Measured over every stock row: The plain word for what the column holds. Observed in the stock rows: 117 distinct values, 0 empty. |
@@ -37,4 +37,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 2 of 12 columns not decoded.
+None recorded.

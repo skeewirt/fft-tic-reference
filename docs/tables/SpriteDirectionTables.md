@@ -17,7 +17,9 @@ Small per-facing tables read by the sprite record code: mirror flag words, frame
 
 ## Behavior
 
-- V: SpriteRecord_Fill and SpriteRecord_SetPaletteBits read the facing word (sprite facing modulo 4): bit 1 selects the mirrored sprite and the palette number is the request plus the palette base word
+- V: SpriteRecord_Fill and SpriteRecord_SetPaletteBits read the facing word (sprite facing modulo 4): bit 1 selects the mirrored sprite, and the record frame (+24) is the pose plus the view base word (pose 4 takes the 16-direction view frame of row 4 x facing + 1)
+- V: SceneUnit_UpdateMotion takes the frame from the 16-direction view frame table and the mirror bits from the 16-direction flags, or for motions 6 and up the 4-facing mirror word and the view base plus the even motion step
+- V: sub_140266288 reads the 22 overhead icon masks
 - V: the leading 16 bytes count 0..15 and have no reader of their own
 
 ## Notes

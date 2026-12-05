@@ -28,7 +28,7 @@ Finds a free slot in the second task table for a task that the caller is about t
 
 ## Referenced by
 
-- Called by: [EventMode_DispatchTask](EventMode_DispatchTask.md), [sub_1402C6514](sub_1402C6514.md), [sub_1402C72B8](sub_1402C72B8.md)
+- Called by: [EventMode_Dispatch](EventMode_Dispatch.md), [EventMode_DispatchTask](EventMode_DispatchTask.md), [sub_1402C6514](sub_1402C6514.md), [sub_1402C72B8](sub_1402C72B8.md)
 
 ## Notes
 

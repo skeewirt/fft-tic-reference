@@ -14,16 +14,23 @@ Returns the voice pattern id of a unit: from its job row, else by a rule over th
 
 ## Behavior
 
-- V: the Job row's voice_pattern column (+0x1C, Job table 46) when non-zero is returned as the unit's voice pattern id; otherwise a rule over CharaName rows (checked with UserSituation_IsMet).
+- V: the Job row's voice_pattern column (+0x1C, Job table 46) when non-zero is returned as the unit's voice pattern id; it is skipped for CharaName ids 115, 117 and 118 unless the job is 0x82.
+- V: otherwise the CharaName row's id record (+0xC) decides: kind 124 -> the id at +0x10 is the pattern; kind 247 -> the id names a VoicePatternSituation set, walked from the LAST row down.
+- V: with the third argument non-zero, a set row whose byte +0x10 is set is returned at once (its +0xC); otherwise the first row down whose user_situation (+0x8) is met gives the pattern.
 
 ## State touched
 
 - Calls: [NxdRegistry_Find](NxdRegistry_Find.md), [NxdTable_GetRowById](NxdTable_GetRowById.md), [NxdEntry_GetRow](NxdEntry_GetRow.md), [NxdTable_GetEntryCount](NxdTable_GetEntryCount.md), [NxdTable_GetEntryByKeys2](NxdTable_GetEntryByKeys2.md), [UserSituation_IsMet](UserSituation_IsMet.md)
 
+## Referenced by
+
+- Called by: [UnitHelpMessage_PickLine](UnitHelpMessage_PickLine.md), [UnitMessage_Queue](UnitMessage_Queue.md), [VoicePattern_HasSpellMessage](VoicePattern_HasSpellMessage.md)
+- Observed behaviours: [VoicePatternChoice](../behaviors/VoicePatternChoice.md)
+
 ## Notes
 
-Name is ours; read as the source of the pattern id only.
+Name is ours. A VoicePatternSituation row is 20 bytes (the +0x10 byte is its fifth field).
 
 ## Open questions
 
-? the exact CharaName rule.
+? what the third argument means to its callers (only its effect is read).

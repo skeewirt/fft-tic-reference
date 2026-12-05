@@ -29,7 +29,7 @@ Runs the placement setup for one scene object record, using the record's bytes 8
 
 ## Referenced by
 
-- Called by: [SceneUnit_ApplyStatusTint](SceneUnit_ApplyStatusTint.md), [SceneUnit_SyncSpriteFromPool](SceneUnit_SyncSpriteFromPool.md)
+- Called by: [SceneUnit_ApplyStatusTint](SceneUnit_ApplyStatusTint.md), [SceneUnit_SyncSpriteFromPool](SceneUnit_SyncSpriteFromPool.md), [SystemBonus_Refresh](SystemBonus_Refresh.md)
 - Called by event opcodes: [0x97](../opcodes/README.md)
 - Observed behaviours: [UnitColoursAreATintThenAFade](../behaviors/UnitColoursAreATintThenAFade.md)
 

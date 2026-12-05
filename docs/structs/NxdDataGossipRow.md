@@ -14,7 +14,7 @@ One row of the nxd.gossip table (English text table; the other languages share t
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
 | <a id="counter"></a>`0x4` | counter | `int32` | V | Read in the code: Id of a UserSituation counter that reading the rumour raises to the value at +8 (and that, while below it, keeps the rumour marked and shows its picture). Observed in the stock rows: 0 to 2, 2 distinct values. |
 | <a id="counter_value"></a>`0x8` | counter_value | `int32` | V | Read in the code: Value the counter at +4 is raised to when the rumour is read (only if it is lower). Observed in the stock rows: 0 to 90, 3 distinct values. |
 | <a id="title"></a>`0xC` | title | `string (int32 offset)` | M | Measured over every stock row: The plain word for what the column holds. Observed in the stock rows: 23 distinct values, 0 empty. |
@@ -35,4 +35,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 1 of 10 columns not decoded.
+None recorded.

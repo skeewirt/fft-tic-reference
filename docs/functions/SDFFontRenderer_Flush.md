@@ -15,7 +15,7 @@ Uploads the frame's glyph quads and palette entries to the GPU and issues the ba
 ## Behavior
 
 - V: with mode 0 and a live renderer it closes the current batch (sub_1403A8FBC), sorts the batches, copies 192 bytes per glyph quad vertex group from +9552 and 192 bytes per palette entry from +9560 (count +9516) into the mapped GPU buffers.
-- V: while copying, each palette entry is transformed in place (offsets in bytes of the entry): [96] = [96] * 0.005; [104] = ([68] * 128) * 0.5 (the outline layer's coverage cap = outline threshold * 64); [64] = ((1 - [64]) - 0.5) * 0.5 + 0.5 = 0.75 - T / 2; [68] = ((1 - [64] - [68]) - 0.5) * 0.5 + 0.5; [76] = 1 / [76]; [88] = ((1 - [88]) - 0.5) * 0.5 + 0.5; [92] = [92] * 0.5; [188] = 1 - [188]; and the shadow colour [112] is replaced by [128] when the shadow width [80] is 0.
+- V: while copying, each palette entry is transformed in place (offsets in bytes of the entry): [96] = [96] * 0.005; [104] = ([68] * 128) * 0.5 (the outline layer's coverage cap = outline threshold * 64); [64] = ((1 - [64]) - 0.5) * 0.5 + 0.5 = 0.75 - T / 2; [68] = ((1 - [64] - [68]) - 0.5) * 0.5 + 0.5; [76] = 1 / [76]; [88] = ((1 - [88]) - 0.5) * 0.5 + 0.5; [92] = [92] * 0.5; [188] = 1 - [188]; and the outline colour [144] is replaced by the fill colour [128] when the entry's outline width ([68] of the CPU entry, before the transform) is 0 (corrected 2026-12-03: the test is the outline width, the store goes to +144, not +112).
 - V: consequence: the shader's contour sits at d = 0.75 - T / 2 (T = UIFontSet.Unknown8, times Unknown30 = 1.1 for bold runs), so a larger T makes text HEAVIER (T 0.605 gives 0.4475), and the edge half-width is K = 0.1 * 0.005 * g * S. The CPU copy at +9560 (what a live memory read sees) is the untransformed one.
 - V: also builds the quad UV corner table (+9544 / +9548 divisors) and binds up to 12 atlas pages (tTexture0..12) and the cSDFConstant buffer per batch.
 - V: per batch it applies four programs of the SDFFont technique (ShaderSelector_Apply): program 2 with a 4-vertex draw on the target at g_Renderer + 23720 + 800 * block, program 4 with a 4-vertex draw on the target at g_Renderer + 23640 + 800 * block, program 1 with the glyph instances (sub_1400ADB20) on that same +23640 target, and program 0 with the glyph instances on the +23720 target.
@@ -29,7 +29,7 @@ Uploads the frame's glyph quads and palette entries to the GPU and issues the ba
 
 ## Referenced by
 
-- Observed behaviours: [TextFillPassDrawnAsOneShape](../behaviors/TextFillPassDrawnAsOneShape.md)
+- Observed behaviours: [SdfPaletteSlotMeaning](../behaviors/SdfPaletteSlotMeaning.md), [TextFillPassDrawnAsOneShape](../behaviors/TextFillPassDrawnAsOneShape.md)
 
 ## Notes
 

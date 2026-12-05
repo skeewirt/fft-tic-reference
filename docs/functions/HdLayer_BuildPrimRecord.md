@@ -1,0 +1,30 @@
+# HdLayer_BuildPrimRecord
+
+- **Address:** `0x140417690`
+- **Area:** [Graphics](../areas/graphics.md)
+- **Prototype:** `void HdLayer_BuildPrimRecord(int kind, unsigned int flags, ..., Prim *prim)`
+- **Callers:** HdQuad_CopyFromDrawQuad and 17 more (sub_14025B1C4 .. sub_14025F434)
+- **Callees:** sub_1403CA7D0, HdLayer_ResolveQuadTexture, HdLayer_BindSheetTexture, sub_14041E70C, sub_14041A510
+
+Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
+
+## Purpose
+
+Fills the next 152-byte draw record from one primitive of the game's display list (sprites, effect pieces, flat polygons).
+
+## Behavior
+
+- V: flag bit 2 picks the textured form; record byte +1 gets flag 0x40 (untextured, drawn with shader 1000 by DrawList_Submit) on the untextured paths.
+- V: the primitive's draw kind (prim +64, or +148 for the other primitive form) is copied into record +76 when it is 20..25; another path copies 2. Record +76 is the draw mode DrawList_Submit selects the shader by.
+
+## State touched
+
+- Calls: [HdLayer_ResolveQuadTexture](HdLayer_ResolveQuadTexture.md), [HdLayer_BindSheetTexture](HdLayer_BindSheetTexture.md)
+
+## Notes
+
+Name is ours (was sub_140417690).
+
+## Open questions
+
+? which of the two primitive forms the effect sprites of EffectNxd_SpriteKindA (+64) and EffectNxd_SpriteKindB (+52) reach.

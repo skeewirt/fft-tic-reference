@@ -22,7 +22,7 @@ Returns a block to the effect heap: removes it from its class's list of live blo
 
 ## Referenced by
 
-- Called by: [EffectSprite_StepAnimation](EffectSprite_StepAnimation.md)
+- Called by: [EffectCb_EventPointEmitters](EffectCb_EventPointEmitters.md), [EffectCb_EventPointEmitters3](EffectCb_EventPointEmitters3.md), [EffectCb_ParticleEmitterSpawner](EffectCb_ParticleEmitterSpawner.md), [EffectCb_ProfiledTubeMesh](EffectCb_ProfiledTubeMesh.md), [EffectCb_RibbonBurst4x16](EffectCb_RibbonBurst4x16.md), [EffectCb_RibbonBurst8x8](EffectCb_RibbonBurst8x8.md), [EffectCb_RibbonBurstWithHeads](EffectCb_RibbonBurstWithHeads.md), [EffectCb_RoundMesh16x8](EffectCb_RoundMesh16x8.md), [EffectCb_ScrollGrid16x8](EffectCb_ScrollGrid16x8.md), [EffectCb_ScrollGrid2x2](EffectCb_ScrollGrid2x2.md), [EffectCb_ScrollGrid6x4](EffectCb_ScrollGrid6x4.md), [EffectCb_SpiralAtUnit](EffectCb_SpiralAtUnit.md), [EffectCb_SpiralOverlay](EffectCb_SpiralOverlay.md), [EffectCb_SweptSurfaceMesh](EffectCb_SweptSurfaceMesh.md), [EffectCb_SweptSurfaceMeshHalf](EffectCb_SweptSurfaceMeshHalf.md), [EffectCb_TubeMesh8x8](EffectCb_TubeMesh8x8.md), [EffectCb_WavyScrollGrid16x8](EffectCb_WavyScrollGrid16x8.md), [EffectScriptCtx_Free](EffectScriptCtx_Free.md), [EffectSprite_StepAnimation](EffectSprite_StepAnimation.md)
 
 ## Notes
 

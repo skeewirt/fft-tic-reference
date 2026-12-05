@@ -18,20 +18,22 @@ Fills one save/load list item from an entry: slot number, level, location, next 
 - V: `CharaRender_RegisterSlot` at 0x140187625, once per sprite record.
 - V: nothing in it reads summary bytes +257..+274 (hero name, job).
 - V: reads the DifficultyLevel row (nxd 111) whose key is the entry's play mode (entry dword +16) and shows its +0x18 (column ui_text, a key of the UI text table) as the play mode's name; no other DifficultyLevel column is read here (the four damage percentages belong to Battle_ScaleByDifficulty).
+- V: the chapter line (node 'text_todo', part 'text') walks the Chapter rows (table 206) by index 0..6 (NxdTable_GetEntryByIndex), stops at the first row whose game_progress (+0x8) is greater than the entry's main-progress dword (entry +12) and shows the title (+0xC) of the last row passed; an empty string when the first row already stops. It is the only reader of the Chapter table (cache g_ChapterTable). The entry layout is the structure SaveListSlotEntry.
+- V: a save item of kind 1 (item +24) shows the PlaceName of the ContinuousSortieConfirm row of the EventId (item +28) row's key (dword +0x14), column place_name_2 (+0x34), found through the table 230 lookup near 0x1401864A4.
 
 ## State touched
 
 - Calls: [GUITextNode_SetTextById](GUITextNode_SetTextById.md), [GUITextNode_SetTextFormat](GUITextNode_SetTextFormat.md), [GUINode_FindDescendant](GUINode_FindDescendant.md), [CharaRender_RegisterSlot](CharaRender_RegisterSlot.md), [UITable_GetRowByKey](UITable_GetRowByKey.md), [NxdTable_GetRowById](NxdTable_GetRowById.md)
-- Reads: [g_CharaRenderMgr](../globals/g_CharaRenderMgr.md), [g_UINameTable](../globals/g_UINameTable.md)
+- Reads: [g_CharaRenderMgr](../globals/g_CharaRenderMgr.md), [g_UINameTable](../globals/g_UINameTable.md), [g_ChapterTable](../globals/g_ChapterTable.md), [SaveListSlotEntry](../structs/SaveListSlotEntry.md)
 
 ## Referenced by
 
-- Observed behaviours: [MapRowPlaceNameKeys](../behaviors/MapRowPlaceNameKeys.md), [PlaceTextOfAMapIdComesFromTheMapRowAndTheTownRow](../behaviors/PlaceTextOfAMapIdComesFromTheMapRowAndTheTownRow.md), [PlayModeDamagePercent](../behaviors/PlayModeDamagePercent.md), [SaveCardJobIsTheLeadersPartyJobWordLowByte](../behaviors/SaveCardJobIsTheLeadersPartyJobWordLowByte.md)
+- Observed behaviours: [MapRowPlaceNameKeys](../behaviors/MapRowPlaceNameKeys.md), [PlaceTextOfAMapIdComesFromTheMapRowAndTheTownRow](../behaviors/PlaceTextOfAMapIdComesFromTheMapRowAndTheTownRow.md), [PlayModeDamagePercent](../behaviors/PlayModeDamagePercent.md), [SaveCardJobIsTheLeadersPartyJobWordLowByte](../behaviors/SaveCardJobIsTheLeadersPartyJobWordLowByte.md), [SaveSlotChapterLine](../behaviors/SaveSlotChapterLine.md)
 - Reads tables: [NxdDataChapter](../tables/NxdDataChapter.md), [NxdDataContinuousSortieConfirm](../tables/NxdDataContinuousSortieConfirm.md), [NxdDataEventId](../tables/NxdDataEventId.md)
 
 ## Notes
 
-Written in the 2026-10-29 integration pass from the J7, J8, J9 and W0 research reports; each address was re-checked against the decompile.
+Each address was re-checked against the decompile.
 
 ## Open questions
 

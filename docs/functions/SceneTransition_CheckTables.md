@@ -4,7 +4,7 @@
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `int64_t SceneTransition_CheckTables(int64_t a1, int64_t a2, int64_t a3, int a4)`
 - **Callers:** EventScript_Run (the 0xE3 transition test)
-- **Callees:** SceneVar_Write, `sub_140239294`
+- **Callees:** SceneVar_Write, BattleEventCond_Eval (`sub_140239294`)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -23,16 +23,18 @@ Runs a transition check over the scene group tables and, in one case, writes sce
 
 ## State touched
 
-- Calls: [SceneVar_Write](SceneVar_Write.md)
+- Calls: [SceneVar_Write](SceneVar_Write.md), [BattleEventCond_Eval](BattleEventCond_Eval.md)
+- Reads: [g_BattleTriggerWords](../globals/g_BattleTriggerWords.md), [g_BattleTriggerChainStarts](../globals/g_BattleTriggerChainStarts.md)
 
 ## Referenced by
 
+- Appears in flows: [BattleTriggerConditionsFromRowsToScan](../flows/BattleTriggerConditionsFromRowsToScan.md)
 - Reads tables: [TriggerConditionArgCounts](../tables/TriggerConditionArgCounts.md)
 
 ## Notes
 
-Its return value is not read by EventScript_Run; only its side effects matter there.
+Its return value is not read by EventScript_Run; only its side effects matter there. word_140D3F550 holds the battle trigger-condition words built by ScenarioSetup_ApplyRecord from the EnhancedBattleEvent rows (512 words); word_140D40040 holds the byte offset of each chain (16 chains); byte table tbl_EventTriggerCondArgc (0x140672140) gives the number of argument words after each opcode, so a chain steps by that count + 1. BattleEventCond_Eval returns 1 (true: go on), 0 (false: stop this chain) or 2 (an event was started); a 2 ends the scan.
 
 ## Open questions
 
-What sub_140239294 returns; what the tables word_140D40040, word_140D3F550 and byte_140672140 contain; what qword_143CD9DD0 plus 108 is.
+? who acts on GlobalWork +108 (qword_143CD9DD0 plus 108), which battle condition opcode 28 sets to 1.

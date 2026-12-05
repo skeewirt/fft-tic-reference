@@ -17,7 +17,8 @@ One row per effect kind: the sequence handler kind that runs it and a parameter 
 
 ## Behavior
 
-- V: the first byte is copied into the high byte of a new sequence entry, which EffectSequence_Run later uses as the handler index
+- V: the first byte is copied into the high byte of a new sequence entry, which EffectSequence_Run later uses as the handler index (the creators EffectSequence_Add, EffectSequence_AddProjectile and EffectSequence_AddWeaponHit; the effect kind is not bounded against the 22 rows)
+- V (seen live 2026-12-05): a sword strike of the party and an enemy strike each queued effect kind 7 (EffectSequence_AddWeaponHit), so the sequence kind of row 7 ran at their hits
 - V: EffectFlash_Start and EffectPalette_Step read the word at +2 (word at 0x140682FF2 + 4 * kind)
 
 ## Notes

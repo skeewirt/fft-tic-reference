@@ -1,0 +1,36 @@
+# Ai_SimulateActionOnTargets
+
+- **Address:** `0x14038ABA4`
+- **Area:** [Battle](../areas/battle.md)
+- **Prototype:** `int Ai_SimulateActionOnTargets(uint8_t *request, int nested)`
+- **Callers:** sub_14038AB28 (and itself, nested)
+- **Callees:** BattleAct_BuildResult, Battle_ApplyActionResult, BattleAction_ReleaseCharged, sub_140321740, sub_14030C1C4, sub_14028198C, sub_1402829FC
+
+Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
+
+## Purpose
+
+Simulates the current AI action on the units it would hit and scores the result by side.
+
+## Behavior
+
+- V: each unit the action works on counts +0 (right side) / -1 (wrong side), or +3 / -4 when flags4 bit 3 (g_AiCurrentAction +13 & 0x08) is set (0x14038AC0C).
+- V: the side test uses flags4 bits 0 / 1 (helps / hurts) against the target's side byte in g_AiUnitProfiles (0x14038ACC5 / 0x14038ACFD).
+- V: when g_AiCurrentAction +14 is negative (flags4 bit 15, no target choice) the target filters are skipped (0x14038AC87).
+- V: at the end the self test is checked: worth-on-self 1 (byte_1418724F4) requires the user among the results, worth 2 requires it absent; the outcome is kept in byte_1418724F6.
+- V: the ability id is the request's word 1. For each target of BattleAct_BuildResult with HP above 0 (skipping units whose word at +490 is not above the loop index) it applies Battle_ApplyActionResult to a preview copy and adds the score to the high half of dword_1418716D0; it also updates byte_14187235A and word_141872358.
+- V: at the top level (nested = 0) it releases the charged actions (BattleAction_ReleaseCharged) and calls itself with nested = 1 for each unit they return.
+
+## State touched
+
+- Calls: [BattleAct_BuildResult](BattleAct_BuildResult.md), [Battle_ApplyActionResult](Battle_ApplyActionResult.md), [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md)
+- Reads: [g_PreviewUnitTable](../globals/g_PreviewUnitTable.md), [g_AiCurrentAction](../globals/g_AiCurrentAction.md), [g_AiUnitProfiles](../globals/g_AiUnitProfiles.md), [g_AiSelfWorth](../globals/g_AiSelfWorth.md)
+- Writes: [g_AiSelfWorthFits](../globals/g_AiSelfWorthFits.md)
+
+## Notes
+
+Name is ours.
+
+## Open questions
+
+? the exact meaning of the request block's fields beyond the target.

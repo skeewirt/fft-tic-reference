@@ -39,7 +39,7 @@ Scene task entry for the battle status panel's acting-unit variant B: refreshes 
 
 ## Notes
 
-Whole body read (589 bytes). The battle-side twin of the event-window `MessageWindow_OpenMode1`: same request check, same two-frame wait and the same projected HP/MP pair, a different panel builder and work area. The 78-byte mode-3 wrapper `sub_140229D84` has no page; the four variants belong to the variant registry. Named for what it does: it runs the action preview and projects the actor's HP/MP for the forecast panel.
+Whole body read (589 bytes). The battle-side twin of the event-window `MessageWindow_OpenMode1`: same request check, same two-frame wait and the same projected HP/MP pair, a different panel builder and work area. The 78-byte mode-3 wrapper `BattleTask_StatusPanelMode3` has no page; the four variants belong to the variant registry. Named for what it does: it runs the action preview and projects the actor's HP/MP for the forecast panel.
 
 ## Open questions
 

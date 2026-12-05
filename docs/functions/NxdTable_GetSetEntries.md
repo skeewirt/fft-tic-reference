@@ -25,7 +25,7 @@ The rows of one set of a double-keyed table as a span of bound entries: (entry o
 ## Referenced by
 
 - Appears in flows: [NxdMultiKeyLookup](../flows/NxdMultiKeyLookup.md)
-- Called by: [CharaRender_LoadMapLights](CharaRender_LoadMapLights.md), [MapMesh_ApplyPolygonRows](MapMesh_ApplyPolygonRows.md), [ZodiacStone_AnyMet](ZodiacStone_AnyMet.md)
+- Called by: [CharaRender_LoadMapLights](CharaRender_LoadMapLights.md), [ChronicleCharaList_BuildForPeriod](ChronicleCharaList_BuildForPeriod.md), [MapMesh_ApplyPolygonRows](MapMesh_ApplyPolygonRows.md), [SystemBonusConfirm_FillContents](SystemBonusConfirm_FillContents.md), [SystemBonus_Grant](SystemBonus_Grant.md), [SystemBonus_Refresh](SystemBonus_Refresh.md), [WorldSituationBalloon_Layout](WorldSituationBalloon_Layout.md), [WorldSituationBalloon_StoreAnchors](WorldSituationBalloon_StoreAnchors.md), [ZodiacStone_AnyMet](ZodiacStone_AnyMet.md), [sub_1401007E0](sub_1401007E0.md)
 - Reads file formats: [NxdMultiKeyIndex](../formats/NxdMultiKeyIndex.md)
 
 ## Notes

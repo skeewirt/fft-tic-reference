@@ -29,7 +29,7 @@ Loads the `fftsave.bin` entry from the save container into the manager's image (
 
 ## Notes
 
-J7 had named sub_140218728 as the load; J9 lists that address as a different flat-image load, so it was left unnamed in the integration pass.
+sub_140218728 is a different flat-image load (not this one), so it was left unnamed.
 
 ## Open questions
 

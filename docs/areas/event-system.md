@@ -2,14 +2,16 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 220, Structures: 28, Globals: 5, Registries: 2, File formats: 1, Observed behaviours: 23, Tables: 29.
+Functions: 295, Structures: 35, Globals: 7, Registries: 6, File formats: 1, Flows: 5, Observed behaviours: 29, Tables: 29.
 
-## Functions (220)
+## Functions (295)
 
 | Name | Address | Purpose |
 |---|---|---|
 | [AudioQueue_WaitIdle](../functions/AudioQueue_WaitIdle.md) | `0x140340088` | Blocks the calling event thread until the audio command queue has nothing running and nothing queued. |
 | [BannerWords_FillQuads](../functions/BannerWords_FillQuads.md) | `0x1402DF154` | Fills the gradient quads of one banner (a row of word cells) from the legacy banner tables. |
+| [BattleEventCond_Eval](../functions/BattleEventCond_Eval.md) | `0x140239294` | Evaluates one word of the battle trigger-condition list: the opcode and the next four words (sign-extended). |
+| [BattleEventCond_FindUnit](../functions/BattleEventCond_FindUnit.md) | `0x140239144` | Finds the battle unit record a battle condition names: by event unit number first, by character number second. |
 | [DspDesc_CallBackend0](../functions/DspDesc_CallBackend0.md) | `0x140608A1C` | Slot 0 of the 20-slot descriptor table at 0x14065CB00: packs a parameter block from a state object and calls the first function of the backend table that `sub_140609E2C` returns. |
 | [DspDesc_CallBackend1](../functions/DspDesc_CallBackend1.md) | `0x140608A74` | Slot 1 of the descriptor table at 0x14065CB00: the same parameter block as slot 0, passed with two extra arguments to the second function of the backend table. |
 | [DspDesc_ResetParamsAndFinish](../functions/DspDesc_ResetParamsAndFinish.md) | `0x140608BCC` | Slot 7 of the descriptor table at 0x14065CB00: sets the first two parameters to 1.0 and calls the state's virtual function at offset 40. |
@@ -39,22 +41,27 @@ Functions: 220, Structures: 28, Globals: 5, Registries: 2, File formats: 1, Obse
 | [EventControl_Update](../functions/EventControl_Update.md) | `0x1401DB3CC` | Per-frame state machine of the event pause overlay (state 0 off, 1 running, 2 paused, 3 skip chosen). |
 | [EventControl_UpdateGuide](../functions/EventControl_UpdateGuide.md) | `0x1401DBD54` | Chooses the button guide shown under an event: 503 while fast-forward is held or running, 504 in auto-advance, otherwise 501 / 506 for five seconds after an input. |
 | [EventCounter_Task](../functions/EventCounter_Task.md) | `0x14023FA9C` | The task started by event opcode 0x41: runs without returning on its own, adding to the shared 16-bit counter on a repeating frame cycle until the skip test ends it. |
-| [EventDataLoad_Poll](../functions/EventDataLoad_Poll.md) | `0x140274324` | A state machine that starts a table-selected game data read for the current track index and reports busy until the read and a timed delay have finished; it is the busy test that opcode 0x8A waits on, through MultiStr_... |
+| [EventDataLoad_Poll](../functions/EventDataLoad_Poll.md) | `0x140274324` | A state machine that starts a table-selected game data read for the current track index and reports busy until the read and a timed delay have finished; it is the busy test that opcode 0x8A waits on, through... |
 | [EventEffect_Start](../functions/EventEffect_Start.md) | `0x140273708` | Starts the effect an event script asked for: builds a small request record, fills its flag bytes and calls Effect_SelectForAbility with the effect word. |
 | [EventEndSlate_ShowTask](../functions/EventEndSlate_ShowTask.md) | `0x14021EB40` | The task started by event opcode 0xEC: adds the end-slate UI add-on, plays its language-keyed state and its Show state, waits until the state ends or the skip test passes, then removes the add-on. |
 | [EventFlagWait_Task](../functions/EventFlagWait_Task.md) | `0x14023589C` | The task started by event opcode 0x8B: waits frame by frame until the global dword_140CDB824 becomes zero, then ends. |
 | [EventId_TestByte27](../functions/EventId_TestByte27.md) | `0x140254ABC` | Returns 0 when event variable 39's EventId row byte +0x27 is non-zero, else 0x10002. |
+| [EventIdDatabase_Build](../functions/EventIdDatabase_Build.md) | `0x1401DC338` | Builds the event-to-scenario map once: which ScenarioId row holds the dialogue of each event, and which EventId rows have no event number. |
+| [EventIdDatabase_Construct](../functions/EventIdDatabase_Construct.md) | `0x1401DBFF8` | Constructor of the EventIdDatabase object kept in qword_143CD9DF0 (created in sub_1400B2738). |
+| [EventIdDatabase_GetScenario](../functions/EventIdDatabase_GetScenario.md) | `0x1401DC2B8` | Returns the ScenarioId row key of an event number. |
+| [EventIdDatabase_HasScenario](../functions/EventIdDatabase_HasScenario.md) | `0x1401DC240` | Tells whether an event number has a ScenarioId row. |
 | [EventLookSet_Select](../functions/EventLookSet_Select.md) | `0x1402459E0` | Makes one of the eight generic look sets the active pool for an event's placeholder actors. |
 | [EventMapTitle_DrawSweep](../functions/EventMapTitle_DrawSweep.md) | `0x140302318` | Builds four 184-byte map-title draw records for one sweep value into a 736-byte buffer and links them into the draw list; the layout argument (0 or 1) chooses the record variant and the link order. |
 | [EventMapTitle_LoadTexture](../functions/EventMapTitle_LoadTexture.md) | `0x140302B68` | Loads the map-title texture file chosen by scene variable 51 (maptitle_%03d.tex) into a 10,240-byte buffer, unless the enhanced-build test says it is not needed; the 0x91 handler calls it before starting the sweep task. |
-| [EventMapTitle_SweepTask](../functions/EventMapTitle_SweepTask.md) | `0x14030299C` | The task started by event opcode 0x91: runs three sweeps of a 0-to-255 value over frames (up, hold at 255, sweep again with the second layout), one draw and one frame per value, using the operand 3 step, and ends earl... |
+| [EventMapTitle_SweepTask](../functions/EventMapTitle_SweepTask.md) | `0x14030299C` | The task started by event opcode 0x91: runs three sweeps of a 0-to-255 value over frames (up, hold at 255, sweep again with the second layout), one draw and one frame per value, using the operand 3 step, and ends... |
 | [EventMenu_NodeListTask](../functions/EventMenu_NodeListTask.md) | `0x1402E38E4` | The generic list task of the event-side menu nodes: draws the node's window and title text, then loops on input until the node closes. |
 | [EventMenu_WaitThenListTask](../functions/EventMenu_WaitThenListTask.md) | `0x1402E9A1C` | Task of nodes 10 and 56 of the event menu node tables: waits until the battle is idle, then runs the generic node list task. |
 | [EventMessage_Scripted](../functions/EventMessage_Scripted.md) | `0x1402DB09C` | The dialogue-window task used by the first task table: it shows a scripted event message, pages through the text and waits for the player. |
 | [EventMessage_Task](../functions/EventMessage_Task.md) | `0x1402238C4` | The dialogue-window task: it shows an event message in a speech window, pages through the text and waits for the player. |
+| [EventMode_Dispatch](../functions/EventMode_Dispatch.md) | `0x1402CB9E8` | Starts the helper task an event opcode 0x78 asks for, by its mode (operand 1) and argument (operand 2). |
 | [EventMode_DispatchTask](../functions/EventMode_DispatchTask.md) | `0x14023354C` | The task started by event opcode 0x78: clears a global and hands the task's mode and argument to the mode dispatcher, which starts one of several helper tasks. |
 | [EventMoveTargets_Rewrite](../functions/EventMoveTargets_Rewrite.md) | `0x1402404CC` | Rewrites the operands of the next opcode 0x19 from the vectors of two units and, in mode 0, adds an angle target equal to the current angle plus the shortest turn to a fixed angle table. |
-| [EventMusic_LoadTrack](../functions/EventMusic_LoadTrack.md) | `0x1401D7450` | Starts background music track number `track` on channel `channel` of the global sound object, which is the body of opcode 0x84 with channel 9: a cache hit is handed to a replay helper, and a miss replaces that channel... |
+| [EventMusic_LoadTrack](../functions/EventMusic_LoadTrack.md) | `0x1401D7450` | Starts background music track number `track` on channel `channel` of the global sound object, which is the body of opcode 0x84 with channel 9: a cache hit is handed to a replay helper, and a miss replaces that... |
 | [EventNode_PlayShow](../functions/EventNode_PlayShow.md) | `0x14013BA64` | When a global byte is set, marks a UI node and plays its Show state. |
 | [EventNode_SetFromTable224](../functions/EventNode_SetFromTable224.md) | `0x14013B9D4` | Finds the table-224 entry for two keys and passes its text offset to the GUI target of a UI node. |
 | [EventObject_MoveTask](../functions/EventObject_MoveTask.md) | `0x140240100` | The task started by event opcode 0x6E: tags itself as a move task and runs the movement worker for the object named in its operands. |
@@ -87,14 +94,15 @@ Functions: 220, Structures: 28, Globals: 5, Registries: 2, File formats: 1, Obse
 | [EventSlot_LoadTrack](../functions/EventSlot_LoadTrack.md) | `0x1402B1D58` | Loads a music track number into an event music slot when that slot is free. |
 | [EventSlot_SetParam](../functions/EventSlot_SetParam.md) | `0x1402B1FB4` | Stores an event parameter record: -996, 100 * level / 127 and b into xmmword_140D3A910, and level into dword_1418623B8, when qword_1418623A8 is set. |
 | [EventSlots_ResetAll](../functions/EventSlots_ResetAll.md) | `0x1402B2004` | Resets the event's parameter slots and empties the event sound entry list. |
-| [EventSoundEntry_Append](../functions/EventSoundEntry_Append.md) | `0x1401D7AF8` | The body of opcode 0xA6: looks the id up in data table 280 and then, through a value in that row, in data table 279; when both rows are valid it creates a 56-byte sound resource that carries the id and appends it to t... |
+| [EventSound_SetStateParameter](../functions/EventSound_SetStateParameter.md) | `0x1401D721C` | Sets the event sound state parameter from a SeadStateParameter key. |
+| [EventSoundEntry_Append](../functions/EventSoundEntry_Append.md) | `0x1401D7AF8` | The body of opcode 0xA6: looks the id up in data table 280 and then, through a value in that row, in data table 279; when both rows are valid it creates a 56-byte sound resource that carries the id and appends it to... |
 | [EventSoundEntry_SetStateById](../functions/EventSoundEntry_SetStateById.md) | `0x1401D7CF0` | The body of opcode 0xA7: for every entry in the sound object's entry list whose id equals the operand, stops its resource if one is held, and sets the entry's state byte to 4. |
 | [EventSoundGroup_Play](../functions/EventSoundGroup_Play.md) | `0x1402F1868` | Plays the four sound effects of one event sound group. |
 | [EventSprite_LoadTask](../functions/EventSprite_LoadTask.md) | `0x140233EA0` | The task started by event opcode 0x58: loads the sprite data for an event character into memory for one of two display sides, then ends. |
 | [EventState_MoveTask](../functions/EventState_MoveTask.md) | `0x14023F520` | The task started by event opcode 0x19: moves up to seven state-block values toward the operand targets over the operand step count, then writes the final values and ends. |
-| [EventStateTrack_RunTask](../functions/EventStateTrack_RunTask.md) | `0x140234E04` | The task started by event opcode 0x1D: turns the 0x19 instructions of the block up to the next 0x1E into seven piecewise tracks, one per state value, and plays them frame by frame until the last track ends or the skip... |
+| [EventStateTrack_RunTask](../functions/EventStateTrack_RunTask.md) | `0x140234E04` | The task started by event opcode 0x1D: turns the 0x19 instructions of the block up to the next 0x1E into seven piecewise tracks, one per state value, and plays them frame by frame until the last track ends or the... |
 | [EventSubquestPanel_Run](../functions/EventSubquestPanel_Run.md) | `0x140214CEC` | Shows a sub-quest UI panel that holds the opcode 0xAC operand, blocks until one of the input keys 0x15, 0x1A or 0x1B is active, then hides and releases the panel. |
-| [EventSubScript_RunTask](../functions/EventSubScript_RunTask.md) | `0x1402358C8` | The task started by event opcode 0x2A: runs the instructions after 0x2A up to 0x2B as a parallel script, dispatching each opcode to unit, scene-variable and wait helpers, and ends when the block ends or the skip test ... |
+| [EventSubScript_RunTask](../functions/EventSubScript_RunTask.md) | `0x1402358C8` | The task started by event opcode 0x2A: runs the instructions after 0x2A up to 0x2B as a parallel script, dispatching each opcode to unit, scene-variable and wait helpers, and ends when the block ends or the skip test... |
 | [EventTable226_FindRecord](../functions/EventTable226_FindRecord.md) | `0x140245A2C` | Looks up one record of table 226 by key and stores the record pointer in the output slot. |
 | [EventTask_Start](../functions/EventTask_Start.md) | `0x1402BA5AC` | Starts a task in the first task table: resets the slot's block, marks it runnable and records its entry function. |
 | [EventTask_Terminate](../functions/EventTask_Terminate.md) | `0x1402BA698` | Ends the current event task. |
@@ -102,6 +110,7 @@ Functions: 220, Structures: 28, Globals: 5, Registries: 2, File formats: 1, Obse
 | [EventTasks_Init](../functions/EventTasks_Init.md) | `0x1402EA2F0` | Initialises the first task group: points its task table, variable store and event buffer at their storage. |
 | [EventText_FindMessage](../functions/EventText_FindMessage.md) | `0x1402DDBC8` | Finds an event message in memory from its packed 16-bit reference and returns a pointer to the start of its text. |
 | [EventText_NextChar](../functions/EventText_NextChar.md) | `0x140221404` | Advances through an event message byte stream by one position, following the stream's back-reference codes. |
+| [EventText_ParseCommands](../functions/EventText_ParseCommands.md) | `0x1401E226C` | Scans an event window's text for command tags (<name>, <name=value>, <name(...)>), records the ones with a meaning for the window and cuts them out of the text. |
 | [EventThread_PumpAudioWhileBusy](../functions/EventThread_PumpAudioWhileBusy.md) | `0x140343564` | Loops, one frame at a time, until the high dword of `qword_141856AB0` (0x141856AB4) is zero; each pass services the audio command queue and hands the baton back to the scheduler. |
 | [EventThread_ReturnToEntry](../functions/EventThread_ReturnToEntry.md) | `0x1402F3710` | Restarts the calling event task thread from its saved entry context. |
 | [EventThread_Yield](../functions/EventThread_Yield.md) | `0x1402F377C` | Hands control from the calling event task back to the scheduler and sleeps until that task is resumed. |
@@ -110,7 +119,7 @@ Functions: 220, Structures: 28, Globals: 5, Registries: 2, File formats: 1, Obse
 | [EventUnitObject_ApplyId](../functions/EventUnitObject_ApplyId.md) | `0x140136798` | Looks up a 4-byte id in table 87 and applies the matching text to the UI sub-object of the object at [[qword_143CD9DA8+16]+104], closing its panel first. |
 | [EventUnitStatus_ApplyTask](../functions/EventUnitStatus_ApplyTask.md) | `0x14024189C` | The task started by event opcode 0x92: resolves a unit id, applies a mode-dependent update to the unit's preview row and status bits, runs the unit-end callback, waits the given frames, then ends. |
 | [EventUnitStatus_RefreshNode](../functions/EventUnitStatus_RefreshNode.md) | `0x14027294C` | The unit-end callback installed by the 0x92 status paths: finds the unit node for a slot and passes it to sub_1401FAF54, which refreshes that unit's flag words and state. |
-| [EventUnitStatus_RunMembers](../functions/EventUnitStatus_RunMembers.md) | `0x1402416C8` | For each unit the reference selects, refreshes its per-unit block from its preview row and runs the unit-end callback for it, then waits 0, 40 or 80 frames; when flag is zero it finishes with the group-end callback su... |
+| [EventUnitStatus_RunMembers](../functions/EventUnitStatus_RunMembers.md) | `0x1402416C8` | For each unit the reference selects, refreshes its per-unit block from its preview row and runs the unit-end callback for it, then waits 0, 40 or 80 frames; when flag is zero it finishes with the group-end callback... |
 | [EventUnitStatus_SetBit](../functions/EventUnitStatus_SetBit.md) | `0x140241BD0` | For one unit reference, clears two 5-byte bitmaps in the unit's preview row, sets one bit in one of them, and sends mode 2 of the scene callback dispatch for that row. |
 | [EventVar_Alu](../functions/EventVar_Alu.md) | `0x1402EC038` | The event variable arithmetic unit: applies one operation to the destination variable using either a literal or another variable as the operand, and stores the result back into the packed store. |
 | [EventVar_Read](../functions/EventVar_Read.md) | `0x1402E9898` | Reads one event variable by index. |
@@ -125,11 +134,26 @@ Functions: 220, Structures: 28, Globals: 5, Registries: 2, File formats: 1, Obse
 | [EventWork_RunCommand](../functions/EventWork_RunCommand.md) | `0x14024F5A0` | A command switch over per-slot work records of the event system: save, restore, select, read and commit commands, chosen by a command number. |
 | [GameData_ReadSectors](../functions/GameData_ReadSectors.md) | `0x1402F40C4` | The game's general data read entry point, expressed in the original disc layout: it reads a run of 2048-byte sectors of one kind of game file, and sends event scripts (kind 17) to EventScript_LoadFile. |
 | [GameData_StartTrackedRead](../functions/GameData_StartTrackedRead.md) | `0x1403434D0` | Waits for any earlier tracked read, records the new request in a status block and starts the sector read. |
+| [GameSoundResource_Step](../functions/GameSoundResource_Step.md) | `0x1401D5FA4` | Per-frame step of a game sound resource: waits for its bank, starts its cue and releases it when it ends. |
 | [IdRemap_Lookup](../functions/IdRemap_Lookup.md) | `0x1402BA9C8` | Remaps an id above 0xA7 through the 406-row table `g_IdRemapPairs` (7 pairs of two dwords per row, 56 bytes); returns the replacement, or the id itself when it is not in the table. |
+| [Jingle_Play](../functions/Jingle_Play.md) | `0x1401D964C` | Plays a jingle: records its sound id in the playing list and starts the sound entry. |
+| [Jingle_Stop](../functions/Jingle_Stop.md) | `0x1401D7F4C` | Stops a jingle: removes its entries from the playing list and sets its sound entry state. |
+| [JingleMap_Build](../functions/JingleMap_Build.md) | `0x1401D93FC` | Builds the map from music track numbers to Jingle ids, so that a track that is a jingle plays the jingle. |
+| [MovieSubtitles_Caption](../functions/MovieSubtitles_Caption.md) | `0x140181914` | Shows or hides the situation caption of a movie. |
+| [MovieSubtitles_ReadEntry](../functions/MovieSubtitles_ReadEntry.md) | `0x1401814A4` | Reads one entry of the movie subtitle table into the player's record. |
+| [MovieSubtitles_Step](../functions/MovieSubtitles_Step.md) | `0x1401810F4` | The per-frame step of the movie subtitle player: starts every subtitle entry whose time has come and reacts to the fields that changed. |
 | [Music_StartSceneTracks](../functions/Music_StartSceneTracks.md) | `0x140234990` | Starts a scene's music: resets the event slots, loads the two tracks into music slots 1 and 2, then starts slot 1. |
 | [MusicSlot_FetchRecord](../functions/MusicSlot_FetchRecord.md) | `0x1402B1F08` | Activates an event sound slot: loads its sound id and the three record dwords into the music state. |
+| [OpeningCredit_End](../functions/OpeningCredit_End.md) | `0x1401C1124` | Ends the opening-credit entry started for a key: stops one state and plays another on each of its nodes. |
+| [OpeningCredit_Start](../functions/OpeningCredit_Start.md) | `0x1401C06F8` | Starts the opening-credit entries of a UIOpCredit key. |
+| [PanzerText_Open](../functions/PanzerText_Open.md) | `0x1401DA7A4` | Reuses or creates a 72-byte text resource and opens the file named by a ScionFiles row. |
 | [Party_RebuildFromBattleEntry](../functions/Party_RebuildFromBattleEntry.md) | `0x1402841D0` | Replaces the whole party roster with the units of a battle entry: every roster record is emptied, then up to 16 units are built from the entry's unit rows. |
+| [SaveData_FindRamzaRecord](../functions/SaveData_FindRamzaRecord.md) | `0x140344794` | Returns the index of Ramza's save record: the first used record whose character byte is 1, 2 or 3. |
 | [ScenarioSetup_ApplyRecord](../functions/ScenarioSetup_ApplyRecord.md) | `0x1402FB7C8` | At a scene start, applies the scenario setup record of the scene's event to the scene variables and rebuilds the per-event word table; in the mid-event refresh it only re-reads two scene bytes through the event's link. |
+| [ScenarioText_FindLoaded](../functions/ScenarioText_FindLoaded.md) | `0x1401DB1E0` | Looks for an already loaded text resource of a ScenarioId row. |
+| [ScenarioText_Load](../functions/ScenarioText_Load.md) | `0x1401DAF78` | Makes the dialogue text of a ScenarioId row current, opening the file when it is not loaded. |
+| [ScenarioText_LoadForEvent](../functions/ScenarioText_LoadForEvent.md) | `0x1401DAE20` | Loads the dialogue text file(s) of an event before its script runs (EventScript_LoadIntoBuffer calls it when g_ShopModeGate is 1). |
+| [ScenarioText_ReleaseAll](../functions/ScenarioText_ReleaseAll.md) | `0x1401DB06C` | Releases every loaded scenario text resource and clears the list. |
 | [Scene_StartMusic](../functions/Scene_StartMusic.md) | `0x1402FC484` | At a scene start, keeps the running music when the scene's track is the one already playing, otherwise starts the scene's tracks. |
 | [SceneCallback_Dispatch](../functions/SceneCallback_Dispatch.md) | `0x1402F7D1C` | Calls the callback in the global function pointer `qword_140D40940` for modes 0 to 6. |
 | [SceneGroup_ResolveId](../functions/SceneGroup_ResolveId.md) | `0x140240888` | Reads an operand id and decides whether it names one unit or a group: ids 1 to 255 are resolved to a unit id, and ids 0 and 256 and up select a group mode for SceneUnit_TestGroupMember. |
@@ -139,7 +163,7 @@ Functions: 220, Structures: 28, Globals: 5, Registries: 2, File formats: 1, Obse
 | [SceneObject_SnapFieldBands](../functions/SceneObject_SnapFieldBands.md) | `0x140272B6C` | Walks the linked list at qword_140D3A410 and sets a 16-bit field of each entry from that entry's low 12 bits of another field; EventScript_Run calls it at the start of the 0xE3 transition path. |
 | [ScenePad_UpdateRepeat](../functions/ScenePad_UpdateRepeat.md) | `0x14023970C` | Updates the held-button repeat for the second task table. |
 | [ScenePlacement_WriteGroup](../functions/ScenePlacement_WriteGroup.md) | `0x140241FF0` | Writes a 7-byte placement record for each unit of a unit or group that passes the group test against the 21 keys, each record headed from a cell position given by the operands. |
-| [ScenePlacement_WritePair](../functions/ScenePlacement_WritePair.md) | `0x140240D5C` | Writes 7-byte placement records for a pair of units: the second unit for each valid, different unit that passes the group test, and the first unit too when flag is 0, with headings computed from the two units' positio... |
+| [ScenePlacement_WritePair](../functions/ScenePlacement_WritePair.md) | `0x140240D5C` | Writes 7-byte placement records for a pair of units: the second unit for each valid, different unit that passes the group test, and the first unit too when flag is 0, with headings computed from the two units'... |
 | [ScenePreview_ClaimForUnit](../functions/ScenePreview_ClaimForUnit.md) | `0x1402731E8` | For one unit: sets its state words at +0x0E and +0x1F8 to 1 and claims its preview entry. |
 | [ScenePreview_FindEntry](../functions/ScenePreview_FindEntry.md) | `0x14027260C` | Finds a preview-unit record by a one-byte key and reports how it was found through the status pointer. |
 | [ScenePreview_IndexOfSlot](../functions/ScenePreview_IndexOfSlot.md) | `0x140273064` | Returns the preview index of the object in a slot: byte +444 of the object's preview data, or -1 when the slot has no object or no preview data. |
@@ -160,7 +184,7 @@ Functions: 220, Structures: 28, Globals: 5, Registries: 2, File formats: 1, Obse
 | [SceneUnit_BuildPoint](../functions/SceneUnit_BuildPoint.md) | `0x140272BD0` | Builds the three-word world point (x, height, z) of a unit from its live record. |
 | [SceneUnit_CallbackSend19](../functions/SceneUnit_CallbackSend19.md) | `0x140273810` | The callback that opcode 0x98 installs in the global qword_140D40940: for one unit key it sends the value 0x13 to the unit's sub-record and returns whether the unit exists. |
 | [SceneUnit_CopyField4C](../functions/SceneUnit_CopyField4C.md) | `0x14022697C` | Copies three 16-bit words from a unit node into a caller buffer, used by the opcode 0x53 and 0x69 bodies. |
-| [SceneUnit_MeasureRange](../functions/SceneUnit_MeasureRange.md) | `0x1403130C4` | The callback that opcode 0x87 installs in the global qword_140D40940: it measures a scaled distance from a source unit to a target unit, or to a fixed three-word point when no target unit has a preview index, and retu... |
+| [SceneUnit_MeasureRange](../functions/SceneUnit_MeasureRange.md) | `0x1403130C4` | The callback that opcode 0x87 installs in the global qword_140D40940: it measures a scaled distance from a source unit to a target unit, or to a fixed three-word point when no target unit has a preview index, and... |
 | [SceneUnit_Oscillate120](../functions/SceneUnit_Oscillate120.md) | `0x140240A78` | Runs a 120-frame sequence on one unit: a callback, a helper call, two SceneUnit_ResetAndQueue4 calls with +31 and then -31, waits of 10, 50 and 60 frames, and a final clear of two bytes of the unit's preview record. |
 | [SceneUnit_ReleasePartner](../functions/SceneUnit_ReleasePartner.md) | `0x1401FB398` | When the unit node's low status bits equal 1, clears the unit's and its partner's status fields and calls the release routine for both. |
 | [SceneUnit_ResetAndQueue4](../functions/SceneUnit_ResetAndQueue4.md) | `0x140270864` | Resets a unit's state bytes and words and queues an action (code 4) with the given values through sub_1402F7C20. |
@@ -176,6 +200,39 @@ Functions: 220, Structures: 28, Globals: 5, Registries: 2, File formats: 1, Obse
 | [SceneVar_ResolveSlot](../functions/SceneVar_ResolveSlot.md) | `0x140242984` | Maps an event variable index to the address of its dword in the second task group's variable store. |
 | [SceneVar_Write](../functions/SceneVar_Write.md) | `0x140233368` | Writes one event variable by index through the second task group's copy of the variable system. |
 | [ScreenTaskSet_Run](../functions/ScreenTaskSet_Run.md) | `0x1402E9FBC` | Keeps the window tasks of one legacy screen set running; never returns. |
+| [SettlementAction_CloseRoad](../functions/SettlementAction_CloseRoad.md) | `0x140344600` | Settlement condition opcode 33: the action 'close a road between two towns'. |
+| [SettlementAction_MoveCursor](../functions/SettlementAction_MoveCursor.md) | `0x140344688` | Settlement condition opcode 36: the action 'move the map cursor to a town'. |
+| [SettlementAction_Op30](../functions/SettlementAction_Op30.md) | `0x140344538` | Settlement condition opcode 30: the action 'start a battle from a town menu row' (three arguments). |
+| [SettlementAction_Op31](../functions/SettlementAction_Op31.md) | `0x140344584` | Settlement condition opcode 31: the action 'write an event variable'. |
+| [SettlementAction_OpenBase](../functions/SettlementAction_OpenBase.md) | `0x140344640` | Settlement condition opcode 34: the action 'open the base screen of a town'. |
+| [SettlementAction_OpenBaseAlt](../functions/SettlementAction_OpenBaseAlt.md) | `0x140344664` | Settlement condition opcode 35: as opcode 34 with another result bit. |
+| [SettlementAction_OpenRoad](../functions/SettlementAction_OpenRoad.md) | `0x1403445C0` | Settlement condition opcode 32: the action 'open a road between two towns'. |
+| [SettlementAction_SetRoadMarker](../functions/SettlementAction_SetRoadMarker.md) | `0x14034494C` | Settlement condition opcode 43: fails while the map agent is busy; else an action with one argument. |
+| [SettlementAction_ShowMessage](../functions/SettlementAction_ShowMessage.md) | `0x14034450C` | Settlement condition opcode 29: the action 'show a world-menu message'. |
+| [SettlementAction_StartEvent](../functions/SettlementAction_StartEvent.md) | `0x1403443FC` | Settlement condition opcode 25: the action 'start an event'. |
+| [SettlementAction_StoreVarPairs](../functions/SettlementAction_StoreVarPairs.md) | `0x140344438` | Settlement condition opcode 26: stores four (value, argument) pairs as action arguments. |
+| [SettlementAction_WriteVarNow](../functions/SettlementAction_WriteVarNow.md) | `0x1403444DC` | Settlement condition opcode 28: writes an event variable at once and lets the walk go on. |
+| [SettlementCond_DateAtLeast](../functions/SettlementCond_DateAtLeast.md) | `0x140344298` | Settlement condition opcode 16: fails while today's date is before a given month and day. |
+| [SettlementCond_DateAtMost](../functions/SettlementCond_DateAtMost.md) | `0x14034433C` | Settlement condition opcode 17: fails once today's date is after a given month and day. |
+| [SettlementCond_GilAtLeast](../functions/SettlementCond_GilAtLeast.md) | `0x140344210` | Settlement condition opcode 14: fails unless the party has at least 10 x n gil. |
+| [SettlementCond_GilAtMost](../functions/SettlementCond_GilAtMost.md) | `0x140344254` | Settlement condition opcode 15: fails unless the party has at most 10 x n gil. |
+| [SettlementCond_PartyHasCharacter](../functions/SettlementCond_PartyHasCharacter.md) | `0x140344134` | Settlement condition opcode 4: the entry fails unless a character is in the party. |
+| [SettlementCond_RamzaBraveAtLeast](../functions/SettlementCond_RamzaBraveAtLeast.md) | `0x14034473C` | Settlement condition opcode 37: fails unless Ramza's saved Brave is at least a value. |
+| [SettlementCond_RamzaBraveAtMost](../functions/SettlementCond_RamzaBraveAtMost.md) | `0x1403447CC` | Settlement condition opcode 38: fails unless Ramza's saved Brave is at most a value. |
+| [SettlementCond_RamzaFaithAtLeast](../functions/SettlementCond_RamzaFaithAtLeast.md) | `0x140344824` | Settlement condition opcode 39: fails unless Ramza's saved Faith is at least a value. |
+| [SettlementCond_RamzaFaithAtMost](../functions/SettlementCond_RamzaFaithAtMost.md) | `0x14034487C` | Settlement condition opcode 40: fails unless Ramza's saved Faith is at most a value. |
+| [SettlementCond_ReadDateArgs](../functions/SettlementCond_ReadDateArgs.md) | `0x1403442D8` | Reads the (month, day) argument words of a settlement date test and today's month and day. |
+| [SettlementCond_SituationMet](../functions/SettlementCond_SituationMet.md) | `0x1403448D4` | Settlement condition opcode 41: the entry fails unless a UserSituation key is met. |
+| [SettlementCond_Skip1](../functions/SettlementCond_Skip1.md) | `0x14034403C` | Settlement condition opcodes 12, 13, 20 and 21: steps over one argument word and tests nothing. |
+| [SettlementCond_Skip2](../functions/SettlementCond_Skip2.md) | `0x140344044` | Settlement condition opcodes 5 to 11 and 27: steps over two argument words and tests nothing. |
+| [SettlementCond_Skip3](../functions/SettlementCond_Skip3.md) | `0x140344050` | Settlement condition opcode 23: steps over three argument words and tests nothing. |
+| [SettlementCond_Skip4](../functions/SettlementCond_Skip4.md) | `0x14034405C` | Settlement condition opcode 24: steps over four argument words and tests nothing. |
+| [SettlementCond_TownNotMarked](../functions/SettlementCond_TownNotMarked.md) | `0x140344910` | Settlement condition opcode 42: the entry fails when a town is marked. |
+| [SettlementCond_Var98AtLeast](../functions/SettlementCond_Var98AtLeast.md) | `0x14034437C` | Settlement condition opcode 18: fails unless event variable 98 is at least a value. |
+| [SettlementCond_Var98AtMost](../functions/SettlementCond_Var98AtMost.md) | `0x1403443BC` | Settlement condition opcode 19: fails unless event variable 98 is at most a value. |
+| [SettlementCond_VarAtLeast](../functions/SettlementCond_VarAtLeast.md) | `0x1403440AC` | Settlement condition opcode 2: fails unless an event variable is at least a value. |
+| [SettlementCond_VarAtMost](../functions/SettlementCond_VarAtMost.md) | `0x1403440F0` | Settlement condition opcode 3: fails unless an event variable is at most a value. |
+| [SettlementCond_VarNotEqual](../functions/SettlementCond_VarNotEqual.md) | `0x140344068` | Settlement condition opcode 1: the entry fails unless an event variable has a value. |
 | [SettlementEvent_EvaluateConditions](../functions/SettlementEvent_EvaluateConditions.md) | `0x140343AF8` | Evaluates the condition lists of one row of the settlement event data table (table 199) and reports whether the settlement's event may start. |
 | [SoundCue_Play](../functions/SoundCue_Play.md) | `0x1402BAA30` | Plays a sound cue on the first free sound channel of 13..19: remaps the cue with IdRemap_Lookup, drops it when the result is above 0x2B1, and returns the channel used or -1. |
 | [sub_1401365AC](../functions/sub_1401365AC.md) | `0x1401365AC` | Gives the input focus to one of the two option nodes of a choice window: the node the message window task calls "the cursor line" while a story choice waits. |
@@ -215,21 +272,39 @@ Functions: 220, Structures: 28, Globals: 5, Registries: 2, File formats: 1, Obse
 | [sub_14037E1E8](../functions/sub_14037E1E8.md) | `0x14037E1E8` | Opening-sequence step that builds a 0xB800 text row and advances the opening script. |
 | [sub_1403980AC](../functions/sub_1403980AC.md) | `0x1403980AC` | Third scene-instruction task of the sub_1402F8684 family: it registers a task slot, runs a frame loop and builds sprites and text. |
 | [sub_14039DA58](../functions/sub_14039DA58.md) | `0x14039DA58` | Advances the calendar held in event variables 0x67 (year), 0x2E (month) and 0x2F (day) by a number of days and updates the 64 date-keyed bytes and records beside it. |
+| [SubtitlesTimeline_Play](../functions/SubtitlesTimeline_Play.md) | `0x1401817A4` | Plays one step of the subtitle timeline on a subtitle component: optionally clears the text, then plays the state the row names. |
+| [SubtitlesTimeline_SetText](../functions/SubtitlesTimeline_SetText.md) | `0x1401816FC` | Sets the text of the subtitle component a UISubtitlesTimeline row names. |
 | [Tavern_HasNewEntries](../functions/Tavern_HasNewEntries.md) | `0x140344B68` | I: tells whether the tavern has an entry still marked new (rumours and errands), for the marker of the town menu. |
 | [TavernMenu_OnCommand](../functions/TavernMenu_OnCommand.md) | `0x14019D548` | I: the tavern screens' command handler: marks a rumour or an errand as read, takes a quest rumour, and forwards the other commands of the tavern pages. |
 | [TavernRumour_IsAvailable](../functions/TavernRumour_IsAvailable.md) | `0x14036F53C` | Answers whether rumour `id` may be listed in the tavern of `town`. |
 | [TavernRumours_BuildList](../functions/TavernRumours_BuildList.md) | `0x14036EE50` | Builds the tavern's Rumors list: walks rumour ids 0..63, keeps the ones the current town may show, and pushes each into the list widget with its new marker. |
+| [Town_IsMarked](../functions/Town_IsMarked.md) | `0x1401DF4F0` | Tells whether a town carries the 'marked' state that settlement opcode 42 tests. |
+| [UnitVoice_Request](../functions/UnitVoice_Request.md) | `0x1401D861C` | Asks for a unit voice line (a menu or deployment cue) of a voice pattern: rolls its chance, picks the cue and starts or queues it on the pattern's voice object. |
+| [UnitVoiceEntry_Create](../functions/UnitVoiceEntry_Create.md) | `0x1401D9AE0` | Builds a unit voice entry for a pattern and links it into the unit voice list. |
+| [UnitVoiceEntry_Destroy](../functions/UnitVoiceEntry_Destroy.md) | `0x1401D8170` | Destructor of a unit voice entry: stops and releases its playing handles and releases the voice bank resource. |
+| [UnitVoiceEntry_Play](../functions/UnitVoiceEntry_Play.md) | `0x1401D8500` | Plays a cue on a unit voice entry at once when its bank is ready and the delay is spent; otherwise parks the cue. |
+| [UnitVoiceEntry_Update](../functions/UnitVoiceEntry_Update.md) | `0x1401D8308` | Per-frame step of a unit voice entry (a vtable method): counts the delay down, plays the pending cue, ages the entry and drops finished handles. |
 | [UserSituation_IsMet](../functions/UserSituation_IsMet.md) | `0x1400FF8A4` | Answers whether a UserSituation condition (nxd table 90, keyed by situation and entry) holds; the UI asks it to show or lock features. |
 | [UserSituation_SetValue](../functions/UserSituation_SetValue.md) | `0x1400FF660` | Sets one situation counter and tells the registered listeners. |
 | [UserSituation_TestCheck](../functions/UserSituation_TestCheck.md) | `0x1400FFAF0` | One check of a UserSituation row against the situation store (qword_143CD9DE0): a flag byte, a counter compare or a scene variable. |
 | [WorldEncounter_Roll](../functions/WorldEncounter_Roll.md) | `0x140248BE4` | Decides whether a random battle starts at a battleground and which formation it uses. |
 | [WorldMap_ApplyProgressInfo](../functions/WorldMap_ApplyProgressInfo.md) | `0x140341094` | Applies the world-map progress rows that the story counters select to the world-map location values. |
+| [WorldMap_GuideKeyForCursor](../functions/WorldMap_GuideKeyForCursor.md) | `0x14015B970` | Returns the UIButtonGuide key of the world map footer for the location under the cursor. |
 | [WorldMap_InitLocations](../functions/WorldMap_InitLocations.md) | `0x14033EC0C` | Sets up the world-map screen: the sprite piece list, the location markers and the road markers. |
+| [WorldMap_MoveCursorToTown](../functions/WorldMap_MoveCursorToTown.md) | `0x1402D1778` | Moves the world-map cursor to a town from a settlement action. |
+| [WorldMap_OpenBaseForTown](../functions/WorldMap_OpenBaseForTown.md) | `0x1402D1CD8` | Opens the base screen of a town from a settlement action. |
+| [WorldMap_RunSettlementActions](../functions/WorldMap_RunSettlementActions.md) | `0x1402D05A0` | Evaluates the current town's settlement conditions with mask 0x1F80 and runs the first action found; when none, shows the automatic guides. |
+| [WorldMap_StartRoadAnimation](../functions/WorldMap_StartRoadAnimation.md) | `0x1402D19C8` | Starts the animation that opens or closes a world-map road. |
+| [WorldMenu_ShowPagedMessage](../functions/WorldMenu_ShowPagedMessage.md) | `0x1403460C8` | Opens a paged message window of the old world menu for an event text id and pushes it as screen kind 51. |
+| [WorldRoad_FindByTowns](../functions/WorldRoad_FindByTowns.md) | `0x140341B64` | Finds the road between two towns and prepares its animation data. |
 | [WorldRoads_BuildMarkers](../functions/WorldRoads_BuildMarkers.md) | `0x140341788` | Builds the drawable marker points of every open road on the world map. |
 | [WorldRoute_Search](../functions/WorldRoute_Search.md) | `0x1402471FC` | Recursive shortest-route search over the open world-map roads; keeps the best road list. |
+| [WorldWalk_RunTask](../functions/WorldWalk_RunTask.md) | `0x1402482F8` | The per-frame task of a world-map walk along roads: advances the step counter, places the figure between the two end points of the stretch, loads the next stretch and ends the walk at the last one. |
+| [WorldWalk_StartSegment](../functions/WorldWalk_StartSegment.md) | `0x140341A0C` | Loads one stretch of a world-map road (the way point at index segment to the next one) into the walker: its two end points, heading and length, in either direction. |
+| [WorldWalk_UpdateFigure](../functions/WorldWalk_UpdateFigure.md) | `0x1403423B8` | Turns the walk figure's change flags into the figure's animation id and its drawn position. |
 | [WorldWeather_Update](../functions/WorldWeather_Update.md) | `0x140304330` | Updates the world map weather level when the calendar advances. |
 
-## Structures (28)
+## Structures (35)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
@@ -237,13 +312,16 @@ Functions: 220, Structures: 28, Globals: 5, Registries: 2, File formats: 1, Obse
 | [CalendarDateRow](../structs/CalendarDateRow.md) | 2 | One row of CalendarTrackedDates. |
 | [EventControl](../structs/EventControl.md) | 64 | ffto::Game::Event::EventControl (vtable 0x140713658), the singleton at g_EventControl: the event-script pause overlay and its hold-to-skip. |
 | [EventGenericLookSet](../structs/EventGenericLookSet.md) | 32 | One row of the EventGenericLookSets table. |
+| [EventIdDatabase](../structs/EventIdDatabase.md) |  | The object in g_EventIdDatabase: a map from event number to the ScenarioId row that holds its dialogue file, with the group lists used to load the texts of related events together. |
 | [EventOperandLengthRow](../structs/EventOperandLengthRow.md) | 1 | Operand length of one opcode. |
 | [EventPanelRow](../structs/EventPanelRow.md) | 56 | One row of the EventPanelRows tables. |
 | [EventSideYaw](../structs/EventSideYaw.md) | 2 | One row of the EventSideYawTargets table. |
 | [EventSoundGroup](../structs/EventSoundGroup.md) | 4 | One row of the EventSoundGroups table: four sound effect numbers played together. |
 | [EventViewerEntry](../structs/EventViewerEntry.md) | 2 | One row of the EventViewerList table. |
+| [EventWindowCommandRecord](../structs/EventWindowCommandRecord.md) | 12 | One recorded command tag of an event window text: where it sat in the text and its value. |
 | [FaceShapeId](../structs/FaceShapeId.md) | 4 | One row of the FaceSlotShapeIds table. |
 | [LocationMarker](../structs/LocationMarker.md) | 8 | One row of the LocationMarkerOffsets table. |
+| [MovieSubtitlePlayer](../structs/MovieSubtitlePlayer.md) |  | The state of the movie subtitle player (the object at +72 of the movie screen object that MovieSubtitles_Step runs for): which UISubtitles set it plays, the next entry, the current line and the timeline steps it last... |
 | [MusicSlotRecordsRow](../structs/MusicSlotRecordsRow.md) | 12 | One row of the MusicSlotRecords table. |
 | [NxdDataEnhancedBattleEventRow](../structs/NxdDataEnhancedBattleEventRow.md) | 40 | One row of the nxd.enhanced_battle_event table (data table). |
 | [NxdDataEnhancedWorldEventRow](../structs/NxdDataEnhancedWorldEventRow.md) | 32 | One row of the nxd.enhanced_world_event table (data table). |
@@ -254,15 +332,19 @@ Functions: 220, Structures: 28, Globals: 5, Registries: 2, File formats: 1, Obse
 | [NxdDataScenarioIdRow](../structs/NxdDataScenarioIdRow.md) | 16 | One row of the nxd.scenario_id table (data table). |
 | [PoseCodeFlag](../structs/PoseCodeFlag.md) | 1 | One row of the EventPoseCodeFlags table. |
 | [RandomEncounterRow](../structs/RandomEncounterRow.md) | 24 | One row of the RandomEncounters table. |
+| [RoadPointList](../structs/RoadPointList.md) |  | The drawn way points of one world-map road (exe.worldmap.road_point_lists, 48 pointers, roads 0..47). |
 | [RoadPointListPointer](../structs/RoadPointListPointer.md) | 8 | One row of the RoadPointLists table. |
+| [RoadRecord](../structs/RoadRecord.md) |  | One road of the world map as the executable stores it: a four-byte header followed by its way points. |
+| [RoadWayPoint](../structs/RoadWayPoint.md) | 12 | One way point of a world-map road: its position, the heading of the stretch that starts there and that stretch's walk length. |
 | [ScenarioSetupRow](../structs/ScenarioSetupRow.md) | 24 | One row of the ScenarioSetup table: the scene setup of one story event, keyed by the event number; read field by field by ScenarioSetup_ApplyRecord (scene variables) and turned into the per-event word. |
 | [SettlementEventPick](../structs/SettlementEventPick.md) | 10 | One row of the SettlementEventPicks table. |
 | [SpritePieceTemplate](../structs/SpritePieceTemplate.md) | 24 | One row of the WorldMapSpritePieceTemplates table. |
 | [TownMenuKind](../structs/TownMenuKind.md) | 4 | One row of the TownMenuKindBySettlement table. |
 | [TriggerConditionArgCount](../structs/TriggerConditionArgCount.md) | 1 | One row of the TriggerConditionArgCounts table. |
+| [UnitVoiceEntry](../structs/UnitVoiceEntry.md) | 48 | The object (at +16 of a 72-byte list node) that plays the menu and deployment voice lines of one voice pattern. |
 | [WorldMapRoad](../structs/WorldMapRoad.md) | 8 | One row of the WorldMapRoads table. |
 
-## Globals (5)
+## Globals (7)
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -271,13 +353,19 @@ Functions: 220, Structures: 28, Globals: 5, Registries: 2, File formats: 1, Obse
 | [g_EventWorkPtr](../globals/g_EventWorkPtr.md) | `0x14078DCE8` | `ptr` | Pointer to the event work block at 0x140D40060; the event tasks reach their work area through it. |
 | [g_ScreenFade](../globals/g_ScreenFade.md) | `0x142FF9E08` | `uint64` | The fade and skip state: the low dword is the fade alpha, the high dword the skip state (0 none, 1 requested, 2 skipping). |
 | [g_SkipRequestSource](../globals/g_SkipRequestSource.md) | `0x142FF9EF4` | `uint64` | The skip-request source: its high dword is copied into the fade/skip state by the event runner. |
+| [g_WorldWalkFigure](../globals/g_WorldWalkFigure.md) | `0x140D493E0` | `event system` | qword: flags of the walking figure (bit 0 position changed, bit 1 heading changed, bit 2 selects the animation set), the high dword is the heading; the figure position is the qword at +0x10 (0x140D493F0) |
+| [g_WorldWalkState](../globals/g_WorldWalkState.md) | `0x140D8DBB0` | `event system` | block: the state of the world-map walk along roads (flag dword: bit 0 active, bit 1 reversed; road index +4, segment index +8, segment count +12, step counter +16, stretch length +20, locations +104 / +108, heading... |
 
-## Registries (2)
+## Registries (6)
 
 | Name | Summary |
 |---|---|
+| [BattleTriggerConditionOpcodes](../registries/BattleTriggerConditionOpcodes.md) | The opcodes of the battle trigger-condition words (the EnhancedBattleEvent condition column), with the result of BattleEventCond_Eval and the number of argument words the builder writes after each. |
 | [EventVariableRanges](../registries/EventVariableRanges.md) | The runs of event variable ids that mirror a game table: the id is a base plus the row key of that table, and the value is a flag or a small state. |
 | [EventVariables](../registries/EventVariables.md) | The event variable space: 1024 ids that the event scripts, the world map, the menus and the battle loader read and write through one accessor. |
+| [EventWindowCommandWords](../registries/EventWindowCommandWords.md) | The eight command words of the event window text (exe.ui.event_command_names): the index of a word is its meaning. |
+| [SeDefineLinkTypes](../registries/SeDefineLinkTypes.md) | The link type words of a SeDefine row (the user-interface sound table) and what the play and stop routines do with the linked id. |
+| [SettlementConditionOpcodes](../registries/SettlementConditionOpcodes.md) | The 44 opcodes of the settlement condition words (the EnhancedWorldEvent condition column): each is a test (it can fail the entry), an action (it sets result bits that the caller asking for them acts on), or a skip... |
 
 ## File formats (1)
 
@@ -285,33 +373,49 @@ Functions: 220, Structures: 28, Globals: 5, Registries: 2, File formats: 1, Obse
 |---|---|---|
 | [SoundBankSab](../formats/SoundBankSab.md) |  | sound/common/sound.sab (0006.pac, 78 MB, stored uncompressed): a SEAD sound bank ('sabf' version 2) whose 690 sounds are the ids SoundCue_Play accepts (0..0x2B1); the audio is CRI HCA, not encrypted. |
 
-## Observed behaviours (23)
+## Flows (5)
+
+| Name | Summary |
+|---|---|
+| [BattleTriggerConditionsFromRowsToScan](../flows/BattleTriggerConditionsFromRowsToScan.md) | How the EnhancedBattleEvent rows of a scenario become the battle trigger-condition words and when they are scanned. |
+| [MovieSubtitleStepPerFrame](../flows/MovieSubtitleStepPerFrame.md) | How the subtitles of a movie are started from the UISubtitles rows while the movie plays. |
+| [ScenarioTextLoadForEvent](../flows/ScenarioTextLoadForEvent.md) | How the dialogue file of an event is found and loaded before the event's script runs. |
+| [WorldMapRoadOpenOrClose](../flows/WorldMapRoadOpenOrClose.md) | How a settlement condition entry opens or closes a world-map road: from the condition words to the road flag in the event variables. |
+| [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md) | How the figure walks a road: a stretch is loaded, the step counter runs to its length, the next stretch is loaded, the last one ends the walk. |
+
+## Observed behaviours (29)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [EntryRowMarksEventSkipOnce](../behaviors/EntryRowMarksEventSkipOnce.md) | engine (event skip) | An entry override row can mark its battle's events as skippable only once: the interpreter checks bytes +0x93, +0x94 and +0x95 of the battle's first row along with the EventId skip-once byte. |
-| [EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping](../behaviors/EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping.md) | engine (event script load, EventId table) | When the current event changes and skipping is enabled, EventScript_LoadCurrent looks up the EventId row (data table 156) of the event number and reads its byte +32 without testing the lookup result: an event number w... |
-| [EventSoundGroupAndMusicSlotOperandWidths](../behaviors/EventSoundGroupAndMusicSlotOperandWidths.md) | engine (event sound commands) | The event sound group number reaches the player as a byte of a command record (class 44), as the replay of that byte from a word of the command state, or as the value of event variable 93 (a 32-bit cell); the music sl... |
+| [EventConditionTablesAreByteCode](../behaviors/EventConditionTablesAreByteCode.md) | engine (EnhancedBattleEvent, EnhancedWorldEvent) | Both condition tables are byte-code built from rows: a row is one word (the opcode) plus the argument columns that opcode uses; an entry is an AND chain that ends at the first false test or at an action. |
+| [EventIdFlagColumns](../behaviors/EventIdFlagColumns.md) | engine (EventId table) | The read EventId columns and what the code does with them: message_group (message loading), skip_fixup (a fix-up of a skipped event), no_weather_sound, no_story_prompt, no_turn_voice, sead_state_parameter. |
+| [EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping](../behaviors/EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping.md) | engine (event script load, EventId table) | When the current event changes and skipping is enabled, EventScript_LoadCurrent looks up the EventId row (data table 156) of the event number and reads its byte +32 without testing the lookup result: an event number... |
+| [EventSoundGroupAndMusicSlotOperandWidths](../behaviors/EventSoundGroupAndMusicSlotOperandWidths.md) | engine (event sound commands) | The event sound group number reaches the player as a byte of a command record (class 44), as the replay of that byte from a word of the command state, or as the value of event variable 93 (a 32-bit cell); the music... |
 | [EventVariableWriteLock](../behaviors/EventVariableWriteLock.md) | event variables | The rule that decides whether a store into the event variable space is kept. |
-| [MusicCommandWordHasEighteenOperandsAndSixOfThemOnlyWriteZeroOrTestNonzero](../behaviors/MusicCommandWordHasEighteenOperandsAndSixOfThemOnlyWriteZeroOrTestNonzero.md) | engine (event command state) | The 16-bit word at 0x14186246A (the music id and slot of the command state) is addressed by eighteen instructions in seven functions; six of them only clear it or test it for nonzero, twelve read the id or the slot or... |
-| [MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath](../behaviors/MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath.md) | engine (music requests) | The music sound id (1-based; the file is `sound/music/music_%05u.sab` of id minus one) reaches the music player by four routes with different widths: a command byte, a 16-bit state word shared with the slot number, a ... |
-| [MusicParameterOfTheAudioQueueIsASmallConstantOrTheCommandWord](../behaviors/MusicParameterOfTheAudioQueueIsASmallConstantOrTheCommandWord.md) | engine (audio command queue, kind 1) | Every stock producer of a kind 1 (play music) entry of the audio command queue passes either a small constant or the 16-bit command word of the command state; no stock parameter has a bit above 0x2FF set, so bits 12 a... |
-| [MusicTrackFilesAreOpenedByNameThroughTheFileManager](../behaviors/MusicTrackFilesAreOpenedByNameThroughTheFileManager.md) | engine (music) | A music change queued on the audio command queue ends in EventMusic_LoadTrack, which builds the file name sound/music/music_NNNNN.sab from the track number (the music id minus 1) and opens it through the game's file m... |
-| [RumourNewFlagsAreIndexedByTheLowByteOfTheId](../behaviors/RumourNewFlagsAreIndexedByTheLowByteOfTheId.md) | engine (tavern rumours) | Every reader and the writer of the rumour new flags guards the index with a test of the LOW BYTE of the id (taken as a signed byte, it must be 0..63, and that byte is the index), so an id whose low byte is 0..63 index... |
+| [MusicCommandWordHasEighteenOperandsAndSixOfThemOnlyWriteZeroOrTestNonzero](../behaviors/MusicCommandWordHasEighteenOperandsAndSixOfThemOnlyWriteZeroOrTestNonzero.md) | engine (event command state) | The 16-bit word at 0x14186246A (the music id and slot of the command state) is addressed by eighteen instructions in seven functions; six of them only clear it or test it for nonzero, twelve read the id or the slot... |
+| [MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath](../behaviors/MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath.md) | engine (music requests) | The music sound id (1-based; the file is `sound/music/music_%05u.sab` of id minus one) reaches the music player by four routes with different widths: a command byte, a 16-bit state word shared with the slot number, a... |
+| [MusicParameterOfTheAudioQueueIsASmallConstantOrTheCommandWord](../behaviors/MusicParameterOfTheAudioQueueIsASmallConstantOrTheCommandWord.md) | engine (audio command queue, kind 1) | Every stock producer of a kind 1 (play music) entry of the audio command queue passes either a small constant or the 16-bit command word of the command state; no stock parameter has a bit above 0x2FF set, so bits 12... |
+| [MusicTrackFilesAreOpenedByNameThroughTheFileManager](../behaviors/MusicTrackFilesAreOpenedByNameThroughTheFileManager.md) | engine (music) | A music change queued on the audio command queue ends in EventMusic_LoadTrack, which builds the file name sound/music/music_NNNNN.sab from the track number (the music id minus 1) and opens it through the game's file... |
+| [RumourNewFlagsAreIndexedByTheLowByteOfTheId](../behaviors/RumourNewFlagsAreIndexedByTheLowByteOfTheId.md) | engine (tavern rumours) | Every reader and the writer of the rumour new flags guards the index with a test of the LOW BYTE of the id (taken as a signed byte, it must be 0..63, and that byte is the index), so an id whose low byte is 0..63... |
 | [RumourReadWritesEventVariables](../behaviors/RumourReadWritesEventVariables.md) | engine (tavern) | Reading a rumour that has a counter raises the counter once and then writes the event variables listed in its row; the variable number 102 is a prefix, not a variable. |
-| [ScenarioWordLinksRecordsByATenBitKeyAndLivesInTheBattleCapture](../behaviors/ScenarioWordLinksRecordsByATenBitKeyAndLivesInTheBattleCapture.md) | engine (scenario setup, battle capture) | The scenario setup records are turned into one 16-bit word per EVENT NUMBER (an 887-word array indexed by scene variable 39); a word holds a 10-bit link to another record by event number plus flag bits, and the battle... |
+| [ScenarioSetupRowReaders](../behaviors/ScenarioSetupRowReaders.md) | engine (scenario setup rows, 24 bytes each) | Which bytes of a scenario setup row are read and where. |
+| [ScenarioWordLinksRecordsByATenBitKeyAndLivesInTheBattleCapture](../behaviors/ScenarioWordLinksRecordsByATenBitKeyAndLivesInTheBattleCapture.md) | engine (scenario setup, battle capture) | The scenario setup records are turned into one 16-bit word per EVENT NUMBER (an 887-word array indexed by scene variable 39); a word holds a 10-bit link to another record by event number plus flag bits, and the... |
 | [SceneSkipState](../behaviors/SceneSkipState.md) | every skippable story scene: event scripts (world map, town, battle) and movies | Whether the scene on screen can be skipped with the pause overlay + hold, and which kind of scene it is, read from memory without any input. |
-| [ScreenMusicComesFromBGMTransitionRows](../behaviors/ScreenMusicComesFromBGMTransitionRows.md) | engine (music) | Screens such as the title's play-mode page, the save and load list and the tavern start their music through sub_1401D9174 with a BGMTransition row number: the row names a SoundEnhanced row, whose Unknown10 is the musi... |
+| [ScreenMusicComesFromBGMTransitionRows](../behaviors/ScreenMusicComesFromBGMTransitionRows.md) | engine (music) | Screens such as the title's play-mode page, the save and load list and the tavern start their music through sub_1401D9174 with a BGMTransition row number: the row names a SoundEnhanced row, whose Unknown10 is the... |
 | [SoundCuesAreRemappedBeforeTheyPlay](../behaviors/SoundCuesAreRemappedBeforeTheyPlay.md) | engine | Every sound cue goes through SoundCue_Play, which first remaps it with IdRemap_Lookup (table g_IdRemapPairs, 406 rows of 7 from/to pairs) and drops any result above 0x2B1. |
+| [StockTown22Entry11WritesVariable0](../behaviors/StockTown22Entry11WritesVariable0.md) | engine (EnhancedWorldEvent, stock data) | The stock entry 11 of town 22 (opcode 31 with values [0]) makes the callers that act on mask 64 write event variable 0 = 0 whenever it is reached. |
 | [StoryChoiceBalloon](../behaviors/StoryChoiceBalloon.md) | story scenes: a dialogue balloon with several selectable lines | A choice balloon is an ordinary message whose text contains the control code 0xFB (options start on this line) and 0xFC (run the choice). |
-| [StoryEventListBuildsASharedBoardArrayFromBitVariablesAndHoldsTextReferences](../behaviors/StoryEventListBuildsASharedBoardArrayFromBitVariablesAndHoldsTextReferences.md) | engine (tavern list pages, story event list) | A list of replayable story events has 78 entries: 64 plain ones that read event variables 444 to 507 and 14 special ones that read 427 to 440 (only 430, 433 and 440 can be listed); a listed entry is a 16-bit text refe... |
+| [StoryEventListBuildsASharedBoardArrayFromBitVariablesAndHoldsTextReferences](../behaviors/StoryEventListBuildsASharedBoardArrayFromBitVariablesAndHoldsTextReferences.md) | engine (tavern list pages, story event list) | A list of replayable story events has 78 entries: 64 plain ones that read event variables 444 to 507 and 14 special ones that read 427 to 440 (only 430, 433 and 440 can be listed); a listed entry is a 16-bit text... |
 | [StoryProgressEventVariable110DecidesWhichStoryBattleAWorldMapSiteLoads](../behaviors/StoryProgressEventVariable110DecidesWhichStoryBattleAWorldMapSiteLoads.md) | engine (story progress) | Event variable 110 holds the story's progress step. |
-| [TavernRumoursListGossipRowsByIdTownMaskAndUnlockVariable](../behaviors/TavernRumoursListGossipRowsByIdTownMaskAndUnlockVariable.md) | engine (tavern rumours) | The tavern's Rumors list holds the nxd Gossip rows whose ids pass an availability test: ids 0..63 are walked; an id is listed when its Gossip row exists, its condition is met, and either its Gossip flag is set or the ... |
+| [TavernRumoursListGossipRowsByIdTownMaskAndUnlockVariable](../behaviors/TavernRumoursListGossipRowsByIdTownMaskAndUnlockVariable.md) | engine (tavern rumours) | The tavern's Rumors list holds the nxd Gossip rows whose ids pass an availability test: ids 0..63 are walked; an id is listed when its Gossip row exists, its condition is met, and either its Gossip flag is set or the... |
 | [TestBattleModeVariable510](../behaviors/TestBattleModeVariable510.md) | engine (battle set-up) | Variable 510 marks a test battle started from the old world menu's map number entry; several battle set-up steps read it and take a shortened path. |
 | [TodaysCalendarDateIsHeldInEventVariables46And47](../behaviors/TodaysCalendarDateIsHeldInEventVariables46And47.md) | engine (calendar) | The calendar's current month and day are event variables 46 (month 1..12) and 47 (day). |
-| [TrackedDateCountersAreCopiedBySixteenByteMovesInFiveSequences](../behaviors/TrackedDateCountersAreCopiedBySixteenByteMovesInFiveSequences.md) | engine (calendar counters) | Outside the two counting loops, the 64 counter bytes are moved only by sequences of four 16-byte moves: the save pack and unpack, the checkpoint writer and reader, the battle capture's errand-state copy in both direct... |
-| [TrackedDateCountersAreCountedByTwoFunctionsAndShownByTheLevelListPage](../behaviors/TrackedDateCountersAreCountedByTwoFunctionsAndShownByTheLevelListPage.md) | engine (calendar counters, second tavern list) | Each of 64 tracked date slots owns one counter byte (cap 99) in a 64-byte block; the daily calendar tick and the jump by N days count a slot when its date is reached; the page of the second tavern list prints the coun... |
-| [TrackedDateLoopsVisitEverySlotBelowTheirBoundAndTheJumpAddsTheYearsToEachOne](../behaviors/TrackedDateLoopsVisitEverySlotBelowTheirBoundAndTheJumpAddsTheYearsToEachOne.md) | engine (calendar counters) | The daily tick and the jump by N days walk the slots from 1 (the tick) or 0 (the jump) up to a bound of 64 and treat every slot they visit alike: the tick counts a slot whose pair equals today, the jump adds the whole... |
+| [TrackedDateCountersAreCopiedBySixteenByteMovesInFiveSequences](../behaviors/TrackedDateCountersAreCopiedBySixteenByteMovesInFiveSequences.md) | engine (calendar counters) | Outside the two counting loops, the 64 counter bytes are moved only by sequences of four 16-byte moves: the save pack and unpack, the checkpoint writer and reader, the battle capture's errand-state copy in both... |
+| [TrackedDateCountersAreCountedByTwoFunctionsAndShownByTheLevelListPage](../behaviors/TrackedDateCountersAreCountedByTwoFunctionsAndShownByTheLevelListPage.md) | engine (calendar counters, second tavern list) | Each of 64 tracked date slots owns one counter byte (cap 99) in a 64-byte block; the daily calendar tick and the jump by N days count a slot when its date is reached; the page of the second tavern list prints the... |
+| [TrackedDateLoopsVisitEverySlotBelowTheirBoundAndTheJumpAddsTheYearsToEachOne](../behaviors/TrackedDateLoopsVisitEverySlotBelowTheirBoundAndTheJumpAddsTheYearsToEachOne.md) | engine (calendar counters) | The daily tick and the jump by N days walk the slots from 1 (the tick) or 0 (the jump) up to a bound of 64 and treat every slot they visit alike: the tick counts a slot whose pair equals today, the jump adds the... |
+| [UserSituationRowHasThreeCheckSlots](../behaviors/UserSituationRowHasThreeCheckSlots.md) | engine (conditions) | A UserSituation entry holds exactly three check slots; each slot has a check type, a subject, a second subject, two values and a blocking result. |
+| [WeatherBySeasonIndexing](../behaviors/WeatherBySeasonIndexing.md) | engine (weather table, 56 bytes) | How WorldWeather_Update indexes its table: boundaries at +48, season picks, adjustments in a 4 x 10 block. |
 
 ## Tables (29)
 

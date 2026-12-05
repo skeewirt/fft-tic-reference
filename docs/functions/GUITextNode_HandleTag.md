@@ -26,6 +26,10 @@ Executes one in-string control code of a text node (newline, alignment, colour p
 - Calls: [GUITextNode_FinishLine](GUITextNode_FinishLine.md), [GUITextNode_PlaceIcon](GUITextNode_PlaceIcon.md), [UITable_GetRow](UITable_GetRow.md)
 - Reads: [g_GUIFontTable](../globals/g_GUIFontTable.md)
 
+## Referenced by
+
+- Observed behaviours: [UIFontTypeColumnsInUse](../behaviors/UIFontTypeColumnsInUse.md)
+
 ## Notes
 
 The name is ours (IDB: sub_1403DD3A0). Corrects the sheets GUITextNode_PlaceIcon / WrapLine only by adding the full code map: the icon tag is 0xE104 (V here). The mapping of 0xE004.. to alignment names (left / centre / right ...) is I: values 0, 1, 2, 4 are the node alignment enum, which GUITextNode_FinishLine uses.

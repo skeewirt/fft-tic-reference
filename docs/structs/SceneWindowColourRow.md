@@ -20,6 +20,8 @@ One row of BattleSceneWindowColours.
 ## Referenced by
 
 - Described by tables: [BattleSceneWindowColours](../tables/BattleSceneWindowColours.md)
+- Observed behaviours: [SceneWindowColourRowsOnlyCornerBytesRead](../behaviors/SceneWindowColourRowsOnlyCornerBytesRead.md)
+- Read by: [SceneWindow_ScaleCornerColours](../functions/SceneWindow_ScaleCornerColours.md)
 
 ## Open questions
 

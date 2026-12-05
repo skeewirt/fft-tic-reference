@@ -26,7 +26,7 @@ The game's checked copy: copies the smaller of the destination size and the coun
 
 ## Referenced by
 
-- Called by: [Ai_UnitTurnStep](Ai_UnitTurnStep.md), [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md), [Battle_ResolveAction](Battle_ResolveAction.md), [Battle_StatusResolve](Battle_StatusResolve.md), [Battle_StoreActionForMimics](Battle_StoreActionForMimics.md), [ClassicMenu_LoadPageArtPack](ClassicMenu_LoadPageArtPack.md), [Formula_04_MagicGun](Formula_04_MagicGun.md)
+- Called by: [Ai_UnitTurnStep](Ai_UnitTurnStep.md), [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md), [Battle_ResolveAction](Battle_ResolveAction.md), [Battle_StatusResolve](Battle_StatusResolve.md), [Battle_StoreActionForMimics](Battle_StoreActionForMimics.md), [ClassicMenu_LoadPageArtPack](ClassicMenu_LoadPageArtPack.md), [EffectObject_BuildFrameQuad](EffectObject_BuildFrameQuad.md), [Formula_04_MagicGun](Formula_04_MagicGun.md)
 - Observed behaviours: [BattleCommandMenuCarriesSetsAsBytes](../behaviors/BattleCommandMenuCarriesSetsAsBytes.md)
 
 ## Notes

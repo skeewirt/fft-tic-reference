@@ -28,6 +28,7 @@ Adds gil to the party for a unit on the player side: an amount, plus a quarter o
 ## Referenced by
 
 - Called by: [Inventory_ReturnItem](Inventory_ReturnItem.md)
+- Observed behaviours: [PartyGilIsCappedAtEveryWrite](../behaviors/PartyGilIsCappedAtEveryWrite.md)
 
 ## Notes
 

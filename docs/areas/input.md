@@ -2,7 +2,7 @@
 
 Pointer polling and input state.
 
-Functions: 24, Structures: 12, Globals: 1, Registries: 3, Flows: 1, Observed behaviours: 1, Tables: 9.
+Functions: 24, Structures: 12, Globals: 1, Registries: 3, Flows: 1, Observed behaviours: 2, Tables: 9.
 
 ## Functions (24)
 
@@ -70,10 +70,11 @@ Functions: 24, Structures: 12, Globals: 1, Registries: 3, Flows: 1, Observed beh
 |---|---|
 | [InputBindingBuild](../flows/InputBindingBuild.md) | How the UIKeyAssign rows become the live bindings of the input module and how a binding is read each frame. |
 
-## Observed behaviours (1)
+## Observed behaviours (2)
 
 | Name | Scope | Summary |
 |---|---|---|
+| [KeyBindingDwordLayout](../behaviors/KeyBindingDwordLayout.md) | engine (input rows, UIKeyAssign, UIKeyConfig) | How a key binding dword of the input rows is laid out, and how the saved key configuration replaces default keys. |
 | [KeyLongPress](../behaviors/KeyLongPress.md) | engine (input rows) | A long-press binding reports pressed and held only after 1000 ms down: the pad flag 0x10000 and the key flag 0x80000. |
 
 ## Tables (9)

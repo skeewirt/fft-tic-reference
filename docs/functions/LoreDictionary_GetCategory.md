@@ -16,6 +16,10 @@ Returns a glossary row's category.
 
 - V: returns lore_dictionary_category (+0x10).
 
+## Referenced by
+
+- Called by: [GlossaryList_OnOpenEntry](GlossaryList_OnOpenEntry.md)
+
 ## Open questions
 
 None recorded.

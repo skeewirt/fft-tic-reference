@@ -24,8 +24,8 @@ Poachers' Den stock: one count per item id 0..260 (PoachersDen_AddStock adds to 
 
 ## Notes
 
-V: PoachersDen_AddStock clamps a count to 0..255 and is the only mutator of this store that game logic calls; its only direct caller is Shop_BuildItemList, which passes a delta of 0, so on that path the function only reads.
+V: PoachersDen_AddStock clamps a count to 0..255 and is the only mutator of this store that game logic calls; its only direct caller is Shop_BuildItemList, which passes a delta of 0, so on that path the function only reads. V: nothing else raises it either: the mutator's address is referenced by no data, the array's other references are whole-array copies (save pack / unpack, battle snapshot, checkpoint) and the reset, and a poach goes to the per-poach stores (PoachStock_Add, g_PoachCount). The store stays as a save or a new game left it.
 
 ## Open questions
 
-? the path that raises the den stock (poaching): no direct call to the mutator with a non-zero delta exists in the image.
+None recorded.

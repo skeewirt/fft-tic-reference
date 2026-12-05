@@ -1,0 +1,30 @@
+# Ai_LinePathClear
+
+- **Address:** `0x140312D4C`
+- **Area:** [Battle](../areas/battle.md)
+- **Prototype:** `int Ai_LinePathClear(void *path)`
+- **Callers:** Ai_TryTargetTile, sub_140312ED0
+- **Callees:** sub_1403125D0
+
+Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
+
+## Purpose
+
+Walks the straight segment from the user to the target and tells whether no obstacle unit is hit.
+
+## Behavior
+
+- V: steps along the segment and tests each point against the obstacle list with sub_1403125D0; returns 1 when clear.
+- I: the exact step geometry.
+
+## Referenced by
+
+- Called by: [Ai_TryTargetTile](Ai_TryTargetTile.md)
+
+## Notes
+
+Name is ours.
+
+## Open questions
+
+None recorded.

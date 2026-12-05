@@ -16,18 +16,20 @@ Rebuilds the in-memory UIFontSet row vector from UI table id 21: each 80-byte ro
 
 - V: table[3] = table[2] (end = begin: the vector is emptied first). Vector members: begin table[2], end table[3], cap table[4] (the `a1+1` base is passed to the grow helper sub_1403EEECC).
 - V: count = sub_1403DBBBC(21); for i in 0..count-1, src = UITable_GetRow(21, i); dst row is built on the stack (80 bytes) with UIFontSetRow_Default first.
-- V: field copy (src offset -> dst offset): +4 -> +0, +8 -> +4, +12 -> +12... precisely: src dwords 1,2,3 -> dst +0, +4, +12; src +84..+87 (4 bytes) -> dst +8; src dword 4 -> dst +20, dword 5 -> +24; dword 22 -> +16(low of 2nd qword group), 23 -> +20 region, 24 -> +24 region as decompiled (stack-temporary layout, see raw decompile); src +56, +72, +76, +80 bytes -> dst bytes at +68..+74 area.
+- V (2026-12-03, from the disassembly 0x1403D9793..0x1403D988C): field copy, nxd record offset -> in-memory row offset: +0x04 -> +0x00 (font type for Japanese / default), +0x08 -> +0x04, +0x0C -> +0x0C, +0x10 -> +0x14, +0x14 -> +0x18, +0x18 -> +0x20, +0x1C -> +0x24, +0x20 -> +0x2C, +0x24 -> +0x30, +0x30 -> +0x3C, +0x34 -> +0x40, byte +0x38 -> +0x44 (font type for English / French / German), bytes +0x48 / +0x4C / +0x50 -> +0x48 / +0x49 / +0x4A (Simplified Chinese / Traditional Chinese / Korean), colours +0x54 -> +0x08, +0x58 -> +0x10, +0x5C -> +0x1C, +0x60 -> +0x28. The row's +0x34 / +0x38 (edge softness 0.1, five-tap switch 1.0) keep the defaults.
+- V: the nxd columns +0x00, +0x28, +0x2C, +0x3C, +0x40 and +0x44 are copied nowhere and read by no other code.
 - V: if end == cap it calls the grow helper sub_1403EEECC(table+1, end, &tmp); else copies five 16-byte blocks to *end and adds 80 to table[3].
 - V: callers: sub_1403D5934 (0x1403D5A25) and a data ref 0x143D41560.
-- I: the column to field mapping above is only approximate: the decompiler merged the stack temporary into overlapping xmm stores. Treat exact offsets as ? until the per-row layout is read from disassembly.
 
 ## State touched
 
 - Calls: [UITable_GetRow](UITable_GetRow.md), [UIFontSetRow_Default](UIFontSetRow_Default.md)
+- Writes: [UIFontSetRuntimeRow](../structs/UIFontSetRuntimeRow.md)
 
 ## Referenced by
 
 - Called by: [UiNames_InstallCoreNames](UiNames_InstallCoreNames.md)
+- Observed behaviours: [SdfPaletteSlotMeaning](../behaviors/SdfPaletteSlotMeaning.md)
 
 ## Notes
 
@@ -35,4 +37,4 @@ Row size 80 is confirmed by both Load (add 80) and GetSetRow (/80 and *80). The 
 
 ## Open questions
 
-? exact per-column mapping (see behaviour 3). ? what the source row size is (largest src offset read is +87).
+? what the source row size is (largest src offset read is +0x63).

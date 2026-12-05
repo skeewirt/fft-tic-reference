@@ -26,6 +26,10 @@ Fills the glossary detail page (part read).
 
 - Observed behaviours: [ClearMarkAppearsOnFourScreens](../behaviors/ClearMarkAppearsOnFourScreens.md)
 
+## Notes
+
+Added 2026-12-03: the glossary category (LoreDictionary_GetCategory) sets the frame of two nodes (+4312 and +4320) to 1 / 2 / 3 for categories 1 / 2 / 3 (0 otherwise). For the open tab's category (tbl_GlossaryTabCategory indexed by the dword at +4472): category 1 plays 'Person'; category 3 shows the term icon (icon, +0x24) at +1792. I: another branch, read in part, apparently the places tab, plays 'Map' / 'Base' / 'All' on the node at +3536 by whether icon (+0x24) and icon_2 (+0x28) are set (icons into +1248 and +1384).
+
 ## Open questions
 
 None recorded.

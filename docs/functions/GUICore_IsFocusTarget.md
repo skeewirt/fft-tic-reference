@@ -18,7 +18,7 @@ Tests whether (widget, node) is the current GUI focus: compares the three keys (
 
 ## Referenced by
 
-- Called by: [GUIComponentList_LayoutSlots](GUIComponentList_LayoutSlots.md), [GUICore_FocusNode](GUICore_FocusNode.md)
+- Called by: [GUIComponentList_LayoutSlots](GUIComponentList_LayoutSlots.md), [GUICore_FocusNode](GUICore_FocusNode.md), [MenuButtonLeft_SetFocus](MenuButtonLeft_SetFocus.md)
 
 ## Open questions
 

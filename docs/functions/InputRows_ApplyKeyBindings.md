@@ -29,7 +29,7 @@ Builds the two keyboard bindings of every action row from the key-assignment tab
 
 - Appears in flows: [InputBindingBuild](../flows/InputBindingBuild.md)
 - Called by: [InputRows_Rebuild](InputRows_Rebuild.md)
-- Observed behaviours: [KeyLongPress](../behaviors/KeyLongPress.md)
+- Observed behaviours: [KeyBindingDwordLayout](../behaviors/KeyBindingDwordLayout.md), [KeyLongPress](../behaviors/KeyLongPress.md)
 
 ## Notes
 

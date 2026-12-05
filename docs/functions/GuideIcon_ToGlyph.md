@@ -19,10 +19,14 @@ Maps a guide-bar icon number (UIButtonGuide guide_icon / guide_icon_2) and a var
 - V: icons 3..12, 14, 20 and 21 map to glyphs 3, 1, 2, 4, 5, 8, 6, 9, 7, 10, 12, 14, 15 in that order, but only when the variant byte is 0; with a non-zero variant nothing is drawn.
 - V: the glyph is drawn with sub_1403DC7BC.
 
+## Referenced by
+
+- Observed behaviours: [GuideButtonVariantBytes](../behaviors/GuideButtonVariantBytes.md)
+
 ## Notes
 
-Name is ours. The two variant bytes are UIButtonGuide +0x24 and +0x26.
+Name is ours. The variant byte (V, 2026-12-03) is UIButtonGuide +0x24 (hold_gauge, first button) or +0x26 (hides_icon_2, second button); a non-zero byte gives no glyph for icons 3..12, 14, 20 and 21.
 
 ## Open questions
 
-? what the variant byte stands for.
+? what the second button's variant byte means to a player beyond hiding the icon.

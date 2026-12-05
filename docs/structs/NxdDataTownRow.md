@@ -18,7 +18,7 @@ One row of the nxd.town table (English text table; the other languages share the
 | <a id="description"></a>`0x4` | description | `string (int32 offset)` | M | Measured over every stock row: The plain word for what the column holds. Observed in the stock rows: 47 distinct values, 2 empty. |
 | <a id="map_x"></a>`0x8` | map_x | `int32` | V | Read in the code: X position of the location on the world map, an integer converted to float (cvtdq2ps) for the map screen. Observed in the stock rows: 0 to 3035, 46 distinct values. |
 | <a id="map_y"></a>`0xC` | map_y | `int32` | V | Read in the code: Y position of the location on the world map (i32 converted to float). Observed in the stock rows: 0 to 1942, 42 distinct values. |
-| <a id="unknown10"></a>`0x10` | unknown10 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: empty in every row. |
+| <a id="unknown10"></a>`0x10` | unknown10 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
 | <a id="place_name"></a>`0x14` | place_name | `int32` | M | Measured over every stock row: Every value is a key of nxd.PlaceName-en. Observed in the stock rows: 0 to 1470, 47 distinct values. |
 | <a id="node_name"></a>`0x18` | node_name | `string (int32 offset)` | V | Read in the code: Name suffix of the location's node on the world map: the node is 'Base<suffix>' when +0x30 is set, else 'Point<suffix>'; an empty string leaves the location without a node. Observed in the stock rows: 46 distinct values, 3 empty. |
 | <a id="picture"></a>`0x1C` | picture | `int32` | V | Read in the code: Number of the location's picture in the info panel: fills the Icon row 21 pattern 'base/textureparts/base_%02d_uitx' (as Gossip +0x28). Observed in the stock rows: 0 to 26, 26 distinct values. |
@@ -30,7 +30,7 @@ One row of the nxd.town table (English text table; the other languages share the
 | <a id="base"></a>`0x30` | base | `uint8` | V | Read in the code: The location is a base (town-style node 'Base<name>' with its own wm_base screen and TexChange states) rather than a plain map point ('Point<name>'). Observed in the stock rows: 0 to 1, 2 distinct values. |
 | <a id="has_shop"></a>`0x31` | has_shop | `uint8` | V | Read in the code: When set, the world map builds the location's shop summary (which item categories its Outfitter stock contains) and the location info panel uses its shop layout with the 'Profit' part and 35 item-category On/Off marks; when 0 neither happens. Observed in the stock rows: 0 to 1, 2 distinct values. |
 | <a id="poachers_den"></a>`0x32` | poachers_den | `uint8` | V | Read in the code: The settlement's town menu gets a fourth item (text 47200) once event variable 144 is non-zero; the world map location record also flags it. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown33"></a>`0x33` | unknown33 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
+| <a id="unknown33"></a>`0x33` | unknown33 | `uint8` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
 
 ## Referenced by
 
@@ -42,4 +42,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 2 of 17 columns not decoded.
+None recorded.

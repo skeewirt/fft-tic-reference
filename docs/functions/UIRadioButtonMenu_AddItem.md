@@ -17,6 +17,10 @@ Adds a node to a radio button menu and registers the menu's id as one of the nod
 - V: writes the menu id (menu +8) into the first free of the node's four owner dwords at +584, unless already there.
 - V: appends the node to the item array at menu +24 and increments the count at menu +16; there is no bound check. Returns the new count.
 
+## Referenced by
+
+- Called by: [MenuButtonLeft_BindNodes](MenuButtonLeft_BindNodes.md), [TabRow_BindNodes](TabRow_BindNodes.md)
+
 ## Open questions
 
 None recorded.

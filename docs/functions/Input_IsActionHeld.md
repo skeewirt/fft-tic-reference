@@ -23,7 +23,7 @@ True while any of the three bindings of an action row (one pad button, two keys)
 
 ## Referenced by
 
-- Called by: [BattleControl_FrameUpdate](BattleControl_FrameUpdate.md), [EventControl_RunningTick](EventControl_RunningTick.md), [FreeCursor_StepFromSticks](FreeCursor_StepFromSticks.md), [WorldMap_UpdateFastForward](WorldMap_UpdateFastForward.md)
+- Called by: [BattleControl_FrameUpdate](BattleControl_FrameUpdate.md), [EventControl_RunningTick](EventControl_RunningTick.md), [FreeCursor_StepFromSticks](FreeCursor_StepFromSticks.md), [StatusScreen_HandleInput](StatusScreen_HandleInput.md), [TabRow_OnInput](TabRow_OnInput.md), [WorldMap_UpdateFastForward](WorldMap_UpdateFastForward.md)
 
 ## Notes
 

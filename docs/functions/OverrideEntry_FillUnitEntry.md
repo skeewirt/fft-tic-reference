@@ -25,6 +25,7 @@ Copies one OverrideEntryData row into a 40-byte unit entry of a scripted battle:
 - V: the name key (+0x0C, column chara_name) is not copied here; Unit_ApplySpawnRecord and UnitWork_SetNameKey read it from the row directly.
 - V: the unit byte (+0x08, column sprite_shape) when not 0 -> entry +0; tile_x (+0x88) and tile_y (+0x8A) when not negative -> entry +25 / +26; upper_level (+0x8C) when 0 or 1 -> bit 7 of entry +27; facing (+0x40) when not 255 -> the low four bits of entry +27.
 - V: each copy has a 'keep' value, and the stock rows hold it in every column they do not change: 0 for sprite_shape and job, -1 for level and job_level (copied only above 0), 20 for leveled_job, -1 for the skillsets, abilities, items, brave, faith, tile_x and tile_y, 255 for facing, presence and upper_level. A 0 in tile_x or tile_y is a real tile (seen live 2026-11-22: four rows of one random-battle entry key with tile_x and tile_y 0 put those units on tile (0, 0); the first was placed there, and the other three were refused by Unit_CheckSpawnTile because the tile was taken).
+- V: row +150 (job_change_before) -> flag bit 8 and +151 (job_change_after) -> bit 9; both are read by EventPreview_RunJobChangeScreen (this supersedes the earlier note that no code tested bits 8 and 9).
 
 ## State touched
 
@@ -32,6 +33,7 @@ Copies one OverrideEntryData row into a 40-byte unit entry of a scripted battle:
 
 ## Referenced by
 
+- Appears in flows: [InBattleJobChangeScreen](../flows/InBattleJobChangeScreen.md)
 - Called by: [OverrideEntry_LoadBattleEntries](OverrideEntry_LoadBattleEntries.md)
 - Observed behaviours: [PreplacedUnitsStartWithOneByteItems](../behaviors/PreplacedUnitsStartWithOneByteItems.md), [SpawnedUnitsCarryAOneByteJob](../behaviors/SpawnedUnitsCarryAOneByteJob.md), [StockBattleEntryListsHoldAtMostSixteenUnits](../behaviors/StockBattleEntryListsHoldAtMostSixteenUnits.md), [UnitEventFlagWord](../behaviors/UnitEventFlagWord.md)
 - Reads tables: [NxdDataCharaControlId](../tables/NxdDataCharaControlId.md)

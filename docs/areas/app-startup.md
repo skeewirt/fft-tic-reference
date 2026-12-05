@@ -2,7 +2,7 @@
 
 Entry, frame loop, message pump, clock, exception handling and the startup debug/capture gates.
 
-Functions: 71, Structures: 4, Globals: 2, Registries: 1, Flows: 9, Observed behaviours: 7, Tables: 3.
+Functions: 71, Structures: 5, Globals: 2, Registries: 1, Flows: 9, Observed behaviours: 7, Tables: 3.
 
 ## Functions (71)
 
@@ -35,18 +35,18 @@ Functions: 71, Structures: 4, Globals: 2, Registries: 1, Flows: 9, Observed beha
 | [Game_Main](../functions/Game_Main.md) | `0x14002BD50` | The game's WinMain body: it rejects a debugger at startup, sets the working directory, creates the splash/window objects, runs the application loop until exit, and tears the objects down. |
 | [Game_MainLoop](../functions/Game_MainLoop.md) | `0x1402D3FA0` | The game's outer loop. |
 | [Game_MainLoopReset](../functions/Game_MainLoopReset.md) | `0x1402D4A2C` | The 15-byte pre-loop wrapper: it calls the reset helper `sub_140283FCC` and then enters `Game_MainLoop`. |
-| [Game_ThreadMain](../functions/Game_ThreadMain.md) | `0x140348658` | The entry installed for the game task thread: on first use it prepares the 4 MB work arena and the 512x272 display state, points every effect base slot at the shared effect buffer, then resets the game state and enter... |
+| [Game_ThreadMain](../functions/Game_ThreadMain.md) | `0x140348658` | The entry installed for the game task thread: on first use it prepares the 4 MB work arena and the 512x272 display state, points every effect base slot at the shared effect buffer, then resets the game state and... |
 | [GameTasks_RunFrameSteps](../functions/GameTasks_RunFrameSteps.md) | `0x1402574E0` | Runs the game's task threads for one displayed frame: the whole per-frame step is repeated GlobalWork_GetSpeedMultiplier times, which is how fast-forward speeds the game up. |
 | [GameWindow_FillCreateParams](../functions/GameWindow_FillCreateParams.md) | `0x140010750` | Listener step that fills the window creation record: class and title text, icon, position, size and style, from the saved settings and the startup switches. |
 | [GlobalWork_GetFastForwardMode](../functions/GlobalWork_GetFastForwardMode.md) | `0x1401E8A9C` | Returns the fast-forward mode of the current frame after the 'Fast-forward' setting is applied: 0 none, 1 battle, 2 event script, 3 world map. |
 | [GlobalWork_GetSpeedMultiplier](../functions/GlobalWork_GetSpeedMultiplier.md) | `0x1401E8AC4` | The number of game steps per displayed frame: 1 normally, 3 at fast-forward level 1, 5 at level 2. |
-| [Mem_CopyChecked](../functions/Mem_CopyChecked.md) | `0x14002630C` | The game's checked copy: copies the smaller of the destination size and the count, and reports a destination too small or a null pointer; every copy of the 20-byte action block (unit +0x1A0) and of the formula block's... |
+| [Mem_CopyChecked](../functions/Mem_CopyChecked.md) | `0x14002630C` | The game's checked copy: copies the smaller of the destination size and the count, and reports a destination too small or a null pointer; every copy of the 20-byte action block (unit +0x1A0) and of the formula... |
 | [Memory_GetAvailableBytes](../functions/Memory_GetAvailableBytes.md) | `0x140018A2C` | Reports how much memory the game may still use: the operating system's available physical memory, or the /memory_limit figure minus what the allocators hold. |
 | [Memory_InitAllocators](../functions/Memory_InitAllocators.md) | `0x1400112F4` | Brings the allocators up (reference counted) and records the memory limit given by /memory_limit. |
-| [Opening_EndToTitle](../functions/Opening_EndToTitle.md) | `0x14037DE18` | Ends the opening and resets the scene into the title path: it releases the three opening objects, clears the scene-object bit, calls `Scene_Init(1)` so `TitleScene_Start` pushes task 14, then clears the two scene word... |
+| [Opening_EndToTitle](../functions/Opening_EndToTitle.md) | `0x14037DE18` | Ends the opening and resets the scene into the title path: it releases the three opening objects, clears the scene-object bit, calls `Scene_Init(1)` so `TitleScene_Start` pushes task 14, then clears the two scene... |
 | [OpeningMenu_Task](../functions/OpeningMenu_Task.md) | `0x1402F0124` | A four-row scene menu built on sprite rows: it moves a highlighted row, starts the opening text or the title scene on a choice, and leaves the scene loop for the other choices. |
 | [OpeningScene_Resume](../functions/OpeningScene_Resume.md) | `0x1402F0848` | Scene task 13: the title's way back into the opening. |
-| [OpeningScene_Start](../functions/OpeningScene_Start.md) | `0x1402EFF6C` | The mode-0 scene entry: it loads the opening scene page (or shows the title menu on the shop-gate path), resets the scene flag bits around a movie wait, ends any pending UI fade, then pushes scene task 0 and seeds the... |
+| [OpeningScene_Start](../functions/OpeningScene_Start.md) | `0x1402EFF6C` | The mode-0 scene entry: it loads the opening scene page (or shows the title menu on the shop-gate path), resets the scene flag bits around a movie wait, ends any pending UI fade, then pushes scene task 0 and seeds... |
 | [OpeningSubmenu_Task](../functions/OpeningSubmenu_Task.md) | `0x14037D998` | A three-row scene submenu created by the four-row menu. |
 | [OpeningTask_0](../functions/OpeningTask_0.md) | `0x1402F0060` | Scene task 0: the bridge from the mode-0 opening start to the title scene. |
 | [OpeningTask_1](../functions/OpeningTask_1.md) | `0x1402F00D4` | Scene task 1: the opening's exit gate. |
@@ -56,37 +56,38 @@ Functions: 71, Structures: 4, Globals: 2, Registries: 1, Flows: 9, Observed beha
 | [OpeningTask_5](../functions/OpeningTask_5.md) | `0x14037E83C` | Opening stage 5: the month/day picker. |
 | [OpeningTask_6](../functions/OpeningTask_6.md) | `0x14037EDD4` | Opening stage 6: the date confirmation page. |
 | [OpeningTask_7](../functions/OpeningTask_7.md) | `0x140332704` | Opening stage 7: the return-to-title shortcut. |
-| [OpeningTask_8](../functions/OpeningTask_8.md) | `0x140332A7C` | Table entry 8: a gate that watches the runnable flag of event-task block 2, can set two skip words once (`word_1437F664C` and the latch `byte_142FEF6DF`) while that task runs, and when the task stops it pops itself an... |
+| [OpeningTask_8](../functions/OpeningTask_8.md) | `0x140332A7C` | Table entry 8: a gate that watches the runnable flag of event-task block 2, can set two skip words once (`word_1437F664C` and the latch `byte_142FEF6DF`) while that task runs, and when the task stops it pops itself... |
 | [OpeningTask_9](../functions/OpeningTask_9.md) | `0x14037F188` | Scene task 9: the first task of the alternate scene loop (`SceneLoop_RunAlt`); nothing ties it to the opening scene beyond sharing the opening's task table. |
 | [Scene_Init](../functions/Scene_Init.md) | `0x14037F510` | The scene-global reset: it seeds the scene flags, task stack and page buffer, then starts the title path directly for a non-zero mode or through the opening bootstrap for mode 0. |
 | [SceneLoop_Run](../functions/SceneLoop_Run.md) | `0x140331C14` | The normal scene loop: it seeds the scene from the mode argument, dispatches one scene task per frame until scene flag bit 0 clears, then returns the hand-over code the task left in `dword_141876F94`. |
-| [SceneLoop_RunAlt](../functions/SceneLoop_RunAlt.md) | `0x14039DCE8` | The alternate scene bootstrap: it performs the scene reset inline (without `Scene_Init`), loads the 0x8800-byte run of data kind 877 starting at sector 101 into the scene buffer, pushes scene task 9, and runs the same... |
+| [SceneLoop_RunAlt](../functions/SceneLoop_RunAlt.md) | `0x14039DCE8` | The alternate scene bootstrap: it performs the scene reset inline (without `Scene_Init`), loads the 0x8800-byte run of data kind 877 starting at sector 101 into the scene buffer, pushes scene task 9, and runs the... |
 | [Shader_GetStateOverrides](../functions/Shader_GetStateOverrides.md) | `0x1403CFA94` | Adjusts a small state record for a shader id (flags that differ from the default for some of the built-in shaders). |
 | [ShaderManager_RegisterBuiltinShaders](../functions/ShaderManager_RegisterBuiltinShaders.md) | `0x1403CD018` | Registers the 37 built-in shaders, ids 1000 to 1036, each with a name, a vertex blob and a pixel blob, in the shader manager at qword_140D3AD60+432. |
 | [SoundCommand_ProcessQueue](../functions/SoundCommand_ProcessQueue.md) | `0x140501F50` | Sound driver step that pops queued commands and runs them; one command selects a config category layer by name. |
 | [Splash_CreateWindow](../functions/Splash_CreateWindow.md) | `0x14002EDC8` | Creates the splash window: loads a bitmap resource, registers a window class and shows a centred window of the bitmap's size. |
 | [Startup_InstallExceptionHandling](../functions/Startup_InstallExceptionHandling.md) | `0x14002EC0C` | Installs the top-level unhandled-exception filter and the startup diagnostic state: the self-debug call, the user name, the DebugDump path, the lock-file name and the invalid-parameter handler. |
 | [Startup_MatchLaunchSwitch](../functions/Startup_MatchLaunchSwitch.md) | `0x14002C634` | Looks for an argument that is exactly the given switch name and reports whether it is present and at which index. |
-| [Startup_ParseDisplaySwitches](../functions/Startup_ParseDisplaySwitches.md) | `0x1401E6650` | Reads a second set of switches (resolution, screen mode, output, focus and cursor options, vsync, brightness, language, sound volumes, camera options) from the argument copy held by the application and fills a 48-byte... |
+| [Startup_ParseDisplaySwitches](../functions/Startup_ParseDisplaySwitches.md) | `0x1401E6650` | Reads a second set of switches (resolution, screen mode, output, focus and cursor options, vsync, brightness, language, sound volumes, camera options) from the argument copy held by the application and fills a... |
 | [Startup_ParseLaunchSwitches](../functions/Startup_ParseLaunchSwitches.md) | `0x14002C2EC` | Reads the process arguments for the startup switches and sets the matching bytes, words and dwords of the 0x118-byte startup block that `Game_Main` built just before. |
 | [Startup_SetDataDirectory](../functions/Startup_SetDataDirectory.md) | `0x14002EA04` | Ensures the process working directory is the executable's `data` directory, so relative `data/` paths resolve when the game is launched from another directory. |
 | [Time_GetTimestamp](../functions/Time_GetTimestamp.md) | `0x14006A9B4` | Returns a monotonic timestamp in 1/300000-second units. |
 | [TitleScene_DemoReturn](../functions/TitleScene_DemoReturn.md) | `0x14037F354` | Scene task 11: the return from the title's attract demo. |
 | [TitleScene_NewGameHandoff](../functions/TitleScene_NewGameHandoff.md) | `0x1402F0C14` | Scene task 15: the title's new-game hand-off. |
-| [TitleScene_Start](../functions/TitleScene_Start.md) | `0x1402F0864` | The title scene's start function: it resets the game and party state for a fresh title session, allocates the eight-byte title scene frame, shows the title menu (or seeds the save-return result), and pushes scene task... |
+| [TitleScene_Start](../functions/TitleScene_Start.md) | `0x1402F0864` | The title scene's start function: it resets the game and party state for a fresh title session, allocates the eight-byte title scene frame, shows the title menu (or seeds the save-return result), and pushes scene... |
 | [TitleScene_Task](../functions/TitleScene_Task.md) | `0x1402F0944` | Scene task id 14: it runs `TitleScene_Update` once per dispatch and turns the result into the next scene task id, or ends the scene for the outer loop. |
 | [TitleScene_Update](../functions/TitleScene_Update.md) | `0x1401DE744` | The title scene's state machine. |
 | [TopLevelExceptionFilter](../functions/TopLevelExceptionFilter.md) | `0x14002EAE0` | The unhandled-exception filter installed by Startup_InstallExceptionHandling. |
 | [WinMain](../functions/WinMain.md) | `0x140010E70` | The process entry the C runtime calls: it takes the Win32 startup arguments, fills in the system and game listener objects, and hands them to `Game_Main`. |
 | [WorldMap_UpdateFastForward](../functions/WorldMap_UpdateFastForward.md) | `0x14015C0DC` | On the world map (mode 3) sets the fast-forward level to 1 while action 89 is held, else 0. |
 
-## Structures (4)
+## Structures (5)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
 | [EntitlementListNode](../structs/EntitlementListNode.md) | 40 | One node of the application's entitlement list (g_Application +1488), built by BonusEntitlements_Setup. |
 | [GlobalWork](../structs/GlobalWork.md) | 136 | ffto::Game::GlobalWork (vtable 0x140713EA8), the singleton at g_GlobalWork. |
 | [ImportSlotRow](../structs/ImportSlotRow.md) | 8 | One row of SteamApiImportSlots. |
+| [SoundCueRemapPair](../structs/SoundCueRemapPair.md) | 8 | One pair of the sound cue remap list: a cue id and its replacement. |
 | [StartupConfig](../structs/StartupConfig.md) | 280 | The 280-byte block that Game_Main fills from the process arguments and the startup parser, then Application_Initialize copies into the application object at +1200. |
 
 ## Globals (2)
@@ -109,7 +110,7 @@ Functions: 71, Structures: 4, Globals: 2, Registries: 1, Flows: 9, Observed beha
 | [ApplicationLifecycle](../flows/ApplicationLifecycle.md) | The order from process entry to the first scene. |
 | [BootStateMachine](../flows/BootStateMachine.md) | The boot dispatcher's states 0..4 and the 5..7 hand-over codes. |
 | [BootToGameThread](../flows/BootToGameThread.md) | The hand-over from boot to the game's task threads: boot state 2 creates 17 task threads, installs the game-thread entry in the task-0 command slot, then stops the boot dispatcher. |
-| [LaunchSwitchesFromArgumentsToReaders](../flows/LaunchSwitchesFromArgumentsToReaders.md) | How the process arguments become behaviour: the startup parser fills the startup block, the application object keeps a copy, the memory, window, splash and DirectStorage steps read their bytes, a second parser reads t... |
+| [LaunchSwitchesFromArgumentsToReaders](../flows/LaunchSwitchesFromArgumentsToReaders.md) | How the process arguments become behaviour: the startup parser fills the startup block, the application object keeps a copy, the memory, window, splash and DirectStorage steps read their bytes, a second parser reads... |
 | [OpeningStages](../flows/OpeningStages.md) | How the opening's later stages advance. |
 | [OpeningToTitle](../flows/OpeningToTitle.md) | The opening's route to the title and back. |
 | [OpeningTransitionTasks](../flows/OpeningTransitionTasks.md) | The hand-off tasks between the front end's three loops. |
@@ -134,4 +135,4 @@ Functions: 71, Structures: 4, Globals: 2, Registries: 1, Flows: 9, Observed beha
 |---|---|---|---|---|
 | [FastForwardMultipliers](../tables/FastForwardMultipliers.md) | Executable (constant) |  | 3 entries of 4 bytes | Game steps per displayed frame by fast-forward level: 1, 3, 5 (GlobalWork_GetSpeedMultiplier reads rows 1 and 2 only: level 0, and any level outside 1..2, runs one step without reading the table). |
 | [SceneTaskTable](../tables/SceneTaskTable.md) | Executable (constant) |  | 16 entries of 8 bytes (scene task ids 0..15) | The 16-entry table of scene task handlers that the two scene loops call once per frame. |
-| [SteamApiImportSlots](../tables/SteamApiImportSlots.md) | Executable |  | 11 rows of 8 bytes (the tail of the import table) | Import address slots of eleven functions of the Steam API library (find or create user interface, unregister call result, context init, get user handle, restart app if necessary, API init, register / unregister callba... |
+| [SteamApiImportSlots](../tables/SteamApiImportSlots.md) | Executable |  | 11 rows of 8 bytes (the tail of the import table) | Import address slots of eleven functions of the Steam API library (find or create user interface, unregister call result, context init, get user handle, restart app if necessary, API init, register / unregister... |

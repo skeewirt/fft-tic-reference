@@ -24,6 +24,7 @@ Fills the job screen's detail panel for a job: the skillset header row and the f
 
 ## Referenced by
 
+- Observed behaviours: [UIEquipAbilitySlotFeedsIconAndSubTabs](../behaviors/UIEquipAbilitySlotFeedsIconAndSubTabs.md)
 - Reads tables: [JobTable](../tables/JobTable.md)
 
 ## Notes

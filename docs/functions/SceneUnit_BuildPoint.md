@@ -22,7 +22,7 @@ Builds the three-word world point (x, height, z) of a unit from its live record.
 
 ## Referenced by
 
-- Called by: [sub_140389D84](sub_140389D84.md)
+- Called by: [Ai_CollectObstacleUnits](Ai_CollectObstacleUnits.md), [Ai_TryTargetTile](Ai_TryTargetTile.md)
 
 ## Notes
 

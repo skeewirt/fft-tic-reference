@@ -22,7 +22,7 @@ Deselects a tab label component.
 
 ## Referenced by
 
-- Called by: [GUITabButton_Select](GUITabButton_Select.md), [WorldMapBaseList_SelectTab](WorldMapBaseList_SelectTab.md)
+- Called by: [GUITabButton_Select](GUITabButton_Select.md), [TabRow_SelectTab](TabRow_SelectTab.md), [WorldMapBaseList_SelectTab](WorldMapBaseList_SelectTab.md)
 
 ## Open questions
 

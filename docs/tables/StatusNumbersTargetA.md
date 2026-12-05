@@ -17,7 +17,7 @@ Number fields of the target unit's status panel (variant A). Verdict: designer-d
 ## Behavior
 
 - V: 7 records
-- V: sub_140229D84: the same seven numbers for the target unit (values at 0x140783320)
+- V: BattleTask_StatusPanelMode3: the same seven numbers for the target unit (values at 0x140783320)
 
 ## Notes
 

@@ -20,6 +20,7 @@ Chooses which reaction pose a unit shows in the errand result scene from its Bra
 
 ## Referenced by
 
+- Observed behaviours: [ErrandBlobReaders](../behaviors/ErrandBlobReaders.md)
 - Reads tables: [ErrandBlob](../tables/ErrandBlob.md)
 
 ## Open questions

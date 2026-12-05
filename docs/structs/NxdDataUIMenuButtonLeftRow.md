@@ -14,11 +14,11 @@ One row of the nxd.ui_menu_button_left table (data table). The key is not stored
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: empty in every row. |
-| <a id="unknown08"></a>`0x8` | unknown08 | `int32[] {int32 offset; uint32 count}` | ? | Not decoded. Observed in the stock rows: 7 distinct values. |
-| <a id="unknown10"></a>`0x10` | unknown10 | `int32[] {int32 offset; uint32 count}` | ? | Not decoded. Observed in the stock rows: 8 distinct values. |
-| <a id="unknown18"></a>`0x18` | unknown18 | `uint8[] {int32 offset; uint32 count}` | ? | Not decoded. Observed in the stock rows: 6 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
+| <a id="button_texts"></a>`0x8` | button_texts | `int32[] {int32 offset; uint32 count}` | V | Read in the code: UI text line of each button's title (button i gets entry i); a 0 entry or a missing one leaves the title as it is. Observed in the stock rows: 7 distinct values. |
+| <a id="help_texts"></a>`0x10` | help_texts | `int32[] {int32 offset; uint32 count}` | V | Read in the code: UI text line shown in the screen's text area while button i is under the cursor. Observed in the stock rows: 8 distinct values. |
+| <a id="icon_parts"></a>`0x18` | icon_parts | `uint8[] {int32 offset; uint32 count}` | V | Read in the code: Part (frame) index of each button's 'Icon' image; the list's length (at most 3) is also the number of buttons the column shows ('Button02' / 'Button03' layout). Observed in the stock rows: 6 distinct values. |
 
 ## Referenced by
 
@@ -30,4 +30,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 5 of 5 columns not decoded.
+None recorded.

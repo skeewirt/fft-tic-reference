@@ -2,7 +2,7 @@
 
 Runtime records: objects and blocks the game keeps in memory, field by field, with who writes and who reads each field.
 
-545 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
+591 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
 
 | Name | Size (bytes) | Area | Summary |
 |---|---|---|---|
@@ -25,8 +25,10 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [AtlasShelf](AtlasShelf.md) | 16 | [Graphics](../areas/graphics.md) | The state of one layer atlas allocator (a shelf / row packer): the cursor in the current row, the start of the row, the height of the row and the page. |
 | [AvailabilityFlag](AvailabilityFlag.md) | 1 | [UI framework](../areas/ui-framework.md) | One row of the GridAvailableTemplate table. |
 | [BannerWordRange](BannerWordRange.md) | 4 | [Battle](../areas/battle.md) | One row of the BannerWordRanges table. |
+| [BattleDisplayProgramRow](BattleDisplayProgramRow.md) | 64 | [Battle](../areas/battle.md) | One battle display program. |
 | [BattleMainWindow](BattleMainWindow.md) |  | [Battle](../areas/battle.md) | The battle main window object (UIAddonFFTOBattleMain4): only the fields read so far. |
 | [BattleMenuRowScreenCode](BattleMenuRowScreenCode.md) | 1 | [Battle](../areas/battle.md) | One row of the BattleMenuRowScreenCodes table. |
+| [BattleMenuStepRecord](BattleMenuStepRecord.md) | 32 | [Battle](../areas/battle.md) | One battle command menu step. |
 | [BattleMenuStepRow](BattleMenuStepRow.md) | 32 | [Battle](../areas/battle.md) | One row of the command menu step tables (same shape as the stock menu step table). |
 | [BattleMsgDescriptor](BattleMsgDescriptor.md) | 16 | [Battle](../areas/battle.md) | The 4-dword descriptor the banner takes: class, subtype, kind and a message word. |
 | [BattleMsgEntry](BattleMsgEntry.md) | 524 | [Battle](../areas/battle.md) | One slot of the battle message store: the kind, the kind-dependent argument, a message id and a 512-byte text buffer. |
@@ -36,6 +38,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [BattleSnapshot](BattleSnapshot.md) | 668112 | [Save data](../areas/save-data.md) | The 668,112-byte battle image a kind-1 resume entry carries, as the capture builds it in g_BattleState: a battle context, five blocks (A..E), the 21 x 512-byte unit records and 3,000 more bytes of scene-task state. |
 | [BattleSpawnEntry](BattleSpawnEntry.md) | 40 | [Unit data](../areas/unit-data.md) | One 40-byte entry of a scripted battle's entry block: the description of one unit to build. |
 | [BattleTileRecord](BattleTileRecord.md) | 8 | [Battle](../areas/battle.md) | One tile of the battle map in g_BattleTileTable: 256 records per layer, two layers (layer 1 at +0x800), index x + y * width. |
+| [BattleUnitRecordEventFlags](BattleUnitRecordEventFlags.md) | 512 | [Battle](../areas/battle.md) | Two fields of the 512-byte battle unit record (g_PreviewUnitTable / g_BattleUnitTable) that the event and deployment code use. |
 | [BattleVoiceController](BattleVoiceController.md) | 136 | [Battle](../areas/battle.md) | One battle voice controller (ffto CharacterBattleVoiceController, vtable 0x140713F68): the voice pattern of a unit or of a shared group, the flags that pick replacement lines and the queue of delayed cues. |
 | [BattleVoiceRequest](BattleVoiceRequest.md) |  | [Battle](../areas/battle.md) | The request a battle event hands to a voice controller: which ability, which phase, which units and what flags. |
 | [BgmModeScreen](BgmModeScreen.md) |  | [UI framework](../areas/ui-framework.md) | The music player screen (UIAddonFFTOBGMMode): its two track lists and the state of the list and title language. |
@@ -49,6 +52,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [CalendarDaysPerMonthRow](CalendarDaysPerMonthRow.md) | 1 | [Data access](../areas/data.md) | One row of the CalendarDaysPerMonth table. |
 | [CategoryIconCell](CategoryIconCell.md) | 2 | [Items and shops](../areas/items.md) | One row of the ItemCategoryIconCells table. |
 | [ChannelExpandRow](ChannelExpandRow.md) | 1 | [Graphics](../areas/graphics.md) | One row of GfxBitExpandTables. |
+| [CharAnimStateFields](CharAnimStateFields.md) |  | [Graphics](../areas/graphics.md) | The fields of the character animation state (the object CharaAnim_Step advances, one per drawn slot) that the CharAnimSeq reading touches; other fields exist and were not read here. |
 | [CharGridCell](CharGridCell.md) | 1 | [UI framework](../areas/ui-framework.md) | One row of the CharGridOrder table. |
 | [ClassicLoadWindowDefaultRecord](ClassicLoadWindowDefaultRecord.md) |  | [Save data](../areas/save-data.md) | One row of the ClassicLoadWindowDefault table. |
 | [ClassicSaveListLanguage0Record](ClassicSaveListLanguage0Record.md) | 176 | [Save data](../areas/save-data.md) | One row of the ClassicSaveListLanguage0 table. |
@@ -63,12 +67,14 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [CommandKindMessageOffset](CommandKindMessageOffset.md) | 1 | [Battle](../areas/battle.md) | One row of the CommandKindMessageOffsets table. |
 | [CommandKindParam](CommandKindParam.md) | 4 | [Battle](../areas/battle.md) | One row of the CommandKindParams table. |
 | [CommandKindRow](CommandKindRow.md) | 1 | [Job data](../areas/job-data.md) | One byte per skillset id. |
+| [ContinuousConfirmAddon](ContinuousConfirmAddon.md) | 1040 | [Battle](../areas/battle.md) | The continuous-battle confirm screen (UIAddonFFTOBattleContinuous): the nodes it binds, its button layout, the marker animation state and the kept ContinuousSortieConfirm entry. |
 | [CornerColour](CornerColour.md) | 4 | [Battle](../areas/battle.md) | One row of the BannerWordColours table. |
 | [CreditRoll](CreditRoll.md) |  | [UI framework](../areas/ui-framework.md) | The credit roll object stepped by CreditRoll_Step: the script position, the line templates and the y position. |
 | [CrystalRollResult](CrystalRollResult.md) | 1393 | [Battle](../areas/battle.md) | The block Unit_RollAbilityLearning fills at dword_1411A6AB0 (1393 bytes, the next data starts at 0x1411A7024) when a unit stops on a crystal or chest. |
 | [CursorPosition](CursorPosition.md) | 2 | [UI framework](../areas/ui-framework.md) | One row of the LegacyCursorPositions table. |
 | [DataBlockPointerRow](DataBlockPointerRow.md) | 8 | [Resource](../areas/resource.md) | One row of AudioDspCoefficientBlockPointers. |
 | [DeploymentAreaPlacementRecord](DeploymentAreaPlacementRecord.md) | 12 | [Battle](../areas/battle.md) | One 12-byte placement record of the deployment areas (the table at 0x1407AE2D0, indexed by the area id that ScenarioSetupRow entry_area / entry_area_2 name; the same id is the first key of EntryArea, nxd 244). |
+| [DeploymentCellRecord](DeploymentCellRecord.md) | 8 | [Battle](../areas/battle.md) | One of the 25 eight-byte cell records of the loaded deployment area (g_DeploymentCells), rebuilt by Deployment_LoadAreaPlacement from the area's placement record and the EntryArea rows. |
 | [DissolveStep](DissolveStep.md) | 64 | [Graphics](../areas/graphics.md) | One row of the DissolveOffsets table. |
 | [EaseEndpoints](EaseEndpoints.md) | 8 | [UI framework](../areas/ui-framework.md) | One row of the EaseCurvesSetG table. |
 | [EaseSample](EaseSample.md) | 4 | [UI framework](../areas/ui-framework.md) | One row of the EaseCurvesSetA table. |
@@ -79,6 +85,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [EffectKindRecordsRow](EffectKindRecordsRow.md) | 4 | [Battle](../areas/battle.md) | One row of the EffectKindRecords table. |
 | [EffectLabelRectRow](EffectLabelRectRow.md) | 4 | [Battle](../areas/battle.md) | One row of BattleEffectLabelRectsLang0. |
 | [EffectNumberPseudoRow](EffectNumberPseudoRow.md) | 2 | [Battle](../areas/battle.md) | One row of the EffectNumberPseudo table. |
+| [EffectObjectFrameRecord](EffectObjectFrameRecord.md) | 28 | [Graphics](../areas/graphics.md) | One frame of EffectObjectFramePack. |
 | [EffectPaletteSeedsRow](EffectPaletteSeedsRow.md) | 3 | [Battle](../areas/battle.md) | One row of the EffectPaletteSeeds table. |
 | [EffectSequenceEntry](EffectSequenceEntry.md) | 96 | [Battle](../areas/battle.md) | One entry of the battle effect sequence list (an array at 0x1437A5C40, 96 bytes each). |
 | [EffectSpriteSpawnRecordsRow](EffectSpriteSpawnRecordsRow.md) | 46 | [Battle](../areas/battle.md) | One row of the EffectSpriteSpawnRecords table. |
@@ -87,22 +94,27 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [EntitlementListNode](EntitlementListNode.md) | 40 | [Application and startup](../areas/app-startup.md) | One node of the application's entitlement list (g_Application +1488), built by BonusEntitlements_Setup. |
 | [EquipmentOrderListPointer](EquipmentOrderListPointer.md) | 8 | [Items and shops](../areas/items.md) | One row of the EquipmentOrderLists table. |
 | [EquipPanelBlock](EquipPanelBlock.md) | 64 | [Battle](../areas/battle.md) | A 64-byte copy of a party or battle record's bytes +0x30..+0x6F, kept at 0x141876E90 for the field equip screens and at 0x141D3B880 for the battle panels. |
-| [EquipSetBlock](EquipSetBlock.md) | 64 | [Items and shops](../areas/items.md) | The equip screen's computed set at 0x141876C40: stat deltas at +0x00..+0x23, the five candidate equipment words at +0x24..+0x2D, a five-word display array at +0x2E..+0x37, and unclassified words at +0x38..+0x3F. It is... |
+| [EquipSetBlock](EquipSetBlock.md) | 64 | [Items and shops](../areas/items.md) | The equip screen's computed set at 0x141876C40: stat deltas at +0x00..+0x23, the five candidate equipment words at +0x24..+0x2D, a five-word display array at +0x2E..+0x37, and unclassified words at +0x38..+0x3F. It... |
 | [ErrandActiveSlot](ErrandActiveSlot.md) | 9 | [Errands](../areas/errands.md) | One of the eight active errand slots at g_ErrandActive (9 bytes each, count g_ErrandActiveCount): a dispatch in progress or back, its errand, its days, the town it left from and up to three units. |
+| [ErrandBlobHeader](ErrandBlobHeader.md) | 60 | [Errands](../areas/errands.md) | The fifteen byte offsets at the start of the errand data block; the readers add them to the block address at run time, one per sub-table. |
 | [ErrandBlobLayout](ErrandBlobLayout.md) | 2768 | [Errands](../areas/errands.md) | Layout of the errand data block: a header of sub-table offsets followed by the errand records and the scoring and reward tables. |
 | [ErrandJobFitRow](ErrandJobFitRow.md) | 22 | [Errands](../areas/errands.md) | Job fit scores of one errand category or type row. |
 | [ErrandMilestoneRow](ErrandMilestoneRow.md) | 1 | [Errands](../areas/errands.md) | One treasure milestone. |
 | [ErrandRecordRow](ErrandRecordRow.md) | 23 | [Errands](../areas/errands.md) | One errand record in the errand data block. |
 | [ErrandReportEntry](ErrandReportEntry.md) |  | [Errands](../areas/errands.md) | The errand entry the errand report and detail windows read: three 104-byte unit blocks, then the errand id. |
 | [EventControl](EventControl.md) | 64 | [Event system](../areas/event-system.md) | ffto::Game::Event::EventControl (vtable 0x140713658), the singleton at g_EventControl: the event-script pause overlay and its hold-to-skip. |
+| [EventDepthSortRecord](EventDepthSortRecord.md) | 20 | [Graphics](../areas/graphics.md) | One record of the first part of the HD character renderer's per-slot block (16 records, indexed by drawing slot): the screen box in which a character's sprite gets a depth bias while an event runs. |
+| [EventFadeRecord](EventFadeRecord.md) | 8 | [Graphics](../areas/graphics.md) | The record EventFade_ApplyToUnitGroup takes: which unit group to fade and how. |
 | [EventGenericLookSet](EventGenericLookSet.md) | 32 | [Event system](../areas/event-system.md) | One row of the EventGenericLookSets table. |
+| [EventIdDatabase](EventIdDatabase.md) |  | [Event system](../areas/event-system.md) | The object in g_EventIdDatabase: a map from event number to the ScenarioId row that holds its dialogue file, with the group lists used to load the texts of related events together. |
 | [EventOperandLengthRow](EventOperandLengthRow.md) | 1 | [Event system](../areas/event-system.md) | Operand length of one opcode. |
 | [EventPanelRow](EventPanelRow.md) | 56 | [Event system](../areas/event-system.md) | One row of the EventPanelRows tables. |
 | [EventSideYaw](EventSideYaw.md) | 2 | [Event system](../areas/event-system.md) | One row of the EventSideYawTargets table. |
 | [EventSoundGroup](EventSoundGroup.md) | 4 | [Event system](../areas/event-system.md) | One row of the EventSoundGroups table: four sound effect numbers played together. |
 | [EventViewerEntry](EventViewerEntry.md) | 2 | [Event system](../areas/event-system.md) | One row of the EventViewerList table. |
+| [EventWindowCommandRecord](EventWindowCommandRecord.md) | 12 | [Event system](../areas/event-system.md) | One recorded command tag of an event window text: where it sat in the text and its value. |
 | [FaceShapeId](FaceShapeId.md) | 4 | [Event system](../areas/event-system.md) | One row of the FaceSlotShapeIds table. |
-| [FixedRampBlockRow](FixedRampBlockRow.md) | 16 | [Graphics](../areas/graphics.md) | One row of EffectPoseBlendKeys. |
+| [FixedRampBlockRow](FixedRampBlockRow.md) | 16 | [Graphics](../areas/graphics.md) | One block of ResultLabelScaleCurves. |
 | [FormatArgRecord](FormatArgRecord.md) | 264 | [Battle](../areas/battle.md) | One argument of a formatted UI text string: a 256-byte text area and a type dword at +0x100. |
 | [FormulaBlock](FormulaBlock.md) | 72 | [Battle](../areas/battle.md) | The state of the one action being resolved: Battle_ResolveAction fills it per target and every formula handler reads and writes it. |
 | [FrameSetPointer](FrameSetPointer.md) | 8 | [UI framework](../areas/ui-framework.md) | One row of the UiFrameSets tables. |
@@ -114,13 +126,15 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [GridHelpRow](GridHelpRow.md) | 24 | [UI framework](../areas/ui-framework.md) | One row of the GridHelpRows tables. |
 | [GuideQueueEntry](GuideQueueEntry.md) | 12 | [UI framework](../areas/ui-framework.md) | One entry of the queue of guides waiting to open, at [[qword_143CD9DA8+16]+264] +88. |
 | [GuideSlot](GuideSlot.md) |  | [UI framework](../areas/ui-framework.md) | One slot of a guide bar or window entry (GuideSlot_DrawButtons): up to four buttons given as actions or icon numbers. |
+| [GUIFontTable](GUIFontTable.md) | 48 | [UI framework](../areas/ui-framework.md) | The singleton behind g_GUIFontTable: the vector of UIFontSetRuntimeRow records and one flag. |
 | [GUILayer](GUILayer.md) | 592 | [UI framework](../areas/ui-framework.md) | A UI layer: a component drawn offscreen and composited with its effects (mask, drop shadow, glow). |
 | [GUINode](GUINode.md) | 224 |  | Size from the 224-byte free in GUILayerNode's destructor. |
 | [GUINodeState](GUINodeState.md) | 208 | [UI framework](../areas/ui-framework.md) | One state (timeline) of a component: its clock, its loop range, its flags and the channel sets and entries it applies. |
-| [GUINodeStateEntry](GUINodeStateEntry.md) | 64 | [UI framework](../areas/ui-framework.md) | One entry of a state's entry list (GUINodeState.entries): a jump marker, a trigger, a state link, a state reset or a part trigger, built from the state's special tracks by UIAnim_ApplyTrack and UIAnim_ApplyComponentTr... |
+| [GUINodeStateEntry](GUINodeStateEntry.md) | 64 | [UI framework](../areas/ui-framework.md) | One entry of a state's entry list (GUINodeState.entries): a jump marker, a trigger, a state link, a state reset or a part trigger, built from the state's special tracks by UIAnim_ApplyTrack and... |
 | [HdSheetGroup](HdSheetGroup.md) | 21144 | [Graphics](../areas/graphics.md) | One of the 20 sheet groups of the battle HD layer (g_HdSheetGroups): a sheet entry kept in memory and the textures cut from it, one per piece and palette. |
 | [HdTextureId](HdTextureId.md) | 4 | [Unit rendering](../areas/unit-rendering.md) | One row of the EventSpriteHdTextures table and the tables that share its shape. |
 | [IdRemapRow](IdRemapRow.md) | 56 | [Data access](../areas/data.md) | Seven id pairs. |
+| [IdSortPair](IdSortPair.md) | 8 | [UI framework](../areas/ui-framework.md) | An 8-byte list entry {id, sort key} the Collection screen keeps per obtained entry; sorted ascending by the second dword. |
 | [ImportSlotRow](ImportSlotRow.md) | 8 | [Application and startup](../areas/app-startup.md) | One row of SteamApiImportSlots. |
 | [InflictRecordRow](InflictRecordRow.md) | 6 | [Items and shops](../areas/items.md) | One added-effect record. |
 | [InputActionRow](InputActionRow.md) | 48 | [Input](../areas/input.md) | One action of the input module (g_InputModule + 1360 + 48 * action id, 256 rows; ids are UIKeyAssign keys): three 16-byte bindings, the pad button first, then two keys. |
@@ -142,7 +156,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [ItemShieldRow](ItemShieldRow.md) | 2 | [Items and shops](../areas/items.md) | Shield sub-record. |
 | [ItemShopMaskRow](ItemShopMaskRow.md) | 2 | [Items and shops](../areas/items.md) | Shop availability of one item. |
 | [ItemWeaponRecord](ItemWeaponRecord.md) | 8 | [Items and shops](../areas/items.md) | The 8-byte weapon sub-record of an item whose category kind is 0 or 5 (sub_1402B8C74). |
-| [JobChangeListAddon](JobChangeListAddon.md) | 19024 | [Job data](../areas/job-data.md) | The Change Job list screen object (the list addon, reached as [[[root]+0x10]+0x58]+0x78 and as field 15 of the screen object): 19 cell records of 148 bytes, 19 cell gadgets of 256 bytes, and the cursor state; every ar... |
+| [JobChangeListAddon](JobChangeListAddon.md) | 19024 | [Job data](../areas/job-data.md) | The Change Job list screen object (the list addon, reached as [[[root]+0x10]+0x58]+0x78 and as field 15 of the screen object): 19 cell records of 148 bytes, 19 cell gadgets of 256 bytes, and the cursor state; every... |
 | [JobListWord](JobListWord.md) | 2 | [Job list and unlock](../areas/job-list.md) | One entry of g_RuntimeJobList: the job id in bits 0..9, bit 13 locked (not unlocked by any party member) and bit 14 current job. |
 | [JobMasteryIdRow](JobMasteryIdRow.md) | 4 | [Job data](../areas/job-data.md) | One job id. |
 | [JobNeedLevelRow](JobNeedLevelRow.md) | 12 | [Job data](../areas/job-data.md) | The required job levels for one job index: 24 nibbles. |
@@ -187,10 +201,13 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [ListPageRangeStart](ListPageRangeStart.md) | 2 | [UI framework](../areas/ui-framework.md) | One row of the LegacyListPageRangesLang0 table. |
 | [LocationMarker](LocationMarker.md) | 8 | [Event system](../areas/event-system.md) | One row of the LocationMarkerOffsets table. |
 | [LookPoolRecord](LookPoolRecord.md) | 13014 | [Graphics](../areas/graphics.md) | One of the 15 sprite records at 0x140D005A0 (stride 0x32D6) that hold the loaded graphics of a look; records are shared by every unit that has the same sprite number. |
-| [LookQueueEntry](LookQueueEntry.md) | 32 | [Graphics](../areas/graphics.md) | One entry of the 16-entry load queue that Battle_BuildRosterTeam, Battle_AddJoinedUnit and the scene preview code fill (LookQueue_Add) and CharaPalette_ReloadForShape consumes; entry n starts at 0x141856728 + 32 * n, ... |
+| [LookQueueEntry](LookQueueEntry.md) | 32 | [Graphics](../areas/graphics.md) | One entry of the 16-entry load queue that Battle_BuildRosterTeam, Battle_AddJoinedUnit and the scene preview code fill (LookQueue_Add) and CharaPalette_ReloadForShape consumes; entry n starts at 0x141856728 + 32 * n... |
+| [MapCornerPatchRecord](MapCornerPatchRecord.md) | 16 | [Graphics](../areas/graphics.md) | One 16-byte record of a map's corner weld list: it welds the corner of a map quad to a vertex of a map triangle and hides the triangle. |
 | [MapDrawIndexListRecord](MapDrawIndexListRecord.md) | 24 | [Graphics](../areas/graphics.md) | One row of the MapDrawIndexLists table. |
 | [MapResourceFileListPointer](MapResourceFileListPointer.md) | 8 | [Resource](../areas/resource.md) | One row of the MapResourceFilesLanguage0 table. |
-| [MapVariationStruct](MapVariationStruct.md) | 72 | [Battle](../areas/battle.md) | One 72-byte variation element of a Map row (nxd 60, the array named by the row's variations offset at +0x14 with the count in the dword at +0x18; both are counted from the start of the row): the scene conditions it ap... |
+| [MapResourcePair](MapResourcePair.md) | 8 | [Graphics](../areas/graphics.md) | One file request of a battle map's resource list (exe.map.resource_files): which file to read and how many bytes. |
+| [MapVariationStruct](MapVariationStruct.md) | 72 | [Battle](../areas/battle.md) | One 72-byte variation element of a Map row (nxd 60, the array named by the row's variations offset at +0x14 with the count in the dword at +0x18; both are counted from the start of the row): the scene conditions it... |
+| [MenuButtonSlot](MenuButtonSlot.md) | 24 | [UI framework](../areas/ui-framework.md) | One button slot of the left menu button gadget (UIGadgetFFTOMenuButtonLeft): three slots from gadget +328. |
 | [MenuCursorDefault](MenuCursorDefault.md) | 16 | [Battle](../areas/battle.md) | One row of the MenuCursorDefaults table. |
 | [MenuListWord](MenuListWord.md) | 2 | [Items and shops](../areas/items.md) | One entry of g_MenuList, the array the shop, equip, item and ability screens reuse: the id in bits 0..9, bit 14 "cannot equip / cannot learn / current", and the list-kind-specific bits 12 and 13. |
 | [MonsterSkillsetRow](MonsterSkillsetRow.md) | 5 | [Job data](../areas/job-data.md) | One 5-byte monster skillset: one flag byte and four low ability id bytes. |
@@ -199,6 +216,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [MoveRangeScratch](MoveRangeScratch.md) | 128 | [Battle](../areas/battle.md) | The move-range builder's scratch block at g_MoveRangeScratch, filled by Battle_MoveRangeSetup from the unit record. |
 | [MovieControl](MovieControl.md) | 32 | [UI framework](../areas/ui-framework.md) | ffto::Game::Movie::MovieControl (vtable 0x1407154B0), at g_MovieControl: pause overlay and hold-to-skip of a playing movie. |
 | [MovieController](MovieController.md) |  | [UI framework](../areas/ui-framework.md) | ffto::Game::GameUI::MovieController (vtables 0x140702D20 and 0x140702D30): the movie host at *(qword_143CD9DC8) + 0xC8. |
+| [MovieSubtitlePlayer](MovieSubtitlePlayer.md) |  | [Event system](../areas/event-system.md) | The state of the movie subtitle player (the object at +72 of the movie screen object that MovieSubtitles_Step runs for): which UISubtitles set it plays, the next entry, the current line and the timeline steps it last... |
 | [MusicSlotRecordsRow](MusicSlotRecordsRow.md) | 12 | [Event system](../areas/event-system.md) | One row of the MusicSlotRecords table. |
 | [NameSlotTable](NameSlotTable.md) |  | [Graphics](../areas/graphics.md) | A name-to-slot table of the render device (constant buffers, textures, samplers): names hashed into a tree, each with a dense slot id. |
 | [NexResourceHandle](NexResourceHandle.md) | 168 | [Resource](../areas/resource.md) | The resource handle an nxd file is loaded through (NxdTable_CreateHandle; root.nxl uses the same layout with the NxlResourceHandle vtable): the common resource handle plus two callback pairs. |
@@ -434,7 +452,13 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [NxdDataZodiacStoneOwnerTimelineRow](NxdDataZodiacStoneOwnerTimelineRow.md) | 16 | [Items and shops](../areas/items.md) | One row of the nxd.zodiac_stone_owner_timeline table (data table). |
 | [NxdDataZodiacStoneRow](NxdDataZodiacStoneRow.md) | 40 | [Items and shops](../areas/items.md) | One row of the nxd.zodiac_stone table (English text table; the other languages share the layout). |
 | [NxdTable](NxdTable.md) | 80 | [Data access](../areas/data.md) | One table object of the nxd registry (NxdRegistry_LoadRootNxl allocates one per root.nxl line); NxdTable_BindRows fills its entries from the loaded file and every row lookup reads it. |
+| [OpeningMessageLine](OpeningMessageLine.md) | 4 | [UI framework](../areas/ui-framework.md) | One line record of an opening message page. |
+| [OpeningMessagePage](OpeningMessagePage.md) |  | [UI framework](../areas/ui-framework.md) | One page of the opening's message text: a header and line_count 4-byte line records. |
+| [OpeningSpriteCell](OpeningSpriteCell.md) | 8 | [UI framework](../areas/ui-framework.md) | One 8-byte cell of an opening sprite cell group: a screen offset, a flag dword and a texture rectangle. |
+| [OpeningSpriteCellGroup](OpeningSpriteCellGroup.md) |  | [UI framework](../areas/ui-framework.md) | One cell group of the opening sprites: a header followed by cell_count 8-byte cells, drawn last to first. |
+| [OpeningSpriteInstance](OpeningSpriteInstance.md) |  | [UI framework](../areas/ui-framework.md) | One running opening sprite animation (runtime): the scene keeps a list of them (qword_141876FA0, count dword_141876F90). |
 | [OpeningSpriteListsRow](OpeningSpriteListsRow.md) | 8 | [UI framework](../areas/ui-framework.md) | One row of the OpeningSpriteLists table. |
+| [OpeningSpriteScript](OpeningSpriteScript.md) |  | [UI framework](../areas/ui-framework.md) | An opening sprite animation script: a frame count and a list of frames, each a cell group index and a hold time. |
 | [OpeningStepMapsRow](OpeningStepMapsRow.md) | 1 | [UI framework](../areas/ui-framework.md) | One row of the OpeningStepMaps table. |
 | [OptionChoice](OptionChoice.md) | 4 | [UI framework](../areas/ui-framework.md) | One row of the LegacyOptionsDefaultChoices table. |
 | [OptionTextBase](OptionTextBase.md) | 4 | [UI framework](../areas/ui-framework.md) | One row of the LegacyOptionsTextBases table. |
@@ -458,22 +482,26 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [PrimeNumbersRow](PrimeNumbersRow.md) | 1 | [Math](../areas/math.md) | One row of the PrimeNumbers table. |
 | [RandomEncounterRow](RandomEncounterRow.md) | 24 | [Event system](../areas/event-system.md) | One row of the RandomEncounters table. |
 | [RangeRowMasksRow](RangeRowMasksRow.md) | 2 | [Battle](../areas/battle.md) | One row of the RangeRowMasks table. |
-| [RenderContext](RenderContext.md) | 6032 | [Graphics](../areas/graphics.md) | The per-thread draw state every pass fills before it packs a command: sort key, clip rectangle, render target, blend and raster words, vertex/index buffers and three binding tables (constant buffers, textures, sampler... |
+| [RenderContext](RenderContext.md) | 6032 | [Graphics](../areas/graphics.md) | The per-thread draw state every pass fills before it packs a command: sort key, clip rectangle, render target, blend and raster words, vertex/index buffers and three binding tables (constant buffers, textures... |
 | [Renderer](Renderer.md) |  | [Graphics](../areas/graphics.md) | The renderer object (global g_Renderer): output size, the render-target table and the per-type target slot tables, and the UI manager. |
 | [Rgb555Colour](Rgb555Colour.md) | 2 | [UI framework](../areas/ui-framework.md) | One row of the LegacyCursorPalette table. |
 | [RgbaColourRow](RgbaColourRow.md) | 4 | [Graphics](../areas/graphics.md) | One row of GfxColourCubePalette. |
+| [RoadPointList](RoadPointList.md) |  | [Event system](../areas/event-system.md) | The drawn way points of one world-map road (exe.worldmap.road_point_lists, 48 pointers, roads 0..47). |
 | [RoadPointListPointer](RoadPointListPointer.md) | 8 | [Event system](../areas/event-system.md) | One row of the RoadPointLists table. |
+| [RoadRecord](RoadRecord.md) |  | [Event system](../areas/event-system.md) | One road of the world map as the executable stores it: a four-byte header followed by its way points. |
+| [RoadWayPoint](RoadWayPoint.md) | 12 | [Event system](../areas/event-system.md) | One way point of a world-map road: its position, the heading of the stretch that starts there and that stretch's walk length. |
 | [RuntimeJobListEntry](RuntimeJobListEntry.md) | 2 | [Job data](../areas/job-data.md) | One entry of the Change Job list as built by the game. |
 | [SaveBlockUiMarks](SaveBlockUiMarks.md) | 7780 | [Save data](../areas/save-data.md) | The parts of the save block behind qword_143CD9DC8 that hold the 'new' marks and the current position of the Zodiac Stone, Chronicle, Events and glossary screens. |
 | [SaveEquipSet](SaveEquipSet.md) | 88 | [Save data](../areas/save-data.md) | One saved equipment set of a unit (three per unit record). |
 | [SaveErrorMessage](SaveErrorMessage.md) | 8 | [Save data](../areas/save-data.md) | One row of the SaveErrorMessages table. |
 | [SaveFieldDescriptor](SaveFieldDescriptor.md) | 88 | [Save data](../areas/save-data.md) | One field of a saved record, as the save walker reads it (built on the stack by each schema function). |
-| [SaveManager](SaveManager.md) |  | [Save data](../areas/save-data.md) | The two singletons the save path runs on, with the fields it uses: the save-I/O state object that holds the frame step's command and sub-state, and the save manager object that holds the 50-slot image the `fftsave.bin... |
+| [SaveListSlotEntry](SaveListSlotEntry.md) | 240 | [Save data](../areas/save-data.md) | One entry of the save / load list (240 bytes), built by SaveLoadList_BuildEntries from a slot's summary block and shown by SaveLoadList_FillItem. |
+| [SaveManager](SaveManager.md) |  | [Save data](../areas/save-data.md) | The two singletons the save path runs on, with the fields it uses: the save-I/O state object that holds the frame step's command and sub-state, and the save manager object that holds the 50-slot image the... |
 | [SaveRequestRecord](SaveRequestRecord.md) | 328 | [Save data](../areas/save-data.md) | One queued file request of the save container manager: the consumer object, the entry name, the delivery buffer and its status. |
 | [ScenarioSetupRow](ScenarioSetupRow.md) | 24 | [Event system](../areas/event-system.md) | One row of the ScenarioSetup table: the scene setup of one story event, keyed by the event number; read field by field by ScenarioSetup_ApplyRecord (scene variables) and turned into the per-event word. |
 | [SceneObjectLutBlock](SceneObjectLutBlock.md) |  | [Unit rendering](../areas/unit-rendering.md) | The block of a scene unit object at +960..+979 that sub_14027032C fills from the shape's LUT parameter lookup (CharaRender_LookupLutParams) and two bytes of the CharShape row. |
 | [SceneSpriteFaceRow](SceneSpriteFaceRow.md) | 4 | [Graphics](../areas/graphics.md) | One face number. |
-| [SceneUnitSlot](SceneUnitSlot.md) | 1352 | [Graphics](../areas/graphics.md) | One of the 16 scene-unit records at 0x140D30038 (stride 0x548) that SceneUnit_BuildFromQueueEntry builds for a queued unit; the code addresses it by the pointer it returns, the in-use dword sits 8 bytes before that po... |
+| [SceneUnitSlot](SceneUnitSlot.md) | 1352 | [Graphics](../areas/graphics.md) | One of the 16 scene-unit records at 0x140D30038 (stride 0x548) that SceneUnit_BuildFromQueueEntry builds for a queued unit; the code addresses it by the pointer it returns, the in-use dword sits 8 bytes before that... |
 | [SceneWindowColourRow](SceneWindowColourRow.md) | 20 | [UI framework](../areas/ui-framework.md) | One row of BattleSceneWindowColours. |
 | [SceneWindowTemplateRow](SceneWindowTemplateRow.md) | 84 | [UI framework](../areas/ui-framework.md) | One row of BattleSceneWindowTemplatesLang0. |
 | [ScreenTaskSetRow](ScreenTaskSetRow.md) | 64 | [UI framework](../areas/ui-framework.md) | One row of the ScreenTaskSets table: up to four task slots started together. |
@@ -487,6 +515,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [SkillsetRow](SkillsetRow.md) | 25 | [Job data](../areas/job-data.md) | One 25-byte skillset: three bytes of ability bit-9 flags followed by 22 low ability id bytes. |
 | [SlideCurveStep](SlideCurveStep.md) | 2 | [UI framework](../areas/ui-framework.md) | One row of the PanelSlideCurve table. |
 | [SlotPermutationRow](SlotPermutationRow.md) | 16 | [Graphics](../areas/graphics.md) | One row of SceneSlotPermutations. |
+| [SoundCueRemapPair](SoundCueRemapPair.md) | 8 | [Application and startup](../areas/app-startup.md) | One pair of the sound cue remap list: a cue id and its replacement. |
 | [SpriteAnimScriptsRow](SpriteAnimScriptsRow.md) | 8 | [UI framework](../areas/ui-framework.md) | One row of the SpriteAnimScripts table. |
 | [SpriteClassicFileRow](SpriteClassicFileRow.md) | 8 | [Graphics](../areas/graphics.md) | Where one classic sprite file is and how long it is. |
 | [SpriteDirectionFlag](SpriteDirectionFlag.md) | 2 | [Unit rendering](../areas/unit-rendering.md) | One row of the SpriteDirection16MirrorFlags table. |
@@ -498,16 +527,21 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [SpriteMotionByKindRow](SpriteMotionByKindRow.md) | 1 | [Graphics](../areas/graphics.md) | One row of SpriteMotionByKind. |
 | [SpritePaletteLimit](SpritePaletteLimit.md) | 1 | [Unit rendering](../areas/unit-rendering.md) | One row of the SpritePaletteLimits table. |
 | [SpritePieceTemplate](SpritePieceTemplate.md) | 24 | [Event system](../areas/event-system.md) | One row of the WorldMapSpritePieceTemplates table. |
+| [SpriteRect](SpriteRect.md) | 12 | [UI framework](../areas/ui-framework.md) | A 12-byte rect used by the unit status panels and many other windows: texture rectangle and offset from the panel origin, placed by sub_140242AFC. |
 | [StartupConfig](StartupConfig.md) | 280 | [Application and startup](../areas/app-startup.md) | The 280-byte block that Game_Main fills from the process arguments and the startup parser, then Application_Initialize copies into the application object at +1200. |
 | [StatusIconFlagMaskRow](StatusIconFlagMaskRow.md) | 4 | [Battle](../areas/battle.md) | One row of BattleStatusIconFlagMasks. |
 | [StatusPanelFrameLine](StatusPanelFrameLine.md) | 7 | [Battle](../areas/battle.md) | One row of the StatusPanelFrameLines table. |
 | [StatusPreview](StatusPreview.md) | 1588 | [Job data](../areas/job-data.md) | The Status screen's command preview: 16 ability rows of one command, the command's own row, the job record and the row count; built on the caller's stack and copied into the job command window. |
 | [StatusPropertyRow](StatusPropertyRow.md) | 16 | [Battle](../areas/battle.md) | Properties of one status. |
+| [StatusScreenSkinFields](StatusScreenSkinFields.md) |  | [UI framework](../areas/ui-framework.md) | The fields of the status screen object that the skin list and the unit summary use (the object is large; only these were read). |
 | [StringPointerRow](StringPointerRow.md) | 8 | [UI framework](../areas/ui-framework.md) | One row of a string pointer table (ResumeKindNames, SoundPackPathPatterns, UiCoreNameKeys, DeflateErrorMessages). |
+| [SubTabSlot](SubTabSlot.md) | 24 | [UI framework](../areas/ui-framework.md) | One tab slot of the tab-row gadget: up to seven slots from gadget +16 (the count is at +928, the selected tab at +924). |
 | [SurfacePairConstant](SurfacePairConstant.md) | 2 | [Battle](../areas/battle.md) | One row of the SurfacePairConstants table. |
+| [TabRowGadget](TabRowGadget.md) |  | [UI framework](../areas/ui-framework.md) | The tab-row gadget filled from a UISubTab set: up to seven tab buttons, two push buttons and the title text. |
 | [TerrainPropertiesRow](TerrainPropertiesRow.md) | 1 | [Battle](../areas/battle.md) | One byte of a TerrainProperties block (two blocks of 64). |
 | [TextPackPathsRow](TextPackPathsRow.md) | 8 | [Resource](../areas/resource.md) | One row of the TextPackPaths table. |
 | [TextPointerRow](TextPointerRow.md) | 8 | [Resource](../areas/resource.md) | One row of a table of text pointers (audio loader errors, mixer names, XML status names, value type names). |
+| [TextTagEntry](TextTagEntry.md) | 16 | [UI framework](../areas/ui-framework.md) | One entry of the text tag table (65 entries at 0x14066F710) that the text manager registers by name. |
 | [TextTagNounRecord](TextTagNounRecord.md) | 28 | [Data access](../areas/data.md) | The 28-byte result record of UIText_ResolveCategoryRow for a <category=key> text tag: three string pointers and four bytes. |
 | [TextTagRecord](TextTagRecord.md) |  | [Data access](../areas/data.md) | The record UIText_ResolveCategoryRow gives the counted-noun text tag builders: three strings and four grammar bytes. |
 | [TextureIdRow](TextureIdRow.md) | 4 | [Graphics](../areas/graphics.md) | One row of SpriteShapeHdTexture. |
@@ -515,7 +549,10 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [TownMenuKind](TownMenuKind.md) | 4 | [Event system](../areas/event-system.md) | One row of the TownMenuKindBySettlement table. |
 | [TriggerConditionArgCount](TriggerConditionArgCount.md) | 1 | [Event system](../areas/event-system.md) | One row of the TriggerConditionArgCounts table. |
 | [TrigSample](TrigSample.md) | 4 | [Math](../areas/math.md) | One row of the CosineTable table. |
+| [UIAddonFFTOBattleDialog](UIAddonFFTOBattleDialog.md) |  | [UI framework](../areas/ui-framework.md) | The battle dialog add-on (constructor sub_14014CA6C): two confirm windows with their message text areas, used by battle and event code to ask questions. |
+| [UIAddonFFTOBraveStoryWorldSituation](UIAddonFFTOBraveStoryWorldSituation.md) |  | [UI framework](../areas/ui-framework.md) | The Chronicle world-situation screen: the chart fields that the character list and the chart zoom use. |
 | [UIAddonFFTOConfig](UIAddonFFTOConfig.md) | 3416 | [UI framework](../areas/ui-framework.md) | The General Options screen object (3416 bytes, `Mem_Alloc(3416)` in 0x140182478): base `UIAddonMenuBase`, vtable 0x14070DB30 with 18 entries (RTTI locator at 0x14070DB28). |
+| [UIAddonFFTORamzaJobChange](UIAddonFFTORamzaJobChange.md) | 136 | [UI framework](../areas/ui-framework.md) | The in-battle job change addon (vtable 0x140710E28, layout ffto_ramza_jobchange.uib): two sprite slots and two 'Unit' parts, one per figure. |
 | [UIAddonFFTOSaveLoad](UIAddonFFTOSaveLoad.md) | 1240 | [UI framework](../areas/ui-framework.md) | The save/load screen's list add-on (1240 bytes, allocated in agent state 3 and constructed by `sub_140184C38` at 0x140184C38): a `UIAddonMenuBase` at +0 with a second `UIFFTOMenuFunctionBase` vtable at +48. |
 | [UIAddonFFTOTitle](UIAddonFFTOTitle.md) | 240 | [UI framework](../areas/ui-framework.md) | The title menu screen object (240 bytes, `Mem_Alloc(240)` in UIAddonFFTOTitle_Create): base `UIAddonMenuBase`, primary vtable 0x14070A4B0 and a second vtable 0x14070A460 at +48 (the `UIFFTOMenuFunctionBase` part). |
 | [UIAddonFingerCursor](UIAddonFingerCursor.md) |  | [UI framework](../areas/ui-framework.md) | The finger cursor addon: the loaded cursor widget (ffto_finger_cursor.uib), the parts it moves, and the glide state of GUICursorHand_StepToward. |
@@ -525,7 +562,11 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [UIAgentFFTOSystem](UIAgentFFTOSystem.md) | 1472 | [UI framework](../areas/ui-framework.md) | The System agent: entry 37 of the agent manager's array (`*(qword_143CD9DA8 + 16) + 37 * 8`, as Boot_Update reads it); 1472 bytes, constructor 0x140181C94, vtable 0x14070DF00. |
 | [UIAgentFFTOTitle](UIAgentFFTOTitle.md) | 1448 | [UI framework](../areas/ui-framework.md) | The title screens' agent (1448 bytes, `Mem_Alloc(0x5A8)` in `UIAgentManager_CreateAgents` at 0x1401CFA4D; vtable 0x14070A5B0, constructor 0x1401C2AE4). |
 | [UIAgentManager](UIAgentManager.md) | 184 | [UI framework](../areas/ui-framework.md) | The singleton UI agent manager (IDB class UIAgentModule): a 184-byte module object that owns the 54-agent vector, the addon map, the queued-event vector and the font-slot vector. |
+| [UIFFTOFacilityTopBase](UIFFTOFacilityTopBase.md) |  | [UI framework](../areas/ui-framework.md) | The base of the town facility top menus (tavern and the other facility tops): help text, left menu buttons, tabs and the background picture. |
+| [UIFontSetRuntimeRow](UIFontSetRuntimeRow.md) | 80 | [UI framework](../areas/ui-framework.md) | The in-memory form of one UIFontSet row (table 21): 80 bytes, built by GUIFontTable_Load from the row's defaults (UIFontSetRow_Default) and the table record, kept in the font table's vector. |
 | [UIGadgetFFTOConfigConfirmWindow](UIGadgetFFTOConfigConfirmWindow.md) |  | [UI framework](../areas/ui-framework.md) | The confirm window gadget of General Options (+2400; vtables 0x140712448 and 0x1407124A0): a message and up to three option buttons loaded from a UIDialog row. |
+| [UIGadgetFFTOConfirmWindow](UIGadgetFFTOConfirmWindow.md) |  | [UI framework](../areas/ui-framework.md) | The yes / no confirm window gadget (constructor sub_14029C128; vtables 0x140717D58 at +0 and 0x140717DB0 at +16). |
+| [UIGadgetFFTOMenuButtonLeft](UIGadgetFFTOMenuButtonLeft.md) | 416 | [UI framework](../areas/ui-framework.md) | The left menu button gadget: a column of up to three buttons filled from a UIMenuButtonLeft row. |
 | [UIListGadget](UIListGadget.md) |  | [UI framework](../areas/ui-framework.md) | The row list gadget used by General Options (constructor 0x14028C458, bound by 0x14028C5C4 with tag 151 and the part name `List`). |
 | [UIManager](UIManager.md) |  | [UI framework](../areas/ui-framework.md) | The UI manager object at Renderer.ui_manager: the shader selectors of the UI technique and the shared layer quad buffers. |
 | [UiNumberField](UiNumberField.md) | 32 | [Battle](../areas/battle.md) | One row of the StatusNumbersActorA table and the tables that share its shape. |
@@ -537,11 +578,16 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [UnitEditorWidget](UnitEditorWidget.md) | 24 | [UI framework](../areas/ui-framework.md) | One row of the UnitEditorWidgets tables. |
 | [UnitJobFlagsBlock](UnitJobFlagsBlock.md) | 146 | [Job data](../areas/job-data.md) | The job flag block (g_UnitJobFlags). |
 | [UnitMarkerPersonVariable](UnitMarkerPersonVariable.md) | 4 | [Job data](../areas/job-data.md) | One row of the UnitMarkerPersonVariables table. |
+| [UnitPanelLayoutTable](UnitPanelLayoutTable.md) | 64 | [Battle](../areas/battle.md) | The eight slots of a language's unit status panel layout (exe.ui.status_panel_layouts and exe.ui.panel_cell_group_pointers, 8 pointers per language): rect lists of panel kinds 0..3 and the frame piece lists. |
 | [UnitSaveRecord](UnitSaveRecord.md) | 600 | [Unit data](../areas/unit-data.md) | A unit as the save keeps it (54 records at g_UnitSaveData; copied whole into the save slot at +1304 + 600 n). |
-| [UnitSpritePosePackRow](UnitSpritePosePackRow.md) | 2 | [Graphics](../areas/graphics.md) | One row of the UnitSpritePosePack table. |
+| [UnitSaveRecordEggFields](UnitSaveRecordEggFields.md) | 600 | [Unit data](../areas/unit-data.md) | The save record bytes that make a monster an egg (g_UnitSaveData, 600 bytes per record). |
+| [UnitSummaryRecord](UnitSummaryRecord.md) | 100 | [UI framework](../areas/ui-framework.md) | The 100-byte unit summary built by sub_1402C1628 and kept by the status screen at +7264 (copied by StatusScreen_SetSummary). |
+| [UnitVoiceEntry](UnitVoiceEntry.md) | 48 | [Event system](../areas/event-system.md) | The object (at +16 of a 72-byte list node) that plays the menu and deployment voice lines of one voice pattern. |
 | [UnitWorkRecord](UnitWorkRecord.md) | 512 | [Unit data](../areas/unit-data.md) | The working copy of a unit: the 21 battle units (g_BattleUnits) and temporary copies for previews and the job screens. |
 | [WeaponHitSoundCuesRow](WeaponHitSoundCuesRow.md) | 1 | [Battle](../areas/battle.md) | One row of BattleWeaponHitSoundCues. |
 | [WeatherBySeasonRow](WeatherBySeasonRow.md) | 56 | [Math](../areas/math.md) | The whole WeatherBySeason object. |
+| [WidgetFrameCell](WidgetFrameCell.md) | 8 | [UI framework](../areas/ui-framework.md) | One 8-byte cell of a widget frame set. |
+| [WidgetFrameSet](WidgetFrameSet.md) |  | [UI framework](../areas/ui-framework.md) | A widget animation frame set: a header and cell_count 8-byte cells (drawn last first). |
 | [WindowCellRecordRow](WindowCellRecordRow.md) | 12 | [UI framework](../areas/ui-framework.md) | One row of UiLegacyWindowCellLayoutBase. |
 | [WindowColourSetRow](WindowColourSetRow.md) | 4 | [UI framework](../areas/ui-framework.md) | One row of UiLegacyWindowColourSetsLang1. |
 | [WindowCurvePointer](WindowCurvePointer.md) | 8 | [UI framework](../areas/ui-framework.md) | One row of the WindowCurvePointers table. |

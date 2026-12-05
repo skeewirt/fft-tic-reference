@@ -32,7 +32,7 @@ Opens a game resource by path through the mounted packs, after normalising the p
 
 ## Referenced by
 
-- Called by: [BattleVoice_SetPattern](BattleVoice_SetPattern.md)
+- Called by: [BattleVoice_SetPattern](BattleVoice_SetPattern.md), [GUIFontSlots_LoadUsedFonts](GUIFontSlots_LoadUsedFonts.md), [PanzerText_Open](PanzerText_Open.md), [PanzerText_PlayLineVoice](PanzerText_PlayLineVoice.md), [UnitVoiceEntry_Create](UnitVoiceEntry_Create.md)
 
 ## Notes
 

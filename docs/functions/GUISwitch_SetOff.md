@@ -18,7 +18,7 @@ Sets a switch node off: plays its state and posts event 22 (constant at 0x140723
 
 ## Referenced by
 
-- Called by: [ConfigMenu_DrawRowValue](ConfigMenu_DrawRowValue.md)
+- Called by: [ConfigMenu_DrawRowValue](ConfigMenu_DrawRowValue.md), [StatusScreen_SetSummary](StatusScreen_SetSummary.md)
 
 ## Open questions
 

@@ -13,6 +13,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 ## Referenced by
 
 - Observed behaviours: [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md), [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md), [TheBattleCaptureCopiesFixedCounts](../behaviors/TheBattleCaptureCopiesFixedCounts.md)
+- Read by: [Ai_DropUnneededStatusAction](../functions/Ai_DropUnneededStatusAction.md), [Ai_ListUnitCommands](../functions/Ai_ListUnitCommands.md), [Ai_PlanActionTargets](../functions/Ai_PlanActionTargets.md), [Ai_SimulateActionOnTargets](../functions/Ai_SimulateActionOnTargets.md), [Ai_TryTargetTile](../functions/Ai_TryTargetTile.md)
 
 ## Open questions
 

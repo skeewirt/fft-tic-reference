@@ -23,6 +23,7 @@ Finds the table-224 entry for two keys and passes its text offset to the GUI tar
 
 ## Referenced by
 
+- Called by: [MovieSubtitles_Caption](MovieSubtitles_Caption.md)
 - Reads tables: [NxdDataUISituationSubtitles](../tables/NxdDataUISituationSubtitles.md)
 
 ## Notes

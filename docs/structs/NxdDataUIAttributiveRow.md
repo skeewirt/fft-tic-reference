@@ -14,13 +14,13 @@ One row of the nxd.ui_attributive table (data table). The key is not stored in t
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
 | <a id="english_form_0"></a>`0x4` | english_form_0 | `string (int32 offset)` | M | Measured over every stock row: Short English word forms (articles and endings). Observed in the stock rows: 5 distinct values, 35 empty. |
 | <a id="english_form_1"></a>`0x8` | english_form_1 | `string (int32 offset)` | M | Measured over every stock row: Short English word forms (articles and endings). Observed in the stock rows: 3 distinct values, 37 empty. |
-| <a id="unknown0c"></a>`0xC` | unknown0c | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: empty in every row. |
+| <a id="english_form_2"></a>`0xC` | english_form_2 | `string (int32 offset)` | V | Read in the code: English word form 2 of the row (0..5): TextTag_ExpandKeyIcon expands a [ennoun] tag through TextTag_CountedNounArticle, which reads form k with sub_1400F3F10. Observed in the stock rows: empty in every row. |
 | <a id="english_form_3"></a>`0x10` | english_form_3 | `string (int32 offset)` | M | Measured over every stock row: Short English word forms (articles and endings). Observed in the stock rows: 5 distinct values, 35 empty. |
 | <a id="english_form_4"></a>`0x14` | english_form_4 | `string (int32 offset)` | M | Measured over every stock row: Short English word forms (articles and endings). Observed in the stock rows: 3 distinct values, 37 empty. |
-| <a id="unknown18"></a>`0x18` | unknown18 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: empty in every row. |
+| <a id="english_form_5"></a>`0x18` | english_form_5 | `string (int32 offset)` | V | Read in the code: English word form 5 of the row (0..5): TextTag_ExpandKeyIcon expands a [ennoun] tag through TextTag_CountedNounArticle, which reads form k with sub_1400F3F10. Observed in the stock rows: empty in every row. |
 | <a id="german_form_0"></a>`0x1C` | german_form_0 | `string (int32 offset)` | M | Measured over every stock row: Short German word forms (articles and endings). Observed in the stock rows: 11 distinct values, 26 empty. |
 | <a id="german_form_1"></a>`0x20` | german_form_1 | `string (int32 offset)` | M | Measured over every stock row: Short German word forms (articles and endings). Observed in the stock rows: 10 distinct values, 26 empty. |
 | <a id="german_form_2"></a>`0x24` | german_form_2 | `string (int32 offset)` | M | Measured over every stock row: Short German word forms (articles and endings). Observed in the stock rows: 11 distinct values, 26 empty. |
@@ -64,4 +64,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 3 of 39 columns not decoded.
+None recorded.

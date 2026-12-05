@@ -21,6 +21,10 @@ Returns the index-th sub-row of a key in a multi-row UI table, or null.
 
 - Calls: [NxdRegistry_Find](NxdRegistry_Find.md)
 
+## Referenced by
+
+- Called by: [OpeningCredit_Start](OpeningCredit_Start.md)
+
 ## Notes
 
 The name is ours (IDB: sub_1403DBDF4).

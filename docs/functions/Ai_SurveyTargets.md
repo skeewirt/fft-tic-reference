@@ -20,16 +20,22 @@ Before planning, goes over every unit and every action in the acting unit's acti
 - V: it keeps the shortest reach of a hurting action and of a helping one (+14 / +15 of the record at qword_1418724D8).
 - V: for a command of kind 2 (Throw) it walks ability ids 383..392 (sub_1403170CC for availability), then item ids 0..255 (Item_GetRecord), keeping the item whose record byte +5 matches the throw category; the pick goes to word_1418724B4 / byte_1418724B6.
 - V: the slot test at 0x14032003F (v5 != 255) is a battle-unit sentinel, not an item id.
+- V: r8 = 0x25 before the call to Ai_StatusLastsTurns at 0x14031FE7E, which never writes it, so lea r10d, [r8 - 0x24] = 1 and the register is set to 1 again at 0x14032029C: the tests on +15, +13 and the or into the survey byte use bit 0.
+- V: second loop: the share of the acting unit's usable actions with flags4 bit 11 goes to g_AiChanceGatedShare; actions with flags4 bit 5 OR their status sets into g_AiRemovableStatuses; flags4 bit 6 without bit 1 sets g_AiHasMpRestorer.
+- V: four Ai_DropUnneededStatusAction calls: Shell (27), Protect (26), Reflect (38), Float (17) when the enemies' hurting actions with flags4 bit 17, bit 16, bit 14 or element Earth are at most one eighth of all their hurting actions (Float: none).
+- V: helping actions (flags4 bit 0) are counted per unit: profile +6 bit 2 when they are more than 76/128 of the unit's actions (0x1403203AE); the shortest reach of a helping / hurting action goes to the acting profile +15 / +14 (halved for command kind 1); with bit 7 (hp) profile +6 bit 1 (0x140320338). No reader of profile +6 bits 1 and 2 was found.
 
 ## State touched
 
-- Calls: [Action_BuildCurrentAction](Action_BuildCurrentAction.md), [Ai_ActionWorthOnUnit](Ai_ActionWorthOnUnit.md), [Ai_StatusLastsTurns](Ai_StatusLastsTurns.md), [Item_GetRecord](Item_GetRecord.md), [sub_1403170CC](sub_1403170CC.md)
+- Calls: [Action_BuildCurrentAction](Action_BuildCurrentAction.md), [Ai_ActionWorthOnUnit](Ai_ActionWorthOnUnit.md), [Ai_StatusLastsTurns](Ai_StatusLastsTurns.md), [Item_GetRecord](Item_GetRecord.md), [sub_1403170CC](sub_1403170CC.md), [Ai_DropUnneededStatusAction](Ai_DropUnneededStatusAction.md)
+- Writes: [g_AiChanceGatedShare](../globals/g_AiChanceGatedShare.md), [g_AiRemovableStatuses](../globals/g_AiRemovableStatuses.md), [g_AiHasMpRestorer](../globals/g_AiHasMpRestorer.md)
 
 ## Referenced by
 
 - Called by: [Ai_UnitTurnStep](Ai_UnitTurnStep.md)
-- Observed behaviours: [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md), [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md)
+- Observed behaviours: [AiDefensiveBuffNeed](../behaviors/AiDefensiveBuffNeed.md), [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md), [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md)
 - Reads tables: [AbilityKind2_ThrowCategory](../tables/AbilityKind2_ThrowCategory.md)
+- Resolves registries: [AbilityAuxFlags4Bits](../registries/AbilityAuxFlags4Bits.md)
 
 ## Notes
 

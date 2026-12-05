@@ -18,6 +18,10 @@ Per game-mode flags. The only use recorded here: a byte at row +16 says whether 
 
 - V: the fast-forward state table is filled with 1, then loaded from this table's row byte +16 (see g_FastForwardStateTable).
 
+## Referenced by
+
+- Observed behaviours: [UnitPlayerControlBit](../behaviors/UnitPlayerControlBit.md)
+
 ## Notes
 
 NXD tables are loaded through the shared registry (NxdRegistry_Find by table id) and read with NxdTable_GetRowById or a key lookup; the file format is described by the NXD format records.

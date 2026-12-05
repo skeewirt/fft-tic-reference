@@ -25,7 +25,7 @@ Marks a component enabled (+554 = 1) and plays its Enable state (Disable stopped
 
 ## Referenced by
 
-- Called by: [JobChangeAddon_SetState](JobChangeAddon_SetState.md)
+- Called by: [JobChangeAddon_SetState](JobChangeAddon_SetState.md), [MenuButtonLeft_SetButtonEnabled](MenuButtonLeft_SetButtonEnabled.md)
 
 ## Notes
 

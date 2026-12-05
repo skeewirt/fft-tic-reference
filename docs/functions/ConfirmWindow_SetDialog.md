@@ -16,6 +16,11 @@ Loads a UIDialog row into the confirm window gadget.
 
 - V: the message text id goes to +192, the option text ids to the button text nodes at +72 / +80 / +88 (text id at node +248), and the row's flags (+429.., `ShowBlack` / `HideBlack`, the `Button<n>` layout by the number of options).
 
+## Referenced by
+
+- Called by: [BattleDialog_SetDialog](BattleDialog_SetDialog.md), [BattleDialog_SetSecondDialog](BattleDialog_SetSecondDialog.md)
+- Observed behaviours: [ConfirmWindowRowColumns](../behaviors/ConfirmWindowRowColumns.md)
+
 ## Notes
 
 Struct: UIGadgetFFTOConfigConfirmWindow (vtables 0x140712448 / 0x1407124A0).

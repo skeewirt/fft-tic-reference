@@ -20,6 +20,10 @@ A second form of EffectNxd_SpriteKindA used by the piece emitter.
 
 - Calls: [EffectNxd_HasFlag24](EffectNxd_HasFlag24.md)
 
+## Referenced by
+
+- Called by: [EffectObject_BuildFrameQuad](EffectObject_BuildFrameQuad.md)
+
 ## Notes
 
 Name is ours.

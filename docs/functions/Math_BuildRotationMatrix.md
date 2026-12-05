@@ -21,7 +21,7 @@ Builds a 3x3 fixed-point rotation matrix (nine 16-bit values, scale 4096) from t
 
 ## Referenced by
 
-- Called by: [EffectEmitter_Spawn](EffectEmitter_Spawn.md), [EffectObject_InitMotion](EffectObject_InitMotion.md), [EffectSequence_ProjectileFlight](EffectSequence_ProjectileFlight.md), [EventCamera_MoveTask](EventCamera_MoveTask.md)
+- Called by: [Ai_ArcPathClear](Ai_ArcPathClear.md), [EffectCb_ParticleEmitterSpawner](EffectCb_ParticleEmitterSpawner.md), [EffectCb_RibbonBurst4x16](EffectCb_RibbonBurst4x16.md), [EffectCb_RibbonBurst8x8](EffectCb_RibbonBurst8x8.md), [EffectCb_RibbonBurstWithHeads](EffectCb_RibbonBurstWithHeads.md), [EffectEmitter_Spawn](EffectEmitter_Spawn.md), [EffectObject_InitMotion](EffectObject_InitMotion.md), [EffectSequence_ProjectileFlight](EffectSequence_ProjectileFlight.md), [EventCamera_MoveTask](EventCamera_MoveTask.md)
 
 ## Notes
 

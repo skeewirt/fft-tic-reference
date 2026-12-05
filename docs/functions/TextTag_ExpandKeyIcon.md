@@ -24,7 +24,7 @@ Expands the in-text tags of the UI text engine; the 'keyicon' tag inserts the bu
 
 ## Referenced by
 
-- Observed behaviours: [JobNameAndHelpTextTags](../behaviors/JobNameAndHelpTextTags.md), [KeyIconTag](../behaviors/KeyIconTag.md)
+- Observed behaviours: [JobNameAndHelpTextTags](../behaviors/JobNameAndHelpTextTags.md), [KeyIconTag](../behaviors/KeyIconTag.md), [UIAttributiveGroupsServeEnglishGermanFrench](../behaviors/UIAttributiveGroupsServeEnglishGermanFrench.md)
 
 ## Notes
 

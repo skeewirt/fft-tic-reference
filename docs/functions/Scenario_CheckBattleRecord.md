@@ -20,7 +20,7 @@ Finds the scenario setup record of the current event and lets the battle set-up 
 
 ## Referenced by
 
-- Observed behaviours: [ScenarioSetupRecordFeedsTheBattleSceneVariables](../behaviors/ScenarioSetupRecordFeedsTheBattleSceneVariables.md), [ScenarioWordLinksRecordsByATenBitKeyAndLivesInTheBattleCapture](../behaviors/ScenarioWordLinksRecordsByATenBitKeyAndLivesInTheBattleCapture.md)
+- Observed behaviours: [ScenarioSetupRecordFeedsTheBattleSceneVariables](../behaviors/ScenarioSetupRecordFeedsTheBattleSceneVariables.md), [ScenarioSetupRowReaders](../behaviors/ScenarioSetupRowReaders.md), [ScenarioWordLinksRecordsByATenBitKeyAndLivesInTheBattleCapture](../behaviors/ScenarioWordLinksRecordsByATenBitKeyAndLivesInTheBattleCapture.md)
 - Reads tables: [ScenarioSetup](../tables/ScenarioSetup.md)
 
 ## Notes

@@ -2,12 +2,13 @@
 
 The timed dispatch system: records, scoring, rewards, start and finish.
 
-Functions: 30, Structures: 10, Globals: 2, Observed behaviours: 3, Tables: 11.
+Functions: 34, Structures: 11, Globals: 2, Flows: 1, Observed behaviours: 4, Tables: 11.
 
-## Functions (30)
+## Functions (34)
 
 | Name | Address | Purpose |
 |---|---|---|
+| [BarProfitMessage_Queue](../functions/BarProfitMessage_Queue.md) | `0x1401E3130` | Opens the line a unit speaks when an errand result (the tavern's profit result) is shown: picks one of the row's labels at random. |
 | [BarTop_Setup](../functions/BarTop_Setup.md) | `0x14019F330` | Sets up the tavern's top menu (rumors, errands): the errand row is open only when situation 3220 holds. |
 | [DateBits_Store9](../functions/DateBits_Store9.md) | `0x1402CD274` | Stores a date (month, day) as 9 bits at position 9 * index of a bit array: the errand finish dates and the treasure find dates. |
 | [Errand_ApplyResult](../functions/Errand_ApplyResult.md) | `0x140370054` | Applies a finished errand's result to the save: event flags, gil, loot, JP and the active list. |
@@ -16,7 +17,7 @@ Functions: 30, Structures: 10, Globals: 2, Observed behaviours: 3, Tables: 11.
 | [Errand_BuildBoard](../functions/Errand_BuildBoard.md) | `0x1402ED078` | Builds the list of errands the tavern board shows: one entry per errand record, marked as available, dispatched or returning, with the preview of the units on a dispatched errand. |
 | [Errand_BuildBoardEntry](../functions/Errand_BuildBoardEntry.md) | `0x1402EE0F0` | Decides whether an errand that is not dispatched goes on the tavern board and fills its board entry. |
 | [Errand_ComputeRewards](../functions/Errand_ComputeRewards.md) | `0x1402D29C0` | Computes JP and gil rewards, the grade and the bonus loot for one active errand when it ends. |
-| [Errand_ConfirmDialogInput](../functions/Errand_ConfirmDialogInput.md) | `0x1402EDCC0` | Per-frame input handler of a two-choice confirmation dialog in the errand screens: moves the choice, then on confirm tests the errand list with `sub_1402EE37C` (I: that an errand is free) and that the player has enoug... |
+| [Errand_ConfirmDialogInput](../functions/Errand_ConfirmDialogInput.md) | `0x1402EDCC0` | Per-frame input handler of a two-choice confirmation dialog in the errand screens: moves the choice, then on confirm tests the errand list with `sub_1402EE37C` (I: that an errand is free) and that the player has... |
 | [Errand_Finish](../functions/Errand_Finish.md) | `0x14036FF30` | Ends an active errand: totals the gil, queues a result entry and applies the result. |
 | [Errand_IsAvailable](../functions/Errand_IsAvailable.md) | `0x1402CCE20` | Decides whether an errand is offered at a town right now. |
 | [Errand_IsOffered](../functions/Errand_IsOffered.md) | `0x1402EE0A4` | Whether an errand is offered at a town now: not dispatched, not completed, no delay left, and available there. |
@@ -28,6 +29,9 @@ Functions: 30, Structures: 10, Globals: 2, Observed behaviours: 3, Tables: 11.
 | [Errand_SelectBoardEntry](../functions/Errand_SelectBoardEntry.md) | `0x1402ED7E0` | Opens the detail of a board errand: the tavern keeper's line, the record, and the legacy message window. |
 | [Errand_Start](../functions/Errand_Start.md) | `0x14036A7D8` | Starts an errand from the prepared board selection: pays the fee, creates the active record and marks the errand started. |
 | [Errand_TreasureMilestone](../functions/Errand_TreasureMilestone.md) | `0x1402D3520` | After a successful errand, reports whether the number of treasures found has reached a milestone. |
+| [ErrandDays_Open](../functions/ErrandDays_Open.md) | `0x1401A2A94` | Opens the errand day picker for a board entry: copies the entry into the screen and shows its day period and the first day. |
+| [ErrandDays_Set](../functions/ErrandDays_Set.md) | `0x1401A33D0` | Sets the chosen number of days, formats it into the picker's text and greys the arrow at either end of the range. |
+| [ErrandDays_Step](../functions/ErrandDays_Step.md) | `0x1401A2A14` | Moves the chosen number of days by one step, clamped or wrapped between the errand's two day bounds. |
 | [sub_14016E60C](../functions/sub_14016E60C.md) | `0x14016E60C` | Event handler of an errand screen: on event 0x10001 shows the two treasure-progress gauges (milestone counts). |
 | [sub_14016E7F4](../functions/sub_14016E7F4.md) | `0x14016E7F4` | Builds the errand board's list: one 8-byte entry (errand id, sort value) for each errand whose progress variable has bit 2, sorted by the sort value. |
 | [sub_14016FFC8](../functions/sub_14016FFC8.md) | `0x14016FFC8` | Opens the errand report: resets the cursor, and shows the report window's title from the selected errand's Profit row. |
@@ -39,11 +43,12 @@ Functions: 30, Structures: 10, Globals: 2, Observed behaviours: 3, Tables: 11.
 | [Tavern_TopInput](../functions/Tavern_TopInput.md) | `0x1402D5210` | The tavern top screen's input step: rumors, errands, or leave. |
 | [TownMenu_BuildItems](../functions/TownMenu_BuildItems.md) | `0x1403449B0` | Lists the town menu items of a settlement (Outfitter, Tavern, Warriors' Guild, Poachers' Den). |
 
-## Structures (10)
+## Structures (11)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
 | [ErrandActiveSlot](../structs/ErrandActiveSlot.md) | 9 | One of the eight active errand slots at g_ErrandActive (9 bytes each, count g_ErrandActiveCount): a dispatch in progress or back, its errand, its days, the town it left from and up to three units. |
+| [ErrandBlobHeader](../structs/ErrandBlobHeader.md) | 60 | The fifteen byte offsets at the start of the errand data block; the readers add them to the block address at run time, one per sub-table. |
 | [ErrandBlobLayout](../structs/ErrandBlobLayout.md) | 2768 | Layout of the errand data block: a header of sub-table offsets followed by the errand records and the scoring and reward tables. |
 | [ErrandJobFitRow](../structs/ErrandJobFitRow.md) | 22 | Job fit scores of one errand category or type row. |
 | [ErrandMilestoneRow](../structs/ErrandMilestoneRow.md) | 1 | One treasure milestone. |
@@ -61,12 +66,19 @@ Functions: 30, Structures: 10, Globals: 2, Observed behaviours: 3, Tables: 11.
 | [g_ErrandActive](../globals/g_ErrandActive.md) | `0x1411A71A0` | `uint8[8][9]` | The eight active errand slot records, nine bytes each: flags, errand id, town and the three dispatched unit ids. |
 | [g_ErrandDelay](../globals/g_ErrandDelay.md) | `0x1411A7140` | `uint8[96]` | The per-errand delay byte, one per errand id 0..95, saved with the game. |
 
-## Observed behaviours (3)
+## Flows (1)
+
+| Name | Summary |
+|---|---|
+| [ErrandDayPickerFromBoardEntry](../flows/ErrandDayPickerFromBoardEntry.md) | How the chosen number of days of a dispatch is set from the board entry and confirmed. |
+
+## Observed behaviours (4)
 
 | Name | Scope | Summary |
 |---|---|---|
+| [ErrandBlobReaders](../behaviors/ErrandBlobReaders.md) | engine (errand data block, 2768 bytes) | Who reads which part of the errand data block, which parts nothing reads, and the overflow reads that happen with stock data. |
 | [ErrandReportTextByGrade](../behaviors/ErrandReportTextByGrade.md) | engine (errand report) | The errand report window shows one of four Profit texts, chosen by the grade of the result and by whether a second unit was sent. |
-| [ErrandStateIsSpreadOverFiveStores](../behaviors/ErrandStateIsSpreadOverFiveStores.md) | engine | An errand is an index 0..95 into five stores: its 23-byte record, a 4-bit state nibble in the event variables (864 + id), a delay byte, 9 bits of finish date and two new flags, plus the eight active slots that name it... |
+| [ErrandStateIsSpreadOverFiveStores](../behaviors/ErrandStateIsSpreadOverFiveStores.md) | engine | An errand is an index 0..95 into five stores: its 23-byte record, a 4-bit state nibble in the event variables (864 + id), a delay byte, 9 bits of finish date and two new flags, plus the eight active slots that name... |
 | [TavernErrandsOpenAtSituationCounter450](../behaviors/TavernErrandsOpenAtSituationCounter450.md) | engine | The tavern's errand row is open only when UserSituation 3220 holds: situation counter 0 (the dword at g_UserSituation +24, or +104 with the bank bit) is at least 450, which event opcode 0xE9 raises with the story. |
 
 ## Tables (11)

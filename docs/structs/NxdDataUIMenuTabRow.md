@@ -14,8 +14,8 @@ One row of the nxd.ui_menu_tab table (data table). The key is not stored in the 
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `int32` | ? | Not decoded. Observed in the stock rows: 410 to 414, 4 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="ui_text"></a>`0x4` | ui_text | `int32` | V | Read in the code: UI text line of a main-menu tab header ('TabButtonHeader%02u' / 'TabText' / 'Title'); the set's row count picks the 'TabAll' (1 row) or 'TabSystem' (4 rows) layout. Observed in the stock rows: 410 to 414, 4 distinct values. |
 
 ## Referenced by
 
@@ -27,4 +27,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 2 of 2 columns not decoded.
+None recorded.

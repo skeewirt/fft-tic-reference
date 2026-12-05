@@ -27,6 +27,8 @@ item name to the panel's parts.
 - I: the panel is the equipment/item detail panel, because its callers are item, shop and unit screens and it binds the large
   picture rather than the small list one.
 - ?: what the early-out helper validates about the selection record.
+- V (2026-12-03): besides the item-cell binder, it fetches the UIItemCategory row (table 38) of the item's UI text row category (+0x24); the row's name string (+0x4) becomes the detail header text and category + 1 goes into the header symbol node's part number (+0xF8) (at 0x14029FA22).
+- V (2026-12-03): for i = 0, 1 it reads the row (kind, i) of UIEquipDetailNumParam (table 198): the row's reference (+0x4) is a key of UIUnitStatusNumParam (table 197); the 197 text (+0x8) with the value argument goes into the node at +472 + 8 i and the icon node at +504 + 8 i gets +248 = the 197 row's icon_part (+0x4). The element image (+248) and 'ShowElement' come from Element_IconPart of the item's element mask.
 
 ## State touched
 
@@ -35,7 +37,7 @@ item name to the panel's parts.
 ## Referenced by
 
 - Called by: [BattleCommand_BuildScreen](BattleCommand_BuildScreen.md), [sub_1401AEEF0](sub_1401AEEF0.md)
-- Observed behaviours: [EquipCategory35IsAWiredSwordKind](../behaviors/EquipCategory35IsAWiredSwordKind.md)
+- Observed behaviours: [EquipCategory35IsAWiredSwordKind](../behaviors/EquipCategory35IsAWiredSwordKind.md), [EquipDetailParameterLists](../behaviors/EquipDetailParameterLists.md), [UIItemCategoryNamesTheTownPanelIconAndTheDetailHeader](../behaviors/UIItemCategoryNamesTheTownPanelIconAndTheDetailHeader.md)
 - Reads tables: [JobTable](../tables/JobTable.md), [NxdDataUIEquipDetailNumParam](../tables/NxdDataUIEquipDetailNumParam.md)
 
 ## Notes

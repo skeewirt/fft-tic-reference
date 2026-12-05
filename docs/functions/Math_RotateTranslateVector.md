@@ -21,7 +21,7 @@ Transforms a 3-component 16-bit vector by the current rotation matrix and transl
 
 ## Referenced by
 
-- Called by: [EffectEmitter_Spawn](EffectEmitter_Spawn.md), [EffectObject_InitMotion](EffectObject_InitMotion.md), [EffectSequence_ProjectileFlight](EffectSequence_ProjectileFlight.md), [WorldRoads_BuildMarkers](WorldRoads_BuildMarkers.md), [sub_14034DE90](sub_14034DE90.md)
+- Called by: [Ai_ArcPathClear](Ai_ArcPathClear.md), [EffectCb_ParticleEmitterSpawner](EffectCb_ParticleEmitterSpawner.md), [EffectCb_ProfiledTubeMesh](EffectCb_ProfiledTubeMesh.md), [EffectCb_RibbonBurst4x16](EffectCb_RibbonBurst4x16.md), [EffectCb_RibbonBurst8x8](EffectCb_RibbonBurst8x8.md), [EffectCb_RibbonBurstWithHeads](EffectCb_RibbonBurstWithHeads.md), [EffectCb_RoundMesh16x8](EffectCb_RoundMesh16x8.md), [EffectCb_SpiralAtUnit](EffectCb_SpiralAtUnit.md), [EffectCb_SweptSurfaceMesh](EffectCb_SweptSurfaceMesh.md), [EffectCb_SweptSurfaceMeshHalf](EffectCb_SweptSurfaceMeshHalf.md), [EffectEmitter_Spawn](EffectEmitter_Spawn.md), [EffectObject_BuildFrameQuad](EffectObject_BuildFrameQuad.md), [EffectObject_InitMotion](EffectObject_InitMotion.md), [EffectSequence_ProjectileFlight](EffectSequence_ProjectileFlight.md), [WorldRoads_BuildMarkers](WorldRoads_BuildMarkers.md), [WorldWalk_UpdateFigure](WorldWalk_UpdateFigure.md), [sub_14034DE90](sub_14034DE90.md)
 
 ## Notes
 

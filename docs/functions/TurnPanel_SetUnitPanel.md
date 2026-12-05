@@ -15,7 +15,8 @@ Fills the unit panel shown for a turn-order entry, with the pending ability's na
 ## Behavior
 
 - V: the same name decode as TurnPanel_SetTag (0x40 and not 0x20: entryAbility + (0x80 ? 256 : 0), then AbilityTable_GetRow), into unk_143CDA7C0.
-- V: unit > 20 returns through sub_140214F54; when the unit's record from sub_140260ABC is the acting one, the panel mode (dword_140C6B1CC) is 25 and no name was set, the name comes from that record's word +0x17A instead (AbilityTable_GetRow, or JobCommand row 18 for 394..405; the word is read as a full u16).
+- V: unit > 20 returns through sub_140214F54; when the unit's record from sub_140260ABC is the acting one, the panel mode (dword_140C6B1CC) is 25 and no name was set, the name comes from that record's word +0x17A instead (AbilityTable_GetRow, or JobCommand row 18 for 394..405; a full u16 read).
+- V: the GameModeTypes row of the battle state, dword +0x04, becomes the 19th argument of TurnPanel_FillUnitEntry (disassembly 0x140215425..0x140215539); a value of 4 returns 0 without filling the panel (0x140215528).
 
 ## State touched
 

@@ -29,6 +29,12 @@ One entry of the battle effect sequence list (an array at 0x1437A5C40, 96 bytes 
 | <a id="sprite_slots"></a>`0x34` | sprite_slots | `uint8[]` | V | Sprite slot ids of the entry (up to the group's live limit; 30 in the ring handler). |  |
 | <a id="buffer"></a>`0x58` | buffer | `pointer` | V | Heap buffer owned by the entry (allocated by the flight and hit-flash handlers). I: EffectSequence_Run frees an attached object here; that was not read for this field. |  |
 
+## Behavior
+
+- V: Four creators fill an entry: EffectSequence_Add (effect kind, selector, source record), EffectSequence_AddProjectile (kind and selector packed), EffectSequence_AddWeaponHit (a weapon strike: effect kind 7, 18 or 20) and EffectSequence_AddForSceneUnit (through EffectSequence_Add). Each takes the entry from EffectSequence_AllocEntry and copies the kind byte (+3) from the effect kind's row of tbl_EffectKindRecords; state +8 starts at 1.
+- V: The creators also write +16 / +24 (12 bytes of the source record's +196), +28 / +36 (12 bytes of its +4) and +40 (its word +232); EffectSequence_AddProjectile writes +44 (the source's first word).
+- V: A retired entry's object at +88 is freed by sub_1402F3A04 when it is not 0.
+
 ## Open questions
 
-? the fields between the ones listed; how an entry is created for a given ability.
+? the fields between the ones listed; how each ability picks its effect kind (Effect_SelectForAbility's byte table at 0x140682B98 is indexed by the low word of its first argument; its length is not known).

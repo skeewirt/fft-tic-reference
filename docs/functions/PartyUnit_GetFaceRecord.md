@@ -4,7 +4,7 @@
 - **Area:** [Unit data](../areas/unit-data.md)
 - **Prototype:** `int16_t PartyUnit_GetFaceRecord(int16_t partySlot, uint8_t *outRecord)`
 - **Callers:** JobChange_RunPreviewAnim, sub_1402BF730
-- **Callees:** sub_1402B5644 (a JobTable byte 46/47 reader, see the W0 correction), sub_1402897B4
+- **Callees:** sub_1402B5644 (a JobTable byte 46/47 reader), sub_1402897B4
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 

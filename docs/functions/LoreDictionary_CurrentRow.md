@@ -22,7 +22,7 @@ Returns the second key of the glossary row shown for an entry and page.
 
 ## Referenced by
 
-- Called by: [GlossaryList_DrawRow](GlossaryList_DrawRow.md), [LoreDictionary_GetAffiliationIconId](LoreDictionary_GetAffiliationIconId.md), [LoreDictionary_GetIcon](LoreDictionary_GetIcon.md)
+- Called by: [GlossaryList_DrawRow](GlossaryList_DrawRow.md), [GlossaryList_OnOpenEntry](GlossaryList_OnOpenEntry.md), [LoreDictionary_GetAffiliationIconId](LoreDictionary_GetAffiliationIconId.md), [LoreDictionary_GetIcon](LoreDictionary_GetIcon.md)
 - Observed behaviours: [GlossaryPagesAreMetRowsOfOneEntry](../behaviors/GlossaryPagesAreMetRowsOfOneEntry.md)
 
 ## Open questions

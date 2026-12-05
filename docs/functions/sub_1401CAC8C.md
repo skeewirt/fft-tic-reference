@@ -23,7 +23,7 @@ Insertion sort of 24-byte poach entries by the PoachItem sort byte (+0x35), larg
 
 ## Referenced by
 
-- Called by: [sub_1401ABE14](sub_1401ABE14.md)
+- Called by: [PoachRows_ApplySavedOrder](PoachRows_ApplySavedOrder.md)
 - Observed behaviours: [PoachListSortOrders](../behaviors/PoachListSortOrders.md)
 
 ## Notes

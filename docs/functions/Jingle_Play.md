@@ -1,0 +1,26 @@
+# Jingle_Play
+
+- **Address:** `0x1401D964C`
+- **Area:** [Event system](../areas/event-system.md)
+- **Prototype:** `void Jingle_Play(void *player, int jingle)`
+- **Callers:** EventMusic_LoadTrack, sub_1400F4BCC, Battle_ShowJobLevelUp, Battle_ShowUnitLevelUp, sub_14020435C, sub_1402059AC
+- **Callees:** EventSoundEntry_Append, NxdRegistry_Find, NxdTable_GetRowById, NxdEntry_GetRow
+
+Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
+
+## Purpose
+
+Plays a jingle: records its sound id in the playing list and starts the sound entry.
+
+## Behavior
+
+- V: Jingle (table 319) row of the id; records the SoundEnhanced id in the jingle list (player +88..+104) and calls EventSoundEntry_Append for it.
+
+## State touched
+
+- Calls: [EventSoundEntry_Append](EventSoundEntry_Append.md), [NxdRegistry_Find](NxdRegistry_Find.md), [NxdTable_GetRowById](NxdTable_GetRowById.md), [NxdEntry_GetRow](NxdEntry_GetRow.md)
+- Reads: [g_JingleTable](../globals/g_JingleTable.md)
+
+## Open questions
+
+None recorded.

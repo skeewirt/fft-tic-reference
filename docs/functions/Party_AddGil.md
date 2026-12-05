@@ -23,7 +23,7 @@ Adds a signed amount to the party's gil (event variable 44), kept between 0 and 
 ## Referenced by
 
 - Called by: [Inventory_AddWithOverflow](Inventory_AddWithOverflow.md), [Inventory_SellOverflow](Inventory_SellOverflow.md), [Poach_GiveResult](Poach_GiveResult.md), [sub_1402D5FE4](sub_1402D5FE4.md), [sub_1402D6E14](sub_1402D6E14.md)
-- Observed behaviours: [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md)
+- Observed behaviours: [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md), [PartyGilIsCappedAtEveryWrite](../behaviors/PartyGilIsCappedAtEveryWrite.md)
 
 ## Notes
 

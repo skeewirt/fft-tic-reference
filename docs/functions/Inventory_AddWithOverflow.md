@@ -31,6 +31,7 @@ Adds to an item's owned count with the game's 99 cap, sells the excess for gil, 
 
 ## Referenced by
 
+- Called by: [SystemBonus_Grant](SystemBonus_Grant.md)
 - Observed behaviours: [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md)
 
 ## Notes

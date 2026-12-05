@@ -1,0 +1,19 @@
+# g_SoundManager
+
+- **Kind:** global
+- **Address:** `0x143CD9DD8`
+- **Type:** `event system`
+
+Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
+
+## Summary
+
+qword: the sound manager; +1264 is the unit voice list, +1384 the jingle player (+8 the track to Jingle map, +88..+104 the playing list)
+
+## Referenced by
+
+- Read by: [UnitVoice_Request](../functions/UnitVoice_Request.md)
+
+## Open questions
+
+None recorded.

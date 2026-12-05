@@ -28,7 +28,7 @@ Opens the save/load screen: it selects the load mode, starts the screen's music 
 
 ## State touched
 
-- Calls: [sub_1401D9174](sub_1401D9174.md), [UIAgent_SetState](UIAgent_SetState.md)
+- Calls: [sub_1401D9174](sub_1401D9174.md), [UIState_BeginTransition](UIState_BeginTransition.md), [UIAgent_SetState](UIAgent_SetState.md)
 - Reads: [g_UIStateFade](../globals/g_UIStateFade.md)
 - Writes: [g_UIStateFade](../globals/g_UIStateFade.md)
 

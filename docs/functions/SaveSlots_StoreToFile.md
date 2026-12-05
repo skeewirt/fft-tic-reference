@@ -28,7 +28,7 @@ Copies the slot cache (0x1EA488 bytes = 50 x 40164) into the manager's image and
 
 ## Notes
 
-J7 proposed SaveBlob_StoreFftsaveBin for this address; J9 corrected the role (cache to file) and its name is used.
+The role is the cache-to-file store, which the name says.
 
 ## Open questions
 

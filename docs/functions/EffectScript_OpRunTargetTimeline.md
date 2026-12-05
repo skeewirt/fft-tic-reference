@@ -1,0 +1,34 @@
+# EffectScript_OpRunTargetTimeline
+
+- **Address:** `0x14031D010`
+- **Area:** [Battle](../areas/battle.md)
+- **Prototype:** `long EffectScript_OpRunTargetTimeline(EffectScriptCtx *ctx)`
+- **Callers:** EffectScript_Run (opcode 0x29)
+- **Callees:** sub_14031C964, sub_14031CAF0, sub_14031CC38, sub_14031CCF0, sub_14031CE20, sub_14031CF90, EffectScriptCtx_Alloc, SceneObject_FindBySlot, Unit_ReactionVoiceAllowed, sub_14026A540, sub_140383BFC
+
+Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
+
+## Purpose
+
+Effect script opcode 0x29: one frame of the per-target timeline: lead-in tracks, one child script per target at a fixed spacing, then the closing tracks.
+
+## Behavior
+
+- V: handler of the effect script table (tbl_EffectScriptHandlers, 120 slots, index = the low 9 bits of the instruction word), called by EffectScript_Run with the 312-byte script context (+6 instruction offset, +8 script base); a result of 1 goes on with the next instruction, 0 yields for the frame.
+- V: g_EffectCameraBlock holds the timing words +2, +4 (lead-in frames), +6 (frames between targets) and +10; the frame counter is ctx +44 (counted while dword_1407B0758 flag 4 is set and pause flag 8 is not); while paused it still runs the lead-in and closing tracks of the first kind but starts no child script.
+- V: below the lead-in it runs the five lead-in tracks (sub_14031C964 on header words 1045 + 64 n), sub_14031CAF0 / sub_14031CC38 (only when qword_141873144's low word is 0, with the unit slot in its byte 4) / sub_14031CCF0 / sub_14031CE20 and three sub_14031CF90 tracks; with header byte flag 0x20 (qword_1411A3828) it also sets dword_141856714 from a nibble per frame of qword_1411A3830 (values 1..9).
+- V: after the lead-in, every +6 frames, while ctx +48 is below the target count (word_141873080), it starts a child script at the word at instruction +2 (EffectScriptCtx_Alloc) with the target index in the child's +42, and plays the target's reaction voice (Unit_ReactionVoiceAllowed, sub_14026A540) when both the caster's and the target's scene objects exist.
+- V: from +2 + +4 + +10 + +6 x (targets - 1) on it runs the five closing tracks (words 1365 + 64 n) and the same set of tracks on the second block of offsets; then sub_140383BFC(frame).
+- V: instruction length 4 bytes.
+
+## State touched
+
+- Calls: [EffectScriptCtx_Alloc](EffectScriptCtx_Alloc.md), [SceneObject_FindBySlot](SceneObject_FindBySlot.md), [Unit_ReactionVoiceAllowed](Unit_ReactionVoiceAllowed.md)
+
+## Notes
+
+Name is ours (was sub_14031D010).
+
+## Open questions
+
+None recorded.

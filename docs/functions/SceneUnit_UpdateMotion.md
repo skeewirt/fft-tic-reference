@@ -19,6 +19,7 @@ Runs a battle unit's sprite for one frame: starts the motion requested at +0x10,
 - V: for a request below 501, before stepping the new sequence s, it reads the body sequence table's header: with s below the header's second dword (the sequence count) and s at or past its first dword (the first sequence whose frames are on the sprite's second sheet: 120 in the human table, seen live 2026-12-01), it finds the extra sprite page this unit owns or takes a free one (SceneUnit_LoadExtraPage); below the first dword it calls sub_14026C4E8 instead.
 - V (seen live 2026-12-01): a sequence numbered past the table's count ran its commands but drew none of its second-sheet frames: the body stayed in the last first-sheet frame while the held weapon layer kept moving. With the count raised past that sequence the page was taken and the frames drew.
 - V: it calls EquipSprite_BuildPieces for the held item's pieces of the frame.
+- V: tbl_SpriteDir16MirrorFlags is read at two sites (0x14026CBAA, 0x14026CFB9): the unit's +0x18 is ANDed with 0xFFF9 and the whole 16-bit table word for the facing is ORed in, so bits other than 1 and 2 that the table sets stay on the unit (see SceneUnitDrawFlagBits).
 
 ## State touched
 
@@ -27,6 +28,7 @@ Runs a battle unit's sprite for one frame: starts the motion requested at +0x10,
 ## Referenced by
 
 - Observed behaviours: [ABattleUnitDrawsFourSpriteLayersInItsOrderRow](../behaviors/ABattleUnitDrawsFourSpriteLayersInItsOrderRow.md)
+- Resolves registries: [SceneUnitDrawFlagBits](../registries/SceneUnitDrawFlagBits.md)
 
 ## Notes
 

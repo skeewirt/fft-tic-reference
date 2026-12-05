@@ -23,6 +23,7 @@ Opens a location's own world-map screen file.
 
 ## Referenced by
 
+- Called by: [WorldMap_OpenBaseForTown](WorldMap_OpenBaseForTown.md)
 - Observed behaviours: [WorldMapRoutesAndLocationsFollowProgress](../behaviors/WorldMapRoutesAndLocationsFollowProgress.md)
 
 ## Open questions

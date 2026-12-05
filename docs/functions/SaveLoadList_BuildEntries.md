@@ -31,6 +31,7 @@ Builds vector A, the row list the screen shows for the current tab: the tab-spec
 ## State touched
 
 - Calls: [CardSlot_IsValid](CardSlot_IsValid.md), [Mem_Alloc](Mem_Alloc.md)
+- Writes: [SaveListSlotEntry](../structs/SaveListSlotEntry.md)
 
 ## Referenced by
 

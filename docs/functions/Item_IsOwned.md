@@ -30,6 +30,7 @@ Answers whether the party owns an item, either in the inventory or equipped on o
 
 ## Referenced by
 
+- Called by: [sub_1401007E0](sub_1401007E0.md)
 - Observed behaviours: [ItemRowGrammarBytesAndGates](../behaviors/ItemRowGrammarBytesAndGates.md)
 
 ## Notes
@@ -37,6 +38,8 @@ Answers whether the party owns an item, either in the inventory or equipped on o
 V: the Item column at +0x2C is named unknown2c in the table row structure; the only caller is the scenario condition of type 81, which answers 'item owned' only for items whose byte is non-zero.
 
 The name is ours (IDB: sub_140100F78). The veto at row byte +44 is the reading the bytes support: the byte at +0x2C is tested after the row lookup and a zero returns false; every stock Item-en row has 0 in the column at +0x2C, so the meaning of the veto is still open.
+
+V: the only caller, sub_1401007E0, walks the SystemBonusSpecialItem rows (table 295): a row whose word +8 is 81 answers through this function with its word +12.
 
 ## Open questions
 

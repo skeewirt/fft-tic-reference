@@ -21,6 +21,7 @@ The shared evade step of the physical and magic gates: scales the shown hit perc
 - V: each call also passes an item word of the target (g_BattleActingUnit), which the helper stores in R+4: for byte 0 the word +0x1E; for byte 1 the word +0x20, or the word +0x22 when +0x20 is 0xFF or 0x105 and above; for byte 2 the word +0x24, or +0x26 by the same test; for byte 3 the constant 0xFF.
 - V (Formula_LoadEvadeBytes, the physical gate): byte 0 is the accessory's evade, bytes 1 and 2 the two hands' (a shield's, or a weapon's with the parry bit), byte 3 the job's. So a miss carries its reason 1..4 in R+2 and the item that made it in R+4.
 - V (tested 2026-12-02): a hit missed by a target whose job evade byte was set to 95 (its other evade bytes 5 or less) had its block given R+2 = 2 and R+4 = the sword in the target's first hand before the result was applied: the target played its weapon guard, as for a parry (I: the roll's own reason was 4).
+- V (seen live 2026-12-04, the routine called with a hit baseline of 100 and a shown hit of 100 while g_BattleSimulating was set): evade bytes 10 / 22 / 43 / 0 left the shown hit at 40, and 0 / 30 / 0 / 0 at 70 (the product of the four percentages, each rounded down); no roll changed the result block while the simulation flag was set.
 
 ## State touched
 

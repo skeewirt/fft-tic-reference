@@ -25,7 +25,7 @@ Fills the 'Text' and 'Text00' nodes of the 'TextMapGrade' label of a window and 
 
 ## Referenced by
 
-- Called by: [MapTitle_SetFromMapId](MapTitle_SetFromMapId.md)
+- Called by: [ContinuousConfirm_SetMapTitle](ContinuousConfirm_SetMapTitle.md), [MapTitle_SetFromMapId](MapTitle_SetFromMapId.md)
 - Observed behaviours: [MapRowPlaceNameKeys](../behaviors/MapRowPlaceNameKeys.md)
 
 ## Notes

@@ -23,6 +23,7 @@ Once per run, builds the three display-order key lists the equipment detail line
 ## Referenced by
 
 - Called by: [EquipDetail_BuildCategoryLines](EquipDetail_BuildCategoryLines.md)
+- Observed behaviours: [EquipDetailCategoryFilter](../behaviors/EquipDetailCategoryFilter.md)
 
 ## Open questions
 

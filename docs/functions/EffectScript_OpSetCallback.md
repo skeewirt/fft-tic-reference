@@ -19,7 +19,7 @@ Effect script opcode: attaches one of the effect callbacks to a live callback sl
 
 ## Referenced by
 
-- Called by: [EffectScript_Run](EffectScript_Run.md)
+- Resolves registries: [EffectCallbacks](../registries/EffectCallbacks.md)
 
 ## Notes
 

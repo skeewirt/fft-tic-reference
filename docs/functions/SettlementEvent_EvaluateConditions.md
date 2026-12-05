@@ -26,8 +26,9 @@ Evaluates the condition lists of one row of the settlement event data table (tab
 
 ## Referenced by
 
-- Called by: [WorldMap_ScreenInput](WorldMap_ScreenInput.md)
+- Called by: [WorldMap_GuideKeyForCursor](WorldMap_GuideKeyForCursor.md), [WorldMap_RunSettlementActions](WorldMap_RunSettlementActions.md), [WorldMap_ScreenInput](WorldMap_ScreenInput.md), [WorldWalk_RunTask](WorldWalk_RunTask.md)
 - Reads tables: [NxdDataEnhancedWorldEvent](../tables/NxdDataEnhancedWorldEvent.md)
+- Resolves registries: [SettlementConditionOpcodes](../registries/SettlementConditionOpcodes.md)
 
 ## Notes
 

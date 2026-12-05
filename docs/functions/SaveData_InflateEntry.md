@@ -28,7 +28,7 @@ Decodes one container entry: unscrambles it and inflates it with zlib using a 32
 
 ## Notes
 
-Written in the 2026-10-29 integration pass from the J7, J8, J9 and W0 research reports; each address was re-checked against the decompile.
+Each address was re-checked against the decompile.
 
 ## Open questions
 

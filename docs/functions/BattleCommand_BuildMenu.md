@@ -22,6 +22,7 @@ The battle command task: it reads the cell text of the command menu, starts the 
 - V: it has no direct caller; the battle command dispatcher starts it as a task entry.
 - I: this is the outer command menu task, because it owns the label cells and starts the screen rather than drawing rows itself.
 - ?: which branch handles the cancel/back button; the task does not name it.
+- V (seen live 2026-12-05, Enhanced, a random battle): a trace on its entry stayed at 0 hits while the command menu, the Abilities list, a job command's list and the battle System Menu were opened and closed; BattleMenu_RunStep ran 11 times meanwhile. It is reached only through four screen-descriptor records in the data section and sub_1402EB408; so tbl_CommandKindParams, which only it reads, is not read in Enhanced play.
 
 ## State touched
 

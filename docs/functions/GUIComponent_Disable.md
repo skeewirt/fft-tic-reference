@@ -24,7 +24,7 @@ Mirror of GUIComponent_Enable: clears +554, plays the Disable state (Enable stop
 
 ## Referenced by
 
-- Called by: [JobChangeAddon_SetState](JobChangeAddon_SetState.md)
+- Called by: [JobChangeAddon_SetState](JobChangeAddon_SetState.md), [MenuButtonLeft_SetButtonEnabled](MenuButtonLeft_SetButtonEnabled.md)
 
 ## Notes
 

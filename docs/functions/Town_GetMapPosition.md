@@ -16,6 +16,11 @@ Returns a location's map position.
 
 - V: converts Town map_x (+8) and map_y (+0xC) to floats (cvtdq2ps).
 
+## Referenced by
+
+- Called by: [WorldMapScreen_StepRouteWalk](WorldMapScreen_StepRouteWalk.md)
+- Observed behaviours: [WorldMapRouteWalkFollowsMapRouteTable](../behaviors/WorldMapRouteWalkFollowsMapRouteTable.md)
+
 ## Open questions
 
 None recorded.

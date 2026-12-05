@@ -22,6 +22,10 @@ Constructs the GUI core: widget lists, the UI renderer, the focus key strings, t
 
 - Reads: [g_LanguageInfo](../globals/g_LanguageInfo.md)
 
+## Referenced by
+
+- Called by: [GUISystem_CreateSingletons](GUISystem_CreateSingletons.md)
+
 ## Notes
 
 g_GUICore + 208 is the UI renderer used throughout the glow / layer notes.

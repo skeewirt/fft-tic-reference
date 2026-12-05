@@ -14,8 +14,8 @@ One row of the nxd.guide table (English text table; the other languages share th
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: empty in every row. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
 | <a id="window_type"></a>`0x8` | window_type | `int32` | V | Read in the code: How the guide is shown and where its 'seen' bit lives: 1 -> large guide window (UI row 181, pauses the game), 2 -> guide window (UI row 182, pauses), 3 -> GuideTip (UI row 184); kinds 1 and 2 keep their seen bit in the config bits (g_ConfigData +204), kinds 4..6 their read bit in the job flag block (+146); 0 = not shown. Observed in the stock rows: 0 to 4, 4 distinct values. |
 | <a id="category"></a>`0xC` | category | `int32` | V | Read in the code: List (tab) the guide belongs to: 1..3 are the three tutorial lists (category - 1 = tab), 7..12 the six Lessons lists (category - 7 = tab); 0 and other values are in no list. Observed in the stock rows: 0 to 12, 10 distinct values. |
 | <a id="guide_page"></a>`0x10` | guide_page | `int32` | M | Measured over every stock row: Every value is a key of nxd.GuidePage-en. Observed in the stock rows: 0 to 3277, 226 distinct values. |
@@ -38,4 +38,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 2 of 13 columns not decoded.
+None recorded.

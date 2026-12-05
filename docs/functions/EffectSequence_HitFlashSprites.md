@@ -29,6 +29,10 @@ Sequence kind 2 handler: flashes the target unit's palette and spawns two sets o
 
 - Calls: [ClutFade_UnitSlot](ClutFade_UnitSlot.md), [EffectObject_Alloc](EffectObject_Alloc.md), [EffectObject_InitMotion](EffectObject_InitMotion.md), [EffectObject_Step](EffectObject_Step.md), [EffectObject_Free](EffectObject_Free.md), [EffectCamera_SetVector](EffectCamera_SetVector.md), [ResourcePool_AllocBlocks](ResourcePool_AllocBlocks.md)
 
+## Referenced by
+
+- Reads tables: [EffectSpriteSpawnRecords](../tables/EffectSpriteSpawnRecords.md)
+
 ## Notes
 
 Name is ours. The IDB signature declares two arguments (a1, a2); the code takes none (a2 is only passed on as scratch to EffectCamera_SetVector).

@@ -3,7 +3,7 @@
 - **Address:** `0x14029B5CC`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `__int64 UnitPanel_FillJobLine(int panel, _QWORD *nodes, unsigned int *rec, int *textKeys)`
-- **Callers:** sub_140291490 (the unit panel fill; skipped for job id 28), sub_140295558
+- **Callers:** sub_140291490 (the unit panel fill; skipped for job id 28), UnitEquipPanel_Refresh
 - **Callees:** JobTreePanel_SetJobIcon, UIText_Get, GUITextNode_SetTextExpandedTemp, sub_1400FE9D0
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -27,6 +27,7 @@ Fills the job line of a unit panel from a 148-byte job record: the job icon, the
 
 ## Referenced by
 
+- Called by: [UnitEquipPanel_Refresh](UnitEquipPanel_Refresh.md)
 - Observed behaviours: [BattlePanelJobLineShowsDashesAtLevelZero](../behaviors/BattlePanelJobLineShowsDashesAtLevelZero.md), [JobLevelsStopAtEight](../behaviors/JobLevelsStopAtEight.md)
 
 ## Notes

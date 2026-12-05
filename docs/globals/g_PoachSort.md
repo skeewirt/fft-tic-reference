@@ -18,8 +18,8 @@ The user reordering of the poach types, 97 bytes at the badge block plus 716.
 ## Referenced by
 
 - Described by tables: [PoachSort](../tables/PoachSort.md)
-- Read by: [sub_1400D6FB0](../functions/sub_1400D6FB0.md), [sub_1401ABE14](../functions/sub_1401ABE14.md)
-- Written by: [GameState_ResetParty](../functions/GameState_ResetParty.md), [sub_1400D6FB0](../functions/sub_1400D6FB0.md)
+- Read by: [PoachRows_ApplySavedOrder](../functions/PoachRows_ApplySavedOrder.md), [PoachStock_Add](../functions/PoachStock_Add.md)
+- Written by: [GameState_ResetParty](../functions/GameState_ResetParty.md), [PoachStock_Add](../functions/PoachStock_Add.md)
 
 ## Open questions
 

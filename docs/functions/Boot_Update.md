@@ -30,7 +30,7 @@ The boot launcher: a local state machine on the boot UI object. It raises the st
 
 ## State touched
 
-- Calls: [Mem_Alloc](Mem_Alloc.md), [UIAgent_AttachAddon](UIAgent_AttachAddon.md), [UIAddon_LoadByRow](UIAddon_LoadByRow.md), [UIState_EndTransition](UIState_EndTransition.md), [UIAgentFFTOSystem_OpenConfig](UIAgentFFTOSystem_OpenConfig.md), [App_LaunchClassic](App_LaunchClassic.md), [UIAgent_DetachAddon](UIAgent_DetachAddon.md), [UIAgentCursor_Show](UIAgentCursor_Show.md), [UIGuide_Show](UIGuide_Show.md), [sub_1400366B0](sub_1400366B0.md)
+- Calls: [Mem_Alloc](Mem_Alloc.md), [UIAgent_AttachAddon](UIAgent_AttachAddon.md), [UIAddon_LoadByRow](UIAddon_LoadByRow.md), [UIState_BeginTransition](UIState_BeginTransition.md), [UIState_EndTransition](UIState_EndTransition.md), [UIAgentFFTOSystem_OpenConfig](UIAgentFFTOSystem_OpenConfig.md), [App_LaunchClassic](App_LaunchClassic.md), [UIAgent_DetachAddon](UIAgent_DetachAddon.md), [UIAgentCursor_Show](UIAgentCursor_Show.md), [UIGuide_Show](UIGuide_Show.md), [sub_1400366B0](sub_1400366B0.md)
 - Reads: [g_UIStateFade](../globals/g_UIStateFade.md), [g_CharaRenderMgr](../globals/g_CharaRenderMgr.md), [g_Application](../globals/g_Application.md), [g_SaveRequestManager](../globals/g_SaveRequestManager.md), [g_SaveManager](../globals/g_SaveManager.md)
 - Writes: [g_UIStateFade](../globals/g_UIStateFade.md), [g_Application](../globals/g_Application.md)
 

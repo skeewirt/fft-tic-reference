@@ -20,10 +20,12 @@ Loads the deployment area index (scene variable 53 + index): selects its placeme
 - V: the placement record's bytes +4 .. +7 pick the orientation and the anchor of a 5 x 5 cell grid (25 eight-byte cell records at 0x1437A01F0): each cell takes its flag byte from the grid at 0x1437A0420, its position offsets from the record +4 / +5 and its facing bits from +6; a cell with a non-zero flag takes the next byte of the collected list.
 - V: the flag grid at 0x1437A0420 comes from the placement record's 25-bit cell mask (+0) through sub_1402FF440, which runs in this function, so every call rebuilds the cells from the record.
 - I: the list bytes are what each placeable cell shows or assigns; the byte's meaning is not decoded.
+- V: cell record +5 = the rank from EntryArea row (area, n) byte +4 (placement_order) for the n-th placeable cell (n < 25); +4 = the cell index among the placeable cells (record DeploymentCellRecord).
 
 ## State touched
 
 - Calls: [SceneVar_Read](SceneVar_Read.md), [NxdRegistry_Find](NxdRegistry_Find.md), [NxdTable_GetRowById](NxdTable_GetRowById.md), [NxdTable_GetEntryCount](NxdTable_GetEntryCount.md), [NxdTable_GetEntryByKeys2](NxdTable_GetEntryByKeys2.md), [NxdEntry_GetRow](NxdEntry_GetRow.md)
+- Writes: [g_DeploymentCells](../globals/g_DeploymentCells.md)
 
 ## Referenced by
 

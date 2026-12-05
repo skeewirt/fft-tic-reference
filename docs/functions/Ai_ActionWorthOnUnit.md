@@ -10,7 +10,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Tells the AI whether the action in g_AiCurrentAction is worth trying on unit `slot`: 0 no, 1 yes, 2 yes (a stronger case).
+Tells the AI whether the action in g_AiCurrentAction is worth trying on unit `slot`: 0 no, 1 yes, 2 the harmful case (I: helping an enemy or hurting an ally).
 
 ## Behavior
 
@@ -22,7 +22,10 @@ Tells the AI whether the action in g_AiCurrentAction is worth trying on unit `sl
 - V: the add test (hint bit +13 0x10) has no wear-off check: a status the unit has is never worth adding again, whatever its countdown.
 - V: so only the 40 statuses of the five status bytes enter this test.
 - V: when the unit is the acting unit and the action id is below 368, an action whose AbilityAction record +4 has bit 0x01 is not worth it (the id gate at 0x14038B3DD).
-- V: the random pass of hint bit +13 0x08 steps the game xorshift state (xmmword_1408E5FC8).
+- V: the random pass of hint bit +13 0x08 steps the game xorshift state (xmmword_1408E5FC8); it is taken only for abilities 118, 146 and 150, any other action with bit 0x08 is worth 1 (0x14038BA14).
+- V: return 2 comes from helping an enemy (flags4 bit 0 on the other side, 0x14038B71D), hurting an ally outside the listed exceptions, hurting an enemy that absorbs the element, and the cases swapped by Undead (flags4 bit 13, 0x14038B5C0 / 0x14038B6FD); Ai_SimulateActionOnTargets then requires the user absent from the results when the self test said 2 and present when it said 1. I: 2 is the harmful case.
+- V: the cancel test is +13 bit 0x20 (flags4 bit 5; the decompiler shows it as v8 + 27 with r8 = 5 left by the previous call, 0x14038B461); flags4 bit 2 makes the last fallback worth 1 instead of 0 (0x14038BA8D).
+- V: aux flags4 byte 1 bit 5 (copied to g_AiCurrentAction +14) is tested at 0x14038B5C0 / 0x14038B6FD together with the target's +0x61 & 0x10 (Undead) and its side byte to decide worth 2; (g_AiCurrentAction +13 & 3) == 0 with (+13 sign set or +13 & 0x40) returns worth 1 at once.
 
 ## State touched
 
@@ -31,8 +34,9 @@ Tells the AI whether the action in g_AiCurrentAction is worth trying on unit `sl
 
 ## Referenced by
 
-- Called by: [Ai_SurveyTargets](Ai_SurveyTargets.md)
+- Called by: [Ai_PlanActionTargets](Ai_PlanActionTargets.md), [Ai_SurveyTargets](Ai_SurveyTargets.md)
 - Observed behaviours: [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md)
+- Resolves registries: [AbilityAuxFlags4Bits](../registries/AbilityAuxFlags4Bits.md)
 
 ## Notes
 
@@ -40,4 +44,4 @@ Name is ours.
 
 ## Open questions
 
-? the case of the action flag bit 0x08 (abilities 118..150 with a random pass).
+None recorded.

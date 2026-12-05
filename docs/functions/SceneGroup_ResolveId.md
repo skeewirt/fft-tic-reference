@@ -25,7 +25,7 @@ Reads an operand id and decides whether it names one unit or a group: ids 1 to 2
 
 ## Referenced by
 
-- Called by: [EventUnitStatus_RunMembers](EventUnitStatus_RunMembers.md), [SceneGroup_SetFlag04](SceneGroup_SetFlag04.md), [ScenePlacement_WriteGroup](ScenePlacement_WriteGroup.md), [ScenePlacement_WritePair](ScenePlacement_WritePair.md), [SceneUnit_ApplyModeAndAction](SceneUnit_ApplyModeAndAction.md)
+- Called by: [EventFade_ApplyToUnitGroup](EventFade_ApplyToUnitGroup.md), [EventUnitStatus_RunMembers](EventUnitStatus_RunMembers.md), [SceneGroup_SetFlag04](SceneGroup_SetFlag04.md), [ScenePlacement_WriteGroup](ScenePlacement_WriteGroup.md), [ScenePlacement_WritePair](ScenePlacement_WritePair.md), [SceneUnit_ApplyModeAndAction](SceneUnit_ApplyModeAndAction.md)
 - Called by event opcodes: [0x2C](../opcodes/README.md)
 
 ## Notes

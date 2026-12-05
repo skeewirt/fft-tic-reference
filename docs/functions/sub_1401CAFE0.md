@@ -3,7 +3,7 @@
 - **Address:** `0x1401CAFE0`
 - **Area:** [Items and shops](../areas/items.md)
 - **Prototype:** `char sub_1401CAFE0(List *list)`
-- **Callers:** sub_1401B011C
+- **Callers:** PoachList_ApplySort (sort type 9)
 - **Callees:** UITable_GetRowByKey
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -23,6 +23,7 @@ The same sort name order for the 48-byte entries of the poacher list (PoachListE
 
 ## Referenced by
 
+- Called by: [PoachList_ApplySort](PoachList_ApplySort.md)
 - Observed behaviours: [PoachListSortOrders](../behaviors/PoachListSortOrders.md)
 
 ## Notes

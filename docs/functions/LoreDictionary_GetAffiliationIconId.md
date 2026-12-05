@@ -14,7 +14,7 @@ Returns the affiliation icon id of a glossary entry's current row.
 
 ## Behavior
 
-- V: LoreAffiliation (table 241) +8 of lore_affiliation (+0x14) of the current row; the glossary draws it as the icon at +976.
+- V: LoreAffiliation (table 241) icon (+0x8) of lore_affiliation (+0x14) of the current row; the glossary draws it as the icon at +976 (GlossaryDetail_Fill; the node at +3512) and plays 'Show', or plays 'Hide' when it is 0 (0 in every stock row).
 
 ## State touched
 

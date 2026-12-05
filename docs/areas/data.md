@@ -2,7 +2,7 @@
 
 NXD table accessors, the table registry and other game-data lookups.
 
-Functions: 59, Structures: 112, Globals: 2, Registries: 3, File formats: 5, Flows: 3, Observed behaviours: 14, Tables: 116.
+Functions: 59, Structures: 112, Globals: 2, Registries: 4, File formats: 5, Flows: 3, Observed behaviours: 17, Tables: 116.
 
 ## Functions (59)
 
@@ -58,9 +58,9 @@ Functions: 59, Structures: 112, Globals: 2, Registries: 3, File formats: 5, Flow
 | [sub_140243A60](../functions/sub_140243A60.md) | `0x140243A60` | The scene text formatter: it composes a text node from a format string and the shared argument vector. |
 | [sub_1402EC9D0](../functions/sub_1402EC9D0.md) | `0x1402EC9D0` | The menu-side text-id command thunk. |
 | [sub_140332B48](../functions/sub_140332B48.md) | `0x140332B48` | Returns the string pool that belongs to a text kind; the kind selects a pool, which is prepared and then returned by pointer. |
-| [TextTag_CountedNounArticle](../functions/TextTag_CountedNounArticle.md) | `0x1400F3F94` | Counted-noun text tag builder that first adds an article or form string from a per-language table. |
-| [TextTag_CountedNounForms](../functions/TextTag_CountedNounForms.md) | `0x1400F4200` | Counted-noun text tag builder that adds a form string chosen by two record bytes. |
-| [TextTag_CountedNounIndexed](../functions/TextTag_CountedNounIndexed.md) | `0x1400F4558` | Counted-noun text tag builder that indexes a per-language form table with three record bytes. |
+| [TextTag_CountedNounArticle](../functions/TextTag_CountedNounArticle.md) | `0x1400F3F94` | Counted-noun text tag builder that first adds an article or form string from the English word forms of UIAttributive. |
+| [TextTag_CountedNounForms](../functions/TextTag_CountedNounForms.md) | `0x1400F4200` | Counted-noun text tag builder that adds a German form string chosen by two record bytes. |
+| [TextTag_CountedNounIndexed](../functions/TextTag_CountedNounIndexed.md) | `0x1400F4558` | Counted-noun text tag builder that indexes the French word forms of UIAttributive with three record bytes. |
 | [TextTag_CountedNounPlain](../functions/TextTag_CountedNounPlain.md) | `0x1400F4718` | Counted-noun text tag builder with no article or form string. |
 | [TextTag_ExpandKeyIcon](../functions/TextTag_ExpandKeyIcon.md) | `0x1400F2648` | Expands the in-text tags of the UI text engine; the 'keyicon' tag inserts the button glyph of a named input action. |
 | [UITable_GetRowByKey](../functions/UITable_GetRowByKey.md) | `0x1403DBC74` | Returns the row of an NXD table by table id and row key, or null when the table or row is missing. |
@@ -192,10 +192,11 @@ Functions: 59, Structures: 112, Globals: 2, Registries: 3, File formats: 5, Flow
 | [g_MessageArgBlock](../globals/g_MessageArgBlock.md) | `0x140783210` | `uint32[16]` | The current-message argument vector: 0x40 bytes, sixteen dwords. |
 | [g_TextPoolTable](../globals/g_TextPoolTable.md) | `0x140D40990` | `char *[32]` | The thirty-two text-pool pointers the generic decoder indexes by a text id's five kind bits. |
 
-## Registries (3)
+## Registries (4)
 
 | Name | Summary |
 |---|---|
+| [TablesAndTheirReaders](../registries/TablesAndTheirReaders.md) | Which functions read some character, animation, battle and texture tables (table id, cache global), found by a census of every NxdRegistry_Find and UITable_* call site; only the tables of this round are listed. |
 | [TextIdKinds](../registries/TextIdKinds.md) | The 32 text-id kinds: the 5 bits of a text id, their base (kind x 0x800) and the pool or source each selects. |
 | [TextLanguageCodes](../registries/TextLanguageCodes.md) | The text language codes the game keeps at `g_LanguageInfo`+8, with the language pack and the name suffix each one selects. |
 | [TextTagName](../registries/TextTagName.md) | The first 40 records of the UI text engine's tag-name table (16 bytes each: a name pointer and a flag dword). |
@@ -205,7 +206,7 @@ Functions: 59, Structures: 112, Globals: 2, Registries: 3, File formats: 5, Flow
 | Name | Extension | Summary |
 |---|---|---|
 | [ItemHelpToken](../formats/ItemHelpToken.md) |  | The 0x6800-tagged text id that asks for an item's help string: kind 13, index = item id. |
-| [NxdMultiKeyIndex](../formats/NxdMultiKeyIndex.md) | `.nxd` | The index of a double or triple keyed nxd file (header byte 8 = 2 or 3): sets by key1, per set an array (double) or children by key2 with their leaves (triple), and one flat entry table of every row sorted by the key ... |
+| [NxdMultiKeyIndex](../formats/NxdMultiKeyIndex.md) | `.nxd` | The index of a double or triple keyed nxd file (header byte 8 = 2 or 3): sets by key1, per set an array (double) or children by key2 with their leaves (triple), and one flat entry table of every row sorted by the key... |
 | [NxdSingleKeyHeader](../formats/NxdSingleKeyHeader.md) | `.nxd` | The header bytes of an nxd file that the game's loader (NxdTable_BindRows) reads for a single-key table, and the contiguous-keys flag that decides whether a key is read by position or searched. |
 | [NxdSingleKeyRows](../formats/NxdSingleKeyRows.md) | `.nxd` | The row area of a single-key nxd file (header byte 8 = 1, byte 9 = 1 or 2): the entry table, the rows and the string pool, and how a row refers to its strings and arrays. |
 | [TextId](../formats/TextId.md) |  | A 16-bit text id in two fields: the top 5 bits select one of 32 string pools, the low 11 bits index the strings inside that pool. |
@@ -214,27 +215,30 @@ Functions: 59, Structures: 112, Globals: 2, Registries: 3, File formats: 5, Flow
 
 | Name | Summary |
 |---|---|
-| [ItemNameToScreen](../flows/ItemNameToScreen.md) | How an item id becomes a name on screen, by two independent routes: the 0x3800 text id (a pool id decoded by sub_140226208, carried in a 2-byte list cell or a 32-bit message argument) and the Item-en row lookup (ItemT... |
+| [ItemNameToScreen](../flows/ItemNameToScreen.md) | How an item id becomes a name on screen, by two independent routes: the 0x3800 text id (a pool id decoded by sub_140226208, carried in a 2-byte list cell or a 32-bit message argument) and the Item-en row lookup... |
 | [NxdMultiKeyLookup](../flows/NxdMultiKeyLookup.md) | How a reader finds a row of a double or triple keyed table, and which parts of the file each path reads. |
 | [NxdTableLoad](../flows/NxdTableLoad.md) | How one nxd table goes from a root.nxl line to rows a reader can look up. |
 
-## Observed behaviours (14)
+## Observed behaviours (17)
 
 | Name | Scope | Summary |
 |---|---|---|
+| [ArrayColumnsAreReadFromRowStart](../behaviors/ArrayColumnsAreReadFromRowStart.md) | engine (nxd table access) | A list column is stored as an offset dword and a count dword; the code reads the elements at the row start plus the offset, not at the field's own position. |
+| [CharacterAndEffectColumnsNoCodeReads](../behaviors/CharacterAndEffectColumnsNoCodeReads.md) | engine (nxd columns of this round) | The columns of this round for which the code was searched and no reader was found, or whose stores have no reader. |
 | [CharShapeRowsANewLookNeeds](../behaviors/CharShapeRowsANewLookNeeds.md) | engine (sprite rows in the NXD data) | The CharShape rows (NXD table 174, keyed by look number) end at key 158 and twelve functions look a look up there. |
 | [CountedNounTagRecord](../behaviors/CountedNounTagRecord.md) | engine (UI text tags) | How the four counted-noun tag builders use the four grammar bytes of a text tag record. |
-| [DebugSceneTablesShipStripped](../behaviors/DebugSceneTablesShipStripped.md) | engine data (debug scene selection) | The game data carries a set of debug scene-selection tables whose rows are stripped to a key and a flag: the scene picker, its map list, two background tables, a sound-id list, a graphics-id list, a game-flow table an... |
+| [DebugSceneTablesShipStripped](../behaviors/DebugSceneTablesShipStripped.md) | engine data (debug scene selection) | The game data carries a set of debug scene-selection tables whose rows are stripped to a key and a flag: the scene picker, its map list, two background tables, a sound-id list, a graphics-id list, a game-flow table... |
 | [FirstDwordOfTableRowsIsNeverRead](../behaviors/FirstDwordOfTableRowsIsNeverRead.md) | engine (nxd table access) | No shared code reads the first dword of a table row; a row is found through the key / offset index record, so the value there decides nothing. |
 | [HdSheetAndClassicPaletteLoading](../behaviors/HdSheetAndClassicPaletteLoading.md) | engine (sprite sheets and palettes) | How a sprite number becomes a sheet and a palette: a g2d entry pair through the HD table and the pack's unchecked index table, and a palette from the classic file named in the classic table. |
 | [JobNameAndHelpTextTags](../behaviors/JobNameAndHelpTextTags.md) | engine (UI text tags) | The text tags 'jobname' and 'jobhelp' print a Job row's name or help text; each takes a key and a variant, and a variant whose string is empty falls back to the other. |
 | [KeyIconTag](../behaviors/KeyIconTag.md) | engine (UI text) | A 'keyicon' text tag names an input action and the text engine inserts that action's current button glyph. |
 | [MapTablesBytesAndTablesNothingReads](../behaviors/MapTablesBytesAndTablesNothingReads.md) | engine (Map, MapVariationEvent, MapVariationRandomBattle) | Columns and a whole table of the battle map tables that no code reads, found by listing every fetch of each table and every use of the fetched rows, so the stored values decide nothing. |
 | [RecordBytesTheGameNeverReads](../behaviors/RecordBytesTheGameNeverReads.md) | engine (fixed tables in the executable) | Bytes and bits of several fixed tables that no function of the game reads, found by listing every code reference to each table, so the stored values decide nothing. |
-| [SkillsetNamesAndHelpAreKeyedBySetId](../behaviors/SkillsetNamesAndHelpAreKeyedBySetId.md) | engine | A skillset's name and help are found by the set id alone: the name token is 0xB000 \| set (text kind 22) and the help token 0x9800 \| set (kind 19), both 11-bit indexes; the name row is the JobCommand-en NXD row keyed b... |
+| [SkillsetNamesAndHelpAreKeyedBySetId](../behaviors/SkillsetNamesAndHelpAreKeyedBySetId.md) | engine | A skillset's name and help are found by the set id alone: the name token is 0xB000 \| set (text kind 22) and the help token 0x9800 \| set (kind 19), both 11-bit indexes; the name row is the JobCommand-en NXD row keyed... |
 | [SpriteSheetsAndClassicFilesByNumber](../behaviors/SpriteSheetsAndClassicFilesByNumber.md) | engine (asset loading) | HD sprite sheets are read by number and the loader accepts any number; classic sprite files are read by name only. |
 | [TextLanguage](../behaviors/TextLanguage.md) | the text language: where it comes from, where it is read, how the text files are chosen | How the game picks and applies its text language. |
-| [TextReferenceIsABankAndAnElevenBitIndex](../behaviors/TextReferenceIsABankAndAnElevenBitIndex.md) | engine (event text lookup) | An event message is named by a 16-bit reference: the top five bits select one of 32 text banks (each a resource), the low 11 bits are the message index inside it; the lookup counts message terminators from the start o... |
+| [TextReferenceIsABankAndAnElevenBitIndex](../behaviors/TextReferenceIsABankAndAnElevenBitIndex.md) | engine (event text lookup) | An event message is named by a 16-bit reference: the top five bits select one of 32 text banks (each a resource), the low 11 bits are the message index inside it; the lookup counts message terminators from the start... |
+| [UIAttributiveGroupsServeEnglishGermanFrench](../behaviors/UIAttributiveGroupsServeEnglishGermanFrench.md) | engine (text tags) | The UIAttributive table (229) holds three groups of word-form strings, one per language: six English forms, sixteen German and sixteen French; the counted-noun text tags pick the group by the tag name. |
 | [UnreadColumnsOfJobAbilityStatusTables](../behaviors/UnreadColumnsOfJobAbilityStatusTables.md) | engine (nxd tables) | Columns of the GeneralJob, Job, JobCommand, JobType, Ability and UIStatusEffect tables that no code of the game reads; their values change nothing in play. |
 
 ## Tables (116)

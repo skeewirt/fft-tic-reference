@@ -17,6 +17,7 @@ The full physical modifier chain on A: attacker passives, then Berserk / Toad, t
 - V: when the weapon record copy's byte +1 (0x1407B07A9) & 5 == 4 and g_FormulaBlock +0x0C is non-zero: A = 2 * A (I: a two-handed style bonus).
 - V: caster +0x99 bit 0x10: A = A * 4 / 3; with the item word (block +0x0A) 0 and caster +0x9A bit 0x20: A = A * 3 / 2; caster +0x9B bit 0x01: A = A * 3 / 2.
 - V: then calls Formula_CasterStatusMods, Formula_TargetPassivePhys, Formula_TargetStatusPhys and Formula_Zodiac in that order.
+- V: the bits are passives of the passive bit map (i = id - 422): +0x99 0x10 = ability 465, +0x9A 0x20 = 472, +0x9B 0x01 = 485 (no name in the game's text). Each product rounds toward zero: x4/3 is imul 55555556h on 4A, x3/2 is lea / cdq / sub / sar 1 (2026-12-03).
 
 ## State touched
 

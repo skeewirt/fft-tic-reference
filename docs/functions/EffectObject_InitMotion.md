@@ -21,7 +21,7 @@ Computes the start position, velocity and a few scalar fields of a spawned effec
 - V: the velocity dwords at object +16, +20, +24: when `*(u16*)(params + 8) & 0x410` is 0x10 they point from the position to the base point (normalised by `sub_140274B34` and scaled by `sub_140384058(params[+38], params[+40])` shifted right by 9; with a zero offset only +20 is set, to 8 times the speed); for 0, 0x400 and 0x410 they are 8 times a rotated vector whose middle component is `sub_140384058(params[+38], params[+40])`.
 - V: returns `sub_140384058(params[+44], params[+45])` (signed bytes).
 - I: `sub_140384058(a, b)` returns a random value between its arguments (rests on its use with (x/2, -x/2) pairs as a symmetric spread; not read).
-- ?: the full layout of the parameter record beyond the offsets used above.
+- V: the parameter record is a row of tbl_EffectSpriteSpawnRecords (table exe.battle.effect_sprite_spawn): +6 & 0xE00 the anchor (0x400 caster point, 0x600 target point), +8 & 0x410 the aim, +10..+14 the start offset, +16..+20 the ellipsoid spread, +22..+26 the direction angles and +28..+32 their random widths, +34 / +36 the gravity weight range (object word 1, used by EffectObject_Step as the gravity factor), +38 / +40 the speed range, +44 / +45 the lifetime range (the returned value, the object's countdown at +432).
 
 ## State touched
 
@@ -30,6 +30,7 @@ Computes the start position, velocity and a few scalar fields of a spawned effec
 ## Referenced by
 
 - Called by: [EffectSequence_HitFlashSprites](EffectSequence_HitFlashSprites.md), [EffectSequence_SpawnGroup14Ring](EffectSequence_SpawnGroup14Ring.md), [EffectSequence_SpawnGroup3Cluster](EffectSequence_SpawnGroup3Cluster.md), [EffectSequence_SpawnGroup4PerUnit](EffectSequence_SpawnGroup4PerUnit.md)
+- Reads tables: [EffectSpriteSpawnRecords](../tables/EffectSpriteSpawnRecords.md)
 
 ## Notes
 

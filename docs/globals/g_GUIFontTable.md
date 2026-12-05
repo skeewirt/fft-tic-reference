@@ -12,7 +12,8 @@ Singleton font table: UIFontSet rows (80 B each) at +16..+24; +40 flag selects t
 
 ## Referenced by
 
-- Read by: [GUITextNode_Draw](../functions/GUITextNode_Draw.md), [GUITextNode_HandleTag](../functions/GUITextNode_HandleTag.md), [GUITextNode_Layout](../functions/GUITextNode_Layout.md)
+- Read by: [GUIFontSlots_LoadUsedFonts](../functions/GUIFontSlots_LoadUsedFonts.md), [GUITextNode_Draw](../functions/GUITextNode_Draw.md), [GUITextNode_HandleTag](../functions/GUITextNode_HandleTag.md), [GUITextNode_Layout](../functions/GUITextNode_Layout.md)
+- Written by: [GUISystem_CreateSingletons](../functions/GUISystem_CreateSingletons.md)
 
 ## Open questions
 

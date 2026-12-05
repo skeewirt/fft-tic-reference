@@ -21,11 +21,11 @@ Gives the result of a Poach action: an item, or gil when the stock is full, and 
 
 ## State touched
 
-- Calls: [sub_1400D6FB0](sub_1400D6FB0.md), [Party_AddGil](Party_AddGil.md)
+- Calls: [Party_AddGil](Party_AddGil.md)
 
 ## Referenced by
 
-- Observed behaviours: [PoachResultFromJob](../behaviors/PoachResultFromJob.md)
+- Observed behaviours: [PoachIdsPastNinetySixAreDropped](../behaviors/PoachIdsPastNinetySixAreDropped.md), [PoachResultFromJob](../behaviors/PoachResultFromJob.md)
 
 ## Notes
 

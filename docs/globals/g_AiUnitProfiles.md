@@ -12,6 +12,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Referenced by
 
+- Read by: [Ai_CanRemoveStatus](../functions/Ai_CanRemoveStatus.md), [Ai_PickMoveTileKeepingRange](../functions/Ai_PickMoveTileKeepingRange.md), [Ai_SimulateActionOnTargets](../functions/Ai_SimulateActionOnTargets.md)
 - Written by: [Ai_BuildUnitProfile](../functions/Ai_BuildUnitProfile.md)
 
 ## Open questions

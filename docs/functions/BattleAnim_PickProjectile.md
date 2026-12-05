@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int BattleAnim_PickProjectile(void *obj)`
 - **Callers:** sub_14026B310, sub_14026BC60
-- **Callees:** sub_1401FAAC8, sub_140310C24
+- **Callees:** sub_1401FAAC8, EffectSequence_AddProjectile
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -14,7 +14,11 @@ Chooses the projectile of a throw motion by the effect word.
 
 ## Behavior
 
-- V: word 148 (Throw Stone): projectile 6 (the stone); 382 or 368..393 (Throw item): 16; else byte_140673678[obj +0x152]; then sub_140310C24.
+- V: word 148 (Throw Stone): projectile 6 (the stone); 382 or 368..393 (Throw item): 16; else tbl_ProjectileEffectKinds[obj +0x152] (the held weapon's animation type; stock: 11 -> effect kind 3, 12 -> 1, the rest 0); then EffectSequence_AddProjectile with that effect kind.
+
+## State touched
+
+- Calls: [EffectSequence_AddProjectile](EffectSequence_AddProjectile.md)
 
 ## Referenced by
 

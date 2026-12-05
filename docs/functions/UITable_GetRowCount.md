@@ -23,7 +23,7 @@ Number of sub-rows of a key in a multi-row UI table (the count field of the key'
 
 ## Referenced by
 
-- Called by: [GuideWindow_ShowPage](GuideWindow_ShowPage.md)
+- Called by: [EquipSlotList_SetSubTabs](EquipSlotList_SetSubTabs.md), [GuideWindow_ShowPage](GuideWindow_ShowPage.md), [OpeningCredit_Start](OpeningCredit_Start.md), [WorldMapScreen_StepRouteWalk](WorldMapScreen_StepRouteWalk.md)
 
 ## Notes
 

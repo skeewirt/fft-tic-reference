@@ -23,9 +23,9 @@ One row of the nxd.ui_button_guide table (data table). The key is not stored in 
 | <a id="unknown18"></a>`0x18` | unknown18 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
 | <a id="key_texture"></a>`0x1C` | key_texture | `int32` | V | Read in the code: In keyboard mode, a keyboard key texture number (ui/platform/win/textureparts/key_NNN) shown instead of icon. Observed in the stock rows: 0 to 155, 2 distinct values. |
 | <a id="key_texture_2"></a>`0x20` | key_texture_2 | `int32` | V | Read in the code: In keyboard mode, the keyboard key texture of the second button, replacing icon_2 (only when keyboard_icon is set). Observed in the stock rows: 0 in every row. |
-| <a id="unknown24"></a>`0x24` | unknown24 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="hold_gauge"></a>`0x24` | hold_gauge | `uint8` | V | Read in the code: (byte) 1 = the guide entry is a hold-to-confirm action: the guide bar shows its hold gauge ('Gauge_on') and the first button's icon glyph is left out for icons 3..12, 14, 20, 21. Observed in the stock rows: 0 to 1, 2 distinct values. |
 | <a id="right_aligned"></a>`0x25` | right_aligned | `uint8` | V | Read in the code: Places the entry in the right-aligned group of the guide bar (laid out from the right edge) instead of the left group. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown26"></a>`0x26` | unknown26 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
+| <a id="hides_icon_2"></a>`0x26` | hides_icon_2 | `uint8` | V | Read in the code: (byte) for the second button: non-zero = no glyph for icon_2 values 3..12, 14, 20, 21 (the second button's counterpart of the icon effect of +0x24; no gauge). Observed in the stock rows: 0 in every row. |
 | <a id="unknown27"></a>`0x27` | unknown27 | `uint8` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
 
 ## Referenced by
@@ -38,4 +38,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 2 of 13 columns not decoded.
+None recorded.

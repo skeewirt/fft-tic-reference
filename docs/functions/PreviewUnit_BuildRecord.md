@@ -26,7 +26,7 @@ Normal-play builder of a unit's sprite record: creates the preview unit, resolve
 ## Referenced by
 
 - Called by: [Errand_BuildBoard](Errand_BuildBoard.md), [SaveHeader_FillBattleFields](SaveHeader_FillBattleFields.md), [SaveWork_PackFromLive](SaveWork_PackFromLive.md), [Unit_BuildPreviewSpriteRecord](Unit_BuildPreviewSpriteRecord.md)
-- Observed behaviours: [JobTreePanelSprite](../behaviors/JobTreePanelSprite.md)
+- Observed behaviours: [CharacterSkinChoiceOnTheStatusScreen](../behaviors/CharacterSkinChoiceOnTheStatusScreen.md), [JobTreePanelSprite](../behaviors/JobTreePanelSprite.md)
 
 ## Notes
 

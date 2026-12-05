@@ -4,13 +4,13 @@
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `void EquipDetail_SetHelpText(EquipDetail *panel, ItemRef *item, int line)`
 - **Callers:** EquipDetail_Refresh
-- **Callees:** ItemTable_GetRow, Item_GetRecord, Item_GetWeaponRecord, sub_1402A0E58, GUITextNode_SetTextExpandedTemp, GUINode_ApplyStateAtFrame
+- **Callees:** ItemTable_GetRow, Item_GetRecord, Item_GetWeaponRecord, ItemHelp_BuildPageText, GUITextNode_SetTextExpandedTemp, GUINode_ApplyStateAtFrame
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Writes one help line of the equipment detail panel: line 0 = the item's description from Item-en, line 1 = three lines built by sub_1402A0E58, line 2 = weapon notes.
+Writes one help line of the equipment detail panel: line 0 = the item's description from Item-en, line 1 = three lines built by ItemHelp_BuildPageText, line 2 = weapon notes.
 
 ## Behavior
 
@@ -20,7 +20,7 @@ Writes one help line of the equipment detail panel: line 0 = the item's descript
 
 ## State touched
 
-- Calls: [ItemTable_GetRow](ItemTable_GetRow.md), [Item_GetRecord](Item_GetRecord.md), [GUITextNode_SetTextExpandedTemp](GUITextNode_SetTextExpandedTemp.md), [GUINode_ApplyStateAtFrame](GUINode_ApplyStateAtFrame.md)
+- Calls: [ItemTable_GetRow](ItemTable_GetRow.md), [Item_GetRecord](Item_GetRecord.md), [ItemHelp_BuildPageText](ItemHelp_BuildPageText.md), [GUITextNode_SetTextExpandedTemp](GUITextNode_SetTextExpandedTemp.md), [GUINode_ApplyStateAtFrame](GUINode_ApplyStateAtFrame.md)
 
 ## Referenced by
 

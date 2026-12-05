@@ -21,7 +21,7 @@ Constructs the 304-byte radio-button menu gadget used by the battle command page
 
 ## Referenced by
 
-- Called by: [WorldMapBaseList_Construct](WorldMapBaseList_Construct.md)
+- Called by: [MenuButtonLeft_Ctor](MenuButtonLeft_Ctor.md), [WorldMapBaseList_Construct](WorldMapBaseList_Construct.md)
 
 ## Notes
 

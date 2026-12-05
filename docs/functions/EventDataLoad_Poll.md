@@ -22,7 +22,8 @@ A state machine that starts a table-selected game data read for the current trac
 - V: state 3: returns busy while the dword at unk_1437A5C48 + 96 times byte_140D405AA is non-zero. It does not change the state.
 - V: after the state work, when the function has not returned early, it decrements word_143D1A1B0 by 1 if that value is positive.
 - V: the function does not wait by itself. Each call is one poll; the caller repeats it once per frame.
-- I: state 3 ends when some other code sets that dword to 0. Nothing in this routine sets the high dword of qword_141856AB0 to non-zero; GameData_ReadSectors sets it to 0 at its end.
+- V: state 3 ends when that dword (the charge entry's state, +8 of the effect sequence entry) is 0: EffectSequence_Run clears it when it retires the entry, that is when the entry's handler returns 0. So the charge entry is a placeholder shown while the file loads (at least 60 frames): the loader writes state 3 when the file is ready and waits for the entry to end. Nothing in this routine sets the high dword of qword_141856AB0 to non-zero; GameData_ReadSectors sets it to 0 at its end.
+- V (tested 2026-12-05): an entry whose handler ends by itself before the load is done (the hit flash) is retired first; the 3 is then written into a free entry that no handler runs, and this routine stays busy for good (the battle stopped with the caster in the cast pose). A handler that ran until state 3 and then returned 0 let the cast go on (62 calls).
 
 ## State touched
 

@@ -23,11 +23,12 @@ The body of opcode 0xA6: looks the id up in data table 280 and then, through a v
 - V: if the entry list's count is at its maximum it raises the length error 'list too long'. Otherwise it allocates a 24-byte node through the vtable of the allocator at obj + 272, sets node +16 to the resource, increments the count at obj + 288, and links the node at the tail of the list whose sentinel is obj + 280.
 - V: when either row is missing, nothing is allocated and the list is not changed.
 - V: the return value is whatever the last call left in rax; the caller does not use it.
-- I: the resource is the sound entry that later moves through states 0 to 4 in `sub_1401D5FA4` (not traced beyond its first branches).
+- V: the resource is the sound entry that later moves through states 0 to 4 in GameSoundResource_Step (reached from the per-frame sound update, not called here): state 0 waits for the bank, 1 starts the cue held at +28, 2 runs until the sound ends, 4 with the byte at +37 set releases it.
+- I: the second start value (SoundEnhanced +12) is therefore the cue number of the bank (it ends up at +28 and is passed to the sound start call).
 
 ## Referenced by
 
-- Called by: [BgmMode_PlaySelected](BgmMode_PlaySelected.md), [CreditRoll_StartMusic](CreditRoll_StartMusic.md), [sub_1400F4BCC](sub_1400F4BCC.md)
+- Called by: [BgmMode_PlaySelected](BgmMode_PlaySelected.md), [CreditRoll_StartMusic](CreditRoll_StartMusic.md), [Jingle_Play](Jingle_Play.md), [sub_1400F4BCC](sub_1400F4BCC.md)
 - Reads tables: [NxdDataSoundEnhanced](../tables/NxdDataSoundEnhanced.md), [NxdDataSoundEnhancedResource](../tables/NxdDataSoundEnhancedResource.md)
 
 ## Notes
@@ -36,4 +37,4 @@ The list appended to here is the same list that `EventSoundEntry_SetStateById` (
 
 ## Open questions
 
-What `sub_140091124` and `sub_1401D5FA4` do in full. What the row fields mean: the key at table 280 +8, the second start value at +12, and the path offset at table 279 +8. What the static block unk_1406F5ED0 holds.
+What `sub_140091124` does in full. What the row fields mean beyond their use: the key at table 280 +8, and the path offset at table 279 +8. What the static block unk_1406F5ED0 holds.

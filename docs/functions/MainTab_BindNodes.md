@@ -24,7 +24,7 @@ Finds the header (MainTab/Tab) nodes of a screen and keeps them in the controlle
 
 ## Referenced by
 
-- Called by: [ZodiacStoneBoard_Setup](ZodiacStoneBoard_Setup.md)
+- Called by: [FacilityTop_BindNodes](FacilityTop_BindNodes.md), [ZodiacStoneBoard_Setup](ZodiacStoneBoard_Setup.md)
 
 ## Notes
 

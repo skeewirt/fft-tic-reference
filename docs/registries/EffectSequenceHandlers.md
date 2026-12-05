@@ -9,7 +9,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-The 23 sequence kind handlers of the battle effect sequence: the kind byte at +3 of an effect sequence entry indexes this pointer table, and EffectSequence_Run calls the handler once per frame with the entry as the current one. Slot 0 and five others point at one stub that returns 0. Kinds above 22 end the walk.
+The 23 sequence kind handlers of the battle effect sequence: the kind byte at +3 of an effect sequence entry indexes this pointer table, and EffectSequence_Run calls the handler once per frame with the entry as the current one. Slot 0 and five others point at one stub that returns 0. An entry of a kind above 22 is retired without a call and ends that call's walk.
 
 ## Entries
 

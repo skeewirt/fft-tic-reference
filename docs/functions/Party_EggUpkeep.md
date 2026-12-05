@@ -21,6 +21,8 @@ Per-step upkeep of monster eggs over the 54 save slots: counts down existing egg
 - V: a random candidate's job row +52 is the key into the Egg table (id 310); Egg row +8 / +12 / +16 (job / job_2 / job_3) gives the new monster's job id for stage 1 / 2 / 3.
 - V: a free save slot is found with sub_14027528C; the new unit gets the job id at A+2, the egg flag (A+4 bit 2), and a random value 0..3 at A+288.
 - I: Egg row +20 acts as a modulus: n = random % value + 1 (minimum 2); the egg timer stored at A+5 is 17 * n (reset to 1 when above 0x16D).
+- V: the Egg row byte +0x14 (hatch_days_max) is read as a u8 at 0x140289D7E; the new egg's countdown is n = rng % value + 1 (at least 2): the low nibble of save record +5 = n, the byte is 17 x n, or 1 when above 365, which also sets the egg's zodiac through sub_140279328.
+- I: the unit is days: the caller sub_1402CCEE0 is the calendar step (it ticks the tracked dates and the birthdays).
 
 ## State touched
 
@@ -29,6 +31,7 @@ Per-step upkeep of monster eggs over the 54 save slots: counts down existing egg
 ## Referenced by
 
 - Called by: [sub_1402CCEE0](sub_1402CCEE0.md)
+- Observed behaviours: [EggsAreCountedDownAndLaidOncePerCalendarStep](../behaviors/EggsAreCountedDownAndLaidOncePerCalendarStep.md)
 - Reads tables: [NxdDataEgg](../tables/NxdDataEgg.md)
 
 ## Notes

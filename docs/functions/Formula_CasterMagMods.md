@@ -16,6 +16,7 @@ The caster's magic damage modifiers: two passive bits scale A.
 
 - V: caster +0x99 bit 0x04: A = A * 4 / 3.
 - V: caster +0x9B bit 0x01: A = A * 3 / 2 (applied to the value left by the first step).
+- V: +0x99 0x04 is ability 467 and +0x9B 0x01 ability 485 (no name in the game's text) of the passive bit map (i = id - 422); x4/3 is imul 55555556h on 4A and x3/2 lea / cdq / sub / sar 1, both toward zero. A leaf: no unwind entry (2026-12-03).
 
 ## Referenced by
 

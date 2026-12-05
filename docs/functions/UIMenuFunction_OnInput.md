@@ -22,6 +22,7 @@ The shared menu input of the `UIFFTOMenuFunctionBase` part (the title menu's par
 
 ## Referenced by
 
+- Called by: [ConfirmWindow_OnPadInput](ConfirmWindow_OnPadInput.md), [MenuButtonLeft_OnInput](MenuButtonLeft_OnInput.md)
 - Observed behaviours: [ListGadgetInputPath](../behaviors/ListGadgetInputPath.md)
 
 ## Open questions

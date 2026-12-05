@@ -1,0 +1,33 @@
+# EffectCb_EventPointEmitters
+
+- **Address:** `0x14035DDAC`
+- **Area:** [Battle](../areas/battle.md)
+- **Prototype:** `long EffectCb_EventPointEmitters(short ctx, int slot, int emitter, int frame)`
+- **Callers:** EffectScript_OpSetCallback / EffectScript_OpCallCallback (through the callback table)
+- **Callees:** EffectHeap_Free, EffectEmitter_Spawn, sub_14038DBDC, EventWork_RunCommand
+
+Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
+
+## Purpose
+
+Reads a 512-byte table of 3D positions that scripted event commands write into, and every step spawns child effect emitters at positions picked from it according to each emitter record's type number (types 1-12 one point each, types 13 and 14 several points).
+
+## Behavior
+
+- V: an effect callback (tbl_EffectCallbacks, 198 slots), attached to a live callback slot by effect script opcode 0x06 or called at once by 0x07; it runs as a small state machine on the context's per-slot state byte (+38 + slot): 1 = set up, 2 = every frame, 3 = end. Registry: EffectCallbacks.
+- V (state 1): frees any old buffer, allocates 512 bytes with sub_14038DBDC, stores its pointer in the slot and in qword_140DE2B98, then runs EventWork_RunCommand(128, n, 1, 1) for n = 1..6; sets the state to 2.
+- V (state 2): unless paused (g_PauseManager+24 bit 8) or dword_1407B0758 bit 2 is set, loops over the 16 emitter records. For a record whose emitter word +96 is type 1..12 and age in [+188, +190) it takes one cell from the buffer: the grid index is a table (bytes at 0x14071F040) pair (column + 4 * row), 16 bytes per cell, three ints per cell (x, y, z, shifted left 12) and calls EffectEmitter_Spawn with the owner index and (script frame - record +188). Type 13 spawns at every cell of a 4-entry list (bytes 0x14071F041..0x14071F049) and type 14 at a 5-entry list (0x14071F049..0x14071F059).
+- V (state 3): frees the buffer, clears the slot pointer and qword_140DE2B98, sets state 0.
+- V: nothing; it only starts other emitters.
+
+## State touched
+
+- Calls: [EffectHeap_Free](EffectHeap_Free.md), [EffectEmitter_Spawn](EffectEmitter_Spawn.md), [EventWork_RunCommand](EventWork_RunCommand.md)
+
+## Notes
+
+Read at purpose level (buffer sizes and record counts checked against the code). Name is ours (was sub_14035DDAC). Callback ids: 135. 0x14035E3A8 is the shorter sibling with the same state 1 and 3 and a smaller state 2.
+
+## Open questions
+
+? What the event commands EventWork_RunCommand(128, 1..6, 1, 1) write into the 512-byte buffer was not traced (it is assumed to be 32 cells of three coordinates). Which game effect it implements was not determined. Type numbers and the table content are only decoded as indices.

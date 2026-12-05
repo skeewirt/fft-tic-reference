@@ -26,7 +26,7 @@ Returns the display name of an item from its Item-en row (nxd table 45), or null
 ## Referenced by
 
 - Appears in flows: [ItemNameToScreen](../flows/ItemNameToScreen.md)
-- Called by: [BattleMsg_BuildArgs](BattleMsg_BuildArgs.md), [ItemCell_BindIconAndName](ItemCell_BindIconAndName.md), [sub_140142014](sub_140142014.md), [sub_140153CA0](sub_140153CA0.md)
+- Called by: [BattleMsg_BuildArgs](BattleMsg_BuildArgs.md), [ItemCell_BindIconAndName](ItemCell_BindIconAndName.md), [SystemBonusConfirm_FillContents](SystemBonusConfirm_FillContents.md), [sub_140142014](sub_140142014.md), [sub_140153CA0](sub_140153CA0.md)
 
 ## Notes
 

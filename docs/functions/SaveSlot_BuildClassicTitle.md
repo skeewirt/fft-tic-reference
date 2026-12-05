@@ -28,7 +28,7 @@ Builds the CLASSIC-mode slot title text: hero name, job name, level, date and lo
 
 ## Notes
 
-J9 S4: a class name would need a classic text encoder (?).
+?: whether a job name outside the classic text set can be shown here (it would need a classic text encoder).
 
 ## Open questions
 

@@ -14,8 +14,8 @@ One row of the nxd.zodiac_stone table (English text table; the other languages s
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: empty in every row. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
 | <a id="user_situation"></a>`0x8` | user_situation | `int32` | M | Measured over every stock row: Every value is a key of nxd.UserSituation. Observed in the stock rows: 3250 to 70004, 15 distinct values. |
 | <a id="zodiac_stone_owner_timeline"></a>`0xC` | zodiac_stone_owner_timeline | `int32` | V | Read in the code: The Zodiac Stone board shows a stone as held (state 'ShowStone') when the value is 0, otherwise as not acquired ('ShowUnacquired'), and for values other than 0 and 1 it also plays the state named by ZodiacStoneOwnerTimeline (table 238) row +8 of that key (the 'Show<owner>' portrait state). Observed in the stock rows: 0 to 10, 8 distinct values. |
 | <a id="name"></a>`0x10` | name | `string (int32 offset)` | M | Measured over every stock row: The plain word for what the column holds. Observed in the stock rows: 13 distinct values, 0 empty. |
@@ -35,4 +35,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 2 of 10 columns not decoded.
+None recorded.

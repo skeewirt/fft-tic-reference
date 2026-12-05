@@ -8,17 +8,17 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-One row of EffectPoseBlendKeys.
+One block of ResultLabelScaleCurves.
 
 ## Fields
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="keys"></a>`0x0` | keys | `uint8[16]` | I | eight 16-bit fixed point values (4096 = 1.0): ramps copied to stack arrays by the update |
+| <a id="scale"></a>`0x0` | scale | `int16[8]` | V | eight scale values (4096 = full size), eight frames of a curve |
 
 ## Referenced by
 
-- Described by tables: [EffectPoseBlendKeys](../tables/EffectPoseBlendKeys.md)
+- Described by tables: [ResultLabelScaleCurves](../tables/ResultLabelScaleCurves.md)
 
 ## Open questions
 

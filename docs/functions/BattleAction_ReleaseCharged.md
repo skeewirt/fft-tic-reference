@@ -29,8 +29,8 @@ Starts the next reaction a result left pending: finds a unit whose reaction word
 
 ## Referenced by
 
-- Called by: [sub_14038ABA4](sub_14038ABA4.md)
-- Observed behaviours: [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md), [OneOnHitReactionIsPickedByBitOrder](../behaviors/OneOnHitReactionIsPickedByBitOrder.md)
+- Called by: [Ai_SimulateActionOnTargets](Ai_SimulateActionOnTargets.md)
+- Observed behaviours: [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md), [OneOnHitReactionIsPickedByBitOrder](../behaviors/OneOnHitReactionIsPickedByBitOrder.md), [TerrainTableOnlyTheHarmfulBitIsRead](../behaviors/TerrainTableOnlyTheHarmfulBitIsRead.md)
 - Reads tables: [SkillsetTableMonster](../tables/SkillsetTableMonster.md)
 
 ## Notes

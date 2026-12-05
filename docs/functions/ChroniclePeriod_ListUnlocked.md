@@ -22,7 +22,7 @@ Lists the Chronicle periods that are unlocked.
 
 ## Referenced by
 
-- Called by: [ChronicleTimeline_Setup](ChronicleTimeline_Setup.md)
+- Called by: [ChronicleCharaList_BuildForPeriod](ChronicleCharaList_BuildForPeriod.md), [ChronicleTimeline_Setup](ChronicleTimeline_Setup.md)
 
 ## Open questions
 

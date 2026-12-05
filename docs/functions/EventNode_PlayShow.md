@@ -25,6 +25,10 @@ When a global byte is set, marks a UI node and plays its Show state.
 - Calls: [UIName_Key](UIName_Key.md), [GUINode_FindState](GUINode_FindState.md), [GUINode_PlayState](GUINode_PlayState.md)
 - Reads: [g_UINameTable](../globals/g_UINameTable.md)
 
+## Referenced by
+
+- Called by: [MovieSubtitles_Caption](MovieSubtitles_Caption.md)
+
 ## Open questions
 
 What the byte at qword_140C69690 +23 is, and what sets it.

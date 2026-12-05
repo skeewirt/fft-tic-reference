@@ -2,9 +2,9 @@
 
 The 4-byte command language: the handlers EventCmd_Run calls through its class table.
 
-Functions: 58.
+Functions: 59.
 
-## Functions (58)
+## Functions (59)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -19,7 +19,7 @@ Functions: 58.
 | [EventCmd_CountedWait](../functions/EventCmd_CountedWait.md) | `0x1402F1D5C` | Class 9 handler: a counted wait. |
 | [EventCmd_FadeIn](../functions/EventCmd_FadeIn.md) | `0x1402F2784` | Class 41 handler. |
 | [EventCmd_FadeOut](../functions/EventCmd_FadeOut.md) | `0x1402F273C` | Class 40 handler. |
-| [EventCmd_FlushOffsetWord](../functions/EventCmd_FlushOffsetWord.md) | `0x1402F245C` | Class 30 event command: adds the word at offset 2 of xmmword_141862450 to the high dword of qword_141862470, clamps the sum to 0 to 65535, resets that word to zero, and passes the result to sub_1401E02E8 when the stat... |
+| [EventCmd_FlushOffsetWord](../functions/EventCmd_FlushOffsetWord.md) | `0x1402F245C` | Class 30 event command: adds the word at offset 2 of xmmword_141862450 to the high dword of qword_141862470, clamps the sum to 0 to 65535, resets that word to zero, and passes the result to sub_1401E02E8 when the... |
 | [EventCmd_JumpIfAbove](../functions/EventCmd_JumpIfAbove.md) | `0x1402F2674` | Class 37 handler. |
 | [EventCmd_JumpIfBelow](../functions/EventCmd_JumpIfBelow.md) | `0x1402F2624` | Class 36 handler. |
 | [EventCmd_JumpIfByteFlagClear](../functions/EventCmd_JumpIfByteFlagClear.md) | `0x1402F21C8` | Class 18: jumps to the byte 10 target when the bit for byte 9 is clear in the flag table at qword_1411A7028 (a flag indexed by one byte). |
@@ -65,4 +65,5 @@ Functions: 58.
 | [EventCmd_WaitForFade](../functions/EventCmd_WaitForFade.md) | `0x1402F2B6C` | Class 52 handler: yields the command loop while a fade is running on the GUI node or while a flag bit is set, and continues otherwise. |
 | [EventCmd_WaitForFlag](../functions/EventCmd_WaitForFlag.md) | `0x1402F28F8` | Class 43 handler. |
 | [EventCmd_WaitIfBusy](../functions/EventCmd_WaitIfBusy.md) | `0x1402F1BD0` | Class 4 handler: sets either the continue bit or the wait bit depending on a state test. |
+| [EventCmd_Weather](../functions/EventCmd_Weather.md) | `0x14024C068` | Runs the weather commands of an event script. |
 | [EventCmd_Yield](../functions/EventCmd_Yield.md) | `0x1402F1F00` | Class 11 handler: marks the current record (bit 4 of its first dword, mode zero only), sets the continue and wait bits in the status word, and sets the high word of the second command register to -1. |

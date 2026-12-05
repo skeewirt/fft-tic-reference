@@ -30,7 +30,7 @@ Tests whether unit key 'key' (0 to 20 in the callers' loops) is a member of the 
 
 ## Referenced by
 
-- Called by: [EventUnitStatus_RunMembers](EventUnitStatus_RunMembers.md), [SceneGroup_SetFlag04](SceneGroup_SetFlag04.md), [ScenePlacement_WriteGroup](ScenePlacement_WriteGroup.md), [ScenePlacement_WritePair](ScenePlacement_WritePair.md), [SceneUnit_ApplyModeAndAction](SceneUnit_ApplyModeAndAction.md)
+- Called by: [EventFade_ApplyToUnitGroup](EventFade_ApplyToUnitGroup.md), [EventUnitStatus_RunMembers](EventUnitStatus_RunMembers.md), [SceneGroup_SetFlag04](SceneGroup_SetFlag04.md), [ScenePlacement_WriteGroup](ScenePlacement_WriteGroup.md), [ScenePlacement_WritePair](ScenePlacement_WritePair.md), [SceneUnit_ApplyModeAndAction](SceneUnit_ApplyModeAndAction.md)
 
 ## Notes
 

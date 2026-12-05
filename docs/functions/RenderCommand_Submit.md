@@ -20,7 +20,7 @@ Appends a finished command to the context's list as a {sort key, command pointer
 
 ## Referenced by
 
-- Called by: [GUILayer_BlitFinal](GUILayer_BlitFinal.md), [GUILayer_Composite](GUILayer_Composite.md)
+- Called by: [DrawList_Submit](DrawList_Submit.md), [GUILayer_BlitFinal](GUILayer_BlitFinal.md), [GUILayer_Composite](GUILayer_Composite.md)
 
 ## Notes
 

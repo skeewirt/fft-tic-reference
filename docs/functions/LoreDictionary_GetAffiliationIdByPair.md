@@ -14,7 +14,7 @@ Returns the affiliation id of the glossary row that a table 283 pair names.
 
 ## Behavior
 
-- V: LoreAffiliation +8 through the pair.
+- V: LoreAffiliation icon (+0x8) through the pair; GlossaryCharacterPage_Fill draws it at +1048 (node +272) and plays 'Show', or 'Hide' when it is 0.
 
 ## Open questions
 

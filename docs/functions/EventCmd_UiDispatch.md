@@ -26,6 +26,10 @@ Event-command helper that forwards an id to the UI dispatcher with the prefixed-
 
 - Calls: [sub_1401D80A8](sub_1401D80A8.md)
 
+## Referenced by
+
+- Called by: [EventCmd_Weather](EventCmd_Weather.md)
+
 ## Notes
 
 Whole function read (39 bytes). The tail call is the only control transfer.

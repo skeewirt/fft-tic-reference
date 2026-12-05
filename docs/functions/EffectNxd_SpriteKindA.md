@@ -20,6 +20,10 @@ Chooses an effect sprite's draw kind, then, when the effect has its own texture,
 
 - Calls: [EffectNxd_HasFlag24](EffectNxd_HasFlag24.md)
 
+## Referenced by
+
+- Called by: [EffectCb_ProfiledTubeMesh](EffectCb_ProfiledTubeMesh.md), [EffectCb_RibbonBurst4x16](EffectCb_RibbonBurst4x16.md), [EffectCb_RibbonBurst8x8](EffectCb_RibbonBurst8x8.md), [EffectCb_RibbonBurstWithHeads](EffectCb_RibbonBurstWithHeads.md), [EffectCb_RoundMesh16x8](EffectCb_RoundMesh16x8.md), [EffectCb_ScrollGrid16x8](EffectCb_ScrollGrid16x8.md), [EffectCb_ScrollGrid2x2](EffectCb_ScrollGrid2x2.md), [EffectCb_ScrollGrid6x4](EffectCb_ScrollGrid6x4.md), [EffectCb_SpiralAtUnit](EffectCb_SpiralAtUnit.md), [EffectCb_SpiralOverlay](EffectCb_SpiralOverlay.md), [EffectCb_SweptSurfaceMesh](EffectCb_SweptSurfaceMesh.md), [EffectCb_SweptSurfaceMeshHalf](EffectCb_SweptSurfaceMeshHalf.md), [EffectCb_TubeMesh8x8](EffectCb_TubeMesh8x8.md), [EffectCb_WavyScrollGrid16x8](EffectCb_WavyScrollGrid16x8.md)
+
 ## Notes
 
 Name is ours.

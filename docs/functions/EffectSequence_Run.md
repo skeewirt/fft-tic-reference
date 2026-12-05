@@ -15,7 +15,8 @@ Per frame driver of the effect sequence entries: runs the handler of every activ
 ## Behavior
 
 - V: runs the effect state machine first, then walks the linked list of active sequence entries (96 bytes each, at most 17 per frame).
-- V: the handler comes from the effect sequence handler table (0x140682F30) by the kind byte at +3 of the entry (kinds above 22 end the walk); a non-zero result keeps the entry.
+- V: the handler comes from the effect sequence handler table (0x140682F30) by the kind byte at +3 of the entry (the bound is the byte compare at 0x14031A51C); a non-zero result keeps the entry. An entry whose kind is above 22 is retired without a call and ends that call's walk (the entries after it wait for the next call). The table's only reader is the lea at 0x14031A52D.
+- V: the handlers get no argument (rcx holds the table's address) and read the entry from qword_14186D768; EffectSequence_HoldTwoFrames and EffectSequence_SpawnGroup16 (the two read for this) advance their state on every call and test neither the pause flag nor the step flags.
 - V: a zero result retires the entry: frees an attached object, unlinks it from the active list and appends it to the free list.
 - V: it also sets the stepping flags (1 or 2) from the frame counter against a frame skip count, and returns whether any entry or the state machine still runs.
 
@@ -25,7 +26,7 @@ Per frame driver of the effect sequence entries: runs the handler of every activ
 
 ## Referenced by
 
-- Resolves registries: [EffectSequenceHandlers](../registries/EffectSequenceHandlers.md)
+- Resolves registries: [EffectSequenceHandlers](../registries/EffectSequenceHandlers.md), [EffectSequenceKinds](../registries/EffectSequenceKinds.md)
 
 ## Notes
 

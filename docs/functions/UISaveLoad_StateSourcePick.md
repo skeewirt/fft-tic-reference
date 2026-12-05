@@ -26,7 +26,7 @@ Agent state 8 of the save/load screen: the pick that hands a chosen save slot ba
 
 ## State touched
 
-- Calls: [GUICore_FocusNode](GUICore_FocusNode.md), [UIAgent_DetachAddon](UIAgent_DetachAddon.md), [UIAgent_SetState](UIAgent_SetState.md)
+- Calls: [GUICore_FocusNode](GUICore_FocusNode.md), [UIState_BeginTransition](UIState_BeginTransition.md), [UIAgent_DetachAddon](UIAgent_DetachAddon.md), [UIAgent_SetState](UIAgent_SetState.md)
 - Reads: [g_UIStateFade](../globals/g_UIStateFade.md)
 - Writes: [g_GlobalWork](../globals/g_GlobalWork.md), [g_UIStateFade](../globals/g_UIStateFade.md)
 

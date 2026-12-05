@@ -3,7 +3,7 @@
 - **Address:** `0x14029F710`
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `void Item_BuildAttributeLines(void *lines, uint16_t item_id)`
-- **Callers:** sub_1402A0E58
+- **Callers:** ItemHelp_BuildPageText
 - **Callees:** Item_GetRecord, sub_14029F4B4
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -30,11 +30,12 @@ Appends the equipment attribute lines of an item to the detail panel: the five s
 
 ## Referenced by
 
+- Called by: [ItemHelp_BuildPageText](ItemHelp_BuildPageText.md)
 - Reads tables: [ItemAttributes](../tables/ItemAttributes.md)
 
 ## Notes
 
-Whole function read (184 bytes). The attribute table layout is the one the W1a item study lists.
+Whole function read (184 bytes).
 
 ## Open questions
 

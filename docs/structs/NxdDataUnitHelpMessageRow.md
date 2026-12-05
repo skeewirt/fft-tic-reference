@@ -14,9 +14,9 @@ One row of the nxd.unit_help_message table (data table). The key is not stored i
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 31110, 33 distinct values. |
-| <a id="unknown08"></a>`0x8` | unknown08 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 767, 518 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="user_situation"></a>`0x4` | user_situation | `int32` | V | Read in the code: A row with no character (chara_name 0) is chosen only while this UserSituation holds. Observed in the stock rows: 0 to 31110, 33 distinct values. |
+| <a id="chara_name"></a>`0x8` | chara_name | `int32` | V | Read in the code: The character (CharaName id) the help line is for; 0 = any character, gated by user_situation instead. Observed in the stock rows: 0 to 767, 518 distinct values. |
 | <a id="scion_labels"></a>`0xC` | scion_labels | `int32` | M | Measured over every stock row: Every value is a key of nxd.ScionLabels. Observed in the stock rows: 353730 to 357346, 571 distinct values. |
 | <a id="scion_labels_2"></a>`0x10` | scion_labels_2 | `int32` | M | Measured over every stock row: Every value is a key of nxd.ScionLabels. Observed in the stock rows: 0 to 357347, 17 distinct values. |
 | <a id="scion_labels_3"></a>`0x14` | scion_labels_3 | `int32` | M | Measured over every stock row: Every value is a key of nxd.ScionLabels. Observed in the stock rows: 0 to 357348, 17 distinct values. |
@@ -36,4 +36,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 3 of 11 columns not decoded.
+None recorded.

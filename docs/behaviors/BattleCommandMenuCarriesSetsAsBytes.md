@@ -3,7 +3,7 @@
 - **Kind:** observed behaviour
 - **Scope:** engine
 - **Area:** [Battle](../areas/battle.md)
-- **Affects:** [sub_14030E010](../functions/sub_14030E010.md), [sub_140217630](../functions/sub_140217630.md), [sub_140316B04](../functions/sub_140316B04.md), [sub_140316D24](../functions/sub_140316D24.md), [Mem_CopyChecked](../functions/Mem_CopyChecked.md), [g_BattleCommandBytes](../globals/g_BattleCommandBytes.md), [g_BattleCommandBytesB](../globals/g_BattleCommandBytesB.md), [g_BattleCommandKinds](../globals/g_BattleCommandKinds.md), [g_AiCommandTable](../globals/g_AiCommandTable.md), [g_CommandKind](../globals/g_CommandKind.md), [UnitWorkRecord.action_command](../structs/UnitWorkRecord.md#action_command)
+- **Affects:** [sub_14030E010](../functions/sub_14030E010.md), [sub_140217630](../functions/sub_140217630.md), [sub_140316B04](../functions/sub_140316B04.md), [Ai_ListUnitCommands](../functions/Ai_ListUnitCommands.md), [Mem_CopyChecked](../functions/Mem_CopyChecked.md), [g_BattleCommandBytes](../globals/g_BattleCommandBytes.md), [g_BattleCommandBytesB](../globals/g_BattleCommandBytesB.md), [g_BattleCommandKinds](../globals/g_BattleCommandKinds.md), [g_AiCommandTable](../globals/g_AiCommandTable.md), [g_CommandKind](../globals/g_CommandKind.md), [UnitWorkRecord.action_command](../structs/UnitWorkRecord.md#action_command)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 

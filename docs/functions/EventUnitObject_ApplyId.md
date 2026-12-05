@@ -22,11 +22,16 @@ Looks up a 4-byte id in table 87 and applies the matching text to the UI sub-obj
 - V: reads the row's 16-bit type code at data +8. Type 115 and type 113 are handled. Other codes do nothing.
 - V: type 115: reads the dword at data +12 and looks it up in table 86 (cached in qword_143CDA460, root key 86). When that row exists, it calls sub_14013AE64 on the sub-object with the string at (the row's data + its dword at +8) + 8.
 - V: type 113: reads the dword at data +12 and looks it up in table 85 (cached in qword_143CDA318, root key 85) to get row A. String A is row A's data + its dword at +12 + 12. It then reads the dword at row A's +8 and looks it up in table 85 to get row B. String B is row B's data + its dword at +12 + 12, or the default string Str1 when row B is missing. When row A exists, it calls sub_14013AEE0 on the sub-object with string A and string B.
+- V: sub_14013AEE0 (PlaceCaption_SetTwoLines) takes the sub-object, line 1 and line 2: with its text node present and line 2 non-empty it sets both text nodes (both marked dirty) and plays 'Line2'; with an empty line 2 it calls sub_14013AE64 (the one-line form). The type-113 caption is therefore two lines: row A's title (+0xC) and, when row A's second column (place_name, +0x8) keys a row, that row's title.
 - I: the bodies of sub_14013AE64 and sub_14013AEE0 were only partly read. sub_14013AE64 sets byte +144 of the sub-object's +56 to 1 when the sub-object's +48 is non-null. The text effect of both is not confirmed.
 
 ## State touched
 
 - Calls: [sub_1401D1EAC](sub_1401D1EAC.md)
+
+## Referenced by
+
+- Observed behaviours: [PlaceCaptionTwoLines](../behaviors/PlaceCaptionTwoLines.md)
 
 ## Notes
 

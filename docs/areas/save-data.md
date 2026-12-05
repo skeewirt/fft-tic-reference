@@ -2,7 +2,7 @@
 
 The schema layer for save and config records: the generic descriptor walker, the schemas for the save file and its sections, and the config file.
 
-Functions: 145, Structures: 13, Globals: 8, Registries: 2, File formats: 4, Flows: 4, Observed behaviours: 7, Tables: 10.
+Functions: 145, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flows: 4, Observed behaviours: 8, Tables: 10.
 
 ## Functions (145)
 
@@ -17,10 +17,10 @@ Functions: 145, Structures: 13, Globals: 8, Registries: 2, File formats: 4, Flow
 | [ConfigFile_Serialize](../functions/ConfigFile_Serialize.md) | `0x1400C5868` | Describes the config file body: the settings and guide records, the output id, window position, resolution, refresh rate and the cleared, classic-started and enhanced-started flags. |
 | [ConfigGuideFlag_Serialize](../functions/ConfigGuideFlag_Serialize.md) | `0x1400C4BD4` | Describes the guide flag. |
 | [ConfigRoot_Serialize](../functions/ConfigRoot_Serialize.md) | `0x1400C5E8C` | Describes the root of the config file: a single `m_system` record that holds the config body. |
-| [ConfigSettings_Serialize](../functions/ConfigSettings_Serialize.md) | `0x1400C4C78` | Describes the game's option settings: resolution, screen mode and brightness, depth of field, speaker and subtitle visibility, text and voice language, sound, camera reversal, cursor behaviour, auto equip, button and ... |
+| [ConfigSettings_Serialize](../functions/ConfigSettings_Serialize.md) | `0x1400C4C78` | Describes the game's option settings: resolution, screen mode and brightness, depth of field, speaker and subtitle visibility, text and voice language, sound, camera reversal, cursor behaviour, auto equip, button and... |
 | [ConfigVolume_Serialize](../functions/ConfigVolume_Serialize.md) | `0x1400C48FC` | Describes the volume settings: overall, music, sound effects, voice and movie volume, and the visual-effect switch. |
 | [FieldSchema_LoadFromNode](../functions/FieldSchema_LoadFromNode.md) | `0x1400B059C` | The load half of the field-schema walker: for each descriptor of a schema it looks a node up by name and decodes it into the record. |
-| [FieldSchema_Run](../functions/FieldSchema_Run.md) | `0x1400B024C` | The generic walker behind the game's save and config records: it takes a table of field descriptors and turns one in-memory record into a tree of named value nodes (or, for the other direction, fills a record from suc... |
+| [FieldSchema_Run](../functions/FieldSchema_Run.md) | `0x1400B024C` | The generic walker behind the game's save and config records: it takes a table of field descriptors and turns one in-memory record into a tree of named value nodes (or, for the other direction, fills a record from... |
 | [Save_ResumeCheckpoint](../functions/Save_ResumeCheckpoint.md) | `0x1402D03D8` | After a slot load, decides whether the auto-slot checkpoint is a plain world-map one: only then it copies the checkpoint into the save work block and unpacks it to the live records. |
 | [SaveAnimUnit_Serialize](../functions/SaveAnimUnit_Serialize.md) | `0x1400B7970` | Describes one animated unit's state: animation work id, unit id, colour and colour offset, flags and animation sequence. |
 | [SaveBattleCamera_Serialize](../functions/SaveBattleCamera_Serialize.md) | `0x1400C24CC` | Describes the battle camera reserve record. |
@@ -144,17 +144,17 @@ Functions: 145, Structures: 13, Globals: 8, Registries: 2, File formats: 4, Flow
 | [sub_14021C620](../functions/sub_14021C620.md) | `0x14021C620` | The classic load menu: it reads the chosen card, imports the header and materialises the run. |
 | [sub_140245B7C](../functions/sub_140245B7C.md) | `0x140245B7C` | Maps classic list slot 0 to the auto slot record and moves the 0x9CE4 bytes between them. |
 | [sub_140245C84](../functions/sub_140245C84.md) | `0x140245C84` | The save-cache clear as a three-step poll: the first call requests the flush, clears the slot cache and reports busy; the next call reports busy again; a later call reports ready. |
-| [sub_140246014](../functions/sub_140246014.md) | `0x140246014` | Moves the 0x9CE4-byte slot record between the work copy and the checkpoint copy: a non-zero second argument copies the checkpoint back into the work copy; zero builds the work copy from the party and stores it in the ... |
+| [sub_140246014](../functions/sub_140246014.md) | `0x140246014` | Moves the 0x9CE4-byte slot record between the work copy and the checkpoint copy: a non-zero second argument copies the checkpoint back into the work copy; zero builds the work copy from the party and stores it in the... |
 | [sub_140257074](../functions/sub_140257074.md) | `0x140257074` | Builds the capture handler object and installs the autosave writer stub in it. |
 | [sub_140257354](../functions/sub_140257354.md) | `0x140257354` | The single resume entry point: it reads the part selector, imports the header and hands over to the materialiser. |
 | [sub_14025FC38](../functions/sub_14025FC38.md) | `0x14025FC38` | Copies rows into the 16-bit image page stored in the battle payload. |
-| [sub_1402CEEE8](../functions/sub_1402CEEE8.md) | `0x1402CEEE8` | The checkpoint writer: it builds a fresh work copy of the party, stores it in the checkpoint copy, and then overwrites the checkpoint copy's unit area and many other fields with the live state, so the checkpoint holds... |
+| [sub_1402CEEE8](../functions/sub_1402CEEE8.md) | `0x1402CEEE8` | The checkpoint writer: it builds a fresh work copy of the party, stores it in the checkpoint copy, and then overwrites the checkpoint copy's unit area and many other fields with the live state, so the checkpoint... |
 | [sub_1402CF768](../functions/sub_1402CF768.md) | `0x1402CF768` | The reverse of the slot-record builder: it takes the work copy and writes its sections back into live state, including the ten item order lists. |
 | [sub_140327004](../functions/sub_140327004.md) | `0x140327004` | Moves the ten item order lists between a work record and the live arrays, in either direction. |
 | [UISaveLoad_StateEnter](../functions/UISaveLoad_StateEnter.md) | `0x1401838F0` | Agent state 4 of the save/load screen: the hand-off from the loaded save index to the live list. |
 | [UISaveLoad_StateSourcePick](../functions/UISaveLoad_StateSourcePick.md) | `0x140183B78` | Agent state 8 of the save/load screen: the pick that hands a chosen save slot back to the caller. |
 
-## Structures (13)
+## Structures (14)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
@@ -169,7 +169,8 @@ Functions: 145, Structures: 13, Globals: 8, Registries: 2, File formats: 4, Flow
 | [SaveEquipSet](../structs/SaveEquipSet.md) | 88 | One saved equipment set of a unit (three per unit record). |
 | [SaveErrorMessage](../structs/SaveErrorMessage.md) | 8 | One row of the SaveErrorMessages table. |
 | [SaveFieldDescriptor](../structs/SaveFieldDescriptor.md) | 88 | One field of a saved record, as the save walker reads it (built on the stack by each schema function). |
-| [SaveManager](../structs/SaveManager.md) |  | The two singletons the save path runs on, with the fields it uses: the save-I/O state object that holds the frame step's command and sub-state, and the save manager object that holds the 50-slot image the `fftsave.bin... |
+| [SaveListSlotEntry](../structs/SaveListSlotEntry.md) | 240 | One entry of the save / load list (240 bytes), built by SaveLoadList_BuildEntries from a slot's summary block and shown by SaveLoadList_FillItem. |
+| [SaveManager](../structs/SaveManager.md) |  | The two singletons the save path runs on, with the fields it uses: the save-I/O state object that holds the frame step's command and sub-state, and the save manager object that holds the 50-slot image the... |
 | [SaveRequestRecord](../structs/SaveRequestRecord.md) | 328 | One queued file request of the save container manager: the consumer object, the entry name, the delivery buffer and its status. |
 
 ## Globals (8)
@@ -198,29 +199,30 @@ Functions: 145, Structures: 13, Globals: 8, Registries: 2, File formats: 4, Flow
 |---|---|---|
 | [BattleResumeImage](../formats/BattleResumeImage.md) | `.sav` | The payload of a resume entry of `autoenhanced.png`. |
 | [ManualSaveEntry](../formats/ManualSaveEntry.md) | `.bin` | The `fftsave.bin` entry of `enhanced.png` (and of `classic.png`): one flat image of the 50-slot save cache, 50 x 40,164 bytes behind a 16-byte header. |
-| [ResumeEntry](../formats/ResumeEntry.md) | `.sav` | One entry of `autoenhanced.png`: a 16-byte entry header, a 340-byte payload header, then a body that is either the 40,164-byte save work copy (kind 0, the world and main form) or a 668,112-byte battle snapshot followe... |
+| [ResumeEntry](../formats/ResumeEntry.md) | `.sav` | One entry of `autoenhanced.png`: a 16-byte entry header, a 340-byte payload header, then a body that is either the 40,164-byte save work copy (kind 0, the world and main form) or a 668,112-byte battle snapshot... |
 | [SavePngContainer](../formats/SavePngContainer.md) | `.png` | A game save file: an ordinary PNG whose private `ffTo` chunk carries a `UMIF` container. |
 
 ## Flows (4)
 
 | Name | Summary |
 |---|---|
-| [AutoSaveRead](../flows/AutoSaveRead.md) | How a resume entry reaches the game: the reader queues one request per entry name, a single read kick mounts the container, and the delivery function hands each entry to its object, where the header is validated and t... |
+| [AutoSaveRead](../flows/AutoSaveRead.md) | How a resume entry reaches the game: the reader queues one request per entry name, a single read kick mounts the container, and the delivery function hands each entry to its object, where the header is validated and... |
 | [AutoSaveWrite](../flows/AutoSaveWrite.md) | Where a resume entry comes from and when it is written: the per-frame flush turns dirty group buffers into named entries, stamps each with a CRC, and one write kick sends the whole container. |
 | [SaveFrameStep](../flows/SaveFrameStep.md) | How a manual save or load reaches the file: the save screen changes a command, and one frame step does the work once per frame, blocking that frame while the container is read or written. |
 | [SaveLoadScreenFlow](../flows/SaveLoadScreenFlow.md) | The save/load screen's ordered path. |
 
-## Observed behaviours (7)
+## Observed behaviours (8)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [AnUnservedIdFromASaveFreezesTheGame](../behaviors/AnUnservedIdFromASaveFreezesTheGame.md) | loading a save whose item ids have no row | The game trusts every id in a save: an equipped item with no item row reaches the unit stat builder, which reads the armor record it does not get and faults inside a game task, freezing the game. |
 | [BattleLoadWritesThePartyBackToTheSaveRecords](../behaviors/BattleLoadWritesThePartyBackToTheSaveRecords.md) | loading a story battle from the world map | While a battle loads, the game writes every party work record back into its save record (PartyUnit_WriteBackToSave once per party slot, 0 to 6 with a party of seven). |
-| [BattleRetriesRestoreTheirOwnCapture](../behaviors/BattleRetriesRestoreTheirOwnCapture.md) | the battle System Menu's Retry choices | Both Retry choices rebuild the battle from a battle capture, not from the battle as it stands: 'Change Formation and Retry' restores a capture taken after the battle's own units were built and before any party unit jo... |
+| [BattleRetriesRestoreTheirOwnCapture](../behaviors/BattleRetriesRestoreTheirOwnCapture.md) | the battle System Menu's Retry choices | Both Retry choices rebuild the battle from a battle capture, not from the battle as it stands: 'Change Formation and Retry' restores a capture taken after the battle's own units were built and before any party unit... |
 | [CheckpointCopyHoldsTheLiveUnitRecords](../behaviors/CheckpointCopyHoldsTheLiveUnitRecords.md) | the checkpoint copy of the slot record (g_SaveCheckpointCopy) | The checkpoint writer packs the party into the work copy, copies the work copy to the checkpoint copy, and then overwrites the checkpoint copy's unit area with the live unit records. |
-| [ResumedBattleRestoresUnitRecordsWithoutUnpack](../behaviors/ResumedBattleRestoresUnitRecordsWithoutUnpack.md) | resuming a battle from an autosave: where the live unit records come from | A battle resumed from an autosave gets its live unit records (g_UnitSaveData) from the battle snapshot region through Battle_RestoreSceneVars, and SaveWork_UnpackToLive does not run for it: the resume entry unpacks on... |
+| [ResumedBattleRestoresUnitRecordsWithoutUnpack](../behaviors/ResumedBattleRestoresUnitRecordsWithoutUnpack.md) | resuming a battle from an autosave: where the live unit records come from | A battle resumed from an autosave gets its live unit records (g_UnitSaveData) from the battle snapshot region through Battle_RestoreSceneVars, and SaveWork_UnpackToLive does not run for it: the resume entry unpacks... |
 | [RetryClearsTheItemStoresThenRestoresTheBattleSnapshot](../behaviors/RetryClearsTheItemStoresThenRestoresTheBattleSnapshot.md) | Change Formation and Retry in a battle: where the party's item counts come from | A Retry first clears the item stores with GameState_ResetParty and then writes them back from the battle snapshot taken when the battle began (Battle_SnapshotLiveState, direction 1). |
-| [SaveCardJobIsTheLeadersPartyJobWordLowByte](../behaviors/SaveCardJobIsTheLeadersPartyJobWordLowByte.md) | a manual save's slot card | The slot card's job byte (slot image +274) is the low byte of the leader's 16-bit party job word: SaveWork_PackFromParty picks the first party unit whose marker (+114) is 1..3 and passes its word +36 to SaveWork_PackF... |
+| [SaveCardJobIsTheLeadersPartyJobWordLowByte](../behaviors/SaveCardJobIsTheLeadersPartyJobWordLowByte.md) | a manual save's slot card | The slot card's job byte (slot image +274) is the low byte of the leader's 16-bit party job word: SaveWork_PackFromParty picks the first party unit whose marker (+114) is 1..3 and passes its word +36 to... |
+| [SaveSlotChapterLine](../behaviors/SaveSlotChapterLine.md) | engine (Chapter table, save list) | The chapter line of a save slot shows the title of the last Chapter row whose game_progress is not above the slot's main progress. |
 
 ## Tables (10)
 

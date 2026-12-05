@@ -21,6 +21,10 @@ GUINode_PlayStateAtFrame plus a flag byte that also sets the state's pause / hol
 
 - Calls: [GUINode_FindState](GUINode_FindState.md), [GUINode_PlayState](GUINode_PlayState.md)
 
+## Referenced by
+
+- Called by: [ContinuousConfirm_PlacePosition](ContinuousConfirm_PlacePosition.md), [WorldSituationBalloon_Layout](WorldSituationBalloon_Layout.md)
+
 ## Notes
 
 The name is ours (IDB: sub_140409898). Flag byte meanings follow the GUINodeState_Advance field notes (+107 paused, +108 loop, +109 keep, +110 hold); the 'bit0 -> +107' rule only applies when the state is running.

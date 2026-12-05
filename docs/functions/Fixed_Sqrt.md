@@ -18,7 +18,7 @@ Square root of a 20.12 fixed-point number, in 20.12 fixed point.
 
 ## Referenced by
 
-- Called by: [MoveProgram_ArcVelocity](MoveProgram_ArcVelocity.md), [MoveProgram_Rise](MoveProgram_Rise.md), [MoveProgram_RiseWithSound](MoveProgram_RiseWithSound.md)
+- Called by: [Ai_SolveArcs](Ai_SolveArcs.md), [Ai_TryTargetTile](Ai_TryTargetTile.md), [EffectSequence_ItemFlight](EffectSequence_ItemFlight.md), [MoveProgram_ArcVelocity](MoveProgram_ArcVelocity.md), [MoveProgram_Rise](MoveProgram_Rise.md), [MoveProgram_RiseWithSound](MoveProgram_RiseWithSound.md), [WorldRoad_FindByTowns](WorldRoad_FindByTowns.md)
 
 ## Notes
 

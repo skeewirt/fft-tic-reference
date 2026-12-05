@@ -27,7 +27,7 @@ Turns an item id into its category index: the number of leading entries of the 1
 
 ## Notes
 
-J8: the category map is hand-aligned with the item id ranges; each sub-record table starts exactly where the previous one ends, so a relocation moves them as one block.
+The category map is hand-aligned with the item id ranges; each sub-record table starts exactly where the previous one ends, so a relocation moves them as one block.
 - Reading of the code:
   - V: ids above 0xFD that are not 0x100..0x104 return -1 (so 0xFE and 0xFF never have a category).
   - V: otherwise counts the 13 category first-ids from entry 1 on (g_ItemCategoryFirstId + 2 .. + 28) while the id is at least the entry; reaching the end returns -1, so category 13 is unreachable.

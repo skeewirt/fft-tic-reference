@@ -24,7 +24,7 @@ Looks up a localised text id and sets it on the node with argument expansion.
 
 ## Referenced by
 
-- Called by: [Launcher_FillControls](Launcher_FillControls.md), [MapTitleLabel_SetText](MapTitleLabel_SetText.md), [SaveLoadList_FillItem](SaveLoadList_FillItem.md), [ShopItemList_SetPrice](ShopItemList_SetPrice.md), [UIGadgetFFTOJobDetailWindow_SetJob](UIGadgetFFTOJobDetailWindow_SetJob.md)
+- Called by: [AnnounceBanner_Show](AnnounceBanner_Show.md), [Launcher_FillControls](Launcher_FillControls.md), [MapTitleLabel_SetText](MapTitleLabel_SetText.md), [SaveLoadList_FillItem](SaveLoadList_FillItem.md), [ShopItemList_SetPrice](ShopItemList_SetPrice.md), [StatusScreen_SetSummary](StatusScreen_SetSummary.md), [TextSlot_Apply](TextSlot_Apply.md), [UIGadgetFFTOJobDetailWindow_SetJob](UIGadgetFFTOJobDetailWindow_SetJob.md), [UnitEquipPanel_Refresh](UnitEquipPanel_Refresh.md)
 
 ## Notes
 

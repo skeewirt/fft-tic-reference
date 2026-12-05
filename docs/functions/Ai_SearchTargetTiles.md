@@ -1,0 +1,35 @@
+# Ai_SearchTargetTiles
+
+- **Address:** `0x140389160`
+- **Area:** [Battle](../areas/battle.md)
+- **Prototype:** `int Ai_SearchTargetTiles(void)`
+- **Callers:** Ai_PlanActionTargets
+- **Callees:** Ai_TryTargetTile, sub_1403893E4, sub_140389554, sub_140388E54
+
+Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
+
+## Purpose
+
+Resumable search of the tiles an AI action may be aimed at: either every candidate tile or a scored shortlist.
+
+## Behavior
+
+- V: its state byte is byte_141872581.
+- V: when the command entry has flag 0x04 (entry +16 & 4; Ai_BuildUnitProfile sets it for flags4 bits 18..21) it walks every candidate tile: two height layers x rows x columns (0x14038920B).
+- V: otherwise byte_1418724F5 = 1 and only the shortlist that sub_1403893E4 scores is tried.
+
+## State touched
+
+- Calls: [Ai_TryTargetTile](Ai_TryTargetTile.md)
+
+## Referenced by
+
+- Called by: [Ai_PlanActionTargets](Ai_PlanActionTargets.md)
+
+## Notes
+
+Name is ours.
+
+## Open questions
+
+None recorded.

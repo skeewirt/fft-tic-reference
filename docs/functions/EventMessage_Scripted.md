@@ -22,7 +22,6 @@ The dialogue-window task used by the first task table: it shows a scripted event
 - V: ends through EventTask_Terminate.
 - I: the two message tasks are the same feature built for the two task tables; this one is driven by event scripts.
 - V (2026-11-08): the speaker's look index is the same sum as sub_14032AB3C's on the save record of the speaker (marker 0x80: 2 * job - 52, 0x81 (tested by subtracting 0x80, then 1): 2 * job - 51, Mime two less), read against g_PortraitCodeD.
-- V (2026-11-09, choice): the same 0xFB / 0xFC choice codes as EventMessage_Task (cases in its byte switch): 0xFB records the first option row, 0xFC runs the up / down / confirm loop (actions 0x21, 0x22, 0x1A) and stores the picked index at dword 24 of `g_EventWorkPtr`, event variable 24; the first-table task state it tests is the word at block +0x98 of its block (3 = terminate).
 
 ## State touched
 
@@ -39,8 +38,8 @@ The dialogue-window task used by the first task table: it shows a scripted event
 
 About 11,000 bytes and 1,900 decompiled lines. The event-opcode interpreter that decides to open a message is still unresolved.
 
-- V (2026-10-29): one of the 15 JobTable bound-readers (an 8-bit compare against 0xAE); of the JobTable row it reads bytes 46 and 47 (shape / palette), through the table pointer. J7 had listed it as reading the skillset byte only; that was wrong.
-- V (2026-11-08): the speaker's portrait code comes from its own copy of the portrait code words (0x140681A90, read at 0x1402DB41E) with the index guard at 0x1402DB481 (compare with 0xD3); out of range the code is 0 (the register zeroed at entry). Job 91 forces index 130, job 92 index 131; for marker 0x82 the job row byte 47 goes into bits 10 and 11.
+- V (2026-10-29): one of the 15 JobTable bound-readers (an 8-bit compare against 0xAE); of the JobTable row it reads bytes 46 and 47 (shape / palette), through the table pointer. It does not read the skillset byte only.
+- V (2026-11-08): the speaker's portrait code comes from the portrait code words (0x140681A90, read at 0x1402DB41E) with the index guard at 0x1402DB481 (compare with 0xD3); out of range the code is 0 (the register zeroed at entry). Job 91 forces index 130, job 92 index 131; for marker 0x82 the job row byte 47 goes into bits 10 and 11.
 
 ## Open questions
 

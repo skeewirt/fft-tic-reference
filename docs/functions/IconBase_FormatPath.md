@@ -21,6 +21,10 @@ Builds the path of a numbered 'base' picture.
 
 - Calls: [Icon_FormatPath](Icon_FormatPath.md), [Str_Format](Str_Format.md)
 
+## Referenced by
+
+- Called by: [SortieConfirmWindow_Fill](SortieConfirmWindow_Fill.md), [WorldMapLocation_FillIconAndNames](WorldMapLocation_FillIconAndNames.md)
+
 ## Open questions
 
 None recorded.

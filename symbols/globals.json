@@ -81,6 +81,15 @@
       },
       "doc": "docs/globals/g_ActionItemIdByte.md"
     },
+    "g_AiChanceGatedShare": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x1873064"
+        }
+      },
+      "doc": "docs/globals/g_AiChanceGatedShare.md"
+    },
     "g_AiCommandTable": {
       "area": "battle",
       "builds": {
@@ -98,6 +107,15 @@
         }
       },
       "doc": "docs/globals/g_AiCurrentAction.md"
+    },
+    "g_AiHasMpRestorer": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x187235e"
+        }
+      },
+      "doc": "docs/globals/g_AiHasMpRestorer.md"
     },
     "g_AiLookAheadBuffer": {
       "area": "",
@@ -125,6 +143,60 @@
         }
       },
       "doc": "docs/globals/g_AiLookAheadSave8.md"
+    },
+    "g_AiRemovableStatuses": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x18724ec"
+        }
+      },
+      "doc": "docs/globals/g_AiRemovableStatuses.md"
+    },
+    "g_AiSelfWorth": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x18724f4"
+        }
+      },
+      "doc": "docs/globals/g_AiSelfWorth.md"
+    },
+    "g_AiSelfWorthFits": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x18724f6"
+        }
+      },
+      "doc": "docs/globals/g_AiSelfWorthFits.md"
+    },
+    "g_AiTargetMode": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x18716c6"
+        }
+      },
+      "doc": "docs/globals/g_AiTargetMode.md"
+    },
+    "g_AiTargetTile": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x18716b8"
+        }
+      },
+      "doc": "docs/globals/g_AiTargetTile.md"
+    },
+    "g_AiTargetUnit": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x18716c7"
+        }
+      },
+      "doc": "docs/globals/g_AiTargetUnit.md"
     },
     "g_AiUnitNumber": {
       "area": "",
@@ -324,6 +396,24 @@
       },
       "doc": "docs/globals/g_BattleMapWords.md"
     },
+    "g_BattleMenuBlock": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd40950"
+        }
+      },
+      "doc": "docs/globals/g_BattleMenuBlock.md"
+    },
+    "g_BattleMenuCursorMemory": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x8ba0d0"
+        }
+      },
+      "doc": "docs/globals/g_BattleMenuCursorMemory.md"
+    },
     "g_BattleModeFlag": {
       "area": "battle",
       "builds": {
@@ -360,6 +450,15 @@
       },
       "doc": "docs/globals/g_BattleMsgQueueCount.md"
     },
+    "g_BattleObjectiveTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda330"
+        }
+      },
+      "doc": "docs/globals/g_BattleObjectiveTable.md"
+    },
     "g_BattleRangeMarks": {
       "area": "",
       "builds": {
@@ -395,6 +494,24 @@
         }
       },
       "doc": "docs/globals/g_BattleTileTable.md"
+    },
+    "g_BattleTriggerChainStarts": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd40040"
+        }
+      },
+      "doc": "docs/globals/g_BattleTriggerChainStarts.md"
+    },
+    "g_BattleTriggerWords": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd3f550"
+        }
+      },
+      "doc": "docs/globals/g_BattleTriggerWords.md"
     },
     "g_BattleUnitTable": {
       "area": "battle",
@@ -450,6 +567,24 @@
       },
       "doc": "docs/globals/g_CMesIdTable.md"
     },
+    "g_CameraDeadZoneEnabled": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x2e80240"
+        }
+      },
+      "doc": "docs/globals/g_CameraDeadZoneEnabled.md"
+    },
+    "g_ChapterTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda510"
+        }
+      },
+      "doc": "docs/globals/g_ChapterTable.md"
+    },
     "g_CharShapeTableCache": {
       "area": "",
       "builds": {
@@ -504,6 +639,15 @@
       },
       "doc": "docs/globals/g_CheckpointTrackedDateCounters.md"
     },
+    "g_ChronicleReplayFlag": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x2e8a134"
+        }
+      },
+      "doc": "docs/globals/g_ChronicleReplayFlag.md"
+    },
     "g_ClockProvider": {
       "area": "",
       "builds": {
@@ -549,6 +693,15 @@
       },
       "doc": "docs/globals/g_ClutManager.md"
     },
+    "g_CollectionTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda4e8"
+        }
+      },
+      "doc": "docs/globals/g_CollectionTable.md"
+    },
     "g_CommandKind": {
       "area": "battle",
       "builds": {
@@ -566,6 +719,33 @@
         }
       },
       "doc": "docs/globals/g_ConfigData.md"
+    },
+    "g_ContinuousBattleFlag": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x2ff9f04"
+        }
+      },
+      "doc": "docs/globals/g_ContinuousBattleFlag.md"
+    },
+    "g_ContinuousBattleTimelineTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda4b8"
+        }
+      },
+      "doc": "docs/globals/g_ContinuousBattleTimelineTable.md"
+    },
+    "g_ContinuousSortieConfirmTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda4b0"
+        }
+      },
+      "doc": "docs/globals/g_ContinuousSortieConfirmTable.md"
     },
     "g_CurrentActionBlock": {
       "area": "battle",
@@ -603,6 +783,24 @@
       },
       "doc": "docs/globals/g_CurrentSpawnEntry.md"
     },
+    "g_CursorTileScreenX": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xc6b310"
+        }
+      },
+      "doc": "docs/globals/g_CursorTileScreenX.md"
+    },
+    "g_CursorTileScreenY": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xc6b2b8"
+        }
+      },
+      "doc": "docs/globals/g_CursorTileScreenY.md"
+    },
     "g_DefaultSamplerWord": {
       "area": "graphics",
       "builds": {
@@ -611,6 +809,33 @@
         }
       },
       "doc": "docs/globals/g_DefaultSamplerWord.md"
+    },
+    "g_DeploymentCells": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x37a01f0"
+        }
+      },
+      "doc": "docs/globals/g_DeploymentCells.md"
+    },
+    "g_DeploymentDimmedUnitCount": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x37a019c"
+        }
+      },
+      "doc": "docs/globals/g_DeploymentDimmedUnitCount.md"
+    },
+    "g_DeploymentDimmedUnitIds": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x37a02d0"
+        }
+      },
+      "doc": "docs/globals/g_DeploymentDimmedUnitIds.md"
     },
     "g_DialogueFaceSlot0": {
       "area": "graphics",
@@ -629,6 +854,24 @@
         }
       },
       "doc": "docs/globals/g_EffectCameraBlock.md"
+    },
+    "g_EffectChargeEntry": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd405aa"
+        }
+      },
+      "doc": "docs/globals/g_EffectChargeEntry.md"
+    },
+    "g_EffectDepthScale": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x7dc6e0"
+        }
+      },
+      "doc": "docs/globals/g_EffectDepthScale.md"
     },
     "g_EffectFileBase": {
       "area": "",
@@ -665,6 +908,51 @@
         }
       },
       "doc": "docs/globals/g_EffectNumberPseudo.md"
+    },
+    "g_EffectSequenceActiveHead": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x37a62a0"
+        }
+      },
+      "doc": "docs/globals/g_EffectSequenceActiveHead.md"
+    },
+    "g_EffectSequenceCurrent": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x186d768"
+        }
+      },
+      "doc": "docs/globals/g_EffectSequenceCurrent.md"
+    },
+    "g_EffectSequenceEntries": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x37a5c40"
+        }
+      },
+      "doc": "docs/globals/g_EffectSequenceEntries.md"
+    },
+    "g_EffectSequenceFreeHead": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x37a62a4"
+        }
+      },
+      "doc": "docs/globals/g_EffectSequenceFreeHead.md"
+    },
+    "g_EffectSequenceWalkIndex": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x37a62a8"
+        }
+      },
+      "doc": "docs/globals/g_EffectSequenceWalkIndex.md"
     },
     "g_EquipCandidates": {
       "area": "items",
@@ -756,6 +1044,15 @@
       },
       "doc": "docs/globals/g_ErrandNewFlags.md"
     },
+    "g_EventCharaDrawSlots": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x783038"
+        }
+      },
+      "doc": "docs/globals/g_EventCharaDrawSlots.md"
+    },
     "g_EventControl": {
       "area": "",
       "builds": {
@@ -773,6 +1070,15 @@
         }
       },
       "doc": "docs/globals/g_EventEffectWord.md"
+    },
+    "g_EventIdDatabase": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cd9df0"
+        }
+      },
+      "doc": "docs/globals/g_EventIdDatabase.md"
     },
     "g_EventKeepAutoLatch": {
       "area": "event-system",
@@ -972,6 +1278,15 @@
       },
       "doc": "docs/globals/g_GUIFontTable.md"
     },
+    "g_GameModeTypesTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda088"
+        }
+      },
+      "doc": "docs/globals/g_GameModeTypesTable.md"
+    },
     "g_GameUIManager": {
       "area": "ui-framework",
       "builds": {
@@ -1007,6 +1322,15 @@
         }
       },
       "doc": "docs/globals/g_GraphicsLevel.md"
+    },
+    "g_GraphicsScaleFactor": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x2e7faf8"
+        }
+      },
+      "doc": "docs/globals/g_GraphicsScaleFactor.md"
     },
     "g_GuideLessonReadBits": {
       "area": "",
@@ -1152,6 +1476,15 @@
       },
       "doc": "docs/globals/g_ItemShopMask.md"
     },
+    "g_JingleTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda5b0"
+        }
+      },
+      "doc": "docs/globals/g_JingleTable.md"
+    },
     "g_JobAbilityPairList": {
       "area": "",
       "builds": {
@@ -1187,6 +1520,15 @@
         }
       },
       "doc": "docs/globals/g_JobTable.md"
+    },
+    "g_LandTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda2f0"
+        }
+      },
+      "doc": "docs/globals/g_LandTable.md"
     },
     "g_LanguageInfo": {
       "area": "",
@@ -1242,6 +1584,15 @@
       },
       "doc": "docs/globals/g_ListSelectedRowIndex.md"
     },
+    "g_LoadedEventNumber": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x782a94"
+        }
+      },
+      "doc": "docs/globals/g_LoadedEventNumber.md"
+    },
     "g_LoadedMapId": {
       "area": "battle",
       "builds": {
@@ -1286,6 +1637,42 @@
         }
       },
       "doc": "docs/globals/g_LookQueueCount.md"
+    },
+    "g_LoreAffiliationTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda6b8"
+        }
+      },
+      "doc": "docs/globals/g_LoreAffiliationTable.md"
+    },
+    "g_LoreDictionaryTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda6c0"
+        }
+      },
+      "doc": "docs/globals/g_LoreDictionaryTable.md"
+    },
+    "g_LoreNameAliasTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda6c8"
+        }
+      },
+      "doc": "docs/globals/g_LoreNameAliasTable.md"
+    },
+    "g_MapEffectDepthScale": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x7dc6dc"
+        }
+      },
+      "doc": "docs/globals/g_MapEffectDepthScale.md"
     },
     "g_MenuList": {
       "area": "items",
@@ -1404,6 +1791,15 @@
       },
       "doc": "docs/globals/g_MovieControl.md"
     },
+    "g_MoviePlayerManager": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cd9c28"
+        }
+      },
+      "doc": "docs/globals/g_MoviePlayerManager.md"
+    },
     "g_MovieRequestId": {
       "area": "",
       "builds": {
@@ -1448,6 +1844,15 @@
         }
       },
       "doc": "docs/globals/g_PartyUnits.md"
+    },
+    "g_PlaceNameTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda318"
+        }
+      },
+      "doc": "docs/globals/g_PlaceNameTable.md"
     },
     "g_PoachCount": {
       "area": "items",
@@ -1566,6 +1971,33 @@
       },
       "doc": "docs/globals/g_PreviewUnitTable.md"
     },
+    "g_ProfitClientNameTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda478"
+        }
+      },
+      "doc": "docs/globals/g_ProfitClientNameTable.md"
+    },
+    "g_ProjectionFarTerm": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x7dc4f8"
+        }
+      },
+      "doc": "docs/globals/g_ProjectionFarTerm.md"
+    },
+    "g_ProjectionHalfTerm": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x7dc6c8"
+        }
+      },
+      "doc": "docs/globals/g_ProjectionHalfTerm.md"
+    },
     "g_ReactionGateTable": {
       "area": "battle",
       "builds": {
@@ -1583,6 +2015,15 @@
         }
       },
       "doc": "docs/globals/g_RefinedEffectTexturesOn.md"
+    },
+    "g_RefinedVfxPageFlags": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xc6ada0"
+        }
+      },
+      "doc": "docs/globals/g_RefinedVfxPageFlags.md"
     },
     "g_RenderDevice": {
       "area": "graphics",
@@ -1710,6 +2151,15 @@
       },
       "doc": "docs/globals/g_SaveYoxPage.md"
     },
+    "g_ScenarioIdTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda5c8"
+        }
+      },
+      "doc": "docs/globals/g_ScenarioIdTable.md"
+    },
     "g_SceneGravity": {
       "area": "",
       "builds": {
@@ -1764,6 +2214,24 @@
       },
       "doc": "docs/globals/g_SceneUnitSlots.md"
     },
+    "g_ScionFilesTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda5c0"
+        }
+      },
+      "doc": "docs/globals/g_ScionFilesTable.md"
+    },
+    "g_ScionLabelsTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda5b8"
+        }
+      },
+      "doc": "docs/globals/g_ScionLabelsTable.md"
+    },
     "g_ScreenFade": {
       "area": "event-system",
       "builds": {
@@ -1808,6 +2276,15 @@
         }
       },
       "doc": "docs/globals/g_SellScreenActive.md"
+    },
+    "g_SettlementConditionWords": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd4fc70"
+        }
+      },
+      "doc": "docs/globals/g_SettlementConditionWords.md"
     },
     "g_ShopModeGate": {
       "area": "items",
@@ -1862,6 +2339,60 @@
         }
       },
       "doc": "docs/globals/g_SnapshotLookPool.md"
+    },
+    "g_SortieConfirmTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda3f0"
+        }
+      },
+      "doc": "docs/globals/g_SortieConfirmTable.md"
+    },
+    "g_SoundEnhancedResourceTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda580"
+        }
+      },
+      "doc": "docs/globals/g_SoundEnhancedResourceTable.md"
+    },
+    "g_SoundEnhancedTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda578"
+        }
+      },
+      "doc": "docs/globals/g_SoundEnhancedTable.md"
+    },
+    "g_SoundManager": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cd9dd8"
+        }
+      },
+      "doc": "docs/globals/g_SoundManager.md"
+    },
+    "g_SpeakerTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda498"
+        }
+      },
+      "doc": "docs/globals/g_SpeakerTable.md"
+    },
+    "g_SpellMessageTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda3b0"
+        }
+      },
+      "doc": "docs/globals/g_SpellMessageTable.md"
     },
     "g_SpriteFrameTableOther": {
       "area": "",
@@ -1953,6 +2484,33 @@
       },
       "doc": "docs/globals/g_StatusIconWord.md"
     },
+    "g_SystemBonusItemContentsTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda428"
+        }
+      },
+      "doc": "docs/globals/g_SystemBonusItemContentsTable.md"
+    },
+    "g_SystemBonusItemTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda420"
+        }
+      },
+      "doc": "docs/globals/g_SystemBonusItemTable.md"
+    },
+    "g_SystemBonusSpecialItemTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda400"
+        }
+      },
+      "doc": "docs/globals/g_SystemBonusSpecialItemTable.md"
+    },
     "g_TextCommandSlot": {
       "area": "battle",
       "builds": {
@@ -1980,6 +2538,33 @@
       },
       "doc": "docs/globals/g_TextureTable.md"
     },
+    "g_ThirdDepthScale": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x7dc6e4"
+        }
+      },
+      "doc": "docs/globals/g_ThirdDepthScale.md"
+    },
+    "g_TileMarkObject": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda080"
+        }
+      },
+      "doc": "docs/globals/g_TileMarkObject.md"
+    },
+    "g_TimelineRefreshMask": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd4058c"
+        }
+      },
+      "doc": "docs/globals/g_TimelineRefreshMask.md"
+    },
     "g_TrackedDateCounters": {
       "area": "",
       "builds": {
@@ -1998,6 +2583,15 @@
       },
       "doc": "docs/globals/g_TurnList.md"
     },
+    "g_TurnPanelRefreshMask": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd40590"
+        }
+      },
+      "doc": "docs/globals/g_TurnPanelRefreshMask.md"
+    },
     "g_UIChosenItemId": {
       "area": "ui-framework",
       "builds": {
@@ -2006,6 +2600,15 @@
         }
       },
       "doc": "docs/globals/g_UIChosenItemId.md"
+    },
+    "g_UIChronicleCharaListTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda6d8"
+        }
+      },
+      "doc": "docs/globals/g_UIChronicleCharaListTable.md"
     },
     "g_UIDataModule": {
       "area": "",
@@ -2016,6 +2619,24 @@
       },
       "doc": "docs/globals/g_UIDataModule.md"
     },
+    "g_UIElementAttributeTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda3e0"
+        }
+      },
+      "doc": "docs/globals/g_UIElementAttributeTable.md"
+    },
+    "g_UIMenuSortListTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda2b0"
+        }
+      },
+      "doc": "docs/globals/g_UIMenuSortListTable.md"
+    },
     "g_UINameTable": {
       "area": "",
       "builds": {
@@ -2024,6 +2645,15 @@
         }
       },
       "doc": "docs/globals/g_UINameTable.md"
+    },
+    "g_UISituationSubtitlesTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda450"
+        }
+      },
+      "doc": "docs/globals/g_UISituationSubtitlesTable.md"
     },
     "g_UIStateFade": {
       "area": "",
@@ -2034,6 +2664,51 @@
       },
       "doc": "docs/globals/g_UIStateFade.md"
     },
+    "g_UISubTabTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda8e0"
+        }
+      },
+      "doc": "docs/globals/g_UISubTabTable.md"
+    },
+    "g_UISubtitlesTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda520"
+        }
+      },
+      "doc": "docs/globals/g_UISubtitlesTable.md"
+    },
+    "g_UISubtitlesTimelineTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda480"
+        }
+      },
+      "doc": "docs/globals/g_UISubtitlesTimelineTable.md"
+    },
+    "g_UnitBarProfitResultMessageTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda3b8"
+        }
+      },
+      "doc": "docs/globals/g_UnitBarProfitResultMessageTable.md"
+    },
+    "g_UnitCommunMessageTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda3a8"
+        }
+      },
+      "doc": "docs/globals/g_UnitCommunMessageTable.md"
+    },
     "g_UnitEquipOverride": {
       "area": "unit-data",
       "builds": {
@@ -2042,6 +2717,15 @@
         }
       },
       "doc": "docs/globals/g_UnitEquipOverride.md"
+    },
+    "g_UnitHelpMessageTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda3c0"
+        }
+      },
+      "doc": "docs/globals/g_UnitHelpMessageTable.md"
     },
     "g_UnitImageAspectOn": {
       "area": "",
@@ -2079,6 +2763,15 @@
       },
       "doc": "docs/globals/g_UnitLookPoolIndex.md"
     },
+    "g_UnitPartMessageTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda320"
+        }
+      },
+      "doc": "docs/globals/g_UnitPartMessageTable.md"
+    },
     "g_UnitSaveData": {
       "area": "unit-data",
       "builds": {
@@ -2097,6 +2790,24 @@
       },
       "doc": "docs/globals/g_UnitSceneSlotIndex.md"
     },
+    "g_UnitVoiceTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda5a8"
+        }
+      },
+      "doc": "docs/globals/g_UnitVoiceTable.md"
+    },
+    "g_UnitWarnMessageTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda308"
+        }
+      },
+      "doc": "docs/globals/g_UnitWarnMessageTable.md"
+    },
     "g_UserSituation": {
       "area": "",
       "builds": {
@@ -2106,6 +2817,33 @@
       },
       "doc": "docs/globals/g_UserSituation.md"
     },
+    "g_VfxDrawMarkGate": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x2e80200"
+        }
+      },
+      "doc": "docs/globals/g_VfxDrawMarkGate.md"
+    },
+    "g_VoicePatternSituationTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda398"
+        }
+      },
+      "doc": "docs/globals/g_VoicePatternSituationTable.md"
+    },
+    "g_VoicePatternTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda310"
+        }
+      },
+      "doc": "docs/globals/g_VoicePatternTable.md"
+    },
     "g_WeaponMotionByKind": {
       "area": "",
       "builds": {
@@ -2114,6 +2852,42 @@
         }
       },
       "doc": "docs/globals/g_WeaponMotionByKind.md"
+    },
+    "g_WorldRoadAnimFlags": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd4b890"
+        }
+      },
+      "doc": "docs/globals/g_WorldRoadAnimFlags.md"
+    },
+    "g_WorldSituationBalloonTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda4f0"
+        }
+      },
+      "doc": "docs/globals/g_WorldSituationBalloonTable.md"
+    },
+    "g_WorldWalkFigure": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd493e0"
+        }
+      },
+      "doc": "docs/globals/g_WorldWalkFigure.md"
+    },
+    "g_WorldWalkState": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd8dbb0"
+        }
+      },
+      "doc": "docs/globals/g_WorldWalkState.md"
     },
     "g_ZeroPair": {
       "area": "",
@@ -2142,6 +2916,15 @@
       },
       "doc": "docs/globals/g_ZodiacClassPercent.md"
     },
+    "g_ZodiacStoneOwnerTimelineTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda470"
+        }
+      },
+      "doc": "docs/globals/g_ZodiacStoneOwnerTimelineTable.md"
+    },
     "qword_141801100": {
       "area": "unit-data",
       "builds": {
@@ -2160,6 +2943,15 @@
       },
       "doc": "docs/globals/tbl_AiStatusValue.md"
     },
+    "tbl_ChargeEffectKinds": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x682b98"
+        }
+      },
+      "doc": "docs/globals/tbl_ChargeEffectKinds.md"
+    },
     "tbl_GlossaryTabCategory": {
       "area": "",
       "builds": {
@@ -2177,6 +2969,15 @@
         }
       },
       "doc": "docs/globals/tbl_ObtainedBookIds.md"
+    },
+    "tbl_ProjectileEffectKinds": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x673678"
+        }
+      },
+      "doc": "docs/globals/tbl_ProjectileEffectKinds.md"
     },
     "tbl_SceneSlotPermutations": {
       "area": "",

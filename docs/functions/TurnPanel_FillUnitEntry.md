@@ -17,6 +17,7 @@ Fills one entry (448 bytes at panel + 448 x index) of a battle turn panel: the u
 - V (status part): the entry keeps a copy of the set (+38712) and of the 16 countdown bytes (+38717); its status byte list at +0x95C8 (count +0x95C4) is cleared, then the set is listed with StatusList_BuildFromSet and every status whose Status_ListCategory is 1 or 2, except 23, is kept as one byte.
 - V: the list is then compared with the one drawn last (+0x24C0 further on, count +0xBA84): a different count or byte marks the entry for redraw.
 - I: sub_14010C624 draws the bytes as icons (Icon row 0x16 with the byte), no names.
+- V: its 19th argument (from the GameModeTypes row of the battle state, column +0x04) is stored in the entry at +0x974D; when it is 0 and the drawn copy (+0xBC0D) was 1, the entry status-icon cycle counter (+0xDF10 + 4 n, advanced in TurnPanel_CycleStatusIcons) is reset; nothing else reads it.
 
 ## State touched
 
@@ -28,7 +29,7 @@ Fills one entry (448 bytes at panel + 448 x index) of a battle turn panel: the u
 
 ## Notes
 
-Name is ours. Read for its status list only (the other fields are copied from the arguments). The status set is the stack argument at rsp+0x128 (a point after the list loop and before the compare is 0x14010C533).
+Name is ours. Read for its status list only (the other fields are copied from the arguments). The status set is the stack argument at rsp+0x128.
 
 ## Open questions
 

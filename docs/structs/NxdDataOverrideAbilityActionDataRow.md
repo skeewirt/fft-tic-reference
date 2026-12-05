@@ -14,7 +14,7 @@ One row of the nxd.override_ability_action_data table (data table). The key is n
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
 | <a id="flags12"></a>`0x4` | flags12 | `int16[] {int32 offset; uint32 count}` | V | Read in the code: A list whose first two values replace action record bytes +3 and +4. Observed in the stock rows: 1 distinct values. |
 | <a id="flags34"></a>`0xC` | flags34 | `int16[] {int32 offset; uint32 count}` | V | Read in the code: A list whose first two values replace action record bytes +5 and +6. Observed in the stock rows: 3 distinct values. |
 | <a id="range"></a>`0x14` | range | `int16` | V | Read in the code: When 0 or more it replaces this byte of the ability's action record: range. Observed in the stock rows: -1 in every row. |
@@ -38,4 +38,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 1 of 13 columns not decoded.
+None recorded.

@@ -53,9 +53,10 @@ commands resolves the item id and the ability that represents it.
 ## Referenced by
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md)
-- Called by: [Ai_BuildUnitProfile](Ai_BuildUnitProfile.md), [Ai_SurveyTargets](Ai_SurveyTargets.md), [sub_14038BC00](sub_14038BC00.md), [sub_14038C8F8](sub_14038C8F8.md), [sub_14038D1EC](sub_14038D1EC.md), [sub_14038D65C](sub_14038D65C.md)
-- Observed behaviours: [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md), [BattleItemsAreUsedThroughItemAbilities](../behaviors/BattleItemsAreUsedThroughItemAbilities.md), [ItemCommandRelation](../behaviors/ItemCommandRelation.md), [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md)
+- Called by: [Ai_BuildUnitProfile](Ai_BuildUnitProfile.md), [Ai_CanRemoveStatus](Ai_CanRemoveStatus.md), [Ai_SurveyTargets](Ai_SurveyTargets.md), [sub_14038BC00](sub_14038BC00.md), [sub_14038C8F8](sub_14038C8F8.md), [sub_14038D65C](sub_14038D65C.md)
+- Observed behaviours: [AiActionHintBitsAreAiOnly](../behaviors/AiActionHintBitsAreAiOnly.md), [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md), [BattleItemsAreUsedThroughItemAbilities](../behaviors/BattleItemsAreUsedThroughItemAbilities.md), [ItemCommandRelation](../behaviors/ItemCommandRelation.md), [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md)
 - Reads tables: [AbilityAux](../tables/AbilityAux.md), [AbilityKind3_JumpReach](../tables/AbilityKind3_JumpReach.md), [AbilityKind4_Charge](../tables/AbilityKind4_Charge.md), [InflictRecords](../tables/InflictRecords.md)
+- Resolves registries: [AbilityAuxFlags4Bits](../registries/AbilityAuxFlags4Bits.md)
 
 ## Notes
 

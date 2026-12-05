@@ -3,7 +3,7 @@
 - **Address:** `0x1401E39BC`
 - **Area:** [Unit data](../areas/unit-data.md)
 - **Prototype:** `int CharaColorSkin_Resolve(int value)`
-- **Callers:** PreviewUnit_BuildRecord, PreviewUnit_BuildSpriteRecord, Unit_GetSpriteSetId, sub_1400FD0E4, sub_1401009E8, sub_140125F38, sub_1401E3A10, sub_1402AC520
+- **Callers:** PreviewUnit_BuildRecord, PreviewUnit_BuildSpriteRecord, Unit_GetSpriteSetId, sub_1400FD0E4, sub_1401009E8, sub_140125F38, sub_1401E3A10, FacilityTop_BindNodes
 - **Callees:** UITable_GetRowByKeys, UserSituation_IsMet
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -19,6 +19,10 @@ Resolves a CharCLUT chara_color_skin value to the skin to use.
 ## State touched
 
 - Calls: [UITable_GetRowByKeys](UITable_GetRowByKeys.md), [UserSituation_IsMet](UserSituation_IsMet.md)
+
+## Referenced by
+
+- Called by: [FacilityTop_BindNodes](FacilityTop_BindNodes.md), [StatusScreen_BuildSkinList](StatusScreen_BuildSkinList.md), [SystemBonus_Refresh](SystemBonus_Refresh.md)
 
 ## Notes
 

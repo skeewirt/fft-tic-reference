@@ -29,7 +29,7 @@ Spawns the particles of one effect emitter at time t: count, position, velocity,
 
 ## Referenced by
 
-- Called by: [EffectScript_OpUpdateParticles](EffectScript_OpUpdateParticles.md), [EffectScript_RunEmitterTracks](EffectScript_RunEmitterTracks.md)
+- Called by: [EffectCb_EventPointEmitters](EffectCb_EventPointEmitters.md), [EffectCb_EventPointEmitters3](EffectCb_EventPointEmitters3.md), [EffectCb_ParticleEmitterSpawner](EffectCb_ParticleEmitterSpawner.md), [EffectCb_RibbonBurst4x16](EffectCb_RibbonBurst4x16.md), [EffectCb_RibbonBurst8x8](EffectCb_RibbonBurst8x8.md), [EffectCb_RibbonBurstWithHeads](EffectCb_RibbonBurstWithHeads.md), [EffectScript_OpSpawnEmitter](EffectScript_OpSpawnEmitter.md), [EffectScript_OpUpdateParticles](EffectScript_OpUpdateParticles.md), [EffectScript_RunEmitterTracks](EffectScript_RunEmitterTracks.md)
 
 ## Notes
 

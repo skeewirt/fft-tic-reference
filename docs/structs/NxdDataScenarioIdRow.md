@@ -14,9 +14,9 @@ One row of the nxd.scenario_id table (data table). The key is not stored in the 
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
 | <a id="event_ids"></a>`0x4` | event_ids | `int32[] {int32 offset; uint32 count}` | M | Measured over every stock row: Every value is a key of nxd.EventId. Observed in the stock rows: 350 distinct values. |
-| <a id="unknown0c"></a>`0xC` | unknown0c | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 2164, 349 distinct values. |
+| <a id="scion_files"></a>`0xC` | scion_files | `int32` | V | Read in the code: ScionFiles key: the dialogue text file loaded for the events of this scenario step. Observed in the stock rows: 0 to 2164, 349 distinct values. |
 
 ## Referenced by
 
@@ -28,4 +28,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 2 of 3 columns not decoded.
+None recorded.

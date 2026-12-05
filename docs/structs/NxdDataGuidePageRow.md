@@ -14,11 +14,11 @@ One row of the nxd.guide_page table (English text table; the other languages sha
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: empty in every row. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
 | <a id="icons"></a>`0x8` | icons | `int32[] {int32 offset; uint32 count}` | M | Measured over every stock row: Every value is a key of nxd.Icon. Observed in the stock rows: 93 distinct values. |
-| <a id="unknown10"></a>`0x10` | unknown10 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: 408 distinct values, 2 empty. |
-| <a id="unknown14"></a>`0x14` | unknown14 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: 232 distinct values, 2 empty. |
+| <a id="text"></a>`0x10` | text | `string (int32 offset)` | V | Read in the code: The body text of the guide page, shown in the guide window's scrolling text block. Observed in the stock rows: 408 distinct values, 2 empty. |
+| <a id="title"></a>`0x14` | title | `string (int32 offset)` | V | Read in the code: The page heading shown above the guide page; page 0's heading is also the guide's name in the guide list. Observed in the stock rows: 232 distinct values, 2 empty. |
 
 ## Referenced by
 
@@ -30,4 +30,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 4 of 5 columns not decoded.
+None recorded.

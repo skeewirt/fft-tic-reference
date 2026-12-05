@@ -23,6 +23,10 @@ Binds the location panel's nodes (worldmap_base_info.uib) once: the list, the ta
 
 - Calls: [UIListGadget_Bind](UIListGadget_Bind.md), [GUINode_FindDescendant](GUINode_FindDescendant.md), [GUINode_FindPartByName](GUINode_FindPartByName.md), [UITable_GetRowByKey](UITable_GetRowByKey.md), [Icon_FormatPath](Icon_FormatPath.md), [Str_Format](Str_Format.md)
 
+## Referenced by
+
+- Observed behaviours: [UIItemCategoryNamesTheTownPanelIconAndTheDetailHeader](../behaviors/UIItemCategoryNamesTheTownPanelIconAndTheDetailHeader.md)
+
 ## Notes
 
 The array it fills is what WorldMapLocationPanel_Fill plays 'On' / 'Off' on.

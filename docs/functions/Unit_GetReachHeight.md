@@ -18,6 +18,7 @@ The height (in half-steps) the weapon reach rules measure from: the unit's own t
 - V: when unit +0x1B4 has bit 7, h += 2 and the flags below are read from the unit record at slot (+0x1B4 & 0x1F) instead.
 - V: when flags byte +0x9E has bit 0x08, or +0x63 has bit 0x40 (status 17, Float), h += 2 and the unit counts as raised.
 - V: when depth is not 0: raised or +0x9E bit 7 -> h += depth; else +0x9E bit 6 -> h += depth - 2; else nothing.
+- V: the three 2s (the mount bonus, the float bonus and the step taken off the depth) are one register: mov r10b, 2 at 0x14027EDB8, used by add cl, r10b at 0x14027EE0C and 0x14027EE21 and sub dl, r10b at 0x14027EE38; the function has no unwind entry (a leaf).
 - I: +0x1B4 bit 7 = riding (the low bits name the mount) and +0x9E holds movement-ability flags (bit 3 a float-like ability, bits 7 / 6 water movement); the readers here do not name them.
 
 ## State touched

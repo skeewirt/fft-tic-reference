@@ -15,6 +15,7 @@ Returns the per-variation integer of a texture row minus one (0 when the entry i
 ## Behavior
 
 - V: reads the row (map id, slot, type) and the integer array at the variation or kind index; only when the texture-source field is 0.
+- V: the value it returns is the frame count of the slot's name minus one (a frame_counts element - 1); it is stored per slot and type at the texture set +50748 / +50752 + 8 x slot, and no reader of those pairs was found.
 
 ## State touched
 

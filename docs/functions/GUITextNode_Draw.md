@@ -25,6 +25,8 @@ Draws one text node: builds the shader palette from the node's UIFontSet row and
 - V (test cases, layout px from the node top, font Jura SemiBold, H 20 for both boxes): TextLv size 20: line.y = 20 - 20 = 0, baseline = 0 + 0.875 * 20 = 17.5. TextLvNum size 23: line.y = 20 - 23 = -3 (live), baseline = -3 + 0.875 * 23 = 17.125. The studio's baseline-middle shortcut (centre at origin.y + size / 2, baseline 24/64 * size below it) is origin.y + 0.875 * size = 17.5 / 20.125, so it agrees for the prefix (offset 0 because size = H) and puts the digit 3.0 layout px too low, i.e. 2.0 screen px at scale 2/3.
 - V (EARLY-OUT GATES, disassembly of the entry, 2026-10-31): the function returns without drawing unless, in order, byte node+0xCC is non-zero, byte node+0x91 is zero, the string size qword at node+0xE8 is non-zero and sub_1403DBA94(font table, font set) returns true; r15 = node for the whole body (so r15 still names the node at SDFFontRenderer_EmitGlyph entry), r14 = ctx and rbx = st. Draw is therefore called for nodes it skips; 'Draw was called' is not evidence of drawing.
 - I: the node-local origin of (x, y) is the node's top-left corner (the node matrix at node+160 carries position and pivot; not decoded). Draw's right-edge fade (line 433-442: alpha falls off when a glyph's x passes W - size/2, for lines whose flag byte is set) was read but not exercised, so it is ? for these nodes.
+- V (2026-12-03): the palette block is a copy of the in-memory font row whose four colours are rebuilt through UIColor_CombineSlot(draw colour, node colour, row colour, mode); node (colour, mode) pairs: fill (+280, +264), outline (+284, +268), glow (+288, +272), shadow (+292, +276). Mode 0 = draw colour x node colour (the row colour is ignored), 1 = the row colour, 2 = draw x node x row, any other = white.
+- V (2026-12-03): when a glyph's byte +32 changes (I: the byte is set by text tag 0xE00E; the tag number is not in this body), the block's threshold, outline width, glow strength and shadow edge are zeroed (lines 385..394); bold byte +28 gives threshold = (bold ? row +60 : 1.0) * row +4; italic byte +29 goes to the renderer's +9530.
 
 ## State touched
 
@@ -35,7 +37,8 @@ Draws one text node: builds the shader palette from the node's UIFontSet row and
 
 - Appears in flows: [BattleMessageBanner](../flows/BattleMessageBanner.md)
 - Called by: [GUINode_DrawChildren](GUINode_DrawChildren.md)
-- Observed behaviours: [TextNodeDrawGate](../behaviors/TextNodeDrawGate.md)
+- Observed behaviours: [SdfPaletteSlotMeaning](../behaviors/SdfPaletteSlotMeaning.md), [TextNodeDrawGate](../behaviors/TextNodeDrawGate.md), [UIFontTypeColumnsInUse](../behaviors/UIFontTypeColumnsInUse.md)
+- Resolves registries: [TextColourModes](../registries/TextColourModes.md)
 
 ## Notes
 
@@ -43,4 +46,4 @@ Placement formula (node-local layout px, one line): baseline_y = voff + Unknown8
 
 ## Open questions
 
-Where the node matrix (node+160) gets its translation (position minus pivot, scale +80/+84) is not traced. Overflow mode 3 and the line flag byte (line+20) are not traced.
+Where the node matrix (node+160) gets its translation (position minus pivot, scale +80/+84) is not traced; the node size adjustment noted under GUINode_BuildFromFile does not apply to these two nodes (live H 20 = file). Overflow mode 3 and the line flag byte (line+20) are not traced.

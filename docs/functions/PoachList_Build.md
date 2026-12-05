@@ -22,7 +22,7 @@ Builds the poacher shop's list: one 48-byte entry for each poach id (1..96) with
 
 ## Referenced by
 
-- Observed behaviours: [PoachListSortOrders](../behaviors/PoachListSortOrders.md)
+- Observed behaviours: [PoachIdsPastNinetySixAreDropped](../behaviors/PoachIdsPastNinetySixAreDropped.md), [PoachListSortOrders](../behaviors/PoachListSortOrders.md), [PoachersDenNewFlags](../behaviors/PoachersDenNewFlags.md)
 
 ## Notes
 

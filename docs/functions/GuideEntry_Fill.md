@@ -22,6 +22,10 @@ Fills a guide entry (label and one or two buttons) of a window from a UIButtonGu
 
 - Calls: [UITable_GetRowByKeys](UITable_GetRowByKeys.md), [UIName_Key](UIName_Key.md), [GUINode_FindPartByName](GUINode_FindPartByName.md), [UIName_ReleaseKey](UIName_ReleaseKey.md), [sub_1400F69BC](sub_1400F69BC.md), [UIName_Assign](UIName_Assign.md)
 
+## Referenced by
+
+- Called by: [ConfirmWindow_SetupGuide](ConfirmWindow_SetupGuide.md)
+
 ## Notes
 
 Name is ours.

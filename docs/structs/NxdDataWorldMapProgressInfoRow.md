@@ -14,8 +14,8 @@ One row of the nxd.world_map_progress_info table (English text table; the other 
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: empty in every row. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
 | <a id="town"></a>`0x8` | town | `int32` | M | Measured over every stock row: Every value is a key of nxd.Town-en. Observed in the stock rows: 0 to 47, 22 distinct values. |
 | <a id="town_2"></a>`0xC` | town_2 | `int32` | M | Measured over every stock row: Every value is a key of nxd.Town-en. Observed in the stock rows: 7 to 47, 23 distinct values. |
 | <a id="routes"></a>`0x10` | routes | `int32[] {int32 offset; uint32 count}` | V | Read in the code: List of Route (table 97) keys that the world map draws greyed out at this story progress ('R_<name>_Color_Grayout' instead of '..._Color_Default') while the row's user_situation (+0x1C) is met or 0; the end points of those routes (other than the row's town_2 and location 47) are also marked in the location records. Observed in the stock rows: 25 distinct values. |
@@ -36,4 +36,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 2 of 11 columns not decoded.
+None recorded.

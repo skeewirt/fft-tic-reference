@@ -17,6 +17,7 @@ Counts the generic jobs whose every ability is learned and returns half of that 
 - V: walks the job ids 74..93 except 74, 75 and 93; for each, the 24-entry ability list of its JobTable row's skillset (Skillset_BuildAbilityList, mask 15) and the learned bits at learnedBits + 3 x Job_IdToIndex(job).
 - V: a job counts when no listed ability has its learned bit clear; the result is count / 2, at most 7.
 - V: the JobTable row guard (id >= 0xAE -> no row) never fires: the loop stays below 0x5E.
+- V: its only caller, UnitWork_StoreToSaveSlot, uses the result + 1 as the level of job 161 (index 21) and that level's JP as the job's total; job 161 is a blank row of nxd.Job-en that the job lists hide and no stock unit has, so in this build the count changes nothing on screen and the cap of 7 (8 levels minus 1) is never met in play.
 
 ## State touched
 
@@ -30,7 +31,7 @@ Counts the generic jobs whose every ability is learned and returns half of that 
 
 ## Notes
 
-The job id bound stays 0xAE, so only the jobs the game ships are counted here.
+Stock ids only, its bound is 0xAE.
 
 ## Open questions
 

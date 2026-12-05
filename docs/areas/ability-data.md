@@ -43,7 +43,7 @@ Functions: 6, Structures: 12, Registries: 2, Flows: 1, Observed behaviours: 7, T
 
 | Name | Summary |
 |---|---|
-| [AbilityLifecycle](../flows/AbilityLifecycle.md) | The order in which the game reads an ability, from the skillset row that offers it to the presentation and the save: where it comes from for a unit, the menus and lists, choosing and targeting, the action request and ... |
+| [AbilityLifecycle](../flows/AbilityLifecycle.md) | The order in which the game reads an ability, from the skillset row that offers it to the presentation and the save: where it comes from for a unit, the menus and lists, choosing and targeting, the action request and... |
 
 ## Observed behaviours (7)
 

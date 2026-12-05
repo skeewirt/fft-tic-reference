@@ -23,10 +23,17 @@ The battle scene initialiser started by event opcode 0x78 mode 7: it builds the 
 - V: the function has one caller, the opcode 0x78 mode dispatcher, and ends with SceneTask_Terminate.
 - I: this is the battle init rather than a generic scene, because the node names are the battle select button and the unit info panel and the caller is the battle mode.
 - ?: what sub_1402C8440 and sub_1402C83C0 build after the units are placed; neither was decoded.
+- V (2026-12-05): it is the mode-7 task of event opcode 0x78 (EventMode_Dispatch runs it unless the event is replayed from the event viewer); in the stock enhanced scripts mode 7 appears only in battle-end events, together with modes 2 to 6 (76 uses).
+- V (seen live 2026-12-05, a won random battle at Siedge Weald): the battle-end event reached mode 7, but sub_1402C60E4 returned 0 and the task ended at its first test, before it read tbl_BattleSceneWindowTemplatesLang0 / Default (no trace hit on either load).
+- V: when it goes on, it points g_BattleMenuBlock (the legacy menu engine's window records) at one of the two template tables, by text language, and drives Enhanced GUI nodes (GUINode_FindState, GUINode_PlayState, UIAgentCursor_Show).
 
 ## State touched
 
 - Calls: [sub_1402C60E4](sub_1402C60E4.md), [SceneTask_Terminate](SceneTask_Terminate.md), [Resource_GetSlotObject](Resource_GetSlotObject.md), [sub_1402C4D1C](sub_1402C4D1C.md), [UIName_Key](UIName_Key.md), [GUINode_FindDescendant](GUINode_FindDescendant.md), [UIName_ReleaseKey](UIName_ReleaseKey.md), [GUINode_StopState](GUINode_StopState.md), [GUINode_PlayStateAtFrame](GUINode_PlayStateAtFrame.md), [sub_1400F4BCC](sub_1400F4BCC.md), [SceneTask_WaitFrame](SceneTask_WaitFrame.md), [GUINode_FindState](GUINode_FindState.md), [GUINode_PlayState](GUINode_PlayState.md), [sub_140226208](sub_140226208.md), [GUINode_FindPartByName](GUINode_FindPartByName.md), [sub_1400FC6D8](sub_1400FC6D8.md), [Input_TestAction](Input_TestAction.md), [sub_1400F5B0C](sub_1400F5B0C.md), [UIAgentCursor_Show](UIAgentCursor_Show.md)
+
+## Referenced by
+
+- Called by: [EventMode_Dispatch](EventMode_Dispatch.md)
 
 ## Notes
 

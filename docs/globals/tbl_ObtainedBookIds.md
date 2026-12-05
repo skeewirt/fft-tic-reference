@@ -12,6 +12,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Referenced by
 
+- Observed behaviours: [ObtainedPanelEntryResolution](../behaviors/ObtainedPanelEntryResolution.md)
 - Read by: [ItemObtainedPanel_Fill](../functions/ItemObtainedPanel_Fill.md)
 
 ## Open questions

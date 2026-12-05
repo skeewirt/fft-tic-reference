@@ -22,7 +22,7 @@ Finds a preview-unit record by a one-byte key and reports how it was found throu
 
 ## Referenced by
 
-- Called by: [BattleUnitEditor_Run](BattleUnitEditor_Run.md), [EventCmd_PlaceUnit](EventCmd_PlaceUnit.md), [EventRef_ResolveSlot](EventRef_ResolveSlot.md), [EventRef_ResolveSlotForMessage](EventRef_ResolveSlotForMessage.md), [EventUnitBlock_RunTask](EventUnitBlock_RunTask.md), [EventUnitStatus_RunMembers](EventUnitStatus_RunMembers.md), [sub_1402C60E4](sub_1402C60E4.md)
+- Called by: [BattleEventCond_Eval](BattleEventCond_Eval.md), [BattleEventCond_FindUnit](BattleEventCond_FindUnit.md), [BattleUnitEditor_Run](BattleUnitEditor_Run.md), [CharaRender_LoadMapLights](CharaRender_LoadMapLights.md), [EventCmd_PlaceUnit](EventCmd_PlaceUnit.md), [EventRef_ResolveSlot](EventRef_ResolveSlot.md), [EventRef_ResolveSlotForMessage](EventRef_ResolveSlotForMessage.md), [EventUnitBlock_RunTask](EventUnitBlock_RunTask.md), [EventUnitStatus_RunMembers](EventUnitStatus_RunMembers.md), [sub_1402C60E4](sub_1402C60E4.md)
 - Called by event opcodes: [0x45](../opcodes/README.md)
 
 ## Notes

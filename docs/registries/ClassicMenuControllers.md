@@ -65,7 +65,7 @@ The per-screen controllers of the classic menu system: one contiguous array of i
 | <a id="menuctl_entry50"></a>50 | `MenuCtl_Entry50` | `table index 50` | ? | A short step that closes itself once its window is done. |
 | <a id="menuctl_entry51"></a>51 | `MenuCtl_Entry51` | `table index 51` | I | A paged text screen under a window with a pending close. |
 | <a id="menuctl_entry52"></a>52 | `MenuCtl_Entry52` | `table index 52` | I | A yes or no step that applies a held number. |
-| <a id="menuctl_entry53"></a>53 | `MenuCtl_Entry53` | `table index 53` | ? | Walks a chain of pages forward or back. |
+| <a id="menuctl_entry53"></a>53 | `MenuCtl_Entry53` | `table index 53` | V | The world-map road open / close animation (event variable 556 + road). |
 | <a id="menuctl_entry54"></a>54 | `MenuCtl_Entry54` | `table index 54` | ? | A one-shot window controller. |
 | <a id="errand_profitendstep"></a>55 | `Errand_ProfitEndStep` | `table index 55` | V | The errand end sequence with the profit notification. |
 | <a id="statusglossary_input"></a>56 | `StatusGlossary_Input` | `table index 56` | I | A page of rows linked by direction, each with a help text. |

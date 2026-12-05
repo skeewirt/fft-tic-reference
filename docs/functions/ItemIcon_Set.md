@@ -31,7 +31,7 @@ Fills the small draw state of one classic item icon from the item record's two i
 
 ## Referenced by
 
-- Called by: [sub_14022AFEC](sub_14022AFEC.md), [sub_140266890](sub_140266890.md), [sub_1402F9F20](sub_1402F9F20.md), [sub_140311CB0](sub_140311CB0.md), [sub_140315B10](sub_140315B10.md), [sub_14033A37C](sub_14033A37C.md), [sub_1403932C8](sub_1403932C8.md), [sub_140399A64](sub_140399A64.md)
+- Called by: [EffectSequence_ItemFlight](EffectSequence_ItemFlight.md), [sub_14022AFEC](sub_14022AFEC.md), [sub_140266890](sub_140266890.md), [sub_1402F9F20](sub_1402F9F20.md), [sub_140311CB0](sub_140311CB0.md), [sub_140315B10](sub_140315B10.md), [sub_14033A37C](sub_14033A37C.md), [sub_1403932C8](sub_1403932C8.md), [sub_140399A64](sub_140399A64.md)
 
 ## Notes
 

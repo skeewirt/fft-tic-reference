@@ -28,7 +28,7 @@ Configures one guide slot for table 33 row `row`: sets the text, the up to four 
 ## Referenced by
 
 - Called by: [GuideBar_Layout](GuideBar_Layout.md)
-- Observed behaviours: [GuideBarLayout](../behaviors/GuideBarLayout.md)
+- Observed behaviours: [GuideBarLayout](../behaviors/GuideBarLayout.md), [GuideButtonVariantBytes](../behaviors/GuideButtonVariantBytes.md)
 
 ## Notes
 

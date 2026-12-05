@@ -30,7 +30,7 @@ A command switch over per-slot work records of the event system: save, restore, 
 
 ## Referenced by
 
-- Called by: [EffectCb_SixRequests](EffectCb_SixRequests.md), [Effect_RunStateMachine](Effect_RunStateMachine.md)
+- Called by: [EffectCb_EventPointEmitters](EffectCb_EventPointEmitters.md), [EffectCb_EventPointEmitters3](EffectCb_EventPointEmitters3.md), [EffectCb_SixRequests](EffectCb_SixRequests.md), [EffectCb_WorkCmd71](EffectCb_WorkCmd71.md), [EffectCb_WorkCmd72](EffectCb_WorkCmd72.md), [EffectCb_WorkCmd80Six](EffectCb_WorkCmd80Six.md), [EffectCb_WorkCmd98Cmd80Eight](EffectCb_WorkCmd98Cmd80Eight.md), [Effect_RunStateMachine](Effect_RunStateMachine.md)
 
 ## Notes
 

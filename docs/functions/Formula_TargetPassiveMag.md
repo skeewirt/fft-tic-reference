@@ -16,6 +16,7 @@ The target's passive modifiers against a magic hit.
 
 - V: target +0x99 bit 0x02: A = A * 2 / 3.
 - V: target +0x9B bit 0x01: A = A * 3 / 2 (on the value left by the first step).
+- V: +0x99 0x02 is ability 468 and +0x9B 0x01 ability 485 (no name in the game's text) of the passive bit map (i = id - 422); x2/3 is imul 55555556h on 2A and x3/2 lea / cdq / sub / sar 1, both toward zero. A leaf: no unwind entry (2026-12-03).
 
 ## Referenced by
 

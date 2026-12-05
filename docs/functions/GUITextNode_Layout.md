@@ -29,6 +29,7 @@ Lays out one text node: resolves its font from the node's UIFontSet id and the g
 
 - Appears in flows: [BattleMessageBanner](../flows/BattleMessageBanner.md)
 - Called by: [GUITextNode_UpdateLayout](GUITextNode_UpdateLayout.md)
+- Observed behaviours: [UIFontTypeColumnsInUse](../behaviors/UIFontTypeColumnsInUse.md)
 
 ## Notes
 

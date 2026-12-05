@@ -18,7 +18,7 @@ True when the world map agent's main map addon exists and is shown (or the agent
 
 ## Referenced by
 
-- Called by: [LegacyWorldMenu_MainMenuTask](LegacyWorldMenu_MainMenuTask.md), [LegacyWorldMenu_StepRosterRequest](LegacyWorldMenu_StepRosterRequest.md), [WorldMap_OpenLocationsList](WorldMap_OpenLocationsList.md)
+- Called by: [LegacyWorldMenu_MainMenuTask](LegacyWorldMenu_MainMenuTask.md), [LegacyWorldMenu_StepRosterRequest](LegacyWorldMenu_StepRosterRequest.md), [WorldMap_OpenLocationsList](WorldMap_OpenLocationsList.md), [WorldWalk_RunTask](WorldWalk_RunTask.md)
 
 ## Open questions
 

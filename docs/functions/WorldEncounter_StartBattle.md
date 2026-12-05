@@ -23,6 +23,7 @@ Starts the random battle WorldEncounter_Roll picked: writes the scene variables 
 
 ## Referenced by
 
+- Called by: [WorldWalk_RunTask](WorldWalk_RunTask.md)
 - Observed behaviours: [DeploymentRowsOfEachBattle](../behaviors/DeploymentRowsOfEachBattle.md)
 
 ## Open questions

@@ -33,7 +33,7 @@ The generic walker behind the game's save and config records: it takes a table o
 
 This is the engine's reflection layer for save data: adding a field to a record means adding a descriptor to its schema function.
 
-- Correction: the load direction (`ctx+8 == 1`) calls FieldSchema_LoadFromNode per descriptor; an absent node is skipped (error recorded, field untouched) and the return value is discarded. J9: the manual save `fftsave.bin` does not use this tree (it is a flat memory image).
+- Correction: the load direction (`ctx+8 == 1`) calls FieldSchema_LoadFromNode per descriptor; an absent node is skipped (error recorded, field untouched) and the return value is discarded. The manual save `fftsave.bin` does not use this tree (it is a flat memory image).
 
 ## Open questions
 

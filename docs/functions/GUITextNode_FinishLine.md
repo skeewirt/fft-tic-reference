@@ -30,6 +30,7 @@ Closes the current text line: measures it, applies the overflow rule and the hor
 ## Referenced by
 
 - Called by: [GUITextNode_AlignVertical](GUITextNode_AlignVertical.md), [GUITextNode_HandleTag](GUITextNode_HandleTag.md), [GUITextNode_WrapLine](GUITextNode_WrapLine.md)
+- Observed behaviours: [UIFontTypeColumnsInUse](../behaviors/UIFontTypeColumnsInUse.md)
 
 ## Notes
 

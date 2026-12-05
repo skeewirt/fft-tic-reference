@@ -2,9 +2,9 @@
 
 Item records and categories, and the shops.
 
-Functions: 107, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 14, Tables: 33.
+Functions: 113, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 19, Tables: 33.
 
-## Functions (107)
+## Functions (113)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -28,6 +28,7 @@ Functions: 107, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [Item_IsValidId](../functions/Item_IsValidId.md) | `0x1402B8EBC` | The stock validity test for an item id: one contiguous low range plus a five-id high range. |
 | [Item_MenuCategory](../functions/Item_MenuCategory.md) | `0x1402890C0` | The menu category of an item (0..5): the group the shop and inventory lists filter by. |
 | [Item_SellPrice](../functions/Item_SellPrice.md) | `0x1402874A8` | Returns the gil a shop pays for one unit of an item: half its record price, with a floor of one. |
+| [ItemHelp_BuildPageText](../functions/ItemHelp_BuildPageText.md) | `0x1402A0E58` | Builds the text of one help page of an item (page 0 its attribute lines, pages 1 and 2 its status category lines) and says whether any text came out. |
 | [ItemIcon_FormatLargePath](../functions/ItemIcon_FormatLargePath.md) | `0x1400FC0D8` | Writes the texture-parts path of an item's large icon: Icon row 12 ('equip_item/textureparts/ei_%03d_uitx') formatted with the item id. |
 | [ItemIcon_FormatSmallPath](../functions/ItemIcon_FormatSmallPath.md) | `0x1400FC14C` | Writes the texture-parts path of an item's small icon: Icon row 13 ('equip_item_s/textureparts/ei_s_%03d_uitx') formatted with the item id. |
 | [ItemOrder_FilterList](../functions/ItemOrder_FilterList.md) | `0x140285DF0` | Reorders a 0xFFFF-terminated item list by a saved order list, dropping every entry the order list does not name. |
@@ -38,27 +39,32 @@ Functions: 107, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [Party_AddGil](../functions/Party_AddGil.md) | `0x140284684` | Adds a signed amount to the party's gil (event variable 44), kept between 0 and 99,999,999; returns the new gil. |
 | [Party_AnyItemBelow99](../functions/Party_AnyItemBelow99.md) | `0x1402D6688` | Answers whether any item held by the party has reached a high count. |
 | [Party_GainGil](../functions/Party_GainGil.md) | `0x14030CF38` | Adds gil to the party for a unit on the player side: an amount, plus a quarter of an item's price when an item id is given. |
-| [PoachersDen_AddStock](../functions/PoachersDen_AddStock.md) | `0x140287564` | Adds a signed delta to the Poachers' Den stock count of one item id and returns the resulting count, clamped to the byte range the store uses; the shop list builder calls it with a zero delta, so in the shop path it i... |
+| [PoachersDen_AddStock](../functions/PoachersDen_AddStock.md) | `0x140287564` | Adds a signed delta to the Poachers' Den stock count of one item id and returns the resulting count, clamped to the byte range the store uses; the shop list builder calls it with a zero delta, so in the shop path it... |
+| [PoachHeldList_Refresh](../functions/PoachHeldList_Refresh.md) | `0x1401AAD50` | Rebuilds a Den screen's list of held carcasses (24-byte rows) and shows it. |
+| [PoachHeldList_Resort](../functions/PoachHeldList_Resort.md) | `0x1401AB268` | Re-sorts the screen's held-carcass list after the sort mode changed and redraws every row. |
+| [PoachHeldList_SendIds](../functions/PoachHeldList_SendIds.md) | `0x1401AB3C0` | Builds a temporary list of the held poach ids in the saved order and hands each id to the screen's notifier. |
+| [PoachList_ApplySort](../functions/PoachList_ApplySort.md) | `0x1401B011C` | Sorts the Poachers' Den list (48-byte PoachListEntry records) by the sort type of the line chosen in the buy or sell sort menu. |
 | [PoachList_Build](../functions/PoachList_Build.md) | `0x1401AFFC4` | Builds the poacher shop's list: one 48-byte entry for each poach id (1..96) with a non-zero held count. |
 | [PoachRow_SetMonsterIcon](../functions/PoachRow_SetMonsterIcon.md) | `0x1402A4508` | Sets the monster icon of a poacher list row. |
+| [PoachRows_ApplySavedOrder](../functions/PoachRows_ApplySavedOrder.md) | `0x1401ABE14` | Puts a Poachers' Den list of 24-byte rows in the order the player chose: by the Den's order list, by its sort list, or by poach id. |
 | [PoachSell_FillRow](../functions/PoachSell_FillRow.md) | `0x1401B2140` | Fills one row of the poacher sell list. |
 | [PoachSell_ShowTotal](../functions/PoachSell_ShowTotal.md) | `0x1401B23A0` | Shows the sale total of the poacher sell screen. |
+| [PoachStock_Add](../functions/PoachStock_Add.md) | `0x1400D6FB0` | Adds count to the Poachers' Den stock of one poach id (at most 99) and keeps the Den's order and sort lists in step. |
 | [PoachTable_GetRowById](../functions/PoachTable_GetRowById.md) | `0x1402B8A78` | Returns the PoachItem-en row for a poach type through the shared NXD table interface. |
 | [PoachTip_Fill](../functions/PoachTip_Fill.md) | `0x14029BE00` | Fills the poach help tip. |
-| [Shop_BuildItemList](../functions/Shop_BuildItemList.md) | `0x140288E54` | Builds the item id list of one shop or of the Poachers' Den into a caller-supplied buffer, applying the shop mask, the story-progress gate, a menu-category filter and an optional equipment check, and returns the numbe... |
+| [Shop_BuildItemList](../functions/Shop_BuildItemList.md) | `0x140288E54` | Builds the item id list of one shop or of the Poachers' Den into a caller-supplied buffer, applying the shop mask, the story-progress gate, a menu-category filter and an optional equipment check, and returns the... |
 | [Shop_GetUiRowId](../functions/Shop_GetUiRowId.md) | `0x1402ACA48` | Maps a shop number to the UI table row that holds its name and description: the two special shops get fixed rows and every ordinary shop uses the common row. |
 | [Shop_Open](../functions/Shop_Open.md) | `0x1402C35FC` | Opens the shop screen for a shop number: it stores the id, resolves the real shop from the event variable when the id is not special, builds the list and the panels and starts the shop task. |
 | [ShopEntry_Fill](../functions/ShopEntry_Fill.md) | `0x14036B2D0` | Fills the 40-byte shop list entry of list index `index`: id and counts (ShopEntry_InitFromList), price, flags; then stores it in the list gadget. |
 | [ShopEntry_InitFromList](../functions/ShopEntry_InitFromList.md) | `0x14028B65C` | Starts a shop entry from list word `index` of word_141811470: the id (masked 0x3FF), the index and the equipped and owned counts. |
 | [StatusLists_BuildOrder](../functions/StatusLists_BuildOrder.md) | `0x1400F8E94` | Once per run, builds the three display-order key lists the equipment detail lines use. |
-| [sub_1400D6FB0](../functions/sub_1400D6FB0.md) | `0x1400D6FB0` | Adjusts the count of one poach type, clamps it, and keeps the two ordered poach lists in step when a type enters or leaves the collection. |
 | [sub_1400ED3E8](../functions/sub_1400ED3E8.md) | `0x1400ED3E8` | Returns the equip screen's current slot selector: the byte at the UI object's `+0xF1C`, or 0 when the UI module is not up. |
 | [sub_1400ED4BC](../functions/sub_1400ED4BC.md) | `0x1400ED4BC` | Returns the item screen's current list mode: the dword at the UI object's `+0x12EC`, or 0 when the module is not up. |
 | [sub_1400FB93C](../functions/sub_1400FB93C.md) | `0x1400FB93C` | Fills a caller structure with an item's record and its category sub-record: the numbers the equip detail panel prints. |
 | [sub_1400FB9F0](../functions/sub_1400FB9F0.md) | `0x1400FB9F0` | Classifies an item into the equipment slot group it belongs to, and writes the id and the group into a two-dword structure. |
+| [sub_1401007E0](../functions/sub_1401007E0.md) | `0x1401007E0` | Walks the rows of SystemBonusSpecialItem (table 295) and answers whether one of them holds for a key; the part read tests item ownership and a user situation. |
 | [sub_140134DA8](../functions/sub_140134DA8.md) | `0x140134DA8` | Resolves one row of a small UI table from the key held on a screen object and a mode index, and returns the row's dword at `+0x0C`. |
 | [sub_140153CA0](../functions/sub_140153CA0.md) | `0x140153CA0` | Binds one item or ability to a UI cell: it sets the cell's icon path and name from a 16-bit text id, reads the inventory count for an item, and records the cell state. |
-| [sub_1401ABE14](../functions/sub_1401ABE14.md) | `0x1401ABE14` | Rebuilds the row list of the Poachers' Den screen from the saved poach ordering, taking a vector of 40-byte entry records as its input. |
 | [sub_1401AEEF0](../functions/sub_1401AEEF0.md) | `0x1401AEEF0` | Refreshes the equip and possession detail panel for one item, including its shop-new flag, and rebuilds the panel's text and icon slots. |
 | [sub_1401CAB50](../functions/sub_1401CAB50.md) | `0x1401CAB50` | Insertion sort of a list of 24-byte poach entries by the poach item's sort name, ascending; ties fall back to the id. |
 | [sub_1401CAC8C](../functions/sub_1401CAC8C.md) | `0x1401CAC8C` | Insertion sort of 24-byte poach entries by the PoachItem sort byte (+0x35), larger value first; ties fall back to the id, smaller first. |
@@ -85,7 +91,7 @@ Functions: 107, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [sub_1402C8010](../functions/sub_1402C8010.md) | `0x1402C8010` | Sells the equipment a unit owns beyond the 99-per-item cap, the equip-side twin of the inventory overflow pass. |
 | [sub_1402C80D8](../functions/sub_1402C80D8.md) | `0x1402C80D8` | Counts the copies of an item a unit has equipped, used by the equip screens to show whether another copy is available. |
 | [sub_1402EEC2C](../functions/sub_1402EEC2C.md) | `0x1402EEC2C` | Sums the prices of the five items a party unit has equipped and adds a fixed base amount. |
-| [sub_14031EF70](../functions/sub_14031EF70.md) | `0x14031EF70` | Initialises the item order state at the start of a game: it terminates the five saved item order lists, clears the whole equipment order block, terminates its five lists, and re-creates the sort-field lists the menu s... |
+| [sub_14031EF70](../functions/sub_14031EF70.md) | `0x14031EF70` | Initialises the item order state at the start of a game: it terminates the five saved item order lists, clears the whole equipment order block, terminates its five lists, and re-creates the sort-field lists the menu... |
 | [sub_140332C54](../functions/sub_140332C54.md) | `0x140332C54` | A shop row helper: it returns the party's total holding of the item shown in a shop list row, with a flag bit for whether it can be equipped. |
 | [sub_140332C8C](../functions/sub_140332C8C.md) | `0x140332C8C` | The equipped-count twin of the shop row helper: it returns how many copies of the row's item the party has equipped, with the same flag bit. |
 | [sub_140332CD0](../functions/sub_140332CD0.md) | `0x140332CD0` | Fills the shop row's category text from the item in the global shop list. |
@@ -114,7 +120,7 @@ Functions: 107, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [sub_140396174](../functions/sub_140396174.md) | `0x140396174` | Copies the 261 inventory counts to byte_143C52740 and adds every item worn by a used roster entry. |
 | [sub_140396748](../functions/sub_140396748.md) | `0x140396748` | A second copy of the order-list filter, working on the possession list instead of the shared display list. |
 | [sub_14039684C](../functions/sub_14039684C.md) | `0x14039684C` | A second synchroniser for the saved item order lists. |
-| [sub_140396FEC](../functions/sub_140396FEC.md) | `0x140396FEC` | Builds the item screen's 256-word list `word_141D32F00` for one category: it walks the item-id space, keeps the owned ids of the category, marks preview-unequippable entries with bit 14, terminates the list, and optio... |
+| [sub_140396FEC](../functions/sub_140396FEC.md) | `0x140396FEC` | Builds the item screen's 256-word list `word_141D32F00` for one category: it walks the item-id space, keeps the owned ids of the category, marks preview-unequippable entries with bit 14, terminates the list, and... |
 
 ## Structures (28)
 
@@ -122,7 +128,7 @@ Functions: 107, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 |---|---|---|
 | [CategoryIconCell](../structs/CategoryIconCell.md) | 2 | One row of the ItemCategoryIconCells table. |
 | [EquipmentOrderListPointer](../structs/EquipmentOrderListPointer.md) | 8 | One row of the EquipmentOrderLists table. |
-| [EquipSetBlock](../structs/EquipSetBlock.md) | 64 | The equip screen's computed set at 0x141876C40: stat deltas at +0x00..+0x23, the five candidate equipment words at +0x24..+0x2D, a five-word display array at +0x2E..+0x37, and unclassified words at +0x38..+0x3F. It is... |
+| [EquipSetBlock](../structs/EquipSetBlock.md) | 64 | The equip screen's computed set at 0x141876C40: stat deltas at +0x00..+0x23, the five candidate equipment words at +0x24..+0x2D, a five-word display array at +0x2E..+0x37, and unclassified words at +0x38..+0x3F. It... |
 | [InflictRecordRow](../structs/InflictRecordRow.md) | 6 | One added-effect record. |
 | [ItemAccessoryRow](../structs/ItemAccessoryRow.md) | 2 | Accessory sub-record. |
 | [ItemArmorRow](../structs/ItemArmorRow.md) | 2 | Armor sub-record. |
@@ -195,26 +201,31 @@ Functions: 107, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | Name | Summary |
 |---|---|
 | [EquipSessionFlagFlow](../flows/EquipSessionFlagFlow.md) | The Outfitter/equip session: build candidates, buy or apply a slot word with bit 15, then commit (strip the bit, charge the price, save) or cancel (restore the override). |
-| [ItemMenuListLifecycle](../flows/ItemMenuListLifecycle.md) | Where a shop or equip list word is written, reordered and read: one producer fills g_MenuList for the screen, the saved-order filter rewrites it right after a mode-1 build, and seven functions read single words back, ... |
+| [ItemMenuListLifecycle](../flows/ItemMenuListLifecycle.md) | Where a shop or equip list word is written, reordered and read: one producer fills g_MenuList for the screen, the saved-order filter rewrites it right after a mode-1 build, and seven functions read single words back... |
 
-## Observed behaviours (14)
+## Observed behaviours (19)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [EquipListsDropRowsAUnitCannotEquip](../behaviors/EquipListsDropRowsAUnitCannotEquip.md) | engine (equip lists) | The Outfitter Fitting list and the Status screen's equipment list leave out the items the unit cannot equip; they do not show them greyed. |
 | [EquipSessionFlagLifecycle](../behaviors/EquipSessionFlagLifecycle.md) | the five party equipment words, the override array and the candidate array during an Outfitter or shop session | Bit 15 marks a slot changed in the current session and priced into dword_143D1AC68; bit 14 is a list-entry 'cannot equip' mark. |
-| [ItemCommandRelation](../behaviors/ItemCommandRelation.md) | how the Item command and Throw turn an item id into an ability id and back | An Item-command use is an item id plus a paired ability id: the table maps abilities 368..381 to items 240..253, while at use the engine computes ability = item + 0x80 and the current-action builder computes item = ab... |
+| [ItemCommandRelation](../behaviors/ItemCommandRelation.md) | how the Item command and Throw turn an item id into an ability id and back | An Item-command use is an item id plus a paired ability id: the table maps abilities 368..381 to items 240..253, while at use the engine computes ability = item + 0x80 and the current-action builder computes item =... |
 | [ItemDisplayInShopAndEquipPanels](../behaviors/ItemDisplayInShopAndEquipPanels.md) | the shop lists and the equipment detail panel for an item id | What a shop row and the detail panel show for an item, all keyed by the item id: name and description from the Item-en row, price from the item record, icon files named by the id. |
-| [ItemIdSpace](../behaviors/ItemIdSpace.md) | the item functions and every bound on an item id | Item ids are u16 wherever they are stored for units (roster, party, battle and preview records), but the code bounds them in three ways: the item functions serve 0..0x104 (two stock record arrays split at 0x100), abou... |
+| [ItemIdSpace](../behaviors/ItemIdSpace.md) | the item functions and every bound on an item id | Item ids are u16 wherever they are stored for units (roster, party, battle and preview records), but the code bounds them in three ways: the item functions serve 0..0x104 (two stock record arrays split at 0x100)... |
 | [ItemMenuListWordMarkOverlapsLargeIds](../behaviors/ItemMenuListWordMarkOverlapsLargeIds.md) | engine (shop and equip list) | A shop or equip list word holds the item id in its low bits and the 'cannot equip' mark in bit 14; an item id can be up to 15 bits wide, so for an id of 16,384 and above the id's own bit 14 and the mark are the same bit. |
 | [ItemRowGrammarBytesAndGates](../behaviors/ItemRowGrammarBytesAndGates.md) | engine (item rows) | Item row bytes +0x18..+0x1B are the four grammar bytes of the counted-noun record; +0x2C gates the 'item owned' story condition and the flagged state of the sell list row. |
 | [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md) | engine | No item may be held more than 99 times (the bag count plus the copies the party wears). |
 | [MenuListFlagFlow](../behaviors/MenuListFlagFlow.md) | g_MenuList and the three list kinds that reuse it (shop, equip, ability), plus the job list | The two high bits of the 16-bit list words are per-list-kind state, not part of the id: bit 14 is cannot-equip / cannot-learn / current, bit 15 is not written to g_MenuList at all but marks the equip-candidate buffers. |
-| [OptimalFittingBuysTheCandidatesMarkedWithBit15](../behaviors/OptimalFittingBuysTheCandidatesMarkedWithBit15.md) | engine (Outfitter Fitting, the Optimal Fitting button) | Optimal Fitting takes five candidate words from sub_140287D9C, which sets bit 15 on every candidate that is neither the unit's current item nor its stored original; the button's loop buys a marked candidate (price add... |
-| [OrderInsideItemGroup](../behaviors/OrderInsideItemGroup.md) | the order of item ids inside one menu group (the item menu, the equip screen and the shop list) | Three rules decide the order, in this priority: the saved order list is the order, membership maintenance inserts a newly owned id at the front and removes a lost one, and an explicit sort replaces the order with a fi... |
-| [OutfitterPreviewReadsRecordPastItemBlockWithSessionFlag](../behaviors/OutfitterPreviewReadsRecordPastItemBlockWithSessionFlag.md) | engine (Outfitter preview) | The Outfitter preview builder, the equip-clear price step and the equip commit each reduce a party hand word to an item id with an AND that must strip the session flag (bit 15); an AND whose mask keeps bit 15 turns th... |
+| [OptimalFittingBuysTheCandidatesMarkedWithBit15](../behaviors/OptimalFittingBuysTheCandidatesMarkedWithBit15.md) | engine (Outfitter Fitting, the Optimal Fitting button) | Optimal Fitting takes five candidate words from sub_140287D9C, which sets bit 15 on every candidate that is neither the unit's current item nor its stored original; the button's loop buys a marked candidate (price... |
+| [OrderInsideItemGroup](../behaviors/OrderInsideItemGroup.md) | the order of item ids inside one menu group (the item menu, the equip screen and the shop list) | Three rules decide the order, in this priority: the saved order list is the order, membership maintenance inserts a newly owned id at the front and removes a lost one, and an explicit sort replaces the order with a... |
+| [OutfitterPreviewReadsRecordPastItemBlockWithSessionFlag](../behaviors/OutfitterPreviewReadsRecordPastItemBlockWithSessionFlag.md) | engine (Outfitter preview) | The Outfitter preview builder, the equip-clear price step and the equip commit each reduce a party hand word to an item id with an AND that must strip the session flag (bit 15); an AND whose mask keeps bit 15 turns... |
+| [PartyGilIsCappedAtEveryWrite](../behaviors/PartyGilIsCappedAtEveryWrite.md) | engine (party gil, event variable 44) | The party's gil is held at most at 99,999,999. |
+| [PoachersDenFirstVisit](../behaviors/PoachersDenFirstVisit.md) | engine (Poachers' Den, a settlement's town menu) | The town menu lists 'Poachers' Den' (its fourth item) in a settlement whose Town row has poachers_den set once event variable 144 is non-zero; the first visit plays a tutorial page and the tradesman's lines and gives... |
+| [PoachersDenNewFlags](../behaviors/PoachersDenNewFlags.md) | engine (Poachers' Den, the per-poach new flags) | Each poach id has a pair of flags {new, new arrival} (g_PoachNewFlags, 2 bytes per id): the first shows the blue 'new' dot on the Den's rows until the row is highlighted, the second feeds the town's 'new' notice. |
+| [PoachIdsPastNinetySixAreDropped](../behaviors/PoachIdsPastNinetySixAreDropped.md) | engine (Poachers' Den, poach ids) | The Poachers' Den keeps its stock per poach id (a PoachItem row) in fixed arrays of 97 entries (ids 1..96). |
 | [PoachListSortOrders](../behaviors/PoachListSortOrders.md) | engine (poacher screens) | The poacher lists are sorted by one of two insertion sorts: by the PoachItem sort_name string, or by the sort_order byte; the list labels use a notice form by two other columns. |
 | [PoachResultFromJob](../behaviors/PoachResultFromJob.md) | engine (Poach action) | A successful Poach gives the PoachItem named by the target unit's job: usually the job's poach_item, about one time in eight its poach_item_rare. |
+| [SettlementShopsComeFromOneByte](../behaviors/SettlementShopsComeFromOneByte.md) | engine (town menu per settlement) | Whether a settlement's town menu offers the Outfitter, Tavern and Warriors' Guild is one byte per settlement (+3 of the 4-byte records at 0x140693530, 44 settlements): 1 lists them; with any other value the... |
 
 ## Tables (33)
 

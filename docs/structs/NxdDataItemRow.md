@@ -28,7 +28,7 @@ One row of the nxd.item table (English text table; the other languages share the
 | <a id="unknown20"></a>`0x20` | unknown20 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
 | <a id="ui_item_category"></a>`0x24` | ui_item_category | `int32` | M | Measured over every stock row: Every value is a key of nxd.UIItemCategory-en. Observed in the stock rows: 0 to 34, 35 distinct values. |
 | <a id="sort_order"></a>`0x28` | sort_order | `int32` | V | Read in the code: Order key: lists sorted by it put the smaller value first (the Throw item list; item sort field 12). Observed in the stock rows: 0 to 6106, 260 distinct values. |
-| <a id="unknown2c"></a>`0x2C` | unknown2c | `uint8` | V | Read in the code: Not 0: the item counts for the story condition 'item owned' (only items with this byte answer it) and its row is flagged in the sell list. 0 on every row of the game. Observed in the stock rows: 0 in every row. |
+| <a id="ownership_tracked"></a>`0x2C` | ownership_tracked | `uint8` | V | Read in the code: Only an item with this byte set can answer an 'item owned' check (true when the party holds it or a unit has it equipped), and in the shop's sell list its row is shown greyed out. Observed in the stock rows: 0 in every row. |
 | <a id="random_icon"></a>`0x2D` | random_icon | `uint8` | V | Read in the code: Non-zero on either weapon of an attack shows the 'random' icon (IconRandom) next to the damage number in the battle action panel. Observed in the stock rows: 0 to 1, 2 distinct values. |
 
 ## Referenced by

@@ -23,6 +23,10 @@ Answers a yes / no question about a unit's reaction voice line by the rule row o
 
 - Calls: [AbilityTable_GetRow](AbilityTable_GetRow.md), [NxdRegistry_Find](NxdRegistry_Find.md), [NxdTable_GetRowById](NxdTable_GetRowById.md), [NxdEntry_GetRow](NxdEntry_GetRow.md), [sub_14026A508](sub_14026A508.md)
 
+## Referenced by
+
+- Called by: [EffectScript_OpRunTargetTimeline](EffectScript_OpRunTargetTimeline.md)
+
 ## Open questions
 
 ? what sub_14026A508 tests and which reaction each of the 11 slots is.

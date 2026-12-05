@@ -30,7 +30,7 @@ Applies a finished errand's result to the save: event flags, gil, loot, JP and t
 ## Referenced by
 
 - Called by: [Errand_Finish](Errand_Finish.md)
-- Observed behaviours: [ErrandStateIsSpreadOverFiveStores](../behaviors/ErrandStateIsSpreadOverFiveStores.md)
+- Observed behaviours: [ErrandStateIsSpreadOverFiveStores](../behaviors/ErrandStateIsSpreadOverFiveStores.md), [PartyGilIsCappedAtEveryWrite](../behaviors/PartyGilIsCappedAtEveryWrite.md)
 
 ## Notes
 

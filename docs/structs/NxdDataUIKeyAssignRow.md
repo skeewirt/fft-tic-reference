@@ -35,7 +35,7 @@ One row of the nxd.ui_key_assign table (data table). The key is not stored in th
 | <a id="context_2"></a>`0x2A` | context_2 | `uint8` | V | Read in the code: Puts the action into input context 2 instead of the default context 1; context 2 is not in the input module's active mask (0x15), so a row with only this flag is never live. Observed in the stock rows: 0 in every row. |
 | <a id="context_4"></a>`0x2B` | context_4 | `uint8` | V | Read in the code: Puts the action into input context 4 (active in the stock mask 0x15), alone or with context_2. Observed in the stock rows: 0 in every row. |
 | <a id="key_2_long_press"></a>`0x2C` | key_2_long_press | `uint8` | V | Read in the code: As key_long_press, for the second keyboard key (+0x14): bit 0x80000 on key binding 2, reported only after 1000 ms down. Observed in the stock rows: 0 in every row. |
-| <a id="unknown2d"></a>`0x2D` | unknown2d | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="unknown2d"></a>`0x2D` | unknown2d | `uint8` | V | Read in the code: Sets bit 0x100000 on both keyboard bindings of the action, and no code tests that bit (the bindings' only reader in play, Input_UpdateActionRow, tests bits 16..19 and passes the low 16 bits on): changing it has no effect. Observed in the stock rows: 0 to 1, 2 distinct values. |
 
 ## Referenced by
 
@@ -47,4 +47,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 1 of 22 columns not decoded.
+None recorded.

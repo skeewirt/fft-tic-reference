@@ -21,14 +21,17 @@ Reads the Enhanced parameter row of the current effect from the RefinedVFXTextur
 - V: the row columns read: +8 colour scale (Effect_TintByNxdScale multiplies the sprite colour bytes by it, 1.0 without a row), +0xC depth bias id, +0x10 camera control key, +0x14 a float that sets two scaled globals (dword_1407DC4F8 and dword_1407DC6C8), +0x18 own_texture (EffectNxd_HasFlag24), +0x19 (read by EffectNxd_HasFlag25, not in this body; stored per texture page, no reader of the stores found), +0x1A and +0x1B copied to renderer slot +92 and +94, +0x1C (read by EffectNxd_HasFlag28, not in this body; changes sprite draw kinds 20 to 21 and 23 to 24).
 - V: RefinedVFXCameraControl row: the words at +8, +10 and +12 (columns offset_x, offset_y, offset_z) are added to the first, second and third word of the 21 entries of the tables at +5518.. and +5982.. of the section qword_1411A3860 points to; the byte at +14 sets two words (+5812, +6276) to -1 instead and nothing else of the row is applied; the bytes at +15, +16 and +17 (columns zero_x, zero_y, zero_z) first zero the first, second and third word of the 21 entries of the tables at +5392.. and +5856..; the bytes at +18 and +19 are not read.
 - V (2026-11-12): the field it writes at rendererSlot + 88 (g_CharaRenderer + 0x24418 for the effect slot) is written by this function (through rcx + 0x58) and set to -1 at 0x140319FBE (Effect_RunStateMachine) and 0x14031A760 (sub_14031A740); a scan of every instruction for the displacement 0x24418 found no reader (a read through another base register is not excluded: I).
+- V: the first argument is g_CharaRenderer + 0x243C0 (148416; the caller computes it, so the offset is not in this body): row +0x1A -> renderer +148508, row +0x1B -> +148510, the effect id -> +148504.
+- V: readers: renderer +148508 by HdLayer_BuildTextures (slots 299..346) and HdLayer_MarkEffectRecord; +148510 by EffectScript_RunColourTracks (the third colour track's drawing slot).
 
 ## State touched
 
 - Calls: [NxdEntry_GetRow](NxdEntry_GetRow.md), [NxdRegistry_Find](NxdRegistry_Find.md), [NxdTable_GetRowById](NxdTable_GetRowById.md)
+- Writes: [g_EffectDepthScale](../globals/g_EffectDepthScale.md), [g_ProjectionFarTerm](../globals/g_ProjectionFarTerm.md), [g_ProjectionHalfTerm](../globals/g_ProjectionHalfTerm.md)
 
 ## Referenced by
 
-- Observed behaviours: [BattleEffectsAreOneFilePerNumber](../behaviors/BattleEffectsAreOneFilePerNumber.md)
+- Observed behaviours: [BattleEffectsAreOneFilePerNumber](../behaviors/BattleEffectsAreOneFilePerNumber.md), [GraphicsScaleGlobalsOfTheEffectRenderer](../behaviors/GraphicsScaleGlobalsOfTheEffectRenderer.md)
 - Reads tables: [NxdDataRefinedVFXCameraControl](../tables/NxdDataRefinedVFXCameraControl.md), [NxdDataRefinedVFXTexture](../tables/NxdDataRefinedVFXTexture.md)
 
 ## Notes

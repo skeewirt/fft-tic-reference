@@ -19,7 +19,7 @@ Returns an effect object to the pool: unlinks it from the used list and pushes i
 
 ## Referenced by
 
-- Called by: [EffectGroup_UpdateChildren](EffectGroup_UpdateChildren.md), [EffectSequence_HitFlashSprites](EffectSequence_HitFlashSprites.md), [EffectSequence_SpawnGroup14Ring](EffectSequence_SpawnGroup14Ring.md), [EffectSequence_SpawnGroup3Cluster](EffectSequence_SpawnGroup3Cluster.md), [EffectSequence_SpawnGroup4PerUnit](EffectSequence_SpawnGroup4PerUnit.md)
+- Called by: [EffectGroup_UpdateChildren](EffectGroup_UpdateChildren.md), [EffectSequence_HitFlashSprites](EffectSequence_HitFlashSprites.md), [EffectSequence_ItemFlight](EffectSequence_ItemFlight.md), [EffectSequence_SpawnGroup14Ring](EffectSequence_SpawnGroup14Ring.md), [EffectSequence_SpawnGroup3Cluster](EffectSequence_SpawnGroup3Cluster.md), [EffectSequence_SpawnGroup4PerUnit](EffectSequence_SpawnGroup4PerUnit.md)
 
 ## Notes
 

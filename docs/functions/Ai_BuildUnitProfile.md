@@ -21,6 +21,9 @@ Builds one unit's AI profile (16 bytes in g_AiUnitProfiles): its standing order 
 - V: profile +12 = 4 x (actions counted by bit 0x01) / all actions, +11 = 4 x (actions with the non-zero byte) / all actions, +13 = 4 x (actions counted by bit 0x02) / all actions; 0 when the unit has no action.
 - V: profile +4..+8 = unit +409..+413 (the entry's bytes +35..+39); profile +0 = unit +407, +2 = unit +408, +1 = bit 7 of unit +409, +3 = 0.
 - V: when profile +4 has bit 0x08: with profile +7 bit 0x04 the unit's AI mode byte (0x14187304D + unit, addressed as g_AiCurrentAction + 6573 + unit) becomes 17; else with bit 0x40 it looks for a unit on the field whose +401 (its entry's unit id) equals profile +5; none found clears bit 0x08; found: profile +5 = that unit's index, and with bit 0x10 unit +493 = that index and the AI mode = 12 when the two units' side bits (+494 & 0x30) differ, else 14.
+- V: profile +12 / +13 = 4 x the share of the unit's actions with flags4 bit 8 (voiced) / bit 9 (hampered by Blindness); Battle_AITurnRun scales the AI value of Silence / Blindness on that unit with them.
+- V: profile +9 / +10 = highest / lowest MP cost (g_AiCurrentAction +18) of the unit's actions; +11 = 4 x the share of actions with an MP cost.
+- V: the command entry gets flag 0x04 for flags4 byte 2 & 0x3C (bits 18..21; full tile search, no self test) at 0x140316916, flag 0x02 for small or single-target actions (area 0, or action record +4 & 0x41), none for byte 2 bits 6 / 7.
 
 ## State touched
 

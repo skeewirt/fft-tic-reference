@@ -23,8 +23,12 @@ Refreshes the equip and possession detail panel for one item, including its shop
 
 ## State touched
 
-- Calls: [sub_1400D6FB0](sub_1400D6FB0.md), [Item_MenuCategory](Item_MenuCategory.md), [EquipDetail_Refresh](EquipDetail_Refresh.md)
+- Calls: [Item_MenuCategory](Item_MenuCategory.md), [EquipDetail_Refresh](EquipDetail_Refresh.md)
 - Reads: [g_ItemNewFlags](../globals/g_ItemNewFlags.md), [g_PoachersDenStock](../globals/g_PoachersDenStock.md)
+
+## Referenced by
+
+- Observed behaviours: [PoachersDenNewFlags](../behaviors/PoachersDenNewFlags.md)
 
 ## Notes
 
