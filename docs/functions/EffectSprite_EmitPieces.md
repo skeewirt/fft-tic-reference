@@ -26,6 +26,7 @@ Turns an effect sprite's current frame pieces into textured quads at the sprite'
 ## Referenced by
 
 - Called by: [EffectSprite_StepAnimation](EffectSprite_StepAnimation.md)
+- Reads file formats: [EffectFrameSets](../formats/EffectFrameSets.md)
 
 ## Notes
 

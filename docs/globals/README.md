@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-341 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+344 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -100,13 +100,16 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_DeploymentDimmedUnitCount](g_DeploymentDimmedUnitCount.md) | `0x1437A019C` | `battle ui` | dword: how many ids g_DeploymentDimmedUnitIds holds |
 | [g_DeploymentDimmedUnitIds](g_DeploymentDimmedUnitIds.md) | `0x1437A02D0` | `battle ui` | 21 dwords: the event unit ids (unit +401) of the battle units whose flag dword +504 has bit 1 (OverrideEntryData deployment_dimmed), filled by sub_1401EE9B4 (-1 = none), faded dark at deployment start and back at its end |
 | [g_DialogueFaceSlot0](g_DialogueFaceSlot0.md) | `0x142FF9EDC` | `int32[3]` | Dialogue face slot values 0..2 (0x142FF9EDC, EE0, EE4): unmapped portrait codes; Unit_GetSpriteSetId writes slot 0 with the save-record branch's code; read by the event and dialogue face windows. |
+| [g_EffectAnimations](g_EffectAnimations.md) | `0x1411A3858` | `battle effects` | pointer: section 1 of the loaded effect file + 4, the sprite animations' offsets (format EffectAnimations; EffectEmitter_Spawn) |
 | [g_EffectCameraBlock](g_EffectCameraBlock.md) | `0x1411A3860` | `void *` | Pointer to section 7 of the loaded effect file, the timeline (format EffectTimeline: header words, the main timeline, the lead-in and closing tracks and the camera keys); g_EffectTimelineTracks is the same + 8. |
 | [g_EffectChargeEntry](g_EffectChargeEntry.md) | `0x140D405AA` | `battle effects` | uint8: the effect sequence entry Effect_SelectForAbility queued for the charge type (0 = none); EventDataLoad_Poll waits at least 60 frames, writes state 3 into it when the effect file is loaded and waits until the... |
+| [g_EffectCurves](g_EffectCurves.md) | `0x1411A3848` | `battle effects` | pointer: section 4 of the loaded effect file, the 15 curves of 160 values (format EffectEmitters): emitter values read curve n at +4 + 160 (n - 1), particle colours curve n at +4 + 160 n |
 | [g_EffectDepthScale](g_EffectDepthScale.md) | `0x1407DC6E0` | `graphics` | float: the playing effect's depth range scale (RefinedVFXTexture depth_range_scale; -1.0 when none), set by EffectNxd_LoadRow |
 | [g_EffectEmitters](g_EffectEmitters.md) | `0x1411A3810` | `battle effects` | pointer: section 3 of the loaded effect file, the emitters (EffectEmitter_Spawn and the effect callbacks) |
 | [g_EffectFileBase](g_EffectFileBase.md) | `0x143740220` | `battle action data` | 512 pointers, all set to unk_1418A2E00 by EffectFile_ResetBasePointers: the loaded effect file's address, indexed by effect number (one shared buffer, so one resident effect) |
 | [g_EffectFileTableA](g_EffectFileTableA.md) | `0x1406739C0` | `battle action data` | 512 rows x 8 bytes (file number, size in bytes), indexed by effect number; the table used with the English pack (effect 260 = file 1133, size 45056). |
 | [g_EffectFileTableB](g_EffectFileTableB.md) | `0x1406749C0` | `battle action data` | 512 x 8 bytes, same shape as g_EffectFileTableA with every file number one lower (the other language flag). |
+| [g_EffectFrameSets](g_EffectFrameSets.md) | `0x1411A3850` | `battle effects` | pointer: section 0 of the loaded effect file + 4, the frame sets' offsets (format EffectFrameSets; EffectSprite_StepAnimation) |
 | [g_EffectNumberPseudo](g_EffectNumberPseudo.md) | `0x1406834B0` | `battle action data` | 37 x s16: effect numbers 0x1C2..0x1E6 of the effect words 512..548 (event-script effects; 512 is also the action result's sentinel) |
 | [g_EffectSection5](g_EffectSection5.md) | `0x1411A3830` | `battle effects` | pointer: section 5 of the loaded effect file: one nibble per frame (two per byte, the even frame in the low nibble), a value 1..9 written to dword_141856714 by the timelines when the section 6 flags ask; the main... |
 | [g_EffectSection6](g_EffectSection6.md) | `0x1411A3828` | `battle effects` | pointer: section 6 of the loaded effect file: byte +0 flags (0x20: the per-target timeline sets dword_141856714 from section 5; 0x40: the main timeline does, from section 5 + 300), byte +4, and the sound slots at +8... |

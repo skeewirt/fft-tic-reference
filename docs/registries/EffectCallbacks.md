@@ -215,7 +215,7 @@ The 198 effect callbacks (tbl_EffectCallbacks, 0x1406759C0) that effect script o
 
 ## Behavior
 
-- V: a callback's parameters are start / end pairs in its emitter record, blended through a curve byte from the effect file's 160-byte curve rows (qword_1411A3848) chosen by a nibble of the emitter words +28..+36.
+- V: a callback's parameters are start / end pairs in its emitter record, blended through a curve byte from the effect file's 160-byte curve rows (g_EffectCurves) chosen by a nibble of the emitter words +28..+36.
 - V: the drawing callbacks double-buffer 184-byte sprite records and link them into the depth-ordered draw list by the emitter's depth word +104 (clamped 4..383).
 - V: slot 0 is an empty function; ids 139, 143 and 148 are EffectCb_SixRequests, EffectCb_ClearFlagAndWait and EffectCb_StartTimer.
 

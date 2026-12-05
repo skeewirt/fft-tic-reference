@@ -846,6 +846,15 @@
       },
       "doc": "docs/globals/g_DialogueFaceSlot0.md"
     },
+    "g_EffectAnimations": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x11a3858"
+        }
+      },
+      "doc": "docs/globals/g_EffectAnimations.md"
+    },
     "g_EffectCameraBlock": {
       "area": "battle",
       "builds": {
@@ -863,6 +872,15 @@
         }
       },
       "doc": "docs/globals/g_EffectChargeEntry.md"
+    },
+    "g_EffectCurves": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x11a3848"
+        }
+      },
+      "doc": "docs/globals/g_EffectCurves.md"
     },
     "g_EffectDepthScale": {
       "area": "",
@@ -908,6 +926,15 @@
         }
       },
       "doc": "docs/globals/g_EffectFileTableB.md"
+    },
+    "g_EffectFrameSets": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x11a3850"
+        }
+      },
+      "doc": "docs/globals/g_EffectFrameSets.md"
     },
     "g_EffectNumberPseudo": {
       "area": "",

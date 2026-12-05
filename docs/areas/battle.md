@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 611, Structures: 78, Globals: 62, Registries: 12, File formats: 3, Flows: 11, Observed behaviours: 106, Tables: 92.
+Functions: 611, Structures: 78, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 106, Tables: 92.
 
 ## Functions (611)
 
@@ -787,11 +787,14 @@ Functions: 611, Structures: 78, Globals: 62, Registries: 12, File formats: 3, Fl
 | [ElementBits](../registries/ElementBits.md) | The bit of each of the eight elements in an element mask (one byte). |
 | [SceneUnitDrawFlagBits](../registries/SceneUnitDrawFlagBits.md) | The bits of the scene unit's draw flag word (SceneUnitSlot +0x18). |
 
-## File formats (3)
+## File formats (6)
 
 | Name | Extension | Summary |
 |---|---|---|
+| [EffectAnimations](../formats/EffectAnimations.md) |  | Section 1 of a battle effect file: the sprite animations. |
+| [EffectEmitters](../formats/EffectEmitters.md) |  | Sections 3 and 4 of a battle effect file: the particle emitters and the curves they follow. |
 | [EffectFile](../formats/EffectFile.md) |  | One battle effect: a header of 10 dword offsets, nine sections the effect code reads, and the texture section last (two palette banks and a 4-bit picture). |
+| [EffectFrameSets](../formats/EffectFrameSets.md) |  | Section 0 of a battle effect file: the frame sets of its sprites. |
 | [EffectSoundTracks](../formats/EffectSoundTracks.md) |  | An effect file names its sounds in three places: three sound tracks in section 7 say when, a slot list in section 6 says which value, and section 8 gives the cue base. |
 | [EffectTimeline](../formats/EffectTimeline.md) |  | Section 7 of a battle effect file: 6,280 bytes in every game effect, read through g_EffectCameraBlock (and g_EffectTimelineTracks = + 8). |
 

@@ -23,6 +23,10 @@ Effect script opcode 0x25: moves every particle of the effect, draws it, runs it
 
 - Calls: [EffectParticle_StepPhysics](EffectParticle_StepPhysics.md), [EffectEmitter_Spawn](EffectEmitter_Spawn.md), [Effect_TintByNxdScale](Effect_TintByNxdScale.md)
 
+## Referenced by
+
+- Reads file formats: [EffectEmitters](../formats/EffectEmitters.md)
+
 ## Notes
 
 Name is ours (was sub_14031B768). Effect_TintByNxdScale is reached through the draw table at 0x140693070, not as a direct call.

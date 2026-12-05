@@ -15,9 +15,11 @@ One battle effect: a header of 10 dword offsets, nine sections the effect code r
 | Offset | Part | Type | Conf | Meaning |
 |---|---|---|---|---|
 | <a id="header"></a>+0 | header | `u32[10]` | V | Offsets from the file start of sections 0..9; dword 0 is 40 (the header's own size). An offset of 0 marks an absent section (section 5 in the Potion's file). |
+| <a id="frame_sets"></a>section 0 | frame_sets | `u32 count, then tables and frames` | V | The frame sets of the effect's sprites (format EffectFrameSets): each frame a list of pieces cut from the picture; read from + 4 (g_EffectFrameSets). |
+| <a id="animations"></a>section 1 | animations | `u32 count, then scripts` | V | The sprite animations (format EffectAnimations): scripts that step a sprite through the frames of its set; read from + 4 (g_EffectAnimations). |
 | <a id="script"></a>section 2 | script | `u16[]` | V | The effect script run by EffectScript_Run (registry EffectScriptOpcodes); its child scripts share the same base and their offsets count from the section start. |
-| <a id="emitters"></a>section 3 | emitters | `20-byte header, then 196-byte records` | V | The particle emitters (EffectEmitter_Spawn): field f of emitter e is at section 3 + 196 e + f, where f counts the 20-byte header, so a record spans f = 20..215 (homing at f = 204..210, particle weight at f = 104..110). |
-| <a id="records_160"></a>section 4 | records_160 | `160-byte records` | I | Records of 160 bytes; byte +4 is a colour value read by the effect drawing code. |
+| <a id="emitters"></a>section 3 | emitters | `20-byte header, then 196-byte records` | V | The particle emitters (format EffectEmitters): a word with no reader found, the emitter count, gravity and drag, then one 196-byte record per emitter (EffectEmitter_Spawn). |
+| <a id="curves"></a>section 4 | curves | `u32 count, then u8[15][160]` | V | The 15 curves the emitter values and the particle colours follow (format EffectEmitters); 2,404 bytes in every game effect. |
 | <a id="frame_nibbles"></a>section 5 | frame_nibbles | `u4[]` | V | One value per frame, two per byte (the even frame in the low nibble): with section 6 flag 0x40 the main timeline writes values 1..9 from +300 into dword_141856714, with flag 0x20 the per-target timeline does from +0. Absent (offset 0) in some files. |
 | <a id="sound_slots"></a>section 6 | sound_slots | `bytes` | V | Byte +0 flags (0x20, 0x40: section 5), byte +4, then the sound slots at +8 + 4 s (format EffectSoundTracks); 24 bytes in 397 game effects, absent (offset 0) in 2. |
 | <a id="timeline"></a>section 7 | timeline | `6280 bytes` | V | The timeline: header words, the main timeline's tracks, run by script opcode 0x28, the lead-in and closing tracks of the per-target timeline (opcode 0x29) and the camera keys (format EffectTimeline). 6,280 bytes in every game effect. |
@@ -36,4 +38,4 @@ One battle effect: a header of 10 dword offsets, nine sections the effect code r
 
 ## Open questions
 
-? the inside of sections 0, 1, 3 and 4; ? whether the picture of an own-texture effect is shown at all (its sprites on pages 6..8 take the HD sheet).
+? whether the picture of an own-texture effect is shown at all (its sprites on pages 6..8 take the HD sheet).
