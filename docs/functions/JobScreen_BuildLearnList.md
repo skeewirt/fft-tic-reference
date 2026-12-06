@@ -23,6 +23,7 @@ Builds the Learn page of the job screen: the job ability list, the JP cost and t
 - V: the two list lookups mask the word with 0x3FF before the table read, and the panel state dword at +0x44 is set to 0x100014 and later 0x100050.
 - I: this is the Learn page rather than the ability page, because it is the only one that calls Unit_SpendJp.
 - ?: the exact page mode that selects this builder from its caller; the caller switch was not read.
+- V (seen live 2026-12-06): it is not run while the Enhanced job page's Learn Abilities list is open, browsed and used to learn (a trace on its entry counted 0 hits); that list is built by JobScreen_OpenJobPage.
 
 ## State touched
 
