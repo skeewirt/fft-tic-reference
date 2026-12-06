@@ -16,7 +16,8 @@ Applies a 40-byte spawn entry to a unit work record before the job and stat buil
 
 - V: work +4 = entry +23; work +5 and work +494 = entry +24 (the whole byte is copied; the side bits 0x30 and presence bits 0xC0 are read from it by other functions).
 - V: entry +1 bit 3 set: UnitWork_BuildFromGuestOrPartyRecord builds the unit from a guest save record; if that fails and event variable 508 is 0 the function returns -1 (Unit_BuildFromRecord then returns -1: no unit). With variable 508 set it falls through to the entry path.
-- V: without bit 3, an entry whose marker (entry +0) is 1..3 and whose entry +4 is 0 updates the first party save record whose marker is 0..3 (the marker, the job byte for the reset jobs, the three special ability bits of the old and the new job's skillsets through Skillset_GetAbility 151 / 153 / 154 and sub_1401E8C9C), then builds from it with UnitWork_BuildFromGuestOrPartyRecord.
+- V: without bit 3, an entry whose marker (entry +0) is 1..3 and whose entry +4 is 0 updates every party save record whose marker is 0..3 (the loop goes on after each) (the marker, the job byte for the reset jobs, the three special ability bits of the old and the new job's skillsets through Skillset_GetAbility 151 / 153 / 154 and sub_1401E8C9C), then builds from it with UnitWork_BuildFromGuestOrPartyRecord.
+- V (2026-12-05): the special ability bits carry the learned state of abilities 151, 153 and 154 from the set of the record's old marker (JobTable row byte 0 of the old marker) to the set of the new one, through job group 0 (save record +50): three flags start from save record +51 (151 = bit 0x04, 153 = 0x02, 154 = 0x01); each slot 0..23 of the old set that holds one of the abilities ORs its learned bit into that ability's flag and is cleared (sub_1401E8C9C(+50, slot, 0)); then each slot 0..23 of the new set that holds one takes its flag. +51 itself is not written here. Every save record whose marker is 0..3 and whose +1 is not 0xFF is processed, not only the first.
 - V: copies 7 bytes of g_CurrentSpawnEntry (entry +33..+39) to work +407..+413.
 - V: marker 0x80 / 0x81 / 0x82 force work +6 bits 0xE0 to 0x80 / 0x40 / 0x20 (values reached by shifts of the marker, not as immediates), keeping the low 5 bits of entry +1.
 - V: work +6 = entry +1 (adjusted), work +0 = entry +0, work +2 = 0xFF (no save record).
@@ -41,4 +42,4 @@ Reads entry +0..+7, +10, +23, +24, +28, +33..+39, the party save records and the
 
 ## Open questions
 
-? what the special-ability bit copy of the party-record path is for (the three skillset abilities 151 / 153 / 154 were not identified).
+? what abilities 151 / 153 / 154 are in play (their ids are read; their roles were not studied).

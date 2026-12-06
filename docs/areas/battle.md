@@ -364,7 +364,7 @@ Functions: 612, Structures: 78, Globals: 62, Registries: 12, File formats: 6, Fl
 | [EventUnitStatus_DispatchActiveIcons](../functions/EventUnitStatus_DispatchActiveIcons.md) | `0x140241080` | For one preview unit of an event scene, sends the status icon updater a message for every status the unit currently has. |
 | [EventUnitStatus_SaveAndHide](../functions/EventUnitStatus_SaveAndHide.md) | `0x140241128` | For an event scene, saves the status state of a unit into the event unit store and clears the statuses the scene must not show. |
 | [Fixed_Sqrt](../functions/Fixed_Sqrt.md) | `0x1402746E8` | Square root of a 20.12 fixed-point number, in 20.12 fixed point. |
-| [Job_ReadLearnedBitsForBattle](../functions/Job_ReadLearnedBitsForBattle.md) | `0x14020D190` | Walks the skillset of a work record's current job and tests each slot's learned bit (3 bytes at C +162 + 3*index). |
+| [Job_ReadLearnedBitsForBattle](../functions/Job_ReadLearnedBitsForBattle.md) | `0x14020D190` | Applies learning by being hit: sets the learned bit of every unlearned slot of the learner's current job that holds the ability that hit (3 bytes at C +162 + 3*index), then posts the learning notification. |
 | [Map_LoadBattleData](../functions/Map_LoadBattleData.md) | `0x140251584` | Loads the per-map data of a battle map: its Move-Find row, its draw-index lists and its 4096-byte map block. |
 | [MapAnim_Load](../functions/MapAnim_Load.md) | `0x1400C6D64` | Reads the map's anim file when the RefinedBgAnim rows ask for one. |
 | [MapAnim_ReadRows](../functions/MapAnim_ReadRows.md) | `0x1400C795C` | Copies the RefinedBgAnim rows of a map into the anim set's per-entry table; returns 0 when any row's kind is 0. |
@@ -554,7 +554,7 @@ Functions: 612, Structures: 78, Globals: 62, Registries: 12, File formats: 6, Fl
 | [sub_14030FE18](../functions/sub_14030FE18.md) | `0x14030FE18` | Answers whether a unit can take its turn: a short predicate over four status flags and the display-list gate. |
 | [sub_1403166C0](../functions/sub_1403166C0.md) | `0x1403166C0` | Resets the shared text-cell buffer and rebuilds the action-name row of every unit in the preview table. |
 | [sub_140316B04](../functions/sub_140316B04.md) | `0x140316B04` | Seeds a unit's candidate action slots for its current command before the action row is written. |
-| [sub_1403170CC](../functions/sub_1403170CC.md) | `0x1403170CC` | Answers whether a unit may use one ability id: it checks the unit's availability flag and then the learned bit for that id. |
+| [sub_1403170CC](../functions/sub_1403170CC.md) | `0x1403170CC` | Answers whether a battle unit has learned slot `slot` of skillset `skillset`: 1 learned (or not tested), 0 not learned. |
 | [sub_140323D1C](../functions/sub_140323D1C.md) | `0x140323D1C` | Runs the crystal / chest window: lists the abilities the roll chose, asks the player to learn them or restore HP and MP (or announces a chest item) and stores the answer in dword_140D40958. |
 | [sub_140324658](../functions/sub_140324658.md) | `0x140324658` | Opens one of three battle panels for a message-script command: mode 0 a panel through sub_140324970, mode 1 a 19-row list panel (sub_140321DB8), mode 2 the crystal / chest window. |
 | [sub_14032B1A4](../functions/sub_14032B1A4.md) | `0x14032B1A4` | A battle/result panel that copies the 0x141876E90 block into the 0x14078DDD0 render area and draws the unit's equipment summary. |
