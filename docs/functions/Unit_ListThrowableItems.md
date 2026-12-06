@@ -3,7 +3,7 @@
 - **Address:** `0x14030E7B4`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Unit_ListThrowableItems(int unit_slot, uint8_t command, uint8_t *out)`
-- **Callers:** sub_14023678C, sub_1402EA58C, sub_14030E174
+- **Callers:** BattleMenu_BuildCommandList, BattleMenuB_BuildCommandList, sub_14030E174
 - **Callees:** `sub_14030DB88`, `sub_14030E368`, `Item_GetRecord`, `sub_1402B8C74` (Item_GetWeaponRecord), `sub_1405DB690` (qsort), `__security_check_cookie`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -49,7 +49,7 @@ throwable, ordered for the menu.
 
 ## Referenced by
 
-- Called by: [sub_14023678C](sub_14023678C.md), [sub_1402EA58C](sub_1402EA58C.md), [sub_14030E174](sub_14030E174.md)
+- Called by: [BattleMenuB_BuildCommandList](BattleMenuB_BuildCommandList.md), [BattleMenu_BuildCommandList](BattleMenu_BuildCommandList.md), [sub_14030E174](sub_14030E174.md)
 - Observed behaviours: [ItemCommandRelation](../behaviors/ItemCommandRelation.md)
 
 ## Notes

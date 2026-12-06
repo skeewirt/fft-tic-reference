@@ -3,7 +3,7 @@
 - **Address:** `0x14030EFE4`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Unit_ListAimAbilities(int unit_slot, uint8_t command, uint16_t *words, uint8_t *bytes_a, uint8_t *bytes_b)`
-- **Callers:** sub_14023678C, sub_1402EA58C, sub_14030E174
+- **Callers:** BattleMenu_BuildCommandList, BattleMenuB_BuildCommandList, sub_14030E174
 - **Callees:** sub_14030E368
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -24,7 +24,7 @@ The list of the charge command (command kind 10, Aim): the usable-ability list i
 
 ## Referenced by
 
-- Called by: [sub_14023678C](sub_14023678C.md)
+- Called by: [BattleMenuB_BuildCommandList](BattleMenuB_BuildCommandList.md), [BattleMenu_BuildCommandList](BattleMenu_BuildCommandList.md)
 
 ## Notes
 

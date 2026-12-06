@@ -2,7 +2,7 @@
 
 Runtime records: objects and blocks the game keeps in memory, field by field, with who writes and who reads each field.
 
-591 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
+592 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
 
 | Name | Size (bytes) | Area | Summary |
 |---|---|---|---|
@@ -28,6 +28,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [BannerWordRange](BannerWordRange.md) | 4 | [Battle](../areas/battle.md) | One row of the BannerWordRanges table. |
 | [BattleDisplayProgramRow](BattleDisplayProgramRow.md) | 64 | [Battle](../areas/battle.md) | One battle display program. |
 | [BattleMainWindow](BattleMainWindow.md) |  | [Battle](../areas/battle.md) | The battle main window object (UIAddonFFTOBattleMain4): only the fields read so far. |
+| [BattleMenuList](BattleMenuList.md) | 904 | [UI framework](../areas/ui-framework.md) | The list a battle command opens (its abilities, items or other entries), built into the static block that g_ListObjectPtr and g_ListAlias point at (0x1418716A0, the address the AI code uses as its current-action... |
 | [BattleMenuRowScreenCode](BattleMenuRowScreenCode.md) | 1 | [Battle](../areas/battle.md) | One row of the BattleMenuRowScreenCodes table. |
 | [BattleMenuStepRecord](BattleMenuStepRecord.md) | 32 | [Battle](../areas/battle.md) | One battle command menu step. |
 | [BattleMenuStepRow](BattleMenuStepRow.md) | 32 | [Battle](../areas/battle.md) | One row of the command menu step tables (same shape as the stock menu step table). |

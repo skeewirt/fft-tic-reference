@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-344 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+349 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -52,6 +52,10 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_BattleMapWords](g_BattleMapWords.md) | `0x140D3F950` | `uint16[]` | The runtime per-EVENT word table (887 words): one word per story event number, built by ScenarioSetup_ApplyRecord from the scenario setup records at every scene start; the battle message, skip and event code read it... |
 | [g_BattleMenuBlock](g_BattleMenuBlock.md) | `0x140D40950` | `battle` | pointer: the battle command menu block; its word +0x1B0 is the cursor row read by the command picker (also read as +432) |
 | [g_BattleMenuCursorMemory](g_BattleMenuCursorMemory.md) | `0x1408BA0D0` | `battle ui` | 17 bytes per unit slot: the last cursor row of the battle command menu of each unit (written by BattleCommand_StoreCursorRow and BattleCommand_CommitCursor) |
+| [g_BattleMenuListBlock](g_BattleMenuListBlock.md) | `0x1407831B0` | `ui system` | The battle menu list's block: word +0 rows shown, +2 rows past them, +6 / +8 / +0xA / +0xC / +0xE layout words, +0x10 / +0x18 / +0x20 the pointers to the list object's three word columns (written by... |
+| [g_BattleMenuListBlockB](g_BattleMenuListBlockB.md) | `0x14078DD40` | `ui system` | The same block for the twin family (BattleMenuB_BuildCommandList) |
+| [g_BattleMenuListFlags](g_BattleMenuListFlags.md) | `0x140D492D0` | `ui system` | uint16[80]: a flag word per battle menu list entry (4 = none held or the empty-list entry, 8 = cannot be used now), read through the block's pointers; word_140D49370 follows it |
+| [g_BattleMenuListFlagsB](g_BattleMenuListFlagsB.md) | `0x141853C40` | `ui system` | uint16[80]: the twin family's flag words; 0x141853C40 + 0xA0 is g_BattleUnitTable |
 | [g_BattleModeFlag](g_BattleModeFlag.md) | `0x141853C08` | `int` | 32-bit mode global the main loop sets around battles and the scene start; 1 while a random-encounter battle loads (seen live: 0 on the world map, 1 at the title card and deployment); MapRow_SelectVariation takes its... |
 | [g_BattleMsgObject](g_BattleMsgObject.md) | `0x143CDA388` | `ptr` | Pointer to the battle message object. |
 | [g_BattleMsgQueue](g_BattleMsgQueue.md) | `0x142FCF870` | `uint8[256]` | The deferred battle message queue: sixteen entries of sixteen bytes (id byte, unit byte, qword value). |
@@ -85,6 +89,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_CMesIdTable](g_CMesIdTable.md) | `0x143CDA340` | `ptr` | The cached result of the NXD registry lookup for table 172, the battle message text table. |
 | [g_CollectionTable](g_CollectionTable.md) | `0x143CDA4E8` | `UI system` | Cache of the Collection table (121); read by CollectionLists_Build, Collection_AnyObtained, CollectionList_DrawRow, CollectionDetail_Fill, ItemObtainedPanel_Fill |
 | [g_CommandKind](g_CommandKind.md) | `0x14067E010` | `uint8[256]` | Command id to command kind, one byte per row: 256 stock rows indexed by the command (skillset) byte. |
+| [g_CommandListKinds](g_CommandListKinds.md) | `0x140809922` | `ui system` | uint16 per command kind, 4 bytes apart: 1 = the kind's list is built from a byte list of items (Items, Throw, Iaido) |
 | [g_ConfigData](g_ConfigData.md) | `0x140C69690` | `void *` | The loaded config object; the settings record of ConfigSettings_Serialize starts 16 bytes in: byte +55 forwardEnabledType (0 enable, 1 disable, 2 disable in story scenes), byte +59 enableEventKeepAuto. |
 | [g_ContinuousBattleFlag](g_ContinuousBattleFlag.md) | `0x142FF9F04` | `battle` | Set to 1 at the first battle of a continuous sequence (ContinuousBattle_Begin) and by WorldEncounter_StartBattle (meaning: ?) |
 | [g_ContinuousBattleTimelineTable](g_ContinuousBattleTimelineTable.md) | `0x143CDA4B8` | `battle ui` | Cache of the ContinuousBattleTimeline table (231) |

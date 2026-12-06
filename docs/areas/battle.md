@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 617, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 106, Tables: 93.
+Functions: 616, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 106, Tables: 93.
 
-## Functions (617)
+## Functions (616)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -529,7 +529,6 @@ Functions: 617, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Fl
 | [sub_1402C4D1C](../functions/sub_1402C4D1C.md) | `0x1402C4D1C` | One of the battle unit panel builders: it fills the panel rows for a unit's equipment from the unit's item slots. |
 | [sub_1402C53F0](../functions/sub_1402C53F0.md) | `0x1402C53F0` | Run as a task by EventMode_DispatchTask; the part read picks the top unit of the placed party for a result page. |
 | [sub_1402DE564](../functions/sub_1402DE564.md) | `0x1402DE564` | A battle unit panel builder, the twin of the one at sub_1402C4D1C: it fills a unit's equipment rows from the unit's item slots. |
-| [sub_1402EA58C](../functions/sub_1402EA58C.md) | `0x1402EA58C` | The second item command list builder: it assembles the list of items a unit may use in battle and labels each entry with its count. |
 | [sub_1402FE1D0](../functions/sub_1402FE1D0.md) | `0x1402FE1D0` | A battle unit panel builder that also handles the small per-slot status icons next to each equipment row. |
 | [sub_1403067D0](../functions/sub_1403067D0.md) | `0x1403067D0` | Post-dispatch step for the physical formulas (id below 7): it filters the pending status set, checks the defender's state and flags the result. |
 | [sub_1403095E4](../functions/sub_1403095E4.md) | `0x1403095E4` | Executes a reaction ability: builds the result record the reaction causes from the reaction id in the word at 0x14186AFF0, or refuses an id it does not handle. |

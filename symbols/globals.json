@@ -414,6 +414,42 @@
       },
       "doc": "docs/globals/g_BattleMenuCursorMemory.md"
     },
+    "g_BattleMenuListBlock": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x7831b0"
+        }
+      },
+      "doc": "docs/globals/g_BattleMenuListBlock.md"
+    },
+    "g_BattleMenuListBlockB": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x78dd40"
+        }
+      },
+      "doc": "docs/globals/g_BattleMenuListBlockB.md"
+    },
+    "g_BattleMenuListFlags": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd492d0"
+        }
+      },
+      "doc": "docs/globals/g_BattleMenuListFlags.md"
+    },
+    "g_BattleMenuListFlagsB": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x1853c40"
+        }
+      },
+      "doc": "docs/globals/g_BattleMenuListFlagsB.md"
+    },
     "g_BattleModeFlag": {
       "area": "battle",
       "builds": {
@@ -710,6 +746,15 @@
         }
       },
       "doc": "docs/globals/g_CommandKind.md"
+    },
+    "g_CommandListKinds": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x809922"
+        }
+      },
+      "doc": "docs/globals/g_CommandListKinds.md"
     },
     "g_ConfigData": {
       "area": "save-data",

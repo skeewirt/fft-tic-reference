@@ -3,7 +3,7 @@
 - **Address:** `0x14030EEF0`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Unit_ListIaidoItems(int unit_slot, uint8_t command, uint8_t *out)`
-- **Callers:** sub_14023678C, sub_1402EA58C, sub_14030E174
+- **Callers:** BattleMenu_BuildCommandList, BattleMenuB_BuildCommandList, sub_14030E174
 - **Callees:** sub_14030DB88, sub_14030E368, qsort
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -25,7 +25,7 @@ The item list of the Iaido command: each usable Iaido ability as the katana item
 
 ## Referenced by
 
-- Called by: [sub_14023678C](sub_14023678C.md)
+- Called by: [BattleMenuB_BuildCommandList](BattleMenuB_BuildCommandList.md), [BattleMenu_BuildCommandList](BattleMenu_BuildCommandList.md)
 
 ## Notes
 

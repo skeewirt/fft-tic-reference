@@ -17,7 +17,7 @@ A second published alias of the list object, written by the task functions that 
 
 ## Referenced by
 
-- Written by: [sub_140236468](../functions/sub_140236468.md), [sub_1402366C0](../functions/sub_1402366C0.md)
+- Written by: [BattleMenu_ClearCommandList](../functions/BattleMenu_ClearCommandList.md), [sub_140236468](../functions/sub_140236468.md)
 
 ## Open questions
 

@@ -3,7 +3,7 @@
 - **Address:** `0x14030EA38`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Unit_ListArithmeticksSpells(int unit_slot, uint8_t command, int16_t *out)`
-- **Callers:** sub_14023678C, sub_1402EA58C, sub_14030E174
+- **Callers:** BattleMenu_BuildCommandList, BattleMenuB_BuildCommandList, sub_14030E174
 - **Callees:** sub_14030DB88, sub_14030E368, AbilityAction_GetRecord
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -26,7 +26,7 @@ The spells Arithmeticks can cast for a unit: every usable action with action-rec
 
 ## Referenced by
 
-- Called by: [sub_14023678C](sub_14023678C.md), [sub_1402EA58C](sub_1402EA58C.md), [sub_14030E174](sub_14030E174.md)
+- Called by: [BattleMenuB_BuildCommandList](BattleMenuB_BuildCommandList.md), [BattleMenu_BuildCommandList](BattleMenu_BuildCommandList.md), [sub_14030E174](sub_14030E174.md)
 
 ## Notes
 

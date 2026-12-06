@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3011 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3012 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -158,9 +158,13 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleLoad_StepFresh](BattleLoad_StepFresh.md) | `0x1403044EC` | [Graphics](../areas/graphics.md) | State machine of one battle scene load: prepares, builds the roster queue, loads every queued look through CharaPalette_ReloadForShape and starts the battle turn engine. |
 | [BattleMain_SetPanelJobRecord](BattleMain_SetPanelJobRecord.md) | `0x14010141C` | [Battle](../areas/battle.md) | Stores a job record (the first 92 bytes) into one of the battle main screen's two unit panel blocks. |
 | [BattleMap_GetTileRecord](BattleMap_GetTileRecord.md) | `0x140249000` | [Battle](../areas/battle.md) | Returns the address of the 8-byte tile record for a map position, clamping every coordinate into the map. |
+| [BattleMenu_BuildCommandList](BattleMenu_BuildCommandList.md) | `0x14023678C` | [UI framework](../areas/ui-framework.md) | Builds the list a battle command opens (a set's abilities, the Items, Throw, Iaido or Aim list, the Arithmeticks queries and spells) into the battle menu list object, with each entry's numbers and greying, and lays... |
+| [BattleMenu_ClearCommandList](BattleMenu_ClearCommandList.md) | `0x1402366C0` | [UI framework](../areas/ui-framework.md) | Clears the battle menu list object g_ListAlias names, and its flag words, before a command menu is built. |
 | [BattleMenu_ConfirmRow](BattleMenu_ConfirmRow.md) | `0x140237B18` | [Battle](../areas/battle.md) | Acts on a confirmed battle command menu row: picks the follow-up screen code and starts the scene task that shows it. |
 | [BattleMenu_RunCommandPicker](BattleMenu_RunCommandPicker.md) | `0x140236F14` | [Battle](../areas/battle.md) | Runs the follow-up screens of the confirmed command row: it opens the command's list screen through BattleMenu_ConfirmRow, waits for the choice, remembers the cursor row per unit and repeats for the nested list levels. |
 | [BattleMenu_RunStep](BattleMenu_RunStep.md) | `0x1402381C4` | [Battle](../areas/battle.md) | Runs one step of the battle menu step table: sets the current menu and starts the step's task. |
+| [BattleMenuB_BuildCommandList](BattleMenuB_BuildCommandList.md) | `0x1402EA58C` | [UI framework](../areas/ui-framework.md) | The twin of BattleMenu_BuildCommandList over the other family's globals. |
+| [BattleMenuB_ClearCommandList](BattleMenuB_ClearCommandList.md) | `0x1402EA4C0` | [UI framework](../areas/ui-framework.md) | The twin of BattleMenu_ClearCommandList: the same clear with the flag words g_BattleMenuListFlagsB. |
 | [BattleMsg_BannerHandlerA](BattleMsg_BannerHandlerA.md) | `0x1400E8930` | [UI framework](../areas/ui-framework.md) | Handler body that shows the centre banner after its agent's vfunc +16 returns true: it calls UIMessageBanner_Show with the battle banner object, the descriptor and the enable flag. |
 | [BattleMsg_BannerHandlerB](BattleMsg_BannerHandlerB.md) | `0x1400E8A84` | [UI framework](../areas/ui-framework.md) | Second handler body on the banner path: like BattleMsg_BannerHandlerA it calls UIMessageBanner_Show with the battle banner object, the descriptor and the enable flag after its agent's vfunc +16 test. |
 | [BattleMsg_BuildArgs](BattleMsg_BuildArgs.md) | `0x1400F79D0` | [Data access](../areas/data.md) | Fills the format-argument vector for a message descriptor: selects the message id, then pushes the values that replace the template's <string=lstrN> and <num=...> placeholders. |
@@ -2281,8 +2285,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_140231C9C](sub_140231C9C.md) | `0x140231C9C` | [Data access](../areas/data.md) | Resolves one text id through the shared pool decoder and passes the result to the text helper. |
 | [sub_140233588](sub_140233588.md) | `0x140233588` | [Battle](../areas/battle.md) | A battle scene task, started by BattleMsg_Dispatch for message kind 5, that shows and voices the line a unit speaks when it starts an ability (the SpellMessage row of its voice pattern). |
 | [sub_140236468](sub_140236468.md) | `0x140236468` | [UI framework](../areas/ui-framework.md) | A scene task that publishes the shared list object and keeps the selection and skip state in step. |
-| [sub_1402366C0](sub_1402366C0.md) | `0x1402366C0` | [UI framework](../areas/ui-framework.md) | Prepares the shared list object: it publishes the list pointer and fills the static word array the list uses for empty cells. |
-| [sub_14023678C](sub_14023678C.md) | `0x14023678C` | [UI framework](../areas/ui-framework.md) | Fills the item list cells of an inventory or equipment screen. |
 | [sub_1402371F8](sub_1402371F8.md) | `0x1402371F8` | [Battle](../areas/battle.md) | Builds the rows of the battle command page and pushes each row's label and state into the list widget. |
 | [sub_140237CD0](sub_140237CD0.md) | `0x140237CD0` | [Battle](../areas/battle.md) | Turns the cursor's list cell into a kind-6 battle message entry. |
 | [sub_140237FA4](sub_140237FA4.md) | `0x140237FA4` | [Battle](../areas/battle.md) | Commits the highlighted command-list cell into the selection message words. |
@@ -2410,7 +2412,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_1402DF374](sub_1402DF374.md) | `0x1402DF374` | [Event system](../areas/event-system.md) | Builds and runs an event message scene: it resolves the message text, places the speaking units and their sprites, and waits frame by frame until the message ends. |
 | [sub_1402E1604](sub_1402E1604.md) | `0x1402E1604` | [UI framework](../areas/ui-framework.md) | The second copy of the classic item-icon state setter; it fills the same 16 by 16 tile state from the item record's icon bytes. |
 | [sub_1402E1C64](sub_1402E1C64.md) | `0x1402E1C64` | [UI framework](../areas/ui-framework.md) | Second item list screen constructor. |
-| [sub_1402EA58C](sub_1402EA58C.md) | `0x1402EA58C` | [Battle](../areas/battle.md) | The second item command list builder: it assembles the list of items a unit may use in battle and labels each entry with its count. |
 | [sub_1402EC9D0](sub_1402EC9D0.md) | `0x1402EC9D0` | [Data access](../areas/data.md) | The menu-side text-id command thunk. |
 | [sub_1402EEC2C](sub_1402EEC2C.md) | `0x1402EEC2C` | [Items and shops](../areas/items.md) | Sums the prices of the five items a party unit has equipped and adds a fixed base amount. |
 | [sub_1402F2500](sub_1402F2500.md) | `0x1402F2500` | [Event system](../areas/event-system.md) | Records the music sound id a command script asked for: frees the old slot, binds the id to a slot and stores the id with the slot in the 16-bit word of the command state. |

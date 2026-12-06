@@ -25,7 +25,7 @@ The static item-list cell store: 82 two-byte cells (kind tag in bits 15..11, id 
 ## Behavior
 
 - V: cell i is at static object 0x1418716A0 + 2*i; the object pointer is 0x141871698, set once at startup by sub_1403166C0. 17 word readers in 10 functions and 9 word writers in 3 functions were read, all 16-bit; no 32-bit per-cell field exists.
-- V: two near-identical builders (sub_14023678C and sub_1402EA58C) write 0x3800 | id or 0x7000 | id; a value of 8 goes to a separate static array (0x140D492D0), not to the cell array.
+- V: two near-identical builders (BattleMenu_BuildCommandList and BattleMenuB_BuildCommandList) write 0x3800 | id or 0x7000 | id; a value of 8 goes to a separate static array (0x140D492D0), not to the cell array.
 - V: the object is rebuilt per list build, never allocated or freed, and has no length header (the build count is a local; the visible window is held in two words, 0x1407831B0 and 0x1407831B2).
 - V: published views: 0x1407831C0 = the object, 0x1407831C8 = object + 0xA4, 0x1407831D0 = object + 0x148, 0x1407831D8 = the separate static array. 0x14184A9B0 is an alias of the object pointer, written through by 11 task functions.
 - I: the 11 id bits are the text-id index field, so the 0x800 ceiling of format TextId applies to a cell; the cell cannot carry a 16-bit item id.

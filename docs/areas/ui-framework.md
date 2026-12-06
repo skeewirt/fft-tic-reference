@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 930, Structures: 162, Globals: 8, Registries: 29, File formats: 7, Flows: 8, Observed behaviours: 58, Tables: 233.
+Functions: 932, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Flows: 8, Observed behaviours: 58, Tables: 233.
 
-## Functions (930)
+## Functions (932)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -22,6 +22,10 @@ Functions: 930, Structures: 162, Globals: 8, Registries: 29, File formats: 7, Fl
 | [AnnounceBanner_Show](../functions/AnnounceBanner_Show.md) | `0x1401527C0` | Fills and shows the announcement banner for one UIAnnounce row. |
 | [BattleDialog_SetDialog](../functions/BattleDialog_SetDialog.md) | `0x14014D4CC` | Loads a UIDialog row into the battle dialog's first confirm window and copies its message and option count. |
 | [BattleDialog_SetSecondDialog](../functions/BattleDialog_SetSecondDialog.md) | `0x14013FFFC` | Loads UIDialog row 100 into the battle dialog's second confirm window. |
+| [BattleMenu_BuildCommandList](../functions/BattleMenu_BuildCommandList.md) | `0x14023678C` | Builds the list a battle command opens (a set's abilities, the Items, Throw, Iaido or Aim list, the Arithmeticks queries and spells) into the battle menu list object, with each entry's numbers and greying, and lays... |
+| [BattleMenu_ClearCommandList](../functions/BattleMenu_ClearCommandList.md) | `0x1402366C0` | Clears the battle menu list object g_ListAlias names, and its flag words, before a command menu is built. |
+| [BattleMenuB_BuildCommandList](../functions/BattleMenuB_BuildCommandList.md) | `0x1402EA58C` | The twin of BattleMenu_BuildCommandList over the other family's globals. |
+| [BattleMenuB_ClearCommandList](../functions/BattleMenuB_ClearCommandList.md) | `0x1402EA4C0` | The twin of BattleMenu_ClearCommandList: the same clear with the flag words g_BattleMenuListFlagsB. |
 | [BattleMsg_BannerHandlerA](../functions/BattleMsg_BannerHandlerA.md) | `0x1400E8930` | Handler body that shows the centre banner after its agent's vfunc +16 returns true: it calls UIMessageBanner_Show with the battle banner object, the descriptor and the enable flag. |
 | [BattleMsg_BannerHandlerB](../functions/BattleMsg_BannerHandlerB.md) | `0x1400E8A84` | Second handler body on the banner path: like BattleMsg_BannerHandlerA it calls UIMessageBanner_Show with the battle banner object, the descriptor and the enable flag after its agent's vfunc +16 test. |
 | [BattleMsg_InitHandlerTable](../functions/BattleMsg_InitHandlerTable.md) | `0x1400E28D0` | Fills an object's battle-message handler slots from the table based at a1+2528. |
@@ -639,8 +643,6 @@ Functions: 930, Structures: 162, Globals: 8, Registries: 29, File formats: 7, Fl
 | [sub_14022AFEC](../functions/sub_14022AFEC.md) | `0x14022AFEC` | Builds an item list screen: it initialises the screen-state record selected by a global screen index and fills the list cells with icons and text ids. |
 | [sub_14022F868](../functions/sub_14022F868.md) | `0x14022F868` | The action list menu: a scene task that lists a unit's actions and reads the chosen cell. |
 | [sub_140236468](../functions/sub_140236468.md) | `0x140236468` | A scene task that publishes the shared list object and keeps the selection and skip state in step. |
-| [sub_1402366C0](../functions/sub_1402366C0.md) | `0x1402366C0` | Prepares the shared list object: it publishes the list pointer and fills the static word array the list uses for empty cells. |
-| [sub_14023678C](../functions/sub_14023678C.md) | `0x14023678C` | Fills the item list cells of an inventory or equipment screen. |
 | [sub_140242AFC](../functions/sub_140242AFC.md) | `0x140242AFC` | Initialises one 0x20-byte UI element: screen position, texture coordinates, size, and a packed flag word, from a source record and a rectangle. |
 | [sub_14029554C](../functions/sub_14029554C.md) | `0x14029554C` | Pure this-adjusting thunk: forwards (a1 + 16, a2, a3) to sub_1402AB5B0, the gadget event dispatcher. |
 | [sub_14029643C](../functions/sub_14029643C.md) | `0x14029643C` | Fills one row of a multi-column item list, choosing the row filler by a kind argument. |
@@ -939,11 +941,12 @@ Functions: 930, Structures: 162, Globals: 8, Registries: 29, File formats: 7, Fl
 | [ZodiacStone_FillTip](../functions/ZodiacStone_FillTip.md) | `0x14016D72C` | Fills the stone's tip (icon, name, summary). |
 | [ZodiacStoneBoard_Setup](../functions/ZodiacStoneBoard_Setup.md) | `0x14016C414` | Sets up the Zodiac Stone board: for each of the 13 stones picks the row to show, plays the stone's state and sets its name. |
 
-## Structures (162)
+## Structures (163)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
 | [AvailabilityFlag](../structs/AvailabilityFlag.md) | 1 | One row of the GridAvailableTemplate table. |
+| [BattleMenuList](../structs/BattleMenuList.md) | 904 | The list a battle command opens (its abilities, items or other entries), built into the static block that g_ListObjectPtr and g_ListAlias point at (0x1418716A0, the address the AI code uses as its current-action... |
 | [BgmModeScreen](../structs/BgmModeScreen.md) |  | The music player screen (UIAddonFFTOBGMMode): its two track lists and the state of the list and title language. |
 | [CharGridCell](../structs/CharGridCell.md) | 1 | One row of the CharGridOrder table. |
 | [ClassicSubtitleStepper](../structs/ClassicSubtitleStepper.md) |  | The stepper of the classic-movie subtitle window (ClassicSubtitles_Step): the current layout state and the keep-shown byte. |
