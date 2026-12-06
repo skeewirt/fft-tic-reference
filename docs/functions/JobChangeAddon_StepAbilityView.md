@@ -18,7 +18,7 @@ The cursor step of the Job Abilities view (the job command row and each tab's ab
 - V: otherwise, unless sub_1402A2964(addon + 176) reports the confirm window busy, it steps from the cursor (the view's list gadget at +0x1E88, cursor at +0x1EE8): ListIndex_StepByInput(from, 2, count - 1, columns, a4, a5, 0) with the GUIComponentList's count (+648) and columns (+652); a step that returns the same index ends the move.
 - V: the target's slot is read with GUIComponentList_GetItemComponent: a slot of kind 10 whose selectable byte +0x23B is set gets the cursor (UIListGadget_SetCursor(gadget, target, target, 0), when it differs from the starting cursor); a slot with the byte clear (a header or a blank) is stepped over from there; at most 10 steps.
 - V: a target outside the shown window has no slot (GetItemComponent returns 0): that step neither moves the cursor nor advances, so the remaining tries repeat it and the cursor stays.
-- V (seen live, a tab of 172 abilities): the cursor stopped on the last line above a header that lay below the shown window and never reached the next tab; a tab of 28 abilities stopped the same way above its next header. A view that fits its window has a slot for every row.
+- V (seen live, a tab of 172 abilities): the cursor stopped on the last line above a header that lay below the shown window and never reached the next tab.
 
 ## State touched
 
