@@ -23256,6 +23256,23 @@
       },
       "doc": "docs/functions/JobAbilityList_Build.md"
     },
+    "JobAbilityPairList_Init": {
+      "area": "job-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 10,
+            "mnemonics": "sha256:cfd9cde1f605e66075f44272bc6ea62b9301fdd018d60827db2aefccfa55f425",
+            "size": 37
+          },
+          "rva": "0xe114",
+          "size": 37
+        }
+      },
+      "doc": "docs/functions/JobAbilityPairList_Init.md"
+    },
     "JobChangeAddon_SetState": {
       "area": "job-list",
       "builds": {
@@ -23579,6 +23596,23 @@
       },
       "doc": "docs/functions/JobMenu_ReadNextLevelJp.md"
     },
+    "JobPageList_AddRow": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:c3a386dbd165f3201da4e55509c510242d944e7c4d5b35d4487667560853f7e9",
+            "insn_count": 46,
+            "mnemonics": "sha256:d4a99926909740bcf39d3199b0c8a3a4b492c368113b57c5a2ea24d68129661e",
+            "size": 162
+          },
+          "rva": "0x116140",
+          "size": 162
+        }
+      },
+      "doc": "docs/functions/JobPageList_AddRow.md"
+    },
     "JobRecord_FillIconAndGenericFlag": {
       "area": "job-tree",
       "builds": {
@@ -23765,6 +23799,23 @@
         }
       },
       "doc": "docs/functions/JobScreen_FindJobOfSkillset.md"
+    },
+    "JobScreen_IsInnateAbility": {
+      "area": "job-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 32,
+            "mnemonics": "sha256:09fd475364fda5c3619c913cbc348bdefd5bc00379109d3241d63c61a2107c98",
+            "size": 93
+          },
+          "rva": "0x289f4c",
+          "size": 93
+        }
+      },
+      "doc": "docs/functions/JobScreen_IsInnateAbility.md"
     },
     "JobScreen_OpenJobPage": {
       "area": "job-list",
@@ -39099,6 +39150,23 @@
         }
       },
       "doc": "docs/functions/UIResourceHandle_New.md"
+    },
+    "UIRowArray180_Push": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 34,
+            "mnemonics": "sha256:74083aaea83a6f0707e4e67152dfd556674c33d15bf39d9abc6462f24c2356b4",
+            "size": 140
+          },
+          "rva": "0x1c8d80",
+          "size": 140
+        }
+      },
+      "doc": "docs/functions/UIRowArray180_Push.md"
     },
     "UISaveLoad_OnEvent": {
       "area": "ui-framework",

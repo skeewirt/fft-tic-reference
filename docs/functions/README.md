@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2993 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2997 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1384,6 +1384,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Job_LevelFromTotalJp](Job_LevelFromTotalJp.md) | `0x140278D5C` | [Job data](../areas/job-data.md) | Returns the job level (0..8) a total JP gives: how many of the 8 GeneralJob thresholds it reaches. |
 | [Job_ReadLearnedBitsForBattle](Job_ReadLearnedBitsForBattle.md) | `0x14020D190` | [Battle](../areas/battle.md) | Applies learning by being hit: sets the learned bit of every unlearned slot of the learner's current job that holds the ability that hit (3 bytes at C +162 + 3*index), then posts the learning notification. |
 | [JobAbilityList_Build](JobAbilityList_Build.md) | `0x1402867BC` | [Job data](../areas/job-data.md) | Builds the list of abilities shown for a job (skill-set abilities filtered by tab) for the job screen, learn menu and job-list availability tests. |
+| [JobAbilityPairList_Init](JobAbilityPairList_Init.md) | `0x14000E114` | [Job data](../areas/job-data.md) | Startup initialiser of g_JobAbilityPairList: 146 rows set to (job 0, id 0xFFFF). |
 | [JobChange_FillUnitEntry](JobChange_FillUnitEntry.md) | `0x14033751C` | [Job list and unlock](../areas/job-list.md) | Fills one 704-byte unit entry of the job-change screen: unit name, job list state, the current JobRecord/icon and the five equipped ability ids. |
 | [JobChange_RunPreviewAnim](JobChange_RunPreviewAnim.md) | `0x140367F38` | [Job list and unlock](../areas/job-list.md) | Runs the job-change preview: builds scratch sprite/palette buffers and drives the change-animation node for the chosen job. |
 | [JobChangeAddon_SetState](JobChangeAddon_SetState.md) | `0x14012FC6C` | [Job list and unlock](../areas/job-list.md) | Switches the job-change list addon (UIAddonFFTOUnitJobChange2) to a new mode and updates focus, tab bar, sprite requests and cursor for that mode. |
@@ -1403,6 +1404,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [JobMenu2_BuildJobList](JobMenu2_BuildJobList.md) | `0x14039250C` | [Job data](../areas/job-data.md) | Builds the job list of the unit qword_141D3B778 points at into word_143C521A0 (ended by -1) for the job menu whose rows sub_14039297C fills: its own job first, then each unlocked job. |
 | [JobMenu2_ReadNextLevelJp](JobMenu2_ReadNextLevelJp.md) | `0x1403928D4` | [Job data](../areas/job-data.md) | The second copy of JobMenu_ReadNextLevelJp: the next-level JP threshold of one job row, or a 'no next level' flag at level 8. |
 | [JobMenu_ReadNextLevelJp](JobMenu_ReadNextLevelJp.md) | `0x1402B9044` | [Job data](../areas/job-data.md) | The job screen's next-level JP of one row: the JP threshold of the next level, or a 'no next level' flag at level 8. |
+| [JobPageList_AddRow](JobPageList_AddRow.md) | `0x140116140` | [UI framework](../areas/ui-framework.md) | Adds one 180-byte ability row to the job page's list: the list gadget's count grows by one and the row is appended to its row array. |
 | [JobRecord_FillIconAndGenericFlag](JobRecord_FillIconAndGenericFlag.md) | `0x1400FBEB8` | [Job tree](../areas/job-tree.md) | Looks up the Job row, then the JobType table (id 0xC8) row, and stores an icon id (male/female) at out[0]; out[4] = 'not a generic job' flag. |
 | [JobRecord_FromJobId](JobRecord_FromJobId.md) | `0x1400FBB7C` | [Job data](../areas/job-data.md) | Builds the 148-byte job record used by the job tree and job-change screens from a job key and the unit's job arrays. |
 | [JobScreen_BuildAbilityTabList](JobScreen_BuildAbilityTabList.md) | `0x14028A770` | [Job tree](../areas/job-tree.md) | Builds the ability list of one tab for the party member the job screen has selected, then hands it to the job screen list builder. |
@@ -1414,6 +1416,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [JobScreen_FillUnitRows](JobScreen_FillUnitRows.md) | `0x1402B90D4` | [Job tree](../areas/job-tree.md) | Fills the job menu rows for the selected party unit: the static job record, the level and JP readers and the availability flags. |
 | [JobScreen_FindJobOfLearnedAbility](JobScreen_FindJobOfLearnedAbility.md) | `0x140367980` | [Job data](../areas/job-data.md) | The job whose learned rows list an ability, for one ability tab of the selected party unit (used when the Status panel shows an equipped ability). |
 | [JobScreen_FindJobOfSkillset](JobScreen_FindJobOfSkillset.md) | `0x140367888` | [Job data](../areas/job-data.md) | Finds which job a secondary skillset belongs to for the selected party unit: the first (job, skillset) pair of the unit's secondary list whose skillset matches, else the unit's own job; then hands (job, skillset) on. |
+| [JobScreen_IsInnateAbility](JobScreen_IsInnateAbility.md) | `0x140289F4C` | [Job data](../areas/job-data.md) | Whether a job has an ability innate, for the job screen's ability rows (sub_14028A8B0 marks such a row). |
 | [JobScreen_OpenJobPage](JobScreen_OpenJobPage.md) | `0x1402B9FB8` | [Job list and unlock](../areas/job-list.md) | Builds and shows the ability page of a job on the job screen: collects the unit's ability rows for the job and fills the page lists. |
 | [JobScreen_RefreshAfterChange](JobScreen_RefreshAfterChange.md) | `0x1402BD05C` | [Unit data](../areas/unit-data.md) | Refreshes the job/equip screen after a change: it copies the selected party record into the 0x1407B27xx record, the 0x141876E90 panel block and the 0x141876C80 tail record, then rebuilds the job list. |
 | [JobScreen_RefreshLearnList](JobScreen_RefreshLearnList.md) | `0x1402B9C20` | [Job tree](../areas/job-tree.md) | Refreshes the Learn page list after the job screen state changes, rebuilding the ability rows from the job list without spending JP. |
@@ -2792,6 +2795,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [UIRender_SubmitFrame](UIRender_SubmitFrame.md) | `0x1403B9844` | [Graphics](../areas/graphics.md) | End-of-frame UI submission: composites every prepared layer, sorts the commands of all 32 contexts, merges them into one stream and executes it. |
 | [UIResourceHandle_Delete](UIResourceHandle_Delete.md) | `0x1403D99C0` | [UI framework](../areas/ui-framework.md) | Scalar deleting destructor (vtable method) of the UIResourceHandle class: resets the vtable, runs the base destructor and frees the 104-byte object when bit 0 of flags is set. |
 | [UIResourceHandle_New](UIResourceHandle_New.md) | `0x1403D9A00` | [UI framework](../areas/ui-framework.md) | Factory: allocates a 104-byte UIResourceHandle through the allocator object at qword_143CDAA80 (+8) and constructs it. |
+| [UIRowArray180_Push](UIRowArray180_Push.md) | `0x1401C8D80` | [UI framework](../areas/ui-framework.md) | Appends a 180-byte row to a growable row array (begin, end, capacity at +8, +16, +24). |
 | [UISaveLoad_OnEvent](UISaveLoad_OnEvent.md) | `0x1401833C4` | [UI framework](../areas/ui-framework.md) | Maps the save/load screen's event numbers 0..8 to state changes, stored selection values and pause-style prompts. |
 | [UISaveLoad_Open](UISaveLoad_Open.md) | `0x140183580` | [UI framework](../areas/ui-framework.md) | Opens the save/load screen: it selects the load mode, starts the screen's music transition, fades the UI to state 9, and sets the save/load agent's own state machine to state 1. |
 | [UISaveLoad_StateEnter](UISaveLoad_StateEnter.md) | `0x1401838F0` | [Save data](../areas/save-data.md) | Agent state 4 of the save/load screen: the hand-off from the loaded save index to the live list. |

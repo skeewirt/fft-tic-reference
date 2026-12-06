@@ -17,6 +17,7 @@ Fills the job screen's detail panel for a job: the skillset header row and the f
 - V: the unit is g_PartyUnits[word_141811428]; when it is not in a special state (+62 <= 0) and the job is its own, the header shows its secondary skillset (+94), otherwise the job's JobTable row skillset (row guard: job < 0x40 + 0x6E, built in a register).
 - V: adds the header record (JobCommand row of the skillset, JobRecord_FromJobId) to the UI list, then for tabs 0..3 the rows of JobScreen_BuildJobTabRows (or sub_14028A770 for the own job) through sub_140367AA0.
 - V: called from JobScreen_UpdateState with the job of the selected tree / list entry (or -1).
+- V: the rows come from a stack list of 146 rows of 8 bytes (at rsp + 0x1F0, a frame offset; word 0 = 0 and word 1 = all ones per row before each build); for each tab the builder's count rows go to the page list one by one through sub_140367AA0 and JobPageList_AddRow, whose row array grows, so the 146 rows are the only bound.
 
 ## State touched
 

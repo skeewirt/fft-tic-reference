@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 919, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Flows: 8, Observed behaviours: 58, Tables: 234.
+Functions: 921, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Flows: 8, Observed behaviours: 58, Tables: 234.
 
-## Functions (919)
+## Functions (921)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -440,6 +440,7 @@ Functions: 919, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Fl
 | [ItemIcon_Set](../functions/ItemIcon_Set.md) | `0x14022A9E4` | Fills the small draw state of one classic item icon from the item record's two icon bytes: a 16 by 16 tile in a shared sheet and a palette selector. |
 | [ItemList_GetPossessionIndex](../functions/ItemList_GetPossessionIndex.md) | `0x1402C437C` | Maps a possession-list row to the item or UI table row behind it: it switches on the list text id, walks the list element, and treats an entry at or above 261 as a UI table 0xEC row rather than an item. |
 | [ItemObtainedPanel_Fill](../functions/ItemObtainedPanel_Fill.md) | `0x1401A4A40` | Fills the 'obtained' panel for a book or a collection entry (part read). |
+| [JobPageList_AddRow](../functions/JobPageList_AddRow.md) | `0x140116140` | Adds one 180-byte ability row to the job page's list: the list gadget's count grows by one and the row is appended to its row array. |
 | [JobScreen_BuildJobTabRows](../functions/JobScreen_BuildJobTabRows.md) | `0x14028A6E8` | The ability rows of one tab of a job on the job screen, for a party unit. |
 | [JobScreen_FillStaticParty](../functions/JobScreen_FillStaticParty.md) | `0x14039231C` | Copies a work record's per-job arrays into the static party-shaped record at 0x143C51F10 that the job screen readers sub_140392800 / sub_14039284C / sub_140392884 read through qword_141D3B778. |
 | [JobScreen_ShowJobAbilities](../functions/JobScreen_ShowJobAbilities.md) | `0x1402BA1FC` | Fills the job screen's detail panel for a job: the skillset header row and the four ability tabs of the current party unit. |
@@ -838,6 +839,7 @@ Functions: 919, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Fl
 | [UIRender_QueueImageDraw](../functions/UIRender_QueueImageDraw.md) | `0x1403B84EC` | Appends a type-34 (image) command that carries a copy of the draw state, flagging the layer used and recording whether the draw state asks for a flag at bit 12. |
 | [UIResourceHandle_Delete](../functions/UIResourceHandle_Delete.md) | `0x1403D99C0` | Scalar deleting destructor (vtable method) of the UIResourceHandle class: resets the vtable, runs the base destructor and frees the 104-byte object when bit 0 of flags is set. |
 | [UIResourceHandle_New](../functions/UIResourceHandle_New.md) | `0x1403D9A00` | Factory: allocates a 104-byte UIResourceHandle through the allocator object at qword_143CDAA80 (+8) and constructs it. |
+| [UIRowArray180_Push](../functions/UIRowArray180_Push.md) | `0x1401C8D80` | Appends a 180-byte row to a growable row array (begin, end, capacity at +8, +16, +24). |
 | [UISaveLoad_OnEvent](../functions/UISaveLoad_OnEvent.md) | `0x1401833C4` | Maps the save/load screen's event numbers 0..8 to state changes, stored selection values and pause-style prompts. |
 | [UISaveLoad_Open](../functions/UISaveLoad_Open.md) | `0x140183580` | Opens the save/load screen: it selects the load mode, starts the screen's music transition, fades the UI to state 9, and sets the save/load agent's own state machine to state 1. |
 | [UiScript_OpAdvanceOpening](../functions/UiScript_OpAdvanceOpening.md) | `0x140329FEC` | Slot 22: advances the window opening stage. |

@@ -2,9 +2,9 @@
 
 Job table accessors, job records, skillsets, learning and job icon paths.
 
-Functions: 49, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 35, Tables: 15.
+Functions: 51, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 35, Tables: 15.
 
-## Functions (49)
+## Functions (51)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -22,6 +22,7 @@ Functions: 49, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed beh
 | [Job_LearnAbilityByMenu](../functions/Job_LearnAbilityByMenu.md) | `0x14028936C` | Marks an ability as learned in the current party member's record when the player buys it in the job menu, then refreshes the hidden Onion Knight level and posts the learning notification. |
 | [Job_LevelFromTotalJp](../functions/Job_LevelFromTotalJp.md) | `0x140278D5C` | Returns the job level (0..8) a total JP gives: how many of the 8 GeneralJob thresholds it reaches. |
 | [JobAbilityList_Build](../functions/JobAbilityList_Build.md) | `0x1402867BC` | Builds the list of abilities shown for a job (skill-set abilities filtered by tab) for the job screen, learn menu and job-list availability tests. |
+| [JobAbilityPairList_Init](../functions/JobAbilityPairList_Init.md) | `0x14000E114` | Startup initialiser of g_JobAbilityPairList: 146 rows set to (job 0, id 0xFFFF). |
 | [JobCommand_SameGroup](../functions/JobCommand_SameGroup.md) | `0x1400F7334` | True when two job command ids are the same command: equal ids, or rows with the same group key. |
 | [JobCommandList_SetRecord](../functions/JobCommandList_SetRecord.md) | `0x140128990` | Hands a command preview to the Status screen's job command window (View Abilities): keeps a copy, fills the detail panel and the window's list of ability rows, and sets the list gadget's count. |
 | [JobCommandTable_GetRow](../functions/JobCommandTable_GetRow.md) | `0x1400F84F4` | Returns the JobCommand-en row (table 41, cache qword_143CDA2E0). |
@@ -35,6 +36,7 @@ Functions: 49, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed beh
 | [JobScreen_BuildTabList](../functions/JobScreen_BuildTabList.md) | `0x140367A30` | Builds the list of one tab of the ability screen of the selected party unit into word_142E93E40: tab 1 = the secondary skillsets as (job, skillset) entries, tabs 2..5 = sub_14028A8B0's lists. |
 | [JobScreen_FindJobOfLearnedAbility](../functions/JobScreen_FindJobOfLearnedAbility.md) | `0x140367980` | The job whose learned rows list an ability, for one ability tab of the selected party unit (used when the Status panel shows an equipped ability). |
 | [JobScreen_FindJobOfSkillset](../functions/JobScreen_FindJobOfSkillset.md) | `0x140367888` | Finds which job a secondary skillset belongs to for the selected party unit: the first (job, skillset) pair of the unit's secondary list whose skillset matches, else the unit's own job; then hands (job, skillset) on. |
+| [JobScreen_IsInnateAbility](../functions/JobScreen_IsInnateAbility.md) | `0x140289F4C` | Whether a job has an ability innate, for the job screen's ability rows (sub_14028A8B0 marks such a row). |
 | [JobTable_GetNameText](../functions/JobTable_GetNameText.md) | `0x1400F4800` | Copies one of the four Job text slots (name +8, name_2 +0x0C, description +0x10, description_2 +0x14) into out, chosen by the kind (0 name, 1 help text) and the variant (0 or 1), falling back to the other variant... |
 | [JobTable_GetRow](../functions/JobTable_GetRow.md) | `0x1400F8574` | Returns the Job-en row for a job key (null if missing). |
 | [Party_CountMasteredJobs](../functions/Party_CountMasteredJobs.md) | `0x140348828` | Counts the generic jobs whose every ability is learned and returns half of that count, capped at 7. |

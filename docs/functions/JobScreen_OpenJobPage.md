@@ -19,6 +19,7 @@ Builds and shows the ability page of a job on the job screen: collects the unit'
 - V: for each entry calls sub_140367AA0 and the page-list adders sub_14012EF90 / sub_14012F000 of the list addon.
 - V: ends by selecting the first page row (sub_14028D8F4) when `flag` is set and rows exist, or clearing it (sub_1402A286C).
 - I: purpose from the call pattern; only caller is JobScreen_UpdateState (0x368D4A, 0x368E85).
+- V: its 146-row list is a stack frame at rsp + 0xF0 (a frame offset); the rows go to the page list through sub_140367AA0 and JobPageList_AddRow (a growable array of 180-byte rows).
 
 ## State touched
 
