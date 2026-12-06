@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2990 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+2993 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -11,6 +11,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [AbilityAction_BuildWorkingCopy](AbilityAction_BuildWorkingCopy.md) | `0x1402BAE24` | [Ability data](../areas/ability-data.md) | Creates the writable ability action table: copies the executable's built-in table of 368 records (20 bytes each) and then overwrites fields from the OverrideAbilityActionData nxd table (id 247). |
 | [AbilityAction_GetRecord](AbilityAction_GetRecord.md) | `0x1402BB060` | [Ability data](../areas/ability-data.md) | Returns a pointer to the 20-byte action record of an ability, building the working table on first use. |
 | [AbilityHelp_SetCostSpeedElement](AbilityHelp_SetCostSpeedElement.md) | `0x1402A19BC` | [UI framework](../areas/ui-framework.md) | Shows or hides the MP cost, the speed and the element icon of the ability help panel. |
+| [AbilityRow_FillFixedOrTerrain](AbilityRow_FillFixedOrTerrain.md) | `0x1403351FC` | [Battle](../areas/battle.md) | Fills a battle ability row for one of three fixed cases (ability 479, ability 480, or the ability of the terrain the unit stands on) with the job that taught it. |
 | [AbilityRow_FillFromKey](AbilityRow_FillFromKey.md) | `0x1400FB8E4` | [Job data](../areas/job-data.md) | Fills the name part of an 88-byte display row from a key {16-bit id, kind byte}: an ability, or a job command when the kind byte is set. |
 | [AbilityTable_GetRow](AbilityTable_GetRow.md) | `0x1400F8474` | [Ability data](../areas/ability-data.md) | Returns the Ability NXD row for an ability id, or null when the table or row is missing. |
 | [Achievement_CounterReached](Achievement_CounterReached.md) | `0x1400DC984` | [UI framework](../areas/ui-framework.md) | Tells whether an achievement's counter has reached its threshold. |
@@ -225,6 +226,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BgmMode_PlaySelected](BgmMode_PlaySelected.md) | `0x1401C811C` | [UI framework](../areas/ui-framework.md) | Plays the track under the cursor of the music player. |
 | [BgmMode_SwitchTab](BgmMode_SwitchTab.md) | `0x1401C8308` | [UI framework](../areas/ui-framework.md) | Moves the music player between its two lists on the tab input actions. |
 | [BgmMode_ToggleTitleLanguage](BgmMode_ToggleTitleLanguage.md) | `0x1401C8438` | [UI framework](../areas/ui-framework.md) | Toggles the alternate track titles of the music player. |
+| [BitReader_ReadBits](BitReader_ReadBits.md) | `0x1403609F0` | [Job data](../areas/job-data.md) | Reads n bits, most significant first, from the bit stream the job-list builders point it at (a unit's learned bits). |
 | [BitStream_ReadBits](BitStream_ReadBits.md) | `0x140360A74` | [Job list and unlock](../areas/job-list.md) | MSB-first bit reader over the stream at `qword_143C49BF8`; the bit cursor is `dword_140906AAC`. |
 | [BlendDesc_FromWords](BlendDesc_FromWords.md) | `0x140051284` | [Graphics](../areas/graphics.md) | Unpacks packed render-target blend words into the Direct3D 12 blend description array of a pipeline state. |
 | [BonusEntitlement_IsOwned](BonusEntitlement_IsOwned.md) | `0x1401006F4` | [Application and startup](../areas/app-startup.md) | Answers whether the bonus entitlement of a SystemBonusEntitlement row is owned. |
@@ -1405,11 +1407,12 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [JobRecord_FromJobId](JobRecord_FromJobId.md) | `0x1400FBB7C` | [Job data](../areas/job-data.md) | Builds the 148-byte job record used by the job tree and job-change screens from a job key and the unit's job arrays. |
 | [JobScreen_BuildAbilityTabList](JobScreen_BuildAbilityTabList.md) | `0x14028A770` | [Job tree](../areas/job-tree.md) | Builds the ability list of one tab for the party member the job screen has selected, then hands it to the job screen list builder. |
 | [JobScreen_BuildJobTabRows](JobScreen_BuildJobTabRows.md) | `0x14028A6E8` | [UI framework](../areas/ui-framework.md) | The ability rows of one tab of a job on the job screen, for a party unit. |
-| [JobScreen_BuildLearnableList](JobScreen_BuildLearnableList.md) | `0x14028ACD8` | [Job tree](../areas/job-tree.md) | Builds the ability list a job page shows with the learned flags applied, using the unit learned-bit reader and the job tab builder. |
+| [JobScreen_BuildLearnableList](JobScreen_BuildLearnableList.md) | `0x14028ACD8` | [Job data](../areas/job-data.md) | Finds which of a unit's unlocked jobs taught it an ability: the first job whose list holds the ability learned, else the unit's current job. |
 | [JobScreen_BuildLearnList](JobScreen_BuildLearnList.md) | `0x1402B9598` | [Job tree](../areas/job-tree.md) | Builds the Learn page of the job screen: the job ability list, the JP cost and the learn action for the selected party unit. |
 | [JobScreen_BuildTabList](JobScreen_BuildTabList.md) | `0x140367A30` | [Job data](../areas/job-data.md) | Builds the list of one tab of the ability screen of the selected party unit into word_142E93E40: tab 1 = the secondary skillsets as (job, skillset) entries, tabs 2..5 = sub_14028A8B0's lists. |
 | [JobScreen_FillStaticParty](JobScreen_FillStaticParty.md) | `0x14039231C` | [UI framework](../areas/ui-framework.md) | Copies a work record's per-job arrays into the static party-shaped record at 0x143C51F10 that the job screen readers sub_140392800 / sub_14039284C / sub_140392884 read through qword_141D3B778. |
 | [JobScreen_FillUnitRows](JobScreen_FillUnitRows.md) | `0x1402B90D4` | [Job tree](../areas/job-tree.md) | Fills the job menu rows for the selected party unit: the static job record, the level and JP readers and the availability flags. |
+| [JobScreen_FindJobOfLearnedAbility](JobScreen_FindJobOfLearnedAbility.md) | `0x140367980` | [Job data](../areas/job-data.md) | The job whose learned rows list an ability, for one ability tab of the selected party unit (used when the Status panel shows an equipped ability). |
 | [JobScreen_FindJobOfSkillset](JobScreen_FindJobOfSkillset.md) | `0x140367888` | [Job data](../areas/job-data.md) | Finds which job a secondary skillset belongs to for the selected party unit: the first (job, skillset) pair of the unit's secondary list whose skillset matches, else the unit's own job; then hands (job, skillset) on. |
 | [JobScreen_OpenJobPage](JobScreen_OpenJobPage.md) | `0x1402B9FB8` | [Job list and unlock](../areas/job-list.md) | Builds and shows the ability page of a job on the job screen: collects the unit's ability rows for the job and fills the page lists. |
 | [JobScreen_RefreshAfterChange](JobScreen_RefreshAfterChange.md) | `0x1402BD05C` | [Unit data](../areas/unit-data.md) | Refreshes the job/equip screen after a change: it copies the selected party record into the 0x1407B27xx record, the 0x141876E90 panel block and the 0x141876C80 tail record, then rebuilds the job list. |
@@ -2331,7 +2334,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_140288788](sub_140288788.md) | `0x140288788` | [Unit data](../areas/unit-data.md) | Validates whether a unit can equip an id in a slot and whether the other hand's weapon conflicts with it; returns 1 for a legal pick, 0 for a legal-but-not-needed pick, and a negative value for a refusal. |
 | [sub_1402888E8](sub_1402888E8.md) | `0x1402888E8` | [Unit data](../areas/unit-data.md) | Sets a party unit's job, returns the old equipment to the inventory and, when asked, equips the best available set for the new job. |
 | [sub_14028916C](sub_14028916C.md) | `0x14028916C` | [Unit data](../areas/unit-data.md) | Writes one word into a party unit's ability slots (primary skillset, secondary skillset, reaction, support, movement) and re-derives the unit's state, used by the Status screen's ability lists and the combat sets... |
-| [sub_14028A474](sub_14028A474.md) | `0x14028A474` | [Job tree](../areas/job-tree.md) | Builds a list of the first 24 ability slots of a party unit's job, tagging each id with display bits, in 9 modes selected by a6. |
+| [sub_14028A474](sub_14028A474.md) | `0x14028A474` | [Job tree](../areas/job-tree.md) | Builds the job screen's rows (job, ability with display bits) from the first 24 positions of a job's tab list for a party unit, in 9 modes selected by a6. |
 | [sub_14028A8B0](sub_14028A8B0.md) | `0x14028A8B0` | [Job data](../areas/job-data.md) | Builds the ability list of a job-screen ability page for the selected party unit: the rows of the unit's own job plus the jobs 75..92, optionally sorted by a name-row order key. |
 | [sub_14028B180](sub_14028B180.md) | `0x14028B180` | [Items and shops](../areas/items.md) | Compares two item ids by one named record field and returns a signed ordering value. |
 | [sub_14028B354](sub_14028B354.md) | `0x14028B354` | [Items and shops](../areas/items.md) | Produces the numeric sort key of one item for one field. |

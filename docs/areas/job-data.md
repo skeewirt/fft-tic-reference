@@ -2,14 +2,15 @@
 
 Job table accessors, job records, skillsets, learning and job icon paths.
 
-Functions: 46, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 35, Tables: 15.
+Functions: 49, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 35, Tables: 15.
 
-## Functions (46)
+## Functions (49)
 
 | Name | Address | Purpose |
 |---|---|---|
 | [AbilityRow_FillFromKey](../functions/AbilityRow_FillFromKey.md) | `0x1400FB8E4` | Fills the name part of an 88-byte display row from a key {16-bit id, kind byte}: an ability, or a job command when the kind byte is set. |
 | [BattleUnit_BuildJobRecord](../functions/BattleUnit_BuildJobRecord.md) | `0x1400FCF80` | Builds the 148-byte job record of battle unit `slot` for the battle panels: its job, levels and JP, through JobRecord_FromJobId. |
+| [BitReader_ReadBits](../functions/BitReader_ReadBits.md) | `0x1403609F0` | Reads n bits, most significant first, from the bit stream the job-list builders point it at (a unit's learned bits). |
 | [GameState_ResetJobFlags](../functions/GameState_ResetJobFlags.md) | `0x14028433C` | New-game reset that initialises byte_1411A7490: 125 per-jobtype flags (at +21) to 1 and 21 per-generic-job flags (at +0) to (GeneralJob byte +0x78 == 0), then clears a block of party/story state. |
 | [GuiImage_SetIconById](../functions/GuiImage_SetIconById.md) | `0x1402A8F40` | Binds an icon image, chosen by its Icon table key, to a UI image object; used by many screens that show job, command or ability icons. |
 | [Icon_FormatPath](../functions/Icon_FormatPath.md) | `0x1400FC9A8` | Formats 'ui/ffto/icon/<path>' (or the same path with a texture-parts URI prefix) from Icon row iconKey (table 118, cache qword_143CDA328). |
@@ -30,7 +31,9 @@ Functions: 46, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed beh
 | [JobMenu2_ReadNextLevelJp](../functions/JobMenu2_ReadNextLevelJp.md) | `0x1403928D4` | The second copy of JobMenu_ReadNextLevelJp: the next-level JP threshold of one job row, or a 'no next level' flag at level 8. |
 | [JobMenu_ReadNextLevelJp](../functions/JobMenu_ReadNextLevelJp.md) | `0x1402B9044` | The job screen's next-level JP of one row: the JP threshold of the next level, or a 'no next level' flag at level 8. |
 | [JobRecord_FromJobId](../functions/JobRecord_FromJobId.md) | `0x1400FBB7C` | Builds the 148-byte job record used by the job tree and job-change screens from a job key and the unit's job arrays. |
+| [JobScreen_BuildLearnableList](../functions/JobScreen_BuildLearnableList.md) | `0x14028ACD8` | Finds which of a unit's unlocked jobs taught it an ability: the first job whose list holds the ability learned, else the unit's current job. |
 | [JobScreen_BuildTabList](../functions/JobScreen_BuildTabList.md) | `0x140367A30` | Builds the list of one tab of the ability screen of the selected party unit into word_142E93E40: tab 1 = the secondary skillsets as (job, skillset) entries, tabs 2..5 = sub_14028A8B0's lists. |
+| [JobScreen_FindJobOfLearnedAbility](../functions/JobScreen_FindJobOfLearnedAbility.md) | `0x140367980` | The job whose learned rows list an ability, for one ability tab of the selected party unit (used when the Status panel shows an equipped ability). |
 | [JobScreen_FindJobOfSkillset](../functions/JobScreen_FindJobOfSkillset.md) | `0x140367888` | Finds which job a secondary skillset belongs to for the selected party unit: the first (job, skillset) pair of the unit's secondary list whose skillset matches, else the unit's own job; then hands (job, skillset) on. |
 | [JobTable_GetNameText](../functions/JobTable_GetNameText.md) | `0x1400F4800` | Copies one of the four Job text slots (name +8, name_2 +0x0C, description +0x10, description_2 +0x14) into out, chosen by the kind (0 name, 1 help text) and the variant (0 or 1), falling back to the other variant... |
 | [JobTable_GetRow](../functions/JobTable_GetRow.md) | `0x1400F8574` | Returns the Job-en row for a job key (null if missing). |

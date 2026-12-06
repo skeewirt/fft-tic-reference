@@ -51,6 +51,23 @@
       },
       "doc": "docs/functions/AbilityHelp_SetCostSpeedElement.md"
     },
+    "AbilityRow_FillFixedOrTerrain": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:4d5691317c7a6387d4842d6010088f2ad4936db5f271dde3611f2086dfff56df",
+            "insn_count": 48,
+            "mnemonics": "sha256:2e73f4095cb3595b0f727107fdf6c1d1e5280409b714ba3de409c8d1008ebba8",
+            "size": 258
+          },
+          "rva": "0x3351fc",
+          "size": 258
+        }
+      },
+      "doc": "docs/functions/AbilityRow_FillFixedOrTerrain.md"
+    },
     "AbilityRow_FillFromKey": {
       "area": "job-data",
       "builds": {
@@ -3943,6 +3960,23 @@
         }
       },
       "doc": "docs/functions/BgmMode_ToggleTitleLanguage.md"
+    },
+    "BitReader_ReadBits": {
+      "area": "job-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 35,
+            "mnemonics": "sha256:49afb170a26c86192488e2588c886170b829d4f52be99e51ecacb4222fc51e3f",
+            "size": 130
+          },
+          "rva": "0x3609f0",
+          "size": 130
+        }
+      },
+      "doc": "docs/functions/BitReader_ReadBits.md"
     },
     "BitStream_ReadBits": {
       "area": "job-list",
@@ -23631,7 +23665,7 @@
       "doc": "docs/functions/JobScreen_BuildLearnList.md"
     },
     "JobScreen_BuildLearnableList": {
-      "area": "job-tree",
+      "area": "job-data",
       "builds": {
         "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
           "fingerprint": {
@@ -23697,6 +23731,23 @@
         }
       },
       "doc": "docs/functions/JobScreen_FillUnitRows.md"
+    },
+    "JobScreen_FindJobOfLearnedAbility": {
+      "area": "job-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:e59857a29d5028afb75405a3562526b04828ec467fe255eb1a559c171cde7ffd",
+            "insn_count": 48,
+            "mnemonics": "sha256:c406373a8e8b633769e3814f1f536b070c94b1f75902c87afa3b46b3b0dddef5",
+            "size": 176
+          },
+          "rva": "0x367980",
+          "size": 176
+        }
+      },
+      "doc": "docs/functions/JobScreen_FindJobOfLearnedAbility.md"
     },
     "JobScreen_FindJobOfSkillset": {
       "area": "job-data",

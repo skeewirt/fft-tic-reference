@@ -18,12 +18,16 @@ Builds the list of abilities shown for a job (skill-set abilities filtered by ta
 - V: converts the job id with Job_IdToIndex, then scans g_JobTable (49-byte rows) for the row whose first byte matches; the skillset is that row's byte 0. A miss falls back to the unit's own job (unit+94).
 - V: gets the abilities with Skillset_BuildAbilityList and zeroes every id outside the tab's range (tab 0: 1..421, tab 1: 422..453, tab 2: 454..485, tab 3: 486..509).
 - V: 8 callers, including JobTree_FillJobRecords and Job_LearnAbilityByMenu.
-- V: an entry carries the ability id plus one of three flags: 0x1000 is loaded at 0x140286A03 and ORed at 0x140286A2A; 0x4000 is loaded at 0x1402869ED and 0x140286A16 and ORed at 0x1402869F3; 0x6000 is loaded at 0x140286A25 and ORed at 0x140286A2A again. Mode 0 (tree/availability) writes 0x4000 or 0x6000, mode 2 (learn list) writes 0x4000 when the JP cost is above the unit's JP and 0x1000 otherwise, and mode 3 counts only.
-- V: the flag word is appended without a further mask, and the list terminator 0xFFFF is produced from an all-ones register rather than from an immediate.
+- V (mode table, the walk at 0x14028690C..0x140286A3A): for each of the 24 positions with an id left by the tab filter, mode 0 writes every ability (learned: the id; not learned: id | 0x4000, or id | 0x6000 when the aux byte 3 sign is set); mode 1 only the learned ones (the id); mode 2 the learned ones as id | 0x1000 and the unlearned ones whose aux byte 3 sign is clear, as id | 0x4000 when the unit's JP (party record +202 + 2 x job index) is below Ability_GetJpCost, else the plain id (an unlearned one with the sign set is left out); mode 3 writes nothing and returns the number of unlearned positions.
+- V: the flags: 0x1000 is loaded at 0x140286A03 and ORed at 0x140286A2A; 0x4000 is loaded at 0x1402869ED and 0x140286A16 and ORed at 0x1402869F3; 0x6000 is loaded at 0x140286A25 and ORed at 0x140286A2A. The word is stored with no further mask.
+- V: tab 3 is the window 486..509 and any other tab 1..509 (both read in the whole function).
+- V: a unit whose job is hidden from the tree (Job_IsHiddenFromTree on party record +36) counts every position as learned; a unit whose record +62 is not 0 counts the first three positions as learned and stops there. Otherwise one bit per position from BitReader_ReadBits over party record +123 + 3 x job index.
+- V: the mastery callers (JobTree_FillJobRecords, Job_LearnAbilityByMenu, sub_1400DC77C, sub_1402B9090) call it with tab 15 (window 1..509) and mode 3: 0 unlearned means the job is mastered.
+- V: the terminator 0xFFFF goes after the last entry in every mode but 3; the out buffer gets one word per entry, at most 24 and the terminator. The terminator comes from an all-ones register, not an immediate.
 
 ## State touched
 
-- Calls: [Job_IdToIndex](Job_IdToIndex.md), [Skillset_BuildAbilityList](Skillset_BuildAbilityList.md), [Ability_GetJpCost](Ability_GetJpCost.md), [Job_IsHiddenFromTree](Job_IsHiddenFromTree.md), [Unit_CollectJobSkillsets](Unit_CollectJobSkillsets.md)
+- Calls: [Job_IdToIndex](Job_IdToIndex.md), [Skillset_BuildAbilityList](Skillset_BuildAbilityList.md), [Ability_GetJpCost](Ability_GetJpCost.md), [Job_IsHiddenFromTree](Job_IsHiddenFromTree.md), [BitReader_ReadBits](BitReader_ReadBits.md), [Unit_CollectJobSkillsets](Unit_CollectJobSkillsets.md)
 - Reads: [g_PartyUnits](../globals/g_PartyUnits.md)
 - Writes: [MenuListWord.cannot_equip](../structs/MenuListWord.md#cannot_equip), [MenuListWord.flag_0x1000](../structs/MenuListWord.md#flag_0x1000), [MenuListWord.flag_0x2000](../structs/MenuListWord.md#flag_0x2000)
 
@@ -44,4 +48,4 @@ The row guard and the search for the first row holding the job's skillset share 
 
 ## Open questions
 
-Tab boundary constants beyond tab 0 and 1 were read from the head of the function only.
+None recorded.

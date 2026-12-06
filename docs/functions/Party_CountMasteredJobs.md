@@ -21,7 +21,7 @@ Counts the generic jobs whose every ability is learned and returns half of that 
 
 ## State touched
 
-- Calls: [Skillset_BuildAbilityList](Skillset_BuildAbilityList.md), [Job_IdToIndex](Job_IdToIndex.md)
+- Calls: [Skillset_BuildAbilityList](Skillset_BuildAbilityList.md), [Job_IdToIndex](Job_IdToIndex.md), [BitReader_ReadBits](BitReader_ReadBits.md)
 
 ## Referenced by
 

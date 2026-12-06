@@ -32,7 +32,7 @@ game special-cases.
 
 ## State touched
 
-- Calls: [Item_MenuCategory](Item_MenuCategory.md), [Item_GetRecord](Item_GetRecord.md)
+- Calls: [Item_MenuCategory](Item_MenuCategory.md), [Item_GetRecord](Item_GetRecord.md), [BitReader_ReadBits](BitReader_ReadBits.md)
 - Reads: [ItemRecord.equip_category](../structs/ItemRecord.md#equip_category)
 
 ## Referenced by

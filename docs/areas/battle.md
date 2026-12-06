@@ -2,12 +2,13 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 611, Structures: 78, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 106, Tables: 92.
+Functions: 612, Structures: 78, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 106, Tables: 92.
 
-## Functions (611)
+## Functions (612)
 
 | Name | Address | Purpose |
 |---|---|---|
+| [AbilityRow_FillFixedOrTerrain](../functions/AbilityRow_FillFixedOrTerrain.md) | `0x1403351FC` | Fills a battle ability row for one of three fixed cases (ability 479, ability 480, or the ability of the terrain the unit stands on) with the job that taught it. |
 | [Action_BuildCurrentAction](../functions/Action_BuildCurrentAction.md) | `0x140320504` | Turns one packed four-byte action entry into the game's current-action block at `0x1418716A0`: it resolves the command, fills the action's range and presentation fields from the ability or item data, and for the item... |
 | [Action_PickTargetEquipment](../functions/Action_PickTargetEquipment.md) | `0x1403065C4` | Chooses which equipment slot a steal or break action aims at, from the target unit's hand and body slots, and reports the chosen slot and item to the action builder. |
 | [Action_SetWeaponItem](../functions/Action_SetWeaponItem.md) | `0x1403098CC` | Fills the weapon item id of a battle action from the acting unit's equipped weapon, with 255 standing for empty hands and zero written for an empty or out-of-range id. |

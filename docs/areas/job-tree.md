@@ -2,15 +2,14 @@
 
 The Job Tree screen: JobTree_* and JobRecord_* pages.
 
-Functions: 45, Structures: 4, Flows: 1, Observed behaviours: 10.
+Functions: 44, Structures: 4, Flows: 1, Observed behaviours: 10.
 
-## Functions (45)
+## Functions (44)
 
 | Name | Address | Purpose |
 |---|---|---|
 | [JobRecord_FillIconAndGenericFlag](../functions/JobRecord_FillIconAndGenericFlag.md) | `0x1400FBEB8` | Looks up the Job row, then the JobType table (id 0xC8) row, and stores an icon id (male/female) at out[0]; out[4] = 'not a generic job' flag. |
 | [JobScreen_BuildAbilityTabList](../functions/JobScreen_BuildAbilityTabList.md) | `0x14028A770` | Builds the ability list of one tab for the party member the job screen has selected, then hands it to the job screen list builder. |
-| [JobScreen_BuildLearnableList](../functions/JobScreen_BuildLearnableList.md) | `0x14028ACD8` | Builds the ability list a job page shows with the learned flags applied, using the unit learned-bit reader and the job tab builder. |
 | [JobScreen_BuildLearnList](../functions/JobScreen_BuildLearnList.md) | `0x1402B9598` | Builds the Learn page of the job screen: the job ability list, the JP cost and the learn action for the selected party unit. |
 | [JobScreen_FillUnitRows](../functions/JobScreen_FillUnitRows.md) | `0x1402B90D4` | Fills the job menu rows for the selected party unit: the static job record, the level and JP readers and the availability flags. |
 | [JobScreen_RefreshLearnList](../functions/JobScreen_RefreshLearnList.md) | `0x1402B9C20` | Refreshes the Learn page list after the job screen state changes, rebuilding the ability rows from the job list without spending JP. |
@@ -42,7 +41,7 @@ Functions: 45, Structures: 4, Flows: 1, Observed behaviours: 10.
 | [sub_140132E1C](../functions/sub_140132E1C.md) | `0x140132E1C` | Applies the 'unavailable / dimmed' palette to a cell's chara sprite (palette bit group 6) when the cell is the cursor cell with state 0 or sub_140132D48 says so, and marks the cell tinted. |
 | [sub_1401332A0](../functions/sub_1401332A0.md) | `0x1401332A0` | Sets the visibility byte (+144) of the first kind-13 part of every one of the 19 cell nodes and of one extra node. |
 | [sub_140133DB8](../functions/sub_140133DB8.md) | `0x140133DB8` | UnitJobTree addon vtable slot 7: posts command 126 to the addon owner. |
-| [sub_14028A474](../functions/sub_14028A474.md) | `0x14028A474` | Builds a list of the first 24 ability slots of a party unit's job, tagging each id with display bits, in 9 modes selected by a6. |
+| [sub_14028A474](../functions/sub_14028A474.md) | `0x14028A474` | Builds the job screen's rows (job, ability with display bits) from the first 24 positions of a job's tab list for a party unit, in 9 modes selected by a6. |
 | [sub_1402A20A4](../functions/sub_1402A20A4.md) | `0x1402A20A4` | Sets the description text of the job command detail window: the second description once its condition holds. |
 | [sub_140366ABC](../functions/sub_140366ABC.md) | `0x140366ABC` | Job screen routine that fills the help panel and the ability list for the selected job, then handles the page input. |
 | [sub_140367AA0](../functions/sub_140367AA0.md) | `0x140367AA0` | Builds the job screen's ability page from one 4-byte ability menu entry: it maps the job, prices the ability, lays out the tab rows and passes the ability id to the page builder. |

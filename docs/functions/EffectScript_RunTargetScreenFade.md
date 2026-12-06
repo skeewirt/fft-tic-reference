@@ -16,6 +16,7 @@ Runs the per-target timeline's colour track 0 (the screen and every unit) for on
 
 - V: a colour track is 200 bytes of section 7 (g_EffectCameraBlock): u16 durations at +0 (33; a step lasts 8 x duration frames, 1 for 0), signed r g b per step at +66 + 3 s, a mode byte per step at +165 + s (bit 7 starts a fade with mode & 0x7F), the count at +198; steps 0..count - 2 run (the last row ends the track).
 - V: on a step with bit 7: sub_1402F7A90(mode, duration, r, g, b) (ClutFade_SetTarget for the screen), ClutFade_UnitSlot for each slot in byte_141873150 (count byte_141873082), and, unless dword_140D3A830 bit 1, sub_1402F5C20(mode, duration, 4 r, 4 g, 4 b).
+- V (seen live 2026-12-05, an effect whose script runs its target through opcode 0x29, with 90 lead-in and 90 closing frames): a lead-in colour track 0 step to r g b 31 0 0 turned the map and the other units red while the caster was still in its casting pose, and a closing colour track 0 step to r g b 0 0 31 turned them blue after the action; in both the caster, who was also the only target, kept its own colours.
 
 ## State touched
 
@@ -32,4 +33,4 @@ Name is ours (was sub_14031CAF0). Lead-in track at +3550, closing at +4450.
 
 ## Open questions
 
-None recorded.
+? which units byte_141873150 lists (the caster and target kept their colours in the test below).

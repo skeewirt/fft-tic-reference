@@ -25,7 +25,7 @@ Fills the name part of an 88-byte display row from a key {16-bit id, kind byte}:
 
 ## Referenced by
 
-- Called by: [StatusPreview_Build](StatusPreview_Build.md), [StatusPreview_FillAbilityRows](StatusPreview_FillAbilityRows.md)
+- Called by: [AbilityRow_FillFixedOrTerrain](AbilityRow_FillFixedOrTerrain.md), [StatusPreview_Build](StatusPreview_Build.md), [StatusPreview_FillAbilityRows](StatusPreview_FillAbilityRows.md)
 
 ## Notes
 
