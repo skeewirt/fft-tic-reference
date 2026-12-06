@@ -18,7 +18,7 @@ Copies the message arguments from a vector {allocator, begin, end, capacity}.
 
 ## Referenced by
 
-- Called by: [SystemBonusConfirm_FillContents](SystemBonusConfirm_FillContents.md), [sub_1401321FC](sub_1401321FC.md)
+- Called by: [JobChangeAddon_OpenAbilityTab](JobChangeAddon_OpenAbilityTab.md), [SystemBonusConfirm_FillContents](SystemBonusConfirm_FillContents.md), [sub_1401321FC](sub_1401321FC.md)
 
 ## Open questions
 

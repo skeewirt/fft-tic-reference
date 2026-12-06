@@ -102,6 +102,23 @@
       },
       "doc": "docs/functions/AbilityTable_GetRow.md"
     },
+    "AbilityViewSlot_SetKind": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:289c8fd52f50416d3c2e6054921a27de3ee1343695d72f4e6f318b4804743908",
+            "insn_count": 43,
+            "mnemonics": "sha256:d9990111cf19a3d14661339e6882d1fd5272ef0b8773b65a17779a9965f3aec2",
+            "size": 156
+          },
+          "rva": "0x132c58",
+          "size": 156
+        }
+      },
+      "doc": "docs/functions/AbilityViewSlot_SetKind.md"
+    },
     "Ability_GetAuxRecord": {
       "area": "ability-data",
       "builds": {
@@ -17255,6 +17272,23 @@
       },
       "doc": "docs/functions/GUIComponentList_GetVScroll.md"
     },
+    "GUIComponentList_IsItemInView": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 26,
+            "mnemonics": "sha256:d891c29b712d41a02f1660156ac1787ef7142a7d58c5e28820c2d57126626a1c",
+            "size": 94
+          },
+          "rva": "0x40c29c",
+          "size": 94
+        }
+      },
+      "doc": "docs/functions/GUIComponentList_IsItemInView.md"
+    },
     "GUIComponentList_IsItemVisible": {
       "area": "ui-framework",
       "builds": {
@@ -17305,6 +17339,23 @@
         }
       },
       "doc": "docs/functions/GUIComponentList_LayoutSlots.md"
+    },
+    "GUIComponentList_ScrollToItem": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:066f29660fe6798433c635a101ea29bb1ed6f16099d62024b836ce771865b015",
+            "insn_count": 48,
+            "mnemonics": "sha256:3ea8a7be18fd688573833b48b37ded05410c57f957fd3776f96531889260cb3e",
+            "size": 213
+          },
+          "rva": "0x40c7d8",
+          "size": 213
+        }
+      },
+      "doc": "docs/functions/GUIComponentList_ScrollToItem.md"
     },
     "GUIComponentList_SetItemCount": {
       "area": "ui-framework",
@@ -23273,6 +23324,74 @@
       },
       "doc": "docs/functions/JobAbilityPairList_Init.md"
     },
+    "JobChangeAddon_FillAbilitySlot": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 9,
+            "calls": "sha256:156230c7b44d960ddaeca036d274b7b0271a1e4e45a70bf6c3d8a94c0d705137",
+            "insn_count": 48,
+            "mnemonics": "sha256:1cfc2d302e6f2fbb2d3cb4c8e5b1e137a107d7d79f9e64ac52150b1ab3ac039e",
+            "size": 433
+          },
+          "rva": "0x12f930",
+          "size": 433
+        }
+      },
+      "doc": "docs/functions/JobChangeAddon_FillAbilitySlot.md"
+    },
+    "JobChangeAddon_OnListEvent": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 14,
+            "calls": "sha256:c46fdfbc5eb79c9fef11e1aba50ff4c8f68e19c3e1438b09f4bf5193be26bd90",
+            "insn_count": 48,
+            "mnemonics": "sha256:782cb8e90af5f29616341bbdc6f87e460bfd1f9f0a8899d24e548c6544696565",
+            "size": 1104
+          },
+          "rva": "0x12dfa8",
+          "size": 1104
+        }
+      },
+      "doc": "docs/functions/JobChangeAddon_OnListEvent.md"
+    },
+    "JobChangeAddon_OpenAbilityTab": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 20,
+            "calls": "sha256:61422271dba4ee8ae2069304f665326daf1ec067ab0afab6750e7cbe4da79414",
+            "insn_count": 48,
+            "mnemonics": "sha256:b395133a4d9b7156e4b9a08c64216269a482920881d5e2b359b6789c949e41b1",
+            "size": 1523
+          },
+          "rva": "0x12f138",
+          "size": 1523
+        }
+      },
+      "doc": "docs/functions/JobChangeAddon_OpenAbilityTab.md"
+    },
+    "JobChangeAddon_ResetPageList": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:9fd99e97b0356253402d57e8fc18aa603bd2ea6647a2253cc964d4fd17a39303",
+            "insn_count": 27,
+            "mnemonics": "sha256:17552bc29cd07a7dc571f0e043f118bc5d3790c40c7f34b4a7779f5d169988a0",
+            "size": 110
+          },
+          "rva": "0x12ef90",
+          "size": 110
+        }
+      },
+      "doc": "docs/functions/JobChangeAddon_ResetPageList.md"
+    },
     "JobChangeAddon_SetState": {
       "area": "job-list",
       "builds": {
@@ -23289,6 +23408,23 @@
         }
       },
       "doc": "docs/functions/JobChangeAddon_SetState.md"
+    },
+    "JobChangeAddon_StepAbilityView": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:eebadc6b61b91097abc941c5033aa2f880e6998d7412a94220764229eb85c1c6",
+            "insn_count": 48,
+            "mnemonics": "sha256:c3133b04df03db26136196c8a9c7394153dadcf51d812c35097d931534a19b76",
+            "size": 334
+          },
+          "rva": "0x131538",
+          "size": 334
+        }
+      },
+      "doc": "docs/functions/JobChangeAddon_StepAbilityView.md"
     },
     "JobChange_FillUnitEntry": {
       "area": "job-list",
@@ -25176,6 +25312,23 @@
         }
       },
       "doc": "docs/functions/LegacyWorldMenu_StepRow4Request.md"
+    },
+    "ListIndex_StepByInput": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:bd7b2db663f595ebd3ee620b8532694c83cbc0a4b95bded4a1839ea35ff8fb75",
+            "insn_count": 48,
+            "mnemonics": "sha256:d028c2aa7bad441c199cec62e003eed172effb4e40677f187a22262e4803a147",
+            "size": 336
+          },
+          "rva": "0xf6e50",
+          "size": 336
+        }
+      },
+      "doc": "docs/functions/ListIndex_StepByInput.md"
     },
     "ListRow_SetGrayout": {
       "area": "ui-framework",

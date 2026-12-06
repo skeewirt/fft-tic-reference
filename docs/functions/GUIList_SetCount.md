@@ -31,7 +31,7 @@ Sizes and refreshes a list gadget: it stores the row count, rebinds the name key
 
 ## Referenced by
 
-- Called by: [InventoryScreen_ApplyTab](InventoryScreen_ApplyTab.md), [PoachHeldList_Refresh](PoachHeldList_Refresh.md)
+- Called by: [InventoryScreen_ApplyTab](InventoryScreen_ApplyTab.md), [JobChangeAddon_ResetPageList](JobChangeAddon_ResetPageList.md), [PoachHeldList_Refresh](PoachHeldList_Refresh.md)
 
 ## Notes
 

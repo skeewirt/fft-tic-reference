@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3002 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3011 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -14,6 +14,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [AbilityRow_FillFixedOrTerrain](AbilityRow_FillFixedOrTerrain.md) | `0x1403351FC` | [Battle](../areas/battle.md) | Fills a battle ability row for one of three fixed cases (ability 479, ability 480, or the ability of the terrain the unit stands on) with the job that taught it. |
 | [AbilityRow_FillFromKey](AbilityRow_FillFromKey.md) | `0x1400FB8E4` | [Job data](../areas/job-data.md) | Fills the name part of an 88-byte display row from a key {16-bit id, kind byte}: an ability, or a job command when the kind byte is set. |
 | [AbilityTable_GetRow](AbilityTable_GetRow.md) | `0x1400F8474` | [Ability data](../areas/ability-data.md) | Returns the Ability NXD row for an ability id, or null when the table or row is missing. |
+| [AbilityViewSlot_SetKind](AbilityViewSlot_SetKind.md) | `0x140132C58` | [UI framework](../areas/ui-framework.md) | Gives a slot of the Job Abilities view its kind: 0 Ability, 1 Category (a header), 2 Blank. |
 | [Achievement_CounterReached](Achievement_CounterReached.md) | `0x1400DC984` | [UI framework](../areas/ui-framework.md) | Tells whether an achievement's counter has reached its threshold. |
 | [Achievement_LookupTelemetryRow](Achievement_LookupTelemetryRow.md) | `0x1400DEFAC` | [UI framework](../areas/ui-framework.md) | Looks up an achievement's telemetry row (part read). |
 | [Achievement_RowExists](Achievement_RowExists.md) | `0x1400DCB3C` | [UI framework](../areas/ui-framework.md) | Tests that the Achievement row of key 9 exists. |
@@ -1070,9 +1071,11 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [GUIComponentList_GetItemComponent](GUIComponentList_GetItemComponent.md) | `0x14040C270` | [UI framework](../areas/ui-framework.md) | The component currently showing item `item`, or null when that item is not in the shown window. |
 | [GUIComponentList_GetSlotComponent](GUIComponentList_GetSlotComponent.md) | `0x14040C228` | [UI framework](../areas/ui-framework.md) | The component (a ListItem) behind a slot node: the slot node must be a reference node (kind 12). |
 | [GUIComponentList_GetVScroll](GUIComponentList_GetVScroll.md) | `0x14040C080` | [UI framework](../areas/ui-framework.md) | Returns the list's vertical scroll bar component (the 'VScroll' child reference node), or null. |
+| [GUIComponentList_IsItemInView](GUIComponentList_IsItemInView.md) | `0x14040C29C` | [UI framework](../areas/ui-framework.md) | Whether an item's whole cell lies inside the list's view at the current scroll. |
 | [GUIComponentList_IsItemVisible](GUIComponentList_IsItemVisible.md) | `0x14040C2FC` | [UI framework](../areas/ui-framework.md) | True when the item's cell lies inside the list's viewport with at most half a cell cut off at each edge. |
 | [GUIComponentList_ItemToSlot](GUIComponentList_ItemToSlot.md) | `0x14040C158` | [UI framework](../areas/ui-framework.md) | Maps an item index to the recycled slot (a 'ListItem#n' node) that currently shows it, or -1 when the item is outside the window of shown items. |
 | [GUIComponentList_LayoutSlots](GUIComponentList_LayoutSlots.md) | `0x14040CB60` | [UI framework](../areas/ui-framework.md) | Places the recycled slot nodes of a list for the current scroll offset, re-binds slots that now show a different item (resetting their visuals and clearing focus / cursor on them) and posts event 31. |
+| [GUIComponentList_ScrollToItem](GUIComponentList_ScrollToItem.md) | `0x14040C7D8` | [UI framework](../areas/ui-framework.md) | Scrolls a component list the least amount that brings an item fully into view. |
 | [GUIComponentList_SetItemCount](GUIComponentList_SetItemCount.md) | `0x14040CA1C` | [UI framework](../areas/ui-framework.md) | Sets the number of list items; when it changed, invalidates the bound slots and marks both the scroll bars and the layout dirty. |
 | [GUIComponentList_SetScrollX](GUIComponentList_SetScrollX.md) | `0x14040C8B0` | [UI framework](../areas/ui-framework.md) | Sets the list's horizontal scroll offset, through the horizontal bar when there is one, and marks the layout dirty. |
 | [GUIComponentList_SetScrollY](GUIComponentList_SetScrollY.md) | `0x14040C92C` | [UI framework](../areas/ui-framework.md) | Vertical twin of GUIComponentList_SetScrollX: via the 'VScroll' bar, stores list+680 and sets the layout-dirty byte +685. |
@@ -1387,7 +1390,12 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [JobAbilityPairList_Init](JobAbilityPairList_Init.md) | `0x14000E114` | [Job data](../areas/job-data.md) | Startup initialiser of g_JobAbilityPairList: 146 rows set to (job 0, id 0xFFFF). |
 | [JobChange_FillUnitEntry](JobChange_FillUnitEntry.md) | `0x14033751C` | [Job list and unlock](../areas/job-list.md) | Fills one 704-byte unit entry of the job-change screen: unit name, job list state, the current JobRecord/icon and the five equipped ability ids. |
 | [JobChange_RunPreviewAnim](JobChange_RunPreviewAnim.md) | `0x140367F38` | [Job list and unlock](../areas/job-list.md) | Runs the job-change preview: builds scratch sprite/palette buffers and drives the change-animation node for the chosen job. |
+| [JobChangeAddon_FillAbilitySlot](JobChangeAddon_FillAbilitySlot.md) | `0x14012F930` | [UI framework](../areas/ui-framework.md) | Draws one ability row of the Job Abilities view into its slot. |
+| [JobChangeAddon_OnListEvent](JobChangeAddon_OnListEvent.md) | `0x14012DFA8` | [UI framework](../areas/ui-framework.md) | The job screen addon's list events (a virtual of UIAddonFFTOUnitJobChange2): slot binding, hover and focus of the job page list and of the Job Abilities view. |
+| [JobChangeAddon_OpenAbilityTab](JobChangeAddon_OpenAbilityTab.md) | `0x14012F138` | [UI framework](../areas/ui-framework.md) | Opens one section of the Job Abilities view: tab 0 (the job command) restarts the view; a section with rows gets its header row. |
+| [JobChangeAddon_ResetPageList](JobChangeAddon_ResetPageList.md) | `0x14012EF90` | [UI framework](../areas/ui-framework.md) | Before JobScreen_OpenJobPage adds its rows: sets the job page list's count, or hides it, and empties its rows. |
 | [JobChangeAddon_SetState](JobChangeAddon_SetState.md) | `0x14012FC6C` | [Job list and unlock](../areas/job-list.md) | Switches the job-change list addon (UIAddonFFTOUnitJobChange2) to a new mode and updates focus, tab bar, sprite requests and cursor for that mode. |
+| [JobChangeAddon_StepAbilityView](JobChangeAddon_StepAbilityView.md) | `0x140131538` | [UI framework](../areas/ui-framework.md) | The cursor step of the Job Abilities view (the job command row and each tab's abilities, two to a line): it moves the cursor in the pressed direction and skips the rows that are not abilities. |
 | [JobCommand_SameGroup](JobCommand_SameGroup.md) | `0x1400F7334` | [Job data](../areas/job-data.md) | True when two job command ids are the same command: equal ids, or rows with the same group key. |
 | [JobCommandList_SetRecord](JobCommandList_SetRecord.md) | `0x140128990` | [Job data](../areas/job-data.md) | Hands a command preview to the Status screen's job command window (View Abilities): keeps a copy, fills the detail panel and the window's list of ability rows, and sets the list gadget's count. |
 | [JobCommandTable_GetRow](JobCommandTable_GetRow.md) | `0x1400F84F4` | [Job data](../areas/job-data.md) | Returns the JobCommand-en row (table 41, cache qword_143CDA2E0). |
@@ -1487,6 +1495,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [LegacyWorldMenu_StartTestBattle](LegacyWorldMenu_StartTestBattle.md) | `0x1402B3FD4` | [UI framework](../areas/ui-framework.md) | Starts a test battle on the map number entered in node 16: sets the test-battle variable 510 and the map number, then ends the task. |
 | [LegacyWorldMenu_StepRosterRequest](LegacyWorldMenu_StepRosterRequest.md) | `0x1402B4038` | [UI framework](../areas/ui-framework.md) | Runs the roster request of the old world menu (request word 0x143749F28, set by row 1 of node 4) as a counted sequence: fade out, run the roster, reopen the menu node, fade back. |
 | [LegacyWorldMenu_StepRow4Request](LegacyWorldMenu_StepRow4Request.md) | `0x1402B425C` | [UI framework](../areas/ui-framework.md) | Runs the request of row 4 of the old main world menu (word 0x143749F30) as a counted sequence around a call of sub_14021A030(1). |
+| [ListIndex_StepByInput](ListIndex_StepByInput.md) | `0x1400F6E50` | [UI framework](../areas/ui-framework.md) | The next index of a grid list for the directions pressed now. |
 | [ListRow_SetGrayout](ListRow_SetGrayout.md) | `0x1402A45DC` | [UI framework](../areas/ui-framework.md) | Plays a list row's node state 'Grayout' when the flag is set, else 'Default'. |
 | [ListScroll_HandleStick](ListScroll_HandleStick.md) | `0x14028E5D0` | [UI framework](../areas/ui-framework.md) | Mouse wheel or right stick scrolls a component list by whole rows, independent of the cursor. |
 | [ListScroll_Step](ListScroll_Step.md) | `0x14028E720` | [UI framework](../areas/ui-framework.md) | Scrolls a component list vertically by rows x row height, then re-homes the focus when the focused item left the view. |

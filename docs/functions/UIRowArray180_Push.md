@@ -18,7 +18,7 @@ Appends a 180-byte row to a growable row array (begin, end, capacity at +8, +16,
 
 ## Referenced by
 
-- Called by: [JobPageList_AddRow](JobPageList_AddRow.md)
+- Called by: [JobChangeAddon_OpenAbilityTab](JobChangeAddon_OpenAbilityTab.md), [JobPageList_AddRow](JobPageList_AddRow.md)
 
 ## Notes
 

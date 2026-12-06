@@ -22,7 +22,7 @@ Stops every state of a component.
 
 ## Referenced by
 
-- Called by: [Battle_MenuHidePage](Battle_MenuHidePage.md), [Battle_MenuShowPage](Battle_MenuShowPage.md), [UIAddonFingerCursor_FreezePose](UIAddonFingerCursor_FreezePose.md), [UIAgentCursor_Hide](UIAgentCursor_Hide.md), [UnitEquipPanel_Refresh](UnitEquipPanel_Refresh.md), [WorldMapNode_SetLocationState](WorldMapNode_SetLocationState.md), [WorldMapRouteGrow_OnState](WorldMapRouteGrow_OnState.md)
+- Called by: [AbilityViewSlot_SetKind](AbilityViewSlot_SetKind.md), [Battle_MenuHidePage](Battle_MenuHidePage.md), [Battle_MenuShowPage](Battle_MenuShowPage.md), [UIAddonFingerCursor_FreezePose](UIAddonFingerCursor_FreezePose.md), [UIAgentCursor_Hide](UIAgentCursor_Hide.md), [UnitEquipPanel_Refresh](UnitEquipPanel_Refresh.md), [WorldMapNode_SetLocationState](WorldMapNode_SetLocationState.md), [WorldMapRouteGrow_OnState](WorldMapRouteGrow_OnState.md)
 
 ## Notes
 

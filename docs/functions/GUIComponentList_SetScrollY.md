@@ -3,7 +3,7 @@
 - **Address:** `0x14040C92C`
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `void GUIComponentList_SetScrollY(GUIComponentList *list, int y, char snap, char clamp)`
-- **Callers:** sub_140112748, sub_140153874, sub_14028D7BC, sub_14028D8F4, sub_14028DAEC, sub_14028E720, sub_14040C7D8
+- **Callers:** sub_140112748, sub_140153874, sub_14028D7BC, sub_14028D8F4, sub_14028DAEC, sub_14028E720, GUIComponentList_ScrollToItem
 - **Callees:** GUIComponentList_GetVScroll, ScrollBar_SetPosition
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -22,7 +22,7 @@ Vertical twin of GUIComponentList_SetScrollX: via the 'VScroll' bar, stores list
 
 ## Referenced by
 
-- Called by: [ListScroll_Step](ListScroll_Step.md)
+- Called by: [GUIComponentList_ScrollToItem](GUIComponentList_ScrollToItem.md), [ListScroll_Step](ListScroll_Step.md)
 
 ## Notes
 

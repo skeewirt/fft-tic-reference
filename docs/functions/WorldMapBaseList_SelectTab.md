@@ -4,7 +4,7 @@
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `int *WorldMapBaseList_SelectTab(int64_t self, int tab, char fromOpen)`
 - **Callers:** sub_14022F868 (0x14023083D), BattleCommand_BuildScreen (0x1402E6FAF), sub_14036E5DC (0x14036EDFC)
-- **Callees:** GUITabButton_Select, GUITabButton_Deselect, GUICore_FocusNode, UIListGadget_SetCount, UITable_GetRowByKey, sub_14040C7D8, GUIComponentList_UpdateScrollBars, GUIComponentList_LayoutSlots, UIListGadget_SetCursor, GUINode_PlayShowHide, UIName_Key, GUINode_StopState, UIName_ReleaseKey, GUINode_FindState, GUINode_PlayState
+- **Callees:** GUITabButton_Select, GUITabButton_Deselect, GUICore_FocusNode, UIListGadget_SetCount, UITable_GetRowByKey, GUIComponentList_ScrollToItem, GUIComponentList_UpdateScrollBars, GUIComponentList_LayoutSlots, UIListGadget_SetCursor, GUINode_PlayShowHide, UIName_Key, GUINode_StopState, UIName_ReleaseKey, GUINode_FindState, GUINode_PlayState
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -23,7 +23,7 @@ Selects a tab of the Locations list addon (struct WorldMapBaseList): highlights 
 
 ## State touched
 
-- Calls: [GUITabButton_Select](GUITabButton_Select.md), [GUITabButton_Deselect](GUITabButton_Deselect.md), [GUICore_FocusNode](GUICore_FocusNode.md), [UIListGadget_SetCount](UIListGadget_SetCount.md), [UITable_GetRowByKey](UITable_GetRowByKey.md), [GUIComponentList_UpdateScrollBars](GUIComponentList_UpdateScrollBars.md), [GUIComponentList_LayoutSlots](GUIComponentList_LayoutSlots.md), [UIListGadget_SetCursor](UIListGadget_SetCursor.md), [GUINode_PlayShowHide](GUINode_PlayShowHide.md), [UIName_Key](UIName_Key.md), [GUINode_StopState](GUINode_StopState.md), [UIName_ReleaseKey](UIName_ReleaseKey.md), [GUINode_FindState](GUINode_FindState.md), [GUINode_PlayState](GUINode_PlayState.md)
+- Calls: [GUITabButton_Select](GUITabButton_Select.md), [GUITabButton_Deselect](GUITabButton_Deselect.md), [GUICore_FocusNode](GUICore_FocusNode.md), [UIListGadget_SetCount](UIListGadget_SetCount.md), [UITable_GetRowByKey](UITable_GetRowByKey.md), [GUIComponentList_ScrollToItem](GUIComponentList_ScrollToItem.md), [GUIComponentList_UpdateScrollBars](GUIComponentList_UpdateScrollBars.md), [GUIComponentList_LayoutSlots](GUIComponentList_LayoutSlots.md), [UIListGadget_SetCursor](UIListGadget_SetCursor.md), [GUINode_PlayShowHide](GUINode_PlayShowHide.md), [UIName_Key](UIName_Key.md), [GUINode_StopState](GUINode_StopState.md), [UIName_ReleaseKey](UIName_ReleaseKey.md), [GUINode_FindState](GUINode_FindState.md), [GUINode_PlayState](GUINode_PlayState.md)
 
 ## Referenced by
 

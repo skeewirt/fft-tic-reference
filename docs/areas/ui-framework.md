@@ -2,13 +2,14 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 921, Structures: 162, Globals: 8, Registries: 29, File formats: 7, Flows: 8, Observed behaviours: 58, Tables: 233.
+Functions: 930, Structures: 162, Globals: 8, Registries: 29, File formats: 7, Flows: 8, Observed behaviours: 58, Tables: 233.
 
-## Functions (921)
+## Functions (930)
 
 | Name | Address | Purpose |
 |---|---|---|
 | [AbilityHelp_SetCostSpeedElement](../functions/AbilityHelp_SetCostSpeedElement.md) | `0x1402A19BC` | Shows or hides the MP cost, the speed and the element icon of the ability help panel. |
+| [AbilityViewSlot_SetKind](../functions/AbilityViewSlot_SetKind.md) | `0x140132C58` | Gives a slot of the Job Abilities view its kind: 0 Ability, 1 Category (a header), 2 Blank. |
 | [Achievement_CounterReached](../functions/Achievement_CounterReached.md) | `0x1400DC984` | Tells whether an achievement's counter has reached its threshold. |
 | [Achievement_LookupTelemetryRow](../functions/Achievement_LookupTelemetryRow.md) | `0x1400DEFAC` | Looks up an achievement's telemetry row (part read). |
 | [Achievement_RowExists](../functions/Achievement_RowExists.md) | `0x1400DCB3C` | Tests that the Achievement row of key 9 exists. |
@@ -220,9 +221,11 @@ Functions: 921, Structures: 162, Globals: 8, Registries: 29, File formats: 7, Fl
 | [GUIComponentList_GetItemComponent](../functions/GUIComponentList_GetItemComponent.md) | `0x14040C270` | The component currently showing item `item`, or null when that item is not in the shown window. |
 | [GUIComponentList_GetSlotComponent](../functions/GUIComponentList_GetSlotComponent.md) | `0x14040C228` | The component (a ListItem) behind a slot node: the slot node must be a reference node (kind 12). |
 | [GUIComponentList_GetVScroll](../functions/GUIComponentList_GetVScroll.md) | `0x14040C080` | Returns the list's vertical scroll bar component (the 'VScroll' child reference node), or null. |
+| [GUIComponentList_IsItemInView](../functions/GUIComponentList_IsItemInView.md) | `0x14040C29C` | Whether an item's whole cell lies inside the list's view at the current scroll. |
 | [GUIComponentList_IsItemVisible](../functions/GUIComponentList_IsItemVisible.md) | `0x14040C2FC` | True when the item's cell lies inside the list's viewport with at most half a cell cut off at each edge. |
 | [GUIComponentList_ItemToSlot](../functions/GUIComponentList_ItemToSlot.md) | `0x14040C158` | Maps an item index to the recycled slot (a 'ListItem#n' node) that currently shows it, or -1 when the item is outside the window of shown items. |
 | [GUIComponentList_LayoutSlots](../functions/GUIComponentList_LayoutSlots.md) | `0x14040CB60` | Places the recycled slot nodes of a list for the current scroll offset, re-binds slots that now show a different item (resetting their visuals and clearing focus / cursor on them) and posts event 31. |
+| [GUIComponentList_ScrollToItem](../functions/GUIComponentList_ScrollToItem.md) | `0x14040C7D8` | Scrolls a component list the least amount that brings an item fully into view. |
 | [GUIComponentList_SetItemCount](../functions/GUIComponentList_SetItemCount.md) | `0x14040CA1C` | Sets the number of list items; when it changed, invalidates the bound slots and marks both the scroll bars and the layout dirty. |
 | [GUIComponentList_SetScrollX](../functions/GUIComponentList_SetScrollX.md) | `0x14040C8B0` | Sets the list's horizontal scroll offset, through the horizontal bar when there is one, and marks the layout dirty. |
 | [GUIComponentList_SetScrollY](../functions/GUIComponentList_SetScrollY.md) | `0x14040C92C` | Vertical twin of GUIComponentList_SetScrollX: via the 'VScroll' bar, stores list+680 and sets the layout-dirty byte +685. |
@@ -440,6 +443,11 @@ Functions: 921, Structures: 162, Globals: 8, Registries: 29, File formats: 7, Fl
 | [ItemIcon_Set](../functions/ItemIcon_Set.md) | `0x14022A9E4` | Fills the small draw state of one classic item icon from the item record's two icon bytes: a 16 by 16 tile in a shared sheet and a palette selector. |
 | [ItemList_GetPossessionIndex](../functions/ItemList_GetPossessionIndex.md) | `0x1402C437C` | Maps a possession-list row to the item or UI table row behind it: it switches on the list text id, walks the list element, and treats an entry at or above 261 as a UI table 0xEC row rather than an item. |
 | [ItemObtainedPanel_Fill](../functions/ItemObtainedPanel_Fill.md) | `0x1401A4A40` | Fills the 'obtained' panel for a book or a collection entry (part read). |
+| [JobChangeAddon_FillAbilitySlot](../functions/JobChangeAddon_FillAbilitySlot.md) | `0x14012F930` | Draws one ability row of the Job Abilities view into its slot. |
+| [JobChangeAddon_OnListEvent](../functions/JobChangeAddon_OnListEvent.md) | `0x14012DFA8` | The job screen addon's list events (a virtual of UIAddonFFTOUnitJobChange2): slot binding, hover and focus of the job page list and of the Job Abilities view. |
+| [JobChangeAddon_OpenAbilityTab](../functions/JobChangeAddon_OpenAbilityTab.md) | `0x14012F138` | Opens one section of the Job Abilities view: tab 0 (the job command) restarts the view; a section with rows gets its header row. |
+| [JobChangeAddon_ResetPageList](../functions/JobChangeAddon_ResetPageList.md) | `0x14012EF90` | Before JobScreen_OpenJobPage adds its rows: sets the job page list's count, or hides it, and empties its rows. |
+| [JobChangeAddon_StepAbilityView](../functions/JobChangeAddon_StepAbilityView.md) | `0x140131538` | The cursor step of the Job Abilities view (the job command row and each tab's abilities, two to a line): it moves the cursor in the pressed direction and skips the rows that are not abilities. |
 | [JobPageList_AddRow](../functions/JobPageList_AddRow.md) | `0x140116140` | Adds one 180-byte ability row to the job page's list: the list gadget's count grows by one and the row is appended to its row array. |
 | [JobScreen_BuildJobTabRows](../functions/JobScreen_BuildJobTabRows.md) | `0x14028A6E8` | The ability rows of one tab of a job on the job screen, for a party unit. |
 | [JobScreen_FillStaticParty](../functions/JobScreen_FillStaticParty.md) | `0x14039231C` | Copies a work record's per-job arrays into the static party-shaped record at 0x143C51F10 that the job screen readers sub_140392800 / sub_14039284C / sub_140392884 read through qword_141D3B778. |
@@ -485,6 +493,7 @@ Functions: 921, Structures: 162, Globals: 8, Registries: 29, File formats: 7, Fl
 | [LegacyWorldMenu_StartTestBattle](../functions/LegacyWorldMenu_StartTestBattle.md) | `0x1402B3FD4` | Starts a test battle on the map number entered in node 16: sets the test-battle variable 510 and the map number, then ends the task. |
 | [LegacyWorldMenu_StepRosterRequest](../functions/LegacyWorldMenu_StepRosterRequest.md) | `0x1402B4038` | Runs the roster request of the old world menu (request word 0x143749F28, set by row 1 of node 4) as a counted sequence: fade out, run the roster, reopen the menu node, fade back. |
 | [LegacyWorldMenu_StepRow4Request](../functions/LegacyWorldMenu_StepRow4Request.md) | `0x1402B425C` | Runs the request of row 4 of the old main world menu (word 0x143749F30) as a counted sequence around a call of sub_14021A030(1). |
+| [ListIndex_StepByInput](../functions/ListIndex_StepByInput.md) | `0x1400F6E50` | The next index of a grid list for the directions pressed now. |
 | [ListRow_SetGrayout](../functions/ListRow_SetGrayout.md) | `0x1402A45DC` | Plays a list row's node state 'Grayout' when the flag is set, else 'Default'. |
 | [ListScroll_HandleStick](../functions/ListScroll_HandleStick.md) | `0x14028E5D0` | Mouse wheel or right stick scrolls a component list by whole rows, independent of the cursor. |
 | [ListScroll_Step](../functions/ListScroll_Step.md) | `0x14028E720` | Scrolls a component list vertically by rows x row height, then re-homes the focus when the focused item left the view. |

@@ -18,6 +18,8 @@ Fills the job screen's detail panel for a job: the skillset header row and the f
 - V: adds the header record (JobCommand row of the skillset, JobRecord_FromJobId) to the UI list, then for tabs 0..3 the rows of JobScreen_BuildJobTabRows (or sub_14028A770 for the own job) through sub_140367AA0.
 - V: called from JobScreen_UpdateState with the job of the selected tree / list entry (or -1).
 - V: the rows come from a stack list of 146 rows of 8 bytes (at rsp + 0x1F0, a frame offset; word 0 = 0 and word 1 = all ones per row before each build); for each tab the builder's count rows go to the page list one by one through sub_140367AA0 and JobPageList_AddRow, whose row array grows, so the 146 rows are the only bound.
+- V: the stack list's address is formed by four instructions (the clear loop 0x1402BA3AF, the two builder calls' arguments 0x1402BA3D5 / 0x1402BA401 and the row loop 0x1402BA4AC, each a lea of rbp + 0xF0).
+- V: the view it builds is tab 0 (the job command row, when the unit is not a special unit), then tabs 1..4 through JobChangeAddon_OpenAbilityTab (a header pair per tab with rows, a blank to even the line) and their ability rows; JobChangeAddon_StepAbilityView moves the cursor over it.
 
 ## State touched
 

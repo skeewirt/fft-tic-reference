@@ -3,7 +3,7 @@
 - **Address:** `0x1400F8574`
 - **Area:** [Job data](../areas/job-data.md)
 - **Prototype:** `char *JobTable_GetRow(unsigned int jobId)`
-- **Callers:** JobList_RecomputeAvailability, JobRecord_FillIconAndGenericFlag, sub_1400F72F0, sub_1400FBB7C, sub_140117E1C, sub_14012F138, sub_14012FC6C
+- **Callers:** JobList_RecomputeAvailability, JobRecord_FillIconAndGenericFlag, sub_1400F72F0, sub_1400FBB7C, sub_140117E1C, JobChangeAddon_OpenAbilityTab, sub_14012FC6C
 - **Callees:** sub_1403D325C, sub_1403D3AE8, sub_1403D2FD8
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -19,7 +19,7 @@ Returns the Job-en row for a job key (null if missing). Lazily caches table 46 i
 
 ## Referenced by
 
-- Called by: [JobChangeAddon_SetState](JobChangeAddon_SetState.md), [JobRecord_FromJobId](JobRecord_FromJobId.md)
+- Called by: [JobChangeAddon_OpenAbilityTab](JobChangeAddon_OpenAbilityTab.md), [JobChangeAddon_SetState](JobChangeAddon_SetState.md), [JobRecord_FromJobId](JobRecord_FromJobId.md)
 - Reads tables: [Job](../tables/Job.md)
 
 ## Notes

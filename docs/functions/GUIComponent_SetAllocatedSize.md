@@ -3,7 +3,7 @@
 - **Address:** `0x1403F2EF8`
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `void GUIComponent_SetAllocatedSize(RefNode *ref, GUIComponent *comp)`
-- **Callers:** GUIComponent_UpdateNodeTree, sub_14012F138, sub_1402A4DB4, sub_14040BBF0 and two vtable entries
+- **Callers:** GUIComponent_UpdateNodeTree, JobChangeAddon_OpenAbilityTab, sub_1402A4DB4, sub_14040BBF0 and two vtable entries
 - **Callees:** GUINode_SetSize (sub_1403EF6B4)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
