@@ -2,7 +2,7 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 921, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Flows: 8, Observed behaviours: 58, Tables: 234.
+Functions: 921, Structures: 162, Globals: 8, Registries: 29, File formats: 7, Flows: 8, Observed behaviours: 58, Tables: 233.
 
 ## Functions (921)
 
@@ -930,7 +930,7 @@ Functions: 921, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Fl
 | [ZodiacStone_FillTip](../functions/ZodiacStone_FillTip.md) | `0x14016D72C` | Fills the stone's tip (icon, name, summary). |
 | [ZodiacStoneBoard_Setup](../functions/ZodiacStoneBoard_Setup.md) | `0x14016C414` | Sets up the Zodiac Stone board: for each of the 13 stones picks the row to show, plays the stone's state and sets its name. |
 
-## Structures (163)
+## Structures (162)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
@@ -963,7 +963,6 @@ Functions: 921, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Fl
 | [LauncherButtonIdRow](../structs/LauncherButtonIdRow.md) | 4 | One row of UiLauncherButtonOrder. |
 | [LauncherFocusRow](../structs/LauncherFocusRow.md) | 24 | One row of UiLauncherFocusNeighborsAlt. |
 | [LauncherGuide](../structs/LauncherGuide.md) |  | The launcher's guide pages state (UIAddonFFTOLauncher): the page set and the nodes the page builders use. |
-| [LegacyAbilityMenuSkillsetByTabRow](../structs/LegacyAbilityMenuSkillsetByTabRow.md) | 1 | One row of the LegacyAbilityMenuSkillsetByTab table. |
 | [LegacyBounceProfileRow](../structs/LegacyBounceProfileRow.md) | 2 | One row of the LegacyBounceProfile table. |
 | [LegacyButtonIconGroupStartsRow](../structs/LegacyButtonIconGroupStartsRow.md) | 1 | One row of a LegacyButtonIconGroupStarts table. |
 | [LegacyButtonIconPiecesRow](../structs/LegacyButtonIconPiecesRow.md) | 12 | One row of a LegacyButtonIconPieces table. |
@@ -1233,7 +1232,7 @@ Functions: 921, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Fl
 | [WorldMapRouteWalkFollowsMapRouteTable](../behaviors/WorldMapRouteWalkFollowsMapRouteTable.md) | engine (world map) | When the player walks to a place on the world map, the marker follows the waypoints of the route's MapRouteTable rows, at a fixed speed, and the last waypoint is replaced by the destination town's own position. |
 | [ZodiacStoneBoardShowsStonesByHeldState](../behaviors/ZodiacStoneBoardShowsStonesByHeldState.md) | engine (Zodiac Stone screen) | Each of the 13 stones shows the row with the highest second key whose user_situation is met; the owner-timeline column decides whether the stone is shown held, or as not yet acquired with the owner's portrait state. |
 
-## Tables (234)
+## Tables (233)
 
 | Name | Storage | NXD table id | Rows | Summary |
 |---|---|---|---|---|
@@ -1292,7 +1291,6 @@ Functions: 921, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Fl
 | [JobUnitRowsScriptLang1](../tables/JobUnitRowsScriptLang1.md) | Executable |  | 1 script of 217 bytes | UI script (layout of the job screen's unit rows) for text language 1. |
 | [JobUnitRowsScriptLang2](../tables/JobUnitRowsScriptLang2.md) | Executable |  | 1 script of 217 bytes | UI script (layout of the job screen's unit rows) for text language 2. |
 | [JobUnitRowsScriptLang3](../tables/JobUnitRowsScriptLang3.md) | Executable |  | 1 script of 217 bytes | UI script (layout of the job screen's unit rows) for text language 3. |
-| [LegacyAbilityMenuSkillsetByTab](../tables/LegacyAbilityMenuSkillsetByTab.md) | Executable |  | 4 rows of 1 byte | Four skillset ids, one per tab of the legacy ability menu; the same object continues with two 7-entry dword tables (run starts 0, 6 ... 36 and 0, 60 ... 360) that cut the page art into per-page ranges. |
 | [LegacyBounceProfile](../tables/LegacyBounceProfile.md) | Executable |  | 11 rows of 2 bytes | Symmetric 11-sample arc used to animate a cursor or row; the rest of the 0xBA-byte object holds small cell records. |
 | [LegacyButtonIconGroupStartsLang0](../tables/LegacyButtonIconGroupStartsLang0.md) | Executable |  | 15 rows of 1 byte | Cumulative piece start index of each button icon group for text language 0; language 1 (default), 2 and 3 share another list (LegacyButtonIconGroupStartsLang1). |
 | [LegacyButtonIconGroupStartsLang1](../tables/LegacyButtonIconGroupStartsLang1.md) | Executable |  | 15 rows of 1 byte | Piece start indexes of the button icon groups for text languages 1, 2 and 3 (80 pieces; three identical copies at 0x140691D00, 0x140691CF0 and 0x140691A60). |

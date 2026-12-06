@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-2997 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3002 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -2433,6 +2433,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_14030CD08](sub_14030CD08.md) | `0x14030CD08` | [Battle](../areas/battle.md) | Finds a unit that learns the current ability from the action, rolling the learn chance; returns the unit index or -1. |
 | [sub_14030CFB8](sub_14030CFB8.md) | `0x14030CFB8` | [Battle](../areas/battle.md) | Clears every pending status on a unit and refreshes the status icons. |
 | [sub_14030D1CC](sub_14030D1CC.md) | `0x14030D1CC` | [Battle](../areas/battle.md) | The copy of the stored action by one unit of job 93 (the Mime): run by Battle_TurnEngine phase 14 for each unit phase 13 marked. |
+| [sub_14030DB88](sub_14030DB88.md) | `0x14030DB88` | [Battle](../areas/battle.md) | The battle unit record of a slot, or null when the slot is out of range or empty. |
 | [sub_14030DD8C](sub_14030DD8C.md) | `0x14030DD8C` | [Battle](../areas/battle.md) | Builds a unit's usable ability list for skillset a2 (ids plus cost, value, flag and availability arrays); sibling of sub_14030E368. |
 | [sub_14030E010](sub_14030E010.md) | `0x14030E010` | [Battle](../areas/battle.md) | Builds the battle command list for a unit: it reads the two command-set bytes, maps each command to its kind and lets the per-kind builder fill the list. |
 | [sub_14030E174](sub_14030E174.md) | `0x14030E174` | [Battle](../areas/battle.md) | Per-kind list builder: it dispatches on the menu selector to the item list, the throw list, the Arithmeticks list and four more per-command builders. |
@@ -2525,9 +2526,9 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_1403793DC](sub_1403793DC.md) | `0x1403793DC` | [UI framework](../areas/ui-framework.md) | Re-opens a classic menu screen: it prepares the screen of the given kind (27, 28, 29, 43, 44 or 45), then pushes a kind-49 record holding that kind onto the menu screen stack, so ScreenReopen_Step rebuilds the screen... |
 | [sub_14037D4BC](sub_14037D4BC.md) | `0x14037D4BC` | [Event system](../areas/event-system.md) | Builds a 0xC800 text row: it writes the row descriptor and calls the layout helpers for the cells. |
 | [sub_14037E1E8](sub_14037E1E8.md) | `0x14037E1E8` | [Event system](../areas/event-system.md) | Opening-sequence step that builds a 0xB800 text row and advances the opening script. |
-| [sub_140388EB4](sub_140388EB4.md) | `0x140388EB4` | [Battle](../areas/battle.md) | AI search pass: tries the abilities of four skillsets with action-record flag 0x40 against combinations of two sub-abilities. |
+| [sub_140388EB4](sub_140388EB4.md) | `0x140388EB4` | [Battle](../areas/battle.md) | AI search pass for command kind 3 (Arithmeticks): tries each castable spell of the four sets of the table at 0x140684E44 against every target and trigger the unit has learned. |
 | [sub_14038BC00](sub_14038BC00.md) | `0x14038BC00` | [Battle](../areas/battle.md) | AI-side action builder: it turns the chosen action into the packed action word and evaluates its target. |
-| [sub_14038BF34](sub_14038BF34.md) | `0x14038BF34` | [Battle](../areas/battle.md) | AI: picks the concrete action for the chosen candidate; for command type 3 draws a random usable ability, otherwise selects targets. |
+| [sub_14038BF34](sub_14038BF34.md) | `0x14038BF34` | [Battle](../areas/battle.md) | AI: picks the concrete action for the chosen candidate; for command kind 3 (Arithmeticks) it draws a random castable spell, target and trigger first, then targets as for any action. |
 | [sub_14038C47C](sub_14038C47C.md) | `0x14038C47C` | [Battle](../areas/battle.md) | AI targeting for the Arithmeticks path: it walks the tiles around a point and returns the ones in range. |
 | [sub_14038C8F8](sub_14038C8F8.md) | `0x14038C8F8` | [Battle](../areas/battle.md) | Small AI wrapper: it builds the current action and hands it to the shared candidate evaluator. |
 | [sub_14038D65C](sub_14038D65C.md) | `0x14038D65C` | [Battle](../areas/battle.md) | AI action evaluation: it builds the action, evaluates its target set and stores the chosen target. |
@@ -2862,6 +2863,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Unit_FindChargeToCancel](Unit_FindChargeToCancel.md) | `0x140271C50` | [Battle](../areas/battle.md) | Finds the charge a hit unit (or the unit it is linked to) is preparing that a knockback breaks, and optionally cancels it. |
 | [Unit_GetActionGateState](Unit_GetActionGateState.md) | `0x14030DD1C` | [Battle](../areas/battle.md) | Classifies a battle unit as 1, 0 or 2 from some status and flag bits and the terrain under it. |
 | [Unit_GetFaceIndex](Unit_GetFaceIndex.md) | `0x1402896B8` | [Unit data](../areas/unit-data.md) | Maps a unit job and its variant byte to the face index the portrait and unit panel draw. |
+| [Unit_GetGeomancyAbility](Unit_GetGeomancyAbility.md) | `0x14030EB44` | [Battle](../areas/battle.md) | The Geomancy ability a unit can use where it stands: the ability of its tile's terrain when the unit's usable Geomancy list holds it. |
 | [Unit_GetReachHeight](Unit_GetReachHeight.md) | `0x14027EDA4` | [Battle](../areas/battle.md) | The height (in half-steps) the weapon reach rules measure from: the unit's own tile without its water depth, raised when the unit is mounted or floating, with the depth added back for some movement flags. |
 | [Unit_GetSpriteSetId](Unit_GetSpriteSetId.md) | `0x1402C06D4` | [Unit rendering](../areas/unit-rendering.md) | Resolves a unit's sprite number for the event and scene code. |
 | [Unit_GetVoicePatternId](Unit_GetVoicePatternId.md) | `0x1401EDD50` | [Battle](../areas/battle.md) | Returns the voice pattern id of a unit: from its job row, else by a rule over the CharaName rows. |
@@ -2870,6 +2872,9 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Unit_InitBattleStatusState](Unit_InitBattleStatusState.md) | `0x140278E0C` | [Battle](../areas/battle.md) | Sets up the status state of a unit that has just been built into the battle: the applied set, the countdowns and the KO counter. |
 | [Unit_InitJobJp](Unit_InitJobJp.md) | `0x1402770BC` | [Unit data](../areas/unit-data.md) | A new unit's starting JP in one job: the GeneralJob curve's value at the job's level plus a random part. |
 | [Unit_LevelUpFromExp](Unit_LevelUpFromExp.md) | `0x140278AD8` | [Battle](../areas/battle.md) | Gives a battle unit one level when its EXP has reached 100, and drops the rest of its EXP. |
+| [Unit_ListAimAbilities](Unit_ListAimAbilities.md) | `0x14030EFE4` | [Battle](../areas/battle.md) | The list of the charge command (command kind 10, Aim): the usable-ability list into the caller's word list and two of its byte lists. |
+| [Unit_ListArithmeticksSpells](Unit_ListArithmeticksSpells.md) | `0x14030EA38` | [Battle](../areas/battle.md) | The spells Arithmeticks can cast for a unit: every usable action with action-record flag 0x40 of four fixed skillsets. |
+| [Unit_ListIaidoItems](Unit_ListIaidoItems.md) | `0x14030EEF0` | [Battle](../areas/battle.md) | The item list of the Iaido command: each usable Iaido ability as the katana item it draws, sorted by the game's item order. |
 | [Unit_ListItemCommandItems](Unit_ListItemCommandItems.md) | `0x14030E680` | [Battle](../areas/battle.md) | Builds the item list for the Item command: it takes the usable ability list of the command's skill set and rewrites each of the fourteen item abilities into the item id the command offers. |
 | [Unit_ListThrowableItems](Unit_ListThrowableItems.md) | `0x14030E7B4` | [Battle](../areas/battle.md) | Builds the candidate list for the Throw command: the item ids in the unit's inventory that the game considers throwable, ordered for the menu. |
 | [Unit_LoadEquipmentAndEvade](Unit_LoadEquipmentAndEvade.md) | `0x1402778D4` | [Unit data](../areas/unit-data.md) | Fills the unit work record's weapon and evade bytes (+68..+78) from the job row and the equipped items. |

@@ -23,7 +23,7 @@ Loads the art pack of a legacy menu page (0..5) into the shared menu texture buf
 
 ## Referenced by
 
-- Reads tables: [LegacyAbilityMenuSkillsetByTab](../tables/LegacyAbilityMenuSkillsetByTab.md)
+- Reads tables: [ArithmeticksSkillsets](../tables/ArithmeticksSkillsets.md)
 
 ## Open questions
 

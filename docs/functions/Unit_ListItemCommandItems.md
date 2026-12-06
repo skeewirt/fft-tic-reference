@@ -30,11 +30,12 @@ each of the fourteen item abilities into the item id the command offers.
   because the sibling list builders return small counts.
 - I: the fourteen rows cover ids 240..253, so a consumable numbered 254, 255 or above can never appear here even when
   the rest of its data is valid.
-- ?: whether any caller bounds-checks the count against the output buffer size.
+- V: the usable list goes to a 20-word stack list (rsp + 0x40); sub_14030E368 lists at most 16 entries (its slot loop ends at
+  16), so at most 14 item ids reach the output, which holds 82 bytes in the battle menu's list object and 96 in sub_14030E174.
 
 ## State touched
 
-- Calls: [sub_14030E368](sub_14030E368.md)
+- Calls: [sub_14030DB88](sub_14030DB88.md), [sub_14030E368](sub_14030E368.md)
 
 ## Referenced by
 

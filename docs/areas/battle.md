@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 612, Structures: 78, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 106, Tables: 92.
+Functions: 617, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 106, Tables: 93.
 
-## Functions (612)
+## Functions (617)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -544,6 +544,7 @@ Functions: 612, Structures: 78, Globals: 62, Registries: 12, File formats: 6, Fl
 | [sub_14030CD08](../functions/sub_14030CD08.md) | `0x14030CD08` | Finds a unit that learns the current ability from the action, rolling the learn chance; returns the unit index or -1. |
 | [sub_14030CFB8](../functions/sub_14030CFB8.md) | `0x14030CFB8` | Clears every pending status on a unit and refreshes the status icons. |
 | [sub_14030D1CC](../functions/sub_14030D1CC.md) | `0x14030D1CC` | The copy of the stored action by one unit of job 93 (the Mime): run by Battle_TurnEngine phase 14 for each unit phase 13 marked. |
+| [sub_14030DB88](../functions/sub_14030DB88.md) | `0x14030DB88` | The battle unit record of a slot, or null when the slot is out of range or empty. |
 | [sub_14030DD8C](../functions/sub_14030DD8C.md) | `0x14030DD8C` | Builds a unit's usable ability list for skillset a2 (ids plus cost, value, flag and availability arrays); sibling of sub_14030E368. |
 | [sub_14030E010](../functions/sub_14030E010.md) | `0x14030E010` | Builds the battle command list for a unit: it reads the two command-set bytes, maps each command to its kind and lets the per-kind builder fill the list. |
 | [sub_14030E174](../functions/sub_14030E174.md) | `0x14030E174` | Per-kind list builder: it dispatches on the menu selector to the item list, the throw list, the Arithmeticks list and four more per-command builders. |
@@ -566,9 +567,9 @@ Functions: 612, Structures: 78, Globals: 62, Registries: 12, File formats: 6, Fl
 | [sub_14033E394](../functions/sub_14033E394.md) | `0x14033E394` | Selects a battle record from the table at 0x141D3B7A0 and copies its +0x30..+0x6F slice to the battle panel block at 0x141D3B880, which puts the record's hand words at block +0x24. |
 | [sub_14036099C](../functions/sub_14036099C.md) | `0x14036099C` | Gives the side category of the unit a unit-info record names: 1 own side, 2 enemy side, 3 'special' ally, 0 none. |
 | [sub_140364408](../functions/sub_140364408.md) | `0x140364408` | The second battle item panel initialiser, the twin of sub_140323D1C: it sets up the panel for a unit and its current item. |
-| [sub_140388EB4](../functions/sub_140388EB4.md) | `0x140388EB4` | AI search pass: tries the abilities of four skillsets with action-record flag 0x40 against combinations of two sub-abilities. |
+| [sub_140388EB4](../functions/sub_140388EB4.md) | `0x140388EB4` | AI search pass for command kind 3 (Arithmeticks): tries each castable spell of the four sets of the table at 0x140684E44 against every target and trigger the unit has learned. |
 | [sub_14038BC00](../functions/sub_14038BC00.md) | `0x14038BC00` | AI-side action builder: it turns the chosen action into the packed action word and evaluates its target. |
-| [sub_14038BF34](../functions/sub_14038BF34.md) | `0x14038BF34` | AI: picks the concrete action for the chosen candidate; for command type 3 draws a random usable ability, otherwise selects targets. |
+| [sub_14038BF34](../functions/sub_14038BF34.md) | `0x14038BF34` | AI: picks the concrete action for the chosen candidate; for command kind 3 (Arithmeticks) it draws a random castable spell, target and trigger first, then targets as for any action. |
 | [sub_14038C47C](../functions/sub_14038C47C.md) | `0x14038C47C` | AI targeting for the Arithmeticks path: it walks the tiles around a point and returns the ones in range. |
 | [sub_14038C8F8](../functions/sub_14038C8F8.md) | `0x14038C8F8` | Small AI wrapper: it builds the current action and hands it to the shared candidate evaluator. |
 | [sub_14038D65C](../functions/sub_14038D65C.md) | `0x14038D65C` | AI action evaluation: it builds the action, evaluates its target set and stores the chosen target. |
@@ -592,11 +593,15 @@ Functions: 612, Structures: 78, Globals: 62, Registries: 12, File formats: 6, Fl
 | [Unit_CheckSpawnTile](../functions/Unit_CheckSpawnTile.md) | `0x140271178` | Answers whether battle record n may stand on its tile: 0 = yes, -1 = no. |
 | [Unit_FindChargeToCancel](../functions/Unit_FindChargeToCancel.md) | `0x140271C50` | Finds the charge a hit unit (or the unit it is linked to) is preparing that a knockback breaks, and optionally cancels it. |
 | [Unit_GetActionGateState](../functions/Unit_GetActionGateState.md) | `0x14030DD1C` | Classifies a battle unit as 1, 0 or 2 from some status and flag bits and the terrain under it. |
+| [Unit_GetGeomancyAbility](../functions/Unit_GetGeomancyAbility.md) | `0x14030EB44` | The Geomancy ability a unit can use where it stands: the ability of its tile's terrain when the unit's usable Geomancy list holds it. |
 | [Unit_GetReachHeight](../functions/Unit_GetReachHeight.md) | `0x14027EDA4` | The height (in half-steps) the weapon reach rules measure from: the unit's own tile without its water depth, raised when the unit is mounted or floating, with the depth added back for some movement flags. |
 | [Unit_GetVoicePatternId](../functions/Unit_GetVoicePatternId.md) | `0x1401EDD50` | Returns the voice pattern id of a unit: from its job row, else by a rule over the CharaName rows. |
 | [Unit_HasStatusGroup](../functions/Unit_HasStatusGroup.md) | `0x140278FA8` | Tests whether a unit carries any status of one of the ten party-wide status groups by ANDing its five status bytes against that group's five-byte mask. |
 | [Unit_InitBattleStatusState](../functions/Unit_InitBattleStatusState.md) | `0x140278E0C` | Sets up the status state of a unit that has just been built into the battle: the applied set, the countdowns and the KO counter. |
 | [Unit_LevelUpFromExp](../functions/Unit_LevelUpFromExp.md) | `0x140278AD8` | Gives a battle unit one level when its EXP has reached 100, and drops the rest of its EXP. |
+| [Unit_ListAimAbilities](../functions/Unit_ListAimAbilities.md) | `0x14030EFE4` | The list of the charge command (command kind 10, Aim): the usable-ability list into the caller's word list and two of its byte lists. |
+| [Unit_ListArithmeticksSpells](../functions/Unit_ListArithmeticksSpells.md) | `0x14030EA38` | The spells Arithmeticks can cast for a unit: every usable action with action-record flag 0x40 of four fixed skillsets. |
+| [Unit_ListIaidoItems](../functions/Unit_ListIaidoItems.md) | `0x14030EEF0` | The item list of the Iaido command: each usable Iaido ability as the katana item it draws, sorted by the game's item order. |
 | [Unit_ListItemCommandItems](../functions/Unit_ListItemCommandItems.md) | `0x14030E680` | Builds the item list for the Item command: it takes the usable ability list of the command's skill set and rewrites each of the fourteen item abilities into the item id the command offers. |
 | [Unit_ListThrowableItems](../functions/Unit_ListThrowableItems.md) | `0x14030E7B4` | Builds the candidate list for the Throw command: the item ids in the unit's inventory that the game considers throwable, ordered for the menu. |
 | [Unit_MouseHitTest](../functions/Unit_MouseHitTest.md) | `0x1401F6E7C` | Tests the mouse position against the hit areas of the units on the field. |
@@ -621,7 +626,7 @@ Functions: 612, Structures: 78, Globals: 62, Registries: 12, File formats: 6, Fl
 | [VramPage_CopyRect](../functions/VramPage_CopyRect.md) | `0x14025FA60` | Copies a rectangle of 16-bit pixels into the 1024 by 512 video page (g_SaveYoxPage) and marks that area for upload. |
 | [WorldEncounter_StartBattle](../functions/WorldEncounter_StartBattle.md) | `0x140248254` | Starts the random battle WorldEncounter_Roll picked: writes the scene variables the battle load reads (the entry, one deployment area and its row) and clears the story event number. |
 
-## Structures (78)
+## Structures (79)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
@@ -629,6 +634,7 @@ Functions: 612, Structures: 78, Globals: 62, Registries: 12, File formats: 6, Fl
 | [ActionResult](../structs/ActionResult.md) | 48 | The result of one action on one target, filled by the formula handler and read by the result applier, the preview and the messages. |
 | [AiCommandEntry](../structs/AiCommandEntry.md) | 4 | One candidate action of the AI's command table: the ability word (id \| unit slot << 10), the command (skillset) byte it comes from and a flag byte. |
 | [AiUnitProfile](../structs/AiUnitProfile.md) | 16 | One unit's AI profile in g_AiUnitProfiles (21 records, one per battle unit index), built by Ai_BuildUnitProfile: the standing order from the unit's battle entry and three counts over its candidate actions. |
+| [ArithmeticksSkillsetsRow](../structs/ArithmeticksSkillsetsRow.md) | 1 | One row of the ArithmeticksSkillsets table. |
 | [BannerWordRange](../structs/BannerWordRange.md) | 4 | One row of the BannerWordRanges table. |
 | [BattleDisplayProgramRow](../structs/BattleDisplayProgramRow.md) | 64 | One battle display program. |
 | [BattleMainWindow](../structs/BattleMainWindow.md) |  | The battle main window object (UIAddonFFTOBattleMain4): only the fields read so far. |
@@ -926,10 +932,11 @@ Functions: 612, Structures: 78, Globals: 62, Registries: 12, File formats: 6, Fl
 | [VoicePatternChoice](../behaviors/VoicePatternChoice.md) | engine (Job, CharaName, VoicePatternSituation, VoicePattern) | How the game chooses the voice pattern of a unit: the job's pattern first, else the character's, which is either direct or the first met row of a situation set. |
 | [WeaponPoseFollowsTheEquipCategory](../behaviors/WeaponPoseFollowsTheEquipCategory.md) | engine (battle sprites, weapon attack motion) | ItemSprite_LoadPalettes stores a weapon's animation type at object +338 from its equipment category (item record byte +5): category 35 becomes 3, any other category of 32 or more becomes 21, and a category below 32... |
 
-## Tables (92)
+## Tables (93)
 
 | Name | Storage | NXD table id | Rows | Summary |
 |---|---|---|---|---|
+| [ArithmeticksSkillsets](../tables/ArithmeticksSkillsets.md) | Executable |  | 4 rows of 1 byte | The four skillsets whose spells the AI casts through Arithmeticks: 10 White Magicks, 11 Black Magicks, 12 Time Magicks, 16 Mystic Arts. |
 | [BannerWordCells](../tables/BannerWordCells.md) | Executable (initialised data) |  | 204 rows of 12 bytes | Sprite cells that build the 64 banner word images. |
 | [BannerWordColours](../tables/BannerWordColours.md) | Executable (initialised data) |  | 4 rows of 4 bytes | Corner colours of the banner word gradient. |
 | [BannerWordRanges](../tables/BannerWordRanges.md) | Executable |  | 65 rows of 4 bytes | For each of 64 banner word images, which run of sprite cells builds it. |

@@ -36,12 +36,15 @@ throwable, ordered for the menu.
   items 122..127 are the six throwing weapons.
 - I: weapon flag bit 2 is the stock "can be thrown" marker, because the six throwing weapons set it and no other
   weapon in the stock table does.
-- V: the comparator is sub_14030E774 (Item_CompareSortOrder): it returns -1 / 0 / 1 from the Item row dword +0x28 (column sort_order; read in the comparator, not in this body), smaller first; sub_14030EEF0 uses it as well.
+- V: the comparator is sub_14030E774 (Item_CompareSortOrder): it returns -1 / 0 / 1 from the Item row dword +0x28 (column sort_order; read in the comparator, not in this body), smaller first; Unit_ListIaidoItems uses it as well.
 - I: sort_order is an order key, not a price: lists sorted by it place the smaller value first.
+- V: the usable list goes to a 20-word stack list (rsp + 0xB8) and the category bytes to a 17-byte local (rsp + 0x40, cleared
+  first; one byte per list entry, 0 for an entry outside 382..393); the item scan compares each item's category with the
+  first count bytes. The list has at most 16 entries (the slot loop of sub_14030E368 ends at 16).
 
 ## State touched
 
-- Calls: [sub_14030E368](sub_14030E368.md), [Item_GetRecord](Item_GetRecord.md), [sub_1402B8C74](sub_1402B8C74.md)
+- Calls: [sub_14030DB88](sub_14030DB88.md), [sub_14030E368](sub_14030E368.md), [Item_GetRecord](Item_GetRecord.md), [sub_1402B8C74](sub_1402B8C74.md)
 - Reads: [g_InventoryCounts](../globals/g_InventoryCounts.md)
 
 ## Referenced by
