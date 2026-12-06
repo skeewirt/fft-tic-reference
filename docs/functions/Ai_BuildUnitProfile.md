@@ -24,6 +24,7 @@ Builds one unit's AI profile (16 bytes in g_AiUnitProfiles): its standing order 
 - V: profile +12 / +13 = 4 x the share of the unit's actions with flags4 bit 8 (voiced) / bit 9 (hampered by Blindness); Battle_AITurnRun scales the AI value of Silence / Blindness on that unit with them.
 - V: profile +9 / +10 = highest / lowest MP cost (g_AiCurrentAction +18) of the unit's actions; +11 = 4 x the share of actions with an MP cost.
 - V: the command entry gets flag 0x04 for flags4 byte 2 & 0x3C (bits 18..21; full tile search, no self test) at 0x140316916, flag 0x02 for small or single-target actions (area 0, or action record +4 & 0x41), none for byte 2 bits 6 / 7.
+- V (seen live 2026-12-06): it is not run at each turn: command sets written into a unit's battle record (+0x12, +0x13) during a battle did not reach that unit's row in the AI command table over many of its turns; a direct call of sub_140316B04(slot) rebuilt the row at once (it returns the row's entry count).
 
 ## State touched
 
