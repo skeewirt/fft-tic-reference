@@ -31,7 +31,7 @@ One event character sprite: a pose library of one character (or a prop set) for 
 
 ## Referenced by
 
-- Observed behaviours: [EventSpritesDrawOnAnyUnit](../behaviors/EventSpritesDrawOnAnyUnit.md), [EventSpritesInStockScripts](../behaviors/EventSpritesInStockScripts.md)
+- Observed behaviours: [EventSpritesDrawOnAnyUnit](../behaviors/EventSpritesDrawOnAnyUnit.md), [EventSpritesInStockScripts](../behaviors/EventSpritesInStockScripts.md), [GenericSheetsHaveFewUnusedPoses](../behaviors/GenericSheetsHaveFewUnusedPoses.md)
 
 ## Notes
 

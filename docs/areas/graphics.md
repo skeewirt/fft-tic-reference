@@ -2,7 +2,7 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 215, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 2, Flows: 7, Observed behaviours: 67, Tables: 47.
+Functions: 215, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 2, Flows: 7, Observed behaviours: 68, Tables: 47.
 
 ## Functions (215)
 
@@ -371,7 +371,7 @@ Functions: 215, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [PartyMenuFaceChain](../flows/PartyMenuFaceChain.md) | How a party unit's face reaches a menu with enhanced graphics: the save record's marker and job give a look index, the index a portrait code, the code a byte and a colour, the byte a face number through the face... |
 | [UiLayerComposite](../flows/UiLayerComposite.md) | One frame of UI, layer by layer, in the order the game does it: how a widget becomes layers, which target a layer's draws go to, when that target is cleared, what runs on it, and how it is blended onto the frame. |
 
-## Observed behaviours (67)
+## Observed behaviours (68)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -398,6 +398,7 @@ Functions: 215, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [EventSpritesDrawOnAnyUnit](../behaviors/EventSpritesDrawOnAnyUnit.md) | engine (battle unit sprites) | An event character sprite is not tied to the character it shows. |
 | [FaceLookupInlineCopiesDisagreeAboveCode159](../behaviors/FaceLookupInlineCopiesDisagreeAboveCode159.md) | engine (portrait face numbers) | The face-number lookup exists as SpriteId_ToShape and ten inline copies; for codes above 0x9F five of the copies answer differently from the function, so one table row cannot stand for all of them. |
 | [FaceNumberCapsClipRawCodesToo](../behaviors/FaceNumberCapsClipRawCodesToo.md) | engine (portrait face numbers) | Sixteen readers cap the face number at 0xCD (205): the twelve caps below and the four readers of the HD face table g_FaceG2dEntryByFace. |
+| [GenericSheetsHaveFewUnusedPoses](../behaviors/GenericSheetsHaveFewUnusedPoses.md) | engine (battle unit sprites, game data) | Which poses of the generic jobs' sheets no animation of the game shows: a handful on the standard human layout, 19 on the robed layout. |
 | [GenericUnitSpriteNumberFromJob](../behaviors/GenericUnitSpriteNumberFromJob.md) | engine (unit sprite selection) | A generic unit has no stored sprite number: the game derives it from the job and the sex, with the same sum in at least ten places, and every other job id falls back to a default. |
 | [GraphicsScaleGlobalsOfTheEffectRenderer](../behaviors/GraphicsScaleGlobalsOfTheEffectRenderer.md) | engine (effect and map depth scales) | The globals through which an effect's depth range scale and the map row's scale reach the projection. |
 | [HdLayerUnitSheetsAreTenFixedGroups](../behaviors/HdLayerUnitSheetsAreTenFixedGroups.md) | engine (Enhanced battle HD sprites) | The battle HD layer draws unit sheets through fixed sheet groups, one per look pool record 0..9, each owning 16 of the HD layer's 379 texture slots; every group, slot range and slot table is in use or packed against... |

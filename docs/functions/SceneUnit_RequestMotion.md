@@ -28,7 +28,7 @@ Asks a unit's sprite to start a motion: stores value + 1 in the scene object's r
 
 ## Referenced by
 
-- Observed behaviours: [EventSpritesDrawOnAnyUnit](../behaviors/EventSpritesDrawOnAnyUnit.md)
+- Observed behaviours: [EventSpritesDrawOnAnyUnit](../behaviors/EventSpritesDrawOnAnyUnit.md), [GenericSheetsHaveFewUnusedPoses](../behaviors/GenericSheetsHaveFewUnusedPoses.md)
 
 ## Notes
 

@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-386 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+387 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -141,6 +141,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [FormulaPostHooksAreKeyedByFormulaId](FormulaPostHooksAreKeyedByFormulaId.md) | engine | After a formula handler runs, sub_14030A11C looks the formula byte up in a 106-row hook table (PostBattleCalc) and runs the row's callback, if any: twelve formulas have an Undead rule there. |
 | [GameModeTypesRowsAreKeyedByBattleState](GameModeTypesRowsAreKeyedByBattleState.md) | engine (battle state switches) | GameModeTypes has one row per battle state (0 to 105); its columns are per-state switches read by the mouse, camera, turn panel, tile overlay and timeline code. |
 | [GeneratedUnitPassivesReadOnlySlots16To21](GeneratedUnitPassivesReadOnlySlots16To21.md) | engine (generated units) | A generated unit's 'random' reaction, support or movement request picks among slots 16..21 of the generic jobs' skillsets only, testing the third learned byte; a passive in another slot is never picked for it. |
+| [GenericSheetsHaveFewUnusedPoses](GenericSheetsHaveFewUnusedPoses.md) | engine (battle unit sprites, game data) | Which poses of the generic jobs' sheets no animation of the game shows: a handful on the standard human layout, 19 on the robed layout. |
 | [GenericUnitSpriteNumberFromJob](GenericUnitSpriteNumberFromJob.md) | engine (unit sprite selection) | A generic unit has no stored sprite number: the game derives it from the job and the sex, with the same sum in at least ten places, and every other job id falls back to a default. |
 | [GlossaryPagesAreMetRowsOfOneEntry](GlossaryPagesAreMetRowsOfOneEntry.md) | engine (glossary) | A glossary entry is a first key; its rows (second key) are pages that appear as their user_situation is met, and a row flagged replaces_previous overwrites the page before it instead of being a page of its own. |
 | [GraphicsScaleGlobalsOfTheEffectRenderer](GraphicsScaleGlobalsOfTheEffectRenderer.md) | engine (effect and map depth scales) | The globals through which an effect's depth range scale and the map row's scale reach the projection. |
