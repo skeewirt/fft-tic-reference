@@ -24,6 +24,7 @@ Ends one unit's turn: clears the active flag and applies the post-turn CT bonus.
   a unit that waited without moving or acting had its CT written here from 22 to 142; Battle_TurnEngine then set it to 42
   (`CT % 100`, write at `0x14030F40E`) when the unit was picked again.
 - V: returns 1.
+- V (seen live 2026-12-07, a random battle with three enemies, calls counted per turn): it also runs while the AI planner simulates a turn (g_BattleSimulating, 0x14186AF80, non-zero): 12 to 14 calls per enemy turn against one real call; for some units the real turn end called it twice.
 
 ## Referenced by
 
