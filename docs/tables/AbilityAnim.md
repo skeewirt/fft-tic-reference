@@ -6,7 +6,7 @@
 - **Address:** `0x140672DA0`
 - **Rows:** 454 rows of 3 bytes
 - **Keyed by:** ability id 0..453
-- **Read by:** [BattleAct_SetupEffect](../functions/BattleAct_SetupEffect.md), [sub_1402059AC](../functions/sub_1402059AC.md), [sub_140206CE8](../functions/sub_140206CE8.md), [sub_14020CC50](../functions/sub_14020CC50.md)
+- **Read by:** [BattleAct_SetupEffect](../functions/BattleAct_SetupEffect.md), [BattleAct_EndStep](../functions/BattleAct_EndStep.md), [sub_140206CE8](../functions/sub_140206CE8.md), [sub_14020CC50](../functions/sub_14020CC50.md)
 - **Held in:** [g_AbilityAnim](../globals/g_AbilityAnim.md)
 - **Row layout:** [AbilityAnimRow](../structs/AbilityAnimRow.md)
 

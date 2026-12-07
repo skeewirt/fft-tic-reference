@@ -3,7 +3,7 @@
 - **Address:** `0x140281CE8`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int BattleAct_BuildResult(uint8 unit, uint8 *result)`
-- **Callers:** BattleAct_Step, sub_14038ABA4
+- **Callers:** BattleAct_Step, Ai_SimulateActionOnTargets
 - **Callees:** sub_140281C24, sub_140282754, Battle_ResolveAction, Action_SetWeaponItem, sub_140281A64, sub_14030A410
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -17,10 +17,13 @@ Resolves the unit's queued action against its targets and fills the scene object
 - V: the target scan (sub_140281C24, sub_140282754), then Battle_ResolveAction once per target; result +1 = target count, +2.. = targets.
 - V: the effect word +0x14 (obj +0x1BC) = the queued action's ability word (unit +0x1A2, read at 0x14028211B and 0x140282185), or WORD4 of the formula state (a weapon spell, < 256) with +0x17 = 1, or 0 when byte_1407B078C is set.
 - V: when xmmword_1407B0790's low byte is set (not negative, no weapon spell) it writes the sentinel 512 with +0x17 = 1 and +0x12 = 1 (0x1402821DD).
-- V: rejects actor slots >= 21; resets the actor's own result record at record[actor] +0x1BE (sub_14030A410 at 0x140281D80) and the shared working record xmmword_14186AFC0 (0x140281D9C).
+- V: rejects actor slots >= 21; resets the actor's own result record at record[actor] +0x1BE (sub_14030A410 at 0x140281D80) and the caster's result record g_CasterResultBlock (0x140281D9C).
 - V: builds a 21-byte target mask: sub_140281A64(actor, out, &count, mask) when dword_14186AF9C is set (a charged or special action), else sub_140281C24(request, mask); a multi-target action (dword_1411A7024 != 0) orders the targets by distance from the actor with sub_140282754.
 - V: loops j = 0..20 and calls Battle_ResolveAction(request, j) at 0x140281F0D for each mask byte != 0xFF; the summary holds the actor slot at +0, the target count at +1, the target list at +2, the ability id at +20, result flags at +18 / +24 and the hit count at +26.
 - V: returns 1 when nothing was hit, 0 when at least one target was resolved, -1 on bad input.
+- V (2026-12-06): after the target loop it points g_BattleCasterResult at g_CasterResultBlock and writes the caster's own effects there: a request of type 18 (request byte +1) by a unit with Invisibility applied (+0x1F1 bit 0x10) gets hit 1, flag +39 |= 8 and status 19 in the remove set (+36 |= 0x10), so acting ends the user's Invisibility; a request whose command kind (g_CommandKind[type]) is 7, by a unit of job other than 93, gets hit 1, word +0x12 = 8 and byte +39 = 1 (unless targets were hit and the word already had 0x1000 without 0x08); with at least one target, ability 220 sets an HP damage of max HP / 5 on the caster and ability 357 one of max HP x 3 / 10 (hit 1, byte +39 = 0x80, word +6).
+- V (2026-12-06): the summary's target list is 16 bytes (+2..+17, 0xFF after the last), copied from the mask; byte +1 is the count.
+- V (2026-12-06, seen live): Battle_ApplyCasterResult applies g_CasterResultBlock to the caster at the action's end (BattleAct_EndStep), after every target's result, so what the block holds lands on the caster with its labels; the AI's simulation (Ai_SimulateActionOnTargets) applies it after each build too.
 
 ## State touched
 

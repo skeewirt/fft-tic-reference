@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3016 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3017 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -67,6 +67,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_AITurnPrepare](Battle_AITurnPrepare.md) | `0x14031F534` | [Battle](../areas/battle.md) | Fills the per-unit AI table (visibility, HP/MP ratios, flags) and then runs one AI turn. |
 | [Battle_AITurnRun](Battle_AITurnRun.md) | `0x14038A468` | [Battle](../areas/battle.md) | Runs one AI trial: applies the candidate action on the preview unit table, lets the turn engine play on (up to 255 steps), scores the outcome and restores the engine state. |
 | [Battle_ApplyActionResult](Battle_ApplyActionResult.md) | `0x14030A488` | [Battle](../areas/battle.md) | Applies the pending action result of one unit to that unit: HP/MP damage and healing, stat changes, Brave/Faith changes, EXP/level changes, status sets/clears and the death check. |
+| [Battle_ApplyCasterResult](Battle_ApplyCasterResult.md) | `0x14030C1C4` | [Battle](../areas/battle.md) | Applies the caster's own result of an action (g_CasterResultBlock) to the acting unit: copies it over the unit's result block and runs Battle_ApplyActionResult on it. |
 | [Battle_AwardActorJp](Battle_AwardActorJp.md) | `0x14030C7C4` | [Battle](../areas/battle.md) | Gives the acting battle unit its JP for the current job and reports whether its job level changed (for the level-up message). |
 | [Battle_AwardUnitJp](Battle_AwardUnitJp.md) | `0x14028338C` | [Battle](../areas/battle.md) | Gives the acting battle unit the EXP and JP of the action in play and every other battle unit its share of the JP, and reports what was given. |
 | [Battle_BuildEntryUnits](Battle_BuildEntryUnits.md) | `0x14030428C` | [Unit data](../areas/unit-data.md) | Builds the battle units of the current battle from its 16 entries: fetches the entry block, lets the battle's OverrideEntryData rows overwrite the entries, then places the units. |
@@ -123,6 +124,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_UnitStatusFill](Battle_UnitStatusFill.md) | `0x1402158F4` | [Battle](../areas/battle.md) | Fills the battle status panel's view record (and the addon's cached fields) from the live unit table, for one slot. |
 | [Battle_UnitStatusFillAlt](Battle_UnitStatusFillAlt.md) | `0x140228778` | [Battle](../areas/battle.md) | Builds and animates one of four variants of the battle unit status panel: it fills the panel's attribute record, places its sprite cells, draws ten number fields into two staging buffers, copies them into Vram, and... |
 | [BattleAct_BuildResult](BattleAct_BuildResult.md) | `0x140281CE8` | [Battle](../areas/battle.md) | Resolves the unit's queued action against its targets and fills the scene object's result record (obj +0x1A8): target list, flags and the effect word +0x14 the presentation is keyed by. |
+| [BattleAct_EndStep](BattleAct_EndStep.md) | `0x1402059AC` | [Battle](../areas/battle.md) | Battle state 46, the end of an action: reports it to the achievement system, finishes each target, applies the caster's own result and shows its labels. |
 | [BattleAct_NoEffectStep](BattleAct_NoEffectStep.md) | `0x140206758` | [Battle](../areas/battle.md) | Applies the resolved action to every target and starts each target's hit motion: the step that turns the formula results into HP, MP and status changes and visible hits. |
 | [BattleAct_SetupEffect](BattleAct_SetupEffect.md) | `0x1402060F4` | [Battle](../areas/battle.md) | Selects the visual effect for an ability: builds the list of units on screen, reads the ability's charge byte from `g_AbilityAnim`, combines it with the ability element and calls the effect-number selector. |
 | [BattleAct_Step](BattleAct_Step.md) | `0x140206A0C` | [Battle](../areas/battle.md) | The scene step that executes the acting object's action: builds the result, sets the effect word and chooses the presentation path. |
@@ -2246,7 +2248,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_140204B78](sub_140204B78.md) | `0x140204B78` | [Battle](../areas/battle.md) | Runs one battle command page: it toggles the unit's status flags, posts a message and leaves through the command task. |
 | [sub_14020558C](sub_14020558C.md) | `0x14020558C` | [Battle](../areas/battle.md) | Drains one entry of the deferred battle message queue and hands it to the dispatcher. |
 | [sub_1402055FC](sub_1402055FC.md) | `0x1402055FC` | [Battle](../areas/battle.md) | Pushes one deferred battle message onto the sixteen-entry queue. |
-| [sub_1402059AC](sub_1402059AC.md) | `0x1402059AC` | [Battle](../areas/battle.md) | The end-of-action notification task: it reads the action's presentation row, pushes the message and then retires. |
 | [sub_140206344](sub_140206344.md) | `0x140206344` | [Battle](../areas/battle.md) | Runs a battle reaction notification and reads the inventory, so a reaction that consumes an item can be shown. |
 | [sub_140206C14](sub_140206C14.md) | `0x140206C14` | [Battle](../areas/battle.md) | Maps an ability's charge type to a charge motion through the charge-motion pair table. |
 | [sub_140206CE8](sub_140206CE8.md) | `0x140206CE8` | [Battle](../areas/battle.md) | Releases a charged action: it turns the unit toward its target, takes the charge pose and starts the action script. |

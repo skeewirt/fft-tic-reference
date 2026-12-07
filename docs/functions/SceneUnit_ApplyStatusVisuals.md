@@ -24,7 +24,7 @@ Applies a scene unit's status visual set / clear masks and redraws the pose.
 
 ## Referenced by
 
-- Called by: [EffectScript_StartTargetPhase](EffectScript_StartTargetPhase.md), [EffectScript_StartTimelinePhase](EffectScript_StartTimelinePhase.md), [SystemBonus_Refresh](SystemBonus_Refresh.md)
+- Called by: [BattleAct_EndStep](BattleAct_EndStep.md), [EffectScript_StartTargetPhase](EffectScript_StartTargetPhase.md), [EffectScript_StartTimelinePhase](EffectScript_StartTimelinePhase.md), [SystemBonus_Refresh](SystemBonus_Refresh.md)
 - Observed behaviours: [StatusVisualMasks](../behaviors/StatusVisualMasks.md)
 
 ## Open questions

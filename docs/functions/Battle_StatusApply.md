@@ -36,7 +36,7 @@ against the unit's innate/immunity sets. Handles the two team-changing statuses.
 ## Referenced by
 
 - Called by: [Battle_StatusResolve](Battle_StatusResolve.md)
-- Observed behaviours: [KoLeavesSomeStatusesOnTheUnit](../behaviors/KoLeavesSomeStatusesOnTheUnit.md), [StatusBitWritersAndTheRemovalPath](../behaviors/StatusBitWritersAndTheRemovalPath.md), [StatusLoopsInflictCopyAndBattleTableLifetime](../behaviors/StatusLoopsInflictCopyAndBattleTableLifetime.md), [StatusesAreFortyBitSetsInEightRegions](../behaviors/StatusesAreFortyBitSetsInEightRegions.md), [UnitPlayerControlBit](../behaviors/UnitPlayerControlBit.md)
+- Observed behaviours: [CrystalStatusMakesACrystalFromAnyUnit](../behaviors/CrystalStatusMakesACrystalFromAnyUnit.md), [KoLeavesSomeStatusesOnTheUnit](../behaviors/KoLeavesSomeStatusesOnTheUnit.md), [StatusBitWritersAndTheRemovalPath](../behaviors/StatusBitWritersAndTheRemovalPath.md), [StatusLoopsInflictCopyAndBattleTableLifetime](../behaviors/StatusLoopsInflictCopyAndBattleTableLifetime.md), [StatusesAreFortyBitSetsInEightRegions](../behaviors/StatusesAreFortyBitSetsInEightRegions.md), [UnitPlayerControlBit](../behaviors/UnitPlayerControlBit.md)
 - Reads tables: [AbilityAux](../tables/AbilityAux.md), [AbilityKind6_PassiveIndex](../tables/AbilityKind6_PassiveIndex.md)
 
 ## Notes

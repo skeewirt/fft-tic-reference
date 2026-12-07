@@ -26,7 +26,7 @@ Sets or clears a status's visual bits on the unit's scene object: the tint / pos
 ## Referenced by
 
 - Called by: [Battle_StatusApply](Battle_StatusApply.md), [Battle_StatusRefresh](Battle_StatusRefresh.md), [Unit_BuildInnateStatuses](Unit_BuildInnateStatuses.md), [Unit_SetChargeStateBits](Unit_SetChargeStateBits.md)
-- Observed behaviours: [StatusScreenReadersAndIconPath](../behaviors/StatusScreenReadersAndIconPath.md)
+- Observed behaviours: [CrystalStatusMakesACrystalFromAnyUnit](../behaviors/CrystalStatusMakesACrystalFromAnyUnit.md), [StatusScreenReadersAndIconPath](../behaviors/StatusScreenReadersAndIconPath.md)
 - Reads tables: [BattleStatusIconFlagMasks](../tables/BattleStatusIconFlagMasks.md)
 
 ## Notes

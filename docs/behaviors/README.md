@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-387 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+388 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -86,6 +86,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [ConfirmWindowRowColumns](ConfirmWindowRowColumns.md) | engine (UIDialog table 34) | What the columns of a UIDialog row do in the confirm window: message and option texts, sounds, the default option, and the guide bar and input flags. |
 | [CountedNounTagRecord](CountedNounTagRecord.md) | engine (UI text tags) | How the four counted-noun tag builders use the four grammar bytes of a text tag record. |
 | [CrystalRollMarksAbilitiesBySlotAndId](CrystalRollMarksAbilitiesBySlotAndId.md) | engine | A crystal's roll marks each rolled ability by its skillset slot (that is what is learned) and, for the pickup window, by its id in two 512-bit sets; an id above 0x1FF is learned but not listed. |
+| [CrystalStatusMakesACrystalFromAnyUnit](CrystalStatusMakesACrystalFromAnyUnit.md) | engine | Crystal (status 1) applied through the game's status path (a pending add, Battle_StatusResolve) turns the unit into a crystal at once, KO'd or not: the crystal is drawn, other units can step on it, and the pickup works. |
 | [CursorDrawnThroughLayerTarget](CursorDrawnThroughLayerTarget.md) | the finger cursor's glove (UI layer) | The glove reaches the screen in two 8-bit stores: it is drawn into a cleared layer target (premultiplied, rounded) and that layer is then blended onto the frame (dst = layer + dst * (1 - layer alpha), rounded again). |
 | [CursorGloveBob](CursorGloveBob.md) | finger cursor (the glove on the Job Tree) | The glove's idle bob: a 40-frame, looping, position track on the IconHand node of the Hand component, played on the UI frame time, sampled as an integer, and added to the glove's glide only in the node matrices. |
 | [DebugSceneTablesShipStripped](DebugSceneTablesShipStripped.md) | engine data (debug scene selection) | The game data carries a set of debug scene-selection tables whose rows are stripped to a key and a flag: the scene picker, its map list, two background tables, a sound-id list, a graphics-id list, a game-flow table... |

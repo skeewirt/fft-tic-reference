@@ -17,7 +17,7 @@ The skip-request source: its high dword is copied into the fade/skip state by th
 
 ## Referenced by
 
-- Read by: [EventScript_SkipTick](../functions/EventScript_SkipTick.md), [sub_1402059AC](../functions/sub_1402059AC.md)
+- Read by: [BattleAct_EndStep](../functions/BattleAct_EndStep.md), [EventScript_SkipTick](../functions/EventScript_SkipTick.md)
 
 ## Open questions
 

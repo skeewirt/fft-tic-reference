@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-358 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+359 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -74,6 +74,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_BitReaderReset](g_BitReaderReset.md) | `0x142FF3CA7` | `flag` | set to 1 to restart BitStream_ReadBits at bit 7 of the first byte |
 | [g_BookProgressWords](g_BookProgressWords.md) | `0x1411A756E` | `UI system` | 5 words at a 56-byte stride, one per book (id 0..4): a progress or bookmark value of the reading shelf; Book_ShowGuide picks guide 15005 when the word of the book is above 0, else 15004; sub_1401662B0 reads it too... |
 | [g_CameraDeadZoneEnabled](g_CameraDeadZoneEnabled.md) | `0x142E80240` | `battle` | Set to 1 once at start (sub_1401E6E5C); gates the camera dead-zone test of BattleCamera_FollowStep (meaning of the value: ?) |
+| [g_CasterResultBlock](g_CasterResultBlock.md) | `0x14186AFC0` | `battle action data` | ActionResult (46 bytes used): the acting unit's own result of the action in play, apart from the unit records; g_BattleCasterResult points at it. |
 | [g_ChapterTable](g_ChapterTable.md) | `0x143CDA510` | `save data` | Cache of the Chapter table (206); read only by SaveLoadList_FillItem |
 | [g_CharaRectSizeTable](g_CharaRectSizeTable.md) | `0x140673940` | `uint32[16][2]` | Width and height of a sprite piece by its size code, in 8-pixel units (two dwords a code): 0 1x1, 1 2x1, 2 2x2, 3 2x3, 4 3x1, 5 3x2, 6 3x3, 7 4x1, 8 4x2, 9 4x3, 10 4x4, 11 4x5, 12 5x2, 13 5x4, 14 6x6, 15 7x7. |
 | [g_CharaRenderer](g_CharaRenderer.md) | `0x143CC96B8` | `CharaRenderer *` | The unit sprite renderer: 36-byte job records at +0 (4096, count +147456), sub-objects at +148080 .. +148144 (+148128 LUT manager, +148136 target state, +148144 config: size 256, ground (128, 192), scale 2.0f, then... |

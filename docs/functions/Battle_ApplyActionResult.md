@@ -3,7 +3,7 @@
 - **Address:** `0x14030A488`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Battle_ApplyActionResult(int slot)`
-- **Callers:** `BattleAct_NoEffectStep` (`0x1402067DF`), `sub_1402029DC` (`0x140202A53`, `0x140202AA6`), `sub_14020435C`, `sub_14020BFD4`, `sub_14030C1C4`,
+- **Callers:** `BattleAct_NoEffectStep` (`0x1402067DF`), `sub_1402029DC` (`0x140202A53`, `0x140202AA6`), `sub_14020435C`, `sub_14020BFD4`, `Battle_ApplyCasterResult`,
 - **Callees:** `Battle_StatusResolve`, `Status_FilterPendingSets`, `Battle_AwardActorJp`, `sub_140278C1C`,
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -45,6 +45,8 @@ changes, EXP/level changes, status sets/clears and the death check. This is the 
 - V: Reaction_RollOnHpDamage needs the action block's flag byte +39 bit 7, skips the roll in a simulation, and stores the reaction id at block word +16 and copies the HP result (word +6) to word +40; Reaction_RollAtCritical also needs status byte +0x63 mask 0x01. The executor that runs the chosen reaction is sub_1403095E4 (called from Battle_ResolveAction); see AfterDamageReactionChain and PassiveAbilitiesAreAPerUnitBitMap.
 - V (2026-11-30): before any of that, at its start, it calls Reaction_PickOnHit (Counter and the other reactions chosen from the action's own flag byte), and only then returns 0 when the result block's byte 0 (hit) is 0. So the on-hit pick runs for a missed target too, while the HP-damage and critical chain above needs a hit. The chosen reaction is started later by BattleAction_ReleaseCharged (see OnHitReactionsAreChosenBeforeTheHitTest).
 - V (2026-11-30): when the result's flag word +0x12 has bit 0x4000 (a knockback), it calls Unit_FindChargeToCancel(unit, 0); on 1 it sets result byte +0x22 bit 0x08 and the unit's charge counter +0x18D = 0xFF.
+- V (2026-12-06): its first test: a unit that is KO'd (+0x61 bit 0x20) with Crystal (+0x1BE+29 bit 0x40) or Chest (+0x1BE+30 bit 0x01) pending goes straight to Battle_StatusResolve(slot, 0) and returns 0 (the KO countdown's transform, queued by BTurn_OnTurnStartStatus and applied through Battle_TurnStep). When the new HP is 0 it resets the pending sets (Battle_ResultResetStatusSets), queues KO alone (+29 = 0x20) and resolves with mode 1.
+- V (2026-12-06): Battle_ApplyCasterResult runs it on the acting unit with g_CasterResultBlock copied over its block, at the action's end.
 
 ## State touched
 
@@ -53,8 +55,8 @@ changes, EXP/level changes, status sets/clears and the death check. This is the 
 ## Referenced by
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md)
-- Called by: [Ai_SimulateActionOnTargets](Ai_SimulateActionOnTargets.md), [BattleAct_NoEffectStep](BattleAct_NoEffectStep.md), [Battle_ActorResultLevels](Battle_ActorResultLevels.md), [sub_14020435C](sub_14020435C.md), [sub_14020BFD4](sub_14020BFD4.md)
-- Observed behaviours: [AfterDamageReactionChain](../behaviors/AfterDamageReactionChain.md), [AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget](../behaviors/AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget.md), [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md), [PoisonAndRegenActAtTheEndOfTheUnitsTurn](../behaviors/PoisonAndRegenActAtTheEndOfTheUnitsTurn.md)
+- Called by: [Ai_SimulateActionOnTargets](Ai_SimulateActionOnTargets.md), [BattleAct_NoEffectStep](BattleAct_NoEffectStep.md), [Battle_ActorResultLevels](Battle_ActorResultLevels.md), [Battle_ApplyCasterResult](Battle_ApplyCasterResult.md), [sub_14020435C](sub_14020435C.md), [sub_14020BFD4](sub_14020BFD4.md)
+- Observed behaviours: [AfterDamageReactionChain](../behaviors/AfterDamageReactionChain.md), [AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget](../behaviors/AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget.md), [CrystalStatusMakesACrystalFromAnyUnit](../behaviors/CrystalStatusMakesACrystalFromAnyUnit.md), [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md), [PoisonAndRegenActAtTheEndOfTheUnitsTurn](../behaviors/PoisonAndRegenActAtTheEndOfTheUnitsTurn.md)
 
 ## Notes
 

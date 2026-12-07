@@ -23,7 +23,7 @@ The entry point that shows a guide automatically when the game reaches its momen
 
 ## Referenced by
 
-- Called by: [BattleEventCond_Eval](BattleEventCond_Eval.md), [EventMenu_NodeListTask](EventMenu_NodeListTask.md), [UISaveLoad_StateEnter](UISaveLoad_StateEnter.md), [WorldMap_RunSettlementActions](WorldMap_RunSettlementActions.md)
+- Called by: [BattleAct_EndStep](BattleAct_EndStep.md), [BattleEventCond_Eval](BattleEventCond_Eval.md), [EventMenu_NodeListTask](EventMenu_NodeListTask.md), [UISaveLoad_StateEnter](UISaveLoad_StateEnter.md), [WorldMap_RunSettlementActions](WorldMap_RunSettlementActions.md)
 - Observed behaviours: [GuideListsAndAutoShowRule](../behaviors/GuideListsAndAutoShowRule.md)
 
 ## Open questions

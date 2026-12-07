@@ -18,7 +18,7 @@ Walks the scene object list and returns the object whose battle unit record has 
 
 ## Referenced by
 
-- Called by: [Ai_SolveArcs](Ai_SolveArcs.md), [BattleFormation_DrawUnits](BattleFormation_DrawUnits.md), [BattleTask_ActorForecastPanel](BattleTask_ActorForecastPanel.md), [BattleUnit_SetStatusVisual](BattleUnit_SetStatusVisual.md), [Battle_TimelineFocusCamera](Battle_TimelineFocusCamera.md), [Deployment_AreaOfPlacedUnit](Deployment_AreaOfPlacedUnit.md), [MoveProgram_Fall](MoveProgram_Fall.md), [MoveProgram_ToTarget](MoveProgram_ToTarget.md), [SceneUnit_FaceToward](SceneUnit_FaceToward.md), [SceneUnit_PlayWeaponSound](SceneUnit_PlayWeaponSound.md), [SceneUnit_StepSequence](SceneUnit_StepSequence.md), [UnitPanel_FillEffectLine](UnitPanel_FillEffectLine.md), [sub_1401EA2F0](sub_1401EA2F0.md)
+- Called by: [Ai_SolveArcs](Ai_SolveArcs.md), [BattleAct_EndStep](BattleAct_EndStep.md), [BattleFormation_DrawUnits](BattleFormation_DrawUnits.md), [BattleTask_ActorForecastPanel](BattleTask_ActorForecastPanel.md), [BattleUnit_SetStatusVisual](BattleUnit_SetStatusVisual.md), [Battle_TimelineFocusCamera](Battle_TimelineFocusCamera.md), [Deployment_AreaOfPlacedUnit](Deployment_AreaOfPlacedUnit.md), [MoveProgram_Fall](MoveProgram_Fall.md), [MoveProgram_ToTarget](MoveProgram_ToTarget.md), [SceneUnit_FaceToward](SceneUnit_FaceToward.md), [SceneUnit_PlayWeaponSound](SceneUnit_PlayWeaponSound.md), [SceneUnit_StepSequence](SceneUnit_StepSequence.md), [UnitPanel_FillEffectLine](UnitPanel_FillEffectLine.md), [sub_1401EA2F0](sub_1401EA2F0.md)
 - Observed behaviours: [SceneUnitShapeIsTheQueueWord](../behaviors/SceneUnitShapeIsTheQueueWord.md)
 
 ## Open questions

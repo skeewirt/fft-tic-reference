@@ -21,6 +21,10 @@ Plays a jingle: records its sound id in the playing list and starts the sound en
 - Calls: [EventSoundEntry_Append](EventSoundEntry_Append.md), [NxdRegistry_Find](NxdRegistry_Find.md), [NxdTable_GetRowById](NxdTable_GetRowById.md), [NxdEntry_GetRow](NxdEntry_GetRow.md)
 - Reads: [g_JingleTable](../globals/g_JingleTable.md)
 
+## Referenced by
+
+- Called by: [BattleAct_EndStep](BattleAct_EndStep.md)
+
 ## Open questions
 
 None recorded.

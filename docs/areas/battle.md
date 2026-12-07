@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 617, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 106, Tables: 93.
+Functions: 618, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 107, Tables: 93.
 
-## Functions (617)
+## Functions (618)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -38,6 +38,7 @@ Functions: 617, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Fl
 | [Battle_AITurnPrepare](../functions/Battle_AITurnPrepare.md) | `0x14031F534` | Fills the per-unit AI table (visibility, HP/MP ratios, flags) and then runs one AI turn. |
 | [Battle_AITurnRun](../functions/Battle_AITurnRun.md) | `0x14038A468` | Runs one AI trial: applies the candidate action on the preview unit table, lets the turn engine play on (up to 255 steps), scores the outcome and restores the engine state. |
 | [Battle_ApplyActionResult](../functions/Battle_ApplyActionResult.md) | `0x14030A488` | Applies the pending action result of one unit to that unit: HP/MP damage and healing, stat changes, Brave/Faith changes, EXP/level changes, status sets/clears and the death check. |
+| [Battle_ApplyCasterResult](../functions/Battle_ApplyCasterResult.md) | `0x14030C1C4` | Applies the caster's own result of an action (g_CasterResultBlock) to the acting unit: copies it over the unit's result block and runs Battle_ApplyActionResult on it. |
 | [Battle_AwardActorJp](../functions/Battle_AwardActorJp.md) | `0x14030C7C4` | Gives the acting battle unit its JP for the current job and reports whether its job level changed (for the level-up message). |
 | [Battle_AwardUnitJp](../functions/Battle_AwardUnitJp.md) | `0x14028338C` | Gives the acting battle unit the EXP and JP of the action in play and every other battle unit its share of the JP, and reports what was given. |
 | [Battle_BuildRosterTeam](../functions/Battle_BuildRosterTeam.md) | `0x140270CE4` | Fills the live 21-slot battle unit table (`g_BattleUnitTable`, `0x141853CE0`, stride 512) from a 5-entry spawn list, one team at a time. |
@@ -84,6 +85,7 @@ Functions: 617, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Fl
 | [Battle_UnitStatusFill](../functions/Battle_UnitStatusFill.md) | `0x1402158F4` | Fills the battle status panel's view record (and the addon's cached fields) from the live unit table, for one slot. |
 | [Battle_UnitStatusFillAlt](../functions/Battle_UnitStatusFillAlt.md) | `0x140228778` | Builds and animates one of four variants of the battle unit status panel: it fills the panel's attribute record, places its sprite cells, draws ten number fields into two staging buffers, copies them into Vram, and... |
 | [BattleAct_BuildResult](../functions/BattleAct_BuildResult.md) | `0x140281CE8` | Resolves the unit's queued action against its targets and fills the scene object's result record (obj +0x1A8): target list, flags and the effect word +0x14 the presentation is keyed by. |
+| [BattleAct_EndStep](../functions/BattleAct_EndStep.md) | `0x1402059AC` | Battle state 46, the end of an action: reports it to the achievement system, finishes each target, applies the caster's own result and shows its labels. |
 | [BattleAct_NoEffectStep](../functions/BattleAct_NoEffectStep.md) | `0x140206758` | Applies the resolved action to every target and starts each target's hit motion: the step that turns the formula results into HP, MP and status changes and visible hits. |
 | [BattleAct_SetupEffect](../functions/BattleAct_SetupEffect.md) | `0x1402060F4` | Selects the visual effect for an ability: builds the list of units on screen, reads the ability's charge byte from `g_AbilityAnim`, combines it with the ability element and calls the effect-number selector. |
 | [BattleAct_Step](../functions/BattleAct_Step.md) | `0x140206A0C` | The scene step that executes the acting object's action: builds the result, sets the effect word and chooses the presentation path. |
@@ -483,7 +485,6 @@ Functions: 617, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Fl
 | [sub_140204B78](../functions/sub_140204B78.md) | `0x140204B78` | Runs one battle command page: it toggles the unit's status flags, posts a message and leaves through the command task. |
 | [sub_14020558C](../functions/sub_14020558C.md) | `0x14020558C` | Drains one entry of the deferred battle message queue and hands it to the dispatcher. |
 | [sub_1402055FC](../functions/sub_1402055FC.md) | `0x1402055FC` | Pushes one deferred battle message onto the sixteen-entry queue. |
-| [sub_1402059AC](../functions/sub_1402059AC.md) | `0x1402059AC` | The end-of-action notification task: it reads the action's presentation row, pushes the message and then retires. |
 | [sub_140206344](../functions/sub_140206344.md) | `0x140206344` | Runs a battle reaction notification and reads the inventory, so a reaction that consumes an item can be shown. |
 | [sub_140206C14](../functions/sub_140206C14.md) | `0x140206C14` | Maps an ability's charge type to a charge motion through the charge-motion pair table. |
 | [sub_140206CE8](../functions/sub_140206CE8.md) | `0x140206CE8` | Releases a charged action: it turns the unit toward its target, takes the charge pose and starts the action script. |
@@ -821,7 +822,7 @@ Functions: 617, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Fl
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (106)
+## Observed behaviours (107)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -856,6 +857,7 @@ Functions: 617, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Fl
 | [BattleUnitTableListsEnemyRowsThatAreNotOnTheField](../behaviors/BattleUnitTableListsEnemyRowsThatAreNotOnTheField.md) | engine (battle unit table, random battle start) | In a random battle the unit table holds up to nine enemy rows from the start, but only the rows with the slot byte (+0x01) equal to their own slot and the on-field byte (+0x1B5) equal to 1 stand on the field; the... |
 | [BattleVoiceChance](../behaviors/BattleVoiceChance.md) | engine (battle voices) | Whether a line plays is a roll of the speaker group's percentage in the line's column; fast-forward silences voices. |
 | [CrystalRollMarksAbilitiesBySlotAndId](../behaviors/CrystalRollMarksAbilitiesBySlotAndId.md) | engine | A crystal's roll marks each rolled ability by its skillset slot (that is what is learned) and, for the pickup window, by its id in two 512-bit sets; an id above 0x1FF is learned but not listed. |
+| [CrystalStatusMakesACrystalFromAnyUnit](../behaviors/CrystalStatusMakesACrystalFromAnyUnit.md) | engine | Crystal (status 1) applied through the game's status path (a pending add, Battle_StatusResolve) turns the unit into a crystal at once, KO'd or not: the crystal is drawn, other units can step on it, and the pickup works. |
 | [DeploymentAcceptsOneToFivePlacedUnits](../behaviors/DeploymentAcceptsOneToFivePlacedUnits.md) | engine (battle deployment) | A battle's deployment capacity is data (the count bytes of its one or two deployment areas), but the deployment state holds the placed party indices in a five-entry array and three checks refuse more than 5; each... |
 | [DeploymentCellsAreNotCheckedAgainstTheMapAndCountByTile](../behaviors/DeploymentCellsAreNotCheckedAgainstTheMapAndCountByTile.md) | engine (battle deployment) | A deployment area's placeable cells come only from its placement record (the 25-bit cell mask, anchor and orientation); nothing checks that a unit can stand on a cell's tile, and an area counts its units by the units... |
 | [DeploymentDimmedUnitsAreSkippedByTheCursor](../behaviors/DeploymentDimmedUnitsAreSkippedByTheCursor.md) | engine (deployment screen, OverrideEntryData deployment_dimmed) | Units flagged by OverrideEntryData deployment_dimmed are faded dark when deployment starts and back when it ends, and the deployment cursor ignores them. |

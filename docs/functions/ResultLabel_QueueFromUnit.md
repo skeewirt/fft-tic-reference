@@ -30,7 +30,7 @@ Fills a unit's label task from the unit's action-result block: which number and 
 ## Referenced by
 
 - Appears in flows: [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md), [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md)
-- Called by: [EffectScript_StartTargetPhase](EffectScript_StartTargetPhase.md), [EffectScript_StartTimelinePhase](EffectScript_StartTimelinePhase.md), [SceneUnit_StepSequence](SceneUnit_StepSequence.md)
+- Called by: [BattleAct_EndStep](BattleAct_EndStep.md), [EffectScript_StartTargetPhase](EffectScript_StartTargetPhase.md), [EffectScript_StartTimelinePhase](EffectScript_StartTimelinePhase.md), [SceneUnit_StepSequence](SceneUnit_StepSequence.md)
 - Observed behaviours: [HitLabelsAndThePanelEffectLineAreSeparateLists](../behaviors/HitLabelsAndThePanelEffectLineAreSeparateLists.md)
 
 ## Notes
