@@ -31,6 +31,7 @@ The body of opcode 0xA8: when the unit exists, builds 16 packed 15-bit words fro
 
 - Called by: [EventSprite_ApplyPalette](EventSprite_ApplyPalette.md), [SceneUnit_BuildFromQueueEntry](SceneUnit_BuildFromQueueEntry.md), [SceneUnit_RunPlacement](SceneUnit_RunPlacement.md)
 - Called by event opcodes: [0xA8](../opcodes/README.md)
+- Observed behaviours: [EventSpritePaletteOutlastsThePose](../behaviors/EventSpritePaletteOutlastsThePose.md)
 - Reads tables: [NxdDataCharaZodiacStoneCLUT](../tables/NxdDataCharaZodiacStoneCLUT.md)
 
 ## Notes

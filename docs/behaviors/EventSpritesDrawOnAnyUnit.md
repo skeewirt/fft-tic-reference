@@ -19,6 +19,7 @@ An event character sprite is not tied to the character it shows. Once a block is
 - I: the per-frame requests of opcodes 0x58..0x5D are served only while an event scene runs (they live in the event scene's per-frame function).
 - V (seen live): EventSprite_ApplyPalette(slot, 1, 0) then turned the same pose into the block character's own colours.
 - V (code read): only two pages exist and an acting unit's attack frames need a free one (struct ExtraSpritePage), so at most two blocks show at once and a battle that keeps both pages loses attack poses.
+- V (seen live 2026-12-07, a random battle, 9 of 9 ability uses): a block on page 0 (owner 254) when a unit's ability sequence (256..499) starts: SceneUnit_LoadExtraPage put the unit's second sheet on page 1 (owner 0x80 | n) and the unit drew frames 0xD2.. from page 0 in HD; blocks 79 (on a generic Knight), 9 (on Ramza) and 9 again after another unit's plain attack in between, with no wrong frames on any unit; with page 0 given back (owner 255, in-use and state 0, its HD slots as before) the next attack drew normally.
 
 ## Notes
 
