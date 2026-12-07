@@ -2,7 +2,7 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 215, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 2, Flows: 7, Observed behaviours: 66, Tables: 47.
+Functions: 215, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 2, Flows: 7, Observed behaviours: 67, Tables: 47.
 
 ## Functions (215)
 
@@ -371,13 +371,14 @@ Functions: 215, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [PartyMenuFaceChain](../flows/PartyMenuFaceChain.md) | How a party unit's face reaches a menu with enhanced graphics: the save record's marker and job give a look index, the index a portrait code, the code a byte and a colour, the byte a face number through the face... |
 | [UiLayerComposite](../flows/UiLayerComposite.md) | One frame of UI, layer by layer, in the order the game does it: how a widget becomes layers, which target a layer's draws go to, when that target is cleared, what runs on it, and how it is blended onto the frame. |
 
-## Observed behaviours (66)
+## Observed behaviours (67)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [ABattleUnitDrawsFourSpriteLayersInItsOrderRow](../behaviors/ABattleUnitDrawsFourSpriteLayersInItsOrderRow.md) | engine (battle unit sprites) | A battle unit's sprite is up to four piece lists: the body and three more layers (the held item is layer 1). |
 | [AFrameAngleTurnsTheWholeBody](../behaviors/AFrameAngleTurnsTheWholeBody.md) | engine (battle unit sprites) | The angle index in byte 0 of a body frame record turns the whole body about its ground point in the HD drawing too. |
 | [AnEleventhLookDrawsInHdWithItsOwnSheetGroup](../behaviors/AnEleventhLookDrawsInHdWithItsOwnSheetGroup.md) | engine (battle unit looks, Enhanced HD) | Look pool 10 draws correctly in HD as soon as it has a sheet group of its own: the scrambled image of looks past the 10th is only the shared sheet word, and nothing else in the HD path stands in the way. |
+| [AOneColourRowMakesASilhouette](../behaviors/AOneColourRowMakesASilhouette.md) | engine (battle unit sprites) | A colour row whose 15 visible colours are one colour, copied into a unit's row of colour bank 3, draws that unit as a flat silhouette in the HD drawing, whatever its sprite: the row's index layout does not matter. |
 | [ASpriteFrameIsPiecesOfOneSheetPage](../behaviors/ASpriteFrameIsPiecesOfOneSheetPage.md) | engine (battle unit sprites) | A frame of a battle unit's body sprite is a record of up to 8 pieces, each a rectangle of the unit's sheet placed from the unit's ground point. |
 | [BattleFaceIsThePoolSpriteByte](../behaviors/BattleFaceIsThePoolSpriteByte.md) | engine (battle faces) | A battle unit's face is not a portrait code: the look pool's sprite byte is stored as the pool's face value and ten readers use it as the face number behind the 0xCD cap; a separate code exists only for one special unit. |
 | [BattleMotionNumbers](../behaviors/BattleMotionNumbers.md) | engine (battle unit animation choice) | A battle action names its animation by a motion number from two tables (one per ability, one per weapon type); the unit stores motion + 1, and the motion number is the pair index of the classic animation file (front... |

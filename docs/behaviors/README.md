@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-385 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+386 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -27,6 +27,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget](AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget.md) | engine | The acting unit's EXP for an action is set while each target's result is applied: Battle_ApplyActionResult passes 'did this target change' to BattleResult_RaiseActionExp, which keeps the largest EXP amount in a... |
 | [AnEleventhLookDrawsInHdWithItsOwnSheetGroup](AnEleventhLookDrawsInHdWithItsOwnSheetGroup.md) | engine (battle unit looks, Enhanced HD) | Look pool 10 draws correctly in HD as soon as it has a sheet group of its own: the scrambled image of looks past the 10th is only the shared sheet word, and nothing else in the HD path stands in the way. |
 | [AnUnservedIdFromASaveFreezesTheGame](AnUnservedIdFromASaveFreezesTheGame.md) | loading a save whose item ids have no row | The game trusts every id in a save: an equipped item with no item row reaches the unit stat builder, which reads the armor record it does not get and faults inside a game task, freezing the game. |
+| [AOneColourRowMakesASilhouette](AOneColourRowMakesASilhouette.md) | engine (battle unit sprites) | A colour row whose 15 visible colours are one colour, copied into a unit's row of colour bank 3, draws that unit as a flat silhouette in the HD drawing, whatever its sprite: the row's index layout does not matter. |
 | [ArrayColumnsAreReadFromRowStart](ArrayColumnsAreReadFromRowStart.md) | engine (nxd table access) | A list column is stored as an offset dword and a count dword; the code reads the elements at the row start plus the offset, not at the field's own position. |
 | [ASpriteFrameIsPiecesOfOneSheetPage](ASpriteFrameIsPiecesOfOneSheetPage.md) | engine (battle unit sprites) | A frame of a battle unit's body sprite is a record of up to 8 pieces, each a rectangle of the unit's sheet placed from the unit's ground point. |
 | [AttackWeaponReach](AttackWeaponReach.md) | battle: the tiles the Attack command can target, from the equipped weapon or bare hands | Which tiles a unit's basic Attack can target: one weapon is chosen, its flag byte picks one of four shapes (strike, lunge, direct, arc), heights are compared in half-steps, the unit's own tile and some flagged tiles... |

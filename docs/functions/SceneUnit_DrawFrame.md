@@ -31,7 +31,7 @@ Fills a battle unit's body piece list for one frame of its sprite: the frame's p
 ## Referenced by
 
 - Called by: [SceneObjects_DrawAll](SceneObjects_DrawAll.md), [SceneUnit_StepSequence](SceneUnit_StepSequence.md), [SceneUnit_UpdateMotion](SceneUnit_UpdateMotion.md)
-- Observed behaviours: [AFrameAngleTurnsTheWholeBody](../behaviors/AFrameAngleTurnsTheWholeBody.md), [ASpriteFrameIsPiecesOfOneSheetPage](../behaviors/ASpriteFrameIsPiecesOfOneSheetPage.md), [EventSpritesDrawOnAnyUnit](../behaviors/EventSpritesDrawOnAnyUnit.md)
+- Observed behaviours: [AFrameAngleTurnsTheWholeBody](../behaviors/AFrameAngleTurnsTheWholeBody.md), [AOneColourRowMakesASilhouette](../behaviors/AOneColourRowMakesASilhouette.md), [ASpriteFrameIsPiecesOfOneSheetPage](../behaviors/ASpriteFrameIsPiecesOfOneSheetPage.md), [EventSpritesDrawOnAnyUnit](../behaviors/EventSpritesDrawOnAnyUnit.md)
 
 ## Notes
 
