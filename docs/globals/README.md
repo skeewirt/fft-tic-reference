@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-359 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+360 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -16,6 +16,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_ActionExp](g_ActionExp.md) | `0x1407B078A` | `uint8` | The largest EXP the current action earned over its targets (g_FormulaBlock +0x1A): BattleResult_RaiseActionExp raises it, Battle_AwardUnitJp adds it to the actor's EXP and gives JP only when it is not 0. |
 | [g_ActionItemIdByte](g_ActionItemIdByte.md) | `0x1407B077E` | `uint8` | The item-id byte the battle action resolver leaves for the item formulas: the item id's low byte plus 0x10, so the formulas rebuild the id by adding 0xF0. |
 | [g_ActionRemovedStatuses](g_ActionRemovedStatuses.md) | `0x14186B028` | `battle status effects` | uint8[5]: the stock statuses the action being resolved removes. |
+| [g_ActionTargetCount](g_ActionTargetCount.md) | `0x1407B078F` | `battle action data` | uint8 (g_FormulaBlock +0x1F): the number of targets of the action being built. |
 | [g_AiChanceGatedShare](g_AiChanceGatedShare.md) | `0x141873064` | `battle ai` | byte: share (x 128) of the acting unit's usable actions with flags4 bit 11 (chance-gated); written by Ai_SurveyTargets, read by Ai_PlanActionTargets |
 | [g_AiCommandTable](g_AiCommandTable.md) | `0x141872598` | `AiCommandEntry[16][34]` | The AI's candidate action table: 16 rows (one per AI unit) of 34 four-byte entries; each entry is an ability word and the command (skillset) byte it came from. |
 | [g_AiCurrentAction](g_AiCurrentAction.md) | `0x1418716A0` | `battle ai` | 16 bytes (+0x10 / +0x20 more): the action the AI is looking at, filled by Action_BuildCurrentAction: +0 command, +1 its charge time (I: AbilityAction +12; added to turn counts), +2 ability id (word), +4 a byte (?... |

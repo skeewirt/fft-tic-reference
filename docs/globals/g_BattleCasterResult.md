@@ -25,8 +25,8 @@ Pointer to the caster's own result block of the action being resolved: a static 
 
 ## Notes
 
-Checked 2026-11-12. The name is proposed.
+Checked 2026-11-12. The name is proposed. 2026-12-06: Battle_ResolveAction resets the block for every target, so of the targets of one action only the last target's writes are left when the target loop ends.
 
 ## Open questions
 
-? how the result applier orders the caster's block against the target's.
+None recorded.

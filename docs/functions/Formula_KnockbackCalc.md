@@ -14,7 +14,7 @@ Works out the tile a hit target is knocked back to and queues it as a request.
 
 ## Behavior
 
-- V: runs only when the byte 0x1407B078F is 1, the target is not the caster, the target's +0x05 bit 0x04 is clear, +0x1B4 is 0 and (+0x05 & 3) != 3.
+- V: runs only when g_ActionTargetCount (0x1407B078F, the action's target count) is 1, so an action with several targets pushes none back; the target is not the caster, the target's +0x05 bit 0x04 is clear, +0x1B4 is 0 and (+0x05 & 3) != 3.
 - V: the direction is along the larger of the two tile differences between caster and target (tiles at +0x4F / +0x50; a tie goes to y; no knockback on the caster's own tile); direction 0 = -y, 1 = -x, 2 = +y, 3 = +x.
 - V: Knockback_PickLandingLayer gives the layer of the tile one step away (0 or 1) or refuses it (off the map, higher than the target, no headroom, occupied).
 - V: that tile (g_BattleTileTable, layer x 256 + y x map width + x) is then refused when byte +6 has bit 0x02, its depth (+3 bits 5..7, compared as +3 >= 20h) is not 0, its slope (+3 & 1Fh) is above 2, or its terrain (+0 & 3Fh) is 18 or 28.

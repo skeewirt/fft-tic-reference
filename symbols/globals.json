@@ -90,6 +90,15 @@
       },
       "doc": "docs/globals/g_ActionRemovedStatuses.md"
     },
+    "g_ActionTargetCount": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x7b078f"
+        }
+      },
+      "doc": "docs/globals/g_ActionTargetCount.md"
+    },
     "g_AiChanceGatedShare": {
       "area": "battle",
       "builds": {
