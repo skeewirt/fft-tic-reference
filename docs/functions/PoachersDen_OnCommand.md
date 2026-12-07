@@ -19,6 +19,8 @@ The Poachers' Den command handler: reads the screen's command and commits Proces
 - V: command 72 (process): sub_1401AFB88(.., 1) fills item, count and fee; Inventory_AddCount(item, count); Party_AddGil(-fee); sub_1401AFC20 takes the carcasses; then the PoachProcessNotification achievement message (the Steam achievement 'Welcome, Poacher' on the first one, seen in play 2026-12-04).
 - V: command 74 (sell): sub_1401AFB88(.., 0) fills the price; Party_AddGil(price); sub_1401AFDE4 takes the carcasses; then the PoachSellNotification message.
 - V: commands 13, 14, 15, 16, 18, 19, 38, 39, 40, 41, 75 and 76 post screen messages (sub_1402C40BC, sub_1402C4880): the den's pages and leaving.
+- V: it runs every frame while the den's screens are open, whatever the command (seen live 2026-12-07: about 175 calls around one sale).
+- V: a Sell Carcasses commit also reads one item count inside the call (Inventory_AddCount with a change of 0) after the price is paid (seen live 2026-12-07; which callee reads it is not identified).
 
 ## State touched
 

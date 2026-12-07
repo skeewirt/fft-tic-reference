@@ -21,6 +21,8 @@ Adds a signed delta to the owned count of one item id and returns the new count,
 - V: it is a leaf: it calls nothing and reads only the count array (one rip-relative operand) and its own arguments.
 - V: 32 direct call sites in 21 functions, including the menu list builder, the shop handler and the equip-preview code, which makes it the single write point for counts in most of the item path.
 - I: the clamp-at-zero behaviour is what makes a negative delta safe for a sell or a use; the 99 cap is enforced by the callers, not here.
+- V: a change of 0 only reads the count: 11 call sites pass a cleared edx for that (Item_CountTotal, sub_1402875A4, Inventory_BuildEquipList, sub_1403331F8, sub_140333640, sub_140333884, sub_1403358FC twice, sub_140336664, JobChange_FillUnitEntry, ClassicItemUsePage_Run).
+- V: it writes only rax, rcx, r8, r9 and the flags; rdx, r10 and r11 come back unchanged, and a caller relies on that: sub_1402D65D4 keeps its loop state in r10, r11 and rdx across its call, although the x64 calling convention lets a callee change those registers.
 - I: the 10-bit mask is not redundant with the bound: callers pass packed words such as the party hand word (bit 15 = slot present), and the mask strips those flag bits before the id is used.
 
 ## State touched
