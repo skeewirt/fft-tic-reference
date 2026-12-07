@@ -30,7 +30,7 @@ Turns a script reference id into the slot number of the object it names. Most ev
 ## Referenced by
 
 - Called by: [EventBlock_ApplyOperands](EventBlock_ApplyOperands.md), [EventMoveTargets_Rewrite](EventMoveTargets_Rewrite.md), [EventObject_MoveWorker](EventObject_MoveWorker.md), [EventPreviewUnit_StageSlot](EventPreviewUnit_StageSlot.md), [EventSubScript_RunTask](EventSubScript_RunTask.md), [EventUnitMove_Task](EventUnitMove_Task.md), [EventUnitStatus_ApplyTask](EventUnitStatus_ApplyTask.md), [EventUnitStatus_SetBit](EventUnitStatus_SetBit.md), [SceneGroup_ResolveId](SceneGroup_ResolveId.md), [ScenePlacement_WritePair](ScenePlacement_WritePair.md), [SceneUnit_ApplyFlagRow](SceneUnit_ApplyFlagRow.md), [SceneUnit_Oscillate120](SceneUnit_Oscillate120.md), [SceneUnit_ZeroPosAndReset](SceneUnit_ZeroPosAndReset.md)
-- Called by event opcodes: [0x2C](../opcodes/README.md), [0x44](../opcodes/README.md), [0x46](../opcodes/README.md)
+- Called by event opcodes: [0x2C](../opcodes/README.md), [0x44](../opcodes/README.md), [0x46](../opcodes/README.md), [0x5C](../opcodes/README.md), [0x7F](../opcodes/README.md)
 
 ## Notes
 

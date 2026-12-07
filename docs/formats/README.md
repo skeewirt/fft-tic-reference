@@ -2,7 +2,7 @@
 
 Layouts of the game's file formats (described, never copied): headers, records, string pools.
 
-25 records. Format of a record: [kinds/format.json](../../kinds/format.json). Data: [data/formats.jsonl](../../data/formats.jsonl).
+26 records. Format of a record: [kinds/format.json](../../kinds/format.json). Data: [data/formats.jsonl](../../data/formats.jsonl).
 
 | Name | Extension | Summary |
 |---|---|---|
@@ -16,6 +16,7 @@ Layouts of the game's file formats (described, never copied): headers, records, 
 | [EffectFrameSets](EffectFrameSets.md) |  | Section 0 of a battle effect file: the frame sets of its sprites. |
 | [EffectSoundTracks](EffectSoundTracks.md) |  | An effect file names its sounds in three places: three sound tracks in section 7 say when, a slot list in section 6 says which value, and section 8 gives the cue base. |
 | [EffectTimeline](EffectTimeline.md) |  | Section 7 of a battle effect file: 6,280 bytes in every game effect, read through g_EffectCameraBlock (and g_EffectTimelineTracks = + 8). |
+| [EvtchrBlock](EvtchrBlock.md) |  | One event character sprite: a pose library of one character (or a prop set) for story scenes, with its own sequences, frame records, 16 palettes and a 4-bit picture. |
 | [ItemHelpToken](ItemHelpToken.md) |  | The 0x6800-tagged text id that asks for an item's help string: kind 13, index = item id. |
 | [ItemIconPath](ItemIconPath.md) | `.utexpt with .tex` | The two per-item picture paths: a detail picture (Icon table row 12) and a list picture (row 13), both formatted from the item id and both texture-parts URIs. |
 | [ManualSaveEntry](ManualSaveEntry.md) | `.bin` | The `fftsave.bin` entry of `enhanced.png` (and of `classic.png`): one flat image of the 50-slot save cache, 50 x 40,164 bytes behind a 16-byte header. |

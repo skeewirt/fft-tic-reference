@@ -1260,6 +1260,78 @@
       },
       "doc": "docs/globals/g_EventSkipVeto.md"
     },
+    "g_EventSpriteBindRequest": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd407fc"
+        }
+      },
+      "doc": "docs/globals/g_EventSpriteBindRequest.md"
+    },
+    "g_EventSpriteClearSide": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd40808"
+        }
+      },
+      "doc": "docs/globals/g_EventSpriteClearSide.md"
+    },
+    "g_EventSpriteFreeSide": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd40804"
+        }
+      },
+      "doc": "docs/globals/g_EventSpriteFreeSide.md"
+    },
+    "g_EventSpriteLoadBuffer": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd40820"
+        }
+      },
+      "doc": "docs/globals/g_EventSpriteLoadBuffer.md"
+    },
+    "g_EventSpriteLoadSide": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd40818"
+        }
+      },
+      "doc": "docs/globals/g_EventSpriteLoadSide.md"
+    },
+    "g_EventSpritePaletteBySlot": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x2e801a8"
+        }
+      },
+      "doc": "docs/globals/g_EventSpritePaletteBySlot.md"
+    },
+    "g_EventSpriteShowSide": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd40834"
+        }
+      },
+      "doc": "docs/globals/g_EventSpriteShowSide.md"
+    },
+    "g_EventSpriteUnbindSide": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd40800"
+        }
+      },
+      "doc": "docs/globals/g_EventSpriteUnbindSide.md"
+    },
     "g_EventViewerChained": {
       "area": "",
       "builds": {

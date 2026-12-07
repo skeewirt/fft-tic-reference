@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 616, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 106, Tables: 93.
+Functions: 617, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 106, Tables: 93.
 
-## Functions (616)
+## Functions (617)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -430,6 +430,7 @@ Functions: 616, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Fl
 | [SceneUnit_MoveAlongFacing](../functions/SceneUnit_MoveAlongFacing.md) | `0x14026B2CC` | Shifts a unit's sprite offset forward along its facing by a signed amount (a sprite sequence step). |
 | [SceneUnit_PlayWeaponSound](../functions/SceneUnit_PlayWeaponSound.md) | `0x140269554` | Plays the sound of the unit's weapon: its swing (which = 0) or the sound of the blow on each target (which = 1). |
 | [SceneUnit_Release](../functions/SceneUnit_Release.md) | `0x14026E0F4` | Frees a drawn unit's scene unit (drawing slot) and, when no other drawn unit uses the same look pool record, frees that record too. |
+| [SceneUnit_RequestMotion](../functions/SceneUnit_RequestMotion.md) | `0x140272A04` | Asks a unit's sprite to start a motion: stores value + 1 in the scene object's request word, which SceneUnit_UpdateMotion turns into a sequence on the next frame. |
 | [SceneUnit_StartAfterimage](../functions/SceneUnit_StartAfterimage.md) | `0x140266728` | Turns on a unit's afterimage trail: six copies of its sprite that follow its moves. |
 | [SceneUnit_StepSequence](../functions/SceneUnit_StepSequence.md) | `0x14026B310` | Runs one step of a battle unit's body sequence: carries out every 0xFF command up to the next frame entry, then draws that frame and sets its wait. |
 | [SceneUnit_SwapPlaces](../functions/SceneUnit_SwapPlaces.md) | `0x1403038FC` | Swaps two units' places: their scene positions, their tiles and layers, and restarts both units' motion. |

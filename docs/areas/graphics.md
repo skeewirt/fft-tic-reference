@@ -2,7 +2,7 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 215, Structures: 58, Globals: 14, Registries: 4, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 2, Flows: 7, Observed behaviours: 63, Tables: 47.
+Functions: 215, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 2, Flows: 7, Observed behaviours: 66, Tables: 47.
 
 ## Functions (215)
 
@@ -224,7 +224,7 @@ Functions: 215, Structures: 58, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [WinRec_SetRect](../functions/WinRec_SetRect.md) | `0x140379AAC` | Fills one window record from a rectangle and a texture page number, derives the page's packed texture word, and finishes through `sub_1402B4F0C` with the rectangle's width and height. |
 | [WinRec_SetSource](../functions/WinRec_SetSource.md) | `0x140379D34` | Fills a window record's texture source fields from a packed source descriptor, a flags value and an extra qword. |
 
-## Structures (58)
+## Structures (59)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
@@ -238,6 +238,7 @@ Functions: 215, Structures: 58, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [EffectObjectFrameRecord](../structs/EffectObjectFrameRecord.md) | 28 | One frame of EffectObjectFramePack. |
 | [EventDepthSortRecord](../structs/EventDepthSortRecord.md) | 20 | One record of the first part of the HD character renderer's per-slot block (16 records, indexed by drawing slot): the screen box in which a character's sprite gets a depth bias while an event runs. |
 | [EventFadeRecord](../structs/EventFadeRecord.md) | 8 | The record EventFade_ApplyToUnitGroup takes: which unit group to fade and how. |
+| [ExtraSpritePage](../structs/ExtraSpritePage.md) | 31976 | One of the two extra sprite pages (0x140CE3260 and 0x140CEAF48). |
 | [FixedRampBlockRow](../structs/FixedRampBlockRow.md) | 16 | One block of ResultLabelScaleCurves. |
 | [HdSheetGroup](../structs/HdSheetGroup.md) | 21144 | One of the 20 sheet groups of the battle HD layer (g_HdSheetGroups): a sheet entry kept in memory and the textures cut from it, one per piece and palette. |
 | [ItemScreenPaletteRow](../structs/ItemScreenPaletteRow.md) | 2 | One row of the ItemScreenPalette table. |
@@ -370,11 +371,12 @@ Functions: 215, Structures: 58, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [PartyMenuFaceChain](../flows/PartyMenuFaceChain.md) | How a party unit's face reaches a menu with enhanced graphics: the save record's marker and job give a look index, the index a portrait code, the code a byte and a colour, the byte a face number through the face... |
 | [UiLayerComposite](../flows/UiLayerComposite.md) | One frame of UI, layer by layer, in the order the game does it: how a widget becomes layers, which target a layer's draws go to, when that target is cleared, what runs on it, and how it is blended onto the frame. |
 
-## Observed behaviours (63)
+## Observed behaviours (66)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [ABattleUnitDrawsFourSpriteLayersInItsOrderRow](../behaviors/ABattleUnitDrawsFourSpriteLayersInItsOrderRow.md) | engine (battle unit sprites) | A battle unit's sprite is up to four piece lists: the body and three more layers (the held item is layer 1). |
+| [AFrameAngleTurnsTheWholeBody](../behaviors/AFrameAngleTurnsTheWholeBody.md) | engine (battle unit sprites) | The angle index in byte 0 of a body frame record turns the whole body about its ground point in the HD drawing too. |
 | [AnEleventhLookDrawsInHdWithItsOwnSheetGroup](../behaviors/AnEleventhLookDrawsInHdWithItsOwnSheetGroup.md) | engine (battle unit looks, Enhanced HD) | Look pool 10 draws correctly in HD as soon as it has a sheet group of its own: the scrambled image of looks past the 10th is only the shared sheet word, and nothing else in the HD path stands in the way. |
 | [ASpriteFrameIsPiecesOfOneSheetPage](../behaviors/ASpriteFrameIsPiecesOfOneSheetPage.md) | engine (battle unit sprites) | A frame of a battle unit's body sprite is a record of up to 8 pieces, each a rectangle of the unit's sheet placed from the unit's ground point. |
 | [BattleFaceIsThePoolSpriteByte](../behaviors/BattleFaceIsThePoolSpriteByte.md) | engine (battle faces) | A battle unit's face is not a portrait code: the look pool's sprite byte is stored as the pool's face value and ten readers use it as the face number behind the 0xCD cap; a separate code exists only for one special unit. |
@@ -391,6 +393,8 @@ Functions: 215, Structures: 58, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [DebugShadersAreRegisteredButNeverRequested](../behaviors/DebugShadersAreRegisteredButNeverRequested.md) | engine (shader library) | The shader library registers two debug shaders, a line shader (id 1020) and a depth shader (id 1021), like the other 35. |
 | [EffectPassesInheritDefaultSampler](../behaviors/EffectPassesInheritDefaultSampler.md) | engine | Layer effect passes read their textures through g_Sampler without setting it; because they are packed before the UI draws that set it, they always get the default word (point filter, wrap). |
 | [EnhancedDrawsHdSheetsWithTheClassicFilePalette](../behaviors/EnhancedDrawsHdSheetsWithTheClassicFilePalette.md) | engine (unit sprites) | In the enhanced build a unit's HD sprite sheet is drawn with the palette taken from the classic sprite file named in the classic file table, so the colours follow that file, not the sheet. |
+| [EventSpritePaletteOutlastsThePose](../behaviors/EventSpritePaletteOutlastsThePose.md) | engine (battle unit sprites) | A palette given by opcode 0x7F replaces the unit's colour rows; it stays after the unit returns to its own frames. |
+| [EventSpritesDrawOnAnyUnit](../behaviors/EventSpritesDrawOnAnyUnit.md) | engine (battle unit sprites) | An event character sprite is not tied to the character it shows. |
 | [FaceLookupInlineCopiesDisagreeAboveCode159](../behaviors/FaceLookupInlineCopiesDisagreeAboveCode159.md) | engine (portrait face numbers) | The face-number lookup exists as SpriteId_ToShape and ten inline copies; for codes above 0x9F five of the copies answer differently from the function, so one table row cannot stand for all of them. |
 | [FaceNumberCapsClipRawCodesToo](../behaviors/FaceNumberCapsClipRawCodesToo.md) | engine (portrait face numbers) | Sixteen readers cap the face number at 0xCD (205): the twelve caps below and the four readers of the HD face table g_FaceG2dEntryByFace. |
 | [GenericUnitSpriteNumberFromJob](../behaviors/GenericUnitSpriteNumberFromJob.md) | engine (unit sprite selection) | A generic unit has no stored sprite number: the game derives it from the job and the sex, with the same sum in at least ten places, and every other job id falls back to a default. |

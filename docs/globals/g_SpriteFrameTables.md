@@ -12,7 +12,7 @@ five body frame tables of 3336 bytes, one per frame group of the sprites (Sprite
 
 ## Referenced by
 
-- Observed behaviours: [ASpriteFrameIsPiecesOfOneSheetPage](../behaviors/ASpriteFrameIsPiecesOfOneSheetPage.md)
+- Observed behaviours: [AFrameAngleTurnsTheWholeBody](../behaviors/AFrameAngleTurnsTheWholeBody.md), [ASpriteFrameIsPiecesOfOneSheetPage](../behaviors/ASpriteFrameIsPiecesOfOneSheetPage.md)
 
 ## Open questions
 

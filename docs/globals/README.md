@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-349 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+357 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -146,6 +146,14 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_EventSkipFlags](g_EventSkipFlags.md) | `0x142FF9E4C` | `uint32[2]` | Low dword 'allowed': 1 only on the event-viewer paths (EventViewer_EntryPage, sub_1402D28C8 write both dwords 1); when 1, EventScript_LoadCurrent arms every event. |
 | [g_EventSkipOnce](g_EventSkipOnce.md) | `0x142FF9EBC` | `uint32` | 0 = the script may be skipped, 1 = skippable once, 2 = no (more) skip: EventScript_Run sets 0 or 1 at its start (1 when EventId byte +36 is set, when the battle's NXD 96 row has byte +147, +148 or +149 set, or for... |
 | [g_EventSkipVeto](g_EventSkipVeto.md) | `0x142FF9E54` | `uint32` | Low dword: 1 while Battle_InitScene builds a battle (set at 0x1402C8A1B, cleared at 0x1402C9F36); 0 from sub_140210AF0, Video_RefreshState, sub_1402D3918. |
+| [g_EventSpriteBindRequest](g_EventSpriteBindRequest.md) | `0x140D407FC` | `int32` | Opcode 0x5C: unit slot << 8 \| page; EventSprite_BindUnit(slot, page) runs while it is 0 or more. |
+| [g_EventSpriteClearSide](g_EventSpriteClearSide.md) | `0x140D40808` | `int32` | Opcode 0x5B: page whose in-use and state words are cleared when its in-use word is 254. |
+| [g_EventSpriteFreeSide](g_EventSpriteFreeSide.md) | `0x140D40804` | `int32` | Opcode 0x5A: page whose owner goes from 254 back to 255 (free). |
+| [g_EventSpriteLoadBuffer](g_EventSpriteLoadBuffer.md) | `0x140D40820` | `uint8_t *` | The 30,720-byte event character block EventSprite_LoadTask read; freed one frame later. |
+| [g_EventSpriteLoadSide](g_EventSpriteLoadSide.md) | `0x140D40818` | `int32` | Extra page (0 or 1) that EventSprite_CopyToPage fills from g_EventSpriteLoadBuffer; -1 = nothing to copy. |
+| [g_EventSpritePaletteBySlot](g_EventSpritePaletteBySlot.md) | `0x142E801A8` | `int32[16]` | Per scene unit slot: palette + 100 x (page + 1) of the event sprite palette given by EventSprite_ApplyPalette (opcode 0x7F); 0 = none. |
+| [g_EventSpriteShowSide](g_EventSpriteShowSide.md) | `0x140D40834` | `int32` | Opcode 0x59: page to show; when that page's owner is 255 its picture is copied to video memory (VramPage_CopyRect) and the owner becomes 254. |
+| [g_EventSpriteUnbindSide](g_EventSpriteUnbindSide.md) | `0x140D40800` | `int32` | Opcode 0x5D: page whose unit owner (owner with bit 0x80) is released: owner 255, state word 0. |
 | [g_EventViewerChained](g_EventViewerChained.md) | `0x141849E10` | `uint32` | Written by the event-viewer paths as (EventChain_Find(event) != -1), cleared by sub_140236378 and EventScript_Run; EventSkip_IsViewerEvent needs 0 (I: meaning from the writers only). |
 | [g_EventWorkPtr](g_EventWorkPtr.md) | `0x14078DCE8` | `ptr` | Pointer to the event work block at 0x140D40060; the event tasks reach their work area through it. |
 | [g_ExceptionFilterDepth](g_ExceptionFilterDepth.md) | `0x142C8B964` | `int` | Counter incremented/decremented by TopLevelExceptionFilter around the crash dialog. |

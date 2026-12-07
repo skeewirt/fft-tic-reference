@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 295, Structures: 35, Globals: 7, Registries: 6, File formats: 1, Flows: 5, Observed behaviours: 29, Tables: 29.
+Functions: 298, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flows: 5, Observed behaviours: 30, Tables: 29.
 
-## Functions (295)
+## Functions (298)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -98,6 +98,9 @@ Functions: 295, Structures: 35, Globals: 7, Registries: 6, File formats: 1, Flow
 | [EventSoundEntry_Append](../functions/EventSoundEntry_Append.md) | `0x1401D7AF8` | The body of opcode 0xA6: looks the id up in data table 280 and then, through a value in that row, in data table 279; when both rows are valid it creates a 56-byte sound resource that carries the id and appends it to... |
 | [EventSoundEntry_SetStateById](../functions/EventSoundEntry_SetStateById.md) | `0x1401D7CF0` | The body of opcode 0xA7: for every entry in the sound object's entry list whose id equals the operand, stops its resource if one is held, and sets the entry's state byte to 4. |
 | [EventSoundGroup_Play](../functions/EventSoundGroup_Play.md) | `0x1402F1868` | Plays the four sound effects of one event sound group. |
+| [EventSprite_ApplyPalette](../functions/EventSprite_ApplyPalette.md) | `0x1402735F0` | Gives a unit one of the 16 palettes of the event sprite on page `side`: the body of opcode 0x7F, also called by SceneUnit_RequestMotion in one event. |
+| [EventSprite_BindUnit](../functions/EventSprite_BindUnit.md) | `0x140273468` | Gives an event sprite page to one unit: copies a strip of that unit's own sprite data into the page below the event picture and makes the unit the page's owner. |
+| [EventSprite_CopyToPage](../functions/EventSprite_CopyToPage.md) | `0x1402732A0` | Copies the event character block that EventSprite_LoadTask read into the extra sprite page named by g_EventSpriteLoadSide: its sequence offsets become pointers, its frame records, palettes and picture are copied, and... |
 | [EventSprite_LoadTask](../functions/EventSprite_LoadTask.md) | `0x140233EA0` | The task started by event opcode 0x58: loads the sprite data for an event character into memory for one of two display sides, then ends. |
 | [EventState_MoveTask](../functions/EventState_MoveTask.md) | `0x14023F520` | The task started by event opcode 0x19: moves up to seven state-block values toward the operand targets over the operand step count, then writes the final values and ends. |
 | [EventStateTrack_RunTask](../functions/EventStateTrack_RunTask.md) | `0x140234E04` | The task started by event opcode 0x1D: turns the 0x19 instructions of the block up to the next 0x1E into seven piecewise tracks, one per state value, and plays them frame by frame until the last track ends or the... |
@@ -367,10 +370,11 @@ Functions: 295, Structures: 35, Globals: 7, Registries: 6, File formats: 1, Flow
 | [SeDefineLinkTypes](../registries/SeDefineLinkTypes.md) | The link type words of a SeDefine row (the user-interface sound table) and what the play and stop routines do with the linked id. |
 | [SettlementConditionOpcodes](../registries/SettlementConditionOpcodes.md) | The 44 opcodes of the settlement condition words (the EnhancedWorldEvent condition column): each is a test (it can fail the entry), an action (it sets result bits that the caller asking for them acts on), or a skip... |
 
-## File formats (1)
+## File formats (2)
 
 | Name | Extension | Summary |
 |---|---|---|
+| [EvtchrBlock](../formats/EvtchrBlock.md) |  | One event character sprite: a pose library of one character (or a prop set) for story scenes, with its own sequences, frame records, 16 palettes and a 4-bit picture. |
 | [SoundBankSab](../formats/SoundBankSab.md) |  | sound/common/sound.sab (0006.pac, 78 MB, stored uncompressed): a SEAD sound bank ('sabf' version 2) whose 690 sounds are the ids SoundCue_Play accepts (0..0x2B1); the audio is CRI HCA, not encrypted. |
 
 ## Flows (5)
@@ -383,7 +387,7 @@ Functions: 295, Structures: 35, Globals: 7, Registries: 6, File formats: 1, Flow
 | [WorldMapRoadOpenOrClose](../flows/WorldMapRoadOpenOrClose.md) | How a settlement condition entry opens or closes a world-map road: from the condition words to the road flag in the event variables. |
 | [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md) | How the figure walks a road: a stretch is loaded, the step counter runs to its length, the next stretch is loaded, the last one ends the walk. |
 
-## Observed behaviours (29)
+## Observed behaviours (30)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -392,6 +396,7 @@ Functions: 295, Structures: 35, Globals: 7, Registries: 6, File formats: 1, Flow
 | [EventIdFlagColumns](../behaviors/EventIdFlagColumns.md) | engine (EventId table) | The read EventId columns and what the code does with them: message_group (message loading), skip_fixup (a fix-up of a skipped event), no_weather_sound, no_story_prompt, no_turn_voice, sead_state_parameter. |
 | [EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping](../behaviors/EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping.md) | engine (event script load, EventId table) | When the current event changes and skipping is enabled, EventScript_LoadCurrent looks up the EventId row (data table 156) of the event number and reads its byte +32 without testing the lookup result: an event number... |
 | [EventSoundGroupAndMusicSlotOperandWidths](../behaviors/EventSoundGroupAndMusicSlotOperandWidths.md) | engine (event sound commands) | The event sound group number reaches the player as a byte of a command record (class 44), as the replay of that byte from a word of the command state, or as the value of event variable 93 (a 32-bit cell); the music... |
+| [EventSpritesInStockScripts](../behaviors/EventSpritesInStockScripts.md) | engine (event scripts) | How the stock enhanced event scripts use event character sprites: always opcode 0x58 (load) followed by 0x59 (show), often 0x7F (palette); 33 of the events are story battle scenes. |
 | [EventVariableWriteLock](../behaviors/EventVariableWriteLock.md) | event variables | The rule that decides whether a store into the event variable space is kept. |
 | [MusicCommandWordHasEighteenOperandsAndSixOfThemOnlyWriteZeroOrTestNonzero](../behaviors/MusicCommandWordHasEighteenOperandsAndSixOfThemOnlyWriteZeroOrTestNonzero.md) | engine (event command state) | The 16-bit word at 0x14186246A (the music id and slot of the command state) is addressed by eighteen instructions in seven functions; six of them only clear it or test it for nonzero, twelve read the id or the slot... |
 | [MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath](../behaviors/MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath.md) | engine (music requests) | The music sound id (1-based; the file is `sound/music/music_%05u.sab` of id minus one) reaches the music player by four routes with different widths: a command byte, a 16-bit state word shared with the slot number, a... |

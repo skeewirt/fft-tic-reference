@@ -13600,6 +13600,57 @@
       },
       "doc": "docs/functions/EventSound_SetStateParameter.md"
     },
+    "EventSprite_ApplyPalette": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:20f1c04af634b531b59aed7317863a78948d8226128546f8de6e024f5b7fe2cf",
+            "insn_count": 43,
+            "mnemonics": "sha256:e1cc8f18dca23f31ec1acf27e8fb4c20539ca6a18bfc73b020364220abf359c5",
+            "size": 168
+          },
+          "rva": "0x2735f0",
+          "size": 168
+        }
+      },
+      "doc": "docs/functions/EventSprite_ApplyPalette.md"
+    },
+    "EventSprite_BindUnit": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:31671340b2aac4ea16cdc8c6b73d75cd0d408077bbcb6a5ead8e7d848ec569b8",
+            "insn_count": 48,
+            "mnemonics": "sha256:9d5eab9583bcd74c0ac11350b773077d9ce3cc2fd2d012174251939dfdb43bb6",
+            "size": 344
+          },
+          "rva": "0x273468",
+          "size": 344
+        }
+      },
+      "doc": "docs/functions/EventSprite_BindUnit.md"
+    },
+    "EventSprite_CopyToPage": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:84d4a415d2e8f9ba967ee75fa413def8a614f39f55d1f7a8f31dbc206271c001",
+            "size": 454
+          },
+          "rva": "0x2732a0",
+          "size": 454
+        }
+      },
+      "doc": "docs/functions/EventSprite_CopyToPage.md"
+    },
     "EventSprite_LoadTask": {
       "area": "event-system",
       "builds": {
@@ -33149,6 +33200,23 @@
         }
       },
       "doc": "docs/functions/SceneUnit_ReleasePartner.md"
+    },
+    "SceneUnit_RequestMotion": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:8403ba52066180b8ae4e91fa423a90b0f4a14e6b33b63dbea657eb1681f75188",
+            "insn_count": 44,
+            "mnemonics": "sha256:1566c6a7c4066d629c0e60722f9c5e235a632a3f6bfb61f8a567e785abd43a7d",
+            "size": 164
+          },
+          "rva": "0x272a04",
+          "size": 164
+        }
+      },
+      "doc": "docs/functions/SceneUnit_RequestMotion.md"
     },
     "SceneUnit_ResetAndQueue4": {
       "area": "event-system",

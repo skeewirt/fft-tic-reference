@@ -34,7 +34,7 @@ Runs one step of a battle unit's body sequence: carries out every 0xFF command u
 ## Referenced by
 
 - Called by: [SceneUnit_UpdateMotion](SceneUnit_UpdateMotion.md)
-- Observed behaviours: [SequenceCommandsMoveTheSprite](../behaviors/SequenceCommandsMoveTheSprite.md)
+- Observed behaviours: [EventSpritesDrawOnAnyUnit](../behaviors/EventSpritesDrawOnAnyUnit.md), [SequenceCommandsMoveTheSprite](../behaviors/SequenceCommandsMoveTheSprite.md)
 
 ## Notes
 

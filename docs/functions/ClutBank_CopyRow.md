@@ -23,7 +23,8 @@ Copies a 16-colour row (or, with all = 1, all 16 rows) into a bank of the palett
 
 ## Referenced by
 
-- Observed behaviours: [TwentyOneUnitsNeedSixPerSlotStoresWidened](../behaviors/TwentyOneUnitsNeedSixPerSlotStoresWidened.md)
+- Called by: [EventSprite_ApplyPalette](EventSprite_ApplyPalette.md)
+- Observed behaviours: [EventSpritePaletteOutlastsThePose](../behaviors/EventSpritePaletteOutlastsThePose.md), [TwentyOneUnitsNeedSixPerSlotStoresWidened](../behaviors/TwentyOneUnitsNeedSixPerSlotStoresWidened.md)
 
 ## Open questions
 

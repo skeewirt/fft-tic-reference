@@ -2,7 +2,7 @@
 
 Runtime records: objects and blocks the game keeps in memory, field by field, with who writes and who reads each field.
 
-592 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
+593 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
 
 | Name | Size (bytes) | Area | Summary |
 |---|---|---|---|
@@ -115,6 +115,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [EventSoundGroup](EventSoundGroup.md) | 4 | [Event system](../areas/event-system.md) | One row of the EventSoundGroups table: four sound effect numbers played together. |
 | [EventViewerEntry](EventViewerEntry.md) | 2 | [Event system](../areas/event-system.md) | One row of the EventViewerList table. |
 | [EventWindowCommandRecord](EventWindowCommandRecord.md) | 12 | [Event system](../areas/event-system.md) | One recorded command tag of an event window text: where it sat in the text and its value. |
+| [ExtraSpritePage](ExtraSpritePage.md) | 31976 | [Graphics](../areas/graphics.md) | One of the two extra sprite pages (0x140CE3260 and 0x140CEAF48). |
 | [FaceShapeId](FaceShapeId.md) | 4 | [Event system](../areas/event-system.md) | One row of the FaceSlotShapeIds table. |
 | [FixedRampBlockRow](FixedRampBlockRow.md) | 16 | [Graphics](../areas/graphics.md) | One block of ResultLabelScaleCurves. |
 | [FormatArgRecord](FormatArgRecord.md) | 264 | [Battle](../areas/battle.md) | One argument of a formatted UI text string: a 256-byte text area and a type dword at +0x100. |

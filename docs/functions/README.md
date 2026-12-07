@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3012 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3016 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -806,6 +806,9 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EventSoundEntry_Append](EventSoundEntry_Append.md) | `0x1401D7AF8` | [Event system](../areas/event-system.md) | The body of opcode 0xA6: looks the id up in data table 280 and then, through a value in that row, in data table 279; when both rows are valid it creates a 56-byte sound resource that carries the id and appends it to... |
 | [EventSoundEntry_SetStateById](EventSoundEntry_SetStateById.md) | `0x1401D7CF0` | [Event system](../areas/event-system.md) | The body of opcode 0xA7: for every entry in the sound object's entry list whose id equals the operand, stops its resource if one is held, and sets the entry's state byte to 4. |
 | [EventSoundGroup_Play](EventSoundGroup_Play.md) | `0x1402F1868` | [Event system](../areas/event-system.md) | Plays the four sound effects of one event sound group. |
+| [EventSprite_ApplyPalette](EventSprite_ApplyPalette.md) | `0x1402735F0` | [Event system](../areas/event-system.md) | Gives a unit one of the 16 palettes of the event sprite on page `side`: the body of opcode 0x7F, also called by SceneUnit_RequestMotion in one event. |
+| [EventSprite_BindUnit](EventSprite_BindUnit.md) | `0x140273468` | [Event system](../areas/event-system.md) | Gives an event sprite page to one unit: copies a strip of that unit's own sprite data into the page below the event picture and makes the unit the page's owner. |
+| [EventSprite_CopyToPage](EventSprite_CopyToPage.md) | `0x1402732A0` | [Event system](../areas/event-system.md) | Copies the event character block that EventSprite_LoadTask read into the extra sprite page named by g_EventSpriteLoadSide: its sequence offsets become pointers, its frame records, palettes and picture are copied, and... |
 | [EventSprite_LoadTask](EventSprite_LoadTask.md) | `0x140233EA0` | [Event system](../areas/event-system.md) | The task started by event opcode 0x58: loads the sprite data for an event character into memory for one of two display sides, then ends. |
 | [EventState_MoveTask](EventState_MoveTask.md) | `0x14023F520` | [Event system](../areas/event-system.md) | The task started by event opcode 0x19: moves up to seven state-block values toward the operand targets over the operand step count, then writes the final values and ends. |
 | [EventStateTrack_RunTask](EventStateTrack_RunTask.md) | `0x140234E04` | [Event system](../areas/event-system.md) | The task started by event opcode 0x1D: turns the 0x19 instructions of the block up to the next 0x1E into seven piecewise tracks, one per state value, and plays them frame by frame until the last track ends or the... |
@@ -1944,6 +1947,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_PlayWeaponSound](SceneUnit_PlayWeaponSound.md) | `0x140269554` | [Battle](../areas/battle.md) | Plays the sound of the unit's weapon: its swing (which = 0) or the sound of the blow on each target (which = 1). |
 | [SceneUnit_Release](SceneUnit_Release.md) | `0x14026E0F4` | [Battle](../areas/battle.md) | Frees a drawn unit's scene unit (drawing slot) and, when no other drawn unit uses the same look pool record, frees that record too. |
 | [SceneUnit_ReleasePartner](SceneUnit_ReleasePartner.md) | `0x1401FB398` | [Event system](../areas/event-system.md) | When the unit node's low status bits equal 1, clears the unit's and its partner's status fields and calls the release routine for both. |
+| [SceneUnit_RequestMotion](SceneUnit_RequestMotion.md) | `0x140272A04` | [Battle](../areas/battle.md) | Asks a unit's sprite to start a motion: stores value + 1 in the scene object's request word, which SceneUnit_UpdateMotion turns into a sequence on the next frame. |
 | [SceneUnit_ResetAndQueue4](SceneUnit_ResetAndQueue4.md) | `0x140270864` | [Event system](../areas/event-system.md) | Resets a unit's state bytes and words and queues an action (code 4) with the given values through sub_1402F7C20. |
 | [SceneUnit_ResetFields](SceneUnit_ResetFields.md) | `0x140272E98` | [Event system](../areas/event-system.md) | Resets the state fields of one unit node and calls the partner release routine on it. |
 | [SceneUnit_RunPlacement](SceneUnit_RunPlacement.md) | `0x140269074` | [Event system](../areas/event-system.md) | Runs the placement setup for one scene object record, using the record's bytes 8 to 11 to choose a table entry and a position table. |

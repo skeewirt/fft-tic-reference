@@ -23,7 +23,7 @@ The body of opcode 0xA9: clears bit 0x40 of the unit's byte +0x12C (300) and set
 
 ## Referenced by
 
-- Called by: [SceneUnit_BuildFromQueueEntry](SceneUnit_BuildFromQueueEntry.md), [SceneUnit_RunPlacement](SceneUnit_RunPlacement.md)
+- Called by: [EventSprite_ApplyPalette](EventSprite_ApplyPalette.md), [SceneUnit_BuildFromQueueEntry](SceneUnit_BuildFromQueueEntry.md), [SceneUnit_RunPlacement](SceneUnit_RunPlacement.md)
 - Reads tables: [NxdDataCharaPartsDrawParam](../tables/NxdDataCharaPartsDrawParam.md)
 
 ## Notes

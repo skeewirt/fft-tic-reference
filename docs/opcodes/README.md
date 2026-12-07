@@ -95,11 +95,11 @@ The event script language: one flat data record per opcode (format: docs/guides/
 | `0x56` |  | 0 | V | Sets a request flag to 1 and waits one frame at a time until something else clears it. |
 | `0x57` |  | 0 | V | Sets a second request flag to 1 and waits one frame at a time until something else clears it. |
 | `0x58` | LoadEventSprite | 3 | V | Starts the task that loads an event character's sprite data for one of two display sides. |
-| `0x59` |  | 1 | V | Stores its operand in a 32-bit global. |
-| `0x5A` |  | 1 | V | Stores its operand in a 32-bit global. |
-| `0x5B` |  | 1 | V | Stores its operand in a 32-bit global. |
-| `0x5C` |  | 3 | V | Stores operand 3 together with the slot number resolved from the s16 operand (shifted up one byte) in a 32-bit global. |
-| `0x5D` |  | 1 | V | Stores its operand in a 32-bit global. |
+| `0x59` | ShowEventSprite | 1 | V | Stores the page in g_EventSpriteShowSide; the event scene's per-frame requests then copy that page's picture to video memory and set its owner to 254 when the owner is 255. |
+| `0x5A` | FreeEventSprite | 1 | V | Stores the page in g_EventSpriteFreeSide; the per-frame requests set its owner from 254 back to 255 (free). |
+| `0x5B` | ClearEventSprite | 1 | V | Stores the page in g_EventSpriteClearSide; the per-frame requests clear its in-use and state words when the in-use word is 254. |
+| `0x5C` | BindEventSprite | 3 | V | Stores slot << 8 \| page in g_EventSpriteBindRequest; the per-frame requests then run EventSprite_BindUnit (the unit becomes the page's owner and a strip of its own sprite data is copied below the event picture). |
+| `0x5D` | UnbindEventSprite | 1 | V | Stores the page in g_EventSpriteUnbindSide; the per-frame requests release a unit owner of that page (owner 255, state word 0). |
 | `0x5E` |  | 1 | V | Stores its operand in a 16-bit global. |
 | `0x5F` |  | 6 | V | Finds the preview-unit entry for the key and writes operands 3 to 6 into its bytes 79 to 81; when the entry has an active slot it also starts an effect there. |
 | `0x60` |  | 2 | V | Stores the two operand bytes in a 32-bit global (second one shifted up 16 bits), waits one frame, then sets a flag word to 1 if another global equals 2. |
@@ -133,7 +133,7 @@ The event script language: one flat data record per opcode (format: docs/guides/
 | `0x7C` | ResetObjectChannels | 0 | V | Clears the current key and sets the entries of channels 10, 12 and 13 to 19 of one global object to the released state (freeing an attached resource where present), then resets the channel binding table; it continues... |
 | `0x7D` | ShowPanelRow | 1 | V | Starts a task tagged 61 that waits for shared sequencer slot 12, sets a panel flag, then acts on the table row numbered by the operand (kind 0 runs the title panel, kind 1 runs a queued wait, other kinds do nothing)... |
 | `0x7E` | WaitUntilVarAtLeast | 4 | V | Waits one frame at a time until the variable named by operand 1 reads at least operand 3, or until a stop flag ends the wait; variable 87 has its own special handling. |
-| `0x7F` |  | 4 | V | Resolves the id to a slot; if found, stores a value built from the two operand bytes (operand 4 plus 100 times operand 3 plus one) in a per-slot table and refreshes the slot's object through helpers. |
+| `0x7F` | EventSpritePalette | 4 | V | Resolves the unit; if found, gives it the palette of the event sprite on the page (EventSprite_ApplyPalette): its colour rows in banks 3 and 10 are replaced and g_EventSpritePaletteBySlot[slot] = palette + 100 x... |
 | `0x80` |  | 3 | V | For each slot matched by the id, runs a helper on the slot's object and then waits the number of frames in operand 3. |
 | `0x81` | SetObjectFlag02 | 3 | V | For each slot matched by the id, sets or clears bit 0x02 of a flag byte in the slot's object according to operand 3. |
 | `0x82` |  | 0 | V | While variable 508 reads 0, sets a 16-bit global to 2, runs a helper, waits one frame and runs three more helpers; otherwise does nothing. |
