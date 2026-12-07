@@ -14,7 +14,7 @@ Turns the computed amount into a heal, or into damage when the target is Undead.
 
 ## Behavior
 
-- V: target +0x61 bit 0x10 (status 3, Undead): R+39 = 0x80 (the amount stays damage in R+6) and the low byte of dword 0x14186B028 is cleared.
+- V: target +0x61 bit 0x10 (status 3, Undead): R+39 = 0x80 (the amount stays damage in R+6) and the low byte of dword 0x14186B028 is cleared (g_ActionRemovedStatuses: the action no longer counts as removing statuses 0..7, KO among them).
 - V: otherwise R+8 = R+6, R+6 = 0 and R+39 = (R+39 & 0x3F) | 0x40.
 
 ## State touched
@@ -31,4 +31,4 @@ Source: block B32. 63 bytes, read whole. Called by ten handlers (the heal and re
 
 ## Open questions
 
-? what the dword 0x14186B028 low byte carries (it is also read by sub_14030A11C).
+None recorded.

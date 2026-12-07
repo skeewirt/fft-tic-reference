@@ -22,6 +22,7 @@ Status-only application: the shared status engine used by many formulas; no dama
 - V: flag bit 0x20 first divides R+44 by 4; flag bit 0x80 (or bit 0x40 / 0x20 while g_BattleSimulating is non-zero) copies the five status bytes into R+29..33; bit 0x40 picks one listed status at random (Battle_Rand15); bit 0x20 drops each listed status when Rng_Percent(100, 24) is true (kept on a 24 percent roll; a preview at level 2 drops all) and adds the rest; bit 0x10 copies the five bytes into the remove set R+34..38 instead (V for the offsets; the sheet text above calls it a secondary add table).
 - V: at the end, when any status bit is set and Status_FilterPendingSets(0) is non-zero: R+39 |= 0x08, and R+18 |= 0x40 only when R+30 has bit 0x40; otherwise R+0 = 0, R+2 = 7, R+44 = 0 (no effect).
 - V: the damage formulas reach it through Formula_StatusTailKeepHit, which restores R+0, R+2 and R+44 afterwards.
+- V (2026-12-06): 17 functions call it (Formula_StatusTailKeepHit, Formula_10, 11, 28, 29, 34, 41, 42, 51, 61, 63, 64, 65, 80, 81, 87, 90), and it is the only reader of the inflict copy qword_1407B07B0 besides Battle_ResolveAction (the writer) and sub_14030D740 (save / restore): every status an action, a weapon's status or an item applies is applied here.
 
 ## Calculation
 

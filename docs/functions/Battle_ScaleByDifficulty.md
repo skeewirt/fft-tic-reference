@@ -28,6 +28,7 @@ Scales the HP and MP damage of a resolved action by the play mode's percentages:
 
 ## Referenced by
 
+- Called by: [sub_14030A11C](sub_14030A11C.md)
 - Observed behaviours: [PlayModeDamagePercent](../behaviors/PlayModeDamagePercent.md)
 
 ## Notes

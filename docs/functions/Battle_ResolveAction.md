@@ -36,6 +36,7 @@ the formula handler and leaves a 40-byte result record for the apply step. This 
 - V: the ability id is the request's word +2 (stored in the formula block's word +8 at 0x1407B0778; the two writes are at 0x140309B6A and 0x140309C42); the 20-byte action row is copied to 0x1407B0794 (the row of the id, or row 0 for an id above 0x16F, a compare with 0x170; the second copy for kinds 0, 3, 6 and 7 happens only for an id below 368, else the default formula 1 is used).
 - V: id 358 keeps the inflict index already in the block instead of the action row's byte +11 (test at 0x140309D67), and id 357 skips the clear of the weapon or item word (test at 0x140309D8B); the formula id is action-row byte +8, clamped to 1 when above 0x6A (a compare of formula - 1 with 0x69), and the handler is g_FormulaHandlers[formula]. See FormulaHandlersChooseTheirEffectByAbilityId.
 - V: a Charge clamp for command type 10 sits at 0x140309EB8.
+- V (2026-12-06): the inflict copy: the 6 bytes of g_InflictRecords row g_FormulaBlock +0x0D (row 0 for formula 3) go to qword_1407B07B0 through Mem_CopyChecked (0x140309DEC); when its flags have 0x10, its five status bytes go to g_ActionRemovedStatuses (0x14186B028 / 0x14186B02C, 0x140309DF1..0x140309E0C), read by sub_14030A11C.
 
 ## State touched
 

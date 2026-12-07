@@ -17,7 +17,7 @@ Clears the two pending status sets of an action-result block (and a five-byte sc
 - V: for five bytes it zeroes the pending-add set (result block +29..+33), the pending-remove set (+34..+38) and five bytes at dword_14186B028.
 - V: the loop counter is checked against 5 on every pass and ends in the runtime range-check failure handler when it is out of range.
 - V: Battle_ResultReset calls it as its last step, after it has reset the other result fields (hit flag, damage words, the +39 flag and the +42 word); the result block is the unit record at +446, so the sets are unit +475 and +480.
-- I: dword_14186B028 is a working copy that the formula code (Formula_HealSwap, sub_14030A11C, sub_14030D740, Battle_ResolveAction) reads and writes; its meaning is not decoded.
+- V (2026-12-06): the five bytes at 0x14186B028 are g_ActionRemovedStatuses, the stock statuses the current action removes (Battle_ResolveAction copies them from an inflict row with flag 0x10).
 
 ## State touched
 
@@ -33,4 +33,4 @@ Name is ours.
 
 ## Open questions
 
-? what dword_14186B028 holds (read by the formula handlers named above).
+None recorded.
