@@ -21,7 +21,7 @@ Finds a unit by its character number (byte +0 of a unit record) among the battle
 
 ## Referenced by
 
-- Called by: [BattleEventCond_Eval](BattleEventCond_Eval.md), [BattleEventCond_FindUnit](BattleEventCond_FindUnit.md)
+- Called by: [BattleEventCond_Eval](BattleEventCond_Eval.md), [BattleEventCond_FindUnit](BattleEventCond_FindUnit.md), [BattleMsg_Dispatch](BattleMsg_Dispatch.md)
 
 ## Notes
 

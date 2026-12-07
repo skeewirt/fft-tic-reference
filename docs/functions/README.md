@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3017 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3019 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -72,6 +72,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_AwardUnitJp](Battle_AwardUnitJp.md) | `0x14028338C` | [Battle](../areas/battle.md) | Gives the acting battle unit the EXP and JP of the action in play and every other battle unit its share of the JP, and reports what was given. |
 | [Battle_BuildEntryUnits](Battle_BuildEntryUnits.md) | `0x14030428C` | [Unit data](../areas/unit-data.md) | Builds the battle units of the current battle from its 16 entries: fetches the entry block, lets the battle's OverrideEntryData rows overwrite the entries, then places the units. |
 | [Battle_BuildRosterTeam](Battle_BuildRosterTeam.md) | `0x140270CE4` | [Battle](../areas/battle.md) | Fills the live 21-slot battle unit table (`g_BattleUnitTable`, `0x141853CE0`, stride 512) from a 5-entry spawn list, one team at a time. |
+| [Battle_CheckOutcome](Battle_CheckOutcome.md) | `0x14030FC00` | [Battle](../areas/battle.md) | The stock win / lose test of a battle: 0 = won, 1 = goes on, -1 = lost. |
 | [Battle_CommandTask](Battle_CommandTask.md) | `0x140202B08` | [Battle](../areas/battle.md) | The per-frame player battle command task: advances the turn engine, claims the active unit, and puts up the command menu (Move / Abilities / Wait / Status) or hands the unit to the AI. |
 | [Battle_FallDamage](Battle_FallDamage.md) | `0x140309540` | [Battle formulas](../areas/formulas.md) | The damage a knocked-back unit takes from the fall: (fall / 2 - Jump) x max HP / 10, at most 999. |
 | [Battle_FindUnitNodeAt](Battle_FindUnitNodeAt.md) | `0x140260824` | [Battle](../areas/battle.md) | Returns the scene object for a unit standing at a tile coordinate, preferring the current actor when several objects match. |
@@ -170,7 +171,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleMsg_BannerHandlerA](BattleMsg_BannerHandlerA.md) | `0x1400E8930` | [UI framework](../areas/ui-framework.md) | Handler body that shows the centre banner after its agent's vfunc +16 returns true: it calls UIMessageBanner_Show with the battle banner object, the descriptor and the enable flag. |
 | [BattleMsg_BannerHandlerB](BattleMsg_BannerHandlerB.md) | `0x1400E8A84` | [UI framework](../areas/ui-framework.md) | Second handler body on the banner path: like BattleMsg_BannerHandlerA it calls UIMessageBanner_Show with the battle banner object, the descriptor and the enable flag after its agent's vfunc +16 test. |
 | [BattleMsg_BuildArgs](BattleMsg_BuildArgs.md) | `0x1400F79D0` | [Data access](../areas/data.md) | Fills the format-argument vector for a message descriptor: selects the message id, then pushes the values that replace the template's <string=lstrN> and <num=...> placeholders. |
-| [BattleMsg_Dispatch](BattleMsg_Dispatch.md) | `0x1402387C4` | [Battle](../areas/battle.md) | Fills the battle message record from an event: it switches on the message kind, writes the kind and id of the record entries, starts the message scene task and resets the action-list widget state. |
+| [BattleMsg_Dispatch](BattleMsg_Dispatch.md) | `0x1402387C4` | [Battle](../areas/battle.md) | Fills the battle message record from an event: switches on the message kind and writes the kind and id of up to three record entries, starts the message scene tasks and resets the action-list widget states. |
 | [BattleMsg_FillArgs](BattleMsg_FillArgs.md) | `0x1401EC074` | [Data access](../areas/data.md) | Fills the format-argument vector for the banner: first asks the message-id-specific builder, and when that pushes nothing, copies the object's up to 40 stored argument entries. |
 | [BattleMsg_IdFromDescriptor](BattleMsg_IdFromDescriptor.md) | `0x1400FCC04` | [Data access](../areas/data.md) | Turns a message descriptor into the row id used by NXD table 172 (C_Mes_Id_Sample-en). |
 | [BattleMsg_InitHandlerTable](BattleMsg_InitHandlerTable.md) | `0x1400E28D0` | [UI framework](../areas/ui-framework.md) | Fills an object's battle-message handler slots from the table based at a1+2528. |
@@ -1737,6 +1738,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [PlaceName_GetText](PlaceName_GetText.md) | `0x1400FB44C` | [Battle](../areas/battle.md) | Returns the text of a PlaceName row (table 85) by its key, or the empty string. |
 | [Poach_GiveResult](Poach_GiveResult.md) | `0x14030AB70` | [Battle](../areas/battle.md) | Gives the result of a Poach action: an item, or gil when the stock is full, and sends the poach notification. |
 | [PoachersDen_AddStock](PoachersDen_AddStock.md) | `0x140287564` | [Items and shops](../areas/items.md) | Adds a signed delta to the Poachers' Den stock count of one item id and returns the resulting count, clamped to the byte range the store uses; the shop list builder calls it with a zero delta, so in the shop path it... |
+| [PoachersDen_OnCommand](PoachersDen_OnCommand.md) | `0x14036C874` | [Items and shops](../areas/items.md) | The Poachers' Den command handler: reads the screen's command and commits Process Carcasses (the item given, the fee paid) and Sell Carcasses (the price paid), the rest of the cases open its pages. |
 | [PoachHeldList_Refresh](PoachHeldList_Refresh.md) | `0x1401AAD50` | [Items and shops](../areas/items.md) | Rebuilds a Den screen's list of held carcasses (24-byte rows) and shows it. |
 | [PoachHeldList_Resort](PoachHeldList_Resort.md) | `0x1401AB268` | [Items and shops](../areas/items.md) | Re-sorts the screen's held-carcass list after the sort mode changed and redraws every row. |
 | [PoachHeldList_SendIds](PoachHeldList_SendIds.md) | `0x1401AB3C0` | [Items and shops](../areas/items.md) | Builds a temporary list of the held poach ids in the saved order and hands each id to the screen's notifier. |

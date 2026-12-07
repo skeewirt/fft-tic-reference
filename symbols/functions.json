@@ -3111,6 +3111,23 @@
       },
       "doc": "docs/functions/Battle_BuildRosterTeam.md"
     },
+    "Battle_CheckOutcome": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:385828bc5fcf7c60a701c86fd613092fa6ca8d9c0bc5a3c51605be07f1b1258d",
+            "insn_count": 48,
+            "mnemonics": "sha256:32aa3117f5448430a16f709755366a3c5e665b798c080fb63f370c5130fdc654",
+            "size": 219
+          },
+          "rva": "0x30fc00",
+          "size": 219
+        }
+      },
+      "doc": "docs/functions/Battle_CheckOutcome.md"
+    },
     "Battle_CommandTask": {
       "area": "battle",
       "builds": {
@@ -29630,6 +29647,23 @@
         }
       },
       "doc": "docs/functions/PoachersDen_AddStock.md"
+    },
+    "PoachersDen_OnCommand": {
+      "area": "items",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 12,
+            "calls": "sha256:a3e9ba6c9d1d7f49594d5c2eeb372fa3db512967fa94e84b82b5fe2e32f8ae97",
+            "insn_count": 48,
+            "mnemonics": "sha256:388aed399112f7a57663f40b9ec696c9edf2c44424582d9d7c22a1e54e5a3759",
+            "size": 679
+          },
+          "rva": "0x36c874",
+          "size": 679
+        }
+      },
+      "doc": "docs/functions/PoachersDen_OnCommand.md"
     },
     "PortraitCode_FillCell": {
       "area": "graphics",

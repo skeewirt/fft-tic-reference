@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 618, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 107, Tables: 93.
+Functions: 619, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 107, Tables: 93.
 
-## Functions (618)
+## Functions (619)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -42,6 +42,7 @@ Functions: 618, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Fl
 | [Battle_AwardActorJp](../functions/Battle_AwardActorJp.md) | `0x14030C7C4` | Gives the acting battle unit its JP for the current job and reports whether its job level changed (for the level-up message). |
 | [Battle_AwardUnitJp](../functions/Battle_AwardUnitJp.md) | `0x14028338C` | Gives the acting battle unit the EXP and JP of the action in play and every other battle unit its share of the JP, and reports what was given. |
 | [Battle_BuildRosterTeam](../functions/Battle_BuildRosterTeam.md) | `0x140270CE4` | Fills the live 21-slot battle unit table (`g_BattleUnitTable`, `0x141853CE0`, stride 512) from a 5-entry spawn list, one team at a time. |
+| [Battle_CheckOutcome](../functions/Battle_CheckOutcome.md) | `0x14030FC00` | The stock win / lose test of a battle: 0 = won, 1 = goes on, -1 = lost. |
 | [Battle_CommandTask](../functions/Battle_CommandTask.md) | `0x140202B08` | The per-frame player battle command task: advances the turn engine, claims the active unit, and puts up the command menu (Move / Abilities / Wait / Status) or hands the unit to the AI. |
 | [Battle_FindUnitNodeAt](../functions/Battle_FindUnitNodeAt.md) | `0x140260824` | Returns the scene object for a unit standing at a tile coordinate, preferring the current actor when several objects match. |
 | [Battle_Init](../functions/Battle_Init.md) | `0x14020EF10` | Allocates and resets the battle singletons when a battle starts: BattleControl, post-battle calculator, a 3008-byte battle object, the map-view camera manager, markers and the command menu. |
@@ -117,7 +118,7 @@ Functions: 618, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Fl
 | [BattleMenu_ConfirmRow](../functions/BattleMenu_ConfirmRow.md) | `0x140237B18` | Acts on a confirmed battle command menu row: picks the follow-up screen code and starts the scene task that shows it. |
 | [BattleMenu_RunCommandPicker](../functions/BattleMenu_RunCommandPicker.md) | `0x140236F14` | Runs the follow-up screens of the confirmed command row: it opens the command's list screen through BattleMenu_ConfirmRow, waits for the choice, remembers the cursor row per unit and repeats for the nested list levels. |
 | [BattleMenu_RunStep](../functions/BattleMenu_RunStep.md) | `0x1402381C4` | Runs one step of the battle menu step table: sets the current menu and starts the step's task. |
-| [BattleMsg_Dispatch](../functions/BattleMsg_Dispatch.md) | `0x1402387C4` | Fills the battle message record from an event: it switches on the message kind, writes the kind and id of the record entries, starts the message scene task and resets the action-list widget state. |
+| [BattleMsg_Dispatch](../functions/BattleMsg_Dispatch.md) | `0x1402387C4` | Fills the battle message record from an event: switches on the message kind and writes the kind and id of up to three record entries, starts the message scene tasks and resets the action-list widget states. |
 | [BattleMsg_ResolveEntry](../functions/BattleMsg_ResolveEntry.md) | `0x1401EBBF4` | Renders one battle message record entry: reads its kind and id, resolves the text for that kind and returns the entry's text buffer. |
 | [BattleMsg_SetCellText](../functions/BattleMsg_SetCellText.md) | `0x1402EBA70` | Reads a 2-byte word from the published unit list and writes it as the message id, with the fixed kind 6, into the battle message object the HUD draws. |
 | [BattleMsg_SetKind1](../functions/BattleMsg_SetKind1.md) | `0x1401FA5C4` | Sets one battle message entry to kind 1 and stores its id. |

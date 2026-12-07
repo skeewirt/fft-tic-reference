@@ -21,7 +21,7 @@ The opcodes of the battle trigger-condition words (the EnhancedBattleEvent condi
 | <a id="unithppercentatleast"></a>7 | `UnitHpPercentAtLeast` |  | V | 100 x HP / (max HP + 1) >= a3. |
 | <a id="unithppercentatmost"></a>8 | `UnitHpPercentAtMost` |  | V | The same with <=. |
 | <a id="actingunitis"></a>11 | `ActingUnitIs` |  | V | The acting unit is the one named by a2 (by event unit number, or by character number with event unit number 120..124). |
-| <a id="sidecounttest"></a>22 | `SideCountTest` |  | V | sub_14030FC00() == 0; the test is not decoded. The builder writes the opcode word only. |
+| <a id="sidecounttest"></a>22 | `SideCountTest` |  | V | Battle_CheckOutcome() == 0: the battle is won by the stock rule (no enemy left in the fight, or a key enemy down). The builder writes the opcode word only. |
 | <a id="unitontile"></a>24 | `UnitOnTile` |  | V | The unit stands on tile (a3, a4) layer a5; arguments: unit, values[0..2] (exactly three). |
 | <a id="startevent"></a>25 | `StartEvent` |  | V | Writes scene variable 39 = a2 and returns 2 (fired); argument: event_id. |
 | <a id="starteventandflag"></a>28 | `StartEventAndFlag` |  | V | As 25, plus GlobalWork +108 = 1. |

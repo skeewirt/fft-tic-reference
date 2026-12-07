@@ -2,35 +2,35 @@
 
 - **Address:** `0x1402387C4`
 - **Area:** [Battle](../areas/battle.md)
-- **Prototype:** `__int64 __fastcall BattleMsg_Dispatch(int a1, int a2, signed int a3, __int64 a4, int a5, __int64 a6)`
-- **Callers:** 21 direct callers in the battle-message handlers, including sub_1402025E0, sub_140202E0C, sub_140203AB4, sub_14020435C, sub_140204B78, sub_1402059AC, sub_14020A7F0 and sub_140238444
-- **Callees:** SceneVar_Read, SceneVar_Write, BattleMsg_SetKind6, BattleMsg_SetKind1, Item_GetRecord, Item_CountOwnedAndEquipped, SceneTask_Start, sub_140238360, sub_1401FA5F0, sub_1401FA648, sub_140272538, sub_140236378
+- **Prototype:** `void BattleMsg_Dispatch(int kind, int arg, int unit, int a4, int enable, BattleActionCopy *action)`
+- **Callers:** 43 direct call sites; first read: sub_1402025E0, sub_14020261C, sub_140202E0C, sub_140203AB4, sub_140203CC8, sub_140203ED4, sub_14020435C, sub_140204B78, sub_1402059AC, sub_14020A7F0, sub_140210AF0, sub_140238444
+- **Callees:** BattleMsg_SetKind6, BattleMsg_SetKind1, BattleMsg_SetKind3, BattleMsg_SetKind9, SceneTask_Start, Item_CountOwnedAndEquipped, Item_GetRecord, sub_140233588, sub_140238360, Battle_CheckOutcome, Unit_FindByCharacter, SceneVar_Read, SceneVar_Write, BattleAction_StartScript, SceneTransition_CheckTables, sub_140236378
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Fills the battle message record from an event: it switches on the message kind, writes the kind and id of the record entries, starts the message scene task and resets the action-list widget state. Case 15 is the item message; case 7 is the action message.
+Fills the battle message record from an event: switches on the message kind and writes the kind and id of up to three record entries, starts the message scene tasks and resets the action-list widget states. Case 7 is the message that names the action a unit takes.
 
 ## Behavior
 
-- V: a1 selects the message kind; a3 is a unit index (above 0x14 the unit pointer is null); a6 points at a message argument block whose word +2 is the item or action id.
-- V: case 15 (item): `v7` is the item id; `Item_CountOwnedAndEquipped(v7)` is called raw, and when it is 99 or more the item record is read with `Item_GetRecord(v7 & 0x1FF)` (`0x140238E56`) and the record's price word is used for the message.
-- V: the same case writes the id into the descriptor at 0x140783210/+4 and increments `g_InventoryCounts[id]` when the count is below 99, so the message itself grants the item.
-- V: case 7 (action): the word at a6+2 masked with 0x1FF (`0x140238CE5`) selects the action id; a value in 60..85 writes entry 0 kind 7 with id + 0xB7C4, any other value writes kind 6 with id = masked word + 0x7000. The same masked word is stored in `dword_142FD3590` at `0x140238BE2` for the cast-prompt path (case 5).
-- V: `v56 == 255` (`0x140238F92`) is the "no item" test of the action message; it selects text 20634 instead of 20633.
-- V: the 0x1FF mask is a nine-bit action/item-id limit; the argument word is a plain u16 and the function never tests bit 14/15.
-- V: the function is large body and has 21 direct callers; the item record's word +8 shifted right by two is the price used in the text.
-- I: the item and action ids arrive through the same argument word because the battle message record has one id field per entry.
-- ?: the meaning of a2, a4 and a5 for the cases not re-read; the remaining case mapping.
-- V: the 9-bit ability for the battle line is cut and stored in dword 0x142FD3590 at 0x140238BE4 (cases 6 and 9) and read back at 0x140238BFD; the line task (0x140233588) is started and the unit index and the ability go into the message object at 0x140783088 (words at +0x2000 and +0x2008).
-- V: the line task forms its text id as a value taken from that message object ORed with 0xA800; dword 0x142FD3590 is also written at 0x1402386D4 in sub_140238444 and written and read in sub_140243A60.
-- I: because of the 9-bit cut an ability id above 511 never reaches the line task, so no 0xA800-form line text exists for it (the text table was not checked).
-- V: id 60..85 (summons) take the text base 0xB7C4 (47044) in case 7 and every other id the base 0x7000, both after the 9-bit cut (confirmed again 2026-11-10).
+- V: a1 selects the message kind; a3 is a unit index (above 0x14 the unit pointer is null, otherwise g_BattleUnitTable + 512 * a3); a6 points at an action copy read at byte +1, word +2 (the ability word) and word +8.
+- V: case 7 (an action message): the word at a6+2 is masked to 9 bits; a value in 60..85 writes entry 0 kind 7 with id + 0xB7C4, any other value writes entry 0 kind 6 with id = masked word + 0x7000 through BattleMsg_SetKind6.
+- V: case 6 and 9 store the masked ability word in dword_142FD3590, start scene task 4 (sub_140233588) and pass the unit index and that id to it in the task slot.
+- V: case 11 writes entry 0 kind 6 with id = a2 + 0x7000.
+- V: case 10 writes entry 0 kind 3 with the low byte of a4.
+- V: case 15 is the item message: entry 0 kind 9 with the item id, entry 1 kind 9 with the same id, and entry 2 kind 1 with the row's count field when the owned count has reached 99; g_InventoryCounts is incremented.
+- V: case 17 covers the numbered battle messages (a2 in 39..45, 28..29, 46, 47, 50..52) through kind 1 / kind 3 / kind 4 entries and word_140809FA2 codes.
+- V: a1 == 8 is the battle's end check, run after a unit's action (a3 = the acting unit, stored in dword_1407DC494); it does nothing while scene variable 39 is 410..425 or word_140D408E8 is set, and with the caller's mode 1 (rdi) it skips to the end.
+- V: kind 8, first test: Battle_CheckOutcome() < 0, or any of the characters 1, 2, 3 for which Unit_FindByCharacter returns -3 (present but Crystal / Chest, or gone with +437 == 0x80), with scene variable 509 at 0: scene variable 39 = 400 and BattleAction_StartScript(0, 255, 255) (mode 2 instead returns 2 with 400 parked in dword_142FF8274).
+- V: kind 8, then: while word_140D407CC is set, SceneTransition_CheckTables runs the battle's trigger rows (EnhancedBattleEvent) and starts the event one of them fired; before that, with scene variable 509 set, event 401 (403 when scene variable 510 is set: a test battle) is started, and otherwise Battle_CheckOutcome() == 0 starts event 402.
+- I: event 400 is the defeat (Game Over) and 402 the victory of a battle that has no trigger rows of its own: a random battle's end event runs the 0x78 opcode with mode 2, the victory page task (see EventMode_Dispatch).
+- I: the function is the battle message dispatcher: it fills the record entries that sub_1401EC01C then renders.
+- ?: the meaning of a2, a4 and a5 outside the cases named above; the remaining cases.
 
 ## State touched
 
-- Calls: [SceneVar_Read](SceneVar_Read.md), [SceneVar_Write](SceneVar_Write.md), [BattleMsg_SetKind6](BattleMsg_SetKind6.md), [BattleMsg_SetKind1](BattleMsg_SetKind1.md), [Item_GetRecord](Item_GetRecord.md), [SceneTask_Start](SceneTask_Start.md)
+- Calls: [BattleMsg_SetKind6](BattleMsg_SetKind6.md), [BattleMsg_SetKind1](BattleMsg_SetKind1.md), [SceneTask_Start](SceneTask_Start.md), [Item_GetRecord](Item_GetRecord.md), [sub_140233588](sub_140233588.md), [Battle_CheckOutcome](Battle_CheckOutcome.md), [Unit_FindByCharacter](Unit_FindByCharacter.md), [SceneVar_Read](SceneVar_Read.md), [SceneVar_Write](SceneVar_Write.md), [BattleAction_StartScript](BattleAction_StartScript.md), [SceneTransition_CheckTables](SceneTransition_CheckTables.md)
 - Reads: [g_BattleUnitTable](../globals/g_BattleUnitTable.md), [g_InventoryCounts](../globals/g_InventoryCounts.md)
 - Writes: [g_InventoryCounts](../globals/g_InventoryCounts.md), [g_MessageDescriptor](../globals/g_MessageDescriptor.md)
 
@@ -43,8 +43,8 @@ Fills the battle message record from an event: it switches on the message kind, 
 
 ## Notes
 
-- V: read for case 15, case 7's mask and the 0xFF sentinel, and the four mask/cmp sites; the other cases are from the earlier battle-message research and were not re-read this pass.
+The name is ours (IDB: sub_1402387C4). The function is 0x97D bytes. Entries are 0x20C bytes from the object's +8: kind at entry+0, the id or actor dword at entry+4, the 512-byte text at entry+0xC; the kind-6 resolver stores id + 10000 at entry+8.
 
 ## Open questions
 
-None recorded.
+What a2, a4 and a5 are for the cases not read; which code calls case 7 for a player action; what the pointer tables around 0x140801500 hold.

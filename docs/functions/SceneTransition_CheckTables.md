@@ -29,6 +29,7 @@ Runs a transition check over the scene group tables and, in one case, writes sce
 ## Referenced by
 
 - Appears in flows: [BattleTriggerConditionsFromRowsToScan](../flows/BattleTriggerConditionsFromRowsToScan.md)
+- Called by: [BattleMsg_Dispatch](BattleMsg_Dispatch.md)
 - Reads tables: [TriggerConditionArgCounts](../tables/TriggerConditionArgCounts.md)
 
 ## Notes
