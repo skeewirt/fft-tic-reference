@@ -315,6 +315,15 @@
       },
       "doc": "docs/globals/g_BattleCasterUnit.md"
     },
+    "g_BattleCheckUnit": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x7dc494"
+        }
+      },
+      "doc": "docs/globals/g_BattleCheckUnit.md"
+    },
     "g_BattleCommandBytes": {
       "area": "battle",
       "builds": {
@@ -513,6 +522,15 @@
       },
       "doc": "docs/globals/g_BattleObjectiveTable.md"
     },
+    "g_BattleParkedEvent": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x2ff8274"
+        }
+      },
+      "doc": "docs/globals/g_BattleParkedEvent.md"
+    },
     "g_BattleRangeMarks": {
       "area": "",
       "builds": {
@@ -549,6 +567,15 @@
       },
       "doc": "docs/globals/g_BattleTileTable.md"
     },
+    "g_BattleTriggerChainCount": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd407cc"
+        }
+      },
+      "doc": "docs/globals/g_BattleTriggerChainCount.md"
+    },
     "g_BattleTriggerChainStarts": {
       "area": "",
       "builds": {
@@ -566,6 +593,15 @@
         }
       },
       "doc": "docs/globals/g_BattleTriggerWords.md"
+    },
+    "g_BattleTurnResult": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd3a868"
+        }
+      },
+      "doc": "docs/globals/g_BattleTurnResult.md"
     },
     "g_BattleUnitTable": {
       "area": "battle",

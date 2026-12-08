@@ -2601,6 +2601,40 @@
       },
       "doc": "docs/functions/BattleTurn_BuildStartVoice.md"
     },
+    "BattleTurn_EndEventCheck": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 8,
+            "calls": "sha256:494df40988785a5b78666eeb3b05926842d91b09ada46d14ba8b534981c5fb88",
+            "insn_count": 48,
+            "mnemonics": "sha256:0a03c4d86a6c0da0f29f1bf2e125e1d61e331d486312e0274ee9e3cce36b5d87",
+            "size": 356
+          },
+          "rva": "0x204b78",
+          "size": 356
+        }
+      },
+      "doc": "docs/functions/BattleTurn_EndEventCheck.md"
+    },
+    "BattleTurn_EventCheck": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 7,
+            "calls": "sha256:49050e606968abc6b68ca1dd5b7d68c72fb42be4bc1009d634e5432d7ba2842b",
+            "insn_count": 48,
+            "mnemonics": "sha256:737ccf65e8d33f9ee1332184266362ca1bade9bc7902b0cf9fb532cb8c7e3264",
+            "size": 481
+          },
+          "rva": "0x20261c",
+          "size": 481
+        }
+      },
+      "doc": "docs/functions/BattleTurn_EventCheck.md"
+    },
     "BattleUI_SetZodiacPercent": {
       "area": "battle",
       "builds": {
@@ -45628,23 +45662,6 @@
       },
       "doc": "docs/functions/sub_1401F9CC4.md"
     },
-    "sub_14020261C": {
-      "area": "battle",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 7,
-            "calls": "sha256:49050e606968abc6b68ca1dd5b7d68c72fb42be4bc1009d634e5432d7ba2842b",
-            "insn_count": 48,
-            "mnemonics": "sha256:737ccf65e8d33f9ee1332184266362ca1bade9bc7902b0cf9fb532cb8c7e3264",
-            "size": 481
-          },
-          "rva": "0x20261c",
-          "size": 481
-        }
-      },
-      "doc": "docs/functions/sub_14020261C.md"
-    },
     "sub_14020327C": {
       "area": "battle",
       "builds": {
@@ -45695,23 +45712,6 @@
         }
       },
       "doc": "docs/functions/sub_14020435C.md"
-    },
-    "sub_140204B78": {
-      "area": "battle",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 8,
-            "calls": "sha256:494df40988785a5b78666eeb3b05926842d91b09ada46d14ba8b534981c5fb88",
-            "insn_count": 48,
-            "mnemonics": "sha256:0a03c4d86a6c0da0f29f1bf2e125e1d61e331d486312e0274ee9e3cce36b5d87",
-            "size": 356
-          },
-          "rva": "0x204b78",
-          "size": 356
-        }
-      },
-      "doc": "docs/functions/sub_140204B78.md"
     },
     "sub_14020558C": {
       "area": "battle",

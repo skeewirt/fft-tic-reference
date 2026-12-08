@@ -3,7 +3,7 @@
 - **Address:** `0x14030FB9C`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `unsigned int __fastcall BTurn_StatusFlags(uint8_t *unit)`
-- **Callers:** `Battle_TurnEngine` (`0x14030F2D2`, `0x14030F310`, `0x14030F362`, `0x14030F435`, `0x14030F477`, `0x14030F510`, `0x14030F782`), `sub_1403107A4`, `sub_140204B78`
+- **Callers:** `Battle_TurnEngine` (`0x14030F2D2`, `0x14030F310`, `0x14030F362`, `0x14030F435`, `0x14030F477`, `0x14030F510`, `0x14030F782`), `sub_1403107A4`, `BattleTurn_EndEventCheck`
 - **Callees:** `sub_140278FA8`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -27,7 +27,7 @@ its CT increment.
 
 ## Referenced by
 
-- Called by: [Battle_TurnEngine](Battle_TurnEngine.md), [sub_140204B78](sub_140204B78.md)
+- Called by: [BattleTurn_EndEventCheck](BattleTurn_EndEventCheck.md), [Battle_TurnEngine](Battle_TurnEngine.md)
 
 ## Notes
 

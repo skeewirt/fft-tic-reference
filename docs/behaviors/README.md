@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-402 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+403 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -41,6 +41,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [BattleCommandMenuStates](BattleCommandMenuStates.md) | battle, own turn: command menu, Abilities list, Move tile selection, target selection, facing prompt | How to tell the screens of an own battle turn apart and which row the command menu cursor is on, from game state only: the glove position, the focused widget and the text of the instruction-message widget. |
 | [BattleEffectsAreOneFilePerNumber](BattleEffectsAreOneFilePerNumber.md) | engine | A battle effect is one self-contained file per effect number (0..511): EffectFile_GetTrackRow gives its pack file and size, the loader reads it into one shared buffer and the effect runs from offsets inside the file. |
 | [BattleEntryDataIsFiveFilesByKey](BattleEntryDataIsFiveFilesByKey.md) | engine (battle unit entries) | The entry key (variable 50) selects 16 entries of 40 bytes: keys 1..127 read from file 224, 128..255 from 225, 256..383 from 226, 384..511 from 227 (81,920 bytes each, 128 keys), and keys 512..591 from file 892... |
+| [BattleEventChecksPerTurn](BattleEventChecksPerTurn.md) | engine (battle turns) | When the battle checks for events (the end check, BattleMsg_Dispatch kind 8, which runs the trigger rows): twice at each unit's turn start and once after each move or action in mode 0 (BattleTurn_EventCheck), and... |
 | [BattleFaceIsThePoolSpriteByte](BattleFaceIsThePoolSpriteByte.md) | engine (battle faces) | A battle unit's face is not a portrait code: the look pool's sprite byte is stored as the pool's face value and ten readers use it as the face number behind the 0xCD cap; a separate code exists only for one special unit. |
 | [BattleForkDeterminism](BattleForkDeterminism.md) | a battle resumed from one autosave and driven by the same scripted input in two runs | A battle can be forked only at a save point: the autosave restores the world work copy and a battle image, but not the random stream, the frame counters, the input state or the thread/GPU state. |
 | [BattleHudAndUnitFields](BattleHudAndUnitFields.md) | the Jobs screen and a battle's first turn | What the game shows from the Jobs screen into a battle, as seen live. |

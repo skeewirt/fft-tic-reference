@@ -3,7 +3,7 @@
 - **Address:** `0x1402024A8`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `__int64 Battle_EnterEventState(int mode)`
-- **Callers:** sub_14020261C, sub_140204B78, sub_140210AF0 (right after BattleMsg_Dispatch kind 8 mode 0 started an event)
+- **Callers:** BattleTurn_EventCheck, BattleTurn_EndEventCheck, sub_140210AF0 (right after BattleMsg_Dispatch kind 8 mode 0 started an event)
 - **Callees:** sub_14021060C, sub_140273270, sub_140236300, sub_14023A7AC, EventControl_Reset
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -27,6 +27,7 @@ Puts the battle into its event state after an event script was started: battle s
 ## Referenced by
 
 - Appears in flows: [BattleEventStartFlow](../flows/BattleEventStartFlow.md)
+- Called by: [BattleTurn_EndEventCheck](BattleTurn_EndEventCheck.md), [BattleTurn_EventCheck](BattleTurn_EventCheck.md)
 
 ## Open questions
 

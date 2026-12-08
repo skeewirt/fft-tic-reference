@@ -33,6 +33,7 @@ The payload of a resume entry of `autoenhanced.png`. Two forms: the world and ma
 - I: the 356-byte prefix is a resume descriptor (scene, entry kind and the time token); its fields are not decoded.
 - I: the main/attack/fturn images hold the battle state proper (a 66-byte learned block was matched inside a main entry); their internal layout is not decoded.
 - ?: whether the main/attack/fturn image carries a copy of the random state, the frame counters or the camera record.
+- V (seen live 2026-12-08, a random battle at the Siedge Weald): the fturn entry is the battle's Retry point. Resuming a mid-battle autosave restored the unit records of `resume_en01_main.sav`; Retry from Start of Battle in that battle then restored the unit records of `resume_en01_fturn.sav`, the state the battle had when it was commenced (the records the game had captured right after the deployment), and the battle played its opening again. The game writes it with each mid-battle entry of the same number.
 
 ## Notes
 

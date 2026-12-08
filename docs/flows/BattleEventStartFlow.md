@@ -13,8 +13,8 @@ How the battle runs an event script in the middle of a fight. After a unit's act
 
 | Step | Where | Conf | What happens |
 |---|---|---|---|
-| <a id="1 probe"></a>1 probe | [BattleMsg_Dispatch](../functions/BattleMsg_Dispatch.md) | V | Kind 8, mode 2 (the callers sub_14020261C, sub_140204B78 and the battle frame update sub_140210AF0, the last only while g_BattleTurnResult is 0x200): while word_140D407CC is set, SceneTransition_CheckTables runs the trigger rows; when one fires, the value it left in scene variable 39 is copied to dword_142FF8274, scene variable 39 gets its old value back, and the call returns 2. |
-| <a id="2 gate"></a>2 gate | [g_BattleMapWords](../globals/g_BattleMapWords.md) | V | With 2 returned, the caller tests g_BattleMapWords[dword_142FF8274] & 0xF300 (one word per event number). Only when it is non-zero does it call kind 8 again in mode 0 (sub_14020261C with mode 1 instead when byte +10 of its object is below 4). |
+| <a id="1 probe"></a>1 probe | [BattleMsg_Dispatch](../functions/BattleMsg_Dispatch.md) | V | Kind 8, mode 2 (the callers BattleTurn_EventCheck, BattleTurn_EndEventCheck and the battle frame update sub_140210AF0, the last only while g_BattleTurnResult is 0x200): while word_140D407CC is set, SceneTransition_CheckTables runs the trigger rows; when one fires, the value it left in scene variable 39 is copied to g_BattleParkedEvent, scene variable 39 gets its old value back, and the call returns 2. |
+| <a id="2 gate"></a>2 gate | [g_BattleMapWords](../globals/g_BattleMapWords.md) | V | With 2 returned, the caller tests g_BattleMapWords[g_BattleParkedEvent] & 0xF300 (one word per event number). Only when it is non-zero does it call kind 8 again in mode 0 (BattleTurn_EventCheck with mode 1 instead when byte +10 of its object is below 4; BattleTurn_EndEventCheck also when GlobalWork +108 is set). |
 | <a id="3 start"></a>3 start | [BattleAction_StartScript](../functions/BattleAction_StartScript.md) | V | Kind 8, mode 0: SceneTransition_CheckTables runs again (it writes scene variable 39), then BattleAction_StartScript(0, 255, 255), word_140D4080C = 1 and BattleEvent_StartFromVar39. |
 | <a id="4 task"></a>4 task | [BattleEvent_StartFromVar39](../functions/BattleEvent_StartFromVar39.md) | V | With scene variable 39 non-zero: SceneTask_Start(1, EventScript_TaskMain). EventScript_LoadCurrent loads the script of that number when it differs from g_LoadedEventNumber. |
 | <a id="4b state"></a>4b state | [Battle_EnterEventState](../functions/Battle_EnterEventState.md) | V | The caller then calls Battle_EnterEventState(0): battle state 52, and the EventControl object that EventScript_LoadCurrent writes to is created when missing. |
@@ -30,4 +30,4 @@ How the battle runs an event script in the middle of a fight. After a unit's act
 
 ## Open questions
 
-? which caller and condition the stock battles use to reach mode 0 for a mid-battle story event (the probe in sub_140210AF0 runs only while g_BattleTurnResult is 0x200).
+? which g_BattleTurnResult values the battle frame update's own probe (sub_140210AF0, while it is 0x200) meets in play.

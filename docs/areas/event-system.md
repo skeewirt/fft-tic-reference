@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 301, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flows: 6, Observed behaviours: 32, Tables: 29.
+Functions: 303, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flows: 6, Observed behaviours: 33, Tables: 29.
 
-## Functions (301)
+## Functions (303)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -13,6 +13,8 @@ Functions: 301, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flow
 | [BattleEvent_StartFromVar39](../functions/BattleEvent_StartFromVar39.md) | `0x140236378` | Starts the event script whose number is in scene variable 39 as task 1 of the second task table, from inside a running battle. |
 | [BattleEventCond_Eval](../functions/BattleEventCond_Eval.md) | `0x140239294` | Evaluates one word of the battle trigger-condition list: the opcode and the next four words (sign-extended). |
 | [BattleEventCond_FindUnit](../functions/BattleEventCond_FindUnit.md) | `0x140239144` | Finds the battle unit record a battle condition names: by event unit number first, by character number second. |
+| [BattleTurn_EndEventCheck](../functions/BattleTurn_EndEventCheck.md) | `0x140204B78` | The battle's event check at the end of a unit's turn: probes the battle's end check and starts the event it parks, else lets the battle go on to the next turn. |
+| [BattleTurn_EventCheck](../functions/BattleTurn_EventCheck.md) | `0x14020261C` | One of the battle's event checks during a unit's turn (the battle's end check, BattleMsg_Dispatch kind 8, for the unit of the turn object): at the turn's start and after each move or action; when the check starts an... |
 | [DspDesc_CallBackend0](../functions/DspDesc_CallBackend0.md) | `0x140608A1C` | Slot 0 of the 20-slot descriptor table at 0x14065CB00: packs a parameter block from a state object and calls the first function of the backend table that `sub_140609E2C` returns. |
 | [DspDesc_CallBackend1](../functions/DspDesc_CallBackend1.md) | `0x140608A74` | Slot 1 of the descriptor table at 0x14065CB00: the same parameter block as slot 0, passed with two extra arguments to the second function of the backend table. |
 | [DspDesc_ResetParamsAndFinish](../functions/DspDesc_ResetParamsAndFinish.md) | `0x140608BCC` | Slot 7 of the descriptor table at 0x14065CB00: sets the first two parameters to 1.0 and calls the state's virtual function at offset 40. |
@@ -350,10 +352,13 @@ Functions: 301, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flow
 | [UnitVoiceEntry](../structs/UnitVoiceEntry.md) | 48 | The object (at +16 of a 72-byte list node) that plays the menu and deployment voice lines of one voice pattern. |
 | [WorldMapRoad](../structs/WorldMapRoad.md) | 8 | One row of the WorldMapRoads table. |
 
-## Globals (7)
+## Globals (10)
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
+| [g_BattleCheckUnit](../globals/g_BattleCheckUnit.md) | `0x1407DC494` | `u32` | The unit (battle record 0..20, 255 = none) the battle's trigger conditions refer to: kind 8 stores its unit here once its first guards pass, and BattleEventCond_Eval reads it for the conditions that name the checked... |
+| [g_BattleParkedEvent](../globals/g_BattleParkedEvent.md) | `0x142FF8274` | `u32` | The event number a probe of the battle's end check (BattleMsg_Dispatch kind 8, mode 2) parked: the event a trigger row fired (scene variable 39 is put back), or 400 / 402 / 401 for the defeat, the victory and the start. |
+| [g_BattleTriggerChainCount](../globals/g_BattleTriggerChainCount.md) | `0x140D407CC` | `u16` | Set while the battle's trigger rows are to be checked: the battle's end check runs SceneTransition_CheckTables only while it is non-zero, and otherwise runs the stock start / outcome tests instead. |
 | [g_EventKeepAutoLatch](../globals/g_EventKeepAutoLatch.md) | `0x140C6AD73` | `uint8` | 1 after auto-advance was switched on with action 91 while the setting enableEventKeepAuto is on; EventControl_RunningTick then switches auto on again in the next event; 0 after auto is switched off. |
 | [g_EventScriptBuffer](../globals/g_EventScriptBuffer.md) | `0x140D3CD50` | `uint8[10240]` | The 0x2800-byte event-script file image the script loader fills and the event interpreter runs. |
 | [g_EventWorkPtr](../globals/g_EventWorkPtr.md) | `0x14078DCE8` | `ptr` | Pointer to the event work block at 0x140D40060; the event tasks reach their work area through it. |
@@ -391,10 +396,11 @@ Functions: 301, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flow
 | [WorldMapRoadOpenOrClose](../flows/WorldMapRoadOpenOrClose.md) | How a settlement condition entry opens or closes a world-map road: from the condition words to the road flag in the event variables. |
 | [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md) | How the figure walks a road: a stretch is loaded, the step counter runs to its length, the next stretch is loaded, the last one ends the walk. |
 
-## Observed behaviours (32)
+## Observed behaviours (33)
 
 | Name | Scope | Summary |
 |---|---|---|
+| [BattleEventChecksPerTurn](../behaviors/BattleEventChecksPerTurn.md) | engine (battle turns) | When the battle checks for events (the end check, BattleMsg_Dispatch kind 8, which runs the trigger rows): twice at each unit's turn start and once after each move or action in mode 0 (BattleTurn_EventCheck), and... |
 | [EntryRowMarksEventSkipOnce](../behaviors/EntryRowMarksEventSkipOnce.md) | engine (event skip) | An entry override row can mark its battle's events as skippable only once: the interpreter checks bytes +0x93, +0x94 and +0x95 of the battle's first row along with the EventId skip-once byte. |
 | [EventConditionTablesAreByteCode](../behaviors/EventConditionTablesAreByteCode.md) | engine (EnhancedBattleEvent, EnhancedWorldEvent) | Both condition tables are byte-code built from rows: a row is one word (the opcode) plus the argument columns that opcode uses; an entry is an AND chain that ends at the first false test or at an action. |
 | [EventIdFlagColumns](../behaviors/EventIdFlagColumns.md) | engine (EventId table) | The read EventId columns and what the code does with them: message_group (message loading), skip_fixup (a fix-up of a skipped event), no_weather_sound, no_story_prompt, no_turn_voice, sead_state_parameter. |

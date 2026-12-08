@@ -3,7 +3,7 @@
 - **Address:** `0x1403105B0`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int __fastcall BTurn_MarkActionDone(int slot)`
-- **Callers:** `sub_14020261C`, `sub_140206CE8`, `sub_14020B90C` (`0x14020BBB9`)
+- **Callers:** `BattleTurn_EventCheck`, `sub_140206CE8`, `sub_14020B90C` (`0x14020BBB9`)
 - **Callees:** `BTurn_IsUnitDone`, `BTurn_FinishUnit`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -25,7 +25,7 @@ Records that a unit has used its action and ends the turn if the move was alread
 
 ## Referenced by
 
-- Called by: [sub_14020261C](sub_14020261C.md), [sub_140206CE8](sub_140206CE8.md)
+- Called by: [BattleTurn_EventCheck](BattleTurn_EventCheck.md), [sub_140206CE8](sub_140206CE8.md)
 
 ## Notes
 

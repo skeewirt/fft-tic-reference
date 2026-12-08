@@ -3,8 +3,8 @@
 - **Address:** `0x140202B08`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Battle_CommandTask(void)`
-- **Callers:** `sub_140204B78`, `sub_14020A18C`, `sub_14020A7F0`, `sub_14020BCF0`, `sub_14020DA14`, `sub_14020DAEC`, `sub_140210AF0`
-- **Callees:** `sub_140202930`, `Battle_TurnStep` (`0x1402029DC`), `BattleMenu_ClearCommandList`, `sub_1402607C0`, `sub_140202800`, `SceneObject_FindBySlot`, `sub_1401FAF54`, `sub_1400F4BCC`, `sub_1401FAA24`, `sub_1402028D8`, `sub_14020261C`, `sub_140205498`, `sub_140234A94`, `sub_140216ACC`, `sub_1400EB5F4`
+- **Callers:** `BattleTurn_EndEventCheck`, `sub_14020A18C`, `sub_14020A7F0`, `sub_14020BCF0`, `sub_14020DA14`, `sub_14020DAEC`, `sub_140210AF0`
+- **Callees:** `sub_140202930`, `Battle_TurnStep` (`0x1402029DC`), `BattleMenu_ClearCommandList`, `sub_1402607C0`, `sub_140202800`, `SceneObject_FindBySlot`, `sub_1401FAF54`, `sub_1400F4BCC`, `sub_1401FAA24`, `sub_1402028D8`, `BattleTurn_EventCheck`, `sub_140205498`, `sub_140234A94`, `sub_140216ACC`, `sub_1400EB5F4`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -31,11 +31,11 @@ menu (Move / Abilities / Wait / Status) or hands the unit to the AI.
 
 ## State touched
 
-- Calls: [Battle_TurnStep](Battle_TurnStep.md), [BattleMenu_ClearCommandList](BattleMenu_ClearCommandList.md), [SceneObject_FindBySlot](SceneObject_FindBySlot.md), [sub_1400F4BCC](sub_1400F4BCC.md), [sub_14020261C](sub_14020261C.md)
+- Calls: [Battle_TurnStep](Battle_TurnStep.md), [BattleMenu_ClearCommandList](BattleMenu_ClearCommandList.md), [SceneObject_FindBySlot](SceneObject_FindBySlot.md), [sub_1400F4BCC](sub_1400F4BCC.md), [BattleTurn_EventCheck](BattleTurn_EventCheck.md)
 
 ## Referenced by
 
-- Called by: [sub_140204B78](sub_140204B78.md), [sub_14020A7F0](sub_14020A7F0.md), [sub_14020BCF0](sub_14020BCF0.md)
+- Called by: [BattleTurn_EndEventCheck](BattleTurn_EndEventCheck.md), [sub_14020A7F0](sub_14020A7F0.md), [sub_14020BCF0](sub_14020BCF0.md)
 
 ## Notes
 

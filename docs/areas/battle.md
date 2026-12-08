@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 621, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 118, Tables: 93.
+Functions: 619, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 118, Tables: 93.
 
-## Functions (621)
+## Functions (619)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -481,11 +481,9 @@ Functions: 621, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Fl
 | [sub_1401F5AFC](../functions/sub_1401F5AFC.md) | `0x1401F5AFC` | Tests whether the unit the cursor refers to counts as valid: its slot byte +1 is 0xFF or its flag dword +504 has bit 1. |
 | [sub_1401F92A8](../functions/sub_1401F92A8.md) | `0x1401F92A8` | Fills the 106 rows of the PostBattleCalc object, one per formula id: the 12 formulas with an after-damage rule get a hook row, every other row holds the do-nothing marker. |
 | [sub_1401F9CC4](../functions/sub_1401F9CC4.md) | `0x1401F9CC4` | A small preview of an item's effect amount: it repeats the HP-item formula's arithmetic but only when the battle state is in an item-preview phase, and writes the result into the same result block. |
-| [sub_14020261C](../functions/sub_14020261C.md) | `0x14020261C` | Posts a battle message that depends on the current map, then marks the unit's action as done. |
 | [sub_14020327C](../functions/sub_14020327C.md) | `0x14020327C` | Confirm handler for a battle command: it stores the chosen value in the command request and starts battle program 3. |
 | [sub_140203450](../functions/sub_140203450.md) | `0x140203450` | The unit-targeting confirm handler: it stores the chosen value in the command request and starts battle program 3 for a found unit node. |
 | [sub_14020435C](../functions/sub_14020435C.md) | `0x14020435C` | Runs the first pending tile event of the flag word dword_142FCE878 (set when a unit has stopped on a tile): crystal or chest pickup, map item, trap and the other terrain events. |
-| [sub_140204B78](../functions/sub_140204B78.md) | `0x140204B78` | Runs one battle command page: it toggles the unit's status flags, posts a message and leaves through the command task. |
 | [sub_14020558C](../functions/sub_14020558C.md) | `0x14020558C` | Drains one entry of the deferred battle message queue and hands it to the dispatcher. |
 | [sub_1402055FC](../functions/sub_1402055FC.md) | `0x1402055FC` | Pushes one deferred battle message onto the sixteen-entry queue. |
 | [sub_140206344](../functions/sub_140206344.md) | `0x140206344` | Runs a battle reaction notification and reads the inventory, so a reaction that consumes an item can be shown. |
@@ -714,7 +712,7 @@ Functions: 621, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Fl
 | [UnitPanelLayoutTable](../structs/UnitPanelLayoutTable.md) | 64 | The eight slots of a language's unit status panel layout (exe.ui.status_panel_layouts and exe.ui.panel_cell_group_pointers, 8 pointers per language): rect lists of panel kinds 0..3 and the frame piece lists. |
 | [WeaponHitSoundCuesRow](../structs/WeaponHitSoundCuesRow.md) | 1 | One row of BattleWeaponHitSoundCues. |
 
-## Globals (62)
+## Globals (63)
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -751,6 +749,7 @@ Functions: 621, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Fl
 | [g_BattleState](../globals/g_BattleState.md) | `0x140C6B1CC` | `int` | The battle state word the battle state machine switches on. |
 | [g_BattleStateGate](../globals/g_BattleStateGate.md) | `0x14186AF9C` | `uint32` | Battle state word that suspends the reaction helper while it is non-zero. |
 | [g_BattleTileTable](../globals/g_BattleTileTable.md) | `0x140D8DCB0` | `uint8[4096]` | The battle map tile table: 512 records of 8 bytes (flags and movement cost), filled by the map setup from the packed level record and read by the map code. |
+| [g_BattleTurnResult](../globals/g_BattleTurnResult.md) | `0x140D3A868` | `u32` | The battle turn engine's result word for the unit whose turn it is. |
 | [g_BattleUnitTable](../globals/g_BattleUnitTable.md) | `0x141853CE0` | `uint8[10752]` | The live battle unit table: 21 records of 512 bytes. |
 | [g_CMesIdTable](../globals/g_CMesIdTable.md) | `0x143CDA340` | `ptr` | The cached result of the NXD registry lookup for table 172, the battle message text table. |
 | [g_CommandKind](../globals/g_CommandKind.md) | `0x14067E010` | `uint8[256]` | Command id to command kind, one byte per row: 256 stock rows indexed by the command (skillset) byte. |

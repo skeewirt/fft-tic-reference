@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-360 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+364 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -41,6 +41,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_BattleCaptureTrackedDateCounters](g_BattleCaptureTrackedDateCounters.md) | `0x1408B885C` | `event system` | uint8[64]: the battle capture buffer's copy of the tracked date counters (capture buffer 0x1408B8588 + 0x2D4): written by the errand-state copy (SaveWork_CopyErrandState, direction 0, called by Battle_SaveCapture)... |
 | [g_BattleCasterResult](g_BattleCasterResult.md) | `0x14186AF60` | `ActionResult *` | Pointer to the caster's own result block of the action being resolved: a static ActionResult at 0x14186AFC0, apart from the unit records. |
 | [g_BattleCasterUnit](g_BattleCasterUnit.md) | `0x14186AF78` | `uint8 *` | Pointer to the unit record of the one who does the action, as the formula handlers read it: the entry of g_PreviewUnitTable chosen by byte 0 of the request. |
+| [g_BattleCheckUnit](g_BattleCheckUnit.md) | `0x1407DC494` | `u32` | The unit (battle record 0..20, 255 = none) the battle's trigger conditions refer to: kind 8 stores its unit here once its first guards pass, and BattleEventCond_Eval reads it for the conditions that name the checked... |
 | [g_BattleCommandBytes](g_BattleCommandBytes.md) | `0x140D40838` | `uint8[8]` | The battle command menu's byte list for the unit whose menu is open: the command (skillset) byte of each row, 0xFF-terminated. |
 | [g_BattleCommandBytesB](g_BattleCommandBytesB.md) | `0x14184B2C0` | `uint8[8]` | The second copy of the battle command menu's byte list, built by the same builder for the other command menu (BattleCommand_BuildUnitList), 0xFF-terminated. |
 | [g_BattleCommandKinds](g_BattleCommandKinds.md) | `0x14184A9A8` | `uint8[8]` | The command kind of each entry of the byte list just built: g_CommandKind[command byte] & 0x0F. |
@@ -63,12 +64,15 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_BattleMsgQueue](g_BattleMsgQueue.md) | `0x142FCF870` | `uint8[256]` | The deferred battle message queue: sixteen entries of sixteen bytes (id byte, unit byte, qword value). |
 | [g_BattleMsgQueueCount](g_BattleMsgQueueCount.md) | `0x142FCF864` | `int` | The number of entries in the deferred battle message queue, at most sixteen. |
 | [g_BattleObjectiveTable](g_BattleObjectiveTable.md) | `0x143CDA330` | `battle ui` | Cache of the BattleObjective table (47); read by BattleObjective_GetText and BattleObjective_ShowsTarget |
+| [g_BattleParkedEvent](g_BattleParkedEvent.md) | `0x142FF8274` | `u32` | The event number a probe of the battle's end check (BattleMsg_Dispatch kind 8, mode 2) parked: the event a trigger row fired (scene variable 39 is put back), or 400 / 402 / 401 for the defeat, the victory and the start. |
 | [g_BattleRangeMarks](g_BattleRangeMarks.md) | `0x1418004E0` | `uint8[2560]` | Range-mark array: 512 records of 5 bytes, index x + y * width + 256 * layer (layer 1 at +0x500). |
 | [g_BattleState](g_BattleState.md) | `0x140C6B1CC` | `int` | The battle state word the battle state machine switches on. |
 | [g_BattleStateGate](g_BattleStateGate.md) | `0x14186AF9C` | `uint32` | Battle state word that suspends the reaction helper while it is non-zero. |
 | [g_BattleTileTable](g_BattleTileTable.md) | `0x140D8DCB0` | `uint8[4096]` | The battle map tile table: 512 records of 8 bytes (flags and movement cost), filled by the map setup from the packed level record and read by the map code. |
+| [g_BattleTriggerChainCount](g_BattleTriggerChainCount.md) | `0x140D407CC` | `u16` | Set while the battle's trigger rows are to be checked: the battle's end check runs SceneTransition_CheckTables only while it is non-zero, and otherwise runs the stock start / outcome tests instead. |
 | [g_BattleTriggerChainStarts](g_BattleTriggerChainStarts.md) | `0x140D40040` | `event system` | 16 words: the byte offset of each chain's start in g_BattleTriggerWords (a zero start after chain 0 ends the walk) |
 | [g_BattleTriggerWords](g_BattleTriggerWords.md) | `0x140D3F550` | `event system` | 512 words: the battle trigger-condition list ScenarioSetup_ApplyRecord builds from the EnhancedBattleEvent rows; scanned by SceneTransition_CheckTables |
+| [g_BattleTurnResult](g_BattleTurnResult.md) | `0x140D3A868` | `u32` | The battle turn engine's result word for the unit whose turn it is. |
 | [g_BattleUnitTable](g_BattleUnitTable.md) | `0x141853CE0` | `uint8[10752]` | The live battle unit table: 21 records of 512 bytes. |
 | [g_BitReaderCursor](g_BitReaderCursor.md) | `0x140906AAC` | `int` | current bit index (7..0) |
 | [g_BitReaderPtr](g_BitReaderPtr.md) | `0x143C49BF8` | `ptr` | current byte pointer for BitStream_ReadBits |
