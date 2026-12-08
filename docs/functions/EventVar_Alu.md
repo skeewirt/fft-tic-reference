@@ -16,7 +16,8 @@ The event variable arithmetic unit: applies one operation to the destination var
 
 - V: op parity chooses the operand. Even ops use `src` as a literal; odd ops read variable `src`. Variable 33 is a random source: a 16-bit linear congruential generator, `seed = seed * 25173 + 13849`, returned as an unsigned 16-bit value.
 - V: op meaning by range: up to 177 add; 178-179 subtract; 180-181 multiply; 182-183 divide; 184-185 modulo; 186-187 AND; 188-189 OR; 190 clears the destination (no operand).
-- V: a divide by zero calls the error trap EventTask_Terminate; so does any variable id of 1024 or more.
+- V: a divide (operations 182 / 183) by zero calls the error trap EventTask_Terminate; so does any variable id of 1024 or more.
+- V: the remainder (operations 184 / 185) has no zero test: its idiv (0x1402EC1A1) runs with whatever divisor it is given, so a remainder by 0 is a processor divide fault, not a trap.
 - V: the current value of `dst` is read through EventVar_ResolveSlot, which also tells the width: dword, single bit or nibble. Bit and nibble variables are extracted before the arithmetic and merged back after it, masked to 1 or 15.
 - V: a re-entrancy flag, `byte_142FEC547`, skips the write checks when set.
 - V: write lock: a destination of 960 or above is stored only if its current value is below 12. In every case the store then happens only when variable 508 (0x1FC) reads 0, or the destination is in 0-43, 112-143 or 508-511, or is one of a fixed set within 48-102.

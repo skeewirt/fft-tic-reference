@@ -190,8 +190,8 @@ The event script language: one flat data record per opcode (format: docs/guides/
 | `0xB5` | VarMulVar | 4 | V | Multiplies a variable by another variable. |
 | `0xB6` | VarDiv | 4 | V | Divides a variable by a literal; division by zero ends the task. |
 | `0xB7` | VarDivVar | 4 | V | Divides a variable by another variable; division by zero ends the task. |
-| `0xB8` | VarMod | 4 | V | Sets a variable to its remainder modulo a literal. |
-| `0xB9` | VarModVar | 4 | V | Sets a variable to its remainder modulo another variable. |
+| `0xB8` | VarMod | 4 | V | Sets a variable to its remainder modulo a literal; unlike the divide there is no zero test, so a literal 0 is a processor divide fault. |
+| `0xB9` | VarModVar | 4 | V | Sets a variable to its remainder modulo another variable; unlike the divide there is no zero test, so a variable holding 0 is a processor divide fault. |
 | `0xBA` | VarAnd | 4 | V | Bitwise AND of a variable with a literal. |
 | `0xBB` | VarAndVar | 4 | V | Bitwise AND of a variable with another variable. |
 | `0xBC` | VarOr | 4 | V | Bitwise OR of a variable with a literal. |

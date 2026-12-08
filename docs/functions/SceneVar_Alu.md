@@ -17,6 +17,7 @@ The second task group's event variable arithmetic unit. The event interpreter ca
 - V: the same arithmetic as EventVar_Alu: even operations use `src` as a literal, odd ones read a variable, variable 33 is the 16-bit random source (`seed * 25173 + 13849`), and operations 176 to 190 are add, subtract, multiply, divide, modulo, AND, OR and clear.
 - V: the same write-lock rules and constants (960, 508 and the 0xC test), using SceneVar_Read for the lock check and SceneVar_ResolveSlot to find the storage.
 - V: errors (divide by zero, variable id of 1024 or more) call SceneTask_Terminate instead of EventTask_Terminate.
+- V: as in EventVar_Alu, only the divide tests for zero: the remainder's idiv (0x140242869, operations 184 / 185) has no test, so a remainder by 0 is a processor divide fault.
 - V: takes two extra arguments compared with the first-group copy.
 - V: called by SceneVar_Read, SceneVar_Write and directly by EventScript_Run.
 
