@@ -17,6 +17,7 @@ The rule that decides whether a store into the event variable space is kept. Whi
 - V: the whole lock check is skipped while the reentrancy guard byte at 0x142FEC547 is set.
 - V: ids of 960 and above are stored only while their current value is below 12, whatever the lock says; a value of 12 or more freezes the person entry.
 - V: the replay of an event from the event viewer sets 508 to 1 together with the event number, so the replayed script cannot change story flags.
+- V (seen live 2026-12-08): replaying Marquis Elmdore's Rescue (events 42 then 43), 508 read 1; set to 0 while event 42 played, it was still 0 in event 43, so the replay sets it once at its start, not per event.
 - I: the lock exists to protect the story state during a replay or a preview.
 - ?: variable 88 is in the exempt set, but no reader or writer of it was found.
 
