@@ -10,7 +10,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-The battle scene initialiser started by event opcode 0x78 mode 7: it builds the battle UI, places the units and their markers, shows the cursor and waits for the battle to end.
+The after-battle 'New Party Member' screen, started by event opcode 0x78 mode 7 in battle-end events: when units ask to join the party (sub_1402C60E4 lists them) it shows each one with Recruit / Refuse and waits for the choice. (Its name is older than this reading; the screen is not a battle start.)
 
 ## Behavior
 
@@ -21,11 +21,12 @@ The battle scene initialiser started by event opcode 0x78 mode 7: it builds the 
 - V: the cursor is shown with UIAgentCursor_Show and the scene waits with SceneTask_WaitFrame.
 - V: it polls Input_TestAction for the battle buttons and reads the merged button mask.
 - V: the function has one caller, the opcode 0x78 mode dispatcher, and ends with SceneTask_Terminate.
-- I: this is the battle init rather than a generic scene, because the node names are the battle select button and the unit info panel and the caller is the battle mode.
+- V (seen live 2026-12-07): the screen it drives is ffto_battle_join.uib, 'New Party Member / A unit wishes to join your party.', with the joining unit's panel and the buttons Recruit and Refuse (an enemy put on the player's side in a random battle, then the battle won). An older line here called it the battle init: wrong.
 - ?: what sub_1402C8440 and sub_1402C83C0 build after the units are placed; neither was decoded.
 - V (2026-12-05): it is the mode-7 task of event opcode 0x78 (EventMode_Dispatch runs it unless the event is replayed from the event viewer); in the stock enhanced scripts mode 7 appears only in battle-end events, together with modes 2 to 6 (76 uses).
 - V (seen live 2026-12-05, a won random battle at Siedge Weald): the battle-end event reached mode 7, but sub_1402C60E4 returned 0 and the task ended at its first test, before it read tbl_BattleSceneWindowTemplatesLang0 / Default (no trace hit on either load).
 - V: when it goes on, it points g_BattleMenuBlock (the legacy menu engine's window records) at one of the two template tables, by text language, and drives Enhanced GUI nodes (GUINode_FindState, GUINode_PlayState, UIAgentCursor_Show).
+- V (seen live 2026-12-07, English text): it reached the template load at 0x1402C8905 and took tbl_BattleSceneWindowTemplatesDefault; while the screen waited and the glove moved between Recruit and Refuse, hardware watches on g_BattleMenuBlock and on template bytes +0..+0x0F, +0x20..+0x27 and +0x1B0 saw no access. The function only saves the pointer (0x1402C8936), sets it (0x1402C8945) and restores it (0x1402C9F24), and nothing it calls, two levels down, reads it: the templates are not used by the Enhanced screen.
 
 ## State touched
 

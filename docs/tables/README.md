@@ -38,8 +38,8 @@ Where the game keeps its data tables, NXD files and the fixed tables inside the 
 | [BattlePanelNumbersTarget](BattlePanelNumbersTarget.md) | Executable (initialised data) |  | 10 rows of 32 bytes | Number fields of the battle unit panel, target side. |
 | [BattleRangeMarks](BattleRangeMarks.md) | Executable (filled at run time) |  | 2560 entries of 1 byte | Range-mark array: 512 records of 5 bytes, index x + y * width + 256 * layer (layer 1 at +0x500). |
 | [BattleSceneWindowColours](BattleSceneWindowColours.md) | Executable |  | 6 rows of 20 bytes | Corner colours (four per row) of the battle scene window gradients. |
-| [BattleSceneWindowTemplatesDefault](BattleSceneWindowTemplatesDefault.md) | Executable |  | 920 bytes of window records | Window records (rectangles, flags, pointers) of the battle scene screen, default for other languages. |
-| [BattleSceneWindowTemplatesLang0](BattleSceneWindowTemplatesLang0.md) | Executable |  | 800 bytes of window records | Window records (rectangles, flags, pointers) of the battle scene screen, text language 0. |
+| [BattleSceneWindowTemplatesDefault](BattleSceneWindowTemplatesDefault.md) | Executable |  | 920 bytes of window records | Old window records (rectangles, flags, pointers) of the after-battle 'New Party Member' screen, default for other languages. |
+| [BattleSceneWindowTemplatesLang0](BattleSceneWindowTemplatesLang0.md) | Executable |  | 800 bytes of window records | Old window records (rectangles, flags, pointers) of the after-battle 'New Party Member' screen, text language 0. |
 | [BattleSpriteFilesLanguage0](BattleSpriteFilesLanguage0.md) | Executable (initialised data) |  | 170 rows of 8 bytes | Where each battle sprite sheet's data is, for text language 0. |
 | [BattleSpriteFilesOtherLanguages](BattleSpriteFilesOtherLanguages.md) | Executable (initialised data) |  | 170 rows of 8 bytes | Where each battle sprite sheet's data is, for text languages other than 0. |
 | [BattleSpriteHdTextures](BattleSpriteHdTextures.md) | Executable |  | 170 rows of 4 bytes (172 to the next symbol) | Per battle sprite sheet, its HD texture id. |
