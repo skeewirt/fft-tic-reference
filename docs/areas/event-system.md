@@ -2,7 +2,7 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 301, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flows: 6, Observed behaviours: 30, Tables: 29.
+Functions: 301, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flows: 6, Observed behaviours: 31, Tables: 29.
 
 ## Functions (301)
 
@@ -391,7 +391,7 @@ Functions: 301, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flow
 | [WorldMapRoadOpenOrClose](../flows/WorldMapRoadOpenOrClose.md) | How a settlement condition entry opens or closes a world-map road: from the condition words to the road flag in the event variables. |
 | [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md) | How the figure walks a road: a stretch is loaded, the step counter runs to its length, the next stretch is loaded, the last one ends the walk. |
 
-## Observed behaviours (30)
+## Observed behaviours (31)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -399,6 +399,7 @@ Functions: 301, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flow
 | [EventConditionTablesAreByteCode](../behaviors/EventConditionTablesAreByteCode.md) | engine (EnhancedBattleEvent, EnhancedWorldEvent) | Both condition tables are byte-code built from rows: a row is one word (the opcode) plus the argument columns that opcode uses; an entry is an AND chain that ends at the first false test or at an action. |
 | [EventIdFlagColumns](../behaviors/EventIdFlagColumns.md) | engine (EventId table) | The read EventId columns and what the code does with them: message_group (message loading), skip_fixup (a fix-up of a skipped event), no_weather_sound, no_story_prompt, no_turn_voice, sead_state_parameter. |
 | [EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping](../behaviors/EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping.md) | engine (event script load, EventId table) | When the current event changes and skipping is enabled, EventScript_LoadCurrent looks up the EventId row (data table 156) of the event number and reads its byte +32 without testing the lookup result: an event number... |
+| [EventScriptWordUse](../behaviors/EventScriptWordUse.md) | event variables 0..127 in the Enhanced event scripts | Which whole-number variables (0..127) the 560 Enhanced event scripts touch through the variable arithmetic. |
 | [EventSoundGroupAndMusicSlotOperandWidths](../behaviors/EventSoundGroupAndMusicSlotOperandWidths.md) | engine (event sound commands) | The event sound group number reaches the player as a byte of a command record (class 44), as the replay of that byte from a word of the command state, or as the value of event variable 93 (a 32-bit cell); the music... |
 | [EventSpritesInStockScripts](../behaviors/EventSpritesInStockScripts.md) | engine (event scripts) | How the stock enhanced event scripts use event character sprites: always opcode 0x58 (load) followed by 0x59 (show), often 0x7F (palette); 33 of the events are story battle scenes. |
 | [EventVariableWriteLock](../behaviors/EventVariableWriteLock.md) | event variables | The rule that decides whether a store into the event variable space is kept. |

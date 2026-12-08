@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-400 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+401 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -127,6 +127,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [EventConditionTablesAreByteCode](EventConditionTablesAreByteCode.md) | engine (EnhancedBattleEvent, EnhancedWorldEvent) | Both condition tables are byte-code built from rows: a row is one word (the opcode) plus the argument columns that opcode uses; an entry is an AND chain that ends at the first false test or at an action. |
 | [EventIdFlagColumns](EventIdFlagColumns.md) | engine (EventId table) | The read EventId columns and what the code does with them: message_group (message loading), skip_fixup (a fix-up of a skipped event), no_weather_sound, no_story_prompt, no_turn_voice, sead_state_parameter. |
 | [EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping](EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping.md) | engine (event script load, EventId table) | When the current event changes and skipping is enabled, EventScript_LoadCurrent looks up the EventId row (data table 156) of the event number and reads its byte +32 without testing the lookup result: an event number... |
+| [EventScriptWordUse](EventScriptWordUse.md) | event variables 0..127 in the Enhanced event scripts | Which whole-number variables (0..127) the 560 Enhanced event scripts touch through the variable arithmetic. |
 | [EventSoundGroupAndMusicSlotOperandWidths](EventSoundGroupAndMusicSlotOperandWidths.md) | engine (event sound commands) | The event sound group number reaches the player as a byte of a command record (class 44), as the replay of that byte from a word of the command state, or as the value of event variable 93 (a 32-bit cell); the music... |
 | [EventSpritePaletteOutlastsThePose](EventSpritePaletteOutlastsThePose.md) | engine (battle unit sprites) | A palette given by opcode 0x7F replaces the unit's colour rows; it stays after the unit returns to its own frames. |
 | [EventSpritesDrawOnAnyUnit](EventSpritesDrawOnAnyUnit.md) | engine (battle unit sprites) | An event character sprite is not tied to the character it shows. |

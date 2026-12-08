@@ -123,7 +123,7 @@ The event variable space: 1024 ids that the event scripts, the world map, the me
 
 ## Referenced by
 
-- Observed behaviours: [EventVariableWriteLock](../behaviors/EventVariableWriteLock.md)
+- Observed behaviours: [EventScriptWordUse](../behaviors/EventScriptWordUse.md), [EventVariableWriteLock](../behaviors/EventVariableWriteLock.md)
 
 ## Notes
 
