@@ -2,7 +2,7 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 301, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flows: 6, Observed behaviours: 31, Tables: 29.
+Functions: 301, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flows: 6, Observed behaviours: 32, Tables: 29.
 
 ## Functions (301)
 
@@ -125,7 +125,7 @@ Functions: 301, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flow
 | [EventUnitStatus_ApplyTask](../functions/EventUnitStatus_ApplyTask.md) | `0x14024189C` | The task started by event opcode 0x92: resolves a unit id, applies a mode-dependent update to the unit's preview row and status bits, runs the unit-end callback, waits the given frames, then ends. |
 | [EventUnitStatus_RefreshNode](../functions/EventUnitStatus_RefreshNode.md) | `0x14027294C` | The unit-end callback installed by the 0x92 status paths: finds the unit node for a slot and passes it to sub_1401FAF54, which refreshes that unit's flag words and state. |
 | [EventUnitStatus_RunMembers](../functions/EventUnitStatus_RunMembers.md) | `0x1402416C8` | For each unit the reference selects, refreshes its per-unit block from its preview row and runs the unit-end callback for it, then waits 0, 40 or 80 frames; when flag is zero it finishes with the group-end callback... |
-| [EventUnitStatus_SetBit](../functions/EventUnitStatus_SetBit.md) | `0x140241BD0` | For one unit reference, clears two 5-byte bitmaps in the unit's preview row, sets one bit in one of them, and sends mode 2 of the scene callback dispatch for that row. |
+| [EventUnitStatus_SetBit](../functions/EventUnitStatus_SetBit.md) | `0x140241BD0` | Adds or removes one status of the unit a script reference names: clears the unit's pending status sets, sets the one bit, and runs Battle_StatusResolve(index, 1) through the scene callback dispatch. |
 | [EventVar_Alu](../functions/EventVar_Alu.md) | `0x1402EC038` | The event variable arithmetic unit: applies one operation to the destination variable using either a literal or another variable as the operand, and stores the result back into the packed store. |
 | [EventVar_Read](../functions/EventVar_Read.md) | `0x1402E9898` | Reads one event variable by index. |
 | [EventVar_ResolveSlot](../functions/EventVar_ResolveSlot.md) | `0x1402EC298` | Maps an event variable index to the address of the dword in the store that holds it. |
@@ -160,7 +160,7 @@ Functions: 301, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flow
 | [ScenarioText_LoadForEvent](../functions/ScenarioText_LoadForEvent.md) | `0x1401DAE20` | Loads the dialogue text file(s) of an event before its script runs (EventScript_LoadIntoBuffer calls it when g_ShopModeGate is 1). |
 | [ScenarioText_ReleaseAll](../functions/ScenarioText_ReleaseAll.md) | `0x1401DB06C` | Releases every loaded scenario text resource and clears the list. |
 | [Scene_StartMusic](../functions/Scene_StartMusic.md) | `0x1402FC484` | At a scene start, keeps the running music when the scene's track is the one already playing, otherwise starts the scene's tracks. |
-| [SceneCallback_Dispatch](../functions/SceneCallback_Dispatch.md) | `0x1402F7D1C` | Calls the callback in the global function pointer `qword_140D40940` for modes 0 to 6. |
+| [SceneCallback_Dispatch](../functions/SceneCallback_Dispatch.md) | `0x1402F7D1C` | Calls the callback in the global function pointer `qword_140D40940` for modes 0 to 5. |
 | [SceneGroup_ResolveId](../functions/SceneGroup_ResolveId.md) | `0x140240888` | Reads an operand id and decides whether it names one unit or a group: ids 1 to 255 are resolved to a unit id, and ids 0 and 256 and up select a group mode for SceneUnit_TestGroupMember. |
 | [SceneGroup_SetFlag04](../functions/SceneGroup_SetFlag04.md) | `0x140241F54` | The shared body of opcodes 0x6C and 0x6D: sets or clears bit 0x04 of byte +143 of each unit selected by the operand. |
 | [SceneMsgTask_Run](../functions/SceneMsgTask_Run.md) | `0x140231D7C` | Scene task that reads the current scene's message word and dispatches a message descriptor built from it. |
@@ -391,7 +391,7 @@ Functions: 301, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flow
 | [WorldMapRoadOpenOrClose](../flows/WorldMapRoadOpenOrClose.md) | How a settlement condition entry opens or closes a world-map road: from the condition words to the road flag in the event variables. |
 | [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md) | How the figure walks a road: a stretch is loaded, the step counter runs to its length, the next stretch is loaded, the last one ends the walk. |
 
-## Observed behaviours (31)
+## Observed behaviours (32)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -403,6 +403,7 @@ Functions: 301, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flow
 | [EventSoundGroupAndMusicSlotOperandWidths](../behaviors/EventSoundGroupAndMusicSlotOperandWidths.md) | engine (event sound commands) | The event sound group number reaches the player as a byte of a command record (class 44), as the replay of that byte from a word of the command state, or as the value of event variable 93 (a 32-bit cell); the music... |
 | [EventSpritesInStockScripts](../behaviors/EventSpritesInStockScripts.md) | engine (event scripts) | How the stock enhanced event scripts use event character sprites: always opcode 0x58 (load) followed by 0x59 (show), often 0x7F (palette); 33 of the events are story battle scenes. |
 | [EventVariableWriteLock](../behaviors/EventVariableWriteLock.md) | event variables | The rule that decides whether a store into the event variable space is kept. |
+| [EventViewerReplayBattle](../behaviors/EventViewerReplayBattle.md) | event viewer replays of story events set on a battle map | A replay from the event viewer of a story event that plays on a battle map builds the battle scene: the battle controller exists and the battle unit table holds the scene's units, so code that reads battle units... |
 | [MusicCommandWordHasEighteenOperandsAndSixOfThemOnlyWriteZeroOrTestNonzero](../behaviors/MusicCommandWordHasEighteenOperandsAndSixOfThemOnlyWriteZeroOrTestNonzero.md) | engine (event command state) | The 16-bit word at 0x14186246A (the music id and slot of the command state) is addressed by eighteen instructions in seven functions; six of them only clear it or test it for nonzero, twelve read the id or the slot... |
 | [MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath](../behaviors/MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath.md) | engine (music requests) | The music sound id (1-based; the file is `sound/music/music_%05u.sab` of id minus one) reaches the music player by four routes with different widths: a command byte, a 16-bit state word shared with the slot number, a... |
 | [MusicParameterOfTheAudioQueueIsASmallConstantOrTheCommandWord](../behaviors/MusicParameterOfTheAudioQueueIsASmallConstantOrTheCommandWord.md) | engine (audio command queue, kind 1) | Every stock producer of a kind 1 (play music) entry of the audio command queue passes either a small constant or the 16-bit command word of the command state; no stock parameter has a bit above 0x2FF set, so bits 12... |

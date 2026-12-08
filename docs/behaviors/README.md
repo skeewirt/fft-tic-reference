@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-401 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+402 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -134,6 +134,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [EventSpritesInStockScripts](EventSpritesInStockScripts.md) | engine (event scripts) | How the stock enhanced event scripts use event character sprites: always opcode 0x58 (load) followed by 0x59 (show), often 0x7F (palette); 33 of the events are story battle scenes. |
 | [EventUnitFaceOfAScenarioRecord](EventUnitFaceOfAScenarioRecord.md) | engine (turn panel portrait) | A scenario setup record can name one event unit and a portrait code: the turn panel shows that unit's small face with the code instead of the face of its look. |
 | [EventVariableWriteLock](EventVariableWriteLock.md) | event variables | The rule that decides whether a store into the event variable space is kept. |
+| [EventViewerReplayBattle](EventViewerReplayBattle.md) | event viewer replays of story events set on a battle map | A replay from the event viewer of a story event that plays on a battle map builds the battle scene: the battle controller exists and the battle unit table holds the scene's units, so code that reads battle units... |
 | [EveryUnitStartsABattleAtCtZero](EveryUnitStartsABattleAtCtZero.md) | engine | Every unit starts a battle with CT 0; the first turn goes to whoever reaches 100 first, so by Speed. |
 | [FaceLookupInlineCopiesDisagreeAboveCode159](FaceLookupInlineCopiesDisagreeAboveCode159.md) | engine (portrait face numbers) | The face-number lookup exists as SpriteId_ToShape and ten inline copies; for codes above 0x9F five of the copies answer differently from the function, so one table row cannot stand for all of them. |
 | [FaceNumberCapsClipRawCodesToo](FaceNumberCapsClipRawCodesToo.md) | engine (portrait face numbers) | Sixteen readers cap the face number at 0xCD (205): the twelve caps below and the four readers of the HD face table g_FaceG2dEntryByFace. |

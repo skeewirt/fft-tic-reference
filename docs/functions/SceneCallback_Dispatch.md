@@ -10,14 +10,14 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Calls the callback in the global function pointer `qword_140D40940` for modes 0 to 6. The caller sets that pointer first; the mode decides what the callback receives.
+Calls the callback in the global function pointer `qword_140D40940` for modes 0 to 5. The caller sets that pointer first; the mode is the number of values the callback receives.
 
 ## Behavior
 
 - V: if `dword_140D40948` (the current task index) is not zero, it writes zero to the qwords at +96 and +104 of block 0 of the task table `off_140783088`, whatever the index is.
 - V: mode 0 calls qword_140D40940 with the mode (0) as its argument.
-- V: modes 1 to 6 call it with `arg`, and its return value is returned.
-- V: any other mode returns 0 without calling anything.
+- V: modes 1 to 5 pass the values after the mode, as many as the mode: mode 1 callback(arg); mode 2 callback(arg, third); mode 3 adds the fourth; mode 4 adds the fifth (from the stack); mode 5 the same four and a fifth argument 0. Its return value is returned.
+- V: mode 6 and any other mode return 0 without calling anything (the compare chain ends at 5).
 - V: the callback pointer is not tested for null. Callers in the visible code use modes 1, 2, 3 and 4. EventScript_Run uses mode 1 three times and mode 3 once.
 - V: some callers pass more arguments than the two declared here; the extra values are ignored.
 
@@ -32,4 +32,4 @@ About 35 routines reference qword_140D40940, EventScript_Run among them. This pa
 
 ## Open questions
 
-Who sets qword_140D40940 for the event system and what each mode does in the callback; why modes 5 and 6 have no callers in the code read; what the two words at block 0 +96 and +104 are used for.
+Why mode 5 has no callers in the code read; what the two words at block 0 +96 and +104 are used for.
