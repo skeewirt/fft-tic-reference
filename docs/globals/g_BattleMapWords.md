@@ -19,6 +19,7 @@ The runtime per-EVENT word table (887 words): one word per story event number, b
 
 ## Referenced by
 
+- Appears in flows: [BattleEventStartFlow](../flows/BattleEventStartFlow.md)
 - Read by: [sub_14020261C](../functions/sub_14020261C.md), [sub_140204B78](../functions/sub_140204B78.md)
 
 ## Open questions

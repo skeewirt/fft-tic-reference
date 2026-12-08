@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3019 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3024 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -74,6 +74,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_BuildRosterTeam](Battle_BuildRosterTeam.md) | `0x140270CE4` | [Battle](../areas/battle.md) | Fills the live 21-slot battle unit table (`g_BattleUnitTable`, `0x141853CE0`, stride 512) from a 5-entry spawn list, one team at a time. |
 | [Battle_CheckOutcome](Battle_CheckOutcome.md) | `0x14030FC00` | [Battle](../areas/battle.md) | The stock win / lose test of a battle: 0 = won, 1 = goes on, -1 = lost. |
 | [Battle_CommandTask](Battle_CommandTask.md) | `0x140202B08` | [Battle](../areas/battle.md) | The per-frame player battle command task: advances the turn engine, claims the active unit, and puts up the command menu (Move / Abilities / Wait / Status) or hands the unit to the AI. |
+| [Battle_EnterEventState](Battle_EnterEventState.md) | `0x1402024A8` | [Battle](../areas/battle.md) | Puts the battle into its event state after an event script was started: battle state 52, the event camera block reset, and the event pause overlay object created when there is none. |
 | [Battle_FallDamage](Battle_FallDamage.md) | `0x140309540` | [Battle formulas](../areas/formulas.md) | The damage a knocked-back unit takes from the fall: (fall / 2 - Jump) x max HP / 10, at most 999. |
 | [Battle_FindUnitNodeAt](Battle_FindUnitNodeAt.md) | `0x140260824` | [Battle](../areas/battle.md) | Returns the scene object for a unit standing at a tile coordinate, preferring the current actor when several objects match. |
 | [Battle_GetEntryBlock](Battle_GetEntryBlock.md) | `0x14028416C` | [Unit data](../areas/unit-data.md) | The 16 spawn entries (40 bytes each, 640 bytes) of the current battle inside the loaded entry data. |
@@ -147,11 +148,13 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleCommand_BuildScreen](BattleCommand_BuildScreen.md) | `0x1402E600C` | [Battle](../areas/battle.md) | Builds the battle command/ability screen: the unit panels, the job record, the ability list entries and the equip detail panel the player navigates during a turn. |
 | [BattleCommand_BuildUnitList](BattleCommand_BuildUnitList.md) | `0x1402EB174` | [Battle](../areas/battle.md) | Builds the command list for the active unit: it asks the list builder for the commands, resolves their text and writes the cell words the menu reads. |
 | [BattleCommand_CommitCursor](BattleCommand_CommitCursor.md) | `0x1402EB874` | [Battle](../areas/battle.md) | Closes a battle command list: normalises its entries and stores the cursor row. |
+| [BattleCommand_MenuTaskEntry](BattleCommand_MenuTaskEntry.md) | `0x140237914` | [Battle](../areas/battle.md) | The task entry of the battle command menu (task 8 of the second task table while a unit's command menu is up): runs the menu and ends the task when a command is chosen. |
 | [BattleCommand_StoreCursorRow](BattleCommand_StoreCursorRow.md) | `0x1402EB828` | [Battle](../areas/battle.md) | Remembers the cursor row of the current battle command menu for the acting unit. |
 | [BattleControl_FrameUpdate](BattleControl_FrameUpdate.md) | `0x1401EA110` | [Battle](../areas/battle.md) | Per-frame update of the battle control object; its first part sets the fast-forward level in battle straight from the held buttons. |
 | [BattleDialog_SetDialog](BattleDialog_SetDialog.md) | `0x14014D4CC` | [UI framework](../areas/ui-framework.md) | Loads a UIDialog row into the battle dialog's first confirm window and copies its message and option count. |
 | [BattleDialog_SetSecondDialog](BattleDialog_SetSecondDialog.md) | `0x14013FFFC` | [UI framework](../areas/ui-framework.md) | Loads UIDialog row 100 into the battle dialog's second confirm window. |
 | [BattleEntry_LoadFile](BattleEntry_LoadFile.md) | `0x140284098` | [Battle](../areas/battle.md) | Loads the battle entry file that holds the current battle's unit entries: one of five files of the game data pack, chosen by the battle key. |
+| [BattleEvent_StartFromVar39](BattleEvent_StartFromVar39.md) | `0x140236378` | [Event system](../areas/event-system.md) | Starts the event script whose number is in scene variable 39 as task 1 of the second task table, from inside a running battle. |
 | [BattleEventCond_Eval](BattleEventCond_Eval.md) | `0x140239294` | [Event system](../areas/event-system.md) | Evaluates one word of the battle trigger-condition list: the opcode and the next four words (sign-extended). |
 | [BattleEventCond_FindUnit](BattleEventCond_FindUnit.md) | `0x140239144` | [Event system](../areas/event-system.md) | Finds the battle unit record a battle condition names: by event unit number first, by character number second. |
 | [BattleFormation_DrawUnits](BattleFormation_DrawUnits.md) | `0x140216EB4` | [Graphics](../areas/graphics.md) | The battle formation draw (called from sub_140213F14): per unit index 0..20 it reads the CharShape row of the scene object's sprite byte for the draw height. |
@@ -828,6 +831,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EventThread_PumpAudioWhileBusy](EventThread_PumpAudioWhileBusy.md) | `0x140343564` | [Event system](../areas/event-system.md) | Loops, one frame at a time, until the high dword of `qword_141856AB0` (0x141856AB4) is zero; each pass services the audio command queue and hands the baton back to the scheduler. |
 | [EventThread_ReturnToEntry](EventThread_ReturnToEntry.md) | `0x1402F3710` | [Event system](../areas/event-system.md) | Restarts the calling event task thread from its saved entry context. |
 | [EventThread_Yield](EventThread_Yield.md) | `0x1402F377C` | [Event system](../areas/event-system.md) | Hands control from the calling event task back to the scheduler and sleeps until that task is resumed. |
+| [EventUnit_WaitIdle](EventUnit_WaitIdle.md) | `0x14023577C` | [Event system](../areas/event-system.md) | Event opcode 0x29's wait: waits until the unit named by a script reference has finished its current motion or move. |
 | [EventUnitBlock_RunTask](EventUnitBlock_RunTask.md) | `0x140235D38` | [Event system](../areas/event-system.md) | The task started by event opcode 0x49: runs the instructions after 0x49 up to 0x4A once, handling the unit opcodes 0x45 and 0x82 and skipping the rest, then ends. |
 | [EventUnitMove_Task](EventUnitMove_Task.md) | `0x1402400C0` | [Event system](../areas/event-system.md) | The task started by event opcode 0x3B: moves a unit's three-value vector from its current value to three operand targets over the operand step count, then ends. |
 | [EventUnitObject_ApplyId](EventUnitObject_ApplyId.md) | `0x140136798` | [Event system](../areas/event-system.md) | Looks up a 4-byte id in table 87 and applies the matching text to the UI sub-object of the object at [[qword_143CD9DA8+16]+104], closing its panel first. |
@@ -1920,6 +1924,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneTask_FindTag](SceneTask_FindTag.md) | `0x140242588` | [Event system](../areas/event-system.md) | Finds a running task in the second table by its tag. |
 | [SceneTask_Start](SceneTask_Start.md) | `0x1402F7DE4` | [Event system](../areas/event-system.md) | Starts a task in the second task table: resets the slot's block, marks it runnable and records its entry function so its thread begins there. |
 | [SceneTask_Terminate](SceneTask_Terminate.md) | `0x1402F7EC8` | [Event system](../areas/event-system.md) | Ends the current task in the second task table; the error trap and the normal exit for scene and event-script tasks. |
+| [SceneTask_WaitEnded](SceneTask_WaitEnded.md) | `0x1402F7F4C` | [Event system](../areas/event-system.md) | Waits until a task of the second task table has ended. |
 | [SceneTask_WaitFrame](SceneTask_WaitFrame.md) | `0x1402F7CAC` | [Event system](../areas/event-system.md) | The wait-one-frame primitive for the second task table; over 100 routines call it to wait. |
 | [SceneTasks_Init](SceneTasks_Init.md) | `0x140235F1C` | [Event system](../areas/event-system.md) | Initialises the second task group: clears its task table and points its table, variable store and event buffer at their storage. |
 | [SceneTransition_CheckTables](SceneTransition_CheckTables.md) | `0x1402391C4` | [Event system](../areas/event-system.md) | Runs a transition check over the scene group tables and, in one case, writes scene variable 39; the value it returns is not used by its caller in EventScript_Run. |

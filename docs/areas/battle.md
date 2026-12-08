@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 619, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 118, Tables: 93.
+Functions: 621, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 118, Tables: 93.
 
-## Functions (619)
+## Functions (621)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -44,6 +44,7 @@ Functions: 619, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Fl
 | [Battle_BuildRosterTeam](../functions/Battle_BuildRosterTeam.md) | `0x140270CE4` | Fills the live 21-slot battle unit table (`g_BattleUnitTable`, `0x141853CE0`, stride 512) from a 5-entry spawn list, one team at a time. |
 | [Battle_CheckOutcome](../functions/Battle_CheckOutcome.md) | `0x14030FC00` | The stock win / lose test of a battle: 0 = won, 1 = goes on, -1 = lost. |
 | [Battle_CommandTask](../functions/Battle_CommandTask.md) | `0x140202B08` | The per-frame player battle command task: advances the turn engine, claims the active unit, and puts up the command menu (Move / Abilities / Wait / Status) or hands the unit to the AI. |
+| [Battle_EnterEventState](../functions/Battle_EnterEventState.md) | `0x1402024A8` | Puts the battle into its event state after an event script was started: battle state 52, the event camera block reset, and the event pause overlay object created when there is none. |
 | [Battle_FindUnitNodeAt](../functions/Battle_FindUnitNodeAt.md) | `0x140260824` | Returns the scene object for a unit standing at a tile coordinate, preferring the current actor when several objects match. |
 | [Battle_Init](../functions/Battle_Init.md) | `0x14020EF10` | Allocates and resets the battle singletons when a battle starts: BattleControl, post-battle calculator, a 3008-byte battle object, the map-view camera manager, markers and the command menu. |
 | [Battle_InitScene](../functions/Battle_InitScene.md) | `0x1402C8818` | The after-battle 'New Party Member' screen, started by event opcode 0x78 mode 7 in battle-end events: when units ask to join the party (sub_1402C60E4 lists them) it shows each one with Recruit / Refuse and waits for... |
@@ -107,6 +108,7 @@ Functions: 619, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Fl
 | [BattleCommand_BuildScreen](../functions/BattleCommand_BuildScreen.md) | `0x1402E600C` | Builds the battle command/ability screen: the unit panels, the job record, the ability list entries and the equip detail panel the player navigates during a turn. |
 | [BattleCommand_BuildUnitList](../functions/BattleCommand_BuildUnitList.md) | `0x1402EB174` | Builds the command list for the active unit: it asks the list builder for the commands, resolves their text and writes the cell words the menu reads. |
 | [BattleCommand_CommitCursor](../functions/BattleCommand_CommitCursor.md) | `0x1402EB874` | Closes a battle command list: normalises its entries and stores the cursor row. |
+| [BattleCommand_MenuTaskEntry](../functions/BattleCommand_MenuTaskEntry.md) | `0x140237914` | The task entry of the battle command menu (task 8 of the second task table while a unit's command menu is up): runs the menu and ends the task when a command is chosen. |
 | [BattleCommand_StoreCursorRow](../functions/BattleCommand_StoreCursorRow.md) | `0x1402EB828` | Remembers the cursor row of the current battle command menu for the acting unit. |
 | [BattleControl_FrameUpdate](../functions/BattleControl_FrameUpdate.md) | `0x1401EA110` | Per-frame update of the battle control object; its first part sets the fast-forward level in battle straight from the held buttons. |
 | [BattleEntry_LoadFile](../functions/BattleEntry_LoadFile.md) | `0x140284098` | Loads the battle entry file that holds the current battle's unit entries: one of five files of the game data pack, chosen by the battle key. |

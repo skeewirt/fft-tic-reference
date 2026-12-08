@@ -53,6 +53,8 @@ The event interpreter: it walks the loaded event script one instruction at a tim
 - V: opcode 0x43, any other mode value, including 0 and 20 to 254, has no branch and only waits the four frames.
 - V: opcode 0x43, after any branch the section ends at the common exit, which moves the script position past the current instruction (the same exit as the other opcodes that finish without a jump).
 - V: opcode 0x43, the mode 1, mode 6, mode 11 and mode 18 branches can end the section early, which skips the branches after them.
+- V: at its start (unless word_140D408E8 is set) it waits for tasks 2 to 13 of the second task table to end (SceneTask_WaitEnded) and then for sub_1402737D8 to return 0, before the first instruction runs. Seen live 2026-12-07: an event started while a unit's command menu was up (task 8, BattleCommand_MenuTaskEntry) waited until the command was chosen, then ran.
+- V: after that it resets g_EventCharaDrawSlots (all four words 1000), so references 100 to 103 name nothing until an instruction of the script fills them: the instruction handled at 0x14023C8D0 (its opcode not yet named) creates a scene object in the first free slot of 21 and stores that slot in word n (its operand byte +3).
 
 ## State touched
 
@@ -62,6 +64,7 @@ The event interpreter: it walks the loaded event script one instruction at a tim
 
 ## Referenced by
 
+- Appears in flows: [BattleEventStartFlow](../flows/BattleEventStartFlow.md)
 - Called by: [EventScript_TaskMain](EventScript_TaskMain.md)
 - Called by event opcodes: [0x1F](../opcodes/README.md), [0x43](../opcodes/README.md)
 - Observed behaviours: [BattleMapIdPathsAndTheirWidths](../behaviors/BattleMapIdPathsAndTheirWidths.md), [EntryRowMarksEventSkipOnce](../behaviors/EntryRowMarksEventSkipOnce.md), [EventIdFlagColumns](../behaviors/EventIdFlagColumns.md), [EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping](../behaviors/EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping.md), [NewGameCadetsJoinFromEntryKey392](../behaviors/NewGameCadetsJoinFromEntryKey392.md), [PseudoEffectWordIsASixteenBitEventOperand](../behaviors/PseudoEffectWordIsASixteenBitEventOperand.md), [ScenarioWordLinksRecordsByATenBitKeyAndLivesInTheBattleCapture](../behaviors/ScenarioWordLinksRecordsByATenBitKeyAndLivesInTheBattleCapture.md)

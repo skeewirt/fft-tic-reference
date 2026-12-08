@@ -2,7 +2,7 @@
 
 Ordered sequences across functions and state: what happens in which order (a frame, a render pass, a load), and why the order matters.
 
-54 records. Format of a record: [kinds/flow.json](../../kinds/flow.json). Data: [data/flows.jsonl](../../data/flows.jsonl).
+55 records. Format of a record: [kinds/flow.json](../../kinds/flow.json). Data: [data/flows.jsonl](../../data/flows.jsonl).
 
 | Name | Area | Summary |
 |---|---|---|
@@ -10,6 +10,7 @@ Ordered sequences across functions and state: what happens in which order (a fra
 | [ApplicationLifecycle](ApplicationLifecycle.md) | [Application and startup](../areas/app-startup.md) | The order from process entry to the first scene. |
 | [AutoSaveRead](AutoSaveRead.md) | [Save data](../areas/save-data.md) | How a resume entry reaches the game: the reader queues one request per entry name, a single read kick mounts the container, and the delivery function hands each entry to its object, where the header is validated and... |
 | [AutoSaveWrite](AutoSaveWrite.md) | [Save data](../areas/save-data.md) | Where a resume entry comes from and when it is written: the per-frame flush turns dirty group buffers into named entries, stamps each with a CRC, and one write kick sends the whole container. |
+| [BattleEventStartFlow](BattleEventStartFlow.md) | [Event system](../areas/event-system.md) | How the battle runs an event script in the middle of a fight. |
 | [BattleMessageBanner](BattleMessageBanner.md) | [Battle](../areas/battle.md) | How a message descriptor becomes text in the battle's centre banner: a battle handler calls the banner function, which resolves the descriptor to a message id and a template, fills the format arguments, sets the text... |
 | [BattleResumeRestoresTheLooks](BattleResumeRestoresTheLooks.md) | [Graphics](../areas/graphics.md) | How a battle resumed from a payload gets its looks back: the setup clears the pool's sprite bytes, the payload fills the snapshot region, and Battle_RestoreSceneVars copies the units, the load queue and the 15 pool... |
 | [BattleTimelineCameraFlow](BattleTimelineCameraFlow.md) | [Battle](../areas/battle.md) | The four-step camera sequence of the battle timeline's focus screen. |

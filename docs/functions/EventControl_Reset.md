@@ -21,6 +21,10 @@ Clears the event pause overlay state on frames where no event script tick ran.
 
 - Writes: [EventControl.state](../structs/EventControl.md#state), [EventControl.prev_state](../structs/EventControl.md#prev_state), [EventControl.pause_block_a](../structs/EventControl.md#pause_block_a), [EventControl.pause_block_b](../structs/EventControl.md#pause_block_b)
 
+## Referenced by
+
+- Called by: [Battle_EnterEventState](Battle_EnterEventState.md)
+
 ## Notes
 
 So EventControl +8 is 0 whenever no event script is ticking.

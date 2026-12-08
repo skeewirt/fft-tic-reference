@@ -2,14 +2,15 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 298, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flows: 5, Observed behaviours: 30, Tables: 29.
+Functions: 301, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flows: 6, Observed behaviours: 30, Tables: 29.
 
-## Functions (298)
+## Functions (301)
 
 | Name | Address | Purpose |
 |---|---|---|
 | [AudioQueue_WaitIdle](../functions/AudioQueue_WaitIdle.md) | `0x140340088` | Blocks the calling event thread until the audio command queue has nothing running and nothing queued. |
 | [BannerWords_FillQuads](../functions/BannerWords_FillQuads.md) | `0x1402DF154` | Fills the gradient quads of one banner (a row of word cells) from the legacy banner tables. |
+| [BattleEvent_StartFromVar39](../functions/BattleEvent_StartFromVar39.md) | `0x140236378` | Starts the event script whose number is in scene variable 39 as task 1 of the second task table, from inside a running battle. |
 | [BattleEventCond_Eval](../functions/BattleEventCond_Eval.md) | `0x140239294` | Evaluates one word of the battle trigger-condition list: the opcode and the next four words (sign-extended). |
 | [BattleEventCond_FindUnit](../functions/BattleEventCond_FindUnit.md) | `0x140239144` | Finds the battle unit record a battle condition names: by event unit number first, by character number second. |
 | [DspDesc_CallBackend0](../functions/DspDesc_CallBackend0.md) | `0x140608A1C` | Slot 0 of the 20-slot descriptor table at 0x14065CB00: packs a parameter block from a state object and calls the first function of the backend table that `sub_140609E2C` returns. |
@@ -117,6 +118,7 @@ Functions: 298, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flow
 | [EventThread_PumpAudioWhileBusy](../functions/EventThread_PumpAudioWhileBusy.md) | `0x140343564` | Loops, one frame at a time, until the high dword of `qword_141856AB0` (0x141856AB4) is zero; each pass services the audio command queue and hands the baton back to the scheduler. |
 | [EventThread_ReturnToEntry](../functions/EventThread_ReturnToEntry.md) | `0x1402F3710` | Restarts the calling event task thread from its saved entry context. |
 | [EventThread_Yield](../functions/EventThread_Yield.md) | `0x1402F377C` | Hands control from the calling event task back to the scheduler and sleeps until that task is resumed. |
+| [EventUnit_WaitIdle](../functions/EventUnit_WaitIdle.md) | `0x14023577C` | Event opcode 0x29's wait: waits until the unit named by a script reference has finished its current motion or move. |
 | [EventUnitBlock_RunTask](../functions/EventUnitBlock_RunTask.md) | `0x140235D38` | The task started by event opcode 0x49: runs the instructions after 0x49 up to 0x4A once, handling the unit opcodes 0x45 and 0x82 and skipping the rest, then ends. |
 | [EventUnitMove_Task](../functions/EventUnitMove_Task.md) | `0x1402400C0` | The task started by event opcode 0x3B: moves a unit's three-value vector from its current value to three operand targets over the operand step count, then ends. |
 | [EventUnitObject_ApplyId](../functions/EventUnitObject_ApplyId.md) | `0x140136798` | Looks up a 4-byte id in table 87 and applies the matching text to the UI sub-object of the object at [[qword_143CD9DA8+16]+104], closing its panel first. |
@@ -177,6 +179,7 @@ Functions: 298, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flow
 | [SceneTask_FindTag](../functions/SceneTask_FindTag.md) | `0x140242588` | Finds a running task in the second table by its tag. |
 | [SceneTask_Start](../functions/SceneTask_Start.md) | `0x1402F7DE4` | Starts a task in the second task table: resets the slot's block, marks it runnable and records its entry function so its thread begins there. |
 | [SceneTask_Terminate](../functions/SceneTask_Terminate.md) | `0x1402F7EC8` | Ends the current task in the second task table; the error trap and the normal exit for scene and event-script tasks. |
+| [SceneTask_WaitEnded](../functions/SceneTask_WaitEnded.md) | `0x1402F7F4C` | Waits until a task of the second task table has ended. |
 | [SceneTask_WaitFrame](../functions/SceneTask_WaitFrame.md) | `0x1402F7CAC` | The wait-one-frame primitive for the second task table; over 100 routines call it to wait. |
 | [SceneTasks_Init](../functions/SceneTasks_Init.md) | `0x140235F1C` | Initialises the second task group: clears its task table and points its table, variable store and event buffer at their storage. |
 | [SceneTransition_CheckTables](../functions/SceneTransition_CheckTables.md) | `0x1402391C4` | Runs a transition check over the scene group tables and, in one case, writes scene variable 39; the value it returns is not used by its caller in EventScript_Run. |
@@ -377,10 +380,11 @@ Functions: 298, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flow
 | [EvtchrBlock](../formats/EvtchrBlock.md) |  | One event character sprite: a pose library of one character (or a prop set) for story scenes, with its own sequences, frame records, 16 palettes and a 4-bit picture. |
 | [SoundBankSab](../formats/SoundBankSab.md) |  | sound/common/sound.sab (0006.pac, 78 MB, stored uncompressed): a SEAD sound bank ('sabf' version 2) whose 690 sounds are the ids SoundCue_Play accepts (0..0x2B1); the audio is CRI HCA, not encrypted. |
 
-## Flows (5)
+## Flows (6)
 
 | Name | Summary |
 |---|---|
+| [BattleEventStartFlow](../flows/BattleEventStartFlow.md) | How the battle runs an event script in the middle of a fight. |
 | [BattleTriggerConditionsFromRowsToScan](../flows/BattleTriggerConditionsFromRowsToScan.md) | How the EnhancedBattleEvent rows of a scenario become the battle trigger-condition words and when they are scanned. |
 | [MovieSubtitleStepPerFrame](../flows/MovieSubtitleStepPerFrame.md) | How the subtitles of a movie are started from the UISubtitles rows while the movie plays. |
 | [ScenarioTextLoadForEvent](../flows/ScenarioTextLoadForEvent.md) | How the dialogue file of an event is found and loaded before the event's script runs. |
