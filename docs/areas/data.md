@@ -2,7 +2,7 @@
 
 NXD table accessors, the table registry and other game-data lookups.
 
-Functions: 59, Structures: 112, Globals: 2, Registries: 4, File formats: 5, Flows: 3, Observed behaviours: 17, Tables: 116.
+Functions: 59, Structures: 112, Globals: 2, Registries: 4, File formats: 6, Flows: 3, Observed behaviours: 17, Tables: 116.
 
 ## Functions (59)
 
@@ -201,7 +201,7 @@ Functions: 59, Structures: 112, Globals: 2, Registries: 4, File formats: 5, Flow
 | [TextLanguageCodes](../registries/TextLanguageCodes.md) | The text language codes the game keeps at `g_LanguageInfo`+8, with the language pack and the name suffix each one selects. |
 | [TextTagName](../registries/TextTagName.md) | The first 40 records of the UI text engine's tag-name table (16 bytes each: a name pointer and a flag dword). |
 
-## File formats (5)
+## File formats (6)
 
 | Name | Extension | Summary |
 |---|---|---|
@@ -209,6 +209,7 @@ Functions: 59, Structures: 112, Globals: 2, Registries: 4, File formats: 5, Flow
 | [NxdMultiKeyIndex](../formats/NxdMultiKeyIndex.md) | `.nxd` | The index of a double or triple keyed nxd file (header byte 8 = 2 or 3): sets by key1, per set an array (double) or children by key2 with their leaves (triple), and one flat entry table of every row sorted by the key... |
 | [NxdSingleKeyHeader](../formats/NxdSingleKeyHeader.md) | `.nxd` | The header bytes of an nxd file that the game's loader (NxdTable_BindRows) reads for a single-key table, and the contiguous-keys flag that decides whether a key is read by position or searched. |
 | [NxdSingleKeyRows](../formats/NxdSingleKeyRows.md) | `.nxd` | The row area of a single-key nxd file (header byte 8 = 1, byte 9 = 1 or 2): the entry table, the rows and the string pool, and how a row refers to its strings and arrays. |
+| [PanzerTextFile](../formats/PanzerTextFile.md) | `.pzd` | `nxd/text/<group>/<name>.<lang>.pzd` (packs `0004.<lang>.pac`; groups scenario, battlelines, battlevoice, unitlines, unitvoice, facilitylines, facilityvoice, movie): the Enhanced game's spoken and story lines, one... |
 | [TextId](../formats/TextId.md) |  | A 16-bit text id in two fields: the top 5 bits select one of 32 string pools, the low 11 bits index the strings inside that pool. |
 
 ## Flows (3)

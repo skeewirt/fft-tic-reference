@@ -25,6 +25,7 @@ Opens the text file of a ScionLabels label and returns the line, waiting until t
 
 - Appears in flows: [SpokenAbilityLine](../flows/SpokenAbilityLine.md)
 - Called by: [BarProfitMessage_Queue](BarProfitMessage_Queue.md), [UnitHelpMessage_PickLine](UnitHelpMessage_PickLine.md), [UnitMessage_Queue](UnitMessage_Queue.md)
+- Reads file formats: [PanzerTextFile](../formats/PanzerTextFile.md)
 
 ## Open questions
 
