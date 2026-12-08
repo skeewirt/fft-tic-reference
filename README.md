@@ -2,7 +2,7 @@
 
 Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS: The Ivalice Chronicles** (`FFT_enhanced.exe`): functions, runtime structures, globals, registries, shaders, render targets, file formats, flows and observed behaviours, every fact tagged by how it was established.
 
-5449 records in 12 kinds; 3019 functions.
+5461 records in 12 kinds; 3019 functions.
 
 ## By kind
 
@@ -18,7 +18,7 @@ Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS:
 | [Render targets](docs/render-targets/README.md) | 8 | GPU surfaces the renderer keeps by index: size, format and what each one holds at which point of the frame. |
 | [File formats](docs/formats/README.md) | 26 | Layouts of the game's file formats (described, never copied): headers, records, string pools. |
 | [Flows](docs/flows/README.md) | 54 | Ordered sequences across functions and state: what happens in which order (a frame, a render pass, a load), and why the order matters. |
-| [Observed behaviours](docs/behaviors/README.md) | 388 | Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence. |
+| [Observed behaviours](docs/behaviors/README.md) | 400 | Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence. |
 | [Tables](docs/tables/README.md) | 676 | Where the game keeps its data tables, NXD files and the fixed tables inside the executable: what each holds, how it is keyed, how big its rows are, and which code reads it. Describes the tables; it does not reproduce their contents. |
 
 ## By area
@@ -27,10 +27,10 @@ Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS:
 |---|---|
 | [Ability data](docs/areas/ability-data.md) | Functions: 6, Structures: 12, Registries: 2, Flows: 1, Observed behaviours: 7, Tables: 14 |
 | [Application and startup](docs/areas/app-startup.md) | Functions: 71, Structures: 5, Globals: 2, Registries: 1, Flows: 9, Observed behaviours: 7, Tables: 3 |
-| [Battle](docs/areas/battle.md) | Functions: 619, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 107, Tables: 93 |
+| [Battle](docs/areas/battle.md) | Functions: 619, Structures: 79, Globals: 62, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 118, Tables: 93 |
 | [Data access](docs/areas/data.md) | Functions: 59, Structures: 112, Globals: 2, Registries: 4, File formats: 5, Flows: 3, Observed behaviours: 17, Tables: 116 |
 | [Display](docs/areas/display.md) | Functions: 3, Structures: 5, Tables: 5 |
-| [Errands](docs/areas/errands.md) | Functions: 34, Structures: 11, Globals: 2, Flows: 1, Observed behaviours: 4, Tables: 11 |
+| [Errands](docs/areas/errands.md) | Functions: 34, Structures: 11, Globals: 2, Flows: 1, Observed behaviours: 5, Tables: 11 |
 | [Event commands](docs/areas/event-commands.md) | Functions: 59 |
 | [Event system](docs/areas/event-system.md) | Functions: 298, Structures: 35, Globals: 7, Registries: 6, File formats: 2, Flows: 5, Observed behaviours: 30, Tables: 29 |
 | [Battle formulas](docs/areas/formulas.md) | Functions: 161, Globals: 2, Observed behaviours: 5 |

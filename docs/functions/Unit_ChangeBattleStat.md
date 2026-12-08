@@ -25,7 +25,7 @@ Applies one stat change of an action result to a unit stat byte, clamped, and ke
 
 ## Referenced by
 
-- Observed behaviours: [BattleStatChangeAndCtGainSteps](../behaviors/BattleStatChangeAndCtGainSteps.md)
+- Observed behaviours: [BattleStatChangeAndCtGainSteps](../behaviors/BattleStatChangeAndCtGainSteps.md), [ChickenBelowBraveTen](../behaviors/ChickenBelowBraveTen.md)
 
 ## Notes
 

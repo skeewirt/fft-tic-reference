@@ -35,6 +35,10 @@ Damage = A x B with element boost, caster and target magic modifiers, zodiac, we
 
 - Calls: [Battle_Rand15](Battle_Rand15.md), [AbilityAction_GetRecord](AbilityAction_GetRecord.md), [Mem_CopyChecked](Mem_CopyChecked.md), [Formula_ElemBoostWeapon](Formula_ElemBoostWeapon.md), [Formula_CasterMagMods](Formula_CasterMagMods.md), [Formula_TargetPassiveMag](Formula_TargetPassiveMag.md), [Formula_TargetStatusMag](Formula_TargetStatusMag.md), [Formula_Zodiac](Formula_Zodiac.md), [Formula_DamageAB](Formula_DamageAB.md), [Formula_SceneVarElemMod](Formula_SceneVarElemMod.md), [Formula_EarthFloatAndAffinity](Formula_EarthFloatAndAffinity.md), [Formula_FaithScale](Formula_FaithScale.md), [Formula_FinalizeAbsorb](Formula_FinalizeAbsorb.md)
 
+## Referenced by
+
+- Observed behaviours: [MagicGunPicksOneOfThreeSpells](../behaviors/MagicGunPicksOneOfThreeSpells.md)
+
 ## Notes
 
 Read whole in IDA 2026-11-18 (current build).

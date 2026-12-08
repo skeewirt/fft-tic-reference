@@ -25,7 +25,7 @@ Clears mark byte 0 (both layers) of every tile within Manhattan distance 2 of (x
 ## Referenced by
 
 - Called by: [BattleRange_MarkWeaponReach](BattleRange_MarkWeaponReach.md)
-- Observed behaviours: [AttackWeaponReach](../behaviors/AttackWeaponReach.md)
+- Observed behaviours: [AttackWeaponReach](../behaviors/AttackWeaponReach.md), [DirectFireSkipsTheNearTiles](../behaviors/DirectFireSkipsTheNearTiles.md)
 
 ## Open questions
 

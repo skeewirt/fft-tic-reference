@@ -19,6 +19,10 @@ The damage a knocked-back unit takes from the fall: (fall / 2 - Jump) x max HP /
 - V: only when the knockback kind (0x1407B0790, now without bit 0x80) is 1, i.e. Formula_KnockbackCalc stored 0x81: the fall in half-steps (0x1407B0791, written by Knockback_PickLandingLayer) halved, minus the unit's Jump (+0x43); when that is above 0 the damage = it x max HP (+0x32) / 10 (signed division), capped at 999 (mov eax, 3E7h at 0x1403095C6).
 - V: block word +6 = the damage (0 otherwise); a non-zero damage sets block byte +39 to 0x81.
 
+## Referenced by
+
+- Observed behaviours: [FallDamagePerStepOverJump](../behaviors/FallDamagePerStepOverJump.md)
+
 ## Notes
 
 Read whole in IDA (2026-11-30). So a knockback of kind 0x82 (Formula_KnockbackCalc: sub_140283AB8 negative and the target's +0x63 bits 0x06 clear) deals no fall damage, and a fall within twice the unit's Jump deals none either. Crosscheck: the Stone test (bit 0x80) is a sign test of the byte and the bit is cleared with and 7Fh, so no 0x80 immediate exists.

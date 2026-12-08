@@ -2,7 +2,7 @@
 
 The timed dispatch system: records, scoring, rewards, start and finish.
 
-Functions: 34, Structures: 11, Globals: 2, Flows: 1, Observed behaviours: 4, Tables: 11.
+Functions: 34, Structures: 11, Globals: 2, Flows: 1, Observed behaviours: 5, Tables: 11.
 
 ## Functions (34)
 
@@ -72,10 +72,11 @@ Functions: 34, Structures: 11, Globals: 2, Flows: 1, Observed behaviours: 4, Tab
 |---|---|
 | [ErrandDayPickerFromBoardEntry](../flows/ErrandDayPickerFromBoardEntry.md) | How the chosen number of days of a dispatch is set from the board entry and confirmed. |
 
-## Observed behaviours (4)
+## Observed behaviours (5)
 
 | Name | Scope | Summary |
 |---|---|---|
+| [EightErrandsAtOnce](../behaviors/EightErrandsAtOnce.md) | engine (the tavern's errand board) | The tavern refuses a new errand while eight are running. |
 | [ErrandBlobReaders](../behaviors/ErrandBlobReaders.md) | engine (errand data block, 2768 bytes) | Who reads which part of the errand data block, which parts nothing reads, and the overflow reads that happen with stock data. |
 | [ErrandReportTextByGrade](../behaviors/ErrandReportTextByGrade.md) | engine (errand report) | The errand report window shows one of four Profit texts, chosen by the grade of the result and by whether a second unit was sent. |
 | [ErrandStateIsSpreadOverFiveStores](../behaviors/ErrandStateIsSpreadOverFiveStores.md) | engine | An errand is an index 0..95 into five stores: its 23-byte record, a 4-bit state nibble in the event variables (864 + id), a delay byte, 9 bits of finish date and two new flags, plus the eight active slots that name... |

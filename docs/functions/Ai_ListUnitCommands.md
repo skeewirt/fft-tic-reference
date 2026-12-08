@@ -30,7 +30,7 @@ Fills a unit's AI command table row with the usable abilities of one of its comm
 ## Referenced by
 
 - Called by: [sub_140316B04](sub_140316B04.md)
-- Observed behaviours: [AiCommandTableHolds34EntriesAUnit](../behaviors/AiCommandTableHolds34EntriesAUnit.md), [AiStaleFaithGate](../behaviors/AiStaleFaithGate.md), [BattleAbilityListsReadOnlySlots0To15](../behaviors/BattleAbilityListsReadOnlySlots0To15.md), [BattleCommandMenuCarriesSetsAsBytes](../behaviors/BattleCommandMenuCarriesSetsAsBytes.md)
+- Observed behaviours: [AiCommandTableHolds34EntriesAUnit](../behaviors/AiCommandTableHolds34EntriesAUnit.md), [AiStaleFaithGate](../behaviors/AiStaleFaithGate.md), [BattleAbilityListsReadOnlySlots0To15](../behaviors/BattleAbilityListsReadOnlySlots0To15.md), [BattleCommandMenuCarriesSetsAsBytes](../behaviors/BattleCommandMenuCarriesSetsAsBytes.md), [HalfOfMpHalvesInSixPlaces](../behaviors/HalfOfMpHalvesInSixPlaces.md)
 
 ## Notes
 

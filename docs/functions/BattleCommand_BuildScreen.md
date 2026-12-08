@@ -33,7 +33,7 @@ The name is too narrow (kept because other records refer to it): this is the gen
 ## Referenced by
 
 - Called by: [BattleCommand_BuildMenu](BattleCommand_BuildMenu.md), [LegacyMenu_LoadRowList](LegacyMenu_LoadRowList.md)
-- Observed behaviours: [BattlePanelsNameTheJobByte](../behaviors/BattlePanelsNameTheJobByte.md), [LocationsListTabIndex](../behaviors/LocationsListTabIndex.md)
+- Observed behaviours: [BattlePanelsNameTheJobByte](../behaviors/BattlePanelsNameTheJobByte.md), [HalfOfMpHalvesInSixPlaces](../behaviors/HalfOfMpHalvesInSixPlaces.md), [LocationsListTabIndex](../behaviors/LocationsListTabIndex.md)
 
 ## Notes
 
