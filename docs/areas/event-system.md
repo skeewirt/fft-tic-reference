@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 308, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flows: 7, Observed behaviours: 33, Tables: 29.
+Functions: 315, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flows: 7, Observed behaviours: 33, Tables: 29.
 
-## Functions (308)
+## Functions (315)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -61,6 +61,7 @@ Functions: 308, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [EventMenu_NodeListTask](../functions/EventMenu_NodeListTask.md) | `0x1402E38E4` | The generic list task of the event-side menu nodes: draws the node's window and title text, then loops on input until the node closes. |
 | [EventMenu_WaitThenListTask](../functions/EventMenu_WaitThenListTask.md) | `0x1402E9A1C` | Task of nodes 10 and 56 of the event menu node tables: waits until the battle is idle, then runs the generic node list task. |
 | [EventMessage_Scripted](../functions/EventMessage_Scripted.md) | `0x1402DB09C` | The dialogue-window task used by the first task table: it shows a scripted event message, pages through the text and waits for the player. |
+| [EventMessage_ShowBalloon](../functions/EventMessage_ShowBalloon.md) | `0x14022284C` | Runs one dialogue balloon of the event window in the Enhanced build, from its opening to the press that closes it; for a choice line it runs the choice and writes the picked option to event variable 24. |
 | [EventMessage_Task](../functions/EventMessage_Task.md) | `0x1402238C4` | The dialogue-window task: it shows an event message in a speech window, pages through the text and waits for the player. |
 | [EventMode_Dispatch](../functions/EventMode_Dispatch.md) | `0x1402CB9E8` | Starts the helper task an event opcode 0x78 asks for, by its mode (operand 1) and argument (operand 2). |
 | [EventMode_DispatchTask](../functions/EventMode_DispatchTask.md) | `0x14023354C` | The task started by event opcode 0x78: clears a global and hands the task's mode and argument to the mode dispatcher, which starts one of several helper tasks. |
@@ -118,6 +119,7 @@ Functions: 308, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [EventText_FindMessage](../functions/EventText_FindMessage.md) | `0x1402DDBC8` | Finds an event message in memory from its packed 16-bit reference and returns a pointer to the start of its text. |
 | [EventText_GetLine](../functions/EventText_GetLine.md) | `0x1401DB0FC` | Returns the text of a dialogue line from the event's current text resource (the loaded scenario text file), or null. |
 | [EventText_NextChar](../functions/EventText_NextChar.md) | `0x140221404` | Advances through an event message byte stream by one position, following the stream's back-reference codes. |
+| [EventText_ParseChoice](../functions/EventText_ParseChoice.md) | `0x1402F0CF4` | Copies a dialogue line into a text record and finds its choice: whether it has one and on which lines it starts and ends. |
 | [EventText_ParseCommands](../functions/EventText_ParseCommands.md) | `0x1401E226C` | Scans an event window's text for command tags (<name>, <name=value>, <name(...)>), records the ones with a meaning for the window and cuts them out of the text. |
 | [EventThread_PumpAudioWhileBusy](../functions/EventThread_PumpAudioWhileBusy.md) | `0x140343564` | Loops, one frame at a time, until the high dword of `qword_141856AB0` (0x141856AB4) is zero; each pass services the audio command queue and hands the baton back to the scheduler. |
 | [EventThread_ReturnToEntry](../functions/EventThread_ReturnToEntry.md) | `0x1402F3710` | Restarts the calling event task thread from its saved entry context. |
@@ -140,6 +142,12 @@ Functions: 308, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [EventViewer_ListInput](../functions/EventViewer_ListInput.md) | `0x1402D22A8` | Input handler of the story event list (page kind 29): confirms an entry, cancels, or scrolls. |
 | [EventViewer_OpenEntry](../functions/EventViewer_OpenEntry.md) | `0x1402D2468` | Opens the page of one story event list entry: stores the entry index and sets the entry's text. |
 | [EventVoice_PlayTask](../functions/EventVoice_PlayTask.md) | `0x140221488` | The task started by event opcode 0xC2 when the enhanced flag is set: starts a table entry for its id, keeps it in the list while it is present, and stops it when the object or the skip test says so. |
+| [EventWindow_BindNodes](../functions/EventWindow_BindNodes.md) | `0x1401398F0` | Fills a node record of the event window from its layout by node name: text components, their text nodes, the option nodes, faces and name boards. |
+| [EventWindow_ChoiceInput](../functions/EventWindow_ChoiceInput.md) | `0x140136DB8` | One frame of a waiting choice in the event window: moves the cursor with up / down, takes a hover or a press on an option node, and on confirm reports the answer. |
+| [EventWindow_FocusChoiceOption](../functions/EventWindow_FocusChoiceOption.md) | `0x1401365AC` | Gives the input focus to one option node of the event window: the node the pad cursor and the finger point at. |
+| [EventWindow_OnOptionEvent](../functions/EventWindow_OnOptionEvent.md) | `0x140135D18` | The event agent's handler for its window's option nodes: a focus (hover or pad) or a press on option `option`. |
+| [EventWindow_ShowChoiceCursor](../functions/EventWindow_ShowChoiceCursor.md) | `0x140136654` | Shows the finger cursor of the UI over the event window's focused option. |
+| [EventWindow_SideRecord](../functions/EventWindow_SideRecord.md) | `0x14013AAC8` | Returns one of the six 152-byte node records of the event window: one per balloon side and window size. |
 | [EventWork_RunCommand](../functions/EventWork_RunCommand.md) | `0x14024F5A0` | A command switch over per-slot work records of the event system: save, restore, select, read and commit commands, chosen by a command number. |
 | [GameData_ReadSectors](../functions/GameData_ReadSectors.md) | `0x1402F40C4` | The game's general data read entry point, expressed in the original disc layout: it reads a run of 2048-byte sectors of one kind of game file, and sends event scripts (kind 17) to EventScript_LoadFile. |
 | [GameData_StartTrackedRead](../functions/GameData_StartTrackedRead.md) | `0x1403434D0` | Waits for any earlier tracked read, records the new request in a status block and starts the sector read. |
@@ -245,8 +253,6 @@ Functions: 308, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [SettlementCond_VarNotEqual](../functions/SettlementCond_VarNotEqual.md) | `0x140344068` | Settlement condition opcode 1: the entry fails unless an event variable has a value. |
 | [SettlementEvent_EvaluateConditions](../functions/SettlementEvent_EvaluateConditions.md) | `0x140343AF8` | Evaluates the condition lists of one row of the settlement event data table (table 199) and reports whether the settlement's event may start. |
 | [SoundCue_Play](../functions/SoundCue_Play.md) | `0x1402BAA30` | Plays a sound cue on the first free sound channel of 13..19: remaps the cue with IdRemap_Lookup, drops it when the result is above 0x2B1, and returns the channel used or -1. |
-| [sub_1401365AC](../functions/sub_1401365AC.md) | `0x1401365AC` | Gives the input focus to one of the two option nodes of a choice window: the node the message window task calls "the cursor line" while a story choice waits. |
-| [sub_140136654](../functions/sub_140136654.md) | `0x140136654` | Shows the finger cursor over the focused option of a choice window once the window's nodes are all built. |
 | [sub_1401D9174](../functions/sub_1401D9174.md) | `0x1401D9174` | Starts a background music transition: looks the transition up in the BGMTransition table and binds the music id of the sound entry it names to slot 1. |
 | [sub_1401DEC14](../functions/sub_1401DEC14.md) | `0x1401DEC14` | Walks the inline text of an event instruction: it steps byte by byte, handles the three control codes it knows, measures each text run and advances to the next instruction. |
 | [sub_1401DF120](../functions/sub_1401DF120.md) | `0x1401DF120` | Answers whether a text needs two or more lines at a given width: it decodes the text, measures it and divides the measurement by the width. |
@@ -289,6 +295,7 @@ Functions: 308, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [TavernRumour_IsAvailable](../functions/TavernRumour_IsAvailable.md) | `0x14036F53C` | Answers whether rumour `id` may be listed in the tavern of `town`. |
 | [TavernRumours_BuildList](../functions/TavernRumours_BuildList.md) | `0x14036EE50` | Builds the tavern's Rumors list: walks rumour ids 0..63, keeps the ones the current town may show, and pushes each into the list widget with its new marker. |
 | [Town_IsMarked](../functions/Town_IsMarked.md) | `0x1401DF4F0` | Tells whether a town carries the 'marked' state that settlement opcode 42 tests. |
+| [UIAddonFFTOEvent_vfunc_2](../functions/UIAddonFFTOEvent_vfunc_2.md) | `0x140137B80` | The event window's UI event handler: hides and shows its balloons, and passes its option nodes' focus and press events to the event agent. |
 | [UnitVoice_Request](../functions/UnitVoice_Request.md) | `0x1401D861C` | Asks for a unit voice line (a menu or deployment cue) of a voice pattern: rolls its chance, picks the cue and starts or queues it on the pattern's voice object. |
 | [UnitVoiceEntry_Create](../functions/UnitVoiceEntry_Create.md) | `0x1401D9AE0` | Builds a unit voice entry for a pattern and links it into the unit voice list. |
 | [UnitVoiceEntry_Destroy](../functions/UnitVoiceEntry_Destroy.md) | `0x1401D8170` | Destructor of a unit voice entry: stops and releases its playing handles and releases the voice bank resource. |
@@ -428,7 +435,7 @@ Functions: 308, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [ScreenMusicComesFromBGMTransitionRows](../behaviors/ScreenMusicComesFromBGMTransitionRows.md) | engine (music) | Screens such as the title's play-mode page, the save and load list and the tavern start their music through sub_1401D9174 with a BGMTransition row number: the row names a SoundEnhanced row, whose Unknown10 is the... |
 | [SoundCuesAreRemappedBeforeTheyPlay](../behaviors/SoundCuesAreRemappedBeforeTheyPlay.md) | engine | Every sound cue goes through SoundCue_Play, which first remaps it with IdRemap_Lookup (table g_IdRemapPairs, 406 rows of 7 from/to pairs) and drops any result above 0x2B1. |
 | [StockTown22Entry11WritesVariable0](../behaviors/StockTown22Entry11WritesVariable0.md) | engine (EnhancedWorldEvent, stock data) | The stock entry 11 of town 22 (opcode 31 with values [0]) makes the callers that act on mask 64 write event variable 0 = 0 whenever it is reached. |
-| [StoryChoiceBalloon](../behaviors/StoryChoiceBalloon.md) | story scenes: a dialogue balloon with several selectable lines | A choice balloon is an ordinary message whose text contains the control code 0xFB (options start on this line) and 0xFC (run the choice). |
+| [StoryChoiceBalloon](../behaviors/StoryChoiceBalloon.md) | story scenes: a dialogue balloon with several selectable lines | A choice balloon is an ordinary dialogue line whose text holds the tags <cursor> and <cursorend>: the lines from the one of <cursor> to the one of <cursorend> are the options (EventText_ParseChoice). |
 | [StoryEventListBuildsASharedBoardArrayFromBitVariablesAndHoldsTextReferences](../behaviors/StoryEventListBuildsASharedBoardArrayFromBitVariablesAndHoldsTextReferences.md) | engine (tavern list pages, story event list) | A list of replayable story events has 78 entries: 64 plain ones that read event variables 444 to 507 and 14 special ones that read 427 to 440 (only 430, 433 and 440 can be listed); a listed entry is a 16-bit text... |
 | [StoryProgressEventVariable110DecidesWhichStoryBattleAWorldMapSiteLoads](../behaviors/StoryProgressEventVariable110DecidesWhichStoryBattleAWorldMapSiteLoads.md) | engine (story progress) | Event variable 110 holds the story's progress step. |
 | [TavernRumoursListGossipRowsByIdTownMaskAndUnlockVariable](../behaviors/TavernRumoursListGossipRowsByIdTownMaskAndUnlockVariable.md) | engine (tavern rumours) | The tavern's Rumors list holds the nxd Gossip rows whose ids pass an availability test: ids 0..63 are walked; an id is listed when its Gossip row exists, its condition is met, and either its Gossip flag is set or the... |

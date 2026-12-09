@@ -23,6 +23,10 @@ True when dialogue auto-advance should act this frame: the overlay is in its run
 - Calls: [GlobalWork_GetFastForwardMode](GlobalWork_GetFastForwardMode.md)
 - Reads: [EventControl.state](../structs/EventControl.md#state), [EventControl.auto_mode](../structs/EventControl.md#auto_mode), [EventControl.ff_hold_time](../structs/EventControl.md#ff_hold_time), [GlobalWork.ff_level](../structs/GlobalWork.md#ff_level)
 
+## Referenced by
+
+- Called by: [EventMessage_ShowBalloon](EventMessage_ShowBalloon.md)
+
 ## Notes
 
 EventMessage_Task leaves its wait-for-input loop when the mode is not 0 and the level is non-zero, or when this returns true, or on the confirm / cancel actions.

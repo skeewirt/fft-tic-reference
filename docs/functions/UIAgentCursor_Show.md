@@ -3,7 +3,7 @@
 - **Address:** `0x1401D2EF4`
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `void UIAgentCursor_Show(UIAgentCursor *agent)`
-- **Callers:** UI_FrameUpdate, UIAgentCursor_PopRequest and about 30 other code paths (sub_1400FB3B0, sub_140119688, sub_140134B54, sub_140136654, Boot_Update, ...)
+- **Callers:** UI_FrameUpdate, UIAgentCursor_PopRequest and about 30 other code paths (sub_1400FB3B0, sub_140119688, sub_140134B54, EventWindow_ShowChoiceCursor, Boot_Update, ...)
 - **Callees:** UIAddonFingerCursor_PlayLoop
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -29,7 +29,7 @@ Asks the finger cursor to appear and to restart its Loop animation. In the agent
 ## Referenced by
 
 - Appears in flows: [CursorGloveFrame](../flows/CursorGloveFrame.md)
-- Called by: [Battle_InitScene](Battle_InitScene.md), [Boot_Update](Boot_Update.md), [FreeCursor_StepFromSticks](FreeCursor_StepFromSticks.md), [UIAgentCursor_PopRequest](UIAgentCursor_PopRequest.md), [UI_FrameUpdate](UI_FrameUpdate.md), [sub_140136654](sub_140136654.md)
+- Called by: [Battle_InitScene](Battle_InitScene.md), [Boot_Update](Boot_Update.md), [EventWindow_ShowChoiceCursor](EventWindow_ShowChoiceCursor.md), [FreeCursor_StepFromSticks](FreeCursor_StepFromSticks.md), [UIAgentCursor_PopRequest](UIAgentCursor_PopRequest.md), [UI_FrameUpdate](UI_FrameUpdate.md)
 
 ## Notes
 

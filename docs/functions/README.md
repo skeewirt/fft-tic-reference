@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3030 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3037 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -774,6 +774,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EventMenu_NodeListTask](EventMenu_NodeListTask.md) | `0x1402E38E4` | [Event system](../areas/event-system.md) | The generic list task of the event-side menu nodes: draws the node's window and title text, then loops on input until the node closes. |
 | [EventMenu_WaitThenListTask](EventMenu_WaitThenListTask.md) | `0x1402E9A1C` | [Event system](../areas/event-system.md) | Task of nodes 10 and 56 of the event menu node tables: waits until the battle is idle, then runs the generic node list task. |
 | [EventMessage_Scripted](EventMessage_Scripted.md) | `0x1402DB09C` | [Event system](../areas/event-system.md) | The dialogue-window task used by the first task table: it shows a scripted event message, pages through the text and waits for the player. |
+| [EventMessage_ShowBalloon](EventMessage_ShowBalloon.md) | `0x14022284C` | [Event system](../areas/event-system.md) | Runs one dialogue balloon of the event window in the Enhanced build, from its opening to the press that closes it; for a choice line it runs the choice and writes the picked option to event variable 24. |
 | [EventMessage_Task](EventMessage_Task.md) | `0x1402238C4` | [Event system](../areas/event-system.md) | The dialogue-window task: it shows an event message in a speech window, pages through the text and waits for the player. |
 | [EventMode_Dispatch](EventMode_Dispatch.md) | `0x1402CB9E8` | [Event system](../areas/event-system.md) | Starts the helper task an event opcode 0x78 asks for, by its mode (operand 1) and argument (operand 2). |
 | [EventMode_DispatchTask](EventMode_DispatchTask.md) | `0x14023354C` | [Event system](../areas/event-system.md) | The task started by event opcode 0x78: clears a global and hands the task's mode and argument to the mode dispatcher, which starts one of several helper tasks. |
@@ -832,6 +833,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EventText_FindMessage](EventText_FindMessage.md) | `0x1402DDBC8` | [Event system](../areas/event-system.md) | Finds an event message in memory from its packed 16-bit reference and returns a pointer to the start of its text. |
 | [EventText_GetLine](EventText_GetLine.md) | `0x1401DB0FC` | [Event system](../areas/event-system.md) | Returns the text of a dialogue line from the event's current text resource (the loaded scenario text file), or null. |
 | [EventText_NextChar](EventText_NextChar.md) | `0x140221404` | [Event system](../areas/event-system.md) | Advances through an event message byte stream by one position, following the stream's back-reference codes. |
+| [EventText_ParseChoice](EventText_ParseChoice.md) | `0x1402F0CF4` | [Event system](../areas/event-system.md) | Copies a dialogue line into a text record and finds its choice: whether it has one and on which lines it starts and ends. |
 | [EventText_ParseCommands](EventText_ParseCommands.md) | `0x1401E226C` | [Event system](../areas/event-system.md) | Scans an event window's text for command tags (<name>, <name=value>, <name(...)>), records the ones with a meaning for the window and cuts them out of the text. |
 | [EventThread_PumpAudioWhileBusy](EventThread_PumpAudioWhileBusy.md) | `0x140343564` | [Event system](../areas/event-system.md) | Loops, one frame at a time, until the high dword of `qword_141856AB0` (0x141856AB4) is zero; each pass services the audio command queue and hands the baton back to the scheduler. |
 | [EventThread_ReturnToEntry](EventThread_ReturnToEntry.md) | `0x1402F3710` | [Event system](../areas/event-system.md) | Restarts the calling event task thread from its saved entry context. |
@@ -861,6 +863,12 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EventViewer_OpenEntry](EventViewer_OpenEntry.md) | `0x1402D2468` | [Event system](../areas/event-system.md) | Opens the page of one story event list entry: stores the entry index and sets the entry's text. |
 | [EventViewer_StartReplay](EventViewer_StartReplay.md) | `0x1402D28C8` | [UI framework](../areas/ui-framework.md) | Starts the replay of an event from the Chronicle. |
 | [EventVoice_PlayTask](EventVoice_PlayTask.md) | `0x140221488` | [Event system](../areas/event-system.md) | The task started by event opcode 0xC2 when the enhanced flag is set: starts a table entry for its id, keeps it in the list while it is present, and stops it when the object or the skip test says so. |
+| [EventWindow_BindNodes](EventWindow_BindNodes.md) | `0x1401398F0` | [Event system](../areas/event-system.md) | Fills a node record of the event window from its layout by node name: text components, their text nodes, the option nodes, faces and name boards. |
+| [EventWindow_ChoiceInput](EventWindow_ChoiceInput.md) | `0x140136DB8` | [Event system](../areas/event-system.md) | One frame of a waiting choice in the event window: moves the cursor with up / down, takes a hover or a press on an option node, and on confirm reports the answer. |
+| [EventWindow_FocusChoiceOption](EventWindow_FocusChoiceOption.md) | `0x1401365AC` | [Event system](../areas/event-system.md) | Gives the input focus to one option node of the event window: the node the pad cursor and the finger point at. |
+| [EventWindow_OnOptionEvent](EventWindow_OnOptionEvent.md) | `0x140135D18` | [Event system](../areas/event-system.md) | The event agent's handler for its window's option nodes: a focus (hover or pad) or a press on option `option`. |
+| [EventWindow_ShowChoiceCursor](EventWindow_ShowChoiceCursor.md) | `0x140136654` | [Event system](../areas/event-system.md) | Shows the finger cursor of the UI over the event window's focused option. |
+| [EventWindow_SideRecord](EventWindow_SideRecord.md) | `0x14013AAC8` | [Event system](../areas/event-system.md) | Returns one of the six 152-byte node records of the event window: one per balloon side and window size. |
 | [EventWork_RunCommand](EventWork_RunCommand.md) | `0x14024F5A0` | [Event system](../areas/event-system.md) | A command switch over per-slot work records of the event system: save, restore, select, read and commit commands, chosen by a command number. |
 | [FaceNumber_Remap](FaceNumber_Remap.md) | `0x1400F8338` | [Graphics](../areas/graphics.md) | Replaces a few face numbers by the face the UI shows for them; every other number passes unchanged. |
 | [FaceTexture_FormatName](FaceTexture_FormatName.md) | `0x1400FC22C` | [Graphics](../areas/graphics.md) | Formats the texture name of a face: the format string of UI texture path row 4 with the face number and the colour. |
@@ -2207,8 +2215,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_140133DB8](sub_140133DB8.md) | `0x140133DB8` | [Job tree](../areas/job-tree.md) | UnitJobTree addon vtable slot 7: posts command 126 to the addon owner. |
 | [sub_140134B54](sub_140134B54.md) | `0x140134B54` | [UI framework](../areas/ui-framework.md) | Focus-change handler (slot 27) of the UnitStatusHoroscopeAffinity addon: activates / deactivates the addon when focus enters or leaves id 1111 / 1517. |
 | [sub_140134DA8](sub_140134DA8.md) | `0x140134DA8` | [Items and shops](../areas/items.md) | Resolves one row of a small UI table from the key held on a screen object and a mode index, and returns the row's dword at `+0x0C`. |
-| [sub_1401365AC](sub_1401365AC.md) | `0x1401365AC` | [Event system](../areas/event-system.md) | Gives the input focus to one of the two option nodes of a choice window: the node the message window task calls "the cursor line" while a story choice waits. |
-| [sub_140136654](sub_140136654.md) | `0x140136654` | [Event system](../areas/event-system.md) | Shows the finger cursor over the focused option of a choice window once the window's nodes are all built. |
 | [sub_14013DD70](sub_14013DD70.md) | `0x14013DD70` | [UI framework](../areas/ui-framework.md) | Fades a guide slot in or out: finds the slot of row `row`, sets its node visible byte and plays Gauge_on / Gauge_off. |
 | [sub_14013F71C](sub_14013F71C.md) | `0x14013F71C` | [Battle](../areas/battle.md) | Runs the guest-join announcement panel of a unit and clears its guest-join flag. |
 | [sub_140142014](sub_140142014.md) | `0x140142014` | [UI framework](../areas/ui-framework.md) | Builds one row of an item list: its name text, the item's small picture path and the parts that draw them. |
@@ -2686,6 +2692,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [UIAddonFFTOConfig_RefreshRowTexts](UIAddonFFTOConfig_RefreshRowTexts.md) | `0x1401890E0` | [UI framework](../areas/ui-framework.md) | Vtable slot 13 of the General Options screen: sets every row's Title text again from its ConfigItem. |
 | [UIAddonFFTOConfig_Update](UIAddonFFTOConfig_Update.md) | `0x140189D54` | [UI framework](../areas/ui-framework.md) | Per-frame update of the General Options screen (vtable slot 14): queued dialogs, the display change states, the render device check and the sync of shown values with the game settings. |
 | [UIAddonFFTOEvent_Ctor](UIAddonFFTOEvent_Ctor.md) | `0x140135A00` | [UI framework](../areas/ui-framework.md) | Creates the four addons owned by the event UI agent, including the pause overlay. |
+| [UIAddonFFTOEvent_vfunc_2](UIAddonFFTOEvent_vfunc_2.md) | `0x140137B80` | [Event system](../areas/event-system.md) | The event window's UI event handler: hides and shows its balloons, and passes its option nodes' focus and press events to the event agent. |
 | [UIAddonFFTOTitle_Create](UIAddonFFTOTitle_Create.md) | `0x1401CB9B4` | [UI framework](../areas/ui-framework.md) | Allocates and builds the title menu add-on (the screen of uiaddon row 244) and attaches it to the title agent. |
 | [UIAddonFFTOTitle_Dtor](UIAddonFFTOTitle_Dtor.md) | `0x1401C3E64` | [UI framework](../areas/ui-framework.md) | Destructor of the title menu add-on: puts the base class's vtables back and frees the 240 bytes. |
 | [UIAddonFFTOTitle_OnEvent](UIAddonFFTOTitle_OnEvent.md) | `0x1401C4228` | [UI framework](../areas/ui-framework.md) | The title add-on's event handler (vtable slot 2) for the nodes tagged 121 (the six menu buttons). |

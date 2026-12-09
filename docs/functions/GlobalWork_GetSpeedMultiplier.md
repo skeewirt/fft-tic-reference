@@ -24,7 +24,7 @@ The number of game steps per displayed frame: 1 normally, 3 at fast-forward leve
 
 ## Referenced by
 
-- Called by: [GameTasks_RunFrameSteps](GameTasks_RunFrameSteps.md)
+- Called by: [EventMessage_ShowBalloon](EventMessage_ShowBalloon.md), [GameTasks_RunFrameSteps](GameTasks_RunFrameSteps.md)
 - Observed behaviours: [FastForwardState](../behaviors/FastForwardState.md)
 
 ## Open questions

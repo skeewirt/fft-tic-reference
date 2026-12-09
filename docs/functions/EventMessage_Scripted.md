@@ -25,7 +25,7 @@ The dialogue-window task used by the first task table: it shows a scripted event
 
 ## State touched
 
-- Calls: [EventText_FindMessage](EventText_FindMessage.md), [EventText_NextChar](EventText_NextChar.md), [EventTask_WaitFrame](EventTask_WaitFrame.md), [EventVar_Read](EventVar_Read.md), [EventVar_Write](EventVar_Write.md), [EventTask_Terminate](EventTask_Terminate.md), [sub_1401365AC](sub_1401365AC.md), [sub_140136654](sub_140136654.md)
+- Calls: [EventText_FindMessage](EventText_FindMessage.md), [EventText_NextChar](EventText_NextChar.md), [EventTask_WaitFrame](EventTask_WaitFrame.md), [EventVar_Read](EventVar_Read.md), [EventVar_Write](EventVar_Write.md), [EventTask_Terminate](EventTask_Terminate.md), [EventWindow_FocusChoiceOption](EventWindow_FocusChoiceOption.md), [EventWindow_ShowChoiceCursor](EventWindow_ShowChoiceCursor.md)
 - Reads: [g_CharaRenderMgr](../globals/g_CharaRenderMgr.md), [g_LanguageInfo](../globals/g_LanguageInfo.md), [g_PortraitCodeD](../globals/g_PortraitCodeD.md)
 
 ## Referenced by

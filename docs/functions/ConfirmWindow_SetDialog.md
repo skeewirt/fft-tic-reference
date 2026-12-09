@@ -18,7 +18,7 @@ Loads a UIDialog row into the confirm window gadget.
 
 ## Referenced by
 
-- Called by: [BattleDialog_SetDialog](BattleDialog_SetDialog.md), [BattleDialog_SetSecondDialog](BattleDialog_SetSecondDialog.md)
+- Called by: [BattleDialog_SetDialog](BattleDialog_SetDialog.md), [BattleDialog_SetSecondDialog](BattleDialog_SetSecondDialog.md), [EventWindow_ChoiceInput](EventWindow_ChoiceInput.md)
 - Observed behaviours: [ConfirmWindowRowColumns](../behaviors/ConfirmWindowRowColumns.md)
 
 ## Notes

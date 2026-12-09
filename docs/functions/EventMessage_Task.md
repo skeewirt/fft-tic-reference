@@ -29,7 +29,7 @@ The dialogue-window task: it shows an event message in a speech window, pages th
 
 ## State touched
 
-- Calls: [SceneTask_WaitFrame](SceneTask_WaitFrame.md), [EventText_NextChar](EventText_NextChar.md), [Input_TestAction](Input_TestAction.md), [SceneVar_Write](SceneVar_Write.md), [sub_1401365AC](sub_1401365AC.md), [sub_140136654](sub_140136654.md)
+- Calls: [SceneTask_WaitFrame](SceneTask_WaitFrame.md), [EventText_NextChar](EventText_NextChar.md), [Input_TestAction](Input_TestAction.md), [SceneVar_Write](SceneVar_Write.md), [EventWindow_FocusChoiceOption](EventWindow_FocusChoiceOption.md), [EventWindow_ShowChoiceCursor](EventWindow_ShowChoiceCursor.md)
 - Reads: [g_CharaRenderMgr](../globals/g_CharaRenderMgr.md), [g_LanguageInfo](../globals/g_LanguageInfo.md), [g_EventSkipEnabled](../globals/g_EventSkipEnabled.md)
 
 ## Referenced by

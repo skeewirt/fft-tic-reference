@@ -18,7 +18,7 @@ Shows or hides the confirm window.
 
 ## Referenced by
 
-- Called by: [ConfigMenu_OnDefaultsConfirm](ConfigMenu_OnDefaultsConfirm.md)
+- Called by: [ConfigMenu_OnDefaultsConfirm](ConfigMenu_OnDefaultsConfirm.md), [EventWindow_ChoiceInput](EventWindow_ChoiceInput.md)
 
 ## Open questions
 

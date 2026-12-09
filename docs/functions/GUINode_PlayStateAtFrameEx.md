@@ -23,7 +23,7 @@ GUINode_PlayStateAtFrame plus a flag byte that also sets the state's pause / hol
 
 ## Referenced by
 
-- Called by: [ContinuousConfirm_PlacePosition](ContinuousConfirm_PlacePosition.md), [WorldSituationBalloon_Layout](WorldSituationBalloon_Layout.md)
+- Called by: [ContinuousConfirm_PlacePosition](ContinuousConfirm_PlacePosition.md), [UIAddonFFTOEvent_vfunc_2](UIAddonFFTOEvent_vfunc_2.md), [WorldSituationBalloon_Layout](WorldSituationBalloon_Layout.md)
 
 ## Notes
 

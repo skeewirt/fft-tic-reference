@@ -1,0 +1,38 @@
+# EventMessage_ShowBalloon
+
+- **Address:** `0x14022284C`
+- **Area:** [Event system](../areas/event-system.md)
+- **Prototype:** `int64_t EventMessage_ShowBalloon(void *state, void *setup, uint32_t *slot, void **out)`
+- **Callers:** sub_14022347C (called from EventMessage_Task)
+- **Callees:** EventText_ParseChoice, EventWindow_ChoiceInput, SceneTask_WaitFrame, GlobalWork_GetSpeedMultiplier, GlobalWork_GetFastForwardMode, EventControl_IsAutoAdvancing
+
+Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
+
+## Purpose
+
+Runs one dialogue balloon of the event window in the Enhanced build, from its opening to the press that closes it; for a choice line it runs the choice and writes the picked option to event variable 24.
+
+## Behavior
+
+- V: its one caller is sub_14022347C, which EventMessage_Task calls; sub_14022347C passes the message slot of the running task (off_140783088 + 8 * (dword_140D40948 << 8)) and the event window agent `*(*(qword_143CD9DA8 + 16) + 104)` is the window it drives.
+- V: the line is parsed by EventText_ParseChoice into a 1592-byte text record (records from qword_143CD9E20 + 16); the record's byte +1584 says the line is a choice, its dwords +1576 / +1580 are the first and last option lines.
+- V: for a choice line it sets the window's choice fields: cursor (+132) and first option (+144) to the first option line, last option (+148) to the last, the two override indexes (+136 hover, +140 press) to -1, and +152 / +156 / +160 from the setup (side and window size).
+- V: each frame while the choice waits it calls EventWindow_ChoiceInput(window, the event button mask, ...); when that reports an answer it writes window +132 minus window +144 to dword 24 of the event variable store (off_1407830D8, so event variable 24 at 0x140D400C0) and returns.
+- V (seen live 2026-12-09, a world scene's choice balloon): a hardware watch on 0x140D400C0 caught the write at 0x14022344F, inside this function, on each confirm; the classic choice loop in EventMessage_Task (the 0xFC case at 0x140224A2B) had no hit while the choice was up.
+- ?: the rest of the balloon (text reveal speed, fast-forward and auto-advance, the page wait) was not read in full.
+
+## State touched
+
+- Calls: [EventText_ParseChoice](EventText_ParseChoice.md), [EventWindow_ChoiceInput](EventWindow_ChoiceInput.md), [SceneTask_WaitFrame](SceneTask_WaitFrame.md), [GlobalWork_GetSpeedMultiplier](GlobalWork_GetSpeedMultiplier.md), [GlobalWork_GetFastForwardMode](GlobalWork_GetFastForwardMode.md), [EventControl_IsAutoAdvancing](EventControl_IsAutoAdvancing.md)
+
+## Referenced by
+
+- Observed behaviours: [StoryChoiceBalloon](../behaviors/StoryChoiceBalloon.md)
+
+## Notes
+
+Was sub_14022284C. Read for the choice path only (2026-12-09).
+
+## Open questions
+
+? the non-choice parts of the balloon (page wait, reveal, the other branches of the setup).

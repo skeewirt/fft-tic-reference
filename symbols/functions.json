@@ -13056,6 +13056,23 @@
       },
       "doc": "docs/functions/EventMessage_Scripted.md"
     },
+    "EventMessage_ShowBalloon": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 31,
+            "calls": "sha256:c955694b74af32d30f7731fedd38971932341cca1493edad18519636c96b1f20",
+            "insn_count": 48,
+            "mnemonics": "sha256:7bc868a267c9d08b0dc7830f341936bc8597638d42dd23dd7d37c05ab04b06b1",
+            "size": 3117
+          },
+          "rva": "0x22284c",
+          "size": 3117
+        }
+      },
+      "doc": "docs/functions/EventMessage_ShowBalloon.md"
+    },
     "EventMessage_Task": {
       "area": "event-system",
       "builds": {
@@ -14042,6 +14059,23 @@
       },
       "doc": "docs/functions/EventText_NextChar.md"
     },
+    "EventText_ParseChoice": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:1674c14a6ce995c0ecac15276cef900464f7804d4aeb9e70dfc1deed8a6a44eb",
+            "insn_count": 48,
+            "mnemonics": "sha256:d4c1755f2c54ae5197de52fb1f0f52df30972621ffc11ee66f8d4923c97eb50b",
+            "size": 269
+          },
+          "rva": "0x2f0cf4",
+          "size": 269
+        }
+      },
+      "doc": "docs/functions/EventText_ParseChoice.md"
+    },
     "EventText_ParseCommands": {
       "area": "event-system",
       "builds": {
@@ -14534,6 +14568,108 @@
         }
       },
       "doc": "docs/functions/EventVoice_PlayTask.md"
+    },
+    "EventWindow_BindNodes": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:53336397394a5722ff9a32a3c770ef807e4e0c4c5e6b681ad0c399664638131b",
+            "insn_count": 48,
+            "mnemonics": "sha256:80448a46b9e75c0700e266347a6bd48e19e46f599d69162196910c2f70246105",
+            "size": 4567
+          },
+          "rva": "0x1398f0",
+          "size": 4567
+        }
+      },
+      "doc": "docs/functions/EventWindow_BindNodes.md"
+    },
+    "EventWindow_ChoiceInput": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 13,
+            "calls": "sha256:e0797776adc7dff2737bce1fe39fecc349cbb0c08cdb9a6f6ccd9be45068353b",
+            "insn_count": 48,
+            "mnemonics": "sha256:0568239863c490f39168ad14b26de0714a41b55ac071cf1306283d28bf685adc",
+            "size": 916
+          },
+          "rva": "0x136db8",
+          "size": 916
+        }
+      },
+      "doc": "docs/functions/EventWindow_ChoiceInput.md"
+    },
+    "EventWindow_FocusChoiceOption": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:beaff4bb769699bc73ec554aded8053df4517c70e605e418e9170bd0abed5ac2",
+            "insn_count": 44,
+            "mnemonics": "sha256:c167c751f021173751bf9d3a4eac31c73e3b3968d6b686fca30e87eee270cff5",
+            "size": 165
+          },
+          "rva": "0x1365ac",
+          "size": 165
+        }
+      },
+      "doc": "docs/functions/EventWindow_FocusChoiceOption.md"
+    },
+    "EventWindow_OnOptionEvent": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:fafada5576ecf13782b4a0cb213e492e1bb4b161cb1a23e73575ec7c7d487430",
+            "insn_count": 47,
+            "mnemonics": "sha256:6d49cc1e4f2bb7a07fea9f3789d72e2749a70d24507194928e2ff2e1202ff9f4",
+            "size": 174
+          },
+          "rva": "0x135d18",
+          "size": 174
+        }
+      },
+      "doc": "docs/functions/EventWindow_OnOptionEvent.md"
+    },
+    "EventWindow_ShowChoiceCursor": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:6b3047d153a4cd0c9d7bcf52330d1b75e3da813c39b8cc13b153c77e09adb021",
+            "insn_count": 31,
+            "mnemonics": "sha256:a53b4660bd7164ed71a1ae41ac7fabf10c812c4c82575d501c572ea74894e454",
+            "size": 116
+          },
+          "rva": "0x136654",
+          "size": 116
+        }
+      },
+      "doc": "docs/functions/EventWindow_ShowChoiceCursor.md"
+    },
+    "EventWindow_SideRecord": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 21,
+            "mnemonics": "sha256:a76e027bfba72829cc7f92c6f1131e4a77907f0efd0d84a914e80bf7a2f0b6da",
+            "size": 73
+          },
+          "rva": "0x13aac8",
+          "size": 73
+        }
+      },
+      "doc": "docs/functions/EventWindow_SideRecord.md"
     },
     "EventWork_RunCommand": {
       "area": "event-system",
@@ -37366,6 +37502,23 @@
       },
       "doc": "docs/functions/UIAddonFFTOEvent_Ctor.md"
     },
+    "UIAddonFFTOEvent_vfunc_2": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 9,
+            "calls": "sha256:af0a37318ac9abe78077671d1805801eccd6d2a0366c99d577240ce28b4687bc",
+            "insn_count": 48,
+            "mnemonics": "sha256:73c787983235c6089cda6e019a7f666b6a2ff453fe8a99531582433ab8492909",
+            "size": 1104
+          },
+          "rva": "0x137b80",
+          "size": 1104
+        }
+      },
+      "doc": "docs/functions/UIAddonFFTOEvent_vfunc_2.md"
+    },
     "UIAddonFFTOTitlePlaymode_Create": {
       "area": "ui-framework",
       "builds": {
@@ -44981,40 +45134,6 @@
         }
       },
       "doc": "docs/functions/sub_140134DA8.md"
-    },
-    "sub_1401365AC": {
-      "area": "event-system",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 2,
-            "calls": "sha256:beaff4bb769699bc73ec554aded8053df4517c70e605e418e9170bd0abed5ac2",
-            "insn_count": 44,
-            "mnemonics": "sha256:c167c751f021173751bf9d3a4eac31c73e3b3968d6b686fca30e87eee270cff5",
-            "size": 165
-          },
-          "rva": "0x1365ac",
-          "size": 165
-        }
-      },
-      "doc": "docs/functions/sub_1401365AC.md"
-    },
-    "sub_140136654": {
-      "area": "event-system",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 2,
-            "calls": "sha256:6b3047d153a4cd0c9d7bcf52330d1b75e3da813c39b8cc13b153c77e09adb021",
-            "insn_count": 31,
-            "mnemonics": "sha256:a53b4660bd7164ed71a1ae41ac7fabf10c812c4c82575d501c572ea74894e454",
-            "size": 116
-          },
-          "rva": "0x136654",
-          "size": 116
-        }
-      },
-      "doc": "docs/functions/sub_140136654.md"
     },
     "sub_14013DD70": {
       "area": "ui-framework",
