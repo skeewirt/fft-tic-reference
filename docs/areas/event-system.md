@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 303, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flows: 6, Observed behaviours: 33, Tables: 29.
+Functions: 307, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flows: 7, Observed behaviours: 33, Tables: 29.
 
-## Functions (303)
+## Functions (307)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -48,6 +48,7 @@ Functions: 303, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [EventEffect_Start](../functions/EventEffect_Start.md) | `0x140273708` | Starts the effect an event script asked for: builds a small request record, fills its flag bytes and calls Effect_SelectForAbility with the effect word. |
 | [EventEndSlate_ShowTask](../functions/EventEndSlate_ShowTask.md) | `0x14021EB40` | The task started by event opcode 0xEC: adds the end-slate UI add-on, plays its language-keyed state and its Show state, waits until the state ends or the skip test passes, then removes the add-on. |
 | [EventFlagWait_Task](../functions/EventFlagWait_Task.md) | `0x14023589C` | The task started by event opcode 0x8B: waits frame by frame until the global dword_140CDB824 becomes zero, then ends. |
+| [EventId_IsContinuousBattle](../functions/EventId_IsContinuousBattle.md) | `0x1402479A0` | Tells whether an event's EventId row links a continuous battle (a link of kind 289 with a non-zero row). |
 | [EventId_TestByte27](../functions/EventId_TestByte27.md) | `0x140254ABC` | Returns 0 when event variable 39's EventId row byte +0x27 is non-zero, else 0x10002. |
 | [EventIdDatabase_Build](../functions/EventIdDatabase_Build.md) | `0x1401DC338` | Builds the event-to-scenario map once: which ScenarioId row holds the dialogue of each event, and which EventId rows have no event number. |
 | [EventIdDatabase_Construct](../functions/EventIdDatabase_Construct.md) | `0x1401DBFF8` | Constructor of the EventIdDatabase object kept in qword_143CD9DF0 (created in sub_1400B2738). |
@@ -296,13 +297,16 @@ Functions: 303, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [UserSituation_SetValue](../functions/UserSituation_SetValue.md) | `0x1400FF660` | Sets one situation counter and tells the registered listeners. |
 | [UserSituation_TestCheck](../functions/UserSituation_TestCheck.md) | `0x1400FFAF0` | One check of a UserSituation row against the situation store (qword_143CD9DE0): a flag byte, a counter compare or a scene variable. |
 | [WorldEncounter_Roll](../functions/WorldEncounter_Roll.md) | `0x140248BE4` | Decides whether a random battle starts at a battleground and which formation it uses. |
+| [WorldEvent_StartFromResult](../functions/WorldEvent_StartFromResult.md) | `0x1402481B4` | Starts the story event a location's settlement conditions answered: writes its number to event variable 39 and pushes the screen wipe that leads into its scene. |
 | [WorldMap_ApplyProgressInfo](../functions/WorldMap_ApplyProgressInfo.md) | `0x140341094` | Applies the world-map progress rows that the story counters select to the world-map location values. |
 | [WorldMap_GuideKeyForCursor](../functions/WorldMap_GuideKeyForCursor.md) | `0x14015B970` | Returns the UIButtonGuide key of the world map footer for the location under the cursor. |
 | [WorldMap_InitLocations](../functions/WorldMap_InitLocations.md) | `0x14033EC0C` | Sets up the world-map screen: the sprite piece list, the location markers and the road markers. |
 | [WorldMap_MoveCursorToTown](../functions/WorldMap_MoveCursorToTown.md) | `0x1402D1778` | Moves the world-map cursor to a town from a settlement action. |
 | [WorldMap_OpenBaseForTown](../functions/WorldMap_OpenBaseForTown.md) | `0x1402D1CD8` | Opens the base screen of a town from a settlement action. |
 | [WorldMap_RunSettlementActions](../functions/WorldMap_RunSettlementActions.md) | `0x1402D05A0` | Evaluates the current town's settlement conditions with mask 0x1F80 and runs the first action found; when none, shows the automatic guides. |
+| [WorldMap_StartEventHere](../functions/WorldMap_StartEventHere.md) | `0x140247E10` | Starts the story event waiting at the location Ramza stands on (the Progress Story command). |
 | [WorldMap_StartRoadAnimation](../functions/WorldMap_StartRoadAnimation.md) | `0x1402D19C8` | Starts the animation that opens or closes a world-map road. |
+| [WorldMap_TravelOrStartEvent](../functions/WorldMap_TravelOrStartEvent.md) | `0x140247E8C` | The world map's travel command: starts the story event waiting where Ramza stands when the destination is that location, else plans and starts the walk to the destination. |
 | [WorldMenu_ShowPagedMessage](../functions/WorldMenu_ShowPagedMessage.md) | `0x1403460C8` | Opens a paged message window of the old world menu for an event text id and pushes it as screen kind 51. |
 | [WorldRoad_FindByTowns](../functions/WorldRoad_FindByTowns.md) | `0x140341B64` | Finds the road between two towns and prepares its animation data. |
 | [WorldRoads_BuildMarkers](../functions/WorldRoads_BuildMarkers.md) | `0x140341788` | Builds the drawable marker points of every open road on the world map. |
@@ -385,7 +389,7 @@ Functions: 303, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [EvtchrBlock](../formats/EvtchrBlock.md) |  | One event character sprite: a pose library of one character (or a prop set) for story scenes, with its own sequences, frame records, 16 palettes and a 4-bit picture. |
 | [SoundBankSab](../formats/SoundBankSab.md) |  | sound/common/sound.sab (0006.pac, 78 MB, stored uncompressed): a SEAD sound bank ('sabf' version 2) whose 690 sounds are the ids SoundCue_Play accepts (0..0x2B1); the audio is CRI HCA, not encrypted. |
 
-## Flows (6)
+## Flows (7)
 
 | Name | Summary |
 |---|---|
@@ -394,6 +398,7 @@ Functions: 303, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [MovieSubtitleStepPerFrame](../flows/MovieSubtitleStepPerFrame.md) | How the subtitles of a movie are started from the UISubtitles rows while the movie plays. |
 | [ScenarioTextLoadForEvent](../flows/ScenarioTextLoadForEvent.md) | How the dialogue file of an event is found and loaded before the event's script runs. |
 | [WorldMapRoadOpenOrClose](../flows/WorldMapRoadOpenOrClose.md) | How a settlement condition entry opens or closes a world-map road: from the condition words to the road flag in the event variables. |
+| [WorldMapStoryEventFlow](../flows/WorldMapStoryEventFlow.md) | How the world map starts a story event and what its scene plays. |
 | [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md) | How the figure walks a road: a stretch is loaded, the step counter runs to its length, the next stretch is loaded, the last one ends the walk. |
 
 ## Observed behaviours (33)

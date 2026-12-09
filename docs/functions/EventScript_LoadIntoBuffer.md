@@ -19,6 +19,7 @@ Loads an event script into the shared 10,240-byte event buffer and substitutes a
 - V: when no variant was applied and the enhanced flag `dword_1407D453C` is 1, it calls `sub_1401DAE20(qword_143CD9DB8, eventNumber)`.
 - V: finally, unless the size prefix already holds the marker 0xF2F2F2F2, it stores a pointer to the end of the script (buffer plus the size prefix) in `qword_140D40990[0]` and overwrites the size prefix with 0xF2F2F2F2.
 - I: the eight variant events are the scripts that carry per-run changes, such as player-chosen content.
+- I: an event number with no script file is never given up: EventScript_LoadFile fails without touching the buffer and the loop here waits a frame and asks again, so a scene started under such a number does not go on (the game keeps running; the scenario records of numbers from 500 up have no scripts). Not traced through GameData_ReadSectors's return.
 
 ## State touched
 

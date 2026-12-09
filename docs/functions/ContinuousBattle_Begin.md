@@ -26,7 +26,7 @@ Starts the continuous-battle confirm screen for an event: reads the ContinuousSo
 ## Referenced by
 
 - Appears in flows: [ContinuousBattleConfirmScreen](../flows/ContinuousBattleConfirmScreen.md)
-- Called by: [WorldWalk_RunTask](WorldWalk_RunTask.md)
+- Called by: [WorldMap_TravelOrStartEvent](WorldMap_TravelOrStartEvent.md), [WorldWalk_RunTask](WorldWalk_RunTask.md)
 
 ## Open questions
 

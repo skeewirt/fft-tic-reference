@@ -18,6 +18,7 @@ Step of a screen wipe (table index 35): a frame-counted fade and slide of the pi
 - V: when the fade reaches full it toggles mask 0x1 of the state dword, sets 0x142FF9E14 to 1 and starts the follow-up window (sub_14014EA60 on the window object).
 - V: in phase 0, when dword 5 equals 2, it plays cue 0x90 if dword 8 is 0 and cue 0xDD otherwise; with dword 8 nonzero and dword 5 equal to 56 it sets mask 0x8 of the fade control dword 0x140D8DC40.
 - V: while the map window reports state 1 it only steps that window (sub_14015D8DC) and calls sub_1402CC130.
+- V: dword 8 of its record is the kind its pusher gave (ClassicMenu_PushScreenWipe): 0 = the random battle's wipe (cue 0x90 at the slide's start, phase 1 at 32 frames); non-zero = the story wipe (cue 0xDD, the fade control mask 0x8 at 56 frames, phase 2 at 80); 2 also takes a branch at the top that, unless mask 0x8 of dword_141D32E14 is set, toggles its mask 0x1, sets 0x142FF9E14 to 1 and starts the follow-up window at once.
 
 ## Notes
 

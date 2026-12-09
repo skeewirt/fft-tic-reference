@@ -24,7 +24,7 @@ Records the route being opened on the world-map screen.
 
 ## Notes
 
-Callers sub_140247E8C and sub_1402482F8; the walk itself is WorldMapScreen_StepRouteWalk.
+Callers WorldMap_TravelOrStartEvent and sub_1402482F8; the walk itself is WorldMapScreen_StepRouteWalk.
 
 ## Open questions
 

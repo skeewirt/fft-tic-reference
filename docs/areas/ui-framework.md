@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 932, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Flows: 8, Observed behaviours: 58, Tables: 233.
+Functions: 933, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Flows: 8, Observed behaviours: 58, Tables: 233.
 
-## Functions (932)
+## Functions (933)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -84,6 +84,7 @@ Functions: 932, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Fl
 | [ClassicMenu_LoadPageArtPack](../functions/ClassicMenu_LoadPageArtPack.md) | `0x140343770` | Loads the art pack of a legacy menu page (0..5) into the shared menu texture buffer. |
 | [ClassicMenu_OpenNumberEntry](../functions/ClassicMenu_OpenNumberEntry.md) | `0x140379F8C` | Opens the classic number entry window: a range packed in one dword, an optional caption text, and a value word the window edits (word 0x140D498D4). |
 | [ClassicMenu_PopTownMenu](../functions/ClassicMenu_PopTownMenu.md) | `0x140345EFC` | Pops a menu screen and lowers the window counters for the windows it opened. |
+| [ClassicMenu_PushScreenWipe](../functions/ClassicMenu_PushScreenWipe.md) | `0x1402CC2E0` | Pushes the screen wipe (menu screen 35, ClassicMenu_ScreenWipeStep) onto the menu stack with its kind in the screen's record. |
 | [ClassicMenu_RunScreenStack](../functions/ClassicMenu_RunScreenStack.md) | `0x140246078` | The task that runs the classic menus, world map and towns: each frame it calls the input step of the screen on top of a stack of controllers. |
 | [ClassicMenu_ScreenWipeStep](../functions/ClassicMenu_ScreenWipeStep.md) | `0x1402CC42C` | Step of a screen wipe (table index 35): a frame-counted fade and slide of the picture layers, with a phase in the record. |
 | [ClassicPartyMenu_Run](../functions/ClassicPartyMenu_Run.md) | `0x14033E4C4` | Per-frame driver of the legacy party menu: prepares the shared header state and runs the handler of the current mode. |

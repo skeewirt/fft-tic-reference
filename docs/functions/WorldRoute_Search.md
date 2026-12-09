@@ -3,7 +3,7 @@
 - **Address:** `0x1402471FC`
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `void WorldRoute_Search(int from, int to)`
-- **Callers:** sub_140247E8C, itself
+- **Callers:** WorldMap_TravelOrStartEvent, itself
 - **Callees:** EventVar_Read, sub_14033FE00, sub_140340C2C
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -24,6 +24,7 @@ Recursive shortest-route search over the open world-map roads; keeps the best ro
 
 ## Referenced by
 
+- Called by: [WorldMap_TravelOrStartEvent](WorldMap_TravelOrStartEvent.md)
 - Reads tables: [WorldMapRoads](../tables/WorldMapRoads.md)
 
 ## Open questions

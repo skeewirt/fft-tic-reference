@@ -16,7 +16,7 @@ On the world map (mode 3) sets the fast-forward level to 1 while action 89 is he
 
 - V: when GlobalWork_GetFastForwardMode returns 3, GlobalWork +88 = Input_IsActionHeld(action 89) (0 or 1).
 - V: action 90 is not read here, so the world map has no level 2.
-- V: mode 3 is written by sub_14033EC0C (the world map set-up); several world UI routines clear the level when they open a panel while the mode is 3 (sub_14014DC80, sub_140157864, sub_140157C30, sub_14015B7C4, sub_140247A4C, sub_1402CC2E0).
+- V: mode 3 is written by sub_14033EC0C (the world map set-up); several world UI routines clear the level when they open a panel while the mode is 3 (sub_14014DC80, sub_140157864, sub_140157C30, sub_14015B7C4, sub_140247A4C, ClassicMenu_PushScreenWipe).
 
 ## State touched
 

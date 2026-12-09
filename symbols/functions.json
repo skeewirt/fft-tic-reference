@@ -5848,6 +5848,23 @@
       },
       "doc": "docs/functions/ClassicMenu_PopTownMenu.md"
     },
+    "ClassicMenu_PushScreenWipe": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:21c9a93a27b2c6029008aabe36fccf205d0c81b1b0909f4a97642daafe64a182",
+            "insn_count": 48,
+            "mnemonics": "sha256:d85769dfb5098fd5d1ac57fc096e95bdaf5bb0ff154d0787ad7ce424c5258eca",
+            "size": 331
+          },
+          "rva": "0x2cc2e0",
+          "size": 331
+        }
+      },
+      "doc": "docs/functions/ClassicMenu_PushScreenWipe.md"
+    },
     "ClassicMenu_RunScreenStack": {
       "area": "ui-framework",
       "builds": {
@@ -12885,6 +12902,23 @@
         }
       },
       "doc": "docs/functions/EventIdDatabase_HasScenario.md"
+    },
+    "EventId_IsContinuousBattle": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:ea4214ff0c2eff162d53d1c582509c4fcd5218c2898072a192b4e2e1c37351bb",
+            "insn_count": 48,
+            "mnemonics": "sha256:f7d86fbe08745371616d45fa2572de2f0db1389520de82adf47b4ac180c67b07",
+            "size": 172
+          },
+          "rva": "0x2479a0",
+          "size": 172
+        }
+      },
+      "doc": "docs/functions/EventId_IsContinuousBattle.md"
     },
     "EventId_TestByte27": {
       "area": "event-system",
@@ -42262,6 +42296,23 @@
       },
       "doc": "docs/functions/WorldEncounter_StartBattle.md"
     },
+    "WorldEvent_StartFromResult": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:ebefbf3603697da88e637cb1ca7ddb0c93aeea6c3130e1cfbc6332f90400216c",
+            "insn_count": 33,
+            "mnemonics": "sha256:296f256adac0c4669456b1c035819461c25fd63f72872c87d2f1db91c60c0286",
+            "size": 159
+          },
+          "rva": "0x2481b4",
+          "size": 159
+        }
+      },
+      "doc": "docs/functions/WorldEvent_StartFromResult.md"
+    },
     "WorldMapAgent_CreateAddons": {
       "area": "ui-framework",
       "builds": {
@@ -42891,6 +42942,23 @@
       },
       "doc": "docs/functions/WorldMap_ScreenInput.md"
     },
+    "WorldMap_StartEventHere": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:ebefbf3603697da88e637cb1ca7ddb0c93aeea6c3130e1cfbc6332f90400216c",
+            "insn_count": 24,
+            "mnemonics": "sha256:d8689047c77d3cc215c5df9639698e30cadf641f13ca3a264aba3252572630b1",
+            "size": 122
+          },
+          "rva": "0x247e10",
+          "size": 122
+        }
+      },
+      "doc": "docs/functions/WorldMap_StartEventHere.md"
+    },
     "WorldMap_StartRoadAnimation": {
       "area": "event-system",
       "builds": {
@@ -42907,6 +42975,23 @@
         }
       },
       "doc": "docs/functions/WorldMap_StartRoadAnimation.md"
+    },
+    "WorldMap_TravelOrStartEvent": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 17,
+            "calls": "sha256:e1ae37de63aa4f678a4d6407bdf031ecaa2673f393303ce4119ce8ca582518cb",
+            "insn_count": 48,
+            "mnemonics": "sha256:58b16f937745837a7f5860faddbb7b29a977a9a63820468e1edc4cc28bd27ffe",
+            "size": 805
+          },
+          "rva": "0x247e8c",
+          "size": 805
+        }
+      },
+      "doc": "docs/functions/WorldMap_TravelOrStartEvent.md"
     },
     "WorldMap_UpdateFastForward": {
       "area": "app-startup",

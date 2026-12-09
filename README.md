@@ -2,13 +2,13 @@
 
 Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS: The Ivalice Chronicles** (`FFT_enhanced.exe`): functions, runtime structures, globals, registries, shaders, render targets, file formats, flows and observed behaviours, every fact tagged by how it was established.
 
-5475 records in 12 kinds; 3024 functions.
+5481 records in 12 kinds; 3029 functions.
 
 ## By kind
 
 | Kind | Records | What it covers |
 |---|---|---|
-| [Functions](docs/functions/README.md) | 3024 | Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes. |
+| [Functions](docs/functions/README.md) | 3029 | Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes. |
 | [Event opcodes](docs/opcodes/README.md) | 242 | The event script language: one flat data record per opcode (format: docs/guides/opcodes-format.md). Index page only; the records are the documentation. |
 | [Structures](docs/structs/README.md) | 593 | Runtime records: objects and blocks the game keeps in memory, field by field, with who writes and who reads each field. |
 | [Globals](docs/globals/README.md) | 364 | Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json). |
@@ -17,7 +17,7 @@ Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS:
 | [Shader programs](docs/programs/README.md) | 4 | Engine shader programs: a selector and program index resolved to its vertex and pixel shader, and the passes that use it. |
 | [Render targets](docs/render-targets/README.md) | 8 | GPU surfaces the renderer keeps by index: size, format and what each one holds at which point of the frame. |
 | [File formats](docs/formats/README.md) | 27 | Layouts of the game's file formats (described, never copied): headers, records, string pools. |
-| [Flows](docs/flows/README.md) | 55 | Ordered sequences across functions and state: what happens in which order (a frame, a render pass, a load), and why the order matters. |
+| [Flows](docs/flows/README.md) | 56 | Ordered sequences across functions and state: what happens in which order (a frame, a render pass, a load), and why the order matters. |
 | [Observed behaviours](docs/behaviors/README.md) | 403 | Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence. |
 | [Tables](docs/tables/README.md) | 676 | Where the game keeps its data tables, NXD files and the fixed tables inside the executable: what each holds, how it is keyed, how big its rows are, and which code reads it. Describes the tables; it does not reproduce their contents. |
 
@@ -32,7 +32,7 @@ Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS:
 | [Display](docs/areas/display.md) | Functions: 3, Structures: 5, Tables: 5 |
 | [Errands](docs/areas/errands.md) | Functions: 34, Structures: 11, Globals: 2, Flows: 1, Observed behaviours: 5, Tables: 11 |
 | [Event commands](docs/areas/event-commands.md) | Functions: 59 |
-| [Event system](docs/areas/event-system.md) | Functions: 303, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flows: 6, Observed behaviours: 33, Tables: 29 |
+| [Event system](docs/areas/event-system.md) | Functions: 307, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flows: 7, Observed behaviours: 33, Tables: 29 |
 | [Battle formulas](docs/areas/formulas.md) | Functions: 161, Globals: 2, Observed behaviours: 5 |
 | [Graphics](docs/areas/graphics.md) | Functions: 215, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 2, Flows: 7, Observed behaviours: 68, Tables: 47 |
 | [Input](docs/areas/input.md) | Functions: 24, Structures: 12, Globals: 1, Registries: 3, Flows: 1, Observed behaviours: 2, Tables: 9 |
@@ -43,7 +43,7 @@ Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS:
 | [Math](docs/areas/math.md) | Functions: 8, Structures: 5, Tables: 6 |
 | [Resource](docs/areas/resource.md) | Functions: 37, Structures: 7, Observed behaviours: 1, Tables: 15 |
 | [Save data](docs/areas/save-data.md) | Functions: 145, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flows: 4, Observed behaviours: 8, Tables: 10 |
-| [UI framework](docs/areas/ui-framework.md) | Functions: 932, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Flows: 8, Observed behaviours: 58, Tables: 233 |
+| [UI framework](docs/areas/ui-framework.md) | Functions: 933, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Flows: 8, Observed behaviours: 58, Tables: 233 |
 | [Unit data](docs/areas/unit-data.md) | Functions: 79, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9, Tables: 1 |
 | [Unit rendering](docs/areas/unit-rendering.md) | Functions: 39, Structures: 18, Observed behaviours: 1, Tables: 20 |
 

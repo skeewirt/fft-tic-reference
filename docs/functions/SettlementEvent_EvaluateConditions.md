@@ -3,7 +3,7 @@
 - **Address:** `0x140343AF8`
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `int SettlementEvent_EvaluateConditions(unsigned int row, unsigned int mask)`
-- **Callers:** sub_14015B970, sub_1401DF5B4, sub_140247E8C
+- **Callers:** sub_14015B970, sub_1401DF5B4, WorldMap_TravelOrStartEvent
 - **Callees:** NxdRegistry_Find, NxdTable_GetRowById, NxdTable_GetEntryCount, NxdTable_GetEntryByKeys3, the 44 condition handlers
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -26,7 +26,8 @@ Evaluates the condition lists of one row of the settlement event data table (tab
 
 ## Referenced by
 
-- Called by: [WorldMap_GuideKeyForCursor](WorldMap_GuideKeyForCursor.md), [WorldMap_RunSettlementActions](WorldMap_RunSettlementActions.md), [WorldMap_ScreenInput](WorldMap_ScreenInput.md), [WorldWalk_RunTask](WorldWalk_RunTask.md)
+- Appears in flows: [WorldMapStoryEventFlow](../flows/WorldMapStoryEventFlow.md)
+- Called by: [WorldMap_GuideKeyForCursor](WorldMap_GuideKeyForCursor.md), [WorldMap_RunSettlementActions](WorldMap_RunSettlementActions.md), [WorldMap_ScreenInput](WorldMap_ScreenInput.md), [WorldMap_TravelOrStartEvent](WorldMap_TravelOrStartEvent.md), [WorldWalk_RunTask](WorldWalk_RunTask.md)
 - Reads tables: [NxdDataEnhancedWorldEvent](../tables/NxdDataEnhancedWorldEvent.md)
 - Resolves registries: [SettlementConditionOpcodes](../registries/SettlementConditionOpcodes.md)
 

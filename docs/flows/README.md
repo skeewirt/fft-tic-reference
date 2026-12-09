@@ -2,7 +2,7 @@
 
 Ordered sequences across functions and state: what happens in which order (a frame, a render pass, a load), and why the order matters.
 
-55 records. Format of a record: [kinds/flow.json](../../kinds/flow.json). Data: [data/flows.jsonl](../../data/flows.jsonl).
+56 records. Format of a record: [kinds/flow.json](../../kinds/flow.json). Data: [data/flows.jsonl](../../data/flows.jsonl).
 
 | Name | Area | Summary |
 |---|---|---|
@@ -60,4 +60,5 @@ Ordered sequences across functions and state: what happens in which order (a fra
 | [UIAgentLifecycle](UIAgentLifecycle.md) | [UI framework](../areas/ui-framework.md) | From the manager's construction to its teardown: the 184-byte manager is built once, fills a 54-slot agent vector, attaches addons to agents, ticks them each frame, changes their states, and finally deletes every... |
 | [UiLayerComposite](UiLayerComposite.md) | [Graphics](../areas/graphics.md) | One frame of UI, layer by layer, in the order the game does it: how a widget becomes layers, which target a layer's draws go to, when that target is cleared, what runs on it, and how it is blended onto the frame. |
 | [WorldMapRoadOpenOrClose](WorldMapRoadOpenOrClose.md) | [Event system](../areas/event-system.md) | How a settlement condition entry opens or closes a world-map road: from the condition words to the road flag in the event variables. |
+| [WorldMapStoryEventFlow](WorldMapStoryEventFlow.md) | [Event system](../areas/event-system.md) | How the world map starts a story event and what its scene plays. |
 | [WorldMapWalkAlongARoad](WorldMapWalkAlongARoad.md) | [Event system](../areas/event-system.md) | How the figure walks a road: a stretch is loaded, the step counter runs to its length, the next stretch is loaded, the last one ends the walk. |

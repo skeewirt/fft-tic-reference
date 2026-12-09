@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3024 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3029 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -349,6 +349,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [ClassicMenu_LoadPageArtPack](ClassicMenu_LoadPageArtPack.md) | `0x140343770` | [UI framework](../areas/ui-framework.md) | Loads the art pack of a legacy menu page (0..5) into the shared menu texture buffer. |
 | [ClassicMenu_OpenNumberEntry](ClassicMenu_OpenNumberEntry.md) | `0x140379F8C` | [UI framework](../areas/ui-framework.md) | Opens the classic number entry window: a range packed in one dword, an optional caption text, and a value word the window edits (word 0x140D498D4). |
 | [ClassicMenu_PopTownMenu](ClassicMenu_PopTownMenu.md) | `0x140345EFC` | [UI framework](../areas/ui-framework.md) | Pops a menu screen and lowers the window counters for the windows it opened. |
+| [ClassicMenu_PushScreenWipe](ClassicMenu_PushScreenWipe.md) | `0x1402CC2E0` | [UI framework](../areas/ui-framework.md) | Pushes the screen wipe (menu screen 35, ClassicMenu_ScreenWipeStep) onto the menu stack with its kind in the screen's record. |
 | [ClassicMenu_RunScreenStack](ClassicMenu_RunScreenStack.md) | `0x140246078` | [UI framework](../areas/ui-framework.md) | The task that runs the classic menus, world map and towns: each frame it calls the input step of the screen on top of a stack of controllers. |
 | [ClassicMenu_ScreenWipeStep](ClassicMenu_ScreenWipeStep.md) | `0x1402CC42C` | [UI framework](../areas/ui-framework.md) | Step of a screen wipe (table index 35): a frame-counted fade and slide of the picture layers, with a phase in the record. |
 | [ClassicPartyMenu_Run](ClassicPartyMenu_Run.md) | `0x14033E4C4` | [UI framework](../areas/ui-framework.md) | Per-frame driver of the legacy party menu: prepares the shared header state and runs the handler of the current mode. |
@@ -760,6 +761,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EventEndSlate_ShowTask](EventEndSlate_ShowTask.md) | `0x14021EB40` | [Event system](../areas/event-system.md) | The task started by event opcode 0xEC: adds the end-slate UI add-on, plays its language-keyed state and its Show state, waits until the state ends or the skip test passes, then removes the add-on. |
 | [EventFade_ApplyToUnitGroup](EventFade_ApplyToUnitGroup.md) | `0x140241EC4` | [Graphics](../areas/graphics.md) | Applies a colour fade to every drawn unit of a scene group (or to one unit). |
 | [EventFlagWait_Task](EventFlagWait_Task.md) | `0x14023589C` | [Event system](../areas/event-system.md) | The task started by event opcode 0x8B: waits frame by frame until the global dword_140CDB824 becomes zero, then ends. |
+| [EventId_IsContinuousBattle](EventId_IsContinuousBattle.md) | `0x1402479A0` | [Event system](../areas/event-system.md) | Tells whether an event's EventId row links a continuous battle (a link of kind 289 with a non-zero row). |
 | [EventId_TestByte27](EventId_TestByte27.md) | `0x140254ABC` | [Event system](../areas/event-system.md) | Returns 0 when event variable 39's EventId row byte +0x27 is non-zero, else 0x10002. |
 | [EventIdDatabase_Build](EventIdDatabase_Build.md) | `0x1401DC338` | [Event system](../areas/event-system.md) | Builds the event-to-scenario map once: which ScenarioId row holds the dialogue of each event, and which EventId rows have no event number. |
 | [EventIdDatabase_Construct](EventIdDatabase_Construct.md) | `0x1401DBFF8` | [Event system](../areas/event-system.md) | Constructor of the EventIdDatabase object kept in qword_143CD9DF0 (created in sub_1400B2738). |
@@ -2968,6 +2970,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [WinRec_SetSource](WinRec_SetSource.md) | `0x140379D34` | [Graphics](../areas/graphics.md) | Fills a window record's texture source fields from a packed source descriptor, a flags value and an extra qword. |
 | [WorldEncounter_Roll](WorldEncounter_Roll.md) | `0x140248BE4` | [Event system](../areas/event-system.md) | Decides whether a random battle starts at a battleground and which formation it uses. |
 | [WorldEncounter_StartBattle](WorldEncounter_StartBattle.md) | `0x140248254` | [Battle](../areas/battle.md) | Starts the random battle WorldEncounter_Roll picked: writes the scene variables the battle load reads (the entry, one deployment area and its row) and clears the story event number. |
+| [WorldEvent_StartFromResult](WorldEvent_StartFromResult.md) | `0x1402481B4` | [Event system](../areas/event-system.md) | Starts the story event a location's settlement conditions answered: writes its number to event variable 39 and pushes the screen wipe that leads into its scene. |
 | [WorldMap_ApplyProgressInfo](WorldMap_ApplyProgressInfo.md) | `0x140341094` | [Event system](../areas/event-system.md) | Applies the world-map progress rows that the story counters select to the world-map location values. |
 | [WorldMap_GuideKeyForCursor](WorldMap_GuideKeyForCursor.md) | `0x14015B970` | [Event system](../areas/event-system.md) | Returns the UIButtonGuide key of the world map footer for the location under the cursor. |
 | [WorldMap_InitLocations](WorldMap_InitLocations.md) | `0x14033EC0C` | [Event system](../areas/event-system.md) | Sets up the world-map screen: the sprite piece list, the location markers and the road markers. |
@@ -2976,7 +2979,9 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [WorldMap_OpenLocationsList](WorldMap_OpenLocationsList.md) | `0x14036D21C` | [UI framework](../areas/ui-framework.md) | Opens the world map's Locations list: starts the old location node (or the old main menu node when a roster request waits), has the world map agent show the list, and pushes the hub controller. |
 | [WorldMap_RunSettlementActions](WorldMap_RunSettlementActions.md) | `0x1402D05A0` | [Event system](../areas/event-system.md) | Evaluates the current town's settlement conditions with mask 0x1F80 and runs the first action found; when none, shows the automatic guides. |
 | [WorldMap_ScreenInput](WorldMap_ScreenInput.md) | `0x1402D0EE0` | [UI framework](../areas/ui-framework.md) | Input step of the world map screen (table index 0): moves between locations, opens a town menu or starts an encounter. |
+| [WorldMap_StartEventHere](WorldMap_StartEventHere.md) | `0x140247E10` | [Event system](../areas/event-system.md) | Starts the story event waiting at the location Ramza stands on (the Progress Story command). |
 | [WorldMap_StartRoadAnimation](WorldMap_StartRoadAnimation.md) | `0x1402D19C8` | [Event system](../areas/event-system.md) | Starts the animation that opens or closes a world-map road. |
+| [WorldMap_TravelOrStartEvent](WorldMap_TravelOrStartEvent.md) | `0x140247E8C` | [Event system](../areas/event-system.md) | The world map's travel command: starts the story event waiting where Ramza stands when the destination is that location, else plans and starts the walk to the destination. |
 | [WorldMap_UpdateFastForward](WorldMap_UpdateFastForward.md) | `0x14015C0DC` | [Application and startup](../areas/app-startup.md) | On the world map (mode 3) sets the fast-forward level to 1 while action 89 is held, else 0. |
 | [WorldMapAgent_CreateAddons](WorldMapAgent_CreateAddons.md) | `0x1401570C8` | [UI framework](../areas/ui-framework.md) | Creates the five addons of the world map agent (UI agent 20) and loads each from its UI addon row. |
 | [WorldMapAgent_IsMapShown](WorldMapAgent_IsMapShown.md) | `0x140157BBC` | [UI framework](../areas/ui-framework.md) | True when the world map agent's main map addon exists and is shown (or the agent is in state 9). |

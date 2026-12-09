@@ -29,7 +29,7 @@ Evaluates the current town's settlement conditions with mask 0x1F80 and runs the
 
 ## Notes
 
-The masks 0x80, 0x200, 0x400 and 0x1000 are tested in the combined result word (the mask 0x1F80 is the immediate) and each selects a branch. Other callers that act on the result: sub_140247E8C and sub_1402482F8 (mask 8: the event CC[0] is started unless it is 580; mask 64: EventVar_Write(CC[0], D0)), sub_14015B970 (mask 8). Others were not followed.
+The masks 0x80, 0x200, 0x400 and 0x1000 are tested in the combined result word (the mask 0x1F80 is the immediate) and each selects a branch. Other callers that act on the result: WorldMap_TravelOrStartEvent and sub_1402482F8 (mask 8: the event CC[0] is started unless it is 580; mask 64: EventVar_Write(CC[0], D0)), sub_14015B970 (mask 8). Others were not followed.
 
 ## Open questions
 

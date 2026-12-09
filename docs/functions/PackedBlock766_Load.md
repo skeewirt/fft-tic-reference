@@ -3,7 +3,7 @@
 - **Address:** `0x1403436C0`
 - **Area:** [Resource](../areas/resource.md)
 - **Prototype:** `int PackedBlock766_Load(int blockIndex)`
-- **Callers:** sub_140247E8C, EventCmd_SetRecordOffset, sub_14033EC0C, sub_140344B68, Errand_ReportDialogueStep, sub_140371CAC, sub_140374484
+- **Callers:** WorldMap_TravelOrStartEvent, EventCmd_SetRecordOffset, sub_14033EC0C, sub_140344B68, Errand_ReportDialogueStep, sub_140371CAC, sub_140374484
 - **Callees:** EventThread_PumpAudioWhileBusy, GameData_StartTrackedRead
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.

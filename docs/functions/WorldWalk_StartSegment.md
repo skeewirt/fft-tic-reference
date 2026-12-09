@@ -3,7 +3,7 @@
 - **Address:** `0x140341A0C`
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `int WorldWalk_StartSegment(WorldWalkState *walker, int road_word, int segment)`
-- **Callers:** WorldWalk_RunTask (two sites), sub_140247E8C (the trip starter)
+- **Callers:** WorldWalk_RunTask (two sites), WorldMap_TravelOrStartEvent (the trip starter)
 - **Callees:** not recorded
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -27,7 +27,7 @@ Loads one stretch of a world-map road (the way point at index segment to the nex
 ## Referenced by
 
 - Appears in flows: [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md)
-- Called by: [WorldWalk_RunTask](WorldWalk_RunTask.md)
+- Called by: [WorldMap_TravelOrStartEvent](WorldMap_TravelOrStartEvent.md), [WorldWalk_RunTask](WorldWalk_RunTask.md)
 
 ## Notes
 
@@ -35,4 +35,4 @@ Reads the road record structure (RoadRecord / RoadWayPoint). The 'walker' is the
 
 ## Open questions
 
-? what sub_140247E8C sets besides the call.
+? what WorldMap_TravelOrStartEvent sets besides the call.

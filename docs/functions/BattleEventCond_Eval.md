@@ -36,7 +36,7 @@ Evaluates one word of the battle trigger-condition list: the opcode and the next
 
 ## Referenced by
 
-- Appears in flows: [BattleTriggerConditionsFromRowsToScan](../flows/BattleTriggerConditionsFromRowsToScan.md), [BattleTriggerConditionsFromRowsToScan](../flows/BattleTriggerConditionsFromRowsToScan.md)
+- Appears in flows: [BattleTriggerConditionsFromRowsToScan](../flows/BattleTriggerConditionsFromRowsToScan.md), [BattleTriggerConditionsFromRowsToScan](../flows/BattleTriggerConditionsFromRowsToScan.md), [WorldMapStoryEventFlow](../flows/WorldMapStoryEventFlow.md)
 - Called by: [SceneTransition_CheckTables](SceneTransition_CheckTables.md)
 - Observed behaviours: [EventConditionTablesAreByteCode](../behaviors/EventConditionTablesAreByteCode.md)
 - Resolves registries: [BattleTriggerConditionOpcodes](../registries/BattleTriggerConditionOpcodes.md)

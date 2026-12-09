@@ -3,7 +3,7 @@
 - **Address:** `0x1401E8A9C`
 - **Area:** [Application and startup](../areas/app-startup.md)
 - **Prototype:** `uint32 GlobalWork_GetFastForwardMode(GlobalWork *gw)`
-- **Callers:** 25 call sites: EventControl_RunningTick, EventControl_UpdateGuide, EventControl_IsAutoAdvancing, GlobalWork_GetSpeedMultiplier, BattleControl_FrameUpdate, WorldMap_UpdateFastForward, EventControl_CarryToNextEvent, EventMessage_Task, EventMessage_Scripted, EventVoice_PlayTask, sub_1400F08E8, sub_14013B7C4, sub_14014DC80, sub_140157864, sub_140157C30, sub_14015B7C4, sub_14015CE18, sub_1401D6988, sub_1401EC958, sub_14020C30C, sub_140222688, sub_14022284C, sub_140247A4C, sub_1402CC2E0, sub_1402DA018
+- **Callers:** 25 call sites: EventControl_RunningTick, EventControl_UpdateGuide, EventControl_IsAutoAdvancing, GlobalWork_GetSpeedMultiplier, BattleControl_FrameUpdate, WorldMap_UpdateFastForward, EventControl_CarryToNextEvent, EventMessage_Task, EventMessage_Scripted, EventVoice_PlayTask, sub_1400F08E8, sub_14013B7C4, sub_14014DC80, sub_140157864, sub_140157C30, sub_14015B7C4, sub_14015CE18, sub_1401D6988, sub_1401EC958, sub_14020C30C, sub_140222688, sub_14022284C, sub_140247A4C, ClassicMenu_PushScreenWipe, sub_1402DA018
 - **Callees:** none
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.

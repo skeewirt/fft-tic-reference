@@ -14,7 +14,7 @@ Input step of the world map screen (table index 0): moves between locations, ope
 
 ## Behavior
 
-- V: a confirm is handled differently by the result of sub_140157BBC() (a window-present test). With it nonzero the step first calls SettlementEvent_EvaluateConditions(current location, 8): a nonzero result moves the cursor to the location (sub_140247E8C); a zero result, or location 580, calls TownMenu_BuildItems.
+- V: a confirm is handled differently by the result of sub_140157BBC() (a window-present test). With it nonzero the step first calls SettlementEvent_EvaluateConditions(current location, 8): a nonzero result moves the cursor to the location (WorldMap_TravelOrStartEvent); a zero result, or location 580, calls TownMenu_BuildItems.
 - V: when TownMenu_BuildItems returns items the step opens the town menu window and calls Tavern_HasNewEntries; only when it returns none does it roll WorldEncounter_Roll for the party and start the encounter scene (sub_1402477C8 with 3).
 - V: with the window test zero, a confirm builds the town menu directly (TownMenu_BuildItems) and the encounter roll is not reached.
 - V: a button toggles mask 0x2 of the dword 0x140D49AA0, which slides the map camera between two framings over dword_140D49AA8 steps (cues 15 and 16).
