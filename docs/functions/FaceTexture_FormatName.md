@@ -25,7 +25,7 @@ Formats the texture name of a face: the format string of UI texture path row 4 w
 ## Referenced by
 
 - Appears in flows: [PartyMenuFaceChain](../flows/PartyMenuFaceChain.md)
-- Called by: [FaceWidget_SetFace](FaceWidget_SetFace.md), [SortieConfirmWindow_Fill](SortieConfirmWindow_Fill.md), [SortieScreen_SetArea0Face](SortieScreen_SetArea0Face.md), [SortieScreen_SetArea1Face](SortieScreen_SetArea1Face.md)
+- Called by: [EventWindow_LayoutBalloon](EventWindow_LayoutBalloon.md), [FaceWidget_SetFace](FaceWidget_SetFace.md), [SortieConfirmWindow_Fill](SortieConfirmWindow_Fill.md), [SortieScreen_SetArea0Face](SortieScreen_SetArea0Face.md), [SortieScreen_SetArea1Face](SortieScreen_SetArea1Face.md)
 - Observed behaviours: [SpriteSheetPortraitAndPartFiles](../behaviors/SpriteSheetPortraitAndPartFiles.md)
 
 ## Notes

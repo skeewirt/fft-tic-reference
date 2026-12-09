@@ -14620,6 +14620,23 @@
       },
       "doc": "docs/functions/EventWindow_FocusChoiceOption.md"
     },
+    "EventWindow_LayoutBalloon": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 24,
+            "calls": "sha256:153ce463e44a48c547bdc81b5021e884ed0dc16bceeb73ba77910ed84300234e",
+            "insn_count": 48,
+            "mnemonics": "sha256:8eb47c92fc2fdf2320e31724e1b5484b16376125479bde3c47f8276e37b34a2e",
+            "size": 1907
+          },
+          "rva": "0x1389c4",
+          "size": 1907
+        }
+      },
+      "doc": "docs/functions/EventWindow_LayoutBalloon.md"
+    },
     "EventWindow_OnOptionEvent": {
       "area": "event-system",
       "builds": {
@@ -14670,6 +14687,23 @@
         }
       },
       "doc": "docs/functions/EventWindow_SideRecord.md"
+    },
+    "EventWindow_SizeBalloon": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:3d42c9bf72716582eec551e4ca61626f266400cb2211f4833452360605352b10",
+            "insn_count": 39,
+            "mnemonics": "sha256:d1118ef173fb5c6ba86a7b4a2f0fda881a7445db01c007c50039b8d2a16a05d1",
+            "size": 183
+          },
+          "rva": "0x13ab14",
+          "size": 183
+        }
+      },
+      "doc": "docs/functions/EventWindow_SizeBalloon.md"
     },
     "EventWork_RunCommand": {
       "area": "event-system",

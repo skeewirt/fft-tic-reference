@@ -16,6 +16,10 @@ Sets the node pivot (+72 / +76), marks the node dirty and invalidates the resolv
 
 - V: no change when equal. Otherwise +72 = x, +76 = y, +149 = 1; when u8 +140 != 0 the floats +132 and +136 are set to 0x7F7FFFFF (unresolved).
 
+## Referenced by
+
+- Called by: [EventWindow_LayoutBalloon](EventWindow_LayoutBalloon.md)
+
 ## Notes
 
 The name is ours (IDB: sub_1403EF704). 1131 hits per 4 s. Unlike GUINode_SetSize it does not touch byte +142; I: the file loader sets the explicit-pivot flag itself.

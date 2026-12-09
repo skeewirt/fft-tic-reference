@@ -34,4 +34,4 @@ Address and size are current-build values from `symbols/functions.json`. The cal
 
 ## Open questions
 
-The meaning of the target eligibility fields (+5 bit 2, +436, +0, +3) is unresolved.
+The meaning of the target eligibility fields +436, +0 and +3 is unresolved (+5 bit 0x04 is the protected-story-unit bit from the battle entry: such a target is refused).

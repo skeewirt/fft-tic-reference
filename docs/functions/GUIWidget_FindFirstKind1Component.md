@@ -16,6 +16,10 @@ Returns the first component of the widget whose type (comp+536) is 1 (index loop
 
 - V: n = (w+112 - w+104) / 8; for i in 0..n-1: when dword (comp_i + 536) = 1 returns comp_i; none returns 0.
 
+## Referenced by
+
+- Called by: [EventWindow_LayoutBalloon](EventWindow_LayoutBalloon.md)
+
 ## Notes
 
 The name is ours (IDB: sub_1403F9D6C). 2575 hits per 4 s. Family with sub_1403F9DA0 (28 hits, 181 callers: the addon vfunc_4 methods find 'the' root component this way; same result, no index variable) and sub_1403F9D18.

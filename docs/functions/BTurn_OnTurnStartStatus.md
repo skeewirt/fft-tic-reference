@@ -49,5 +49,5 @@ random dword. The status ids: `+0x61` 0x20 KO, 0x10 Undead, 0x02 Evading; `+0x63
 
 ## Open questions
 
-? what `+0x05` bit 0x04 and `+0x06` bits 0x09 stand for (units whose KO countdown never runs); ? the `+0x1BE+24` value
+? what `+0x06` bits 0x09 stand for (`+0x05` bit 0x04 is the protected-story-unit bit from the battle entry: see the UnitWorkRecord field +0x05); ? the `+0x1BE+24` value
 0x81 of the low-Brave path.

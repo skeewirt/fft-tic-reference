@@ -27,7 +27,7 @@ Recursive layout / update walk over a component's node tree (started at comp+272
 
 ## Referenced by
 
-- Called by: [GUIComponent_TickTree](GUIComponent_TickTree.md), [ScrollHelper_Bind](ScrollHelper_Bind.md)
+- Called by: [EventWindow_LayoutBalloon](EventWindow_LayoutBalloon.md), [GUIComponent_TickTree](GUIComponent_TickTree.md), [ScrollHelper_Bind](ScrollHelper_Bind.md)
 
 ## Notes
 

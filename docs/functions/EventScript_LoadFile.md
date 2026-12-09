@@ -19,6 +19,7 @@ Loads one event script file from the game's script folder into a caller buffer.
 - V: opens the file; on failure it returns 1 without touching the buffer.
 - V: on success it writes the file size plus 4 into the first four bytes of the buffer, then reads the whole file to `buffer + 4`, and closes the file; it returns 0.
 - I: the divisor 5 versus 3 reflects the enhanced and classic layouts, in which one event spans 5 or 3 original disc sectors.
+- V (seen live 2026-12-09): the file is read again each time its event loads: a changed script file ran at the next replay of its event, with no restart.
 
 ## State touched
 

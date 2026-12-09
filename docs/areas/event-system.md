@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 315, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flows: 7, Observed behaviours: 33, Tables: 29.
+Functions: 317, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flows: 7, Observed behaviours: 33, Tables: 29.
 
-## Functions (315)
+## Functions (317)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -145,9 +145,11 @@ Functions: 315, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [EventWindow_BindNodes](../functions/EventWindow_BindNodes.md) | `0x1401398F0` | Fills a node record of the event window from its layout by node name: text components, their text nodes, the option nodes, faces and name boards. |
 | [EventWindow_ChoiceInput](../functions/EventWindow_ChoiceInput.md) | `0x140136DB8` | One frame of a waiting choice in the event window: moves the cursor with up / down, takes a hover or a press on an option node, and on confirm reports the answer. |
 | [EventWindow_FocusChoiceOption](../functions/EventWindow_FocusChoiceOption.md) | `0x1401365AC` | Gives the input focus to one option node of the event window: the node the pad cursor and the finger point at. |
+| [EventWindow_LayoutBalloon](../functions/EventWindow_LayoutBalloon.md) | `0x1401389C4` | Lays out one dialogue balloon of the event window: hides the other text components, plays the layout states, sizes and places the balloon, sets the text, the face and the tail. |
 | [EventWindow_OnOptionEvent](../functions/EventWindow_OnOptionEvent.md) | `0x140135D18` | The event agent's handler for its window's option nodes: a focus (hover or pad) or a press on option `option`. |
 | [EventWindow_ShowChoiceCursor](../functions/EventWindow_ShowChoiceCursor.md) | `0x140136654` | Shows the finger cursor of the UI over the event window's focused option. |
 | [EventWindow_SideRecord](../functions/EventWindow_SideRecord.md) | `0x14013AAC8` | Returns one of the six 152-byte node records of the event window: one per balloon side and window size. |
+| [EventWindow_SizeBalloon](../functions/EventWindow_SizeBalloon.md) | `0x14013AB14` | Sets the size of a balloon root and, when the side is anchored, places it from its anchor and scale. |
 | [EventWork_RunCommand](../functions/EventWork_RunCommand.md) | `0x14024F5A0` | A command switch over per-slot work records of the event system: save, restore, select, read and commit commands, chosen by a command number. |
 | [GameData_ReadSectors](../functions/GameData_ReadSectors.md) | `0x1402F40C4` | The game's general data read entry point, expressed in the original disc layout: it reads a run of 2048-byte sectors of one kind of game file, and sends event scripts (kind 17) to EventScript_LoadFile. |
 | [GameData_StartTrackedRead](../functions/GameData_StartTrackedRead.md) | `0x1403434D0` | Waits for any earlier tracked read, records the new request in a status block and starts the sector read. |

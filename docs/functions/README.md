@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3037 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3039 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -866,9 +866,11 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EventWindow_BindNodes](EventWindow_BindNodes.md) | `0x1401398F0` | [Event system](../areas/event-system.md) | Fills a node record of the event window from its layout by node name: text components, their text nodes, the option nodes, faces and name boards. |
 | [EventWindow_ChoiceInput](EventWindow_ChoiceInput.md) | `0x140136DB8` | [Event system](../areas/event-system.md) | One frame of a waiting choice in the event window: moves the cursor with up / down, takes a hover or a press on an option node, and on confirm reports the answer. |
 | [EventWindow_FocusChoiceOption](EventWindow_FocusChoiceOption.md) | `0x1401365AC` | [Event system](../areas/event-system.md) | Gives the input focus to one option node of the event window: the node the pad cursor and the finger point at. |
+| [EventWindow_LayoutBalloon](EventWindow_LayoutBalloon.md) | `0x1401389C4` | [Event system](../areas/event-system.md) | Lays out one dialogue balloon of the event window: hides the other text components, plays the layout states, sizes and places the balloon, sets the text, the face and the tail. |
 | [EventWindow_OnOptionEvent](EventWindow_OnOptionEvent.md) | `0x140135D18` | [Event system](../areas/event-system.md) | The event agent's handler for its window's option nodes: a focus (hover or pad) or a press on option `option`. |
 | [EventWindow_ShowChoiceCursor](EventWindow_ShowChoiceCursor.md) | `0x140136654` | [Event system](../areas/event-system.md) | Shows the finger cursor of the UI over the event window's focused option. |
 | [EventWindow_SideRecord](EventWindow_SideRecord.md) | `0x14013AAC8` | [Event system](../areas/event-system.md) | Returns one of the six 152-byte node records of the event window: one per balloon side and window size. |
+| [EventWindow_SizeBalloon](EventWindow_SizeBalloon.md) | `0x14013AB14` | [Event system](../areas/event-system.md) | Sets the size of a balloon root and, when the side is anchored, places it from its anchor and scale. |
 | [EventWork_RunCommand](EventWork_RunCommand.md) | `0x14024F5A0` | [Event system](../areas/event-system.md) | A command switch over per-slot work records of the event system: save, restore, select, read and commit commands, chosen by a command number. |
 | [FaceNumber_Remap](FaceNumber_Remap.md) | `0x1400F8338` | [Graphics](../areas/graphics.md) | Replaces a few face numbers by the face the UI shows for them; every other number passes unchanged. |
 | [FaceTexture_FormatName](FaceTexture_FormatName.md) | `0x1400FC22C` | [Graphics](../areas/graphics.md) | Formats the texture name of a face: the format string of UI texture path row 4 with the face number and the colour. |

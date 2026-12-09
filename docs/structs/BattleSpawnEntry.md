@@ -35,7 +35,7 @@ One 40-byte entry of a scripted battle's entry block: the description of one uni
 | <a id="first_hand"></a>`0x15` | first_hand | `uint8` | V | Starting item of the first hand; same markers. |
 | <a id="second_hand"></a>`0x16` | second_hand | `uint8` | V | Starting item of the second hand; same markers. |
 | <a id="byte_23"></a>`0x17` | byte_23 | `uint8` | V | Copied to work +4 (Unit_ApplySpawnRecord); its meaning is not decoded. |
-| <a id="side_presence"></a>`0x18` | side_presence | `uint8` | V | Copied to work +5 and work +494: bits 0x30 = side, bits 0xC0 = presence at battle start (see Battle_PlaceEntryUnits). |
+| <a id="side_presence"></a>`0x18` | side_presence | `uint8` | V | Copied to work +5 and work +494: bits 0x30 = side, bits 0xC0 = presence at battle start (see Battle_PlaceEntryUnits). Counted in the stock entry files (224..227, 892; 2026-12-09): 1,279 units on side 0 and 4,437 on side 1, none on side 2 or 3. Bit 0x04 is set on 298 stock entries (88 on side 0, 210 on side 1; 246 of them named story units such as Delita and Argath as guests, Wiegraf and Belias as enemies; it marks a protected story unit: see the UnitWorkRecord field +0x05). Boco (name byte 118) has three entries: Windflat Mill (key 400) 0x94, Araguay Woods (key 404) 0x84, Monastery Vaults fifth level (key 566) 0x90. |
 | <a id="tile_x"></a>`0x19` | tile_x | `uint8` | V | Starting tile x, copied to work +79 (Battle_PlaceEntryUnits). |
 | <a id="tile_y"></a>`0x1A` | tile_y | `uint8` | V | Starting tile y, copied to work +80. |
 | <a id="layer_facing"></a>`0x1B` | layer_facing | `uint8` | V | Bit 7 = the tile's upper height layer, low bits = facing; merged into work +81 (Battle_PlaceEntryUnits). |

@@ -20,7 +20,7 @@ Returns one of the six 152-byte node records of the event window: one per balloo
 
 ## Referenced by
 
-- Called by: [EventWindow_FocusChoiceOption](EventWindow_FocusChoiceOption.md)
+- Called by: [EventWindow_FocusChoiceOption](EventWindow_FocusChoiceOption.md), [EventWindow_LayoutBalloon](EventWindow_LayoutBalloon.md)
 
 ## Notes
 

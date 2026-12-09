@@ -18,6 +18,7 @@ Copies a dialogue line into a text record and finds its choice: whether it has o
 - V: looks for the tags `<cursor>` and `<cursorend>` in the copy at +520; with both present it sets byte +1584 to 1, counts the newline bytes before `<cursor>` into dword +1576 (the first option line) and the newline bytes before `<cursorend>` into dword +1580 (the last option line); with either missing it clears byte +1584.
 - V: the count walks the text one character at a time with sub_1400796D0 and adds one for each character that is a newline byte, so the number of options is the last line minus the first plus one, with no upper bound.
 - V (seen live 2026-12-09): a line with `<cursor>` and three numbered lines gave the event window first option 0 and last option 2.
+- V (seen live 2026-12-09, a trace of both): it runs for every dialogue line, choice or not, in the same frame as and just before EventWindow_LayoutBalloon lays the line's balloon out, so the copy at record +520 is the line the balloon is about to show.
 
 ## State touched
 

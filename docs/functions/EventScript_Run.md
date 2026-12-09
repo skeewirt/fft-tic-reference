@@ -59,6 +59,7 @@ The event interpreter: it walks the loaded event script one instruction at a tim
 - V: opcode 0x43, the mode 1, mode 6, mode 11 and mode 18 branches can end the section early, which skips the branches after them.
 - V: at its start (unless word_140D408E8 is set) it waits for tasks 2 to 13 of the second task table to end (SceneTask_WaitEnded) and then for sub_1402737D8 to return 0, before the first instruction runs. Seen live 2026-12-07: an event started while a unit's command menu was up (task 8, BattleCommand_MenuTaskEntry) waited until the command was chosen, then ran.
 - V: after that it resets g_EventCharaDrawSlots (all four words 1000), so references 100 to 103 name nothing until an instruction of the script fills them: the instruction handled at 0x14023C8D0 (its opcode not yet named) creates a scene object in the first free slot of 21 and stores that slot in word n (its operand byte +3).
+- V (read 2026-12-09, and traced live): each instruction is fetched at 0x14023B01E with ecx = the opcode, rax = the script base, r14 = the first operand byte and the instruction's offset in the stack slot at rbp - 0x40; jump searches go through EventScript_FindOpcode / EventScript_FindInstruction, so one hit there is one executed instruction (seen: a choice's copy into a variable ran as VarZero, VarAddVar from variable 24, VarAdd, then the next DisplayMessage).
 
 ## State touched
 
