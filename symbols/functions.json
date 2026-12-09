@@ -14008,6 +14008,23 @@
       },
       "doc": "docs/functions/EventText_FindMessage.md"
     },
+    "EventText_GetLine": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:592e503720c39b38342a58bbe5d08fa011e4432021da0c80ace4eeb29bb61076",
+            "insn_count": 17,
+            "mnemonics": "sha256:e44fb2225255d394fd9f1d4bd968a415b484b06234fcb4900202b25d7aaeebea",
+            "size": 53
+          },
+          "rva": "0x1db0fc",
+          "size": 53
+        }
+      },
+      "doc": "docs/functions/EventText_GetLine.md"
+    },
     "EventText_NextChar": {
       "area": "event-system",
       "builds": {

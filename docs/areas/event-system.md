@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 307, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flows: 7, Observed behaviours: 33, Tables: 29.
+Functions: 308, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flows: 7, Observed behaviours: 33, Tables: 29.
 
-## Functions (307)
+## Functions (308)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -116,6 +116,7 @@ Functions: 307, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [EventTask_WaitFrame](../functions/EventTask_WaitFrame.md) | `0x1402F2C14` | The event system's wait-one-frame primitive: moves on to the next runnable task, refreshes the held-button repeat state, then yields. |
 | [EventTasks_Init](../functions/EventTasks_Init.md) | `0x1402EA2F0` | Initialises the first task group: points its task table, variable store and event buffer at their storage. |
 | [EventText_FindMessage](../functions/EventText_FindMessage.md) | `0x1402DDBC8` | Finds an event message in memory from its packed 16-bit reference and returns a pointer to the start of its text. |
+| [EventText_GetLine](../functions/EventText_GetLine.md) | `0x1401DB0FC` | Returns the text of a dialogue line from the event's current text resource (the loaded scenario text file), or null. |
 | [EventText_NextChar](../functions/EventText_NextChar.md) | `0x140221404` | Advances through an event message byte stream by one position, following the stream's back-reference codes. |
 | [EventText_ParseCommands](../functions/EventText_ParseCommands.md) | `0x1401E226C` | Scans an event window's text for command tags (<name>, <name=value>, <name(...)>), records the ones with a meaning for the window and cuts them out of the text. |
 | [EventThread_PumpAudioWhileBusy](../functions/EventThread_PumpAudioWhileBusy.md) | `0x140343564` | Loops, one frame at a time, until the high dword of `qword_141856AB0` (0x141856AB4) is zero; each pass services the audio command queue and hands the baton back to the scheduler. |
