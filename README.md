@@ -2,13 +2,13 @@
 
 Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS: The Ivalice Chronicles** (`FFT_enhanced.exe`): functions, runtime structures, globals, registries, shaders, render targets, file formats, flows and observed behaviours, every fact tagged by how it was established.
 
-5491 records in 12 kinds; 3039 functions.
+5493 records in 12 kinds; 3040 functions.
 
 ## By kind
 
 | Kind | Records | What it covers |
 |---|---|---|
-| [Functions](docs/functions/README.md) | 3039 | Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes. |
+| [Functions](docs/functions/README.md) | 3040 | Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes. |
 | [Event opcodes](docs/opcodes/README.md) | 242 | The event script language: one flat data record per opcode (format: docs/guides/opcodes-format.md). Index page only; the records are the documentation. |
 | [Structures](docs/structs/README.md) | 593 | Runtime records: objects and blocks the game keeps in memory, field by field, with who writes and who reads each field. |
 | [Globals](docs/globals/README.md) | 364 | Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json). |
@@ -16,7 +16,7 @@ Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS:
 | [Shaders](docs/shaders/README.md) | 9 | GPU shader programs from the game's technique files: stage, interface, bindings and what they compute (in words; no bytecode). |
 | [Shader programs](docs/programs/README.md) | 4 | Engine shader programs: a selector and program index resolved to its vertex and pixel shader, and the passes that use it. |
 | [Render targets](docs/render-targets/README.md) | 8 | GPU surfaces the renderer keeps by index: size, format and what each one holds at which point of the frame. |
-| [File formats](docs/formats/README.md) | 27 | Layouts of the game's file formats (described, never copied): headers, records, string pools. |
+| [File formats](docs/formats/README.md) | 28 | Layouts of the game's file formats (described, never copied): headers, records, string pools. |
 | [Flows](docs/flows/README.md) | 56 | Ordered sequences across functions and state: what happens in which order (a frame, a render pass, a load), and why the order matters. |
 | [Observed behaviours](docs/behaviors/README.md) | 403 | Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence. |
 | [Tables](docs/tables/README.md) | 676 | Where the game keeps its data tables, NXD files and the fixed tables inside the executable: what each holds, how it is keyed, how big its rows are, and which code reads it. Describes the tables; it does not reproduce their contents. |
@@ -34,7 +34,7 @@ Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS:
 | [Event commands](docs/areas/event-commands.md) | Functions: 59 |
 | [Event system](docs/areas/event-system.md) | Functions: 317, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flows: 7, Observed behaviours: 33, Tables: 29 |
 | [Battle formulas](docs/areas/formulas.md) | Functions: 161, Globals: 2, Observed behaviours: 5 |
-| [Graphics](docs/areas/graphics.md) | Functions: 215, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 2, Flows: 7, Observed behaviours: 68, Tables: 47 |
+| [Graphics](docs/areas/graphics.md) | Functions: 216, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 3, Flows: 7, Observed behaviours: 68, Tables: 47 |
 | [Input](docs/areas/input.md) | Functions: 24, Structures: 12, Globals: 1, Registries: 3, Flows: 1, Observed behaviours: 2, Tables: 9 |
 | [Items and shops](docs/areas/items.md) | Functions: 114, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 19, Tables: 33 |
 | [Job data](docs/areas/job-data.md) | Functions: 51, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 35, Tables: 15 |

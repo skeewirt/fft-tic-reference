@@ -2,9 +2,9 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 215, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 2, Flows: 7, Observed behaviours: 68, Tables: 47.
+Functions: 216, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 3, Flows: 7, Observed behaviours: 68, Tables: 47.
 
-## Functions (215)
+## Functions (216)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -12,6 +12,7 @@ Functions: 215, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [Battle_JoinUnitAndLoad](../functions/Battle_JoinUnitAndLoad.md) | `0x1401F2E4C` | The mid-battle join: runs Battle_AddJoinedUnit, then the look loader once per frame until it returns 0. |
 | [BattleFormation_DrawUnits](../functions/BattleFormation_DrawUnits.md) | `0x140216EB4` | The battle formation draw (called from sub_140213F14): per unit index 0..20 it reads the CharShape row of the scene object's sprite byte for the draw height. |
 | [BattleLoad_StepFresh](../functions/BattleLoad_StepFresh.md) | `0x1403044EC` | State machine of one battle scene load: prepares, builds the roster queue, loads every queued look through CharaPalette_ReloadForShape and starts the battle turn engine. |
+| [BattleWepFile_Load](../functions/BattleWepFile_Load.md) | `0x14026EA7C` | Puts the battle weapon and effect file (format BattleWepFile) into place: the weapon palettes and the effect palettes into two tables of the sprite state, and its three 4-bit pictures and one palette row into the... |
 | [BlendDesc_FromWords](../functions/BlendDesc_FromWords.md) | `0x140051284` | Unpacks packed render-target blend words into the Direct3D 12 blend description array of a pipeline state. |
 | [Camera_UpdateMatrices](../functions/Camera_UpdateMatrices.md) | `0x1403A5674` | Per-frame update of a render camera (vftable faith::Graphics::Object::Camera slot at 0x140720AF8): rebuilds its view matrix, projection matrix, view-projection matrix, inverses, and sets a 'changed' flag when... |
 | [Camera_UpdateSecondaryView](../functions/Camera_UpdateSecondaryView.md) | `0x1403A5ECC` | Tail of Camera_UpdateMatrices: builds the second view (the one belonging to the render target object at target+32), its view-projection and inverse, with the same epsilon dirty tracking. |
@@ -352,10 +353,11 @@ Functions: 215, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [RT3_EffectAlpha](../render-targets/RT3_EffectAlpha.md) | RT 3 | output size (1280 x 720 at 720p) | `R8G8B8A8_UNORM` | Effect alpha atlas: each layer with a drop shadow copies its alpha here (inside its atlas rectangle), the UI blur blurs it in place, and the shadow pass samples it. |
 | [UITarget_Frame](../render-targets/UITarget_Frame.md) | per-type slot 2 (Renderer +0x5CB8 + 800 x type) | output size (1280 x 720 at 720p) | `UNORM (8 bits per channel by the captures)` | The UI frame target: the render target every layer blit composites onto (GUILayer_BlitFinal, GUILayer_BlurShadowPass and the glow pass take it from the same per-type table entry, slot 2 of the 800-byte row of the... |
 
-## File formats (2)
+## File formats (3)
 
 | Name | Extension | Summary |
 |---|---|---|
+| [BattleWepFile](../formats/BattleWepFile.md) |  | fftpack/unit/battle_wep_spr.bin (85,504 bytes): the held-weapon picture and the attack-effect pictures of battle, each with its own palettes. |
 | [SpriteSheetEntries](../formats/SpriteSheetEntries.md) | `(g2d entries)` | The sprite data of a unit look: two HD sheet entries, the classic sprite file and its palette rows. |
 | [tec](../formats/tec.md) | `.tec` | Shader technique file (for example uirender.tec): the DXBC shader containers of a technique, its programs, sampler presets and the binding tables that tie each shader's registers to engine names. |
 

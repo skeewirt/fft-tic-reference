@@ -3009,6 +3009,23 @@
       },
       "doc": "docs/functions/BattleVoice_UsesRows2And3.md"
     },
+    "BattleWepFile_Load": {
+      "area": "graphics",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:1eb495a98bf5106fc658c0847277155eae9038e75057ab54e472ff4d98fcb1a4",
+            "insn_count": 48,
+            "mnemonics": "sha256:b94d6f389579034f89b221fe0354e2ae6eef473a6f435db7b1c722f204a00a30",
+            "size": 247
+          },
+          "rva": "0x26ea7c",
+          "size": 247
+        }
+      },
+      "doc": "docs/functions/BattleWepFile_Load.md"
+    },
     "Battle_AITurnPrepare": {
       "area": "battle",
       "builds": {

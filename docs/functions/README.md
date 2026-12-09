@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3039 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3040 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -233,6 +233,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleVoice_TickQueue](BattleVoice_TickQueue.md) | `0x1401EC6F8` | [Battle](../areas/battle.md) | Counts down the delays of queued voice cues and plays the ones that are due. |
 | [BattleVoice_UsesRows2And3](BattleVoice_UsesRows2And3.md) | `0x1401ECEFC` | [Battle](../areas/battle.md) | Tells whether a voice line may be swapped for rows 2 or 3. |
 | [BattleVoiceGroupRate_Chance](BattleVoiceGroupRate_Chance.md) | `0x1401ED12C` | [Battle](../areas/battle.md) | Returns the play chance in percent of a voice line for the speaker's group. |
+| [BattleWepFile_Load](BattleWepFile_Load.md) | `0x14026EA7C` | [Graphics](../areas/graphics.md) | Puts the battle weapon and effect file (format BattleWepFile) into place: the weapon palettes and the effect palettes into two tables of the sprite state, and its three 4-bit pictures and one palette row into the... |
 | [BgmMode_BuildLists](BgmMode_BuildLists.md) | `0x1401C850C` | [UI framework](../areas/ui-framework.md) | Builds the two track lists of the music player screen from the BGMMode table. |
 | [BgmMode_DrawRow](BgmMode_DrawRow.md) | `0x1401C7DAC` | [UI framework](../areas/ui-framework.md) | Draws one row of the music player list. |
 | [BgmMode_OnTabButton](BgmMode_OnTabButton.md) | `0x1401C8250` | [UI framework](../areas/ui-framework.md) | Switches the music player's list when a tab button is pressed. |

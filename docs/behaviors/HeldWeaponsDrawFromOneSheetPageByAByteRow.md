@@ -21,6 +21,8 @@ The weapon a unit holds is drawn from one sheet: g2d entry 161, 512 x 512 pixels
 - V: HdLayer_BuildTextures reads a group's sheet entry into a buffer of 0x80000 bytes allocated once (512 wide, 4 bits a pixel: 2,048 rows) and keys a group texture by the palette colours and the rectangle.
 - V (data): entry 161 of the shipped g2d.dat inflates to 131,072 bytes; the stock strips (byte +1 of the palette rows) are 0..28 in steps of 2 for knives, 8 and 10 for ninja blades, 0..6 and 14 for swords, 12 and 14 for knight's swords, 16 and 18 for katanas, 22 and 24 for rods, 26 and 28 for staves; most other categories use 0 to 6.
 - I: a category's frames sit at their own places on the sheet and the strip moves them down, so one strip number names different art in different categories.
+- I (2026-12-09): kind 8 (mode 2, no strip) draws from texture page 8, the video memory at x 512 where BattleWepFile_Load puts the effect pictures (slash streaks and hit bursts); with no HD branch for kind 8, the attack effects keep the classic picture in the HD renderer.
+- V (data, 2026-12-09): entry 160 (kind 11) holds the Chicken and Toad sprites, treasure chests and crystals; entry 158 (kind 30) the battle item pictures in the classic item grid at twice the size (ItemIcon_Set: column (tile + tile / 15) mod 16, row tile / 15 + 2, 32 x 32 HD pixels a tile).
 
 ## Notes
 
@@ -28,4 +30,4 @@ Seen in a picture of the shipped entry: every region of the sheet holds art. The
 
 ## Open questions
 
-? what draws with kind 8 (mode 2, no strip); ? the art of entries 160 (kind 11) and 158 (kind 30) beyond chests, crystals and monster pieces seen in entry 160.
+? the art of entry 158 (kind 30) beyond the battle item pictures; ? which palettes the pieces of entry 160 take.
