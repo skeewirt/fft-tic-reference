@@ -16,7 +16,7 @@ Puts the battle weapon and effect file (format BattleWepFile) into place: the we
 
 - V: copies the 512 bytes at file +0 (16 palettes) to 0x140D35750, the table ItemSprite_LoadPalettes picks a held item's two palettes from.
 - V: sends the picture at file +512 to the video memory at x 576, y 0, 256 x 256 pixels (sub_140260718, which hands a rectangle of width / 4 to VramPage_CopyRect).
-- V: copies the 512 bytes at file +33792 to 0x140D35950, and sends the picture that starts at the same offset to x 512, y 0, 256 x 256 pixels (its first four rows are those palette bytes).
+- V: copies the 512 bytes at file +33280 to 0x140D35950 (the copy loop indexes the source from 0x140D35950 and the destination from 0x140D35750 + 512, so the two bases cancel 0x200), and sends the picture at file +33792 to x 512, y 0, 256 x 256 pixels.
 - V: copies the palette at file +66560 into row 0 of palette bank 11 (ClutBank_CopyRow(file + 66560, 11, 0)), and sends the picture at file +67072 to x 512, y 112, 256 x 144 pixels, over rows 112..255 of the previous picture.
 
 ## State touched

@@ -23,6 +23,7 @@ The weapon a unit holds is drawn from one sheet: g2d entry 161, 512 x 512 pixels
 - I: a category's frames sit at their own places on the sheet and the strip moves them down, so one strip number names different art in different categories.
 - I (2026-12-09): kind 8 (mode 2, no strip) draws from texture page 8, the video memory at x 512 where BattleWepFile_Load puts the effect pictures (slash streaks and hit bursts); with no HD branch for kind 8, the attack effects keep the classic picture in the HD renderer.
 - V (data, 2026-12-09): entry 160 (kind 11) holds the Chicken and Toad sprites, treasure chests and crystals; entry 158 (kind 30) the battle item pictures in the classic item grid at twice the size (ItemIcon_Set: column (tile + tile / 15) mod 16, row tile / 15 + 2, 32 x 32 HD pixels a tile).
+- V (seen live 2026-12-09, world map after a load): the 16 palettes ItemIcon_Set points at (video memory x 640 + 16 x (p mod 8), y 254 + p / 8) are byte for byte palettes 0..15 of fftpack/event_item_bin.en.bin from +32768.
 
 ## Notes
 
