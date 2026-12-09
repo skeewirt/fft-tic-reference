@@ -16,6 +16,7 @@ The tab-filtered ability list of a job's skillset (its JobTable row byte 0), or 
 
 - V: the job's row is read when job < the bound (0xAE stock), else through a null pointer.
 - V: then searches the first row (0 up to the same bound) whose skillset equals the job's: found -> that skillset, not found -> defaultSkillset; tail-calls Skillset_BuildTabAbilityList(skillset, tab, unitFlags).
+- V (seen live 2026-12-08): the job screen of a generic unit whose current job Job_IsHiddenFromTree reports hidden has a one-entry job list, and Job Abilities there reached this function through JobScreen_BuildJobTabRows with job 0xFFFF: the null row read faulted (the game closed).
 
 ## State touched
 
@@ -28,7 +29,7 @@ The tab-filtered ability list of a job's skillset (its JobTable row byte 0), or 
 
 ## Notes
 
-None recorded.
+Cross-check note: 0xFFFF is the job id the caller passed (the end-of-list word), not a constant of this body.
 
 ## Open questions
 
