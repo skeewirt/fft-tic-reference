@@ -24,7 +24,7 @@ Scene task that refreshes the battle message when a unit's turn starts: writes t
 
 ## State touched
 
-- Calls: [BattleMsg_SetKind6](BattleMsg_SetKind6.md), [SceneTask_Start](SceneTask_Start.md), [SceneTask_Terminate](SceneTask_Terminate.md), [GUINode_FindState](GUINode_FindState.md), [GUINode_StopState](GUINode_StopState.md), [UIName_Key](UIName_Key.md), [sub_1402371F8](sub_1402371F8.md)
+- Calls: [BattleMsg_SetKind6](BattleMsg_SetKind6.md), [SceneTask_Start](SceneTask_Start.md), [SceneTask_Terminate](SceneTask_Terminate.md), [GUINode_FindState](GUINode_FindState.md), [GUINode_StopState](GUINode_StopState.md), [UIName_Key](UIName_Key.md)
 
 ## Referenced by
 

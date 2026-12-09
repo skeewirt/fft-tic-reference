@@ -2,9 +2,9 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 216, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 3, Flows: 7, Observed behaviours: 68, Tables: 47.
+Functions: 217, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 4, Flows: 7, Observed behaviours: 68, Tables: 47.
 
-## Functions (216)
+## Functions (217)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -78,6 +78,7 @@ Functions: 216, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [HdSheetGroups_ClearUsedMarks](../functions/HdSheetGroups_ClearUsedMarks.md) | `0x14041E3D8` | Called at the end of every HD texture pass: in each of the 20 sheet groups, frees the pieces and palette entries nothing used this frame and clears the used marks for the next one. |
 | [HdSheetGroups_ConstructAll](../functions/HdSheetGroups_ConstructAll.md) | `0x14000F094` | A static initializer: builds the 20 battle HD sheet groups (HdSheetGroup_Construct on each) and registers HdSheetGroups_DestroyAll to run at exit. |
 | [HdSheetGroups_DestroyAll](../functions/HdSheetGroups_DestroyAll.md) | `0x14060FDB8` | The exit-time destructor of the 20 battle HD sheet groups, last to first. |
+| [HeldItemFrames_Parse](../functions/HeldItemFrames_Parse.md) | `0x14026E65C` | Turns a held-item frame file (format HeldItemFrameFile) into the 6,208-byte table EquipSprite_BuildPieces reads: 32 type bases, then 512 frame pointers. |
 | [LayerBinds_Push](../functions/LayerBinds_Push.md) | `0x1403A83B0` | Appends a (slot, resource) pair to the binder's per-layer (mode 1) or per-target (mode 2) vectors; the pairs are replayed into a render command by LayerBinds_Replay. |
 | [LayerBinds_RecordAllLayers](../functions/LayerBinds_RecordAllLayers.md) | `0x1403A82A8` | Walks every live render layer and records the per-layer shader-resource binds for those flagged as recordable. |
 | [LayerBinds_RecordLayer](../functions/LayerBinds_RecordLayer.md) | `0x1403A8354` | Records two bind entries for one layer: the per-group constant buffer and, if the layer has a render target, that target's buffer. |
@@ -353,11 +354,12 @@ Functions: 216, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [RT3_EffectAlpha](../render-targets/RT3_EffectAlpha.md) | RT 3 | output size (1280 x 720 at 720p) | `R8G8B8A8_UNORM` | Effect alpha atlas: each layer with a drop shadow copies its alpha here (inside its atlas rectangle), the UI blur blurs it in place, and the shadow pass samples it. |
 | [UITarget_Frame](../render-targets/UITarget_Frame.md) | per-type slot 2 (Renderer +0x5CB8 + 800 x type) | output size (1280 x 720 at 720p) | `UNORM (8 bits per channel by the captures)` | The UI frame target: the render target every layer blit composites onto (GUILayer_BlitFinal, GUILayer_BlurShadowPass and the glow pass take it from the same per-type table entry, slot 2 of the 800-byte row of the... |
 
-## File formats (3)
+## File formats (4)
 
 | Name | Extension | Summary |
 |---|---|---|
 | [BattleWepFile](../formats/BattleWepFile.md) |  | fftpack/unit/battle_wep_spr.bin (85,504 bytes): the held-weapon picture and the attack-effect pictures of battle, each with its own palettes. |
+| [HeldItemFrameFile](../formats/HeldItemFrameFile.md) |  | fftpack/unit/battle_wep1_shp.bin and battle_wep2_shp.bin: the frames a held item (weapon, shield) is drawn with, per animation type. |
 | [SpriteSheetEntries](../formats/SpriteSheetEntries.md) | `(g2d entries)` | The sprite data of a unit look: two HD sheet entries, the classic sprite file and its palette rows. |
 | [tec](../formats/tec.md) | `.tec` | Shader technique file (for example uirender.tec): the DXBC shader containers of a technique, its programs, sampler presets and the binding tables that tie each shader's registers to engine names. |
 

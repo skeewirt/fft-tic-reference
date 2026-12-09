@@ -25,7 +25,7 @@ Builds the command list for the active unit: it asks the list builder for the co
 
 ## State touched
 
-- Calls: [sub_14030E010](sub_14030E010.md), [EventText_FindMessage](EventText_FindMessage.md), [Unit_GetActionGateState](Unit_GetActionGateState.md), [EventVar_Read](EventVar_Read.md)
+- Calls: [EventText_FindMessage](EventText_FindMessage.md), [Unit_GetActionGateState](Unit_GetActionGateState.md), [EventVar_Read](EventVar_Read.md)
 
 ## Notes
 

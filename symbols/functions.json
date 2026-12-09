@@ -51,6 +51,23 @@
       },
       "doc": "docs/functions/AbilityHelp_SetCostSpeedElement.md"
     },
+    "AbilityIcon_FormatPath": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:752bf7b4ef2fd7b3a2d17ec1a28e91ed1968a481563a0b15e68f3bc22e22f92a",
+            "insn_count": 28,
+            "mnemonics": "sha256:931d5dc504d1520b571730d9b0a0acb531c7b754629d1d75fcd89b66613a6264",
+            "size": 107
+          },
+          "rva": "0xfbff8",
+          "size": 107
+        }
+      },
+      "doc": "docs/functions/AbilityIcon_FormatPath.md"
+    },
     "AbilityRow_FillFixedOrTerrain": {
       "area": "battle",
       "builds": {
@@ -1088,6 +1105,23 @@
       },
       "doc": "docs/functions/BUi_BattleMenuWindowsSetPage.md"
     },
+    "BUi_CommandAddonBind": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 11,
+            "calls": "sha256:ae44359996513e3748fdb5c8650c41f4621001c49a8b57f50cb8c21e700dd886",
+            "insn_count": 48,
+            "mnemonics": "sha256:20665f17f72162a93abe3784b42a13ec596baff4235847c7fbd618091f55b74c",
+            "size": 1531
+          },
+          "rva": "0x153260",
+          "size": 1531
+        }
+      },
+      "doc": "docs/functions/BUi_CommandAddonBind.md"
+    },
     "BUi_CommandAddonCtor": {
       "area": "battle",
       "builds": {
@@ -1104,6 +1138,57 @@
         }
       },
       "doc": "docs/functions/BUi_CommandAddonCtor.md"
+    },
+    "BUi_CommandAddonFillActionMenu": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 15,
+            "calls": "sha256:7f30e375586ce159d46d03d937fc3510940ee97a1433ae5534386ff381a5cb73",
+            "insn_count": 48,
+            "mnemonics": "sha256:b9a3152f9a70b89bfe7786eddac5d122536bb5ef1daf385a1611ee5f81828c9a",
+            "size": 1630
+          },
+          "rva": "0x1560d0",
+          "size": 1630
+        }
+      },
+      "doc": "docs/functions/BUi_CommandAddonFillActionMenu.md"
+    },
+    "BUi_CommandAddonSelectRadio": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 6,
+            "calls": "sha256:f867b135fb1644cef6b2be7c728fef6dbe5f1511e65a2da4d48ee0d0542e99ce",
+            "insn_count": 48,
+            "mnemonics": "sha256:250ec760aabbf8afb7e8dd9394fbcd06c229a62618161b7ae5e7f5909eeb27a4",
+            "size": 355
+          },
+          "rva": "0x156730",
+          "size": 355
+        }
+      },
+      "doc": "docs/functions/BUi_CommandAddonSelectRadio.md"
+    },
+    "BUi_CommandAddonSetListTitle": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 11,
+            "calls": "sha256:cf2b4c7fb619e0fc84ee6c1b8e6f5cc3c18be69a67d6b37df7cb082eb2ded483",
+            "insn_count": 48,
+            "mnemonics": "sha256:fb22b5ed2cd7149918e8eedbe8bb8cb38902c648b04a820de55c741b6bec2ca5",
+            "size": 807
+          },
+          "rva": "0x156b40",
+          "size": 807
+        }
+      },
+      "doc": "docs/functions/BUi_CommandAddonSetListTitle.md"
     },
     "BannerWord_Draw": {
       "area": "battle",
@@ -1496,6 +1581,23 @@
       },
       "doc": "docs/functions/BattleCapture_CopyFaceValues.md"
     },
+    "BattleCommandUi_SetEntry": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 29,
+            "mnemonics": "sha256:cc90250f109ed1402e8a6853dd77bde16ce37d52d70e4ddf5babd44e0af64418",
+            "size": 108
+          },
+          "rva": "0xe4bdc",
+          "size": 108
+        }
+      },
+      "doc": "docs/functions/BattleCommandUi_SetEntry.md"
+    },
     "BattleCommand_BuildMenu": {
       "area": "battle",
       "builds": {
@@ -1869,6 +1971,23 @@
         }
       },
       "doc": "docs/functions/BattleMenuB_ClearCommandList.md"
+    },
+    "BattleMenu_BuildAbilityCommands": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 6,
+            "calls": "sha256:864ffae97c50dd7ce2d16d45ed6c4d628e70ecd9cd659e1d5773b05773beb843",
+            "insn_count": 48,
+            "mnemonics": "sha256:2baf51c1cbaa39dcbcb047f6b1517fb543dc418ed57ceadab5932cd885289c4b",
+            "size": 666
+          },
+          "rva": "0x2371f8",
+          "size": 666
+        }
+      },
+      "doc": "docs/functions/BattleMenu_BuildAbilityCommands.md"
     },
     "BattleMenu_BuildCommandList": {
       "area": "ui-framework",
@@ -22627,6 +22746,23 @@
       },
       "doc": "docs/functions/HdSheetGroups_DestroyAll.md"
     },
+    "HeldItemFrames_Parse": {
+      "area": "graphics",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:2cab5faa4af67cb917076c9f9314b028e8b44765767f1625848db3a81fbdddd0",
+            "size": 242
+          },
+          "rva": "0x26e65c",
+          "size": 242
+        }
+      },
+      "doc": "docs/functions/HeldItemFrames_Parse.md"
+    },
     "HelpMessage_Open": {
       "area": "ui-framework",
       "builds": {
@@ -24003,6 +24139,23 @@
         }
       },
       "doc": "docs/functions/JobCommandTable_GetRow.md"
+    },
+    "JobCommand_FormatIconPath": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:b72f1bf59f9e182b29fe256918ca875b28434d45e1084b022f2df383658dd86d",
+            "insn_count": 28,
+            "mnemonics": "sha256:6d66cb0c940cbcd094dd4c248533f36b053111962bb1ce49261a67c57d17cfc3",
+            "size": 92
+          },
+          "rva": "0xfbf9c",
+          "size": 92
+        }
+      },
+      "doc": "docs/functions/JobCommand_FormatIconPath.md"
     },
     "JobCommand_SameGroup": {
       "area": "job-data",
@@ -39610,6 +39763,23 @@
       },
       "doc": "docs/functions/UIRadioButtonMenu_AddItem.md"
     },
+    "UIRadioButtonMenu_BindByNames": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:5b470a48b9d3770dce13955fbec62dcdde3c6187443b28ca525e1d1289303b32",
+            "insn_count": 48,
+            "mnemonics": "sha256:795a61c7f05ff0672372d4f69c06536b9cccf7318e85b2fdb39a7afa44d75cf6",
+            "size": 196
+          },
+          "rva": "0x2ad68c",
+          "size": 196
+        }
+      },
+      "doc": "docs/functions/UIRadioButtonMenu_BindByNames.md"
+    },
     "UIRender_AccumulateQuadBounds": {
       "area": "graphics",
       "builds": {
@@ -41870,6 +42040,23 @@
         }
       },
       "doc": "docs/functions/Unit_ListArithmeticksSpells.md"
+    },
+    "Unit_ListBattleCommands": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:7928077ba4606940e77e1acd7283e8903ad9ce0b1331e076eb63b642f8b496ab",
+            "insn_count": 48,
+            "mnemonics": "sha256:ff9b6d3ee2897d81e2d0dd6290693897130c4cae3dcebf1bae75c85eb282a8cd",
+            "size": 353
+          },
+          "rva": "0x30e010",
+          "size": 353
+        }
+      },
+      "doc": "docs/functions/Unit_ListBattleCommands.md"
     },
     "Unit_ListIaidoItems": {
       "area": "battle",
@@ -45271,23 +45458,6 @@
       },
       "doc": "docs/functions/sub_140153CA0.md"
     },
-    "sub_1401560D0": {
-      "area": "battle",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 15,
-            "calls": "sha256:7f30e375586ce159d46d03d937fc3510940ee97a1433ae5534386ff381a5cb73",
-            "insn_count": 48,
-            "mnemonics": "sha256:b9a3152f9a70b89bfe7786eddac5d122536bb5ef1daf385a1611ee5f81828c9a",
-            "size": 1630
-          },
-          "rva": "0x1560d0",
-          "size": 1630
-        }
-      },
-      "doc": "docs/functions/sub_1401560D0.md"
-    },
     "sub_14016E60C": {
       "area": "errands",
       "builds": {
@@ -46732,23 +46902,6 @@
         }
       },
       "doc": "docs/functions/sub_140236468.md"
-    },
-    "sub_1402371F8": {
-      "area": "battle",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 6,
-            "calls": "sha256:864ffae97c50dd7ce2d16d45ed6c4d628e70ecd9cd659e1d5773b05773beb843",
-            "insn_count": 48,
-            "mnemonics": "sha256:2baf51c1cbaa39dcbcb047f6b1517fb543dc418ed57ceadab5932cd885289c4b",
-            "size": 666
-          },
-          "rva": "0x2371f8",
-          "size": 666
-        }
-      },
-      "doc": "docs/functions/sub_1402371F8.md"
     },
     "sub_140237CD0": {
       "area": "battle",
@@ -49452,23 +49605,6 @@
         }
       },
       "doc": "docs/functions/sub_14030DD8C.md"
-    },
-    "sub_14030E010": {
-      "area": "battle",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 2,
-            "calls": "sha256:7928077ba4606940e77e1acd7283e8903ad9ce0b1331e076eb63b642f8b496ab",
-            "insn_count": 48,
-            "mnemonics": "sha256:ff9b6d3ee2897d81e2d0dd6290693897130c4cae3dcebf1bae75c85eb282a8cd",
-            "size": 353
-          },
-          "rva": "0x30e010",
-          "size": 353
-        }
-      },
-      "doc": "docs/functions/sub_14030E010.md"
     },
     "sub_14030E174": {
       "area": "battle",

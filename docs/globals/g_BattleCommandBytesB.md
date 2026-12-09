@@ -13,13 +13,13 @@ The second copy of the battle command menu's byte list, built by the same builde
 
 ## Behavior
 
-- V: written only by sub_14030E010, called from BattleCommand_BuildUnitList (0x1402EB1A6, which first stores 0 here); read by sub_1402E38E4 and BattleCommand_BuildUnitList.
+- V: written only by Unit_ListBattleCommands, called from BattleCommand_BuildUnitList (0x1402EB1A6, which first stores 0 here); read by sub_1402E38E4 and BattleCommand_BuildUnitList.
 - V: the same list shape as g_BattleCommandBytes (the twin menu code around 0x1402E3.. / 0x1402EB.. mirrors the 0x14022.. / 0x14023.. code).
 
 ## Referenced by
 
 - Observed behaviours: [BattleCommandMenuCarriesSetsAsBytes](../behaviors/BattleCommandMenuCarriesSetsAsBytes.md)
-- Written by: [sub_14030E010](../functions/sub_14030E010.md)
+- Written by: [Unit_ListBattleCommands](../functions/Unit_ListBattleCommands.md)
 
 ## Notes
 

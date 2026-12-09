@@ -22,7 +22,7 @@ Classifies a battle unit as 1, 0 or 2 from some status and flag bits and the ter
 
 ## Referenced by
 
-- Called by: [Ai_TryTargetTile](Ai_TryTargetTile.md), [BTurn_IsUnitDone](BTurn_IsUnitDone.md), [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md), [BattleCommand_BuildMenu](BattleCommand_BuildMenu.md), [BattleCommand_BuildUnitList](BattleCommand_BuildUnitList.md), [Formula_AdjustHitForTargetFlag](Formula_AdjustHitForTargetFlag.md), [Formula_LoadEvadeBytes](Formula_LoadEvadeBytes.md), [Formula_ReactionPrecheck](Formula_ReactionPrecheck.md), [sub_1402828E4](sub_1402828E4.md), [sub_14030AFEC](sub_14030AFEC.md), [sub_14030B1A0](sub_14030B1A0.md), [sub_14030B278](sub_14030B278.md)
+- Called by: [Ai_TryTargetTile](Ai_TryTargetTile.md), [BTurn_IsUnitDone](BTurn_IsUnitDone.md), [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md), [BattleCommand_BuildMenu](BattleCommand_BuildMenu.md), [BattleCommand_BuildUnitList](BattleCommand_BuildUnitList.md), [BattleMenu_BuildAbilityCommands](BattleMenu_BuildAbilityCommands.md), [Formula_AdjustHitForTargetFlag](Formula_AdjustHitForTargetFlag.md), [Formula_LoadEvadeBytes](Formula_LoadEvadeBytes.md), [Formula_ReactionPrecheck](Formula_ReactionPrecheck.md), [sub_1402828E4](sub_1402828E4.md), [sub_14030AFEC](sub_14030AFEC.md), [sub_14030B1A0](sub_14030B1A0.md), [sub_14030B278](sub_14030B278.md)
 
 ## Notes
 

@@ -2,13 +2,14 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 933, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Flows: 8, Observed behaviours: 58, Tables: 233.
+Functions: 936, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Flows: 8, Observed behaviours: 58, Tables: 233.
 
-## Functions (933)
+## Functions (936)
 
 | Name | Address | Purpose |
 |---|---|---|
 | [AbilityHelp_SetCostSpeedElement](../functions/AbilityHelp_SetCostSpeedElement.md) | `0x1402A19BC` | Shows or hides the MP cost, the speed and the element icon of the ability help panel. |
+| [AbilityIcon_FormatPath](../functions/AbilityIcon_FormatPath.md) | `0x1400FBFF8` | Writes the path of ability icon `number`: the Icon row 11 template (ability/textureparts/a_%03d_uitx) formatted with the number. |
 | [AbilityViewSlot_SetKind](../functions/AbilityViewSlot_SetKind.md) | `0x140132C58` | Gives a slot of the Job Abilities view its kind: 0 Ability, 1 Category (a header), 2 Blank. |
 | [Achievement_CounterReached](../functions/Achievement_CounterReached.md) | `0x1400DC984` | Tells whether an achievement's counter has reached its threshold. |
 | [Achievement_LookupTelemetryRow](../functions/Achievement_LookupTelemetryRow.md) | `0x1400DEFAC` | Looks up an achievement's telemetry row (part read). |
@@ -453,6 +454,7 @@ Functions: 933, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Fl
 | [JobChangeAddon_OpenAbilityTab](../functions/JobChangeAddon_OpenAbilityTab.md) | `0x14012F138` | Opens one section of the Job Abilities view: tab 0 (the job command) restarts the view; a section with rows gets its header row. |
 | [JobChangeAddon_ResetPageList](../functions/JobChangeAddon_ResetPageList.md) | `0x14012EF90` | Before JobScreen_OpenJobPage adds its rows: sets the job page list's count, or hides it, and empties its rows. |
 | [JobChangeAddon_StepAbilityView](../functions/JobChangeAddon_StepAbilityView.md) | `0x140131538` | The cursor step of the Job Abilities view (the job command row and each tab's abilities, two to a line): it moves the cursor in the pressed direction and skips the rows that are not abilities. |
+| [JobCommand_FormatIconPath](../functions/JobCommand_FormatIconPath.md) | `0x1400FBF9C` | Writes the icon path of command (skillset) `set`: jc_<n>_uitx of its JobCommand row's icon field, a_034 for 25 / 26, jc_000 outside 1..24. |
 | [JobPageList_AddRow](../functions/JobPageList_AddRow.md) | `0x140116140` | Adds one 180-byte ability row to the job page's list: the list gadget's count grows by one and the row is appended to its row array. |
 | [JobScreen_BuildJobTabRows](../functions/JobScreen_BuildJobTabRows.md) | `0x14028A6E8` | The ability rows of one tab of a job on the job screen, for a party unit. |
 | [JobScreen_FillStaticParty](../functions/JobScreen_FillStaticParty.md) | `0x14039231C` | Copies a work record's per-job arrays into the static party-shaped record at 0x143C51F10 that the job screen readers sub_140392800 / sub_14039284C / sub_140392884 read through qword_141D3B778. |
@@ -841,6 +843,7 @@ Functions: 933, Structures: 163, Globals: 8, Registries: 29, File formats: 7, Fl
 | [UIPosFollow_SetTarget](../functions/UIPosFollow_SetTarget.md) | `0x1402AB394` | Starts a position follow: target = base offset (f+40 / f+44) + pos (x, y); records the follower node's current position as the start. |
 | [UIPosFollow_Snap](../functions/UIPosFollow_Snap.md) | `0x1402AB3F0` | Finishes a position follow at once: puts the follower node at the target (int casts) and makes current = target. |
 | [UIRadioButtonMenu_AddItem](../functions/UIRadioButtonMenu_AddItem.md) | `0x1402AD750` | Adds a node to a radio button menu and registers the menu's id as one of the node's owners. |
+| [UIRadioButtonMenu_BindByNames](../functions/UIRadioButtonMenu_BindByNames.md) | `0x1402AD68C` | Adds the descendants of a node with the given names to a radio button menu, in order, and registers the menu's id as one of each node's owners. |
 | [UIRender_AppendCommand](../functions/UIRender_AppendCommand.md) | `0x1403B83FC` | Appends a type-32 command to the calling thread's UIContext, tagged with the current layer; also marks the layer used. |
 | [UIRender_ApplyDrawState](../functions/UIRender_ApplyDrawState.md) | `0x1403AE1A0` | Programs the graphics pipeline from a draw state: shader permutation, blend/raster bits, texture, samplers and the cSDF constant buffer. |
 | [UIRender_ClearLayerFlags](../functions/UIRender_ClearLayerFlags.md) | `0x1403B8574` | When a2 == 0, resets the per-frame bookkeeping of all 512 layer records and the active layer counter. |

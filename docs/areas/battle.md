@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 619, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 118, Tables: 93.
+Functions: 623, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 118, Tables: 93.
 
-## Functions (619)
+## Functions (623)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -110,6 +110,7 @@ Functions: 619, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [BattleCommand_CommitCursor](../functions/BattleCommand_CommitCursor.md) | `0x1402EB874` | Closes a battle command list: normalises its entries and stores the cursor row. |
 | [BattleCommand_MenuTaskEntry](../functions/BattleCommand_MenuTaskEntry.md) | `0x140237914` | The task entry of the battle command menu (task 8 of the second task table while a unit's command menu is up): runs the menu and ends the task when a command is chosen. |
 | [BattleCommand_StoreCursorRow](../functions/BattleCommand_StoreCursorRow.md) | `0x1402EB828` | Remembers the cursor row of the current battle command menu for the acting unit. |
+| [BattleCommandUi_SetEntry](../functions/BattleCommandUi_SetEntry.md) | `0x1400E4BDC` | Stores one row of the Abilities menu (its name token and its flags) in the Enhanced command screen; rows past 3 are dropped. |
 | [BattleControl_FrameUpdate](../functions/BattleControl_FrameUpdate.md) | `0x1401EA110` | Per-frame update of the battle control object; its first part sets the fast-forward level in battle straight from the held buttons. |
 | [BattleEntry_LoadFile](../functions/BattleEntry_LoadFile.md) | `0x140284098` | Loads the battle entry file that holds the current battle's unit entries: one of five files of the game data pack, chosen by the battle key. |
 | [BattleLabel_ShowReactionSignal](../functions/BattleLabel_ShowReactionSignal.md) | `0x14014BFFC` | Draws a plain text label (a BattleSignal title) over a unit, in the TextReaction node. |
@@ -117,6 +118,7 @@ Functions: 619, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [BattleLoad_ClearPartyReserve](../functions/BattleLoad_ClearPartyReserve.md) | `0x14033D7E4` | Battle load step (state 1) that sets three script data pointers and writes scene variable 57 = 0. |
 | [BattleMain_SetPanelJobRecord](../functions/BattleMain_SetPanelJobRecord.md) | `0x14010141C` | Stores a job record (the first 92 bytes) into one of the battle main screen's two unit panel blocks. |
 | [BattleMap_GetTileRecord](../functions/BattleMap_GetTileRecord.md) | `0x140249000` | Returns the address of the 8-byte tile record for a map position, clamping every coordinate into the map. |
+| [BattleMenu_BuildAbilityCommands](../functions/BattleMenu_BuildAbilityCommands.md) | `0x1402371F8` | Builds the Abilities menu of the acting unit: the command list, the menu rows and the entries of the Enhanced command screen. |
 | [BattleMenu_ConfirmRow](../functions/BattleMenu_ConfirmRow.md) | `0x140237B18` | Acts on a confirmed battle command menu row: picks the follow-up screen code and starts the scene task that shows it. |
 | [BattleMenu_RunCommandPicker](../functions/BattleMenu_RunCommandPicker.md) | `0x140236F14` | Runs the follow-up screens of the confirmed command row: it opens the command's list screen through BattleMenu_ConfirmRow, waits for the choice, remembers the cursor row per unit and repeats for the nested list levels. |
 | [BattleMenu_RunStep](../functions/BattleMenu_RunStep.md) | `0x1402381C4` | Runs one step of the battle menu step table: sets the current menu and starts the step's task. |
@@ -181,7 +183,11 @@ Functions: 619, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [BUi_BattleMain4_RegisterStateKeys](../functions/BUi_BattleMain4_RegisterStateKeys.md) | `0x14010E1FC` | Registers the battle main window's state-name keys. |
 | [BUi_BattleMenuWindowsCtor](../functions/BUi_BattleMenuWindowsCtor.md) | `0x1401012A0` | Creates the two addons of the battle menu-windows agent: the battle HUD (`BattleMain4`) and the command menu (`BattleCommand`). |
 | [BUi_BattleMenuWindowsSetPage](../functions/BUi_BattleMenuWindowsSetPage.md) | `0x1401015FC` | The command menu's show/hide entry point: maps a caller's state to a page show or hide. |
+| [BUi_CommandAddonBind](../functions/BUi_CommandAddonBind.md) | `0x140153260` | Binds the command addon to its layout (ffto_battle_command.uib): the action list, the Abilities menu, the Chocobo menu and the six main menu pages. |
 | [BUi_CommandAddonCtor](../functions/BUi_CommandAddonCtor.md) | `0x140153020` | Constructs the 5640-byte command-menu addon: vtable, sub-objects and idle field values. |
+| [BUi_CommandAddonFillActionMenu](../functions/BUi_CommandAddonFillActionMenu.md) | `0x1401560D0` | Fills the four rows of the Abilities menu (ActionMenu, the addon's +80): each row gets the icon and the title of the command named by its token (0xB000 \| set). |
+| [BUi_CommandAddonSelectRadio](../functions/BUi_CommandAddonSelectRadio.md) | `0x140156730` | Moves the Abilities menu's cursor to a row: the row the battle menu selected is shown as the cursor row of ActionMenu. |
+| [BUi_CommandAddonSetListTitle](../functions/BUi_CommandAddonSetListTitle.md) | `0x140156B40` | Titles the open command's list (ActionList's TextTitleSub) with the name of the Abilities row the cursor is on, and plays its Show or Hide state. |
 | [Camera_SetAngles](../functions/Camera_SetAngles.md) | `0x1402728E8` | Sets the camera angle vector from three words. |
 | [CharaName_GetVoicePattern](../functions/CharaName_GetVoicePattern.md) | `0x1400F88A4` | Returns the voice pattern of a named character: the CharaName row's pattern record resolved by VoicePatternSituation_Resolve. |
 | [CMesId_IsErrorBanner](../functions/CMesId_IsErrorBanner.md) | `0x1400FCCFC` | Tells whether a battle message is shown as the timed red error banner. |
@@ -473,7 +479,6 @@ Functions: 619, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [sub_140109134](../functions/sub_140109134.md) | `0x140109134` | Refreshes a battle-side panel object from a packed text id or from the panel's own selection fields. |
 | [sub_140109F0C](../functions/sub_140109F0C.md) | `0x140109F0C` | A smaller sibling of sub_140109134: it finds one named text part of a UI object and fills it from a packed text id, choosing item, ability or a third source by the text kind. |
 | [sub_14013F71C](../functions/sub_14013F71C.md) | `0x14013F71C` | Runs the guest-join announcement panel of a unit and clears its guest-join flag. |
-| [sub_1401560D0](../functions/sub_1401560D0.md) | `0x1401560D0` | Fills the four command radio buttons of a command screen: each button gets the icon and the title of the skillset named by its text token (name token 0xB000 \| set), so it is the one place a skillset's name is read... |
 | [sub_1401EC01C](../functions/sub_1401EC01C.md) | `0x1401EC01C` | Walks the forty battle message entries and resolves each one through the shared resolver. |
 | [sub_1401ECBBC](../functions/sub_1401ECBBC.md) | `0x1401ECBBC` | Routes one battle voice event to its handler by the event kind. |
 | [sub_1401EE9B4](../functions/sub_1401EE9B4.md) | `0x1401EE9B4` | Sets up a battle window object. |
@@ -505,7 +510,6 @@ Functions: 619, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [sub_140226E44](../functions/sub_140226E44.md) | `0x140226E44` | Refills the two shared stat blocks that the battle unit panels read, one from the actor slot and one from the target slot of the current preview pair. |
 | [sub_14022EFF4](../functions/sub_14022EFF4.md) | `0x14022EFF4` | Refreshes a battle help panel from the currently selected 16-bit word. |
 | [sub_140233588](../functions/sub_140233588.md) | `0x140233588` | A battle scene task, started by BattleMsg_Dispatch for message kind 5, that shows and voices the line a unit speaks when it starts an ability (the SpellMessage row of its voice pattern). |
-| [sub_1402371F8](../functions/sub_1402371F8.md) | `0x1402371F8` | Builds the rows of the battle command page and pushes each row's label and state into the list widget. |
 | [sub_140237CD0](../functions/sub_140237CD0.md) | `0x140237CD0` | Turns the cursor's list cell into a kind-6 battle message entry. |
 | [sub_140237FA4](../functions/sub_140237FA4.md) | `0x140237FA4` | Commits the highlighted command-list cell into the selection message words. |
 | [sub_140238444](../functions/sub_140238444.md) | `0x140238444` | Posts the action-name banner for a unit, with a job-pair special case. |
@@ -548,7 +552,6 @@ Functions: 619, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [sub_14030D1CC](../functions/sub_14030D1CC.md) | `0x14030D1CC` | The copy of the stored action by one unit of job 93 (the Mime): run by Battle_TurnEngine phase 14 for each unit phase 13 marked. |
 | [sub_14030DB88](../functions/sub_14030DB88.md) | `0x14030DB88` | The battle unit record of a slot, or null when the slot is out of range or empty. |
 | [sub_14030DD8C](../functions/sub_14030DD8C.md) | `0x14030DD8C` | Builds a unit's usable ability list for skillset a2 (ids plus cost, value, flag and availability arrays); sibling of sub_14030E368. |
-| [sub_14030E010](../functions/sub_14030E010.md) | `0x14030E010` | Builds the battle command list for a unit: it reads the two command-set bytes, maps each command to its kind and lets the per-kind builder fill the list. |
 | [sub_14030E174](../functions/sub_14030E174.md) | `0x14030E174` | Per-kind list builder: it dispatches on the menu selector to the item list, the throw list, the Arithmeticks list and four more per-command builders. |
 | [sub_14030E368](../functions/sub_14030E368.md) | `0x14030E368` | Builds the list of ability ids (with cost and availability arrays) a unit has for command/skillset a2; the shared worker of the per-command list functions. |
 | [sub_14030E94C](../functions/sub_14030E94C.md) | `0x14030E94C` | For a unit whose command is 21 (Arithmeticks), lists its ability ids whose kind5 mask intersects a4, 0xFFFF terminated. |
@@ -603,6 +606,7 @@ Functions: 619, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [Unit_LevelUpFromExp](../functions/Unit_LevelUpFromExp.md) | `0x140278AD8` | Gives a battle unit one level when its EXP has reached 100, and drops the rest of its EXP. |
 | [Unit_ListAimAbilities](../functions/Unit_ListAimAbilities.md) | `0x14030EFE4` | The list of the charge command (command kind 10, Aim): the usable-ability list into the caller's word list and two of its byte lists. |
 | [Unit_ListArithmeticksSpells](../functions/Unit_ListArithmeticksSpells.md) | `0x14030EA38` | The spells Arithmeticks can cast for a unit: every usable action with action-record flag 0x40 of four fixed skillsets. |
+| [Unit_ListBattleCommands](../functions/Unit_ListBattleCommands.md) | `0x14030E010` | Lists the commands a battle unit has under Abilities into a byte list ended by 0xFF: Attack, the job command, the second command and the commands its supports add; also fills g_BattleCommandKinds and the greyed flags. |
 | [Unit_ListIaidoItems](../functions/Unit_ListIaidoItems.md) | `0x14030EEF0` | The item list of the Iaido command: each usable Iaido ability as the katana item it draws, sorted by the game's item order. |
 | [Unit_ListItemCommandItems](../functions/Unit_ListItemCommandItems.md) | `0x14030E680` | Builds the item list for the Item command: it takes the usable ability list of the command's skill set and rewrites each of the fourteen item abilities into the item id the command offers. |
 | [Unit_ListThrowableItems](../functions/Unit_ListThrowableItems.md) | `0x14030E7B4` | Builds the candidate list for the Throw command: the item ids in the unit's inventory that the game considers throwable, ordered for the menu. |

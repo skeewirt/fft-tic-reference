@@ -25,7 +25,7 @@ The screen code offset BattleMenu_ConfirmRow adds to 0x1000 per command kind (ex
 
 ## Behavior
 
-- V: the reader is BattleMenu_ConfirmRow only (0x140237BDD: a byte from the table, plus 0x1000). The caller (the command picker) passes the command kind from g_BattleCommandKinds (0x14184A9A8 + cursor) and the gate from 0x14184A9A0 + cursor; sub_14030E010 writes both as kind = command kind & 0xF.
+- V: the reader is BattleMenu_ConfirmRow only (0x140237BDD: a byte from the table, plus 0x1000). The caller (the command picker) passes the command kind from g_BattleCommandKinds (0x14184A9A8 + cursor) and the gate from 0x14184A9A0 + cursor; Unit_ListBattleCommands writes both as kind = command kind & 0xF.
 - V: with the gate set: Unit_GetActionGateState == 2 gives 0x1003; unit +0x63 bit 1 gives 0x1007; raw command byte 20 (g_BattleCommandBytes 0x140D40838 + cursor) with kind 2 and word_14080992A == 1 gives 0x100C; otherwise 0x1000 + table[kind]. The code goes to the scene task sub_14023286C (+3108 of the menu block).
 - V: so rows 16..23 of the table (16, 0, 0, 0, 240, 0, 0, 0) are never read.
 

@@ -23,7 +23,7 @@ Draws a text slot on its text node: by text id, else by its own string, else (wh
 
 ## Referenced by
 
-- Called by: [InventoryScreen_ApplyTab](InventoryScreen_ApplyTab.md)
+- Called by: [BUi_CommandAddonBind](BUi_CommandAddonBind.md), [BUi_CommandAddonSetListTitle](BUi_CommandAddonSetListTitle.md), [InventoryScreen_ApplyTab](InventoryScreen_ApplyTab.md)
 
 ## Notes
 

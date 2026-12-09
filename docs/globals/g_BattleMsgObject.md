@@ -19,7 +19,7 @@ Pointer to the battle message object. I: the object is the message manager: it h
 
 ## Referenced by
 
-- Read by: [BattleMsg_SetKind1](../functions/BattleMsg_SetKind1.md), [sub_1401EC01C](../functions/sub_1401EC01C.md), [sub_1402371F8](../functions/sub_1402371F8.md)
+- Read by: [BattleMenu_BuildAbilityCommands](../functions/BattleMenu_BuildAbilityCommands.md), [BattleMsg_SetKind1](../functions/BattleMsg_SetKind1.md), [sub_1401EC01C](../functions/sub_1401EC01C.md)
 - Written by: [BattleMsg_SetKind1](../functions/BattleMsg_SetKind1.md), [sub_140237CD0](../functions/sub_140237CD0.md)
 
 ## Notes
