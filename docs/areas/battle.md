@@ -2,12 +2,13 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 624, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 119, Tables: 93.
+Functions: 626, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 120, Tables: 93.
 
-## Functions (624)
+## Functions (626)
 
 | Name | Address | Purpose |
 |---|---|---|
+| [AbilityCard_FillRow](../functions/AbilityCard_FillRow.md) | `0x1400FBA58` | Fills an ability's 88-byte display row for its detail card (the help card beside the battle list, the job screens): the name part from the key, then the MP cost and the charge figures from the ability's auxiliary record. |
 | [AbilityRow_FillFixedOrTerrain](../functions/AbilityRow_FillFixedOrTerrain.md) | `0x1403351FC` | Fills a battle ability row for one of three fixed cases (ability 479, ability 480, or the ability of the terrain the unit stands on) with the job that taught it. |
 | [Action_BuildCurrentAction](../functions/Action_BuildCurrentAction.md) | `0x140320504` | Turns one packed four-byte action entry into the game's current-action block at `0x1418716A0`: it resolves the command, fills the action's range and presentation fields from the ability or item data, and for the item... |
 | [Action_PickTargetEquipment](../functions/Action_PickTargetEquipment.md) | `0x1403065C4` | Chooses which equipment slot a steal or break action aims at, from the target unit's hand and body slots, and reports the chosen slot and item to the action builder. |
@@ -121,15 +122,16 @@ Functions: 624, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [BattleMain_SetPanelJobRecord](../functions/BattleMain_SetPanelJobRecord.md) | `0x14010141C` | Stores a job record (the first 92 bytes) into one of the battle main screen's two unit panel blocks. |
 | [BattleMap_GetTileRecord](../functions/BattleMap_GetTileRecord.md) | `0x140249000` | Returns the address of the 8-byte tile record for a map position, clamping every coordinate into the map. |
 | [BattleMenu_BuildAbilityCommands](../functions/BattleMenu_BuildAbilityCommands.md) | `0x1402371F8` | Builds the Abilities menu of the acting unit: the command list, the menu rows and the entries of the Enhanced command screen. |
+| [BattleMenu_ConfirmListEntry](../functions/BattleMenu_ConfirmListEntry.md) | `0x140237CD0` | Runs when the player confirms an entry of a battle command's list (an ability, an item, ...): decides whether the entry may be used now and, if not, which refusal to show; shows it through the battle message window... |
 | [BattleMenu_ConfirmRow](../functions/BattleMenu_ConfirmRow.md) | `0x140237B18` | Acts on a confirmed battle command menu row: picks the follow-up screen code and starts the scene task that shows it. |
 | [BattleMenu_RunCommandPicker](../functions/BattleMenu_RunCommandPicker.md) | `0x140236F14` | Runs the follow-up screens of the confirmed command row: it opens the command's list screen through BattleMenu_ConfirmRow, waits for the choice, remembers the cursor row per unit and repeats for the nested list levels. |
 | [BattleMenu_RunStep](../functions/BattleMenu_RunStep.md) | `0x1402381C4` | Runs one step of the battle menu step table: sets the current menu and starts the step's task. |
+| [BattleMenuB_ConfirmListEntry](../functions/BattleMenuB_ConfirmListEntry.md) | `0x1402EBA70` | The twin of BattleMenu_ConfirmListEntry over the second menu family's globals: decides whether a confirmed list entry may be used now and, if not, which refusal to show. |
 | [BattleMsg_AnnounceAction](../functions/BattleMsg_AnnounceAction.md) | `0x140238444` | When a unit starts an action: the caster's chant (battle message kind 5, a spell quote and its voice line) or the plain message of kind 7. |
 | [BattleMsg_Dispatch](../functions/BattleMsg_Dispatch.md) | `0x1402387C4` | Fills the battle message record from an event: switches on the message kind and writes the kind and id of up to three record entries, starts the message scene tasks and resets the action-list widget states. |
 | [BattleMsg_PopQueue](../functions/BattleMsg_PopQueue.md) | `0x14020558C` | Shows the newest entry of the battle message queue: sets the battle state to 47 and hands the last entry to BattleMsg_Dispatch(17, code, unit, value, 1, 0). |
 | [BattleMsg_QueueTargetResults](../functions/BattleMsg_QueueTargetResults.md) | `0x1402055FC` | Adds the one-line battle messages of one target's action result to the battle message queue (g_BattleMsgQueue, 16 entries of 16 bytes: code byte, unit byte, value qword at +8; count in g_BattleMsgQueueCount). |
 | [BattleMsg_ResolveEntry](../functions/BattleMsg_ResolveEntry.md) | `0x1401EBBF4` | Renders one battle message record entry: reads its kind and id, resolves the text for that kind and returns the entry's text buffer. |
-| [BattleMsg_SetCellText](../functions/BattleMsg_SetCellText.md) | `0x1402EBA70` | Reads a 2-byte word from the published unit list and writes it as the message id, with the fixed kind 6, into the battle message object the HUD draws. |
 | [BattleMsg_SetKind1](../functions/BattleMsg_SetKind1.md) | `0x1401FA5C4` | Sets one battle message entry to kind 1 and stores its id. |
 | [BattleMsg_SetKind6](../functions/BattleMsg_SetKind6.md) | `0x1401FA61C` | Sets one battle message record entry to kind 6 and stores its id. |
 | [BattleMsg_UnitTurnScene](../functions/BattleMsg_UnitTurnScene.md) | `0x140237494` | Scene task that refreshes the battle message when a unit's turn starts: writes the acting unit's command or ability into record entry 0, starts the message scene tasks and resets the action-list widget states. |
@@ -513,7 +515,6 @@ Functions: 624, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [sub_140226E44](../functions/sub_140226E44.md) | `0x140226E44` | Refills the two shared stat blocks that the battle unit panels read, one from the actor slot and one from the target slot of the current preview pair. |
 | [sub_14022EFF4](../functions/sub_14022EFF4.md) | `0x14022EFF4` | Refreshes a battle help panel from the currently selected 16-bit word. |
 | [sub_140233588](../functions/sub_140233588.md) | `0x140233588` | A battle scene task, started by BattleMsg_Dispatch for message kind 5, that shows and voices the line a unit speaks when it starts an ability (the SpellMessage row of its voice pattern). |
-| [sub_140237CD0](../functions/sub_140237CD0.md) | `0x140237CD0` | Turns the cursor's list cell into a kind-6 battle message entry. |
 | [sub_140237FA4](../functions/sub_140237FA4.md) | `0x140237FA4` | Commits the highlighted command-list cell into the selection message words. |
 | [sub_140248E08](../functions/sub_140248E08.md) | `0x140248E08` | Converts a packed map record into the runtime battle tile table. |
 | [sub_140269BBC](../functions/sub_140269BBC.md) | `0x140269BBC` | Applies the action's look word to the acting unit's scene object. |
@@ -586,6 +587,7 @@ Functions: 624, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [TileOverlay_TileHasMark](../functions/TileOverlay_TileHasMark.md) | `0x1400D9CF0` | Tells whether a tile carries a mark of a given kind. |
 | [TileOverlay_Update](../functions/TileOverlay_Update.md) | `0x1400D94F8` | Per-frame update of the tile overlay: redraw on a battle state change, cursor tile marks. |
 | [TurnList_Build](../functions/TurnList_Build.md) | `0x14030FFC4` | Builds the 40-entry turn-order forecast: simulates each unit's CT until it reaches 100, inserts entries sorted by time, and adds the entries of pending (charging) actions. |
+| [TurnList_FindChargeLanding](../functions/TurnList_FindChargeLanding.md) | `0x14030E2F0` | Tells where in a turn list (the 40 four-byte entries TurnList_Build fills) an action of the given charge time would land: the index of the first entry it comes before, or -1 (0xFF) when none. |
 | [TurnList_InsertEntry](../functions/TurnList_InsertEntry.md) | `0x140310490` | Inserts one 4-byte entry into a 40-entry turn-order list, sorted by its time key; a pending-action entry also carries the unit's ability (9 bits). |
 | [TurnPanel_ApplyStateVisibility](../functions/TurnPanel_ApplyStateVisibility.md) | `0x1402109B0` | Shows or hides the turn panel for the current battle state. |
 | [TurnPanel_CycleStatusIcons](../functions/TurnPanel_CycleStatusIcons.md) | `0x14010DC44` | Advances each turn panel entry's status icon every 60 ticks. |
@@ -829,12 +831,13 @@ Functions: 624, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (119)
+## Observed behaviours (120)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [AbilityAboveStockBoundaryHasNoMpCheckOrCost](../behaviors/AbilityAboveStockBoundaryHasNoMpCheckOrCost.md) | engine (action start and preview) | The MP check and payment (BattleAct_CheckUseAndPayMp) and its preview twin (sub_14030B1A0) only look at ids up to 0x16F (367): an ability id above that boundary pays no MP, has no MP check and shows no cost. |
 | [AbilityLearnedByBeingHit](../behaviors/AbilityLearnedByBeingHit.md) | engine (ability aux flags3 bit 0x20) | An ability whose AbilityAux flags3 has bit 0x20 can be learned by a unit it hits, when the unit's job skillset lists it. |
+| [AbilityRefusalBanners](../behaviors/AbilityRefusalBanners.md) | Battle command lists (abilities, items) | When a battle list entry may not be used now, the game names the reason with one of its message rows that carry the error_banner byte (2001..2037, 18000, 18001; 21 rows), shown as the timed red banner. |
 | [AFailedMeshLoadSkipsEveryLaterRendererStep](../behaviors/AFailedMeshLoadSkipsEveryLaterRendererStep.md) | engine (map renderer) | When MapMesh_Load returns anything but 0 (missing file, oversize, wrong header, ids 15 and 33) the texture, system-texture and anim steps are not run and the mesh set's loaded-id field stays at none; the map block's... |
 | [AfterDamageReactionChain](../behaviors/AfterDamageReactionChain.md) | engine (battle action result) | At the end of Battle_ApplyActionResult the unit held in g_BattleActingUnit is tested for passive reactions in a fixed order; the first one present goes to a Brave-roll helper, and the reaction executor then handles... |
 | [AiActionHintBitsAreAiOnly](../behaviors/AiActionHintBitsAreAiOnly.md) | engine (ability aux flags4) | Bytes 0..2 of an ability's flags4 are hints for the enemy AI: they change what the AI tries and how it scores it, not what the action does. |

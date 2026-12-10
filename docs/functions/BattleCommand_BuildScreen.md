@@ -24,6 +24,7 @@ The name is too narrow (kept because other records refer to it): this is the gen
 - V: the three callers are the battle command task, the second menu and the item/throw menu entry.
 - I: this is the ability/command list screen rather than the item list, because it reads the job record and the ability aux record per row.
 - ?: which page of the screen each caller asks for; the screen mode field is not decoded.
+- V: the ability panel's MP figure is the ability's aux record byte +13 (Ability_GetAuxRecord of the cell & 0x7FF, read at 0x1402E65A7; the twin sub_14022F868 reads it at its own address 0x14022FE5D), halved for a unit with Half of MP, and compared with the unit's MP (+0x34) to colour it.
 
 ## State touched
 

@@ -24,6 +24,7 @@ Before planning, goes over every unit and every action in the acting unit's acti
 - V: second loop: the share of the acting unit's usable actions with flags4 bit 11 goes to g_AiChanceGatedShare; actions with flags4 bit 5 OR their status sets into g_AiRemovableStatuses; flags4 bit 6 without bit 1 sets g_AiHasMpRestorer.
 - V: four Ai_DropUnneededStatusAction calls: Shell (27), Protect (26), Reflect (38), Float (17) when the enemies' hurting actions with flags4 bit 17, bit 16, bit 14 or element Earth are at most one eighth of all their hurting actions (Float: none).
 - V: helping actions (flags4 bit 0) are counted per unit: profile +6 bit 2 when they are more than 76/128 of the unit's actions (0x1403203AE); the shortest reach of a helping / hurting action goes to the acting profile +15 / +14 (halved for command kind 1); with bit 7 (hp) profile +6 bit 1 (0x140320338). No reader of profile +6 bits 1 and 2 was found.
+- V: the MP test is at 0x14031FEC5: the current action's cost byte (dword_1418716B0 + 2) against the unit's MP word (r15 - 0x2E, r15 = the unit + 0x62); above it, the entry is skipped. An entry that passes every test gets bit 0x80 of its flag byte +3 (the 'usable this turn' mark); the planners (Ai_PlanActionTargets) skip entries without it.
 
 ## State touched
 

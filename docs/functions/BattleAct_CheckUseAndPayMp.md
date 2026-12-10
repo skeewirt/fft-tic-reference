@@ -28,6 +28,9 @@ Returns a small action-mode code for a unit from its command flags and its curre
 - V: for command kind 0 only, and a unit whose job byte is not 93: the MP cost is action-row byte +13, halved when unit +0x99 has bit 7; it is stored in the byte at 0x1407B078E; a unit MP (+0x34) below the cost returns 3; otherwise the cost is subtracted unless the simulate mode (g_BattleSimulating) is 2; then it returns 0.
 - V: so an ability id above 0x16F is never checked and never pays MP; see AbilityAboveStockBoundaryHasNoMpCheckOrCost. The preview twin is sub_14030B1A0 (it stores the cost without paying). The 367 equality is at 0x140282960.
 - V: the id bound is a 16-bit compare of the ability id with ax = 0x16F, then a jump past the MP block when above (ax also serves the Toad test's 367 just before).
+- V: its three callers: sub_14028198C (a unit's action as it is carried out; also the AI's action simulation, Ai_SimulateActionOnTargets), BattleAction_BuildReaction (twice; a non-zero answer drops the reaction) and BattleAction_ReleaseCharged (a non-zero answer drops the charged action).
+- V: sub_140206344 (the caller's result handler: the failure-bit masks are in it, not in this function) handles sub_14028198C's answer: 0 starts the action (battle state 41); 1, 2 and 3 set the failure bits 0x8000000, 0x10000000, 0x20000000 of the scene object's word +472 and show a message banner (class 1, subtype 27, id 3973); any other non-zero answer ends the action with no banner.
+- V: the cost is read at 0x1402829AC, halved by the jge at 0x1402829B7, stored as a byte in g_AbilityMpCost at 0x1402829BC, compared with the unit's MP word (+0x34) and subtracted as 16-bit words (0x1402829C6..0x1402829DE).
 
 ## State touched
 

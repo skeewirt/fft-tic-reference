@@ -22,7 +22,7 @@ Tells whether a battle message is shown as the timed red error banner.
 
 ## Referenced by
 
-- Observed behaviours: [BattleRefusalBanner](../behaviors/BattleRefusalBanner.md)
+- Observed behaviours: [AbilityRefusalBanners](../behaviors/AbilityRefusalBanners.md), [BattleRefusalBanner](../behaviors/BattleRefusalBanner.md)
 
 ## Notes
 

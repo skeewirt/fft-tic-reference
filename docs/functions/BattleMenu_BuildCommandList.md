@@ -22,6 +22,7 @@ Builds the list a battle command opens (a set's abilities, the Items, Throw, Iai
 - V: the layout: the menu block's words +6 / +8 start at 0x6A / 0x7E (one dword store of 0x7E006A) and lose 4 (one number column) or 8 (the cost column, kind 0 with a nonzero cost), +0xA = 0x30000, +0xC = 0x20002 on the Arithmeticks query lists (one dword store, so +0xE = 2 there too), +0xE = 3 (a list with held counts or the cost column) or 2; g_BattleMenuBlock +0x10C / +0x114 / +0x11C = 0xA8 (held counts), 0xA4 (costs), 0x94 or 0x88 (queries), +0x140 = 5..9, +0x15A = 5 (abilities), 0x11 (items) or 0x17 (Iaido; formed as 0x11 + 6).
 - V: an empty list gets one entry: cell 0x7000 with flag word 4 (+0x140 = 0). Rows shown: the block's word +0 = min(count, 6), +2 = count - 6 (0 when fewer); with fewer than 6 rows g_BattleMenuBlock +0x112 = 0x30 + 8 x (6 - count). Then the list's row record at qword_140D40AA8 + 0x800 x dword_140D40948 (a shift by 11) is set to 1, 0, 1.
 - V (seen live 2026-12-06): a set of 300 learned entries listed 64 (the last entry 63); Items, Aim, Iaido, Throw and the three Arithmeticks lists of one unit were listed with the numbers and greying above.
+- V: the per-entry greying ends at 0x140236E3E (twin BattleMenuB_BuildCommandList: its own address 0x1402EAC3E): r11 walks the flag words, the entry's cell is at the same index of the list object.
 
 ## State touched
 
@@ -30,7 +31,7 @@ Builds the list a battle command opens (a set's abilities, the Items, Throw, Iai
 ## Referenced by
 
 - Called by: [BattleMenu_RunCommandPicker](BattleMenu_RunCommandPicker.md)
-- Observed behaviours: [BattleAbilityListBuffersHold20Words](../behaviors/BattleAbilityListBuffersHold20Words.md)
+- Observed behaviours: [AbilityRefusalBanners](../behaviors/AbilityRefusalBanners.md), [BattleAbilityListBuffersHold20Words](../behaviors/BattleAbilityListBuffersHold20Words.md)
 
 ## Notes
 

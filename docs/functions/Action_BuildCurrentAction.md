@@ -44,6 +44,7 @@ commands resolves the item id and the ability that represents it.
 - I: this builds the AI and preview "current action", not the player's request, because every caller found is an AI
   or command-preview function.
 - V: its estimate of the time until a unit's turn counts from 100 - CT (unit +0x41) divided by the CT gain (+0x40): r8d = 64h at 0x140320665 (then a signed halving) and at 0x140320688 (the other unit path).
+- V: the action's MP cost byte (block +0x12, dword_1418716B0 + 2) is the action row's +13 (read at 0x140320856), halved when the unit's byte +0x99 is negative (0x14032085F); Ai_SurveyTargets compares it with the unit's MP. (+0x12 is the offset into the block through dword_1418716B0, and +0x99 is read through the unit pointer register, so neither literal is an immediate of this function.)
 
 ## State touched
 

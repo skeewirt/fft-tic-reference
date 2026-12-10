@@ -20,7 +20,7 @@ Pointer to the battle message object. I: the object is the message manager: it h
 ## Referenced by
 
 - Read by: [BattleMenu_BuildAbilityCommands](../functions/BattleMenu_BuildAbilityCommands.md), [BattleMsg_SetKind1](../functions/BattleMsg_SetKind1.md), [sub_1401EC01C](../functions/sub_1401EC01C.md)
-- Written by: [BattleMsg_SetKind1](../functions/BattleMsg_SetKind1.md), [sub_140237CD0](../functions/sub_140237CD0.md)
+- Written by: [BattleMenu_ConfirmListEntry](../functions/BattleMenu_ConfirmListEntry.md), [BattleMsg_SetKind1](../functions/BattleMsg_SetKind1.md)
 
 ## Notes
 

@@ -24,7 +24,7 @@ Shows a battle refusal message as the timed red banner.
 
 ## Referenced by
 
-- Observed behaviours: [BattleRefusalBanner](../behaviors/BattleRefusalBanner.md)
+- Observed behaviours: [AbilityRefusalBanners](../behaviors/AbilityRefusalBanners.md), [BattleRefusalBanner](../behaviors/BattleRefusalBanner.md)
 
 ## Notes
 

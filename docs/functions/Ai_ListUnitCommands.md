@@ -20,6 +20,7 @@ Fills a unit's AI command table row with the usable abilities of one of its comm
 - V: an ability is listed only when its aux record +7 is negative (flags4 bit 31, 0x140316F1D), its MP cost (AbilityAction record +13, halved by a unit flag) is affordable, and its weapon needs (record +6 bits 8 / 4) match the unit (+0x1B6).
 - V: each entry word is id | slot << 10; bit 0x08 of the entry flags is set for the fourth list ability of a monster set (0xB0..0xDF).
 - V: stale read: at 0x140316F6B it tests g_AiCurrentAction +14 & 4 (faith-based), but neither it nor its caller sub_140316B04 builds the current action, so the Atheist gate uses the action built last, not the ability being listed (behaviour AiStaleFaithGate).
+- V: when the AI command row is built it leaves out an action whose MP cost (row +13 read at 0x140316F46, halved with unit +0x99 bit 7, an offset read through the unit pointer register; the other flagged literals are bit masks of the flags tests) is above the unit's MP; the row is built at battle load and when statuses change, not every turn.
 
 ## State touched
 

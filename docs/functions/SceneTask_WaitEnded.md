@@ -20,6 +20,10 @@ Waits until a task of the second task table has ended.
 
 - Calls: [SceneTask_WaitFrame](SceneTask_WaitFrame.md)
 
+## Referenced by
+
+- Called by: [BattleMenu_ConfirmListEntry](BattleMenu_ConfirmListEntry.md)
+
 ## Open questions
 
 None recorded.

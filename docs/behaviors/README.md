@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-404 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+405 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -10,6 +10,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [AbilityAboveStockBoundaryHasNoMpCheckOrCost](AbilityAboveStockBoundaryHasNoMpCheckOrCost.md) | engine (action start and preview) | The MP check and payment (BattleAct_CheckUseAndPayMp) and its preview twin (sub_14030B1A0) only look at ids up to 0x16F (367): an ability id above that boundary pays no MP, has no MP check and shows no cost. |
 | [AbilityLearnedByBeingHit](AbilityLearnedByBeingHit.md) | engine (ability aux flags3 bit 0x20) | An ability whose AbilityAux flags3 has bit 0x20 can be learned by a unit it hits, when the unit's job skillset lists it. |
 | [AbilityListWordsCarryFlags](AbilityListWordsCarryFlags.md) | engine | An ability list word holds the ability id in bits 0..9 and flags above it (0x800 equipped or innate, 0x1000 learned, 0x4000 greyed); every consumer strips them with & 0x3FF before the id is stored or looked up. |
+| [AbilityRefusalBanners](AbilityRefusalBanners.md) | Battle command lists (abilities, items) | When a battle list entry may not be used now, the game names the reason with one of its message rows that carry the error_banner byte (2001..2037, 18000, 18001; 21 rows), shown as the timed red banner. |
 | [AbilityTextKeysPast2047](AbilityTextKeysPast2047.md) | engine | The game names an ability by the 16-bit key pool << 11 \| id (11 bits). |
 | [AchievementClassesMatchByColumn](AchievementClassesMatchByColumn.md) | engine (achievements) | Which Achievement column an achievement class tests: a counter, a book or a Chronicle event. |
 | [AFailedMeshLoadSkipsEveryLaterRendererStep](AFailedMeshLoadSkipsEveryLaterRendererStep.md) | engine (map renderer) | When MapMesh_Load returns anything but 0 (missing file, oversize, wrong header, ids 15 and 33) the texture, system-texture and anim steps are not run and the mesh set's loaded-id field stays at none; the map block's... |

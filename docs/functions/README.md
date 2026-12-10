@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3049 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3051 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -10,6 +10,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Ability_GetJpCost](Ability_GetJpCost.md) | `0x1402CC0AC` | [Ability data](../areas/ability-data.md) | Returns the ability's JP cost: the u16 at Ability row +64 (jp_cost_low \| jp_cost_high << 8); 0xFFFF when the table or row is missing. |
 | [AbilityAction_BuildWorkingCopy](AbilityAction_BuildWorkingCopy.md) | `0x1402BAE24` | [Ability data](../areas/ability-data.md) | Creates the writable ability action table: copies the executable's built-in table of 368 records (20 bytes each) and then overwrites fields from the OverrideAbilityActionData nxd table (id 247). |
 | [AbilityAction_GetRecord](AbilityAction_GetRecord.md) | `0x1402BB060` | [Ability data](../areas/ability-data.md) | Returns a pointer to the 20-byte action record of an ability, building the working table on first use. |
+| [AbilityCard_FillRow](AbilityCard_FillRow.md) | `0x1400FBA58` | [Battle](../areas/battle.md) | Fills an ability's 88-byte display row for its detail card (the help card beside the battle list, the job screens): the name part from the key, then the MP cost and the charge figures from the ability's auxiliary record. |
 | [AbilityHelp_SetCostSpeedElement](AbilityHelp_SetCostSpeedElement.md) | `0x1402A19BC` | [UI framework](../areas/ui-framework.md) | Shows or hides the MP cost, the speed and the element icon of the ability help panel. |
 | [AbilityIcon_FormatPath](AbilityIcon_FormatPath.md) | `0x1400FBFF8` | [UI framework](../areas/ui-framework.md) | Writes the path of ability icon `number`: the Icon row 11 template (ability/textureparts/a_%03d_uitx) formatted with the number. |
 | [AbilityRow_FillFixedOrTerrain](AbilityRow_FillFixedOrTerrain.md) | `0x1403351FC` | [Battle](../areas/battle.md) | Fills a battle ability row for one of three fixed cases (ability 479, ability 480, or the ability of the terrain the unit stands on) with the job that taught it. |
@@ -171,11 +172,13 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleMenu_BuildAbilityCommands](BattleMenu_BuildAbilityCommands.md) | `0x1402371F8` | [Battle](../areas/battle.md) | Builds the Abilities menu of the acting unit: the command list, the menu rows and the entries of the Enhanced command screen. |
 | [BattleMenu_BuildCommandList](BattleMenu_BuildCommandList.md) | `0x14023678C` | [UI framework](../areas/ui-framework.md) | Builds the list a battle command opens (a set's abilities, the Items, Throw, Iaido or Aim list, the Arithmeticks queries and spells) into the battle menu list object, with each entry's numbers and greying, and lays... |
 | [BattleMenu_ClearCommandList](BattleMenu_ClearCommandList.md) | `0x1402366C0` | [UI framework](../areas/ui-framework.md) | Clears the battle menu list object g_ListAlias names, and its flag words, before a command menu is built. |
+| [BattleMenu_ConfirmListEntry](BattleMenu_ConfirmListEntry.md) | `0x140237CD0` | [Battle](../areas/battle.md) | Runs when the player confirms an entry of a battle command's list (an ability, an item, ...): decides whether the entry may be used now and, if not, which refusal to show; shows it through the battle message window... |
 | [BattleMenu_ConfirmRow](BattleMenu_ConfirmRow.md) | `0x140237B18` | [Battle](../areas/battle.md) | Acts on a confirmed battle command menu row: picks the follow-up screen code and starts the scene task that shows it. |
 | [BattleMenu_RunCommandPicker](BattleMenu_RunCommandPicker.md) | `0x140236F14` | [Battle](../areas/battle.md) | Runs the follow-up screens of the confirmed command row: it opens the command's list screen through BattleMenu_ConfirmRow, waits for the choice, remembers the cursor row per unit and repeats for the nested list levels. |
 | [BattleMenu_RunStep](BattleMenu_RunStep.md) | `0x1402381C4` | [Battle](../areas/battle.md) | Runs one step of the battle menu step table: sets the current menu and starts the step's task. |
 | [BattleMenuB_BuildCommandList](BattleMenuB_BuildCommandList.md) | `0x1402EA58C` | [UI framework](../areas/ui-framework.md) | The twin of BattleMenu_BuildCommandList over the other family's globals. |
 | [BattleMenuB_ClearCommandList](BattleMenuB_ClearCommandList.md) | `0x1402EA4C0` | [UI framework](../areas/ui-framework.md) | The twin of BattleMenu_ClearCommandList: the same clear with the flag words g_BattleMenuListFlagsB. |
+| [BattleMenuB_ConfirmListEntry](BattleMenuB_ConfirmListEntry.md) | `0x1402EBA70` | [Battle](../areas/battle.md) | The twin of BattleMenu_ConfirmListEntry over the second menu family's globals: decides whether a confirmed list entry may be used now and, if not, which refusal to show. |
 | [BattleMsg_AnnounceAction](BattleMsg_AnnounceAction.md) | `0x140238444` | [Battle](../areas/battle.md) | When a unit starts an action: the caster's chant (battle message kind 5, a spell quote and its voice line) or the plain message of kind 7. |
 | [BattleMsg_BannerHandlerA](BattleMsg_BannerHandlerA.md) | `0x1400E8930` | [UI framework](../areas/ui-framework.md) | Handler body that shows the centre banner after its agent's vfunc +16 returns true: it calls UIMessageBanner_Show with the battle banner object, the descriptor and the enable flag. |
 | [BattleMsg_BannerHandlerB](BattleMsg_BannerHandlerB.md) | `0x1400E8A84` | [UI framework](../areas/ui-framework.md) | Second handler body on the banner path: like BattleMsg_BannerHandlerA it calls UIMessageBanner_Show with the battle banner object, the descriptor and the enable flag after its agent's vfunc +16 test. |
@@ -187,7 +190,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleMsg_PopQueue](BattleMsg_PopQueue.md) | `0x14020558C` | [Battle](../areas/battle.md) | Shows the newest entry of the battle message queue: sets the battle state to 47 and hands the last entry to BattleMsg_Dispatch(17, code, unit, value, 1, 0). |
 | [BattleMsg_QueueTargetResults](BattleMsg_QueueTargetResults.md) | `0x1402055FC` | [Battle](../areas/battle.md) | Adds the one-line battle messages of one target's action result to the battle message queue (g_BattleMsgQueue, 16 entries of 16 bytes: code byte, unit byte, value qword at +8; count in g_BattleMsgQueueCount). |
 | [BattleMsg_ResolveEntry](BattleMsg_ResolveEntry.md) | `0x1401EBBF4` | [Battle](../areas/battle.md) | Renders one battle message record entry: reads its kind and id, resolves the text for that kind and returns the entry's text buffer. |
-| [BattleMsg_SetCellText](BattleMsg_SetCellText.md) | `0x1402EBA70` | [Battle](../areas/battle.md) | Reads a 2-byte word from the published unit list and writes it as the message id, with the fixed kind 6, into the battle message object the HUD draws. |
 | [BattleMsg_SetKind1](BattleMsg_SetKind1.md) | `0x1401FA5C4` | [Battle](../areas/battle.md) | Sets one battle message entry to kind 1 and stores its id. |
 | [BattleMsg_SetKind6](BattleMsg_SetKind6.md) | `0x1401FA61C` | [Battle](../areas/battle.md) | Sets one battle message record entry to kind 6 and stores its id. |
 | [BattleMsg_ShowPrompt](BattleMsg_ShowPrompt.md) | `0x1400EE908` | [UI framework](../areas/ui-framework.md) | Builds a class 1 / subtype 27 message descriptor from a dword of the object and shows it in the banner; then calls sub_140111B74 twice. |
@@ -2320,7 +2322,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_140231C9C](sub_140231C9C.md) | `0x140231C9C` | [Data access](../areas/data.md) | Resolves one text id through the shared pool decoder and passes the result to the text helper. |
 | [sub_140233588](sub_140233588.md) | `0x140233588` | [Battle](../areas/battle.md) | A battle scene task, started by BattleMsg_Dispatch for message kind 5, that shows and voices the line a unit speaks when it starts an ability (the SpellMessage row of its voice pattern). |
 | [sub_140236468](sub_140236468.md) | `0x140236468` | [UI framework](../areas/ui-framework.md) | A scene task that publishes the shared list object and keeps the selection and skip state in step. |
-| [sub_140237CD0](sub_140237CD0.md) | `0x140237CD0` | [Battle](../areas/battle.md) | Turns the cursor's list cell into a kind-6 battle message entry. |
 | [sub_140237FA4](sub_140237FA4.md) | `0x140237FA4` | [Battle](../areas/battle.md) | Commits the highlighted command-list cell into the selection message words. |
 | [sub_14024138C](sub_14024138C.md) | `0x14024138C` | [Event system](../areas/event-system.md) | Applies or clears a status on a preview unit from an event command, then refreshes the unit's status display. |
 | [sub_140242AFC](sub_140242AFC.md) | `0x140242AFC` | [UI framework](../areas/ui-framework.md) | Initialises one 0x20-byte UI element: screen position, texture coordinates, size, and a packed flag word, from a source record and a rectangle. |
@@ -2677,6 +2678,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TownMenu_BuildItems](TownMenu_BuildItems.md) | `0x1403449B0` | [Errands](../areas/errands.md) | Lists the town menu items of a settlement (Outfitter, Tavern, Warriors' Guild, Poachers' Den). |
 | [Transition_GetParams](Transition_GetParams.md) | `0x1401DDFA4` | [UI framework](../areas/ui-framework.md) | Reads the parameters of one Transition row. |
 | [TurnList_Build](TurnList_Build.md) | `0x14030FFC4` | [Battle](../areas/battle.md) | Builds the 40-entry turn-order forecast: simulates each unit's CT until it reaches 100, inserts entries sorted by time, and adds the entries of pending (charging) actions. |
+| [TurnList_FindChargeLanding](TurnList_FindChargeLanding.md) | `0x14030E2F0` | [Battle](../areas/battle.md) | Tells where in a turn list (the 40 four-byte entries TurnList_Build fills) an action of the given charge time would land: the index of the first entry it comes before, or -1 (0xFF) when none. |
 | [TurnList_InsertEntry](TurnList_InsertEntry.md) | `0x140310490` | [Battle](../areas/battle.md) | Inserts one 4-byte entry into a 40-entry turn-order list, sorted by its time key; a pending-action entry also carries the unit's ability (9 bits). |
 | [TurnPanel_ApplyStateVisibility](TurnPanel_ApplyStateVisibility.md) | `0x1402109B0` | [Battle](../areas/battle.md) | Shows or hides the turn panel for the current battle state. |
 | [TurnPanel_CycleStatusIcons](TurnPanel_CycleStatusIcons.md) | `0x14010DC44` | [Battle](../areas/battle.md) | Advances each turn panel entry's status icon every 60 ticks. |

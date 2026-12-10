@@ -16,6 +16,7 @@ The twin of BattleMenu_BuildCommandList over the other family's globals.
 
 - V: the same instructions as BattleMenu_BuildCommandList with its own globals: the unit word dword_140815200, the menu block g_BattleMenuListBlockB (0x14078DD40), the panel qword_14184B230, the command bytes g_BattleCommandBytesB, the set copy byte_14377D45D, the list kind table word_1408E64B2, the flag words g_BattleMenuListFlagsB, the row records at 0x14184B3C8 + 0x800 x dword_14184B22C (a shift by 11). It shares g_ListAlias, g_BattleCommandKinds and the list functions.
 - V (traced 2026-12-06): in an Enhanced battle only BattleMenu_BuildCommandList ran.
+- V: the per-entry greying ends at 0x1402EAC3E (twin of 0x140236E3E): r11 walks the flag words, the entry's cell is at the same index of the list object.
 
 ## State touched
 

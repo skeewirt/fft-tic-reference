@@ -17,7 +17,7 @@ The static list object: u16 cell words at +0 (stride 2), a property word array a
 
 ## Referenced by
 
-- Read by: [sub_140237CD0](../functions/sub_140237CD0.md), [sub_140237FA4](../functions/sub_140237FA4.md)
+- Read by: [BattleMenu_ConfirmListEntry](../functions/BattleMenu_ConfirmListEntry.md), [sub_140237FA4](../functions/sub_140237FA4.md)
 
 ## Open questions
 

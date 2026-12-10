@@ -22,6 +22,7 @@ Resumable step of the AI's target planning for the current command entry: decide
 - V: flags4 bit 12 chooses target mode 6 (aim at a unit) or 5 (aim at a tile) into byte_1418716C6.
 - V: flags4 bit 1 (hurts) drops enemy targets for which sub_14038BB1C returns non-zero (0x1403886CE).
 - V: entry +16 & 1 sets byte_141872357 bit 1.
+- V: it returns 0 at once for an entry whose flag byte (copied to the current action's +0x10) lacks bit 0x80 (tested as the byte's sign, so 0x80 is not an immediate), the mark Ai_SurveyTargets gives a usable action; so every planner that walks the command row (sub_14038C8F8 over all 34 entries, sub_14038BC00 picking a random marked one) plans only usable actions.
 
 ## State touched
 
