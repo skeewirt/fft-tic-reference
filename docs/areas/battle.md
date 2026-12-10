@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 626, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 120, Tables: 93.
+Functions: 630, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 120, Tables: 93.
 
-## Functions (626)
+## Functions (630)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -127,6 +127,7 @@ Functions: 626, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [BattleMenu_RunCommandPicker](../functions/BattleMenu_RunCommandPicker.md) | `0x140236F14` | Runs the follow-up screens of the confirmed command row: it opens the command's list screen through BattleMenu_ConfirmRow, waits for the choice, remembers the cursor row per unit and repeats for the nested list levels. |
 | [BattleMenu_RunStep](../functions/BattleMenu_RunStep.md) | `0x1402381C4` | Runs one step of the battle menu step table: sets the current menu and starts the step's task. |
 | [BattleMenuB_ConfirmListEntry](../functions/BattleMenuB_ConfirmListEntry.md) | `0x1402EBA70` | The twin of BattleMenu_ConfirmListEntry over the second menu family's globals: decides whether a confirmed list entry may be used now and, if not, which refusal to show. |
+| [BattleMenuWindows_ShowCommandCard](../functions/BattleMenuWindows_ShowCommandCard.md) | `0x14010182C` | Shows a filled command card in the battle menu windows: the help panel is shown when the card has a job part, and the card is drawn. |
 | [BattleMsg_AnnounceAction](../functions/BattleMsg_AnnounceAction.md) | `0x140238444` | When a unit starts an action: the caster's chant (battle message kind 5, a spell quote and its voice line) or the plain message of kind 7. |
 | [BattleMsg_Dispatch](../functions/BattleMsg_Dispatch.md) | `0x1402387C4` | Fills the battle message record from an event: switches on the message kind and writes the kind and id of up to three record entries, starts the message scene tasks and resets the action-list widget states. |
 | [BattleMsg_PopQueue](../functions/BattleMsg_PopQueue.md) | `0x14020558C` | Shows the newest entry of the battle message queue: sets the battle state to 47 and hands the last entry to BattleMsg_Dispatch(17, code, unit, value, 1, 0). |
@@ -198,6 +199,8 @@ Functions: 626, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [Camera_SetAngles](../functions/Camera_SetAngles.md) | `0x1402728E8` | Sets the camera angle vector from three words. |
 | [CharaName_GetVoicePattern](../functions/CharaName_GetVoicePattern.md) | `0x1400F88A4` | Returns the voice pattern of a named character: the CharaName row's pattern record resolved by VoicePatternSituation_Resolve. |
 | [CMesId_IsErrorBanner](../functions/CMesId_IsErrorBanner.md) | `0x1400FCCFC` | Tells whether a battle message is shown as the timed red error banner. |
+| [CommandCard_Fill](../functions/CommandCard_Fill.md) | `0x140335140` | Fills the help card of a battle command: its name and description from the command's row, and the job record of the job that holds it. |
+| [CommandCard_Init](../functions/CommandCard_Init.md) | `0x140127960` | Clears a command help card before it is filled: sixteen 88-byte display rows, the name part, the job part and the trailing fields. |
 | [ContinuousBattle_Begin](../functions/ContinuousBattle_Begin.md) | `0x140247A4C` | Starts the continuous-battle confirm screen for an event: reads the ContinuousSortieConfirm row, switches the battle agent to mode 9 and attaches the screen's addon. |
 | [ContinuousBattle_PickRow](../functions/ContinuousBattle_PickRow.md) | `0x14014F00C` | Picks the ContinuousSortieConfirm sub-row that applies and loads the screen layout for it. |
 | [ContinuousConfirm_Bind](../functions/ContinuousConfirm_Bind.md) | `0x140150D78` | Binds the screen's nodes by name (the member table of the structure ContinuousConfirmAddon). |
@@ -427,6 +430,7 @@ Functions: 626, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [Party_CountUnitsAtLevel](../functions/Party_CountUnitsAtLevel.md) | `0x1400DC698` | True when at least 5 party units have reached a level. |
 | [PlaceName_GetText](../functions/PlaceName_GetText.md) | `0x1400FB44C` | Returns the text of a PlaceName row (table 85) by its key, or the empty string. |
 | [Poach_GiveResult](../functions/Poach_GiveResult.md) | `0x14030AB70` | Gives the result of a Poach action: an item, or gil when the stock is full, and sends the poach notification. |
+| [PreviewUnit_CommandCardKind](../functions/PreviewUnit_CommandCardKind.md) | `0x1400FBB0C` | Which help card a command row of the battle menu gets: 5 when the set is the unit's job command, 6 when it is its second command, 0 otherwise (-1 for a slot past 20). |
 | [Reaction_RollAtCritical](../functions/Reaction_RollAtCritical.md) | `0x14030BE68` | The second reaction helper: the same Brave roll as Reaction_RollOnHpDamage, only for a unit with status bit 0x01 at +0x63, and it stores the reaction id without copying the HP result. |
 | [Reaction_RollOnHpDamage](../functions/Reaction_RollOnHpDamage.md) | `0x14030BE18` | The Brave roll that decides whether a reaction fires; on success it stores the reaction id and the amount the reaction acts on in the action block. |
 | [ResultLabel_AnimateScale](../functions/ResultLabel_AnimateScale.md) | `0x140268880` | One frame of a battle result label over a unit: grows its three sprite parts along the scale curves, places them, fades the label out at frame 50 and ends it after frame 60. |
@@ -553,7 +557,6 @@ Functions: 626, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [sub_14030CFB8](../functions/sub_14030CFB8.md) | `0x14030CFB8` | Clears every pending status on a unit and refreshes the status icons. |
 | [sub_14030D1CC](../functions/sub_14030D1CC.md) | `0x14030D1CC` | The copy of the stored action by one unit of job 93 (the Mime): run by Battle_TurnEngine phase 14 for each unit phase 13 marked. |
 | [sub_14030DB88](../functions/sub_14030DB88.md) | `0x14030DB88` | The battle unit record of a slot, or null when the slot is out of range or empty. |
-| [sub_14030E174](../functions/sub_14030E174.md) | `0x14030E174` | Per-kind list builder: it dispatches on the menu selector to the item list, the throw list, the Arithmeticks list and four more per-command builders. |
 | [sub_14030E368](../functions/sub_14030E368.md) | `0x14030E368` | Builds the list of ability ids (with cost and availability arrays) a unit has for command/skillset a2; the shared worker of the per-command list functions. |
 | [sub_14030E94C](../functions/sub_14030E94C.md) | `0x14030E94C` | For a unit whose command is 21 (Arithmeticks), lists its ability ids whose kind5 mask intersects a4, 0xFFFF terminated. |
 | [sub_14030EC48](../functions/sub_14030EC48.md) | `0x14030EC48` | Builds the usable list for a battle command: it checks the command kind and writes one text cell per entry for the menu. |
@@ -598,6 +601,7 @@ Functions: 626, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [Unit_BuildInnateStatuses](../functions/Unit_BuildInnateStatuses.md) | `0x140278688` | Builds the three innate status groups of a unit from its job row, its equipment attributes and its permanent extra set, restores the battle-applied set, and refreshes the status display. |
 | [Unit_ChangeBattleStat](../functions/Unit_ChangeBattleStat.md) | `0x14030C080` | Applies one stat change of an action result to a unit stat byte, clamped, and keeps the stat total in step. |
 | [Unit_CheckSpawnTile](../functions/Unit_CheckSpawnTile.md) | `0x140271178` | Answers whether battle record n may stand on its tile: 0 = yes, -1 = no. |
+| [Unit_CommandHasUsable](../functions/Unit_CommandHasUsable.md) | `0x14030E174` | Whether a command has anything the unit can use now: non-zero when it has, 0 when it has nothing (Unit_ListBattleCommands greys the row on 0). |
 | [Unit_FindChargeToCancel](../functions/Unit_FindChargeToCancel.md) | `0x140271C50` | Finds the charge a hit unit (or the unit it is linked to) is preparing that a knockback breaks, and optionally cancels it. |
 | [Unit_GetActionGateState](../functions/Unit_GetActionGateState.md) | `0x14030DD1C` | Classifies a battle unit as 1, 0 or 2 from some status and flag bits and the terrain under it. |
 | [Unit_GetGeomancyAbility](../functions/Unit_GetGeomancyAbility.md) | `0x14030EB44` | The Geomancy ability a unit can use where it stands: the ability of its tile's terrain when the unit's usable Geomancy list holds it. |

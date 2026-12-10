@@ -2040,6 +2040,23 @@
       },
       "doc": "docs/functions/BattleMenuB_ConfirmListEntry.md"
     },
+    "BattleMenuWindows_ShowCommandCard": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:06a44a00288052131ce78dc61b35742c8eed71906d79eded95adfe5fe7117000",
+            "insn_count": 24,
+            "mnemonics": "sha256:c68e3dee1c4fda718d81c739b622f2437ba7f6e357305c955a646ec602de2d37",
+            "size": 91
+          },
+          "rva": "0x10182c",
+          "size": 91
+        }
+      },
+      "doc": "docs/functions/BattleMenuWindows_ShowCommandCard.md"
+    },
     "BattleMenu_BuildAbilityCommands": {
       "area": "battle",
       "builds": {
@@ -6680,6 +6697,40 @@
         }
       },
       "doc": "docs/functions/Collection_AnyObtained.md"
+    },
+    "CommandCard_Fill": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:d76a84e6765234a0ebcb5cfda9bf309740de0817379729024f13d9abd69391ee",
+            "insn_count": 48,
+            "mnemonics": "sha256:8808d6379325f8bf9387653c7cadb802d2f64ab86bbd4c8191a4c1fb24a32cdb",
+            "size": 188
+          },
+          "rva": "0x335140",
+          "size": 188
+        }
+      },
+      "doc": "docs/functions/CommandCard_Fill.md"
+    },
+    "CommandCard_Init": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 47,
+            "mnemonics": "sha256:0cb92746e41a0710dc5bbaa659441df0ef20f358fb872bc04f8df3007bff9c7c",
+            "size": 244
+          },
+          "rva": "0x127960",
+          "size": 244
+        }
+      },
+      "doc": "docs/functions/CommandCard_Init.md"
     },
     "ComponentDrawContext_Build": {
       "area": "ui-framework",
@@ -30345,6 +30396,23 @@
       },
       "doc": "docs/functions/PreviewUnit_BuildSpriteRecord.md"
     },
+    "PreviewUnit_CommandCardKind": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 20,
+            "mnemonics": "sha256:03c4b671604defb03d0e5099d32b092019b510256300db3738cf1da594c35d6b",
+            "size": 52
+          },
+          "rva": "0xfbb0c",
+          "size": 52
+        }
+      },
+      "doc": "docs/functions/PreviewUnit_CommandCardKind.md"
+    },
     "PreviewUnit_ResolveShape": {
       "area": "unit-rendering",
       "builds": {
@@ -41905,6 +41973,23 @@
       },
       "doc": "docs/functions/Unit_CollectJobSkillsets.md"
     },
+    "Unit_CommandHasUsable": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 9,
+            "calls": "sha256:580e4452b40b403a0374f46d47607abaf066c96c7e560f5d2f95cae4ecc109ec",
+            "insn_count": 48,
+            "mnemonics": "sha256:abd449455afb7447bc1de8a47e4bcb609cf944b0c0eb92ed417790f75c026710",
+            "size": 377
+          },
+          "rva": "0x30e174",
+          "size": 377
+        }
+      },
+      "doc": "docs/functions/Unit_CommandHasUsable.md"
+    },
     "Unit_ComputeStats": {
       "area": "unit-data",
       "builds": {
@@ -49656,23 +49741,6 @@
         }
       },
       "doc": "docs/functions/sub_14030DB88.md"
-    },
-    "sub_14030E174": {
-      "area": "battle",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 9,
-            "calls": "sha256:580e4452b40b403a0374f46d47607abaf066c96c7e560f5d2f95cae4ecc109ec",
-            "insn_count": 48,
-            "mnemonics": "sha256:abd449455afb7447bc1de8a47e4bcb609cf944b0c0eb92ed417790f75c026710",
-            "size": 377
-          },
-          "rva": "0x30e174",
-          "size": 377
-        }
-      },
-      "doc": "docs/functions/sub_14030E174.md"
     },
     "sub_14030E368": {
       "area": "battle",

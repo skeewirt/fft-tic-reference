@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-367 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+368 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -44,6 +44,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_BattleCheckUnit](g_BattleCheckUnit.md) | `0x1407DC494` | `u32` | The unit (battle record 0..20, 255 = none) the battle's trigger conditions refer to: kind 8 stores its unit here once its first guards pass, and BattleEventCond_Eval reads it for the conditions that name the checked... |
 | [g_BattleCommandBytes](g_BattleCommandBytes.md) | `0x140D40838` | `uint8[8]` | The battle command menu's byte list for the unit whose menu is open: the command (skillset) byte of each row, 0xFF-terminated. |
 | [g_BattleCommandBytesB](g_BattleCommandBytesB.md) | `0x14184B2C0` | `uint8[8]` | The second copy of the battle command menu's byte list, built by the same builder for the other command menu (BattleCommand_BuildUnitList), 0xFF-terminated. |
+| [g_BattleCommandGreyed](g_BattleCommandGreyed.md) | `0x14184A9A0` | `battle ui` | byte[6] (g_BattleCommandKinds follows at +8): one per row of the last list Unit_ListBattleCommands built, 1 = the row is greyed (Unit_CommandHasUsable answered 0), 0 = usable; a unit with a monster set gets 0 for its... |
 | [g_BattleCommandKinds](g_BattleCommandKinds.md) | `0x14184A9A8` | `uint8[8]` | The command kind of each entry of the byte list just built: g_CommandKind[command byte] & 0x0F. |
 | [g_BattleCommandRequest](g_BattleCommandRequest.md) | `0x142FD35A0` | `uint8[20]` | The twenty-byte battle command request: the command byte at +1, the chosen 16-bit value at +2 and +8 (kept equal), and the ability word at +6. |
 | [g_BattleContextGate](g_BattleContextGate.md) | `0x14186AF80` | `uint32` | Battle context gate: while it is non-zero the reaction and secondary-action paths refuse to run, which is how those actions avoid refunding or repeating. |

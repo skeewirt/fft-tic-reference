@@ -3,7 +3,7 @@
 - **Address:** `0x14030E680`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Unit_ListItemCommandItems(int unit_slot, uint8_t command, uint8_t *out)`
-- **Callers:** BattleMenu_BuildCommandList, BattleMenuB_BuildCommandList, sub_14030E174
+- **Callers:** BattleMenu_BuildCommandList, BattleMenuB_BuildCommandList, Unit_CommandHasUsable
 - **Callees:** `sub_14030DB88`, `sub_14030E368`, `__security_check_cookie`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -31,7 +31,7 @@ each of the fourteen item abilities into the item id the command offers.
 - I: the fourteen rows cover ids 240..253, so a consumable numbered 254, 255 or above can never appear here even when
   the rest of its data is valid.
 - V: the usable list goes to a 20-word stack list (rsp + 0x40); sub_14030E368 lists at most 16 entries (its slot loop ends at
-  16), so at most 14 item ids reach the output, which holds 82 bytes in the battle menu's list object and 96 in sub_14030E174.
+  16), so at most 14 item ids reach the output, which holds 82 bytes in the battle menu's list object and 96 in Unit_CommandHasUsable.
 
 ## State touched
 
@@ -40,7 +40,7 @@ each of the fourteen item abilities into the item id the command offers.
 ## Referenced by
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md)
-- Called by: [BattleMenuB_BuildCommandList](BattleMenuB_BuildCommandList.md), [BattleMenu_BuildCommandList](BattleMenu_BuildCommandList.md), [sub_14030E174](sub_14030E174.md)
+- Called by: [BattleMenuB_BuildCommandList](BattleMenuB_BuildCommandList.md), [BattleMenu_BuildCommandList](BattleMenu_BuildCommandList.md), [Unit_CommandHasUsable](Unit_CommandHasUsable.md)
 - Observed behaviours: [ItemCommandRelation](../behaviors/ItemCommandRelation.md)
 - Reads tables: [AbilityKind1_ItemByAbility](../tables/AbilityKind1_ItemByAbility.md)
 

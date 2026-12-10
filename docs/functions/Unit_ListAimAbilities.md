@@ -3,7 +3,7 @@
 - **Address:** `0x14030EFE4`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Unit_ListAimAbilities(int unit_slot, uint8_t command, uint16_t *words, uint8_t *bytes_a, uint8_t *bytes_b)`
-- **Callers:** BattleMenu_BuildCommandList, BattleMenuB_BuildCommandList, sub_14030E174
+- **Callers:** BattleMenu_BuildCommandList, BattleMenuB_BuildCommandList, Unit_CommandHasUsable
 - **Callees:** sub_14030E368
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -15,8 +15,8 @@ The list of the charge command (command kind 10, Aim): the usable-ability list i
 ## Behavior
 
 - V: it calls sub_14030E368(unit, command, words, scratch, bytes_a, -, scratch, bytes_b) and returns its count: the other two side lists are 16-byte locals of its own 0x78 frame (the second against the stack cookie); the sixth argument is not set (sub_14030E368 does not read it).
-- V: the battle menu builders pass the list object's word list and its byte lists at +492 and +738; sub_14030E174 a 72-word list and two 24-byte lists.
-- V (seen live): Aim's eight abilities 406..413 were listed with the charge bytes 3, 4, 5, 6, 7, 8, 10 and 13 in bytes_a; sub_14030E174(unit, 8, 10) returned 8.
+- V: the battle menu builders pass the list object's word list and its byte lists at +492 and +738; Unit_CommandHasUsable a 72-word list and two 24-byte lists.
+- V (seen live): Aim's eight abilities 406..413 were listed with the charge bytes 3, 4, 5, 6, 7, 8, 10 and 13 in bytes_a; Unit_CommandHasUsable(unit, 8, 10) returned 8.
 
 ## State touched
 
@@ -24,7 +24,7 @@ The list of the charge command (command kind 10, Aim): the usable-ability list i
 
 ## Referenced by
 
-- Called by: [BattleMenuB_BuildCommandList](BattleMenuB_BuildCommandList.md), [BattleMenu_BuildCommandList](BattleMenu_BuildCommandList.md)
+- Called by: [BattleMenuB_BuildCommandList](BattleMenuB_BuildCommandList.md), [BattleMenu_BuildCommandList](BattleMenu_BuildCommandList.md), [Unit_CommandHasUsable](Unit_CommandHasUsable.md)
 
 ## Notes
 

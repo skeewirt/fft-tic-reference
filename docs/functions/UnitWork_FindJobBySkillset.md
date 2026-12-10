@@ -27,7 +27,7 @@ The first job of a work record's job list whose JobTable row holds `skillset`; t
 
 ## Referenced by
 
-- Called by: [BattleCommand_BuildScreen](BattleCommand_BuildScreen.md), [sub_14022F868](sub_14022F868.md)
+- Called by: [BattleCommand_BuildScreen](BattleCommand_BuildScreen.md), [CommandCard_Fill](CommandCard_Fill.md), [sub_14022F868](sub_14022F868.md)
 - Observed behaviours: [BattlePanelsNameTheJobByte](../behaviors/BattlePanelsNameTheJobByte.md)
 
 ## Open questions

@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3051 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3055 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -179,6 +179,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleMenuB_BuildCommandList](BattleMenuB_BuildCommandList.md) | `0x1402EA58C` | [UI framework](../areas/ui-framework.md) | The twin of BattleMenu_BuildCommandList over the other family's globals. |
 | [BattleMenuB_ClearCommandList](BattleMenuB_ClearCommandList.md) | `0x1402EA4C0` | [UI framework](../areas/ui-framework.md) | The twin of BattleMenu_ClearCommandList: the same clear with the flag words g_BattleMenuListFlagsB. |
 | [BattleMenuB_ConfirmListEntry](BattleMenuB_ConfirmListEntry.md) | `0x1402EBA70` | [Battle](../areas/battle.md) | The twin of BattleMenu_ConfirmListEntry over the second menu family's globals: decides whether a confirmed list entry may be used now and, if not, which refusal to show. |
+| [BattleMenuWindows_ShowCommandCard](BattleMenuWindows_ShowCommandCard.md) | `0x14010182C` | [Battle](../areas/battle.md) | Shows a filled command card in the battle menu windows: the help panel is shown when the card has a job part, and the card is drawn. |
 | [BattleMsg_AnnounceAction](BattleMsg_AnnounceAction.md) | `0x140238444` | [Battle](../areas/battle.md) | When a unit starts an action: the caster's chant (battle message kind 5, a spell quote and its voice line) or the plain message of kind 7. |
 | [BattleMsg_BannerHandlerA](BattleMsg_BannerHandlerA.md) | `0x1400E8930` | [UI framework](../areas/ui-framework.md) | Handler body that shows the centre banner after its agent's vfunc +16 returns true: it calls UIMessageBanner_Show with the battle banner object, the descriptor and the enable flag. |
 | [BattleMsg_BannerHandlerB](BattleMsg_BannerHandlerB.md) | `0x1400E8A84` | [UI framework](../areas/ui-framework.md) | Second handler body on the banner path: like BattleMsg_BannerHandlerA it calls UIMessageBanner_Show with the battle banner object, the descriptor and the enable flag after its agent's vfunc +16 test. |
@@ -399,6 +400,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [CollectionDetail_Fill](CollectionDetail_Fill.md) | `0x140169068` | [UI framework](../areas/ui-framework.md) | Fills the Collection detail panel for the entry at a list index. |
 | [CollectionList_DrawRow](CollectionList_DrawRow.md) | `0x140168C28` | [UI framework](../areas/ui-framework.md) | Draws one row of a Collection list: the name and the row's picture frame. |
 | [CollectionLists_Build](CollectionLists_Build.md) | `0x1401677B8` | [UI framework](../areas/ui-framework.md) | Builds the two Collection lists (treasures and unexplored lands) of the Collection screen from the obtained entries. |
+| [CommandCard_Fill](CommandCard_Fill.md) | `0x140335140` | [Battle](../areas/battle.md) | Fills the help card of a battle command: its name and description from the command's row, and the job record of the job that holds it. |
+| [CommandCard_Init](CommandCard_Init.md) | `0x140127960` | [Battle](../areas/battle.md) | Clears a command help card before it is filled: sixteen 88-byte display rows, the name part, the job part and the trailing fields. |
 | [ComponentDrawContext_Build](ComponentDrawContext_Build.md) | `0x1403EDCA4` | [UI framework](../areas/ui-framework.md) | Creates the child draw context of a component: copy of the parent (0x258 bytes), composed matrix, opacity and colour. |
 | [ComponentDrawContext_ComputeMatrix](ComponentDrawContext_ComputeMatrix.md) | `0x14040A914` | [Graphics](../areas/graphics.md) | Gives ComponentDrawContext_Build the component's local 2 x 3 matrix and a two-float scale; when comp+540 = 1 it scales the matrix by the ratio of two sizes, otherwise it copies both straight from the property block. |
 | [ComponentEffects_Collect](ComponentEffects_Collect.md) | `0x1403E809C` | [UI framework](../areas/ui-framework.md) | Copies every enabled effect group of the component's property block into the draw context and reports whether an offscreen layer is needed. |
@@ -1791,6 +1794,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [PostTarget_DrawFitted](PostTarget_DrawFitted.md) | `0x1403CB9C4` | [Graphics](../areas/graphics.md) | Draws one textured quad from a render-target descriptor (136-byte entries at unk_142C819D0) into the current UI render target, fitted into the 16:9 area of the window, with the layer-composite selector #9 in... |
 | [PreviewUnit_BuildRecord](PreviewUnit_BuildRecord.md) | `0x1400FB164` | [Unit rendering](../areas/unit-rendering.md) | Normal-play builder of a unit's sprite record: creates the preview unit, resolves its shape and palette, fills the record and applies the alternate row (table 0x112). |
 | [PreviewUnit_BuildSpriteRecord](PreviewUnit_BuildSpriteRecord.md) | `0x1400FB038` | [Unit rendering](../areas/unit-rendering.md) | Builds a sprite record from preview-table entry `previewIndex` (<= 0x14), resolving shape/palette and applying the entry's flag-driven overrides. |
+| [PreviewUnit_CommandCardKind](PreviewUnit_CommandCardKind.md) | `0x1400FBB0C` | [Battle](../areas/battle.md) | Which help card a command row of the battle menu gets: 5 when the set is the unit's job command, 6 when it is its second command, 0 otherwise (-1 for a slot past 20). |
 | [PreviewUnit_ResolveShape](PreviewUnit_ResolveShape.md) | `0x1400FCAB0` | [Unit rendering](../areas/unit-rendering.md) | Resolves shape/palette for entry `idx` (<= 0x14) of the 21-entry preview table g_BattleUnitTable (stride 512). |
 | [Prim_QueueDrawModeChange](Prim_QueueDrawModeChange.md) | `0x14031E238` | [Graphics](../areas/graphics.md) | Appends a draw-mode change record to a draw list bucket. |
 | [Prim_QueueKind6Record](Prim_QueueKind6Record.md) | `0x14031E0E8` | [Graphics](../areas/graphics.md) | Appends a kind-6 record (command byte 0xF3, constant 576) built from a rectangle to a draw list bucket. |
@@ -2477,7 +2481,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_14030CFB8](sub_14030CFB8.md) | `0x14030CFB8` | [Battle](../areas/battle.md) | Clears every pending status on a unit and refreshes the status icons. |
 | [sub_14030D1CC](sub_14030D1CC.md) | `0x14030D1CC` | [Battle](../areas/battle.md) | The copy of the stored action by one unit of job 93 (the Mime): run by Battle_TurnEngine phase 14 for each unit phase 13 marked. |
 | [sub_14030DB88](sub_14030DB88.md) | `0x14030DB88` | [Battle](../areas/battle.md) | The battle unit record of a slot, or null when the slot is out of range or empty. |
-| [sub_14030E174](sub_14030E174.md) | `0x14030E174` | [Battle](../areas/battle.md) | Per-kind list builder: it dispatches on the menu selector to the item list, the throw list, the Arithmeticks list and four more per-command builders. |
 | [sub_14030E368](sub_14030E368.md) | `0x14030E368` | [Battle](../areas/battle.md) | Builds the list of ability ids (with cost and availability arrays) a unit has for command/skillset a2; the shared worker of the per-command list functions. |
 | [sub_14030E94C](sub_14030E94C.md) | `0x14030E94C` | [Battle](../areas/battle.md) | For a unit whose command is 21 (Arithmeticks), lists its ability ids whose kind5 mask intersects a4, 0xFFFF terminated. |
 | [sub_14030EC48](sub_14030EC48.md) | `0x14030EC48` | [Battle](../areas/battle.md) | Builds the usable list for a battle command: it checks the command kind and writes one text cell per entry for the menu. |
@@ -2902,6 +2905,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Unit_CheckSpawnTile](Unit_CheckSpawnTile.md) | `0x140271178` | [Battle](../areas/battle.md) | Answers whether battle record n may stand on its tile: 0 = yes, -1 = no. |
 | [Unit_CollectJobSkillsetPairs](Unit_CollectJobSkillsetPairs.md) | `0x14028A7C0` | [Job data](../areas/job-data.md) | Lists (job, skillset) pairs of the jobs a party unit can take as its secondary skill: 8-byte entries, 0xFFFF in the second word ends the list. |
 | [Unit_CollectJobSkillsets](Unit_CollectJobSkillsets.md) | `0x1402866E4` | [Job list and unlock](../areas/job-list.md) | Builds the secondary-skillset choice list of a party unit: the skillset byte of every job the unit can take, except its own job and three excluded ids, terminated by 0xFFFF. Returns the count. |
+| [Unit_CommandHasUsable](Unit_CommandHasUsable.md) | `0x14030E174` | [Battle](../areas/battle.md) | Whether a command has anything the unit can use now: non-zero when it has, 0 when it has nothing (Unit_ListBattleCommands greys the row on 0). |
 | [Unit_ComputeStats](Unit_ComputeStats.md) | `0x140276EBC` | [Unit data](../areas/unit-data.md) | Turns a work record's five 24-bit stat accumulators and the job row's growth pairs into the unit's displayed HP, MP, Speed, PA and MA. Called whenever a work record is built or refreshed. |
 | [Unit_FindByCharacter](Unit_FindByCharacter.md) | `0x140272538` | [Unit data](../areas/unit-data.md) | Finds a unit by its character number (byte +0 of a unit record) among the battle units, then the absent ones, then the save records, and tells where it is by the return value. |
 | [Unit_FindChargeToCancel](Unit_FindChargeToCancel.md) | `0x140271C50` | [Battle](../areas/battle.md) | Finds the charge a hit unit (or the unit it is linked to) is preparing that a knockback breaks, and optionally cancels it. |

@@ -21,6 +21,7 @@ Returns the ability id stored in one slot of a skillset, or 0 when the set or sl
 - I: slots 0..15 are the action abilities and 16..21 the reaction, support and movement slots; one caller walks 16..21 separately.
 - V: a negative set id falls into the first block and a negative slot reads before the row (no lower-bound check).
 - V: leaf; writes rax, rcx, rdx, r8, r9, r10 only.
+- V (2026-12-11): its callers rely on that: sub_14030E368 sets r11 to 0 before its slot loop and compares the unit's Toad byte with r11b right after each call (0x14030E4A5); a replacement that changed r11 would make every slot but ability 29 read as blocked and the list come out empty.
 - V (2026-10-29 census): the only code that reads the three blocks. Three other operands land inside them by displacement but read other tables: UnitWork_InitFromSpawnRecord (the JobNeedLevel rows through the virtual base 0x14067F384) and sub_140281A64 / BattleAction_ReleaseCharged (a byte table at the virtual base 0x14067F58A indexed by an action id; whether an index below 0x26 can occur is open).
 
 ## Referenced by
