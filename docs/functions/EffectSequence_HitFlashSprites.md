@@ -31,6 +31,7 @@ Sequence kind 2 handler: flashes the target unit's palette and spawns two sets o
 
 ## Referenced by
 
+- Observed behaviours: [EffectSpritesTakeElementPalettes](../behaviors/EffectSpritesTakeElementPalettes.md)
 - Reads tables: [EffectSpriteSpawnRecords](../tables/EffectSpriteSpawnRecords.md)
 
 ## Notes

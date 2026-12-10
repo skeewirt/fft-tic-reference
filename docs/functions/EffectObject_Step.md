@@ -24,6 +24,7 @@ Advances one effect object by a frame: moves it, updates its motion vectors, ste
 ## Referenced by
 
 - Called by: [EffectGroup_UpdateChildren](EffectGroup_UpdateChildren.md), [EffectSequence_HitFlashSprites](EffectSequence_HitFlashSprites.md), [EffectSequence_SpawnGroup14Ring](EffectSequence_SpawnGroup14Ring.md), [EffectSequence_SpawnGroup3Cluster](EffectSequence_SpawnGroup3Cluster.md), [EffectSequence_SpawnGroup4PerUnit](EffectSequence_SpawnGroup4PerUnit.md)
+- Observed behaviours: [EffectSpritesTakeElementPalettes](../behaviors/EffectSpritesTakeElementPalettes.md)
 
 ## Notes
 

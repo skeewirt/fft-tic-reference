@@ -23,6 +23,10 @@ Queues the hit effect of a weapon strike on its target: effect kind 7, 18 or 20 
 
 - Calls: [EffectSequence_AllocEntry](EffectSequence_AllocEntry.md)
 
+## Referenced by
+
+- Observed behaviours: [EffectSpritesTakeElementPalettes](../behaviors/EffectSpritesTakeElementPalettes.md)
+
 ## Notes
 
 Name is ours (was sub_1401FAC00).

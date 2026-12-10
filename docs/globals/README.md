@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-366 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+367 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -362,6 +362,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [qword_141801100](qword_141801100.md) | `0x141801100` | `PartyUnitB *` | Pointer to a 640-byte scratch party record (unk_143749CA0). |
 | [tbl_AiStatusValue](tbl_AiStatusValue.md) | `0x1407B22F0` | `battle ai` | int16[40]: how much each status (index = status id) is worth to a unit in the AI's score of a simulated outcome, on the scale where full HP is 128: Crystal / KO / Chest -192, Traitor -231, Stone / Vampire -116, Doom... |
 | [tbl_ChargeEffectKinds](tbl_ChargeEffectKinds.md) | `0x140682B98` | `battle effects` | uint8[14]: per ability charge type (g_AbilityAnim byte 0), the effect kind Effect_SelectForAbility queues as an effect starts (0 = none; stock 1 -> 2, the screen flash; 2 -> 5, the ring). |
+| [tbl_EffectObjectFrameScripts](tbl_EffectObjectFrameScripts.md) | `0x1407B07C0` | `int16[17] + scripts` | Frame scripts of the battle effect sprites: a word offset per script (from the table start), then at each a word count and (frame << 8 \| wait) words; spawn group byte +0 picks one (EffectSprites_Spawn... |
 | [tbl_GlossaryTabCategory](tbl_GlossaryTabCategory.md) | `0x14070E768` | `UI system` | dword per glossary tab: the LoreDictionary_BuildList category of the tab (4 = all). |
 | [tbl_HdFixedSheetEntry](tbl_HdFixedSheetEntry.md) | `0x140722908` | `int32[7]` | The g2d entry of each fixed HD sheet request row: 153, 153, 153, 153, 162, 163, 159 (sub_14041E05C). |
 | [tbl_HdFixedSheetKeys](tbl_HdFixedSheetKeys.md) | `0x140722930` | `uint32[7][5]` | Content keys of the fixed HD sheet requests: row = the request kind, column = DWORD2(xmmword_142E7FC70) - 1 (sub_140418A48); a second copy at 0x1407229C0 serves when the language record's +8 is 0. |

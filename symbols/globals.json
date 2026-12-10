@@ -3204,6 +3204,15 @@
       },
       "doc": "docs/globals/tbl_ChargeEffectKinds.md"
     },
+    "tbl_EffectObjectFrameScripts": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x7b07c0"
+        }
+      },
+      "doc": "docs/globals/tbl_EffectObjectFrameScripts.md"
+    },
     "tbl_GlossaryTabCategory": {
       "area": "",
       "builds": {
