@@ -20,6 +20,7 @@ Runs the placement setup for one scene object record, using the record's bytes 8
 - V: the second argument selects a base offset: 0 gives 0, 1 gives -4, 2 gives -8, 3 gives -12; other values give 0.
 - V: reads SceneVar 35 and 36 (both are tested against the bits of dword_140D3A830 first) and selects offsets for three values from the results.
 - V: when the selector byte +10 is 0x9B, 0x9C, 0x9D or 0x9E it uses base offsets 320, 0, 160 or 512 plus 32 times byte +11, and calls sub_1402F78A4 with these, the slot, and the third argument as the last value.
+- V (seen live 2026-12-09): the selectors are the effect sprites 155 crystal, 156 Chicken, 157 Toad and 158 treasure chest (SceneUnit_SyncSpriteFromPool), and the offsets index the 32 palettes of fftpack/unit/battle_other_spr.bin at dword_140D354B0: palette 10, 0, 5 or 16 plus the colour-set byte +11. Seen: a party unit (byte 0) drew its Chicken in palette 0, its Toad in 5 and its chest in 16; an enemy (byte 1) its crystal in 11; the palette row then held those colours with bit 0x8000 set.
 - V: for any other selector it calls SceneUnit_BuildPalette and SceneUnit_SetFlag12C on the node, then calls sub_1402F78A4 with another base.
 - V: the function does not wait.
 

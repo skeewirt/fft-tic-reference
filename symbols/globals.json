@@ -3213,6 +3213,24 @@
       },
       "doc": "docs/globals/tbl_GlossaryTabCategory.md"
     },
+    "tbl_HdFixedSheetEntry": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x722908"
+        }
+      },
+      "doc": "docs/globals/tbl_HdFixedSheetEntry.md"
+    },
+    "tbl_HdFixedSheetKeys": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x722930"
+        }
+      },
+      "doc": "docs/globals/tbl_HdFixedSheetKeys.md"
+    },
     "tbl_ObtainedBookIds": {
       "area": "",
       "builds": {

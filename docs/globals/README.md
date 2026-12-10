@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-364 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+366 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -363,6 +363,8 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [tbl_AiStatusValue](tbl_AiStatusValue.md) | `0x1407B22F0` | `battle ai` | int16[40]: how much each status (index = status id) is worth to a unit in the AI's score of a simulated outcome, on the scale where full HP is 128: Crystal / KO / Chest -192, Traitor -231, Stone / Vampire -116, Doom... |
 | [tbl_ChargeEffectKinds](tbl_ChargeEffectKinds.md) | `0x140682B98` | `battle effects` | uint8[14]: per ability charge type (g_AbilityAnim byte 0), the effect kind Effect_SelectForAbility queues as an effect starts (0 = none; stock 1 -> 2, the screen flash; 2 -> 5, the ring). |
 | [tbl_GlossaryTabCategory](tbl_GlossaryTabCategory.md) | `0x14070E768` | `UI system` | dword per glossary tab: the LoreDictionary_BuildList category of the tab (4 = all). |
+| [tbl_HdFixedSheetEntry](tbl_HdFixedSheetEntry.md) | `0x140722908` | `int32[7]` | The g2d entry of each fixed HD sheet request row: 153, 153, 153, 153, 162, 163, 159 (sub_14041E05C). |
+| [tbl_HdFixedSheetKeys](tbl_HdFixedSheetKeys.md) | `0x140722930` | `uint32[7][5]` | Content keys of the fixed HD sheet requests: row = the request kind, column = DWORD2(xmmword_142E7FC70) - 1 (sub_140418A48); a second copy at 0x1407229C0 serves when the language record's +8 is 0. |
 | [tbl_ObtainedBookIds](tbl_ObtainedBookIds.md) | `0x140671EF0` | `UI system` | 5 dwords: the item-obtained ids that stand for books; ItemObtainedPanel_Fill reads the Book row (id - 17) for them and a Collection row (table 121) for every other id. |
 | [tbl_ProjectileEffectKinds](tbl_ProjectileEffectKinds.md) | `0x140673678` | `battle effects` | uint8[24]: per weapon animation type (scene unit +0x152), the effect kind of the projectile BattleAnim_PickProjectile queues (stock 11 -> 3, 12 -> 1, the rest 0) |
 | [tbl_SceneSlotPermutations](tbl_SceneSlotPermutations.md) | `0x1406736B0` | `battle presentation / animation` | int32[24][4]: the 24 orders of a battle unit's four sprite layers (0 = the body, 1..3 = its other layers), by the unit's word +26 (sequence command 0xFF 0xE2 n sets it). |
