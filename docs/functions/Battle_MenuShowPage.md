@@ -2,7 +2,7 @@
 
 - **Address:** `0x140154624`
 - **Area:** [Battle](../areas/battle.md)
-- **Prototype:** `__int64 sub_140154624(UIAddonFFTOBattleCommand *addon, int pageId)`
+- **Prototype:** `__int64 Battle_MenuShowPage(UIAddonFFTOBattleCommand *addon, int pageId, int showFrame)`
 - **Callers:** `BUi_BattleMenuWindowsSetPage` (0x1401015FC) only
 - **Callees:** `sub_1401542AC`, `GUIWidget_FindFirstKind1Component2`, `GUINode_FindDescendant`, `GUINode_FindPartByName`, `GUINode_PlayStateAtFrame`, `GUIComponent_StopAllStates`
 
@@ -20,6 +20,7 @@ Shows one of the six command-menu pages and binds its radio buttons, icon and ti
 - V: reads the acting unit's preview record: `index = SHIWORD(dword_1407DCF98)`; if `index <= 20`, record = `g_BattleUnitTable + 512*index`; it tests bit 8 of record byte +101 to choose the title/flag strings (218 or 3010, dependent on `+160`).
 - V: stores the page's title string ids into the page's `TextTitle` (3802 / 2721 at pseudocode lines 217 and 235) and sets the widget ids of `ActionMenu` and `ActionList` into `g_CharaRenderMgr+44504/+44508`.
 - V: ends with `sub_140153AD8(addon)` when the page is missing.
+- V (2026-12-11, corrected prototype): the third argument (r8d, saved at 0x14015462B) is the frame the page's `Show` state starts at (`GUINode_PlayStateAtFrame(page, "Show", showFrame)`). The one caller, `BUi_BattleMenuWindowsSetPage`, passes 0 or -1 (0x1401016C5 / 0x1401016CB). A call that leaves it unset passes whatever r8 held, and the page is not shown.
 
 ## State touched
 
