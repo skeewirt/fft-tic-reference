@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3048 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3049 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -128,6 +128,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_UnitStatusFillAlt](Battle_UnitStatusFillAlt.md) | `0x140228778` | [Battle](../areas/battle.md) | Builds and animates one of four variants of the battle unit status panel: it fills the panel's attribute record, places its sprite cells, draws ten number fields into two staging buffers, copies them into Vram, and... |
 | [BattleAct_BuildResult](BattleAct_BuildResult.md) | `0x140281CE8` | [Battle](../areas/battle.md) | Resolves the unit's queued action against its targets and fills the scene object's result record (obj +0x1A8): target list, flags and the effect word +0x14 the presentation is keyed by. |
 | [BattleAct_EndStep](BattleAct_EndStep.md) | `0x1402059AC` | [Battle](../areas/battle.md) | Battle state 46, the end of an action: reports it to the achievement system, finishes each target, applies the caster's own result and shows its labels. |
+| [BattleAct_GetActorObject](BattleAct_GetActorObject.md) | `0x14026079C` | [Battle](../areas/battle.md) | Returns the scene object of the unit whose action is in play: walks g_SceneObjectList (next pointer at +0) for the object whose byte +8 equals dword_140C6AD8C; null when none. |
 | [BattleAct_NoEffectStep](BattleAct_NoEffectStep.md) | `0x140206758` | [Battle](../areas/battle.md) | Applies the resolved action to every target and starts each target's hit motion: the step that turns the formula results into HP, MP and status changes and visible hits. |
 | [BattleAct_SetupEffect](BattleAct_SetupEffect.md) | `0x1402060F4` | [Battle](../areas/battle.md) | Selects the visual effect for an ability: builds the list of units on screen, reads the ability's charge byte from `g_AbilityAnim`, combines it with the ability element and calls the effect-number selector. |
 | [BattleAct_Step](BattleAct_Step.md) | `0x140206A0C` | [Battle](../areas/battle.md) | The scene step that executes the acting object's action: builds the result, sets the effect word and chooses the presentation path. |
@@ -182,6 +183,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleMsg_FillArgs](BattleMsg_FillArgs.md) | `0x1401EC074` | [Data access](../areas/data.md) | Fills the format-argument vector for the banner: first asks the message-id-specific builder, and when that pushes nothing, copies the object's up to 40 stored argument entries. |
 | [BattleMsg_IdFromDescriptor](BattleMsg_IdFromDescriptor.md) | `0x1400FCC04` | [Data access](../areas/data.md) | Turns a message descriptor into the row id used by NXD table 172 (C_Mes_Id_Sample-en). |
 | [BattleMsg_InitHandlerTable](BattleMsg_InitHandlerTable.md) | `0x1400E28D0` | [UI framework](../areas/ui-framework.md) | Fills an object's battle-message handler slots from the table based at a1+2528. |
+| [BattleMsg_PopQueue](BattleMsg_PopQueue.md) | `0x14020558C` | [Battle](../areas/battle.md) | Shows the newest entry of the battle message queue: sets the battle state to 47 and hands the last entry to BattleMsg_Dispatch(17, code, unit, value, 1, 0). |
+| [BattleMsg_QueueTargetResults](BattleMsg_QueueTargetResults.md) | `0x1402055FC` | [Battle](../areas/battle.md) | Adds the one-line battle messages of one target's action result to the battle message queue (g_BattleMsgQueue, 16 entries of 16 bytes: code byte, unit byte, value qword at +8; count in g_BattleMsgQueueCount). |
 | [BattleMsg_ResolveEntry](BattleMsg_ResolveEntry.md) | `0x1401EBBF4` | [Battle](../areas/battle.md) | Renders one battle message record entry: reads its kind and id, resolves the text for that kind and returns the entry's text buffer. |
 | [BattleMsg_SetCellText](BattleMsg_SetCellText.md) | `0x1402EBA70` | [Battle](../areas/battle.md) | Reads a 2-byte word from the published unit list and writes it as the message id, with the fixed kind 6, into the battle message object the HUD draws. |
 | [BattleMsg_SetKind1](BattleMsg_SetKind1.md) | `0x1401FA5C4` | [Battle](../areas/battle.md) | Sets one battle message entry to kind 1 and stores its id. |
@@ -2274,8 +2277,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_14020327C](sub_14020327C.md) | `0x14020327C` | [Battle](../areas/battle.md) | Confirm handler for a battle command: it stores the chosen value in the command request and starts battle program 3. |
 | [sub_140203450](sub_140203450.md) | `0x140203450` | [Battle](../areas/battle.md) | The unit-targeting confirm handler: it stores the chosen value in the command request and starts battle program 3 for a found unit node. |
 | [sub_14020435C](sub_14020435C.md) | `0x14020435C` | [Battle](../areas/battle.md) | Runs the first pending tile event of the flag word dword_142FCE878 (set when a unit has stopped on a tile): crystal or chest pickup, map item, trap and the other terrain events. |
-| [sub_14020558C](sub_14020558C.md) | `0x14020558C` | [Battle](../areas/battle.md) | Drains one entry of the deferred battle message queue and hands it to the dispatcher. |
-| [sub_1402055FC](sub_1402055FC.md) | `0x1402055FC` | [Battle](../areas/battle.md) | Pushes one deferred battle message onto the sixteen-entry queue. |
 | [sub_140206344](sub_140206344.md) | `0x140206344` | [Battle](../areas/battle.md) | Runs a battle reaction notification and reads the inventory, so a reaction that consumes an item can be shown. |
 | [sub_140206C14](sub_140206C14.md) | `0x140206C14` | [Battle](../areas/battle.md) | Maps an ability's charge type to a charge motion through the charge-motion pair table. |
 | [sub_140206CE8](sub_140206CE8.md) | `0x140206CE8` | [Battle](../areas/battle.md) | Releases a charged action: it turns the unit toward its target, takes the charge pose and starts the action script. |

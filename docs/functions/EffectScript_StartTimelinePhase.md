@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void EffectScript_StartTimelinePhase(unsigned short word, unsigned char target, EffectScriptCtx *ctx)`
 - **Callers:** EffectScript_RunEmitterTracks
-- **Callees:** SceneObject_FindBySlot, ResultLabel_QueueFromUnit, SceneUnit_ApplyStatusVisuals, Unit_ReactionVoiceAllowed, sub_14026A68C, sub_14026079C, sub_14026A7B8, sub_140272A04
+- **Callees:** SceneObject_FindBySlot, ResultLabel_QueueFromUnit, SceneUnit_ApplyStatusVisuals, Unit_ReactionVoiceAllowed, sub_14026A68C, BattleAct_GetActorObject, sub_14026A7B8, sub_140272A04
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -21,7 +21,7 @@ Carries out the phase word of an emitter phase of the main timeline as it starts
 
 ## State touched
 
-- Calls: [SceneObject_FindBySlot](SceneObject_FindBySlot.md), [ResultLabel_QueueFromUnit](ResultLabel_QueueFromUnit.md), [SceneUnit_ApplyStatusVisuals](SceneUnit_ApplyStatusVisuals.md), [Unit_ReactionVoiceAllowed](Unit_ReactionVoiceAllowed.md), [sub_14026A7B8](sub_14026A7B8.md)
+- Calls: [SceneObject_FindBySlot](SceneObject_FindBySlot.md), [ResultLabel_QueueFromUnit](ResultLabel_QueueFromUnit.md), [SceneUnit_ApplyStatusVisuals](SceneUnit_ApplyStatusVisuals.md), [Unit_ReactionVoiceAllowed](Unit_ReactionVoiceAllowed.md), [BattleAct_GetActorObject](BattleAct_GetActorObject.md), [sub_14026A7B8](sub_14026A7B8.md)
 
 ## Referenced by
 

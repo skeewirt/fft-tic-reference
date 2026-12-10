@@ -17,8 +17,8 @@ The deferred battle message queue: sixteen entries of sixteen bytes (id byte, un
 
 ## Referenced by
 
-- Read by: [sub_14020558C](../functions/sub_14020558C.md), [sub_140210AF0](../functions/sub_140210AF0.md)
-- Written by: [sub_1402055FC](../functions/sub_1402055FC.md)
+- Read by: [BattleMsg_PopQueue](../functions/BattleMsg_PopQueue.md), [sub_140210AF0](../functions/sub_140210AF0.md)
+- Written by: [BattleMsg_QueueTargetResults](../functions/BattleMsg_QueueTargetResults.md)
 
 ## Open questions
 

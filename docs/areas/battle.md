@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 623, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 119, Tables: 93.
+Functions: 624, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 119, Tables: 93.
 
-## Functions (623)
+## Functions (624)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -88,6 +88,7 @@ Functions: 623, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [Battle_UnitStatusFillAlt](../functions/Battle_UnitStatusFillAlt.md) | `0x140228778` | Builds and animates one of four variants of the battle unit status panel: it fills the panel's attribute record, places its sprite cells, draws ten number fields into two staging buffers, copies them into Vram, and... |
 | [BattleAct_BuildResult](../functions/BattleAct_BuildResult.md) | `0x140281CE8` | Resolves the unit's queued action against its targets and fills the scene object's result record (obj +0x1A8): target list, flags and the effect word +0x14 the presentation is keyed by. |
 | [BattleAct_EndStep](../functions/BattleAct_EndStep.md) | `0x1402059AC` | Battle state 46, the end of an action: reports it to the achievement system, finishes each target, applies the caster's own result and shows its labels. |
+| [BattleAct_GetActorObject](../functions/BattleAct_GetActorObject.md) | `0x14026079C` | Returns the scene object of the unit whose action is in play: walks g_SceneObjectList (next pointer at +0) for the object whose byte +8 equals dword_140C6AD8C; null when none. |
 | [BattleAct_NoEffectStep](../functions/BattleAct_NoEffectStep.md) | `0x140206758` | Applies the resolved action to every target and starts each target's hit motion: the step that turns the formula results into HP, MP and status changes and visible hits. |
 | [BattleAct_SetupEffect](../functions/BattleAct_SetupEffect.md) | `0x1402060F4` | Selects the visual effect for an ability: builds the list of units on screen, reads the ability's charge byte from `g_AbilityAnim`, combines it with the ability element and calls the effect-number selector. |
 | [BattleAct_Step](../functions/BattleAct_Step.md) | `0x140206A0C` | The scene step that executes the acting object's action: builds the result, sets the effect word and chooses the presentation path. |
@@ -124,6 +125,8 @@ Functions: 623, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [BattleMenu_RunStep](../functions/BattleMenu_RunStep.md) | `0x1402381C4` | Runs one step of the battle menu step table: sets the current menu and starts the step's task. |
 | [BattleMsg_AnnounceAction](../functions/BattleMsg_AnnounceAction.md) | `0x140238444` | When a unit starts an action: the caster's chant (battle message kind 5, a spell quote and its voice line) or the plain message of kind 7. |
 | [BattleMsg_Dispatch](../functions/BattleMsg_Dispatch.md) | `0x1402387C4` | Fills the battle message record from an event: switches on the message kind and writes the kind and id of up to three record entries, starts the message scene tasks and resets the action-list widget states. |
+| [BattleMsg_PopQueue](../functions/BattleMsg_PopQueue.md) | `0x14020558C` | Shows the newest entry of the battle message queue: sets the battle state to 47 and hands the last entry to BattleMsg_Dispatch(17, code, unit, value, 1, 0). |
+| [BattleMsg_QueueTargetResults](../functions/BattleMsg_QueueTargetResults.md) | `0x1402055FC` | Adds the one-line battle messages of one target's action result to the battle message queue (g_BattleMsgQueue, 16 entries of 16 bytes: code byte, unit byte, value qword at +8; count in g_BattleMsgQueueCount). |
 | [BattleMsg_ResolveEntry](../functions/BattleMsg_ResolveEntry.md) | `0x1401EBBF4` | Renders one battle message record entry: reads its kind and id, resolves the text for that kind and returns the entry's text buffer. |
 | [BattleMsg_SetCellText](../functions/BattleMsg_SetCellText.md) | `0x1402EBA70` | Reads a 2-byte word from the published unit list and writes it as the message id, with the fixed kind 6, into the battle message object the HUD draws. |
 | [BattleMsg_SetKind1](../functions/BattleMsg_SetKind1.md) | `0x1401FA5C4` | Sets one battle message entry to kind 1 and stores its id. |
@@ -490,8 +493,6 @@ Functions: 623, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [sub_14020327C](../functions/sub_14020327C.md) | `0x14020327C` | Confirm handler for a battle command: it stores the chosen value in the command request and starts battle program 3. |
 | [sub_140203450](../functions/sub_140203450.md) | `0x140203450` | The unit-targeting confirm handler: it stores the chosen value in the command request and starts battle program 3 for a found unit node. |
 | [sub_14020435C](../functions/sub_14020435C.md) | `0x14020435C` | Runs the first pending tile event of the flag word dword_142FCE878 (set when a unit has stopped on a tile): crystal or chest pickup, map item, trap and the other terrain events. |
-| [sub_14020558C](../functions/sub_14020558C.md) | `0x14020558C` | Drains one entry of the deferred battle message queue and hands it to the dispatcher. |
-| [sub_1402055FC](../functions/sub_1402055FC.md) | `0x1402055FC` | Pushes one deferred battle message onto the sixteen-entry queue. |
 | [sub_140206344](../functions/sub_140206344.md) | `0x140206344` | Runs a battle reaction notification and reads the inventory, so a reaction that consumes an item can be shown. |
 | [sub_140206C14](../functions/sub_140206C14.md) | `0x140206C14` | Maps an ability's charge type to a charge motion through the charge-motion pair table. |
 | [sub_140206CE8](../functions/sub_140206CE8.md) | `0x140206CE8` | Releases a charged action: it turns the unit toward its target, takes the charge pose and starts the action script. |

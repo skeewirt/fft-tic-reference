@@ -1292,6 +1292,23 @@
       },
       "doc": "docs/functions/BattleAct_EndStep.md"
     },
+    "BattleAct_GetActorObject": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 12,
+            "mnemonics": "sha256:9c3d5526624df6342d3feb918a213aa8ba942581ed8f8ca2f116ba467bb00ce2",
+            "size": 36
+          },
+          "rva": "0x26079c",
+          "size": 36
+        }
+      },
+      "doc": "docs/functions/BattleAct_GetActorObject.md"
+    },
     "BattleAct_NoEffectStep": {
       "area": "battle",
       "builds": {
@@ -2209,6 +2226,40 @@
         }
       },
       "doc": "docs/functions/BattleMsg_InitHandlerTable.md"
+    },
+    "BattleMsg_PopQueue": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:f77d0671aa4a5ca958e0943b9c0219168ba82a095891b546d5405d37d9de2ae3",
+            "insn_count": 25,
+            "mnemonics": "sha256:51dc444764f1ff10143d4eabda056c2c08f68cec2f7896720eec9621ce1bab17",
+            "size": 112
+          },
+          "rva": "0x20558c",
+          "size": 112
+        }
+      },
+      "doc": "docs/functions/BattleMsg_PopQueue.md"
+    },
+    "BattleMsg_QueueTargetResults": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:4e80cda08e55ebf552bab1d1507ee8d609d8d1c2a8ad0d3ef78c3ee989d98c98",
+            "size": 943
+          },
+          "rva": "0x2055fc",
+          "size": 943
+        }
+      },
+      "doc": "docs/functions/BattleMsg_QueueTargetResults.md"
     },
     "BattleMsg_ResolveEntry": {
       "area": "battle",
@@ -46171,40 +46222,6 @@
         }
       },
       "doc": "docs/functions/sub_14020435C.md"
-    },
-    "sub_14020558C": {
-      "area": "battle",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 1,
-            "calls": "sha256:f77d0671aa4a5ca958e0943b9c0219168ba82a095891b546d5405d37d9de2ae3",
-            "insn_count": 25,
-            "mnemonics": "sha256:51dc444764f1ff10143d4eabda056c2c08f68cec2f7896720eec9621ce1bab17",
-            "size": 112
-          },
-          "rva": "0x20558c",
-          "size": 112
-        }
-      },
-      "doc": "docs/functions/sub_14020558C.md"
-    },
-    "sub_1402055FC": {
-      "area": "battle",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 0,
-            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            "insn_count": 48,
-            "mnemonics": "sha256:4e80cda08e55ebf552bab1d1507ee8d609d8d1c2a8ad0d3ef78c3ee989d98c98",
-            "size": 943
-          },
-          "rva": "0x2055fc",
-          "size": 943
-        }
-      },
-      "doc": "docs/functions/sub_1402055FC.md"
     },
     "sub_140206344": {
       "area": "battle",

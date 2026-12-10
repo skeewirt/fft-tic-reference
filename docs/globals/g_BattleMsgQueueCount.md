@@ -17,8 +17,8 @@ The number of entries in the deferred battle message queue, at most sixteen.
 
 ## Referenced by
 
-- Read by: [sub_14020558C](../functions/sub_14020558C.md)
-- Written by: [sub_14020558C](../functions/sub_14020558C.md), [sub_1402055FC](../functions/sub_1402055FC.md)
+- Read by: [BattleMsg_PopQueue](../functions/BattleMsg_PopQueue.md)
+- Written by: [BattleMsg_PopQueue](../functions/BattleMsg_PopQueue.md), [BattleMsg_QueueTargetResults](../functions/BattleMsg_QueueTargetResults.md)
 
 ## Open questions
 

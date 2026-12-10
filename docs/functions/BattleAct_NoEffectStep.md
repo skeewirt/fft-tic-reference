@@ -14,7 +14,7 @@ Applies the resolved action to every target and starts each target's hit motion:
 
 ## Behavior
 
-- V: sets dword_140C6B1CC = 44 (0x140206770), gets the acting scene object (sub_14026079C) and clears its animation word +0x0C.
+- V: sets dword_140C6B1CC = 44 (0x140206770), gets the acting scene object (BattleAct_GetActorObject) and clears its animation word +0x0C.
 - V: loops over the target list of the acting object (count +0x1A9, slots +0x1AA): for each slot gets its scene object (sub_140260ABC), calls Battle_ApplyActionResult(slot) at 0x1402067DF and stores the return value on the target object.
 - V: on a return of -1 it calls sub_140283784(slot, unit record +0x1A0) (the action request clean-up) and sub_140268F68 (KO and crystal handling).
 - V: on the first successful hit it sets the target's +0x1F5 = the actor's slot and adds one to the actor's hit counter at BattleControl + 4 * slot + 0xA94D4 (capped at 9999).
