@@ -122,6 +122,7 @@ Functions: 623, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [BattleMenu_ConfirmRow](../functions/BattleMenu_ConfirmRow.md) | `0x140237B18` | Acts on a confirmed battle command menu row: picks the follow-up screen code and starts the scene task that shows it. |
 | [BattleMenu_RunCommandPicker](../functions/BattleMenu_RunCommandPicker.md) | `0x140236F14` | Runs the follow-up screens of the confirmed command row: it opens the command's list screen through BattleMenu_ConfirmRow, waits for the choice, remembers the cursor row per unit and repeats for the nested list levels. |
 | [BattleMenu_RunStep](../functions/BattleMenu_RunStep.md) | `0x1402381C4` | Runs one step of the battle menu step table: sets the current menu and starts the step's task. |
+| [BattleMsg_AnnounceAction](../functions/BattleMsg_AnnounceAction.md) | `0x140238444` | When a unit starts an action: the caster's chant (battle message kind 5, a spell quote and its voice line) or the plain message of kind 7. |
 | [BattleMsg_Dispatch](../functions/BattleMsg_Dispatch.md) | `0x1402387C4` | Fills the battle message record from an event: switches on the message kind and writes the kind and id of up to three record entries, starts the message scene tasks and resets the action-list widget states. |
 | [BattleMsg_ResolveEntry](../functions/BattleMsg_ResolveEntry.md) | `0x1401EBBF4` | Renders one battle message record entry: reads its kind and id, resolves the text for that kind and returns the entry's text buffer. |
 | [BattleMsg_SetCellText](../functions/BattleMsg_SetCellText.md) | `0x1402EBA70` | Reads a 2-byte word from the published unit list and writes it as the message id, with the fixed kind 6, into the battle message object the HUD draws. |
@@ -512,7 +513,6 @@ Functions: 623, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [sub_140233588](../functions/sub_140233588.md) | `0x140233588` | A battle scene task, started by BattleMsg_Dispatch for message kind 5, that shows and voices the line a unit speaks when it starts an ability (the SpellMessage row of its voice pattern). |
 | [sub_140237CD0](../functions/sub_140237CD0.md) | `0x140237CD0` | Turns the cursor's list cell into a kind-6 battle message entry. |
 | [sub_140237FA4](../functions/sub_140237FA4.md) | `0x140237FA4` | Commits the highlighted command-list cell into the selection message words. |
-| [sub_140238444](../functions/sub_140238444.md) | `0x140238444` | Posts the action-name banner for a unit, with a job-pair special case. |
 | [sub_140248E08](../functions/sub_140248E08.md) | `0x140248E08` | Converts a packed map record into the runtime battle tile table. |
 | [sub_140269BBC](../functions/sub_140269BBC.md) | `0x140269BBC` | Applies the action's look word to the acting unit's scene object. |
 | [sub_14026A508](../functions/sub_14026A508.md) | `0x14026A508` | Decides whether an action's effect word means no ability, treating both 0 and 512 as empty. |

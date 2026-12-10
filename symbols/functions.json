@@ -2074,6 +2074,23 @@
       },
       "doc": "docs/functions/BattleMenu_RunStep.md"
     },
+    "BattleMsg_AnnounceAction": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:64709c321fdf3ef13bec3b1289fac7fc834ad255379ee644ca22fe5d0de1869c",
+            "insn_count": 48,
+            "mnemonics": "sha256:75fca4e1c9ec02cafb68ba47672317412012919772a963458ce497f146d8acd5",
+            "size": 895
+          },
+          "rva": "0x238444",
+          "size": 895
+        }
+      },
+      "doc": "docs/functions/BattleMsg_AnnounceAction.md"
+    },
     "BattleMsg_BannerHandlerA": {
       "area": "ui-framework",
       "builds": {
@@ -46936,23 +46953,6 @@
         }
       },
       "doc": "docs/functions/sub_140237FA4.md"
-    },
-    "sub_140238444": {
-      "area": "battle",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 5,
-            "calls": "sha256:64709c321fdf3ef13bec3b1289fac7fc834ad255379ee644ca22fe5d0de1869c",
-            "insn_count": 48,
-            "mnemonics": "sha256:75fca4e1c9ec02cafb68ba47672317412012919772a963458ce497f146d8acd5",
-            "size": 895
-          },
-          "rva": "0x238444",
-          "size": 895
-        }
-      },
-      "doc": "docs/functions/sub_140238444.md"
     },
     "sub_14024138C": {
       "area": "event-system",

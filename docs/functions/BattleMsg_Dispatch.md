@@ -3,7 +3,7 @@
 - **Address:** `0x1402387C4`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void BattleMsg_Dispatch(int kind, int arg, int unit, int a4, int enable, BattleActionCopy *action)`
-- **Callers:** 43 direct call sites; first read: sub_1402025E0, BattleTurn_EventCheck, sub_140202E0C, sub_140203AB4, sub_140203CC8, sub_140203ED4, sub_14020435C, BattleTurn_EndEventCheck, sub_1402059AC, sub_14020A7F0, sub_140210AF0, sub_140238444
+- **Callers:** 43 direct call sites; first read: sub_1402025E0, BattleTurn_EventCheck, sub_140202E0C, sub_140203AB4, sub_140203CC8, sub_140203ED4, sub_14020435C, BattleTurn_EndEventCheck, sub_1402059AC, sub_14020A7F0, sub_140210AF0, BattleMsg_AnnounceAction
 - **Callees:** BattleMsg_SetKind6, BattleMsg_SetKind1, BattleMsg_SetKind3, BattleMsg_SetKind9, SceneTask_Start, Item_CountOwnedAndEquipped, Item_GetRecord, sub_140233588, sub_140238360, Battle_CheckOutcome, Unit_FindByCharacter, SceneVar_Read, SceneVar_Write, BattleAction_StartScript, SceneTransition_CheckTables, sub_140236378
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -39,7 +39,7 @@ Fills the battle message record from an event: switches on the message kind and 
 ## Referenced by
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md), [BattleEventStartFlow](../flows/BattleEventStartFlow.md)
-- Called by: [BattleAct_EndStep](BattleAct_EndStep.md), [BattleTurn_EndEventCheck](BattleTurn_EndEventCheck.md), [BattleTurn_EventCheck](BattleTurn_EventCheck.md), [Battle_ShowJobLevelUp](Battle_ShowJobLevelUp.md), [Battle_ShowUnitLevelUp](Battle_ShowUnitLevelUp.md), [sub_14020435C](sub_14020435C.md), [sub_14020558C](sub_14020558C.md), [sub_140238444](sub_140238444.md)
+- Called by: [BattleAct_EndStep](BattleAct_EndStep.md), [BattleMsg_AnnounceAction](BattleMsg_AnnounceAction.md), [BattleTurn_EndEventCheck](BattleTurn_EndEventCheck.md), [BattleTurn_EventCheck](BattleTurn_EventCheck.md), [Battle_ShowJobLevelUp](Battle_ShowJobLevelUp.md), [Battle_ShowUnitLevelUp](Battle_ShowUnitLevelUp.md), [sub_14020435C](sub_14020435C.md), [sub_14020558C](sub_14020558C.md)
 - Observed behaviours: [BattleEventChecksPerTurn](../behaviors/BattleEventChecksPerTurn.md), [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md), [TestBattleModeVariable510](../behaviors/TestBattleModeVariable510.md)
 - Reads tables: [BattleMenuSteps](../tables/BattleMenuSteps.md)
 
