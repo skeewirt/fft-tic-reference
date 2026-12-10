@@ -3,7 +3,7 @@
 - **Address:** `0x140275860`
 - **Area:** [Job data](../areas/job-data.md)
 - **Prototype:** `uint16_t Skillset_GetAbility(int setId, int slot)`
-- **Callers:** Skillset_BuildAbilityList, sub_14020D190, sub_14021DE98, sub_140271EFC, sub_14027612C, sub_1402781A8, sub_140278358, sub_14030CD08, sub_14030DD8C, sub_14030E368, sub_14030EC48
+- **Callers:** Skillset_BuildAbilityList, sub_14020D190, sub_14021DE98, sub_140271EFC, sub_14027612C, sub_1402781A8, sub_140278358, sub_14030CD08, Unit_ListUsableAbilities, sub_14030E368, sub_14030EC48
 - **Callees:** none
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -26,7 +26,7 @@ Returns the ability id stored in one slot of a skillset, or 0 when the set or sl
 ## Referenced by
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md)
-- Called by: [Job_ReadLearnedBitsForBattle](Job_ReadLearnedBitsForBattle.md), [SaveWork_UnpackToLive_Repair](SaveWork_UnpackToLive_Repair.md), [Skillset_BuildAbilityList](Skillset_BuildAbilityList.md), [Unit_ApplySpawnRecord](Unit_ApplySpawnRecord.md), [Unit_BuildRsmAbilityList](Unit_BuildRsmAbilityList.md), [Unit_QueueJobAbilitiesToLearn](Unit_QueueJobAbilitiesToLearn.md), [sub_140271EFC](sub_140271EFC.md), [sub_14030CD08](sub_14030CD08.md), [sub_14030DD8C](sub_14030DD8C.md), [sub_14030E368](sub_14030E368.md), [sub_14030EC48](sub_14030EC48.md)
+- Called by: [Job_ReadLearnedBitsForBattle](Job_ReadLearnedBitsForBattle.md), [SaveWork_UnpackToLive_Repair](SaveWork_UnpackToLive_Repair.md), [Skillset_BuildAbilityList](Skillset_BuildAbilityList.md), [Unit_ApplySpawnRecord](Unit_ApplySpawnRecord.md), [Unit_BuildRsmAbilityList](Unit_BuildRsmAbilityList.md), [Unit_ListUsableAbilities](Unit_ListUsableAbilities.md), [Unit_QueueJobAbilitiesToLearn](Unit_QueueJobAbilitiesToLearn.md), [sub_140271EFC](sub_140271EFC.md), [sub_14030CD08](sub_14030CD08.md), [sub_14030E368](sub_14030E368.md), [sub_14030EC48](sub_14030EC48.md)
 - Observed behaviours: [SkillsetIdsPastTheByte](../behaviors/SkillsetIdsPastTheByte.md)
 - Reads tables: [SkillsetTable](../tables/SkillsetTable.md), [SkillsetTableMonster](../tables/SkillsetTableMonster.md), [SkillsetTableSpecial](../tables/SkillsetTableSpecial.md)
 

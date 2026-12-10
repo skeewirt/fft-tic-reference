@@ -6,7 +6,7 @@
 - **Address:** `0x14067E010`
 - **Rows:** 256 rows of 1 byte
 - **Keyed by:** skillset id (0..255)
-- **Read by:** [Action_SetWeaponItem](../functions/Action_SetWeaponItem.md), [BattleAction_GetRangeInfo](../functions/BattleAction_GetRangeInfo.md), [BattlePreview_BuildAction](../functions/BattlePreview_BuildAction.md), [sub_140206F90](../functions/sub_140206F90.md), [sub_140217630](../functions/sub_140217630.md), [sub_1402828E4](../functions/sub_1402828E4.md), [sub_14030B1A0](../functions/sub_14030B1A0.md), [sub_14030B4F0](../functions/sub_14030B4F0.md)
+- **Read by:** [Action_SetWeaponItem](../functions/Action_SetWeaponItem.md), [BattleAction_GetRangeInfo](../functions/BattleAction_GetRangeInfo.md), [BattlePreview_BuildAction](../functions/BattlePreview_BuildAction.md), [sub_140206F90](../functions/sub_140206F90.md), [sub_140217630](../functions/sub_140217630.md), [BattleAct_CheckUseAndPayMp](../functions/BattleAct_CheckUseAndPayMp.md), [sub_14030B1A0](../functions/sub_14030B1A0.md), [sub_14030B4F0](../functions/sub_14030B4F0.md)
 - **Held in:** [g_CommandKind](../globals/g_CommandKind.md)
 - **Row layout:** [CommandKindRow](../structs/CommandKindRow.md)
 

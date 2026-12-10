@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int BattleAction_ReleaseCharged(uint16_t *reactionOut)`
 - **Callers:** sub_140206344
-- **Callees:** Unit_GetActionGateState, Unit_HasStatusGroup, Mem_CopyChecked, BattleAction_BuildUnitRequest, sub_1402828E4, BattlePreview_BuildAction, sub_1402831D8, BattleAction_ApplyRequest
+- **Callees:** Unit_GetActionGateState, Unit_HasStatusGroup, Mem_CopyChecked, BattleAction_BuildUnitRequest, BattleAct_CheckUseAndPayMp, BattlePreview_BuildAction, sub_1402831D8, BattleAction_ApplyRequest
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -25,7 +25,7 @@ Starts the next reaction a result left pending: finds a unit whose reaction word
 
 ## State touched
 
-- Calls: [Unit_GetActionGateState](Unit_GetActionGateState.md), [Unit_HasStatusGroup](Unit_HasStatusGroup.md), [Mem_CopyChecked](Mem_CopyChecked.md), [BattleAction_BuildUnitRequest](BattleAction_BuildUnitRequest.md), [sub_1402828E4](sub_1402828E4.md), [BattlePreview_BuildAction](BattlePreview_BuildAction.md), [BattleAction_ApplyRequest](BattleAction_ApplyRequest.md)
+- Calls: [Unit_GetActionGateState](Unit_GetActionGateState.md), [Unit_HasStatusGroup](Unit_HasStatusGroup.md), [Mem_CopyChecked](Mem_CopyChecked.md), [BattleAction_BuildUnitRequest](BattleAction_BuildUnitRequest.md), [BattleAct_CheckUseAndPayMp](BattleAct_CheckUseAndPayMp.md), [BattlePreview_BuildAction](BattlePreview_BuildAction.md), [BattleAction_ApplyRequest](BattleAction_ApplyRequest.md)
 
 ## Referenced by
 

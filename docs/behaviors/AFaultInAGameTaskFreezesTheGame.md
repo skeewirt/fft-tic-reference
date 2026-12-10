@@ -13,7 +13,7 @@ Game logic runs in task threads that the main thread hands control to each frame
 
 ## Behavior
 
-- V (live 2026-11-10): an access violation in a scene task (sub_14030DD8C) froze the game on the deployment screen; the main thread sat in WaitForSingleObject inside GameTasks_RunFrameSteps, every task thread was parked in its wait, the pad poll count stopped, and Windows wrote no crash dump.
+- V (live 2026-11-10): an access violation in a scene task (Unit_ListUsableAbilities) froze the game on the deployment screen; the main thread sat in WaitForSingleObject inside GameTasks_RunFrameSteps, every task thread was parked in its wait, the pad poll count stopped, and Windows wrote no crash dump.
 
 ## Open questions
 

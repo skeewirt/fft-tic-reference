@@ -1,8 +1,8 @@
-# sub_14030DD8C
+# Unit_ListUsableAbilities
 
 - **Address:** `0x14030DD8C`
 - **Area:** [Battle](../areas/battle.md)
-- **Prototype:** `char *__fastcall sub_14030DD8C(unsigned int a1, unsigned __int8 a2, _WORD *a3, __int64 a4, unsigned __int8 *a5, int a6, __int64 a7, __int64 a8)`
+- **Prototype:** `char *__fastcall Unit_ListUsableAbilities(unsigned int a1, unsigned __int8 a2, _WORD *a3, __int64 a4, unsigned __int8 *a5, int a6, __int64 a7, __int64 a8)`
 - **Callers:** sub_140217630
 - **Callees:** Skillset_GetAbility, AbilityAction_GetRecord, sub_14030DB88, sub_14030E2F0, sub_14030FFC4, __security_check_cookie
 - **Proposed name:** (keep)
@@ -30,6 +30,10 @@ Builds a unit's usable ability list for skillset a2 (ids plus cost, value, flag 
 - Called by: [sub_140217630](sub_140217630.md)
 - Observed behaviours: [BattleAbilityListsReadOnlySlots0To15](../behaviors/BattleAbilityListsReadOnlySlots0To15.md)
 - Reads tables: [AbilityKind4_Charge](../tables/AbilityKind4_Charge.md)
+
+## Notes
+
+Named 2026-12-10 (before: sub_14030DD8C; the name is ours).
 
 ## Open questions
 

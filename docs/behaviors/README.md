@@ -7,7 +7,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | Name | Scope | Summary |
 |---|---|---|
 | [ABattleUnitDrawsFourSpriteLayersInItsOrderRow](ABattleUnitDrawsFourSpriteLayersInItsOrderRow.md) | engine (battle unit sprites) | A battle unit's sprite is up to four piece lists: the body and three more layers (the held item is layer 1). |
-| [AbilityAboveStockBoundaryHasNoMpCheckOrCost](AbilityAboveStockBoundaryHasNoMpCheckOrCost.md) | engine (action start and preview) | The MP check and payment (sub_1402828E4) and its preview twin (sub_14030B1A0) only look at ids up to 0x16F (367): an ability id above that boundary pays no MP, has no MP check and shows no cost. |
+| [AbilityAboveStockBoundaryHasNoMpCheckOrCost](AbilityAboveStockBoundaryHasNoMpCheckOrCost.md) | engine (action start and preview) | The MP check and payment (BattleAct_CheckUseAndPayMp) and its preview twin (sub_14030B1A0) only look at ids up to 0x16F (367): an ability id above that boundary pays no MP, has no MP check and shows no cost. |
 | [AbilityLearnedByBeingHit](AbilityLearnedByBeingHit.md) | engine (ability aux flags3 bit 0x20) | An ability whose AbilityAux flags3 has bit 0x20 can be learned by a unit it hits, when the unit's job skillset lists it. |
 | [AbilityListWordsCarryFlags](AbilityListWordsCarryFlags.md) | engine | An ability list word holds the ability id in bits 0..9 and flags above it (0x800 equipped or innate, 0x1000 learned, 0x4000 greyed); every consumer strips them with & 0x3FF before the id is stored or looked up. |
 | [AbilityTextKeysPast2047](AbilityTextKeysPast2047.md) | engine | The game names an ability by the 16-bit key pool << 11 \| id (11 bits). |

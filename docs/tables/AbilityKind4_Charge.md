@@ -6,7 +6,7 @@
 - **Address:** `0x140789280`
 - **Rows:** 8 rows of 2 bytes
 - **Keyed by:** ability id 0x196..0x19D (Charge)
-- **Read by:** [Ability_GetAuxRecord](../functions/Ability_GetAuxRecord.md), [Action_BuildCurrentAction](../functions/Action_BuildCurrentAction.md), [sub_140281488](../functions/sub_140281488.md), [sub_14030DD8C](../functions/sub_14030DD8C.md), [sub_14030E368](../functions/sub_14030E368.md)
+- **Read by:** [Ability_GetAuxRecord](../functions/Ability_GetAuxRecord.md), [Action_BuildCurrentAction](../functions/Action_BuildCurrentAction.md), [sub_140281488](../functions/sub_140281488.md), [Unit_ListUsableAbilities](../functions/Unit_ListUsableAbilities.md), [sub_14030E368](../functions/sub_14030E368.md)
 - **Row layout:** [AbilityKind4Row](../structs/AbilityKind4Row.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.

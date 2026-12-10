@@ -1,8 +1,8 @@
-# sub_1402828E4
+# BattleAct_CheckUseAndPayMp
 
 - **Address:** `0x1402828E4`
 - **Area:** [Battle](../areas/battle.md)
-- **Prototype:** `int sub_1402828E4(void *unit)`
+- **Prototype:** `int BattleAct_CheckUseAndPayMp(void *unit)`
 - **Callers:** sub_14028198C, Battle_PreviewUnitAction, BattleAction_ReleaseCharged
 - **Callees:** sub_140279370, Unit_GetActionGateState, AbilityAction_GetRecord
 
@@ -43,6 +43,8 @@ Returns a small action-mode code for a unit from its command flags and its curre
 - Reads tables: [CommandKind](../tables/CommandKind.md)
 
 ## Notes
+
+Named 2026-12-10 (before: sub_1402828E4; the name is ours).
 
 Whole function read (277 bytes). The 367 comparison is the special case the ability-width study lists.
 

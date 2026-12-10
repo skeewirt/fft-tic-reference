@@ -3,7 +3,7 @@
 - **Address:** `0x14030FFC4`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int __fastcall TurnList_Build(uint8_t *list, int mode, int fillCurrent)`
-- **Callers:** `Battle_TimelineBuildList` (`0x1402333E8`), `sub_14030DD8C`, `sub_14030E368`, `BTurn_ForecastIndex`, `BTurn_ForecastUnitAt`, `BTurn_PreviewAction`, `sub_14032437C`, `sub_140364A50`
+- **Callers:** `Battle_TimelineBuildList` (`0x1402333E8`), `Unit_ListUsableAbilities`, `sub_14030E368`, `BTurn_ForecastIndex`, `BTurn_ForecastUnitAt`, `BTurn_PreviewAction`, `sub_14032437C`, `sub_140364A50`
 - **Callees:** `TurnList_InsertEntry` (`0x140310490`), `sub_14030FE18`, `AbilityAction_GetRecord`, `sub_1402607C0`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.

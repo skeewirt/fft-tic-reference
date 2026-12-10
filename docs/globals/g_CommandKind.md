@@ -21,7 +21,7 @@ Command id to command kind, one byte per row: 256 stock rows indexed by the comm
 
 - Described by tables: [CommandKind](../tables/CommandKind.md)
 - Observed behaviours: [AbilityAboveStockBoundaryHasNoMpCheckOrCost](../behaviors/AbilityAboveStockBoundaryHasNoMpCheckOrCost.md), [BattleCommandMenuCarriesSetsAsBytes](../behaviors/BattleCommandMenuCarriesSetsAsBytes.md)
-- Read by: [Ai_ListUnitCommands](../functions/Ai_ListUnitCommands.md), [Unit_ListBattleCommands](../functions/Unit_ListBattleCommands.md), [sub_140217630](../functions/sub_140217630.md), [sub_1402828E4](../functions/sub_1402828E4.md), [sub_14030B1A0](../functions/sub_14030B1A0.md)
+- Read by: [Ai_ListUnitCommands](../functions/Ai_ListUnitCommands.md), [BattleAct_CheckUseAndPayMp](../functions/BattleAct_CheckUseAndPayMp.md), [Unit_ListBattleCommands](../functions/Unit_ListBattleCommands.md), [sub_140217630](../functions/sub_140217630.md), [sub_14030B1A0](../functions/sub_14030B1A0.md)
 
 ## Open questions
 

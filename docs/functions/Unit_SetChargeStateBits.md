@@ -3,7 +3,7 @@
 - **Address:** `0x140279370`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `char Unit_SetChargeStateBits(UnitWorkRecord *unit, char state)`
-- **Callers:** sub_14020A7F0 (2), sub_14020AD64 (2), sub_140271C50, BattleAction_ApplyRequest, sub_140281488 (2), sub_1402828E4, Battle_AITurnRun
+- **Callers:** sub_14020A7F0 (2), sub_14020AD64 (2), sub_140271C50, BattleAction_ApplyRequest, sub_140281488 (2), BattleAct_CheckUseAndPayMp, Battle_AITurnRun
 - **Callees:** AbilityAction_GetRecord, BattleUnit_SetStatusVisual
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
