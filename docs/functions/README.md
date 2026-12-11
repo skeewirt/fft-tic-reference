@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3243 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3251 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -2283,6 +2283,11 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [StdSort_PartitionPtrByDword84](StdSort_PartitionPtrByDword84.md) | `0x1403C3AC8` | [Graphics](../areas/graphics.md) | Same partition step as StdSort_PartitionPtrByDword12 with the key at object+84. |
 | [StdSort_PopHeapHolePtrByDword12](StdSort_PopHeapHolePtrByDword12.md) | `0x1403C3EF4` | [Graphics](../areas/graphics.md) | MSVC's heap 'pop with hole' step for the layer pointer array, key = dword at layer+12: moves the hole at index hole down to a leaf along the larger child, then sifts the value up from there. |
 | [StdSort_PopHeapHolePtrByDword84](StdSort_PopHeapHolePtrByDword84.md) | `0x1403C3FA0` | [Graphics](../areas/graphics.md) | The same heap step as StdSort_PopHeapHolePtrByDword12 with the key at layer+84. |
+| [SteamAchievements_Build](SteamAchievements_Build.md) | `0x1400AB334` | [UI framework](../areas/ui-framework.md) | Builds the Steam achievement list: one 24-byte entry per achievement with a platform id. |
+| [SteamAchievements_CheckMaster](SteamAchievements_CheckMaster.md) | `0x1400AB9BC` | [UI framework](../areas/ui-framework.md) | Unlocks platform achievement 0 once every required achievement is unlocked. |
+| [SteamAchievements_OnStatsReceived](SteamAchievements_OnStatsReceived.md) | `0x1400ABCD0` | [UI framework](../areas/ui-framework.md) | Steam's stats-received callback: reads which achievements are unlocked. |
+| [SteamAchievements_SetList](SteamAchievements_SetList.md) | `0x1400AB874` | [UI framework](../areas/ui-framework.md) | Takes the achievement list and marks the achievements that count toward the master one. |
+| [SteamAchievements_Unlock](SteamAchievements_Unlock.md) | `0x1400ABC20` | [UI framework](../areas/ui-framework.md) | Unlocks one Steam achievement by platform id. |
 | [SteamStats_RaiseStat](SteamStats_RaiseStat.md) | `0x14009FE18` | [UI framework](../areas/ui-framework.md) | Writes a Steam user stat, never lowering it. |
 | [Str_Format](Str_Format.md) | `0x1400261CC` | [UI framework](../areas/ui-framework.md) | snprintf-style formatter (thin wrapper around sub_140026084). |
 | [StringHandle_Release](StringHandle_Release.md) | `0x140026D9C` | [UI framework](../areas/ui-framework.md) | Frees a {allocator, pointer} string-like member. |
@@ -2777,6 +2782,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TelemetryAchievementAccessor_HasField20](TelemetryAchievementAccessor_HasField20.md) | `0x1400E19B8` | [UI framework](../areas/ui-framework.md) | Tells whether a TelemetryAchievement row's +0x20 is non-zero. |
 | [TelemetryAchievementAccessor_ListIds](TelemetryAchievementAccessor_ListIds.md) | `0x1400E1228` | [UI framework](../areas/ui-framework.md) | Lists the TelemetryAchievement rows that have an id text. |
 | [TelemetryAchievementAccessor_ListIdsByField24](TelemetryAchievementAccessor_ListIdsByField24.md) | `0x1400E13D8` | [UI framework](../areas/ui-framework.md) | Lists the TelemetryAchievement rows whose +0x24 equals an argument. |
+| [TelemetryAchievements_OnStatChanged](TelemetryAchievements_OnStatChanged.md) | `0x1400ABE44` | [UI framework](../areas/ui-framework.md) | When a stat changes, unlocks the achievements it drives whose condition now holds. |
+| [TelemetryDb_ApplyExtractions](TelemetryDb_ApplyExtractions.md) | `0x1400A2CD8` | [UI framework](../areas/ui-framework.md) | Applies the stat extractions filed under a fired event's definition: compares, then updates the stat. |
 | [TelemetryDb_BuildFromAccessor](TelemetryDb_BuildFromAccessor.md) | `0x1400A1A9C` | [UI framework](../areas/ui-framework.md) | Builds the engine's telemetry database from the data accessor: objects, properties, event definitions, events and stats. |
 | [TelemetryDb_BuildStats](TelemetryDb_BuildStats.md) | `0x1400A27A4` | [UI framework](../areas/ui-framework.md) | Builds the stat definitions and the stat extractions of the telemetry database from the TelemetryStat and TelemetryStatExtraction rows. |
 | [TelemetryDb_CheckStats](TelemetryDb_CheckStats.md) | `0x1400A2AFC` | [UI framework](../areas/ui-framework.md) | Lists the stats again and keeps, for each one the accessor describes and the database already holds, a link to the database's stat record. |
@@ -2797,6 +2804,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TelemetryStat_GetDescriptor](TelemetryStat_GetDescriptor.md) | `0x1400E0108` | [UI framework](../areas/ui-framework.md) | Returns a stat row's fields as a descriptor. |
 | [TelemetryStat_GetName](TelemetryStat_GetName.md) | `0x1400E1190` | [UI framework](../areas/ui-framework.md) | Returns the name string of a TelemetryStat row. |
 | [TelemetryStat_ListStats](TelemetryStat_ListStats.md) | `0x1400DFF34` | [UI framework](../areas/ui-framework.md) | Lists the keys of the TelemetryStat rows that may be reported. |
+| [TelemetryStat_Update](TelemetryStat_Update.md) | `0x1400A0EB0` | [UI framework](../areas/ui-framework.md) | Changes a stat's value by its update mode, then clamps it to its limits. |
 | [TelemetryStatExtraction_GetDescriptor](TelemetryStatExtraction_GetDescriptor.md) | `0x1400E044C` | [UI framework](../areas/ui-framework.md) | Returns a stat extraction row's fields as a descriptor. |
 | [TelemetryStatExtraction_List](TelemetryStatExtraction_List.md) | `0x1400E02B0` | [UI framework](../areas/ui-framework.md) | Lists the keys of the TelemetryStatExtraction rows. |
 | [TelemetryStatType_ToPropertyKind](TelemetryStatType_ToPropertyKind.md) | `0x1400A0FCC` | [UI framework](../areas/ui-framework.md) | Maps a TelemetryStat value_type to the telemetry property kind used to parse its values. |

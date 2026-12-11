@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1060, Structures: 174, Globals: 8, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 69, Tables: 233.
+Functions: 1068, Structures: 174, Globals: 8, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 69, Tables: 233.
 
-## Functions (1060)
+## Functions (1068)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -681,6 +681,11 @@ Functions: 1060, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [StatusScreen_SetSummary](../functions/StatusScreen_SetSummary.md) | `0x140124224` | Copies the 100-byte unit summary into the status screen and refreshes the tabs. |
 | [StatusScreen_ShowButtonHelp](../functions/StatusScreen_ShowButtonHelp.md) | `0x140126514` | Shows the help text of the status screen's left menu button under the cursor and posts the matching screen event. |
 | [StatusScreen_ShowStatDeltas](../functions/StatusScreen_ShowStatDeltas.md) | `0x140124A8C` | Shows, for the 15 stats, how much a previewed change moves them. |
+| [SteamAchievements_Build](../functions/SteamAchievements_Build.md) | `0x1400AB334` | Builds the Steam achievement list: one 24-byte entry per achievement with a platform id. |
+| [SteamAchievements_CheckMaster](../functions/SteamAchievements_CheckMaster.md) | `0x1400AB9BC` | Unlocks platform achievement 0 once every required achievement is unlocked. |
+| [SteamAchievements_OnStatsReceived](../functions/SteamAchievements_OnStatsReceived.md) | `0x1400ABCD0` | Steam's stats-received callback: reads which achievements are unlocked. |
+| [SteamAchievements_SetList](../functions/SteamAchievements_SetList.md) | `0x1400AB874` | Takes the achievement list and marks the achievements that count toward the master one. |
+| [SteamAchievements_Unlock](../functions/SteamAchievements_Unlock.md) | `0x1400ABC20` | Unlocks one Steam achievement by platform id. |
 | [SteamStats_RaiseStat](../functions/SteamStats_RaiseStat.md) | `0x14009FE18` | Writes a Steam user stat, never lowering it. |
 | [Str_Format](../functions/Str_Format.md) | `0x1400261CC` | snprintf-style formatter (thin wrapper around sub_140026084). |
 | [StringHandle_Release](../functions/StringHandle_Release.md) | `0x140026D9C` | Frees a {allocator, pointer} string-like member. |
@@ -800,6 +805,8 @@ Functions: 1060, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [TelemetryAchievementAccessor_HasField20](../functions/TelemetryAchievementAccessor_HasField20.md) | `0x1400E19B8` | Tells whether a TelemetryAchievement row's +0x20 is non-zero. |
 | [TelemetryAchievementAccessor_ListIds](../functions/TelemetryAchievementAccessor_ListIds.md) | `0x1400E1228` | Lists the TelemetryAchievement rows that have an id text. |
 | [TelemetryAchievementAccessor_ListIdsByField24](../functions/TelemetryAchievementAccessor_ListIdsByField24.md) | `0x1400E13D8` | Lists the TelemetryAchievement rows whose +0x24 equals an argument. |
+| [TelemetryAchievements_OnStatChanged](../functions/TelemetryAchievements_OnStatChanged.md) | `0x1400ABE44` | When a stat changes, unlocks the achievements it drives whose condition now holds. |
+| [TelemetryDb_ApplyExtractions](../functions/TelemetryDb_ApplyExtractions.md) | `0x1400A2CD8` | Applies the stat extractions filed under a fired event's definition: compares, then updates the stat. |
 | [TelemetryDb_BuildFromAccessor](../functions/TelemetryDb_BuildFromAccessor.md) | `0x1400A1A9C` | Builds the engine's telemetry database from the data accessor: objects, properties, event definitions, events and stats. |
 | [TelemetryDb_BuildStats](../functions/TelemetryDb_BuildStats.md) | `0x1400A27A4` | Builds the stat definitions and the stat extractions of the telemetry database from the TelemetryStat and TelemetryStatExtraction rows. |
 | [TelemetryDb_CheckStats](../functions/TelemetryDb_CheckStats.md) | `0x1400A2AFC` | Lists the stats again and keeps, for each one the accessor describes and the database already holds, a link to the database's stat record. |
@@ -820,6 +827,7 @@ Functions: 1060, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [TelemetryStat_GetDescriptor](../functions/TelemetryStat_GetDescriptor.md) | `0x1400E0108` | Returns a stat row's fields as a descriptor. |
 | [TelemetryStat_GetName](../functions/TelemetryStat_GetName.md) | `0x1400E1190` | Returns the name string of a TelemetryStat row. |
 | [TelemetryStat_ListStats](../functions/TelemetryStat_ListStats.md) | `0x1400DFF34` | Lists the keys of the TelemetryStat rows that may be reported. |
+| [TelemetryStat_Update](../functions/TelemetryStat_Update.md) | `0x1400A0EB0` | Changes a stat's value by its update mode, then clamps it to its limits. |
 | [TelemetryStatExtraction_GetDescriptor](../functions/TelemetryStatExtraction_GetDescriptor.md) | `0x1400E044C` | Returns a stat extraction row's fields as a descriptor. |
 | [TelemetryStatExtraction_List](../functions/TelemetryStatExtraction_List.md) | `0x1400E02B0` | Lists the keys of the TelemetryStatExtraction rows. |
 | [TelemetryStatType_ToPropertyKind](../functions/TelemetryStatType_ToPropertyKind.md) | `0x1400A0FCC` | Maps a TelemetryStat value_type to the telemetry property kind used to parse its values. |

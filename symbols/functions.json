@@ -38709,6 +38709,91 @@
       },
       "doc": "docs/functions/StdSort_PopHeapHolePtrByDword84.md"
     },
+    "SteamAchievements_Build": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:3b609050ad71841712204cbb14f858e38554fc056d3b92f92d5f369975a1857c",
+            "insn_count": 48,
+            "mnemonics": "sha256:df98d02a17048b7db2845d24c8a8f2157940e6c83c21f15da01c3da8506989d1",
+            "size": 500
+          },
+          "rva": "0xab334",
+          "size": 500
+        }
+      },
+      "doc": "docs/functions/SteamAchievements_Build.md"
+    },
+    "SteamAchievements_CheckMaster": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:b4b7c50d888e8309e451ac6f67de45916df33743be9fb706c1fc7240c88ef7d6",
+            "insn_count": 41,
+            "mnemonics": "sha256:d6be1919f88afd27d04f8e3aeea68167ce8ead43f245cb5d7127c9b073488f56",
+            "size": 148
+          },
+          "rva": "0xab9bc",
+          "size": 148
+        }
+      },
+      "doc": "docs/functions/SteamAchievements_CheckMaster.md"
+    },
+    "SteamAchievements_OnStatsReceived": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:bfe745f9a7bda9a8116a04d16de0f2b0ea9fd106beac5a053e1cb0e4b2982d78",
+            "insn_count": 48,
+            "mnemonics": "sha256:7085b2913cc3a4ddec1760f3948a6ccd771797d6ef44565330ddb29e0765d95b",
+            "size": 253
+          },
+          "rva": "0xabcd0",
+          "size": 253
+        }
+      },
+      "doc": "docs/functions/SteamAchievements_OnStatsReceived.md"
+    },
+    "SteamAchievements_SetList": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:99ba5a1f67532c99a8576bc431a89f2e0cbf859f2bdbe08a38e265be0a0cf5f2",
+            "insn_count": 48,
+            "mnemonics": "sha256:1de74c58c2af9c55e46876e84eb96508dc1aa27d0244f181868e73d8af9adac1",
+            "size": 198
+          },
+          "rva": "0xab874",
+          "size": 198
+        }
+      },
+      "doc": "docs/functions/SteamAchievements_SetList.md"
+    },
+    "SteamAchievements_Unlock": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:32b11e603b4bbaa20062ea681b329f2d275ac68c285ebefdb2dbdbf13ba66fe2",
+            "insn_count": 48,
+            "mnemonics": "sha256:87f9c2a1582dd003c918e60950e7ad6ac8505e1279fa12544207be03814bb112",
+            "size": 175
+          },
+          "rva": "0xabc20",
+          "size": 175
+        }
+      },
+      "doc": "docs/functions/SteamAchievements_Unlock.md"
+    },
     "SteamStats_RaiseStat": {
       "area": "ui-framework",
       "builds": {
@@ -39338,6 +39423,40 @@
       },
       "doc": "docs/functions/TelemetryAchievementAccessor_ListIdsByField24.md"
     },
+    "TelemetryAchievements_OnStatChanged": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:2cf0411b50504ecc26faf6eaea05a7ea9baf0131828c329583677e91bfc5f5b9",
+            "insn_count": 48,
+            "mnemonics": "sha256:490e0451a39e50a57a41d225fdd2c764375219fe4daa033c103624b6f32e3337",
+            "size": 1090
+          },
+          "rva": "0xabe44",
+          "size": 1090
+        }
+      },
+      "doc": "docs/functions/TelemetryAchievements_OnStatChanged.md"
+    },
+    "TelemetryDb_ApplyExtractions": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:3b95ffec561bc24a5fe721b19a0e815876b8b1b04a488ee2d95a25376e73a4bb",
+            "insn_count": 48,
+            "mnemonics": "sha256:99e691478a46cb430fc3ff934ddfbdcc0d4f9f3c45dae6fb4f5b1d146215bd63",
+            "size": 808
+          },
+          "rva": "0xa2cd8",
+          "size": 808
+        }
+      },
+      "doc": "docs/functions/TelemetryDb_ApplyExtractions.md"
+    },
     "TelemetryDb_BuildFromAccessor": {
       "area": "ui-framework",
       "builds": {
@@ -39728,6 +39847,23 @@
         }
       },
       "doc": "docs/functions/TelemetryStat_ListStats.md"
+    },
+    "TelemetryStat_Update": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:9411e71826be369b49352d4d6ae67f98c4649aec474c4eb62657719865da75b4",
+            "size": 283
+          },
+          "rva": "0xa0eb0",
+          "size": 283
+        }
+      },
+      "doc": "docs/functions/TelemetryStat_Update.md"
     },
     "TelemetrySteam_PushStats": {
       "area": "ui-framework",
