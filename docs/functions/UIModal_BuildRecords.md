@@ -24,8 +24,8 @@ Builds the list of modal records from the UIModal table (333), one 28-byte recor
 
 ## Notes
 
-Name is ours. The records are read by UIAddon_OnEventBase (the add-on id array, element +0x00..+0x0F: the UIModal column ui_addons) and by UIModal_FindActiveRow (element +0x10, the row number). The meaning of UIModal +8 and +0x14 stays open: they are copied into the record and no reader of record +0x14 or +0x18 was found.
+Name is ours. The records are read by UIAddon_OnEventBase (the add-on id array, element +0x00..+0x0F: the UIModal column ui_addons) and by UIModal_FindActiveRow (element +0x10, the row number). UIModal +8 (priority) is the sort key (sub_1400FEDF8, highest first) and +0x14 (record +0x18) is read by UIModal_FindActiveRow for the name binding. Earlier text: no reader of record +0x14 or +0x18 was found.
 
 ## Open questions
 
-? who reads the records.
+None recorded.

@@ -21,7 +21,7 @@ The telemetry tables are read only through the telemetry manager's two accessors
 
 ## Referenced by
 
-- Observed behaviours: [TelemetryAccessorsHaveNoCallInTheExecutable](TelemetryAccessorsHaveNoCallInTheExecutable.md)
+- Observed behaviours: [TelemetryAccessorsFeedTheEngineTelemetryDatabase](TelemetryAccessorsFeedTheEngineTelemetryDatabase.md)
 
 ## Open questions
 

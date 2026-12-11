@@ -16,14 +16,14 @@ One row of the nxd.post_effect_depth_lut table (data table). The key is not stor
 |---|---|---|---|---|
 | <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
 | <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
-| <a id="coc_delta_high"></a>`0x8` | coc_delta_high | `float32` | V | Read in the code: One of two values that only act together: their difference (this one minus the +0x0C one) is computed per frame and uploaded as pixel constant 2 of the circle-of-confusion pass, so the pair spans a blur delta rather than two independent numbers. Observed in the stock rows: 0.498 to 1, 19 distinct values. |
-| <a id="coc_delta_low"></a>`0xC` | coc_delta_low | `float32` | V | Read in the code: The subtracted side of the pair above: pixel constant 2 of the circle-of-confusion pass is (value at +0x08) minus this value. Observed in the stock rows: 0 to 0.561, 20 distinct values. |
-| <a id="unknown10"></a>`0x10` | unknown10 | `float32` | ? | Not decoded. Observed in the stock rows: 0 to 0.834, 23 distinct values. |
-| <a id="unknown14"></a>`0x14` | unknown14 | `float32` | ? | Not decoded. Observed in the stock rows: 0.063 to 0.7, 23 distinct values. |
-| <a id="unknown18"></a>`0x18` | unknown18 | `float32` | ? | Not decoded. Observed in the stock rows: 0.26 to 0.762, 21 distinct values. |
-| <a id="unknown1c"></a>`0x1C` | unknown1c | `float32` | ? | Not decoded. Observed in the stock rows: 0 to 0.735, 24 distinct values. |
-| <a id="unknown20"></a>`0x20` | unknown20 | `float32` | ? | Not decoded. Observed in the stock rows: 0.136 to 0.619, 24 distinct values. |
-| <a id="unknown24"></a>`0x24` | unknown24 | `float32` | ? | Not decoded. Observed in the stock rows: 0 to 0.742, 21 distinct values. |
+| <a id="tint_depth_high"></a>`0x8` | tint_depth_high | `float32` | V | Read in the code: The depth at and beyond which the high tint (high_tint_r/g/b) is applied in full. The circle-of-confusion pixel shader writes z = saturate((this - depth) / (this - tint_depth_low)) for a depth below it and 0 otherwise; the composite shader multiplies the scene colour by lerp(high tint, low tint, z). Observed in the stock rows: 0.498 to 1, 19 distinct values. |
+| <a id="tint_depth_low"></a>`0xC` | tint_depth_low | `float32` | V | Read in the code: The depth at and below which the low tint (low_tint_r/g/b) is applied in full; between tint_depth_low and tint_depth_high the two tints are mixed linearly by depth. Observed in the stock rows: 0 to 0.561, 20 distinct values. |
+| <a id="high_tint_r"></a>`0x10` | high_tint_r | `float32` | V | Read in the code: Red factor of the tint the scene colour is multiplied by at depths at or beyond tint_depth_high. Uploaded as 2 x value x the renderer's red channel scale (pixel constant 1). Observed in the stock rows: 0 to 0.834, 23 distinct values. |
+| <a id="high_tint_g"></a>`0x14` | high_tint_g | `float32` | V | Read in the code: Green factor of the high tint (pixel constant 2); see high_tint_r. Observed in the stock rows: 0.063 to 0.7, 23 distinct values. |
+| <a id="high_tint_b"></a>`0x18` | high_tint_b | `float32` | V | Read in the code: Blue factor of the high tint (pixel constant 3); see high_tint_r. Observed in the stock rows: 0.26 to 0.762, 21 distinct values. |
+| <a id="low_tint_r"></a>`0x1C` | low_tint_r | `float32` | V | Read in the code: Red factor of the tint the scene colour is multiplied by at depths at or below tint_depth_low. Uploaded as 2 x value x the renderer's red channel scale (pixel constant 20). Observed in the stock rows: 0 to 0.735, 24 distinct values. |
+| <a id="low_tint_g"></a>`0x20` | low_tint_g | `float32` | V | Read in the code: Green factor of the low tint (pixel constant 21); see low_tint_r. Observed in the stock rows: 0.136 to 0.619, 24 distinct values. |
+| <a id="low_tint_b"></a>`0x24` | low_tint_b | `float32` | V | Read in the code: Blue factor of the low tint (pixel constant 22); see low_tint_r. Observed in the stock rows: 0 to 0.742, 21 distinct values. |
 
 ## Referenced by
 
@@ -35,4 +35,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 6 of 10 columns not decoded.
+None recorded.

@@ -17,6 +17,7 @@ Writes the low four bits of the sampler state word of one texture slot: 0xA for 
 - V: the word is the render context's dword at +5704 + 4 x (renderer word +1194 + 2 x slot), in the calling thread's local storage block.
 - V: flag 1 clears bits 0..3; flag 0 sets them to 0xA; any other value leaves them; bit 31 is cleared in every case (0x1403CCE3D..0x1403CCE59).
 - V: DrawList_SetSamplerFilter writes bits 6..9 of the same word.
+- V: the low four bits are AddressU (bits 0-1) and AddressV (bits 2-3), each the D3D address mode minus 1 (the sampler builder's decode): 0xA = clamp / clamp, 0 = wrap / wrap.
 
 ## Referenced by
 
@@ -28,4 +29,4 @@ Name is ours (IDB: sub_1403CCDCC). The caller passes (record dword != 0), so a n
 
 ## Open questions
 
-? what the low four bits select in the sampler the render thread builds from this word (the value is 0 or 0xA, not a texture-filter number the code names).
+None recorded.

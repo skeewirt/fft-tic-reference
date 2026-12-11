@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3230 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3242 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1135,6 +1135,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [GameState_ResetParty](GameState_ResetParty.md) | `0x140284500` | [Unit data](../areas/unit-data.md) | Resets the party-wide item state for a new game or a partial reset: the roster markers, the inventory counts, the Poachers' Den stock, the item badge block and the poach arrays, then the starting inventory and gil. |
 | [GameTasks_RunFrameSteps](GameTasks_RunFrameSteps.md) | `0x1402574E0` | [Application and startup](../areas/app-startup.md) | Runs the game's task threads for one displayed frame: the whole per-frame step is repeated GlobalWork_GetSpeedMultiplier times, which is how fast-forward speeds the game up. |
 | [GameTelemetryManager_Construct](GameTelemetryManager_Construct.md) | `0x1400B2738` | [UI framework](../areas/ui-framework.md) | Builds the telemetry manager singleton and stores it in qword_143CD9E78. |
+| [GameTelemetryManager_LinkDatabase](GameTelemetryManager_LinkDatabase.md) | `0x1400DF830` | [UI framework](../areas/ui-framework.md) | The telemetry manager's readiness step: hands the manager's data accessor to the engine's telemetry database. |
 | [GameWindow_FillCreateParams](GameWindow_FillCreateParams.md) | `0x140010750` | [Application and startup](../areas/app-startup.md) | Listener step that fills the window creation record: class and title text, icon, position, size and style, from the saved settings and the startup switches. |
 | [GaussianKernel_Build](GaussianKernel_Build.md) | `0x1403ABD50` | [Graphics](../areas/graphics.md) | Builds the normalised one-sided 64-entry Gaussian weight table for the UI blur and returns the tap count. |
 | [GfxPacket_QueueRect](GfxPacket_QueueRect.md) | `0x140395698` | [Graphics](../areas/graphics.md) | Takes the next 32-byte packet from the draw packet pool, fills it with a rectangle and a value and links it at the head of an ordering list. |
@@ -2281,6 +2282,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [StdSort_PartitionPtrByDword84](StdSort_PartitionPtrByDword84.md) | `0x1403C3AC8` | [Graphics](../areas/graphics.md) | Same partition step as StdSort_PartitionPtrByDword12 with the key at object+84. |
 | [StdSort_PopHeapHolePtrByDword12](StdSort_PopHeapHolePtrByDword12.md) | `0x1403C3EF4` | [Graphics](../areas/graphics.md) | MSVC's heap 'pop with hole' step for the layer pointer array, key = dword at layer+12: moves the hole at index hole down to a leaf along the larger child, then sifts the value up from there. |
 | [StdSort_PopHeapHolePtrByDword84](StdSort_PopHeapHolePtrByDword84.md) | `0x1403C3FA0` | [Graphics](../areas/graphics.md) | The same heap step as StdSort_PopHeapHolePtrByDword12 with the key at layer+84. |
+| [SteamStats_RaiseStat](SteamStats_RaiseStat.md) | `0x14009FE18` | [UI framework](../areas/ui-framework.md) | Writes a Steam user stat, never lowering it. |
 | [Str_Format](Str_Format.md) | `0x1400261CC` | [UI framework](../areas/ui-framework.md) | snprintf-style formatter (thin wrapper around sub_140026084). |
 | [StringHandle_Release](StringHandle_Release.md) | `0x140026D9C` | [UI framework](../areas/ui-framework.md) | Frees a {allocator, pointer} string-like member. |
 | [sub_140025D74](sub_140025D74.md) | `0x140025D74` | [Save data](../areas/save-data.md) | Computes the CRC-32 checksum the save format stores in every entry header: the manual-slot payload, the resume entries and the settings block are all sealed with it. |
@@ -2774,6 +2776,11 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TelemetryAchievementAccessor_HasField20](TelemetryAchievementAccessor_HasField20.md) | `0x1400E19B8` | [UI framework](../areas/ui-framework.md) | Tells whether a TelemetryAchievement row's +0x20 is non-zero. |
 | [TelemetryAchievementAccessor_ListIds](TelemetryAchievementAccessor_ListIds.md) | `0x1400E1228` | [UI framework](../areas/ui-framework.md) | Lists the TelemetryAchievement rows that have an id text. |
 | [TelemetryAchievementAccessor_ListIdsByField24](TelemetryAchievementAccessor_ListIdsByField24.md) | `0x1400E13D8` | [UI framework](../areas/ui-framework.md) | Lists the TelemetryAchievement rows whose +0x24 equals an argument. |
+| [TelemetryDb_BuildFromAccessor](TelemetryDb_BuildFromAccessor.md) | `0x1400A1A9C` | [UI framework](../areas/ui-framework.md) | Builds the engine's telemetry database from the data accessor: objects, properties, event definitions, events and stats. |
+| [TelemetryDb_BuildStats](TelemetryDb_BuildStats.md) | `0x1400A27A4` | [UI framework](../areas/ui-framework.md) | Builds the stat definitions and the stat extractions of the telemetry database from the TelemetryStat and TelemetryStatExtraction rows. |
+| [TelemetryDb_CheckStats](TelemetryDb_CheckStats.md) | `0x1400A2AFC` | [UI framework](../areas/ui-framework.md) | Lists the stats again and keeps, for each one the accessor describes and the database already holds, a link to the database's stat record. |
+| [TelemetryDb_FindEventDefinition](TelemetryDb_FindEventDefinition.md) | `0x14009EB68` | [UI framework](../areas/ui-framework.md) | Finds an event definition by key in the database's event-definition table (db +104); returns the record or null. |
+| [TelemetryDb_FindProperty](TelemetryDb_FindProperty.md) | `0x14009ECC8` | [UI framework](../areas/ui-framework.md) | Finds a telemetry property by key in the database's property table (db +496); returns the record or null. |
 | [TelemetryEvent_CollectValues](TelemetryEvent_CollectValues.md) | `0x1400E0F50` | [UI framework](../areas/ui-framework.md) | Collects the strings of one property reference of an event row. |
 | [TelemetryEvent_GetDescriptor](TelemetryEvent_GetDescriptor.md) | `0x1400E0B2C` | [UI framework](../areas/ui-framework.md) | Returns an event row's key, its definition key and its property reference count. |
 | [TelemetryEvent_ListEvents](TelemetryEvent_ListEvents.md) | `0x1400E08D4` | [UI framework](../areas/ui-framework.md) | Lists the keys of the TelemetryEvent rows that may be reported. |
@@ -2785,11 +2792,14 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TelemetryObject_ListObjects](TelemetryObject_ListObjects.md) | `0x1400DFA90` | [UI framework](../areas/ui-framework.md) | Lists the keys of the TelemetryObject rows that may be reported. |
 | [TelemetryProperty_GetDescriptor](TelemetryProperty_GetDescriptor.md) | `0x1400DFD8C` | [UI framework](../areas/ui-framework.md) | Returns a property row's fields as a descriptor. |
 | [TelemetryProperty_ListProperties](TelemetryProperty_ListProperties.md) | `0x1400E0C14` | [UI framework](../areas/ui-framework.md) | Lists the keys of the TelemetryProperty rows that may be reported. |
+| [TelemetryProperty_Parse](TelemetryProperty_Parse.md) | `0x1400A1014` | [UI framework](../areas/ui-framework.md) | Allocates a telemetry property value of the given kind and fills it from text. |
 | [TelemetryStat_GetDescriptor](TelemetryStat_GetDescriptor.md) | `0x1400E0108` | [UI framework](../areas/ui-framework.md) | Returns a stat row's fields as a descriptor. |
 | [TelemetryStat_GetName](TelemetryStat_GetName.md) | `0x1400E1190` | [UI framework](../areas/ui-framework.md) | Returns the name string of a TelemetryStat row. |
 | [TelemetryStat_ListStats](TelemetryStat_ListStats.md) | `0x1400DFF34` | [UI framework](../areas/ui-framework.md) | Lists the keys of the TelemetryStat rows that may be reported. |
 | [TelemetryStatExtraction_GetDescriptor](TelemetryStatExtraction_GetDescriptor.md) | `0x1400E044C` | [UI framework](../areas/ui-framework.md) | Returns a stat extraction row's fields as a descriptor. |
 | [TelemetryStatExtraction_List](TelemetryStatExtraction_List.md) | `0x1400E02B0` | [UI framework](../areas/ui-framework.md) | Lists the keys of the TelemetryStatExtraction rows. |
+| [TelemetryStatType_ToPropertyKind](TelemetryStatType_ToPropertyKind.md) | `0x1400A0FCC` | [UI framework](../areas/ui-framework.md) | Maps a TelemetryStat value_type to the telemetry property kind used to parse its values. |
+| [TelemetrySteam_PushStats](TelemetrySteam_PushStats.md) | `0x14009F988` | [UI framework](../areas/ui-framework.md) | Sends changed telemetry stats to Steam by name. |
 | [TexHeader_TableSize](TexHeader_TableSize.md) | `0x1403BA9B0` | [Graphics](../areas/graphics.md) | Size of the sub-image table of a TEX file header: returns (low dword = bytes of the table after the 40-byte header start, high dword = 40), or 0 for a header that is not version 4. |
 | [TexHeader_ValidateCopy](TexHeader_ValidateCopy.md) | `0x1403BAA14` | [Graphics](../areas/graphics.md) | Checks that a TEX header table fits and copies it: returns 0 on success, 2 for a wrong version, 3 for an entry count of 0 or above 255, 4 when the table is larger than the data available. |
 | [TextManager_Construct](TextManager_Construct.md) | `0x14007CA38` | [UI framework](../areas/ui-framework.md) | Constructs the text manager and registers the 65 text tag names with their ids. |
@@ -2977,6 +2987,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [UIMessageBanner_Show](UIMessageBanner_Show.md) | `0x140111D20` | [UI framework](../areas/ui-framework.md) | Shows a message in the centre banner: resolves the banner's 'Title' text node, fills the format arguments and stores the template text, then starts the banner state selected by the dword at banner+80. |
 | [UIModal_BuildRecords](UIModal_BuildRecords.md) | `0x1400FDD98` | [UI framework](../areas/ui-framework.md) | Builds the list of modal records from the UIModal table (333), one 28-byte record per row. |
 | [UIModal_FindActiveRow](UIModal_FindActiveRow.md) | `0x1400FDFF4` | [UI framework](../areas/ui-framework.md) | Finds the first modal row whose first listed add-on is currently showing something visible, and keeps that row's number as the active modal row. |
+| [UIModal_SortByPriority](UIModal_SortByPriority.md) | `0x1400FEDF8` | [UI framework](../areas/ui-framework.md) | Sorts the 28-byte modal records by priority (record +0x14, UIModal +8), highest first. |
 | [UIMouseCollision_FindWidget](UIMouseCollision_FindWidget.md) | `0x1400FE40C` | [UI framework](../areas/ui-framework.md) | Finds the widget a UIMouseCollision row belongs to. |
 | [UIName_Assign](UIName_Assign.md) | `0x1403D87F4` | [UI framework](../areas/ui-framework.md) | Copy-assignment of an interned name handle: takes a reference on src's entry, drops dst's old reference and copies pointer and id. |
 | [UIName_Intern](UIName_Intern.md) | `0x1403D8A24` | [UI framework](../areas/ui-framework.md) | Interns a UI name string: finds or adds it in the name table and fills `outKey` with its key id, adding one reference. |
@@ -3055,6 +3066,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [UITitle_ShowPlayMode](UITitle_ShowPlayMode.md) | `0x1401C3CE0` | [UI framework](../areas/ui-framework.md) | Hides the title menu add-on and shows the play mode add-on. |
 | [UITitle_StartNewGamePlus](UITitle_StartNewGamePlus.md) | `0x1401C3A28` | [UI framework](../areas/ui-framework.md) | Kind 1 (text 2226, New Game +): fades out and sets agent state 0x201, only when no save request is pending. |
 | [UITitleMenu_BindNodes](UITitleMenu_BindNodes.md) | `0x1401C3EB0` | [UI framework](../areas/ui-framework.md) | The title menu add-on's node binding (vtable slot 4): finds the TitleEnhanced and Menu nodes and the six MenuButton nodes, and tags them for the event handler. |
+| [UIWidget_IsPointerTarget](UIWidget_IsPointerTarget.md) | `0x1401D21EC` | [UI framework](../areas/ui-framework.md) | Tells whether a widget is the one the pointer input reaches: shown, pointer input on, and no input barrier in front of it. |
 | [Unit_ApplyAfterMoveBonus](Unit_ApplyAfterMoveBonus.md) | `0x14030C5A0` | [Battle](../areas/battle.md) | Gives a unit that has just moved the one after-move bonus its movement bits ask for: an HP heal, an MP heal, an EXP roll or a JP roll, written into the unit's own result block. |
 | [Unit_ApplyEquipAbilities](Unit_ApplyEquipAbilities.md) | `0x14027788C` | [Unit data](../areas/unit-data.md) | Adds the item classes that the unit's equip support abilities allow to its equipable-class mask, from one byte of fixed bits. |
 | [Unit_ApplyEquipment](Unit_ApplyEquipment.md) | `0x1402779EC` | [Unit data](../areas/unit-data.md) | Adds the armor and attribute contributions of a unit's equipped items to the unit's stats. |

@@ -28,7 +28,7 @@ Takes a 172-byte achievement save block into the manager and fires the achieveme
 
 ## Referenced by
 
-- Observed behaviours: [TelemetryAccessorsHaveNoCallInTheExecutable](../behaviors/TelemetryAccessorsHaveNoCallInTheExecutable.md)
+- Observed behaviours: [TelemetryAccessorsFeedTheEngineTelemetryDatabase](../behaviors/TelemetryAccessorsFeedTheEngineTelemetryDatabase.md)
 
 ## Open questions
 

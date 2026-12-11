@@ -25,7 +25,7 @@ The telemetry manager singleton (g_GameTelemetryManager): four interface vtables
 
 ## Referenced by
 
-- Observed behaviours: [TelemetryAccessorsHaveNoCallInTheExecutable](../behaviors/TelemetryAccessorsHaveNoCallInTheExecutable.md), [TelemetryTablesAreListedByAccessors](../behaviors/TelemetryTablesAreListedByAccessors.md)
+- Observed behaviours: [TelemetryAccessorsFeedTheEngineTelemetryDatabase](../behaviors/TelemetryAccessorsFeedTheEngineTelemetryDatabase.md), [TelemetryTablesAreListedByAccessors](../behaviors/TelemetryTablesAreListedByAccessors.md)
 
 ## Notes
 

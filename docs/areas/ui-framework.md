@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1047, Structures: 174, Globals: 8, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 69, Tables: 233.
+Functions: 1059, Structures: 174, Globals: 8, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 69, Tables: 233.
 
-## Functions (1047)
+## Functions (1059)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -232,6 +232,7 @@ Functions: 1047, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [FontPaletteBlock_Equals](../functions/FontPaletteBlock_Equals.md) | `0x1403DCB8C` | Equality test of two font palette blocks (the first 68 bytes of the 80-byte UIFontSet row) used to find an existing SDFPalette entry before appending a new one. |
 | [FreeCursor_StepFromSticks](../functions/FreeCursor_StepFromSticks.md) | `0x14016D440` | Moves a screen-space pointer (the finger cursor) from the left stick or from four direction actions and hit-tests what is under it. |
 | [GameTelemetryManager_Construct](../functions/GameTelemetryManager_Construct.md) | `0x1400B2738` | Builds the telemetry manager singleton and stores it in qword_143CD9E78. |
+| [GameTelemetryManager_LinkDatabase](../functions/GameTelemetryManager_LinkDatabase.md) | `0x1400DF830` | The telemetry manager's readiness step: hands the manager's data accessor to the engine's telemetry database. |
 | [GlareChain_Rebuild](../functions/GlareChain_Rebuild.md) | `0x1400D1CB8` | Rebuilds the sixteen levels of the glare blur chain: four-float position records per level, spaced by the glare spread value. |
 | [Glossary_OnSortInput](../functions/Glossary_OnSortInput.md) | `0x140173AC4` | Handles the glossary's sort command. |
 | [GlossaryCharacterPage_Fill](../functions/GlossaryCharacterPage_Fill.md) | `0x140177004` | Fills the glossary's character page, whose entry comes through a pair of table 283. |
@@ -679,6 +680,7 @@ Functions: 1047, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [StatusScreen_SetSummary](../functions/StatusScreen_SetSummary.md) | `0x140124224` | Copies the 100-byte unit summary into the status screen and refreshes the tabs. |
 | [StatusScreen_ShowButtonHelp](../functions/StatusScreen_ShowButtonHelp.md) | `0x140126514` | Shows the help text of the status screen's left menu button under the cursor and posts the matching screen event. |
 | [StatusScreen_ShowStatDeltas](../functions/StatusScreen_ShowStatDeltas.md) | `0x140124A8C` | Shows, for the 15 stats, how much a previewed change moves them. |
+| [SteamStats_RaiseStat](../functions/SteamStats_RaiseStat.md) | `0x14009FE18` | Writes a Steam user stat, never lowering it. |
 | [Str_Format](../functions/Str_Format.md) | `0x1400261CC` | snprintf-style formatter (thin wrapper around sub_140026084). |
 | [StringHandle_Release](../functions/StringHandle_Release.md) | `0x140026D9C` | Frees a {allocator, pointer} string-like member. |
 | [sub_14002620C](../functions/sub_14002620C.md) | `0x14002620C` | A bounded string copy: it moves a source string into a caller buffer, stopping at either the destination capacity or an explicit source limit, and terminates the result. |
@@ -797,6 +799,11 @@ Functions: 1047, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [TelemetryAchievementAccessor_HasField20](../functions/TelemetryAchievementAccessor_HasField20.md) | `0x1400E19B8` | Tells whether a TelemetryAchievement row's +0x20 is non-zero. |
 | [TelemetryAchievementAccessor_ListIds](../functions/TelemetryAchievementAccessor_ListIds.md) | `0x1400E1228` | Lists the TelemetryAchievement rows that have an id text. |
 | [TelemetryAchievementAccessor_ListIdsByField24](../functions/TelemetryAchievementAccessor_ListIdsByField24.md) | `0x1400E13D8` | Lists the TelemetryAchievement rows whose +0x24 equals an argument. |
+| [TelemetryDb_BuildFromAccessor](../functions/TelemetryDb_BuildFromAccessor.md) | `0x1400A1A9C` | Builds the engine's telemetry database from the data accessor: objects, properties, event definitions, events and stats. |
+| [TelemetryDb_BuildStats](../functions/TelemetryDb_BuildStats.md) | `0x1400A27A4` | Builds the stat definitions and the stat extractions of the telemetry database from the TelemetryStat and TelemetryStatExtraction rows. |
+| [TelemetryDb_CheckStats](../functions/TelemetryDb_CheckStats.md) | `0x1400A2AFC` | Lists the stats again and keeps, for each one the accessor describes and the database already holds, a link to the database's stat record. |
+| [TelemetryDb_FindEventDefinition](../functions/TelemetryDb_FindEventDefinition.md) | `0x14009EB68` | Finds an event definition by key in the database's event-definition table (db +104); returns the record or null. |
+| [TelemetryDb_FindProperty](../functions/TelemetryDb_FindProperty.md) | `0x14009ECC8` | Finds a telemetry property by key in the database's property table (db +496); returns the record or null. |
 | [TelemetryEvent_CollectValues](../functions/TelemetryEvent_CollectValues.md) | `0x1400E0F50` | Collects the strings of one property reference of an event row. |
 | [TelemetryEvent_GetDescriptor](../functions/TelemetryEvent_GetDescriptor.md) | `0x1400E0B2C` | Returns an event row's key, its definition key and its property reference count. |
 | [TelemetryEvent_ListEvents](../functions/TelemetryEvent_ListEvents.md) | `0x1400E08D4` | Lists the keys of the TelemetryEvent rows that may be reported. |
@@ -808,11 +815,14 @@ Functions: 1047, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [TelemetryObject_ListObjects](../functions/TelemetryObject_ListObjects.md) | `0x1400DFA90` | Lists the keys of the TelemetryObject rows that may be reported. |
 | [TelemetryProperty_GetDescriptor](../functions/TelemetryProperty_GetDescriptor.md) | `0x1400DFD8C` | Returns a property row's fields as a descriptor. |
 | [TelemetryProperty_ListProperties](../functions/TelemetryProperty_ListProperties.md) | `0x1400E0C14` | Lists the keys of the TelemetryProperty rows that may be reported. |
+| [TelemetryProperty_Parse](../functions/TelemetryProperty_Parse.md) | `0x1400A1014` | Allocates a telemetry property value of the given kind and fills it from text. |
 | [TelemetryStat_GetDescriptor](../functions/TelemetryStat_GetDescriptor.md) | `0x1400E0108` | Returns a stat row's fields as a descriptor. |
 | [TelemetryStat_GetName](../functions/TelemetryStat_GetName.md) | `0x1400E1190` | Returns the name string of a TelemetryStat row. |
 | [TelemetryStat_ListStats](../functions/TelemetryStat_ListStats.md) | `0x1400DFF34` | Lists the keys of the TelemetryStat rows that may be reported. |
 | [TelemetryStatExtraction_GetDescriptor](../functions/TelemetryStatExtraction_GetDescriptor.md) | `0x1400E044C` | Returns a stat extraction row's fields as a descriptor. |
 | [TelemetryStatExtraction_List](../functions/TelemetryStatExtraction_List.md) | `0x1400E02B0` | Lists the keys of the TelemetryStatExtraction rows. |
+| [TelemetryStatType_ToPropertyKind](../functions/TelemetryStatType_ToPropertyKind.md) | `0x1400A0FCC` | Maps a TelemetryStat value_type to the telemetry property kind used to parse its values. |
+| [TelemetrySteam_PushStats](../functions/TelemetrySteam_PushStats.md) | `0x14009F988` | Sends changed telemetry stats to Steam by name. |
 | [TextManager_Construct](../functions/TextManager_Construct.md) | `0x14007CA38` | Constructs the text manager and registers the 65 text tag names with their ids. |
 | [TextSlot_Apply](../functions/TextSlot_Apply.md) | `0x14028F754` | Draws a text slot on its text node: by text id, else by its own string, else (when asked) an empty string. |
 | [TitleMenu_AddEntry](../functions/TitleMenu_AddEntry.md) | `0x1401C43B4` | Appends one row to the title menu: sets the row's label by kind and stores the kind. |
@@ -934,6 +944,7 @@ Functions: 1047, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [UIMessageBanner_Show](../functions/UIMessageBanner_Show.md) | `0x140111D20` | Shows a message in the centre banner: resolves the banner's 'Title' text node, fills the format arguments and stores the template text, then starts the banner state selected by the dword at banner+80. |
 | [UIModal_BuildRecords](../functions/UIModal_BuildRecords.md) | `0x1400FDD98` | Builds the list of modal records from the UIModal table (333), one 28-byte record per row. |
 | [UIModal_FindActiveRow](../functions/UIModal_FindActiveRow.md) | `0x1400FDFF4` | Finds the first modal row whose first listed add-on is currently showing something visible, and keeps that row's number as the active modal row. |
+| [UIModal_SortByPriority](../functions/UIModal_SortByPriority.md) | `0x1400FEDF8` | Sorts the 28-byte modal records by priority (record +0x14, UIModal +8), highest first. |
 | [UIMouseCollision_FindWidget](../functions/UIMouseCollision_FindWidget.md) | `0x1400FE40C` | Finds the widget a UIMouseCollision row belongs to. |
 | [UIName_Assign](../functions/UIName_Assign.md) | `0x1403D87F4` | Copy-assignment of an interned name handle: takes a reference on src's entry, drops dst's old reference and copies pointer and id. |
 | [UIName_Intern](../functions/UIName_Intern.md) | `0x1403D8A24` | Interns a UI name string: finds or adds it in the name table and fills `outKey` with its key id, adding one reference. |
@@ -1000,6 +1011,7 @@ Functions: 1047, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [UITitle_ShowPlayMode](../functions/UITitle_ShowPlayMode.md) | `0x1401C3CE0` | Hides the title menu add-on and shows the play mode add-on. |
 | [UITitle_StartNewGamePlus](../functions/UITitle_StartNewGamePlus.md) | `0x1401C3A28` | Kind 1 (text 2226, New Game +): fades out and sets agent state 0x201, only when no save request is pending. |
 | [UITitleMenu_BindNodes](../functions/UITitleMenu_BindNodes.md) | `0x1401C3EB0` | The title menu add-on's node binding (vtable slot 4): finds the TitleEnhanced and Menu nodes and the six MenuButton nodes, and tags them for the event handler. |
+| [UIWidget_IsPointerTarget](../functions/UIWidget_IsPointerTarget.md) | `0x1401D21EC` | Tells whether a widget is the one the pointer input reaches: shown, pointer input on, and no input barrier in front of it. |
 | [UnitCard_ShowChangedParams](../functions/UnitCard_ShowChangedParams.md) | `0x14011C940` | Fills the unit card of the equipment preview with the parameters that change. |
 | [UnitEquipPanel_BindRows](../functions/UnitEquipPanel_BindRows.md) | `0x140294A44` | Finds the card's 12 row nodes by name and records each row's parts; registers every row with the panel's radio-button menu (UIGadgetFFTORadioButtonMenu_Event reports a pointer on it). |
 | [UnitEquipPanel_Init](../functions/UnitEquipPanel_Init.md) | `0x140294824` | Constructs the Equip & Abilities card's panel object: clears the cursor row, the hand-layout byte and the radio-button menu. |
@@ -1361,7 +1373,7 @@ Functions: 1047, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [ShopVoiceLineHasVoiceFlag](../behaviors/ShopVoiceLineHasVoiceFlag.md) | engine (shop keeper lines) | A shop keeper line is chosen from a ShopVoice set without repeating the last one, and the row's flag byte (column voiced) decides whether the line is voiced through the balloon code. |
 | [SystemBonusRefreshAndGrant](../behaviors/SystemBonusRefreshAndGrant.md) | engine (SystemBonus tables) | A system bonus is owned through an entitlement; owning it grants its contents once and may set a situation flag whose removal re-applies unit colours. |
 | [SystemParamTablesAreNeverRead](../behaviors/SystemParamTablesAreNeverRead.md) | engine (data tables) | The SystemParam (84) and UISystemParam (23) tables are loaded with the other tables, but no code of the game looks either of them up. |
-| [TelemetryAccessorsHaveNoCallInTheExecutable](../behaviors/TelemetryAccessorsHaveNoCallInTheExecutable.md) | engine (platform telemetry) | The telemetry manager's two accessor interfaces are built into the manager object, but no call to any of their methods was found in the executable: the getters are reached only through their vtables. |
+| [TelemetryAccessorsFeedTheEngineTelemetryDatabase](../behaviors/TelemetryAccessorsFeedTheEngineTelemetryDatabase.md) | engine (platform telemetry) | The telemetry manager's data accessor is handed to the engine's own telemetry database, which reads every telemetry table through it at start-up and builds its object, property, event-definition, stat and... |
 | [TelemetryTablesAreListedByAccessors](../behaviors/TelemetryTablesAreListedByAccessors.md) | engine (telemetry) | The telemetry tables are read only through the telemetry manager's two accessors: list functions that skip reserved keys and incomplete rows, and descriptor functions that copy a row's columns out. |
 | [TextNodeDrawGate](../behaviors/TextNodeDrawGate.md) | UI text nodes (GUITextNode_Draw) | GUITextNode_Draw returns before drawing unless a byte at node +0xCC is non-zero, a byte at +0x91 is zero, the string size at +0xE8 is non-zero and a font-table / font-set lookup returns true. |
 | [TitleAndSaveListScreens](../behaviors/TitleAndSaveListScreens.md) | title screens, Continue / Load Game save list | The screens between launch and a loaded game, the keys they take, and how the save list is built, as seen live. |

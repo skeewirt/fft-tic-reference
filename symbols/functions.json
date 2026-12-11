@@ -23018,6 +23018,23 @@
       },
       "doc": "docs/functions/GameTelemetryManager_Construct.md"
     },
+    "GameTelemetryManager_LinkDatabase": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:582b8f73a17fb58db931cdfb7f4d329487eea0819bcdd65dc0c3576328a321c6",
+            "insn_count": 34,
+            "mnemonics": "sha256:e7510e2ae1e7d03f0b11dba76a918b3fa4289f6abdc14d18903130d784fd473c",
+            "size": 134
+          },
+          "rva": "0xdf830",
+          "size": 134
+        }
+      },
+      "doc": "docs/functions/GameTelemetryManager_LinkDatabase.md"
+    },
     "GameWindow_FillCreateParams": {
       "area": "app-startup",
       "builds": {
@@ -38675,6 +38692,23 @@
       },
       "doc": "docs/functions/StdSort_PopHeapHolePtrByDword84.md"
     },
+    "SteamStats_RaiseStat": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:70ce571358646d0fa47c9d2664714b1d0ea0e3c301b684ec4d7514575ad2b840",
+            "insn_count": 48,
+            "mnemonics": "sha256:a65d6fc67e76c62f57d2ab5ef166fc27a1041d7d3c110c493955dce713f4c28a",
+            "size": 230
+          },
+          "rva": "0x9fe18",
+          "size": 230
+        }
+      },
+      "doc": "docs/functions/SteamStats_RaiseStat.md"
+    },
     "Str_Format": {
       "area": "ui-framework",
       "builds": {
@@ -39287,6 +39321,91 @@
       },
       "doc": "docs/functions/TelemetryAchievementAccessor_ListIdsByField24.md"
     },
+    "TelemetryDb_BuildFromAccessor": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 8,
+            "calls": "sha256:35328e8e3e9950e025c792873b2f6b1c6c890d3cb1be565b6c6b650ca7f088bd",
+            "insn_count": 48,
+            "mnemonics": "sha256:13292685d82d523f0a4c767770115efbbf1e8001437fdedbf92bb3fca8b7d9b0",
+            "size": 907
+          },
+          "rva": "0xa1a9c",
+          "size": 907
+        }
+      },
+      "doc": "docs/functions/TelemetryDb_BuildFromAccessor.md"
+    },
+    "TelemetryDb_BuildStats": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 7,
+            "calls": "sha256:b9142aeca9f637a59652fed3cdccc70ca8e67a8dc471bd0685e20d519db7e2b8",
+            "insn_count": 48,
+            "mnemonics": "sha256:58ad90277cc9488ec000caf284a852f37da9b6673623c7d4afb814aedadd517d",
+            "size": 763
+          },
+          "rva": "0xa27a4",
+          "size": 763
+        }
+      },
+      "doc": "docs/functions/TelemetryDb_BuildStats.md"
+    },
+    "TelemetryDb_CheckStats": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:ec0584564dee05ae612d281e7e4205aee2f365a910e6113d8fd2b43373bd71f2",
+            "insn_count": 48,
+            "mnemonics": "sha256:1da0c36dcf383c8c9afbbde356d0010423c6764b01349d770079bf198b9c9501",
+            "size": 476
+          },
+          "rva": "0xa2afc",
+          "size": 476
+        }
+      },
+      "doc": "docs/functions/TelemetryDb_CheckStats.md"
+    },
+    "TelemetryDb_FindEventDefinition": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:57bd45ed0354beb8dd2821cdfa84f79c98d3295791d2e1b26ad74e8ae6d1172f",
+            "insn_count": 44,
+            "mnemonics": "sha256:c8cfbf72e52e8bce1aeaf6bbd8dacb941a44fe86dff1d619fe10dfaeeb5d811e",
+            "size": 173
+          },
+          "rva": "0x9eb68",
+          "size": 173
+        }
+      },
+      "doc": "docs/functions/TelemetryDb_FindEventDefinition.md"
+    },
+    "TelemetryDb_FindProperty": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:57bd45ed0354beb8dd2821cdfa84f79c98d3295791d2e1b26ad74e8ae6d1172f",
+            "insn_count": 44,
+            "mnemonics": "sha256:c8cfbf72e52e8bce1aeaf6bbd8dacb941a44fe86dff1d619fe10dfaeeb5d811e",
+            "size": 173
+          },
+          "rva": "0x9ecc8",
+          "size": 173
+        }
+      },
+      "doc": "docs/functions/TelemetryDb_FindProperty.md"
+    },
     "TelemetryEventDef_GetDescriptor": {
       "area": "ui-framework",
       "builds": {
@@ -39474,6 +39593,23 @@
       },
       "doc": "docs/functions/TelemetryProperty_ListProperties.md"
     },
+    "TelemetryProperty_Parse": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:0b21afce3f5f9963ac879107f0c3d414be493f81941197d451fd0987eca7d11c",
+            "insn_count": 48,
+            "mnemonics": "sha256:46d1959099e786aefe116582a1c216339fbae53851c505010f9d602700361d96",
+            "size": 649
+          },
+          "rva": "0xa1014",
+          "size": 649
+        }
+      },
+      "doc": "docs/functions/TelemetryProperty_Parse.md"
+    },
     "TelemetryStatExtraction_GetDescriptor": {
       "area": "ui-framework",
       "builds": {
@@ -39507,6 +39643,23 @@
         }
       },
       "doc": "docs/functions/TelemetryStatExtraction_List.md"
+    },
+    "TelemetryStatType_ToPropertyKind": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 25,
+            "mnemonics": "sha256:950c02de437e27cdb69681305198b1f26ed760737df3cbd333afdff853a52e18",
+            "size": 69
+          },
+          "rva": "0xa0fcc",
+          "size": 69
+        }
+      },
+      "doc": "docs/functions/TelemetryStatType_ToPropertyKind.md"
     },
     "TelemetryStat_GetDescriptor": {
       "area": "ui-framework",
@@ -39558,6 +39711,23 @@
         }
       },
       "doc": "docs/functions/TelemetryStat_ListStats.md"
+    },
+    "TelemetrySteam_PushStats": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:eb25009510c8ee8d4c4cf1e3456299f89a3ca4c9d7bf1bee038a32dbab630329",
+            "insn_count": 48,
+            "mnemonics": "sha256:9769f861cde69d7e18bec42377f2e49694e48454c0aeb249649ff8d8a0fcb117",
+            "size": 386
+          },
+          "rva": "0x9f988",
+          "size": 386
+        }
+      },
+      "doc": "docs/functions/TelemetrySteam_PushStats.md"
     },
     "TexHeader_TableSize": {
       "area": "graphics",
@@ -42687,6 +42857,23 @@
       },
       "doc": "docs/functions/UIModal_FindActiveRow.md"
     },
+    "UIModal_SortByPriority": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:85e705d45b5d9dc00951009912f5da269ede7eb5bd91b672ab48666b35bb79d1",
+            "insn_count": 48,
+            "mnemonics": "sha256:7ccfdfcc8ca94a2319a4912a33966740f794ad9719060bad9b5953d42811fd36",
+            "size": 734
+          },
+          "rva": "0xfedf8",
+          "size": 734
+        }
+      },
+      "doc": "docs/functions/UIModal_SortByPriority.md"
+    },
     "UIMouseCollision_FindWidget": {
       "area": "ui-framework",
       "builds": {
@@ -43570,6 +43757,23 @@
         }
       },
       "doc": "docs/functions/UITitle_StartNewGamePlus.md"
+    },
+    "UIWidget_IsPointerTarget": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 28,
+            "mnemonics": "sha256:b107d4e1f1f8dd971400fc1ba091e3504b74fca9939f9fdd5987603f023c4b52",
+            "size": 81
+          },
+          "rva": "0x1d21ec",
+          "size": 81
+        }
+      },
+      "doc": "docs/functions/UIWidget_IsPointerTarget.md"
     },
     "UI_FrameUpdate": {
       "area": "ui-framework",

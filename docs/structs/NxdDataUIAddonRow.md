@@ -34,10 +34,10 @@ One row of the nxd.ui_addon table (data table). The key is not stored in the row
 | <a id="grouped_activation"></a>`0x1A` | grouped_activation | `uint8` | V | Read in the code: Marks the add-on as a member of a group that is shown together: when set, the add-on is not shown on its own but waits until every add-on whose row also sets this byte is ready, then all of them are shown at once. Observed in the stock rows: 0 in every row. |
 | <a id="event_guide"></a>`0x1B` | event_guide | `uint8` | V | Read in the code: UIAddon_LoadByPath copies row byte +0x1b to addon+0x2e (0x1401D1B43/0x1401D1B5F). Observed in the stock rows: 0 to 1, 2 distinct values. |
 | <a id="no_skip"></a>`0x1C` | no_skip | `uint8` | V | Read in the code: Zero lets the add-on be marked 'skip' (widget+0x4F): a widget with that byte set is not drawn, is not hit-tested and gets no input. The mark is only applied when the input module's context flag at +0x35A0 is non-zero, and nothing in this image ever writes that flag, so in this build the column changes nothing. (So in the shipped game the byte has no visible effect.). Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown1d"></a>`0x1D` | unknown1d | `uint8` | V | Read in the code: Read at 0x1401D219E into the widget's byte +0x4D (UIAddon_OnEventBase); what that byte does is not established. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="pointer_input"></a>`0x1D` | pointer_input | `uint8` | V | Read in the code: Lets the add-on's widget take pointer (mouse) input: on each input event UIAddon_OnEventBase sets the widget's byte +0x4D to (input accepted and this byte non-zero), and GUICore_UpdateFrame hit-tests the pointer only against shown widgets whose byte +0x4D is set. Observed in the stock rows: 0 to 1, 2 distinct values. |
 | <a id="blocks_widgets_behind"></a>`0x1E` | blocks_widgets_behind | `uint8` | V | Read in the code: Makes the add-on's widget a barrier: while it is shown the input walk stops at it, so widgets behind it in the widget list get no input events and cannot be hit with the pointer. Observed in the stock rows: 0 to 1, 2 distinct values. |
 | <a id="tick_time_source"></a>`0x1F` | tick_time_source | `uint8` | V | Read in the code: Selects which frame delta the widget's animation tick receives: 0 = the slowed delta (frame time x 0.4) and 1 = the game-step delta (frame time x the fast-forward multiplier); any value above 1 stops the widget's tick altogether. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown20"></a>`0x20` | unknown20 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="own_layer"></a>`0x20` | own_layer | `uint8` | V | Read in the code: Draws the add-on's widget root into its own offscreen layer: UIAddon_ApplyRowToWidget copies this byte to the root widget's byte +0x53, and ComponentLayer_Begin forces a layer for the root component when that byte is set (with the renderer's layer feature byte on). Every stock add-on row sets it; only the eight empty rows 8 to 15 hold 0. Observed in the stock rows: 0 to 1, 2 distinct values. |
 
 ## Referenced by
 
@@ -49,4 +49,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 1 of 24 columns not decoded.
+None recorded.

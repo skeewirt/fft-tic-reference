@@ -16,8 +16,8 @@ One 28-byte record that UIModal_BuildRecords builds from a UIModal row (nxd 333)
 |---|---|---|---|---|
 | <a id="array"></a>`0x0` | array | `int32[4]` | V | The row's dword array (the data at row + dword +0x0C, count at row +0x10) copied in; the room is four dwords. |
 | <a id="index"></a>`0x10` | index | `int32` | V | The row's running index, 1-based. |
-| <a id="row_dword_8"></a>`0x14` | row_dword_8 | `int32` | V | The row's +8 dword (read at 0x1400FDEB2); group-like ids in the stock rows (100, 101, 200, ...). |
-| <a id="row_byte_0x14"></a>`0x18` | row_byte_0x14 | `uint8` | V | The row's byte +0x14 (read at 0x1400FDED9). |
+| <a id="priority"></a>`0x14` | priority | `int32` | V | The row's +8 dword (read at 0x1400FDEB2), UIModal priority: the sort key of the list, highest first (sub_1400FEDF8). |
+| <a id="row_byte_0x14"></a>`0x18` | row_byte_0x14 | `uint8` | V | The row's byte +0x14 (read at 0x1400FDED9); UIModal_FindActiveRow binds the owner window's name to its widget while the record is active when it is set. |
 
 ## Behavior
 
@@ -25,8 +25,8 @@ One 28-byte record that UIModal_BuildRecords builds from a UIModal row (nxd 333)
 
 ## Notes
 
-Written by UIModal_BuildRecords. The array is read by UIAddon_OnEventBase (compared with the add-on's own id while a modal is active) and the row number by UIModal_FindActiveRow; the row's +8 and +0x14 values have no reader.
+Written by UIModal_BuildRecords. The array is read by UIAddon_OnEventBase (compared with the add-on's own id while a modal is active) and the row number by UIModal_FindActiveRow; +0x14 is the sort key and +0x18 is read by UIModal_FindActiveRow.
 
 ## Open questions
 
-? who reads record +0x14 and +0x18.
+None recorded.
