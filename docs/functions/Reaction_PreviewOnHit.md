@@ -19,6 +19,7 @@ Works out, for the battle status panel, whether the target (g_BattleActingUnit) 
 - V: sets the passive bit of the copy's equipped reaction word (+0x14) with Unit_SetAbilityBit, then runs Formula_ReactionPrecheck.
 - V: then the same order of reaction bits as Reaction_PickOnHit (+0x94 0x10, 0x08, 0x04, 0x01, +0x95 0x80, 0x02, 0x01, +0x96 ...), each also needing the action's reaction flags; the first one that applies writes its ability id into the copy's result +16, an MP-based one taking g_AbilityMpCost.
 - V: also tests +0x97 bits 0x04 (451), 0x02 (an item of kind 11 or 12), 0x20 (448, formula 42) and 0x08 (450, formula 99) before the reaction chain.
+- V (earlier reading of the callee): sub_14030B278, which it calls at the end of the chain, reads the hand item words (+0x20, +0x24) and sets ability 0x1BF.
 
 ## State touched
 

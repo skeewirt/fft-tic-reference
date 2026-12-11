@@ -14,7 +14,7 @@ Gives a unit that has just moved the one after-move bonus its movement bits ask 
 
 ## Behavior
 
-- V: it stores the unit as g_BattleActingUnit and the unit's result block (+0x1BE) as g_BattleActionBlock, copies +0x1BC into the formula block, and clears the result with Battle_ResultReset.
+- V: it stores the unit as g_BattleActingUnit and the unit's result block (+0x1BE) as g_BattleActionBlock, writes the unit's +0x1BC into byte 0x1407B0761, and clears the result with Battle_ResultReset.
 - V: it returns -1 and gives nothing while Unit_HasStatusGroup(unit, 4) answers non-zero.
 - V: the four bonuses are an else-if chain over the movement bits, in this order: +0x9C bit 0x01 (ability 493, Lifefont), +0x9D bit 0x80 (494, Manafont), +0x9D bit 0x40 (495, Accrue EXP), +0x9D bit 0x20 (496, Accrue JP). Only the first one set is given, so a unit with two of them gets one.
 - V: Lifefont: result +8 (HP heal) = (max HP +0x32 + 9) / 10, result kind +39 = 0x40. Manafont: result +12 (MP heal) = (max MP +0x36 + 9) / 10, kind 0x10.

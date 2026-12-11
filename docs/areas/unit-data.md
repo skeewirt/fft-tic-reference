@@ -2,9 +2,9 @@
 
 Unit save, work and party records, stat and growth computation, egg hatching and scripted battle entries.
 
-Functions: 82, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9, Tables: 1.
+Functions: 83, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9, Tables: 1.
 
-## Functions (82)
+## Functions (83)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -29,6 +29,7 @@ Functions: 82, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9,
 | [Party_WriteBackAll](../functions/Party_WriteBackAll.md) | `0x140285A6C` | Writes every party unit's menu record back to its save record (PartyUnit_WriteBackToSave for each). |
 | [PartyMenu_EquipAbilityWord](../functions/PartyMenu_EquipAbilityWord.md) | `0x140333338` | Equips one ability list word into an ability slot of the selected party unit (the Equip & Abilities lists and the combat sets): it checks the word's list flags, then stores the plain id through PartyUnit_SetAbilityWord. |
 | [PartyUnit_BuildPreviewStats](../functions/PartyUnit_BuildPreviewStats.md) | `0x140286FEC` | Fills two small stat blocks with what a party unit would have after a job, equipment or ability change, through UnitWork_BuildPreview and PartyUnit_FillFromWork. |
+| [PartyUnit_CopyToScratch](../functions/PartyUnit_CopyToScratch.md) | `0x140289894` | Copies party record `index` (g_PartyUnits[index], 640 bytes) whole into the scratch party record that g_PartyUnitScratch points at. |
 | [PartyUnit_FaceIndexForJob](../functions/PartyUnit_FaceIndexForJob.md) | `0x1402897B4` | Maps a job id to the face (portrait) record index of a generic unit. |
 | [PartyUnit_FillFromWork](../functions/PartyUnit_FillFromWork.md) | `0x140284A08` | Builds the 640-byte party record B from a work record C and the save record A. B is the record the status and job screens read, including the job unlock mask they test. |
 | [PartyUnit_FillFromWorkRecord](../functions/PartyUnit_FillFromWorkRecord.md) | `0x140360048` | Builds a party record B from a work record C alone (the per-job arrays come from C). |

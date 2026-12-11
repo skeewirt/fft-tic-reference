@@ -29767,6 +29767,23 @@
       },
       "doc": "docs/functions/PartyUnit_BuildPreviewStats.md"
     },
+    "PartyUnit_CopyToScratch": {
+      "area": "unit-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 27,
+            "mnemonics": "sha256:5fe65aceda689aaf0fcf9570ded04bd63f81fc5e4180d0ec314d6909b3257de4",
+            "size": 106
+          },
+          "rva": "0x289894",
+          "size": 106
+        }
+      },
+      "doc": "docs/functions/PartyUnit_CopyToScratch.md"
+    },
     "PartyUnit_FaceIndexForJob": {
       "area": "unit-data",
       "builds": {

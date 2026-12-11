@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-368 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+372 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -78,6 +78,8 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_BitReaderCursor](g_BitReaderCursor.md) | `0x140906AAC` | `int` | current bit index (7..0) |
 | [g_BitReaderPtr](g_BitReaderPtr.md) | `0x143C49BF8` | `ptr` | current byte pointer for BitStream_ReadBits |
 | [g_BitReaderReset](g_BitReaderReset.md) | `0x142FF3CA7` | `flag` | set to 1 to restart BitStream_ReadBits at bit 7 of the first byte |
+| [g_BitReaderStream](g_BitReaderStream.md) | `0x143C49BF0` | `unit data` | Pointer to the byte BitReader_ReadBits reads next (bit position dword_140906AA8; byte_142FF3CA6 = 1 restarts at bit 7). |
+| [g_BitReaderStreamB](g_BitReaderStreamB.md) | `0x143C5C940` | `unit data` | The second bit reader's stream pointer (reader sub_14039EA84, restart flag byte_142FF8FA6): Item_CanUnitEquipPreview points it at the party record's equipment mask (+115) as Item_CanUnitEquip does with g_BitReaderStream |
 | [g_BookProgressWords](g_BookProgressWords.md) | `0x1411A756E` | `UI system` | 5 words at a 56-byte stride, one per book (id 0..4): a progress or bookmark value of the reading shelf; Book_ShowGuide picks guide 15005 when the word of the book is above 0, else 15004; sub_1401662B0 reads it too... |
 | [g_CameraDeadZoneEnabled](g_CameraDeadZoneEnabled.md) | `0x142E80240` | `battle` | Set to 1 once at start (sub_1401E6E5C); gates the camera dead-zone test of BattleCamera_FollowStep (meaning of the value: ?) |
 | [g_CasterResultBlock](g_CasterResultBlock.md) | `0x14186AFC0` | `battle action data` | ActionResult (46 bytes used): the acting unit's own result of the action in play, apart from the unit records; g_BattleCasterResult points at it. |
@@ -240,6 +242,8 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_PageListFlags](g_PageListFlags.md) | `0x140D497D0` | `event system` | uint16[128]: the word beside each entry of the shared list of the tavern pages (g_ErrandBoardList); the list builders store 0 or a per-entry flag (the replayable story event builder stores 0, Errand_BuildActiveList 8... |
 | [g_PartyCount](g_PartyCount.md) | `0x140D407BB` | `byte` | number of party members considered by Job_IsLockedForParty |
 | [g_PartyUnits](g_PartyUnits.md) | `0x141800F50` | `data` | qword_141800F50[]: pointers to party unit records (unlock bitfield at unit+120, job levels at +202) |
+| [g_PartyUnitScratch](g_PartyUnitScratch.md) | `0x141801100` | `unit data` | Pointer to the scratch party record (g_PartyUnitScratchRecord), set by the party list sort sub_140285C30; PartyUnit_CopyToScratch fills it with a copy of one party record, which the job change and equipment menus... |
+| [g_PartyUnitScratchRecord](g_PartyUnitScratchRecord.md) | `0x143749CA0` | `unit data` | 640 bytes: the scratch party record g_PartyUnitScratch points at (a copy of one party record, PartyUnit_CopyToScratch) |
 | [g_PlaceNameTable](g_PlaceNameTable.md) | `0x143CDA318` | `UI system` | Cache of the PlaceName table (85); read by PlaceName_GetText, PlaceName_GetMapLabel, EventUnitObject_ApplyId, JournalDetail_Fill |
 | [g_PoachCount](g_PoachCount.md) | `0x1411A7A1A` | `uint8[97]` | Poach count per type, 97 bytes based at the badge block plus 522; the poach add routine clamps each byte to 99. |
 | [g_PoachDirty](g_PoachDirty.md) | `0x1411A7283` | `uint8` | Byte the poach badge routine sets to record that a type's new flag changed, so the den screen refreshes. |

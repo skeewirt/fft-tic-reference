@@ -648,6 +648,24 @@
       },
       "doc": "docs/globals/g_BitReaderReset.md"
     },
+    "g_BitReaderStream": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3c49bf0"
+        }
+      },
+      "doc": "docs/globals/g_BitReaderStream.md"
+    },
+    "g_BitReaderStreamB": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3c5c940"
+        }
+      },
+      "doc": "docs/globals/g_BitReaderStreamB.md"
+    },
     "g_BookProgressWords": {
       "area": "",
       "builds": {
@@ -2096,6 +2114,24 @@
         }
       },
       "doc": "docs/globals/g_PartyCount.md"
+    },
+    "g_PartyUnitScratch": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x1801100"
+        }
+      },
+      "doc": "docs/globals/g_PartyUnitScratch.md"
+    },
+    "g_PartyUnitScratchRecord": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3749ca0"
+        }
+      },
+      "doc": "docs/globals/g_PartyUnitScratchRecord.md"
     },
     "g_PartyUnits": {
       "area": "",

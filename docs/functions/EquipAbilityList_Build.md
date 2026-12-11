@@ -14,10 +14,10 @@ Builds the list a row of the Equip & Abilities panel opens (second command, reac
 
 ## Behavior
 
-- V: the open row comes from sub_1400ED3E8 (the panel's cursor byte, 5..9); row 5 builds nothing; row 6 (second command) uses list kind 4, the others kind 5, or 6 with tab 1.
+- V: the open row comes from sub_1400ED3E8 (the panel's cursor byte, 5..9); row 5 (the job command) builds nothing; row 6 (second command) uses list kind 4; rows 7..9 use kind 5 with tab 0, kind 6 with tab 1, kind 4 with any other tab.
 - V: JobScreen_BuildTabList(row - 5, kind) fills g_JobAbilityPairList and returns the entry count; without keep_selection (or with tab 1) sub_1400ED328 sets the tab state.
 - V: each entry (4 words: job, ability or skillset word with its list flags) is turned into a list row by EquipAbilityList_FillEntry and added to the screen's list (sub_140128FFC) when the screen is open.
-- V: the entry filler's flag argument is 1 only for rows 5 and 6 of a unit whose +62 word is 0.
+- V: the entry filler's flag argument is 1 only for row 6 (the second command list) of a unit whose +62 word is 0 (row 5 never gets this far).
 - V: with keep_selection the selection is clamped to the new count (sub_1400ED474, sub_1400ED42C); otherwise the list is refreshed by sub_140115C78.
 
 ## State touched

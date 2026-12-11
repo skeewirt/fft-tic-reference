@@ -16,6 +16,7 @@ Writes every party unit's menu record back to its save record (PartyUnit_WriteBa
 
 - V: loops 0 .. word_1437414A8 - 1 (the party count) and calls PartyUnit_WriteBackToSave for each.
 - V: thirteen callers, among them the ability slot writer (PartyUnit_SetAbilityWord), Party_ReturnHandItems, Shop_Open and Inventory_RebuildOrders.
+- V (2026-11-10 reading): the equip session's commit (sub_1402D6E14) calls it after sub_1402D65D4 has cleared the session marks, so the save records receive plain ids; sub_140288590 and Party_ReturnHandItems call it with committed ids. It masks and tests nothing itself.
 
 ## State touched
 

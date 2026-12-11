@@ -29,6 +29,7 @@ A battle unit's reactions, supports and movement abilities are kept as an 88-bit
 - V: the menu previews of a change build the unit with the new job, items or ability words put in first (UnitWork_BuildPreview through PartyUnit_BuildPreviewStats).
 - V: a battle resumed from its capture (a mid-battle autosave, a Retry) gets the 21 unit records back from Battle_RestoreCapture as copied, bits included, without a rebuild.
 - V: in the Equip & Abilities lists, EquipAbilityList_FillEntry marks an entry equipped (row +176) when it equals the one word the open slot holds.
+- V (tested limit, seen live 2026-12-10): with the bits of 454, 463, 464, 486, 487 and 489 written right after each Unit_BuildAbilityBits call of a unit whose support and movement words were empty, its build gave Move 5 -> 8 (the +1 and +2 bits both counted), Jump 3 -> 4 and the heavy armour classes; the Status screen showed Move 8 / Jump 4 and the body armour list offered an armour; in a random battle its battle record had the same Move, Jump and bits.
 - ? (2026-12-10): a live census of the three words in battle is still owed: a live census (watch on +0x14..+0x1B in battle) to confirm that no reader outside the byte tests uses the three words; the static scans covered the readers that hold an ability id as an immediate and the table-addressed reads of the unit table.
 
 ## Notes

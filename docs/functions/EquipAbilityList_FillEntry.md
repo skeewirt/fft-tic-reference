@@ -14,7 +14,7 @@ Fills one 180-byte list row from a 4-word ability list entry: the ability's name
 
 ## Behavior
 
-- V: the row is cleared, then AbilityRow_FillFromKey(row, entry word 1 & 0x3FF) fills the ability's text; row +172 = index.
+- V: the row is cleared, then AbilityRow_FillFromKey(row, entry word 1 & 0x3FF) fills the ability's text (2026-11-10 reading: through AbilityTable_GetRow, which reads NXD table 39 with NxdTable_GetRowById); row +172 = index.
 - V: JobRecord_FromJobId(row + 80, entry word 0 with the selected unit's +112 byte and job +36) fills the job part.
 - V: with flag set: row +179 = 1 unless JobScreen_BuildJobTabRows(unit, job, 15, 0, 8) finds a row in one of three tries (then 0).
 - V: without flag: when the entry word has no bit 0x1000 (not learned), row +156 = Ability_GetJpCost(id) and +160 = the unit's JP in that job (record +202 + 2 * job index); row +177 = (word & 0x800) != 0 and +178 = (word & 0x2000) != 0.

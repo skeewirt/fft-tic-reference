@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3064 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3065 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1769,6 +1769,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [PartyMenu_EquipAbilityWord](PartyMenu_EquipAbilityWord.md) | `0x140333338` | [Unit data](../areas/unit-data.md) | Equips one ability list word into an ability slot of the selected party unit (the Equip & Abilities lists and the combat sets): it checks the word's list flags, then stores the plain id through PartyUnit_SetAbilityWord. |
 | [PartyUnit_BuildJobRecord](PartyUnit_BuildJobRecord.md) | `0x1402B5644` | [Graphics](../areas/graphics.md) | Returns the classic-graphics face value of a save unit record: it finds the record's portrait code the way sub_14032AB3C does (marker, job byte, job row), from its own copy of the code words, and turns the code into... |
 | [PartyUnit_BuildPreviewStats](PartyUnit_BuildPreviewStats.md) | `0x140286FEC` | [Unit data](../areas/unit-data.md) | Fills two small stat blocks with what a party unit would have after a job, equipment or ability change, through UnitWork_BuildPreview and PartyUnit_FillFromWork. |
+| [PartyUnit_CopyToScratch](PartyUnit_CopyToScratch.md) | `0x140289894` | [Unit data](../areas/unit-data.md) | Copies party record `index` (g_PartyUnits[index], 640 bytes) whole into the scratch party record that g_PartyUnitScratch points at. |
 | [PartyUnit_FaceIndexForJob](PartyUnit_FaceIndexForJob.md) | `0x1402897B4` | [Unit data](../areas/unit-data.md) | Maps a job id to the face (portrait) record index of a generic unit. |
 | [PartyUnit_FillFromWork](PartyUnit_FillFromWork.md) | `0x140284A08` | [Unit data](../areas/unit-data.md) | Builds the 640-byte party record B from a work record C and the save record A. B is the record the status and job screens read, including the job unlock mask they test. |
 | [PartyUnit_FillFromWorkRecord](PartyUnit_FillFromWorkRecord.md) | `0x140360048` | [Unit data](../areas/unit-data.md) | Builds a party record B from a work record C alone (the per-job arrays come from C). |
