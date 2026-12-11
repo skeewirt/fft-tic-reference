@@ -22,6 +22,10 @@ Shows the right-hand detail of the Status screen's Equipment & Abilities slot un
 
 - Calls: [JobRecord_FromJobId](JobRecord_FromJobId.md), [StatusPreview_Build](StatusPreview_Build.md), [JobCommandList_SetRecord](JobCommandList_SetRecord.md), [UIListGadget_SetCount](UIListGadget_SetCount.md)
 
+## Referenced by
+
+- Observed behaviours: [EquipCardRowIsTheSlotIndex](../behaviors/EquipCardRowIsTheSlotIndex.md)
+
 ## Notes
 
 Name is ours (was sub_140335300).

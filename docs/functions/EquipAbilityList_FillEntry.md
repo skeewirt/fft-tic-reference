@@ -27,8 +27,8 @@ Fills one 180-byte list row from a 4-word ability list entry: the ability's name
 
 ## Referenced by
 
-- Called by: [EquipAbilityList_Build](EquipAbilityList_Build.md), [JobScreen_OpenJobPage](JobScreen_OpenJobPage.md), [JobScreen_ShowJobAbilities](JobScreen_ShowJobAbilities.md)
-- Observed behaviours: [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md)
+- Called by: [EquipAbilityList_Build](EquipAbilityList_Build.md), [EquipAbilityList_RefreshMarks](EquipAbilityList_RefreshMarks.md), [JobScreen_OpenJobPage](JobScreen_OpenJobPage.md), [JobScreen_ShowJobAbilities](JobScreen_ShowJobAbilities.md)
+- Observed behaviours: [EquipCardRowIsTheSlotIndex](../behaviors/EquipCardRowIsTheSlotIndex.md), [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md)
 
 ## Notes
 

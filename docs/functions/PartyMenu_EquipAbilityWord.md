@@ -26,7 +26,7 @@ Equips one ability list word into an ability slot of the selected party unit (th
 
 ## Referenced by
 
-- Observed behaviours: [AbilityListWordsCarryFlags](../behaviors/AbilityListWordsCarryFlags.md)
+- Observed behaviours: [AbilityListWordsCarryFlags](../behaviors/AbilityListWordsCarryFlags.md), [EquipCardRowIsTheSlotIndex](../behaviors/EquipCardRowIsTheSlotIndex.md)
 
 ## Notes
 

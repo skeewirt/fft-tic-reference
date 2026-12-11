@@ -1,0 +1,37 @@
+# UnitEquipPanel_StepCursor
+
+- **Address:** `0x140295EE0`
+- **Area:** [UI framework](../areas/ui-framework.md)
+- **Prototype:** `bool UnitEquipPanel_StepCursor(uint8_t *panel, uint8_t *event, uint32_t input_a, uint32_t input_b)`
+- **Callers:** StatusScreen_EquipInput
+- **Callees:** sub_1400F6D58, sub_1400F6DD4, GUICore_FocusNode
+
+Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
+
+## Purpose
+
+Moves the Equip & Abilities card's cursor row one step for the pad, and to the row under the pointer; the only per-frame writer of the row.
+
+## Behavior
+
+- V: the row is the byte panel +2900; column = row / 5 (0 equipment, 1 abilities), line = row % 5 (+ row / 10). For rows below 10 a horizontal step (sub_1400F6D58 on the column, 0..1) moves to the same line of the other column.
+- V: a vertical step (sub_1400F6DD4 on the line, 0..4) wraps: down from line 4 goes to line 0, up from line 0 to line 4. With the hand-layout byte +2901 set (a two-handed weapon holds both hands) the equipment column's line runs 1..4 and its line 1 is replaced by a fallback row (0 when the dword +2368 is above 0, else -1).
+- V: after the pad step, when the dword +2024 (the radio-button menu's hovered index, -1 when the pointer is on no row) is 0 or more and differs from the row, the row becomes that index: a pointer over a row moves the cursor through this same function.
+- V: when the row changed it writes +2900, focuses the row's node (panel +72 + 56 * row, for rows up to 11) with GUICore_FocusNode, writes the event's byte +8 = 1 and dword +4 = the row, and returns 1; else 0.
+
+## State touched
+
+- Calls: [sub_1400F6D58](sub_1400F6D58.md), [sub_1400F6DD4](sub_1400F6DD4.md), [GUICore_FocusNode](GUICore_FocusNode.md)
+
+## Referenced by
+
+- Called by: [StatusScreen_EquipInput](StatusScreen_EquipInput.md)
+- Observed behaviours: [EquipCardRowIsTheSlotIndex](../behaviors/EquipCardRowIsTheSlotIndex.md)
+
+## Notes
+
+Read whole (2026-12-11). A watch on the row byte during pad movement saw no other writer (2026-12-10). Other writers of the row: UnitEquipPanel_Init (0), sub_140123170 (0xFF on entering state 1100, refocus fixups), message 5 of sub_140197BCC.
+
+## Open questions
+
+? what input_a / input_b carry (the step functions read the direction from them).

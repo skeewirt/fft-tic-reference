@@ -26,6 +26,7 @@ Fills one row of the Equip & Abilities panel: an equipment row (kind 0) with its
 ## Referenced by
 
 - Called by: [UnitEquipPanel_Refresh](UnitEquipPanel_Refresh.md)
+- Observed behaviours: [EquipCardRowIsTheSlotIndex](../behaviors/EquipCardRowIsTheSlotIndex.md)
 
 ## Notes
 

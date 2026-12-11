@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3187 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3197 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -694,6 +694,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EntryUnits_CheckLookBudget](EntryUnits_CheckLookBudget.md) | `0x140271844` | [Battle](../areas/battle.md) | Keeps the list of distinct sprite numbers met while the entry units of a battle are placed and answers whether a unit's sprite is past the budget. |
 | [EquipAbilityList_Build](EquipAbilityList_Build.md) | `0x140367D24` | [Unit data](../areas/unit-data.md) | Builds the list a row of the Equip & Abilities panel opens (second command, reaction, support or movement abilities) for the selected party unit and hands each entry to the screen's list. |
 | [EquipAbilityList_FillEntry](EquipAbilityList_FillEntry.md) | `0x140367AA0` | [Unit data](../areas/unit-data.md) | Fills one 180-byte list row from a 4-word ability list entry: the ability's name and icon, its job, its JP cost, and the equipped / blocked / not-learnable marks. |
+| [EquipAbilityList_RefreshMarks](EquipAbilityList_RefreshMarks.md) | `0x1403369F8` | [UI framework](../areas/ui-framework.md) | After an ability is set, refills the open ability list's entries whose id is the old or the new one, so their equipped marks follow. |
+| [EquipAbilityList_ShowEntryDetail](EquipAbilityList_ShowEntryDetail.md) | `0x14033564C` | [UI framework](../areas/ui-framework.md) | Shows the ability card of the ability list's entry under the list cursor. |
 | [EquipDetail_BuildCategoryLines](EquipDetail_BuildCategoryLines.md) | `0x1400F94DC` | [Items and shops](../areas/items.md) | Builds the text of the equipment detail category lines (UIStatusEffectCategory, nxd 56) for the equipment attribute record in the third argument. |
 | [EquipDetail_Refresh](EquipDetail_Refresh.md) | `0x14029F950` | [UI framework](../areas/ui-framework.md) | Refreshes the item detail panel for one selected item: it builds the item's large picture path, then binds the picture and the item name to the panel's parts. |
 | [EquipDetail_SetHelpText](EquipDetail_SetHelpText.md) | `0x1402A0A08` | [UI framework](../areas/ui-framework.md) | Writes one help line of the equipment detail panel: line 0 = the item's description from Item-en, line 1 = three lines built by ItemHelp_BuildPageText, line 2 = weapon notes. |
@@ -2227,7 +2229,10 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [StatusScreen_BuildLists](StatusScreen_BuildLists.md) | `0x140112A04` | [Battle](../areas/battle.md) | Fills the Status screen's two status lists (gains, ailments) from a five-byte status set, sorts them and draws them. |
 | [StatusScreen_BuildSkinList](StatusScreen_BuildSkinList.md) | `0x140125F38` | [UI framework](../areas/ui-framework.md) | Builds the list of palette skins the status screen offers for the shown unit and sends the footer event for the screen mode. |
 | [StatusScreen_DrawLists](StatusScreen_DrawLists.md) | `0x140112B48` | [Battle](../areas/battle.md) | Draws the Status screen's status list: one list item per gain, then per ailment, and the caption of the first. |
+| [StatusScreen_EquipGuideKind](StatusScreen_EquipGuideKind.md) | `0x140125C04` | [UI framework](../areas/ui-framework.md) | Tells the footer guide whether the card's cursor is on the job command or second command row holding a command. |
+| [StatusScreen_EquipInput](StatusScreen_EquipInput.md) | `0x14012579C` | [UI framework](../areas/ui-framework.md) | The Status screen's per-frame input on the Equip & Abilities card (state 1200): confirm opens the slot's list, back leaves, the other keys open their pages, else the cursor step. |
 | [StatusScreen_HandleInput](StatusScreen_HandleInput.md) | `0x140124DEC` | [UI framework](../areas/ui-framework.md) | Reads the status screen's input; the part read here is the skin cycle. |
+| [StatusScreen_RefocusEquipRow](StatusScreen_RefocusEquipRow.md) | `0x14012574C` | [UI framework](../areas/ui-framework.md) | Focuses the card row the cursor is on again (after a list closes or a state changes). |
 | [StatusScreen_SetCaption](StatusScreen_SetCaption.md) | `0x140113388` | [Battle](../areas/battle.md) | Shows the caption (the help text) of the selected status on the Status screen. |
 | [StatusScreen_SetEntry](StatusScreen_SetEntry.md) | `0x140112E84` | [Battle](../areas/battle.md) | Sets one entry of the Status screen list: the status icon and the status name. |
 | [StatusScreen_SetSummary](StatusScreen_SetSummary.md) | `0x140124224` | [UI framework](../areas/ui-framework.md) | Copies the 100-byte unit summary into the status screen and refreshes the tabs. |
@@ -3075,8 +3080,13 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [UnitClut_TintRow](UnitClut_TintRow.md) | `0x1402F7628` | [Graphics](../areas/graphics.md) | The battle side's tint rule: turns one 16-colour palette row into a unit slot's colours in bank 3 of the palette manager. |
 | [UnitClut_TintRowPlain](UnitClut_TintRowPlain.md) | `0x1402F78A4` | [Graphics](../areas/graphics.md) | Calls UnitClut_TintRow with mode 8 (the channels as they are plus the offsets) for a row and a slot. |
 | [UnitCommunMessage_Find](UnitCommunMessage_Find.md) | `0x1400F8AE8` | [Battle](../areas/battle.md) | Finds the UnitCommunMessage row a voice pattern speaks now: the first row whose situation is met. |
+| [UnitEquipPanel_BindRows](UnitEquipPanel_BindRows.md) | `0x140294A44` | [UI framework](../areas/ui-framework.md) | Finds the card's 12 row nodes by name and records each row's parts; registers every row with the panel's radio-button menu (UIGadgetFFTORadioButtonMenu_Event reports a pointer on it). |
 | [UnitEquipPanel_FillSlot](UnitEquipPanel_FillSlot.md) | `0x14029643C` | [Unit data](../areas/unit-data.md) | Fills one row of the Equip & Abilities panel: an equipment row (kind 0) with its item cell, or an ability row (kind 1) with the name and icon of the ability or command its slot holds. |
+| [UnitEquipPanel_Init](UnitEquipPanel_Init.md) | `0x140294824` | [UI framework](../areas/ui-framework.md) | Constructs the Equip & Abilities card's panel object: clears the cursor row, the hand-layout byte and the radio-button menu. |
+| [UnitEquipPanel_PlayRowHighlight](UnitEquipPanel_PlayRowHighlight.md) | `0x140296158` | [UI framework](../areas/ui-framework.md) | Plays the highlight state of one card row and stops the others. |
 | [UnitEquipPanel_Refresh](UnitEquipPanel_Refresh.md) | `0x140295558` | [UI framework](../areas/ui-framework.md) | Refreshes a unit equipment panel from a request record: the combat set header, the job line, the five equipment rows and the equipment attribute text. |
+| [UnitEquipPanel_SetFocus](UnitEquipPanel_SetFocus.md) | `0x140296290` | [UI framework](../areas/ui-framework.md) | Plays the card's FocusOn or FocusOff state and, when turning on, starts the highlight of the cursor row. |
+| [UnitEquipPanel_StepCursor](UnitEquipPanel_StepCursor.md) | `0x140295EE0` | [UI framework](../areas/ui-framework.md) | Moves the Equip & Abilities card's cursor row one step for the pad, and to the row under the pointer; the only per-frame writer of the row. |
 | [UnitHelpMessage_Find](UnitHelpMessage_Find.md) | `0x1400F8C0C` | [Battle](../areas/battle.md) | Finds the UnitHelpMessage row a voice pattern speaks: a general row whose situation is met, or a row made for the character. |
 | [UnitHelpMessage_PickLine](UnitHelpMessage_PickLine.md) | `0x1400F8D6C` | [Battle](../areas/battle.md) | Picks, at random, one help line of the unit's voice pattern and opens it as a Panzer label. |
 | [UnitInfo_FillFromBattleUnit](UnitInfo_FillFromBattleUnit.md) | `0x1402CBCA0` | [Battle](../areas/battle.md) | Fills the unit information record a battle panel draws (the deployment carousel's unit card, an event's unit preview) from a battle unit record: its job line, face, level, HP / MP / CT, Brave and Faith. |

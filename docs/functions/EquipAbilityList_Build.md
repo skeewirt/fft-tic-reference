@@ -24,6 +24,10 @@ Builds the list a row of the Equip & Abilities panel opens (second command, reac
 
 - Calls: [sub_1400ED3E8](sub_1400ED3E8.md), [JobScreen_BuildTabList](JobScreen_BuildTabList.md), [sub_1400ED328](sub_1400ED328.md), [EquipAbilityList_FillEntry](EquipAbilityList_FillEntry.md)
 
+## Referenced by
+
+- Observed behaviours: [EquipCardRowIsTheSlotIndex](../behaviors/EquipCardRowIsTheSlotIndex.md)
+
 ## Notes
 
 Whole function read (474 bytes).

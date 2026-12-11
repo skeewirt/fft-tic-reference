@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1017, Structures: 173, Globals: 8, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 66, Tables: 233.
+Functions: 1027, Structures: 174, Globals: 8, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 67, Tables: 233.
 
-## Functions (1017)
+## Functions (1027)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -182,6 +182,8 @@ Functions: 1017, Structures: 173, Globals: 8, Registries: 35, File formats: 7, F
 | [DeepDungeonDetail_Fill](../functions/DeepDungeonDetail_Fill.md) | `0x140161C70` | Fills the deep-dungeon detail panel: name and description. |
 | [DeepDungeonList_DrawRow](../functions/DeepDungeonList_DrawRow.md) | `0x140161704` | Draws one row of the deep-dungeon list: the row's name in the 'Title' part. |
 | [Element_IconPart](../functions/Element_IconPart.md) | `0x1400FB810` | Returns the icon part number of the highest element in an element mask. |
+| [EquipAbilityList_RefreshMarks](../functions/EquipAbilityList_RefreshMarks.md) | `0x1403369F8` | After an ability is set, refills the open ability list's entries whose id is the old or the new one, so their equipped marks follow. |
+| [EquipAbilityList_ShowEntryDetail](../functions/EquipAbilityList_ShowEntryDetail.md) | `0x14033564C` | Shows the ability card of the ability list's entry under the list cursor. |
 | [EquipDetail_Refresh](../functions/EquipDetail_Refresh.md) | `0x14029F950` | Refreshes the item detail panel for one selected item: it builds the item's large picture path, then binds the picture and the item name to the panel's parts. |
 | [EquipDetail_SetHelpText](../functions/EquipDetail_SetHelpText.md) | `0x1402A0A08` | Writes one help line of the equipment detail panel: line 0 = the item's description from Item-en, line 1 = three lines built by ItemHelp_BuildPageText, line 2 = weapon notes. |
 | [EquipDetailParam_SetNode](../functions/EquipDetailParam_SetNode.md) | `0x1401261F0` | Sets one parameter line of the status screen: the UIUnitStatusNumParam text formatted with the value. |
@@ -648,7 +650,10 @@ Functions: 1017, Structures: 173, Globals: 8, Registries: 35, File formats: 7, F
 | [StatusGlossary_Input](../functions/StatusGlossary_Input.md) | `0x14036E360` | Input step of a page of rows linked by direction (table index 56): moves between rows by a link table and shows each row's help text. |
 | [StatusGlossary_Open](../functions/StatusGlossary_Open.md) | `0x14036E1D8` | Opens the help page of a list of cursor rows and pushes kind 56. |
 | [StatusScreen_BuildSkinList](../functions/StatusScreen_BuildSkinList.md) | `0x140125F38` | Builds the list of palette skins the status screen offers for the shown unit and sends the footer event for the screen mode. |
+| [StatusScreen_EquipGuideKind](../functions/StatusScreen_EquipGuideKind.md) | `0x140125C04` | Tells the footer guide whether the card's cursor is on the job command or second command row holding a command. |
+| [StatusScreen_EquipInput](../functions/StatusScreen_EquipInput.md) | `0x14012579C` | The Status screen's per-frame input on the Equip & Abilities card (state 1200): confirm opens the slot's list, back leaves, the other keys open their pages, else the cursor step. |
 | [StatusScreen_HandleInput](../functions/StatusScreen_HandleInput.md) | `0x140124DEC` | Reads the status screen's input; the part read here is the skin cycle. |
+| [StatusScreen_RefocusEquipRow](../functions/StatusScreen_RefocusEquipRow.md) | `0x14012574C` | Focuses the card row the cursor is on again (after a list closes or a state changes). |
 | [StatusScreen_SetSummary](../functions/StatusScreen_SetSummary.md) | `0x140124224` | Copies the 100-byte unit summary into the status screen and refreshes the tabs. |
 | [StatusScreen_ShowButtonHelp](../functions/StatusScreen_ShowButtonHelp.md) | `0x140126514` | Shows the help text of the status screen's left menu button under the cursor and posts the matching screen event. |
 | [StatusScreen_ShowStatDeltas](../functions/StatusScreen_ShowStatDeltas.md) | `0x140124A8C` | Shows, for the 15 stats, how much a previewed change moves them. |
@@ -976,7 +981,12 @@ Functions: 1017, Structures: 173, Globals: 8, Registries: 35, File formats: 7, F
 | [UITitle_StartNewGamePlus](../functions/UITitle_StartNewGamePlus.md) | `0x1401C3A28` | Kind 1 (text 2226, New Game +): fades out and sets agent state 0x201, only when no save request is pending. |
 | [UITitleMenu_BindNodes](../functions/UITitleMenu_BindNodes.md) | `0x1401C3EB0` | The title menu add-on's node binding (vtable slot 4): finds the TitleEnhanced and Menu nodes and the six MenuButton nodes, and tags them for the event handler. |
 | [UnitCard_ShowChangedParams](../functions/UnitCard_ShowChangedParams.md) | `0x14011C940` | Fills the unit card of the equipment preview with the parameters that change. |
+| [UnitEquipPanel_BindRows](../functions/UnitEquipPanel_BindRows.md) | `0x140294A44` | Finds the card's 12 row nodes by name and records each row's parts; registers every row with the panel's radio-button menu (UIGadgetFFTORadioButtonMenu_Event reports a pointer on it). |
+| [UnitEquipPanel_Init](../functions/UnitEquipPanel_Init.md) | `0x140294824` | Constructs the Equip & Abilities card's panel object: clears the cursor row, the hand-layout byte and the radio-button menu. |
+| [UnitEquipPanel_PlayRowHighlight](../functions/UnitEquipPanel_PlayRowHighlight.md) | `0x140296158` | Plays the highlight state of one card row and stops the others. |
 | [UnitEquipPanel_Refresh](../functions/UnitEquipPanel_Refresh.md) | `0x140295558` | Refreshes a unit equipment panel from a request record: the combat set header, the job line, the five equipment rows and the equipment attribute text. |
+| [UnitEquipPanel_SetFocus](../functions/UnitEquipPanel_SetFocus.md) | `0x140296290` | Plays the card's FocusOn or FocusOff state and, when turning on, starts the highlight of the cursor row. |
+| [UnitEquipPanel_StepCursor](../functions/UnitEquipPanel_StepCursor.md) | `0x140295EE0` | Moves the Equip & Abilities card's cursor row one step for the pad, and to the row under the pointer; the only per-frame writer of the row. |
 | [WindowPattern_Build](../functions/WindowPattern_Build.md) | `0x140332330` | Builds the pixel pattern of a legacy window frame row by row and, in mode 2, uploads it to VRAM. |
 | [WindowPattern_FillRow](../functions/WindowPattern_FillRow.md) | `0x1403324F8` | Fills one row of a window frame pattern from a six-word template. |
 | [WindowRect_AnimateCurve](../functions/WindowRect_AnimateCurve.md) | `0x1402DDFE8` | Opens or closes a window by moving two rectangles along one of the five animation step lists. |
@@ -1026,7 +1036,7 @@ Functions: 1017, Structures: 173, Globals: 8, Registries: 35, File formats: 7, F
 | [ZodiacStone_FillTip](../functions/ZodiacStone_FillTip.md) | `0x14016D72C` | Fills the stone's tip (icon, name, summary). |
 | [ZodiacStoneBoard_Setup](../functions/ZodiacStoneBoard_Setup.md) | `0x14016C414` | Sets up the Zodiac Stone board: for each of the 13 stones picks the row to show, plays the stone's state and sets its name. |
 
-## Structures (173)
+## Structures (174)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
@@ -1192,6 +1202,7 @@ Functions: 1017, Structures: 173, Globals: 8, Registries: 35, File formats: 7, F
 | [UiSpriteCell](../structs/UiSpriteCell.md) | 12 | One row of the MessageWindowTagCellsLanguage2 table and the tables that share its shape. |
 | [UnitEditorRange](../structs/UnitEditorRange.md) | 8 | One row of the UnitEditorRanges tables. |
 | [UnitEditorWidget](../structs/UnitEditorWidget.md) | 24 | One row of the UnitEditorWidgets tables. |
+| [UnitEquipPanel](../structs/UnitEquipPanel.md) | 2904 | The Equip & Abilities card of the Status screen (at the Status addon +968): 12 row records, the radio-button menu that reports the pointer, the copy of the request it shows, and the cursor row. |
 | [UnitSummaryRecord](../structs/UnitSummaryRecord.md) | 100 | The 100-byte unit summary built by sub_1402C1628 and kept by the status screen at +7264 (copied by StatusScreen_SetSummary). |
 | [WidgetFrameCell](../structs/WidgetFrameCell.md) | 8 | One 8-byte cell of a widget frame set. |
 | [WidgetFrameSet](../structs/WidgetFrameSet.md) |  | A widget animation frame set: a header and cell_count 8-byte cells (drawn last first). |
@@ -1283,7 +1294,7 @@ Functions: 1017, Structures: 173, Globals: 8, Registries: 35, File formats: 7, F
 | [TitleMenuAction](../flows/TitleMenuAction.md) | From a press on a title menu row to the action: the button event reaches the agent, which dispatches on the row's kind. |
 | [UIAgentLifecycle](../flows/UIAgentLifecycle.md) | From the manager's construction to its teardown: the 184-byte manager is built once, fills a 54-slot agent vector, attaches addons to agents, ticks them each frame, changes their states, and finally deletes every... |
 
-## Observed behaviours (66)
+## Observed behaviours (67)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1301,6 +1312,7 @@ Functions: 1017, Structures: 173, Globals: 8, Registries: 35, File formats: 7, F
 | [ConfirmWindowRowColumns](../behaviors/ConfirmWindowRowColumns.md) | engine (UIDialog table 34) | What the columns of a UIDialog row do in the confirm window: message and option texts, sounds, the default option, and the guide bar and input flags. |
 | [CursorGloveBob](../behaviors/CursorGloveBob.md) | finger cursor (the glove on the Job Tree) | The glove's idle bob: a 40-frame, looping, position track on the IconHand node of the Hand component, played on the UI frame time, sampled as an integer, and added to the glove's glide only in the node matrices. |
 | [EnhancedScreensSkipOldWindowTables](../behaviors/EnhancedScreensSkipOldWindowTables.md) | engine | The executable still holds the cell lists, number field records and menu nodes of the old window code (equipment, stats and battle unit panels, unit status numbers, the old menu tree). |
+| [EquipCardRowIsTheSlotIndex](../behaviors/EquipCardRowIsTheSlotIndex.md) | engine (Status screen, Equip & Abilities) | On the Equip & Abilities card the cursor row is used directly as the slot: rows 0..4 are the item words +84 + 2 * row of the selected party unit's menu record, rows 5..9 its ability words (the same word array: +84 +... |
 | [EquipDetailCategoryFilter](../behaviors/EquipDetailCategoryFilter.md) | engine (UIStatusEffectCategory, UIElementAttribute) | How the help page builders filter the status and element lines by category group. |
 | [EquipDetailParameterLists](../behaviors/EquipDetailParameterLists.md) | engine (UIUnitStatusNumParam, UIEquipDetailNumParam) | How the equipment detail parameter rows (table 198) reach the two status parameter tables (197) and the screen. |
 | [EventAndTextTagStringsAreShared](../behaviors/EventAndTextTagStringsAreShared.md) | engine (event window words and text tags) | The event window command words and the text manager's tag names point at the same merged string literals, so a word and a tag with one spelling are one string in the executable. |

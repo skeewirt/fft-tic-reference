@@ -2,7 +2,7 @@
 
 Runtime records: objects and blocks the game keeps in memory, field by field, with who writes and who reads each field.
 
-611 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
+612 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
 
 | Name | Size (bytes) | Area | Summary |
 |---|---|---|---|
@@ -596,6 +596,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [UiSpriteCell](UiSpriteCell.md) | 12 | [UI framework](../areas/ui-framework.md) | One row of the MessageWindowTagCellsLanguage2 table and the tables that share its shape. |
 | [UnitEditorRange](UnitEditorRange.md) | 8 | [UI framework](../areas/ui-framework.md) | One row of the UnitEditorRanges tables. |
 | [UnitEditorWidget](UnitEditorWidget.md) | 24 | [UI framework](../areas/ui-framework.md) | One row of the UnitEditorWidgets tables. |
+| [UnitEquipPanel](UnitEquipPanel.md) | 2904 | [UI framework](../areas/ui-framework.md) | The Equip & Abilities card of the Status screen (at the Status addon +968): 12 row records, the radio-button menu that reports the pointer, the copy of the request it shows, and the cursor row. |
 | [UnitJobFlagsBlock](UnitJobFlagsBlock.md) | 146 | [Job data](../areas/job-data.md) | The job flag block (g_UnitJobFlags). |
 | [UnitMarkerPersonVariable](UnitMarkerPersonVariable.md) | 4 | [Job data](../areas/job-data.md) | One row of the UnitMarkerPersonVariables table. |
 | [UnitPanelLayoutTable](UnitPanelLayoutTable.md) | 64 | [Battle](../areas/battle.md) | The eight slots of a language's unit status panel layout (exe.ui.status_panel_layouts and exe.ui.panel_cell_group_pointers, 8 pointers per language): rect lists of panel kinds 0..3 and the frame piece lists. |

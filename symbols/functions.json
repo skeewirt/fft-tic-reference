@@ -11696,6 +11696,40 @@
       },
       "doc": "docs/functions/EquipAbilityList_FillEntry.md"
     },
+    "EquipAbilityList_RefreshMarks": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:2b312d2e4c44274670e6cc387fc10adbb2d8d2c31b6f56e911414053e26e1d6f",
+            "insn_count": 48,
+            "mnemonics": "sha256:0d974306da746b5a39f24f4afd08fe33382312bbf80b75c44b12700c32a3670c",
+            "size": 400
+          },
+          "rva": "0x3369f8",
+          "size": 400
+        }
+      },
+      "doc": "docs/functions/EquipAbilityList_RefreshMarks.md"
+    },
+    "EquipAbilityList_ShowEntryDetail": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 14,
+            "calls": "sha256:bbe595539880257073f1bc00f1d11e5965634c2fe4982f35582e55a4f43f993b",
+            "insn_count": 48,
+            "mnemonics": "sha256:4ce3de3c9d3caa68009c6d4d4f59c26dc14eb55ba916dd8e50f8995a45597a4e",
+            "size": 687
+          },
+          "rva": "0x33564c",
+          "size": 687
+        }
+      },
+      "doc": "docs/functions/EquipAbilityList_ShowEntryDetail.md"
+    },
     "EquipDetailParam_SetNode": {
       "area": "ui-framework",
       "builds": {
@@ -37706,6 +37740,40 @@
       },
       "doc": "docs/functions/StatusScreen_DrawLists.md"
     },
+    "StatusScreen_EquipGuideKind": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:c3c2c4a9bea2d4d092ccc5628e6ec2aa85987559c875b8c2750551e4a50a16ef",
+            "insn_count": 40,
+            "mnemonics": "sha256:dfce0a4492e0375536fcf783ee221923c3864ee6c6dedef3219cb7599aee320b",
+            "size": 130
+          },
+          "rva": "0x125c04",
+          "size": 130
+        }
+      },
+      "doc": "docs/functions/StatusScreen_EquipGuideKind.md"
+    },
+    "StatusScreen_EquipInput": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 11,
+            "calls": "sha256:3825bb7aa6b09f3a17426dac1b0b4d0c96e6e2a032ccce4a6b049a540c136edd",
+            "insn_count": 48,
+            "mnemonics": "sha256:aca55e09252de985b967ce642bc9a1fabbc43a95b1ce1e10aa0b16a1d65b5e53",
+            "size": 920
+          },
+          "rva": "0x12579c",
+          "size": 920
+        }
+      },
+      "doc": "docs/functions/StatusScreen_EquipInput.md"
+    },
     "StatusScreen_HandleInput": {
       "area": "ui-framework",
       "builds": {
@@ -37722,6 +37790,23 @@
         }
       },
       "doc": "docs/functions/StatusScreen_HandleInput.md"
+    },
+    "StatusScreen_RefocusEquipRow": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:548051d20f467e24f70de89fb583b5ee2a071d80d9b830aaf2524edafcb9e8ff",
+            "insn_count": 21,
+            "mnemonics": "sha256:2997f5ec637ed6b4e3ed8c65dc0636d502f674704851a7d6443ddf5fd4f2c5fc",
+            "size": 80
+          },
+          "rva": "0x12574c",
+          "size": 80
+        }
+      },
+      "doc": "docs/functions/StatusScreen_RefocusEquipRow.md"
     },
     "StatusScreen_SetCaption": {
       "area": "battle",
@@ -43435,6 +43520,23 @@
       },
       "doc": "docs/functions/UnitCommunMessage_Find.md"
     },
+    "UnitEquipPanel_BindRows": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 11,
+            "calls": "sha256:8b9c1e4c10776ca84ecf5a9a0a9ab4d96d740ee51f4133b8f2ce027d54589082",
+            "insn_count": 48,
+            "mnemonics": "sha256:0ce965e5aabbab60711c80f0d4fb39174b43142fafa0596b8fbf1ddc7f869ed4",
+            "size": 2625
+          },
+          "rva": "0x294a44",
+          "size": 2625
+        }
+      },
+      "doc": "docs/functions/UnitEquipPanel_BindRows.md"
+    },
     "UnitEquipPanel_FillSlot": {
       "area": "unit-data",
       "builds": {
@@ -43452,6 +43554,40 @@
       },
       "doc": "docs/functions/UnitEquipPanel_FillSlot.md"
     },
+    "UnitEquipPanel_Init": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 7,
+            "calls": "sha256:87ad4f0524c931a505c68d61a206f8910a8238d19cca3af6ea92a4d0442cea83",
+            "insn_count": 48,
+            "mnemonics": "sha256:ba621f457feb4648566adaf0a37fa3f2f1da6d8b2e16e28d6070f0b053a62f6b",
+            "size": 342
+          },
+          "rva": "0x294824",
+          "size": 342
+        }
+      },
+      "doc": "docs/functions/UnitEquipPanel_Init.md"
+    },
+    "UnitEquipPanel_PlayRowHighlight": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:a8c05878204cdf9a46827ec69ac55e5bb4059b7f484b876b42f9bc70303bc4d1",
+            "insn_count": 48,
+            "mnemonics": "sha256:f5e780c2ea8aa961cae1d319e8ccf9f82dd252c25dd6d1522bf2dc6f3a01e60f",
+            "size": 309
+          },
+          "rva": "0x296158",
+          "size": 309
+        }
+      },
+      "doc": "docs/functions/UnitEquipPanel_PlayRowHighlight.md"
+    },
     "UnitEquipPanel_Refresh": {
       "area": "ui-framework",
       "builds": {
@@ -43468,6 +43604,40 @@
         }
       },
       "doc": "docs/functions/UnitEquipPanel_Refresh.md"
+    },
+    "UnitEquipPanel_SetFocus": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:47668366adf5a656a4fed622e876d5918df41d11dcb271f19bdb8e47bff46776",
+            "insn_count": 48,
+            "mnemonics": "sha256:f508294853bf3f2f6639c8a2d864fe13419a8feb3d7fd1f66817adb4e775b29f",
+            "size": 223
+          },
+          "rva": "0x296290",
+          "size": 223
+        }
+      },
+      "doc": "docs/functions/UnitEquipPanel_SetFocus.md"
+    },
+    "UnitEquipPanel_StepCursor": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:4abfe24ff5feb03026ae5480224d2a058a4fef78c72b0701c8f347d769522e7e",
+            "insn_count": 48,
+            "mnemonics": "sha256:06caced46bf1c477406c9e187a1db5b265cfe2a04283f454efbe2fbf052f5892",
+            "size": 630
+          },
+          "rva": "0x295ee0",
+          "size": 630
+        }
+      },
+      "doc": "docs/functions/UnitEquipPanel_StepCursor.md"
     },
     "UnitHelpMessage_Find": {
       "area": "battle",
