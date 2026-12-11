@@ -14,7 +14,7 @@ The MP cost of the action being started or previewed: the action row's cost byte
 ## Behavior
 
 - V: BattleAct_CheckUseAndPayMp clears it and writes it (0x140282918, 0x1402829BC) and sub_14030B1A0 clears it and writes it (0x14030B1C9, 0x14030B265).
-- V: sub_14030B4F0 (0x14030B8C2, 0x14030B8D8, 0x14030B945) and Reaction_RollOnMpCost (0x14030BEB8, 0x14030BEF3) read it.
+- V: Reaction_PreviewOnHit (0x14030B8C2, 0x14030B8D8, 0x14030B945) and Reaction_RollOnMpCost (0x14030BEB8, 0x14030BEF3) read it.
 - V: an ability above 0x16F never reaches the write, so the byte stays zero for it; see AbilityAboveStockBoundaryHasNoMpCheckOrCost.
 
 ## Referenced by
@@ -24,4 +24,4 @@ The MP cost of the action being started or previewed: the action row's cost byte
 
 ## Open questions
 
-? what sub_14030B4F0 and Reaction_RollOnMpCost show or do with the cost.
+? what Reaction_PreviewOnHit and Reaction_RollOnMpCost show or do with the cost.

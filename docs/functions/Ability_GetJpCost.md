@@ -3,7 +3,7 @@
 - **Address:** `0x1402CC0AC`
 - **Area:** [Ability data](../areas/ability-data.md)
 - **Prototype:** `unsigned __int16 Ability_GetJpCost(unsigned int abilityId)`
-- **Callers:** sub_1402780B0, sub_1402867BC, sub_14028A474, sub_1402B94E4, sub_1402B9AD0, sub_140367AA0, sub_140392D14
+- **Callers:** sub_1402780B0, sub_1402867BC, sub_14028A474, sub_1402B94E4, sub_1402B9AD0, EquipAbilityList_FillEntry, sub_140392D14
 - **Callees:** sub_1403D325C, sub_1403D3AE8, sub_1403D2FD8
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -20,7 +20,7 @@ Returns the ability's JP cost: the u16 at Ability row +64 (jp_cost_low | jp_cost
 ## Referenced by
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md)
-- Called by: [JobAbilityList_Build](JobAbilityList_Build.md), [Unit_SpendJp](Unit_SpendJp.md), [Unit_TryLearnAbility](Unit_TryLearnAbility.md), [sub_14028A474](sub_14028A474.md), [sub_140367AA0](sub_140367AA0.md)
+- Called by: [EquipAbilityList_FillEntry](EquipAbilityList_FillEntry.md), [JobAbilityList_Build](JobAbilityList_Build.md), [Unit_SpendJp](Unit_SpendJp.md), [Unit_TryLearnAbility](Unit_TryLearnAbility.md), [sub_14028A474](sub_14028A474.md)
 
 ## Notes
 

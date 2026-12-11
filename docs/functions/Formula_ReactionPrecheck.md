@@ -3,7 +3,7 @@
 - **Address:** `0x14030AF88`
 - **Area:** [Battle formulas](../areas/formulas.md)
 - **Prototype:** `int Formula_ReactionPrecheck(void)`
-- **Callers:** Battle_ApplyActionResult, Formula_42_Speechcraft, sub_140309380, sub_14030B4F0, Reaction_PickOnHit, Reaction_RollResultReactions
+- **Callers:** Battle_ApplyActionResult, Formula_42_Speechcraft, sub_140309380, Reaction_PreviewOnHit, Reaction_PickOnHit, Reaction_RollResultReactions
 - **Callees:** Unit_HasStatusGroup, Unit_GetActionGateState
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -24,7 +24,7 @@ Gate of the reaction-style handlers (Speechcraft, Throw): decides whether the re
 
 ## Referenced by
 
-- Called by: [Formula_99_SpeedTimesWeaponPower](Formula_99_SpeedTimesWeaponPower.md), [Reaction_PickOnHit](Reaction_PickOnHit.md), [Reaction_RollResultReactions](Reaction_RollResultReactions.md)
+- Called by: [Formula_99_SpeedTimesWeaponPower](Formula_99_SpeedTimesWeaponPower.md), [Reaction_PickOnHit](Reaction_PickOnHit.md), [Reaction_PreviewOnHit](Reaction_PreviewOnHit.md), [Reaction_RollResultReactions](Reaction_RollResultReactions.md)
 - Observed behaviours: [OneOnHitReactionIsPickedByBitOrder](../behaviors/OneOnHitReactionIsPickedByBitOrder.md)
 
 ## Notes

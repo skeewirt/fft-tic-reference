@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-406 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+409 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -17,9 +17,11 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [AFaultInAGameTaskFreezesTheGame](AFaultInAGameTaskFreezesTheGame.md) | engine | Game logic runs in task threads that the main thread hands control to each frame (GameTasks_RunFrameSteps waits on them). |
 | [AFrameAngleTurnsTheWholeBody](AFrameAngleTurnsTheWholeBody.md) | engine (battle unit sprites) | The angle index in byte 0 of a body frame record turns the whole body about its ground point in the HD drawing too. |
 | [AfterDamageReactionChain](AfterDamageReactionChain.md) | engine (battle action result) | At the end of Battle_ApplyActionResult the unit held in g_BattleActingUnit is tested for passive reactions in a fixed order; the first one present goes to a Brave-roll helper, and the reaction executor then handles... |
+| [AfterMoveBonusGivesOneOfFour](AfterMoveBonusGivesOneOfFour.md) | engine (battle, after a move) | After a move, a unit gets at most one of the four after-move bonuses (Lifefont, Manafont, Accrue EXP, Accrue JP), the first in that order whose movement bit is set; the amounts are a tenth of max HP or MP, or a roll... |
 | [AiActionHintBitsAreAiOnly](AiActionHintBitsAreAiOnly.md) | engine (ability aux flags4) | Bytes 0..2 of an ability's flags4 are hints for the enemy AI: they change what the AI tries and how it scores it, not what the action does. |
 | [AiCommandTableHolds34EntriesAUnit](AiCommandTableHolds34EntriesAUnit.md) | engine (enemy AI) | The AI keeps one command table row of 34 four-byte entries per AI unit number: the unit's Attack, the usable actions of its primary and then its secondary command, and a closing entry; sub_140316B04 builds the row... |
 | [AiDefensiveBuffNeed](AiDefensiveBuffNeed.md) | engine (enemy AI, one acting unit's turn) | The AI drops its pure Protect, Shell, Reflect and Float actions for the turn when the other side has few actions those statuses would stop. |
+| [AiEvasiveStanceReadsTheSupportWord](AiEvasiveStanceReadsTheSupportWord.md) | engine (battle AI) | The AI planner decides whether a unit may end its turn in Evasive Stance from the unit's equipped support word (+0x16 equal to 479), not from the passive bit the battle menu uses. |
 | [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md) | engine | An AI-controlled unit weighs statuses in two places, both limited to the 40 statuses of the five status bytes: the test of whether an action is worth trying on a unit compares the action's status bytes (from its... |
 | [AiStaleFaithGate](AiStaleFaithGate.md) | engine (enemy AI, command list build) | When the AI lists a unit's usable abilities, its Atheist test reads the faith-based bit of whatever action was built last, not of the ability being listed. |
 | [AJobTypeAbove124HasCardsButNoPartyFlag](AJobTypeAbove124HasCardsButNoPartyFlag.md) | engine (job types, job cards) | A Job row's job type is a 32-bit key of the JobType table, whose row names the Icon rows of the male and female job card. |
@@ -257,6 +259,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [OutfitterPreviewReadsRecordPastItemBlockWithSessionFlag](OutfitterPreviewReadsRecordPastItemBlockWithSessionFlag.md) | engine (Outfitter preview) | The Outfitter preview builder, the equip-clear price step and the equip commit each reduce a party hand word to an item id with an AND that must strip the session flag (bit 15); an AND whose mask keeps bit 15 turns... |
 | [PartyGilIsCappedAtEveryWrite](PartyGilIsCappedAtEveryWrite.md) | engine (party gil, event variable 44) | The party's gil is held at most at 99,999,999. |
 | [PartyJobWordIsSixteenBits](PartyJobWordIsSixteenBits.md) | engine (party and save records, Jobs screen) | The party record's 16-bit job word (+0x24) carries a job id above 255 through the Jobs screen, the status header and the skillset lookup; only the save record's byte (+2) cannot. |
+| [PartyRecordEquipMask](PartyRecordEquipMask.md) | engine (party menus, equipment) | The equipment mask the party menus test an item against is a copy in the party record (+115..+119, 5 bytes, categories 0..39), filled from the unit work record whenever the party record is rebuilt; it already holds... |
 | [PartyResultsAreFoundBySaveIndexInAllRecords](PartyResultsAreFoundBySaveIndexInAllRecords.md) | engine (after a battle) | After a battle the game finds each roster unit's battle record by its save index (+2) among all 21 records, not only in the placed range 16..20. |
 | [PartyWriteBackCopiesSecondarySetAndReactionLowByteInOneLoop](PartyWriteBackCopiesSecondarySetAndReactionLowByteInOneLoop.md) | engine (party record to save record) | PartyUnit_WriteBackToSave copies two bytes in one two-pass loop: the low byte of the party record's secondary command word into save +7, then the low byte of the equipped reaction word into save +8; the reaction's... |
 | [PassiveAbilitiesAreAPerUnitBitMap](PassiveAbilitiesAreAPerUnitBitMap.md) | engine (battle unit record) | A battle unit's reactions, supports and movement abilities are kept as an 88-bit map (ids 422..509) in bytes +0x94..+0x9E of its record, rebuilt from the innate ability words and the three equipped words; the game's... |

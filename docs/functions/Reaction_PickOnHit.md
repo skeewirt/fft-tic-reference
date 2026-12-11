@@ -24,7 +24,7 @@ Picks the one reaction the target (g_BattleActingUnit) rolls for when a result i
 
 ## Referenced by
 
-- Observed behaviours: [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md), [OneOnHitReactionIsPickedByBitOrder](../behaviors/OneOnHitReactionIsPickedByBitOrder.md), [ReactionsFireAtBravePercent](../behaviors/ReactionsFireAtBravePercent.md)
+- Observed behaviours: [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md), [OneOnHitReactionIsPickedByBitOrder](../behaviors/OneOnHitReactionIsPickedByBitOrder.md), [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md), [ReactionsFireAtBravePercent](../behaviors/ReactionsFireAtBravePercent.md)
 
 ## Notes
 

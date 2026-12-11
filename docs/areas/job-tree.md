@@ -2,9 +2,9 @@
 
 The Job Tree screen: JobTree_* and JobRecord_* pages.
 
-Functions: 44, Structures: 4, Flows: 1, Observed behaviours: 10.
+Functions: 43, Structures: 4, Flows: 1, Observed behaviours: 10.
 
-## Functions (44)
+## Functions (43)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -44,7 +44,6 @@ Functions: 44, Structures: 4, Flows: 1, Observed behaviours: 10.
 | [sub_14028A474](../functions/sub_14028A474.md) | `0x14028A474` | Builds the job screen's rows (job, ability with display bits) from the first 24 positions of a job's tab list for a party unit, in 9 modes selected by a6. |
 | [sub_1402A20A4](../functions/sub_1402A20A4.md) | `0x1402A20A4` | Sets the description text of the job command detail window: the second description once its condition holds. |
 | [sub_140366ABC](../functions/sub_140366ABC.md) | `0x140366ABC` | Job screen routine that fills the help panel and the ability list for the selected job, then handles the page input. |
-| [sub_140367AA0](../functions/sub_140367AA0.md) | `0x140367AA0` | Builds the job screen's ability page from one 4-byte ability menu entry: it maps the job, prices the ability, lays out the tab rows and passes the ability id to the page builder. |
 | [sub_140392620](../functions/sub_140392620.md) | `0x140392620` | Builds the ability-token list for a job in a job-tree screen, restricted to an id window chosen by a3, tagging each id. |
 | [sub_140392800](../functions/sub_140392800.md) | `0x140392800` | Job screen reader: it returns the JP the party has in one job and copies the job id into the screen state. |
 | [sub_14039284C](../functions/sub_14039284C.md) | `0x14039284C` | Job screen reader: it stores a second value of the same job state block, next to sub_140392800. |

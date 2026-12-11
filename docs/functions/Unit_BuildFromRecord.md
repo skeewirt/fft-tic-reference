@@ -31,7 +31,7 @@ Builds a unit work record from a spawn record: applies the record, sets up job s
 
 - Appears in flows: [ScriptedBattleUnitsFromEntries](../flows/ScriptedBattleUnitsFromEntries.md)
 - Called by: [Battle_PlaceEntryUnits](Battle_PlaceEntryUnits.md), [Party_RebuildFromBattleEntry](Party_RebuildFromBattleEntry.md)
-- Observed behaviours: [EveryUnitStartsABattleAtCtZero](../behaviors/EveryUnitStartsABattleAtCtZero.md), [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md), [PreplacedUnitsStartWithOneByteItems](../behaviors/PreplacedUnitsStartWithOneByteItems.md)
+- Observed behaviours: [EveryUnitStartsABattleAtCtZero](../behaviors/EveryUnitStartsABattleAtCtZero.md), [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md), [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md), [PreplacedUnitsStartWithOneByteItems](../behaviors/PreplacedUnitsStartWithOneByteItems.md)
 
 ## Notes
 

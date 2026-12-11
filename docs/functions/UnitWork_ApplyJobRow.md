@@ -3,7 +3,7 @@
 - **Address:** `0x140276C64`
 - **Area:** [Unit data](../areas/unit-data.md)
 - **Prototype:** `uint8_t UnitWork_ApplyJobRow(uint8_t *work, void *growthTweaks)`
-- **Callers:** UnitWork_BuildFromSave, sub_140275EF4, UnitWork_InitFromSpawnRecord
+- **Callers:** UnitWork_BuildFromSave, UnitWork_BuildPreview, UnitWork_InitFromSpawnRecord
 - **Callees:** sub_14002630C (block copy), sub_1401EA910
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -32,7 +32,7 @@ Copies a unit's JobTable row into its work record: skillset, innate abilities, e
 
 ## Referenced by
 
-- Called by: [UnitWork_BuildFromSave](UnitWork_BuildFromSave.md), [UnitWork_InitFromSpawnRecord](UnitWork_InitFromSpawnRecord.md), [sub_140275EF4](sub_140275EF4.md)
+- Called by: [UnitWork_BuildFromSave](UnitWork_BuildFromSave.md), [UnitWork_BuildPreview](UnitWork_BuildPreview.md), [UnitWork_InitFromSpawnRecord](UnitWork_InitFromSpawnRecord.md)
 - Observed behaviours: [EntryGrowthBonusesByPlayMode](../behaviors/EntryGrowthBonusesByPlayMode.md), [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md), [SkillsetIdsPastTheByte](../behaviors/SkillsetIdsPastTheByte.md), [SpriteNumberStoreWidths](../behaviors/SpriteNumberStoreWidths.md), [UnitThatBlocksItsAlliesInMoveRanges](../behaviors/UnitThatBlocksItsAlliesInMoveRanges.md)
 
 ## Notes

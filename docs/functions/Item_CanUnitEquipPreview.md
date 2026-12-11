@@ -37,6 +37,7 @@ item.
 ## Referenced by
 
 - Called by: [sub_140396D08](sub_140396D08.md), [sub_140396FEC](sub_140396FEC.md)
+- Observed behaviours: [PartyRecordEquipMask](../behaviors/PartyRecordEquipMask.md)
 
 ## Notes
 

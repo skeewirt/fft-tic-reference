@@ -23,6 +23,7 @@ Adds the Move and Jump bonuses of the unit's movement ability bits to Move (+0x4
 ## Referenced by
 
 - Called by: [sub_1402760E8](sub_1402760E8.md)
+- Observed behaviours: [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md)
 
 ## Notes
 

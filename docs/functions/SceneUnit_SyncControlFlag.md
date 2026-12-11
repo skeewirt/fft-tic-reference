@@ -32,4 +32,4 @@ Name is ours (was sub_140202800).
 
 ## Open questions
 
-? what sets unit +0x1EC non-zero (UnitWork_BuildFromSave, Unit_BuildFromRecord and sub_140275EF4 set it to 0).
+? what sets unit +0x1EC non-zero (UnitWork_BuildFromSave, Unit_BuildFromRecord and UnitWork_BuildPreview set it to 0).

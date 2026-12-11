@@ -3,7 +3,7 @@
 - **Address:** `0x1400FB8E4`
 - **Area:** [Job data](../areas/job-data.md)
 - **Prototype:** `char *AbilityRow_FillFromKey(AbilityRow *row, const RowKey *key)`
-- **Callers:** sub_1400FBA58, JobScreen_ShowJobAbilities, sub_1402C185C, StatusPreview_Build, sub_140335140, sub_1403351FC, JobChange_FillUnitEntry, StatusPreview_FillAbilityRows, sub_140367AA0
+- **Callers:** sub_1400FBA58, JobScreen_ShowJobAbilities, sub_1402C185C, StatusPreview_Build, sub_140335140, sub_1403351FC, JobChange_FillUnitEntry, StatusPreview_FillAbilityRows, EquipAbilityList_FillEntry
 - **Callees:** JobCommandTable_GetRow, AbilityTable_GetRow, sub_14002620C
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -25,7 +25,7 @@ Fills the name part of an 88-byte display row from a key {16-bit id, kind byte}:
 
 ## Referenced by
 
-- Called by: [AbilityCard_FillRow](AbilityCard_FillRow.md), [AbilityRow_FillFixedOrTerrain](AbilityRow_FillFixedOrTerrain.md), [CommandCard_Fill](CommandCard_Fill.md), [StatusPreview_Build](StatusPreview_Build.md), [StatusPreview_FillAbilityRows](StatusPreview_FillAbilityRows.md)
+- Called by: [AbilityCard_FillRow](AbilityCard_FillRow.md), [AbilityRow_FillFixedOrTerrain](AbilityRow_FillFixedOrTerrain.md), [CommandCard_Fill](CommandCard_Fill.md), [EquipAbilityList_FillEntry](EquipAbilityList_FillEntry.md), [StatusPreview_Build](StatusPreview_Build.md), [StatusPreview_FillAbilityRows](StatusPreview_FillAbilityRows.md)
 
 ## Notes
 

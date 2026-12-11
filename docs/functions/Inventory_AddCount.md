@@ -3,7 +3,7 @@
 - **Address:** `0x1402847F8`
 - **Area:** [Items and shops](../areas/items.md)
 - **Prototype:** `int Inventory_AddCount(uint16_t id, int delta)`
-- **Callers:** 32 direct sites in 21 functions: Item_CountTotal, sub_1402875A4, sub_140288590, sub_1402888E8, Party_ReturnHandItems, Inventory_BuildEquipList, sub_14028916C, sub_1402D65D4, sub_1403331F8, sub_140333640, sub_140333884, sub_140334208, sub_140334A48, sub_1403358FC, sub_140336664, JobChange_FillUnitEntry, sub_14036B71C, sub_14036C874, sub_1403931F0, sub_1403934B0 and sub_140396D08
+- **Callers:** 32 direct sites in 21 functions: Item_CountTotal, sub_1402875A4, sub_140288590, sub_1402888E8, Party_ReturnHandItems, Inventory_BuildEquipList, PartyUnit_SetAbilityWord, sub_1402D65D4, sub_1403331F8, sub_140333640, sub_140333884, sub_140334208, sub_140334A48, sub_1403358FC, sub_140336664, JobChange_FillUnitEntry, sub_14036B71C, sub_14036C874, sub_1403931F0, sub_1403934B0 and sub_140396D08
 - **Callees:** None
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -32,7 +32,7 @@ Adds a signed delta to the owned count of one item id and returns the new count,
 
 ## Referenced by
 
-- Called by: [ClassicItemUsePage_Run](ClassicItemUsePage_Run.md), [Inventory_BuildEquipList](Inventory_BuildEquipList.md), [Item_CountTotal](Item_CountTotal.md), [JobChange_FillUnitEntry](JobChange_FillUnitEntry.md), [Party_ReturnHandItems](Party_ReturnHandItems.md), [PoachersDen_OnCommand](PoachersDen_OnCommand.md), [sub_1402875A4](sub_1402875A4.md), [sub_140288590](sub_140288590.md), [sub_1402888E8](sub_1402888E8.md), [sub_14028916C](sub_14028916C.md), [sub_1402D65D4](sub_1402D65D4.md), [sub_1403331F8](sub_1403331F8.md), [sub_140334A48](sub_140334A48.md), [sub_1403358FC](sub_1403358FC.md), [sub_140336664](sub_140336664.md), [sub_14036B71C](sub_14036B71C.md), [sub_140396D08](sub_140396D08.md)
+- Called by: [ClassicItemUsePage_Run](ClassicItemUsePage_Run.md), [Inventory_BuildEquipList](Inventory_BuildEquipList.md), [Item_CountTotal](Item_CountTotal.md), [JobChange_FillUnitEntry](JobChange_FillUnitEntry.md), [PartyUnit_SetAbilityWord](PartyUnit_SetAbilityWord.md), [Party_ReturnHandItems](Party_ReturnHandItems.md), [PoachersDen_OnCommand](PoachersDen_OnCommand.md), [sub_1402875A4](sub_1402875A4.md), [sub_140288590](sub_140288590.md), [sub_1402888E8](sub_1402888E8.md), [sub_1402D65D4](sub_1402D65D4.md), [sub_1403331F8](sub_1403331F8.md), [sub_140334A48](sub_140334A48.md), [sub_1403358FC](sub_1403358FC.md), [sub_140336664](sub_140336664.md), [sub_14036B71C](sub_14036B71C.md), [sub_140396D08](sub_140396D08.md)
 - Observed behaviours: [RetryClearsTheItemStoresThenRestoresTheBattleSnapshot](../behaviors/RetryClearsTheItemStoresThenRestoresTheBattleSnapshot.md)
 
 ## Notes

@@ -19,7 +19,7 @@ PartyUnit_WriteBackToSave copies two bytes in one two-pass loop: the low byte of
 
 ## Notes
 
-The equip path: sub_140333338 -> sub_14028916C (stores party +0x5E + 2 * slot, then rebuilds through sub_140285A6C).
+The equip path: PartyMenu_EquipAbilityWord -> PartyUnit_SetAbilityWord (stores party +0x5E + 2 * slot, then rebuilds through Party_WriteBackAll).
 
 ## Open questions
 

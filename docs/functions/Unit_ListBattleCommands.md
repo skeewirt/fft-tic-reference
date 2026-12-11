@@ -32,7 +32,7 @@ Lists the commands a battle unit has under Abilities into a byte list ended by 0
 ## Referenced by
 
 - Called by: [BattleMenu_BuildAbilityCommands](BattleMenu_BuildAbilityCommands.md)
-- Observed behaviours: [BattleCommandMenuCarriesSetsAsBytes](../behaviors/BattleCommandMenuCarriesSetsAsBytes.md)
+- Observed behaviours: [AiEvasiveStanceReadsTheSupportWord](../behaviors/AiEvasiveStanceReadsTheSupportWord.md), [BattleCommandMenuCarriesSetsAsBytes](../behaviors/BattleCommandMenuCarriesSetsAsBytes.md), [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md)
 
 ## Notes
 

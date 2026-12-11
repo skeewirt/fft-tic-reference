@@ -25,6 +25,10 @@ Tells the AI whether the acting unit has a usable action that removes `status` f
 - Calls: [Action_BuildCurrentAction](Action_BuildCurrentAction.md), [Ai_PlanActionTargets](Ai_PlanActionTargets.md)
 - Reads: [g_AiUnitProfiles](../globals/g_AiUnitProfiles.md), [g_AiHasMpRestorer](../globals/g_AiHasMpRestorer.md)
 
+## Referenced by
+
+- Called by: [sub_14038CEC4](sub_14038CEC4.md)
+
 ## Notes
 
 Name is ours.

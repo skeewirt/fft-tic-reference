@@ -3,7 +3,7 @@
 - **Address:** `0x140285744`
 - **Area:** [Unit data](../areas/unit-data.md)
 - **Prototype:** `__int64 __fastcall PartyUnit_WriteBackToSave(int party_slot)`
-- **Callers:** `sub_140285A6C`, `sub_14020806C` (save path), `sub_1402BBBCC`, `sub_14033359D`, `sub_140336095`, `sub_140337161`, `sub_1403371C2`, `sub_140338014`, `sub_140366A4C`, `sub_140368D1A`
+- **Callers:** `Party_WriteBackAll`, `sub_14020806C` (save path), `sub_1402BBBCC`, `sub_14033359D`, `sub_140336095`, `sub_140337161`, `sub_1403371C2`, `sub_140338014`, `sub_140366A4C`, `sub_140368D1A`
 - **Callees:** `Item_GetRecord`, `PartyUnit_FillFromWork`, `UnitWork_BuildFromSaveIndex`, `sub_1402BB31C`, `__security_check_cookie`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -41,8 +41,8 @@ without a mask or flag test.
 
 ## Referenced by
 
-- Called by: [JobScreen_UpdateState](JobScreen_UpdateState.md), [sub_140285A6C](sub_140285A6C.md), [sub_1402BBBCC](sub_1402BBBCC.md), [sub_1403358FC](sub_1403358FC.md)
-- Observed behaviours: [BattleLoadWritesThePartyBackToTheSaveRecords](../behaviors/BattleLoadWritesThePartyBackToTheSaveRecords.md), [CombatSetJobBytesAreOnlyCopied](../behaviors/CombatSetJobBytesAreOnlyCopied.md), [JobChangeReachesTheSaveRecordOnlyThroughWriteBack](../behaviors/JobChangeReachesTheSaveRecordOnlyThroughWriteBack.md), [PartyJobWordIsSixteenBits](../behaviors/PartyJobWordIsSixteenBits.md), [PartyWriteBackCopiesSecondarySetAndReactionLowByteInOneLoop](../behaviors/PartyWriteBackCopiesSecondarySetAndReactionLowByteInOneLoop.md)
+- Called by: [JobScreen_UpdateState](JobScreen_UpdateState.md), [Party_WriteBackAll](Party_WriteBackAll.md), [sub_1402BBBCC](sub_1402BBBCC.md), [sub_1403358FC](sub_1403358FC.md)
+- Observed behaviours: [BattleLoadWritesThePartyBackToTheSaveRecords](../behaviors/BattleLoadWritesThePartyBackToTheSaveRecords.md), [CombatSetJobBytesAreOnlyCopied](../behaviors/CombatSetJobBytesAreOnlyCopied.md), [JobChangeReachesTheSaveRecordOnlyThroughWriteBack](../behaviors/JobChangeReachesTheSaveRecordOnlyThroughWriteBack.md), [PartyJobWordIsSixteenBits](../behaviors/PartyJobWordIsSixteenBits.md), [PartyWriteBackCopiesSecondarySetAndReactionLowByteInOneLoop](../behaviors/PartyWriteBackCopiesSecondarySetAndReactionLowByteInOneLoop.md), [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md)
 - Reads tables: [UnitSaveSlots](../tables/UnitSaveSlots.md)
 
 ## Notes

@@ -3,7 +3,7 @@
 - **Address:** `0x140276E5C`
 - **Area:** [Unit data](../areas/unit-data.md)
 - **Prototype:** `int16_t Unit_SetAbilityBit(UnitWorkRecord *unit, uint16_t abilityId)`
-- **Callers:** Unit_BuildAbilityBits, sub_14030B4F0 (IDA code references)
+- **Callers:** Unit_BuildAbilityBits, Reaction_PreviewOnHit (IDA code references)
 - **Callees:** None
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -27,7 +27,7 @@ Records one passive ability (a reaction, support or movement ability) in the bat
 ## Referenced by
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md)
-- Called by: [Unit_BuildAbilityBits](Unit_BuildAbilityBits.md)
+- Called by: [Reaction_PreviewOnHit](Reaction_PreviewOnHit.md), [Unit_BuildAbilityBits](Unit_BuildAbilityBits.md)
 - Observed behaviours: [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md)
 
 ## Notes
@@ -36,4 +36,4 @@ The name is ours (IDB: sub_140276E5C, renamed 2026-11-10); read 2026-11-10. 96 b
 
 ## Open questions
 
-? what sub_14030B4F0 does with the call (its reads of the bit map were not traced).
+? what Reaction_PreviewOnHit does with the call (its reads of the bit map were not traced).

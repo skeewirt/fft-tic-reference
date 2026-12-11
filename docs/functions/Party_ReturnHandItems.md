@@ -3,8 +3,8 @@
 - **Address:** `0x140288A24`
 - **Area:** [Unit data](../areas/unit-data.md)
 - **Prototype:** `__int64 __fastcall Party_ReturnHandItems(__int16 unit)`
-- **Callers:** `sub_1402888E8`, `sub_14028916C`
-- **Callees:** `Item_IsInCategory`, `Inventory_AddCount`, `sub_140288788`, `sub_140289F4C`, `sub_140285A6C`
+- **Callers:** `sub_1402888E8`, `PartyUnit_SetAbilityWord`
+- **Callees:** `Item_IsInCategory`, `Inventory_AddCount`, `sub_140288788`, `sub_140289F4C`, `Party_WriteBackAll`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -27,12 +27,13 @@ and dual-wield cases.
 
 ## State touched
 
-- Calls: [Item_IsInCategory](Item_IsInCategory.md), [Inventory_AddCount](Inventory_AddCount.md), [sub_140288788](sub_140288788.md), [sub_140285A6C](sub_140285A6C.md)
+- Calls: [Item_IsInCategory](Item_IsInCategory.md), [Inventory_AddCount](Inventory_AddCount.md), [sub_140288788](sub_140288788.md), [Party_WriteBackAll](Party_WriteBackAll.md)
 - Reads: [g_PartyUnits](../globals/g_PartyUnits.md), [g_InventoryCounts](../globals/g_InventoryCounts.md)
 - Writes: [g_PartyUnits](../globals/g_PartyUnits.md), [g_InventoryCounts](../globals/g_InventoryCounts.md)
 
 ## Referenced by
 
+- Called by: [PartyUnit_SetAbilityWord](PartyUnit_SetAbilityWord.md)
 - Observed behaviours: [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md)
 
 ## Notes

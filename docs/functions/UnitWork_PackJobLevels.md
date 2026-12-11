@@ -3,7 +3,7 @@
 - **Address:** `0x140278DA8`
 - **Area:** [Job data](../areas/job-data.md)
 - **Prototype:** `void UnitWork_PackJobLevels(const uint16_t *total_jp, uint8_t *out)`
-- **Callers:** UnitWork_BuildFromSave, sub_140275EF4
+- **Callers:** UnitWork_BuildFromSave, UnitWork_BuildPreview
 - **Callees:** Job_LevelFromTotalJp
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -27,6 +27,10 @@ Rebuilds the packed job-level nibbles of a save record from the unit total-JP ar
 - Calls: [Job_LevelFromTotalJp](Job_LevelFromTotalJp.md)
 - Reads: [UnitSaveRecord.total_jp](../structs/UnitSaveRecord.md#total_jp)
 - Writes: [UnitSaveRecord.job_levels](../structs/UnitSaveRecord.md#job_levels)
+
+## Referenced by
+
+- Called by: [UnitWork_BuildPreview](UnitWork_BuildPreview.md)
 
 ## Notes
 

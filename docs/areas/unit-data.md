@@ -2,9 +2,9 @@
 
 Unit save, work and party records, stat and growth computation, egg hatching and scripted battle entries.
 
-Functions: 79, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9, Tables: 1.
+Functions: 82, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9, Tables: 1.
 
-## Functions (79)
+## Functions (82)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -14,6 +14,8 @@ Functions: 79, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9,
 | [CharaColorSkin_Resolve](../functions/CharaColorSkin_Resolve.md) | `0x1401E39BC` | Resolves a CharCLUT chara_color_skin value to the skin to use. |
 | [CharaName_GetDisplayName](../functions/CharaName_GetDisplayName.md) | `0x1401E8B7C` | Returns the display name of a name key: the CharaName table's name, or the unit's own stored name string when the row says so. |
 | [CharClut_GetColorSkin](../functions/CharClut_GetColorSkin.md) | `0x1401E3A10` | Reads the chara_color_skin column (+0x10) of the CharCLUT row (key, 0) and resolves it. |
+| [EquipAbilityList_Build](../functions/EquipAbilityList_Build.md) | `0x140367D24` | Builds the list a row of the Equip & Abilities panel opens (second command, reaction, support or movement abilities) for the selected party unit and hands each entry to the screen's list. |
+| [EquipAbilityList_FillEntry](../functions/EquipAbilityList_FillEntry.md) | `0x140367AA0` | Fills one 180-byte list row from a 4-word ability list entry: the ability's name and icon, its job, its JP cost, and the equipped / blocked / not-learnable marks. |
 | [GameState_ResetParty](../functions/GameState_ResetParty.md) | `0x140284500` | Resets the party-wide item state for a new game or a partial reset: the roster markers, the inventory counts, the Poachers' Den stock, the item badge block and the poach arrays, then the starting inventory and gil. |
 | [Item_CanUnitEquip](../functions/Item_CanUnitEquip.md) | `0x1402886D0` | Answers whether a unit's job may equip an item, combining the job's equip-category bits with a small set of item ids the game special-cases. |
 | [Item_CanUnitEquipPreview](../functions/Item_CanUnitEquipPreview.md) | `0x140396F1C` | The preview-record twin of the equip check: it decides whether the job shown in an equip preview could equip the candidate item. |
@@ -24,20 +26,22 @@ Functions: 79, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9,
 | [Party_GetSlotState](../functions/Party_GetSlotState.md) | `0x140289298` | Returns the availability state of one party slot: usable, absent, blocked or a special job, as a small signed code. |
 | [Party_GetSlotStateSpecial](../functions/Party_GetSlotStateSpecial.md) | `0x140289320` | Wrapper around the party slot check that replaces the usable result with the special-job code for jobs 161 and 164. |
 | [Party_ReturnHandItems](../functions/Party_ReturnHandItems.md) | `0x140288A24` | Returns a party unit's equipment to the inventory and clears its slots, with special handling for the two-handed and dual-wield cases. |
+| [Party_WriteBackAll](../functions/Party_WriteBackAll.md) | `0x140285A6C` | Writes every party unit's menu record back to its save record (PartyUnit_WriteBackToSave for each). |
+| [PartyMenu_EquipAbilityWord](../functions/PartyMenu_EquipAbilityWord.md) | `0x140333338` | Equips one ability list word into an ability slot of the selected party unit (the Equip & Abilities lists and the combat sets): it checks the word's list flags, then stores the plain id through PartyUnit_SetAbilityWord. |
+| [PartyUnit_BuildPreviewStats](../functions/PartyUnit_BuildPreviewStats.md) | `0x140286FEC` | Fills two small stat blocks with what a party unit would have after a job, equipment or ability change, through UnitWork_BuildPreview and PartyUnit_FillFromWork. |
 | [PartyUnit_FaceIndexForJob](../functions/PartyUnit_FaceIndexForJob.md) | `0x1402897B4` | Maps a job id to the face (portrait) record index of a generic unit. |
 | [PartyUnit_FillFromWork](../functions/PartyUnit_FillFromWork.md) | `0x140284A08` | Builds the 640-byte party record B from a work record C and the save record A. B is the record the status and job screens read, including the job unlock mask they test. |
 | [PartyUnit_FillFromWorkRecord](../functions/PartyUnit_FillFromWorkRecord.md) | `0x140360048` | Builds a party record B from a work record C alone (the per-job arrays come from C). |
 | [PartyUnit_GetFaceRecord](../functions/PartyUnit_GetFaceRecord.md) | `0x140289548` | Selects the face / portrait record of a party unit and writes it to the output: 12 bytes copied from `g_PartyFaceRecords` plus a rebuilt face-variant word. |
 | [PartyUnit_ReloadEquipment](../functions/PartyUnit_ReloadEquipment.md) | `0x1402BD924` | Rebuilds the selected unit's work record from its save row and refreshes the three screen records: the 0x1407B27xx party record, the 0x141876E90 panel block and the per-unit stat block. |
+| [PartyUnit_SetAbilityWord](../functions/PartyUnit_SetAbilityWord.md) | `0x14028916C` | Stores one word in a party unit's ability slots (job command, second command, reaction, support, movement), writes every party unit back to its save record and, when asked, picks the unit's gear again. |
 | [PartyUnit_WriteBackToSave](../functions/PartyUnit_WriteBackToSave.md) | `0x140285744` | Writes one party unit's record back into its 600-byte save row. |
 | [Recruit_GenerateUnit](../functions/Recruit_GenerateUnit.md) | `0x140275310` | Fills a fresh save record with a newly generated unit: identity marker, starting job, birth sign, Brave and Faith, stat accumulators, equipment and sprite palette. |
 | [sub_1400DC4C8](../functions/sub_1400DC4C8.md) | `0x1400DC4C8` | One of the battle targeting predicates: it decides whether a unit (or its target list) qualifies, and in this variant it accepts only a Mime and then walks the unit's stored target list through the caller's callback. |
 | [sub_1400DDC70](../functions/sub_1400DDC70.md) | `0x1400DDC70` | The complement of the Mime predicate: it accepts a battle unit that is not a Mime and carries a particular marker, then walks the target list looking for an entry that is flagged. |
 | [sub_1400FA7AC](../functions/sub_1400FA7AC.md) | `0x1400FA7AC` | Adds an equipped item's attribute record and added-effect statuses to a unit's status state. |
 | [sub_1401EA910](../functions/sub_1401EA910.md) | `0x1401EA910` | Adds an OverrideEntryData row's HP and Speed growth bonuses to a unit work record, by the play mode (the configuration byte +196). |
-| [sub_140275EF4](../functions/sub_140275EF4.md) | `0x140275EF4` | Builds a unit's working stats from its job row and its equipment words, one of the two paths that turn equipped items into stats. |
 | [sub_1402760E8](../functions/sub_1402760E8.md) | `0x1402760E8` | The end of a unit build: loads the unit's equipment, applies the equipment attributes and the move and jump bonuses, then sets the name key. |
-| [sub_140285A6C](../functions/sub_140285A6C.md) | `0x140285A6C` | Writes every party unit's record back to its save row. |
 | [sub_140287118](../functions/sub_140287118.md) | `0x140287118` | The stat calculator behind `sub_140287354`: it masks the five unit and candidate words and computes the attack/defence differences into the block. |
 | [sub_14028728C](../functions/sub_14028728C.md) | `0x14028728C` | Computes the equip block's stat deltas from the unit's live words and the candidate array, comparing each pair masked to ten bits. |
 | [sub_140287354](../functions/sub_140287354.md) | `0x140287354` | Clears the equip block and recomputes it from the record, the unit words and the candidate words through `sub_140287118`. |
@@ -45,7 +49,6 @@ Functions: 79, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9,
 | [sub_140288590](../functions/sub_140288590.md) | `0x140288590` | Equips one item into a party slot: it validates the id, returns the old item to the inventory and writes the masked id into the slot; for a one-handed weapon it may swap the two hand words. |
 | [sub_140288788](../functions/sub_140288788.md) | `0x140288788` | Validates whether a unit can equip an id in a slot and whether the other hand's weapon conflicts with it; returns 1 for a legal pick, 0 for a legal-but-not-needed pick, and a negative value for a refusal. |
 | [sub_1402888E8](../functions/sub_1402888E8.md) | `0x1402888E8` | Sets a party unit's job, returns the old equipment to the inventory and, when asked, equips the best available set for the new job. |
-| [sub_14028916C](../functions/sub_14028916C.md) | `0x14028916C` | Writes one word into a party unit's ability slots (primary skillset, secondary skillset, reaction, support, movement) and re-derives the unit's state, used by the Status screen's ability lists and the combat sets... |
 | [sub_1402D5B6C](../functions/sub_1402D5B6C.md) | `0x1402D5B6C` | The Outfitter cancel/restore: for every party unit and every one of its five equipment words, it puts the override word back when the live word is flagged or when an override exists, then clears the override. |
 | [sub_1402D6464](../functions/sub_1402D6464.md) | `0x1402D6464` | Clears one party equipment slot and either refunds a pending purchase or preserves the original word in the per-unit override array. |
 | [sub_1402D64CC](../functions/sub_1402D64CC.md) | `0x1402D64CC` | Puts the override word back into a cleared slot, or clears the slot's override when the slot is not restored. |
@@ -54,7 +57,6 @@ Functions: 79, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9,
 | [sub_1402D7584](../functions/sub_1402D7584.md) | `0x1402D7584` | Copies the selected unit's equipment words to a caller buffer and substitutes the override word for any word that is session-pending (or, with the third argument, empty). |
 | [sub_140316C90](../functions/sub_140316C90.md) | `0x140316C90` | A thin weapon-record lookup for a unit: it filters the empty and out-of-range ids and returns the weapon sub-record. |
 | [sub_1403331F8](../functions/sub_1403331F8.md) | `0x1403331F8` | Changes one equipment slot of the unit shown in the status panel, including the two-hand and shield-slot cases, and refreshes the panel afterwards. |
-| [sub_140333338](../functions/sub_140333338.md) | `0x140333338` | Equips one ability list word into an ability slot of the selected party unit (the Status screen's ability lists and the combat sets): it checks the word's list flags, strips them, and hands the plain id to sub_14028916C. |
 | [sub_14034DE90](../functions/sub_14034DE90.md) | `0x14034DE90` | Equipment refresh for the scene and battle unit records: it rewrites the per-slot item-id word at unit +0x1C2 from the party records. |
 | [sub_140396984](../functions/sub_140396984.md) | `0x140396984` | Fills the attribute part of an equip preview: which stats an item would add and which of them the unit already has. |
 | [sub_140396D08](../functions/sub_140396D08.md) | `0x140396D08` | Validates an equip preview against the unit's current equipment: it compares the candidate item with the item already in the slot and with the job's equip rules. |
@@ -82,6 +84,7 @@ Functions: 79, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9,
 | [UnitWork_BuildForSlot](../functions/UnitWork_BuildForSlot.md) | `0x140284F6C` | Builds a unit work record for a party slot from the save record, then applies the job row and the equipment so the caller can read derived stats without touching the live unit. |
 | [UnitWork_BuildFromGuestOrPartyRecord](../functions/UnitWork_BuildFromGuestOrPartyRecord.md) | `0x1402766C8` | Finds the save record a spawn entry names and builds the work record from it. |
 | [UnitWork_BuildFromSave](../functions/UnitWork_BuildFromSave.md) | `0x140275B84` | Builds the 512-byte unit work record C from a save unit record A. It first refreshes the unit's unlock mask inside the save record, then copies and completes the work record. |
+| [UnitWork_BuildPreview](../functions/UnitWork_BuildPreview.md) | `0x140275EF4` | Builds a 512-byte unit work record from a party save record with a different job, equipment or ability words put in first: the what-if build the menus use to preview a change. |
 | [UnitWork_CopySaveFields](../functions/UnitWork_CopySaveFields.md) | `0x140276758` | Copies the fields of a save unit record A into the work record C. It defines the A -> C offset mapping. |
 | [UnitWork_InitFromSpawnRecord](../functions/UnitWork_InitFromSpawnRecord.md) | `0x14027699C` | Builds a new unit's job state in its work record from a spawn record: job levels, unlock mask, job row and secondary skillset. |
 | [UnitWork_PickStartingItem](../functions/UnitWork_PickStartingItem.md) | `0x140277F10` | Chooses one item id for a starting-equipment slot: it scans a category of the item table, keeps the ids the unit may use at its level, and returns one of them at random, or 0xFE when the category offers nothing. |

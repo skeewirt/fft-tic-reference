@@ -2,7 +2,7 @@
 
 Item records and categories, and the shops.
 
-Functions: 114, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 19, Tables: 33.
+Functions: 114, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 20, Tables: 33.
 
 ## Functions (114)
 
@@ -204,7 +204,7 @@ Functions: 114, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [EquipSessionFlagFlow](../flows/EquipSessionFlagFlow.md) | The Outfitter/equip session: build candidates, buy or apply a slot word with bit 15, then commit (strip the bit, charge the price, save) or cancel (restore the override). |
 | [ItemMenuListLifecycle](../flows/ItemMenuListLifecycle.md) | Where a shop or equip list word is written, reordered and read: one producer fills g_MenuList for the screen, the saved-order filter rewrites it right after a mode-1 build, and seven functions read single words back... |
 
-## Observed behaviours (19)
+## Observed behaviours (20)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -221,6 +221,7 @@ Functions: 114, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [OrderInsideItemGroup](../behaviors/OrderInsideItemGroup.md) | the order of item ids inside one menu group (the item menu, the equip screen and the shop list) | Three rules decide the order, in this priority: the saved order list is the order, membership maintenance inserts a newly owned id at the front and removes a lost one, and an explicit sort replaces the order with a... |
 | [OutfitterPreviewReadsRecordPastItemBlockWithSessionFlag](../behaviors/OutfitterPreviewReadsRecordPastItemBlockWithSessionFlag.md) | engine (Outfitter preview) | The Outfitter preview builder, the equip-clear price step and the equip commit each reduce a party hand word to an item id with an AND that must strip the session flag (bit 15); an AND whose mask keeps bit 15 turns... |
 | [PartyGilIsCappedAtEveryWrite](../behaviors/PartyGilIsCappedAtEveryWrite.md) | engine (party gil, event variable 44) | The party's gil is held at most at 99,999,999. |
+| [PartyRecordEquipMask](../behaviors/PartyRecordEquipMask.md) | engine (party menus, equipment) | The equipment mask the party menus test an item against is a copy in the party record (+115..+119, 5 bytes, categories 0..39), filled from the unit work record whenever the party record is rebuilt; it already holds... |
 | [PoachersDenFirstVisit](../behaviors/PoachersDenFirstVisit.md) | engine (Poachers' Den, a settlement's town menu) | The town menu lists 'Poachers' Den' (its fourth item) in a settlement whose Town row has poachers_den set once event variable 144 is non-zero; the first visit plays a tutorial page and the tradesman's lines and gives... |
 | [PoachersDenNewFlags](../behaviors/PoachersDenNewFlags.md) | engine (Poachers' Den, the per-poach new flags) | Each poach id has a pair of flags {new, new arrival} (g_PoachNewFlags, 2 bytes per id): the first shows the blue 'new' dot on the Den's rows until the row is highlighted, the second feeds the town's 'new' notice. |
 | [PoachIdsPastNinetySixAreDropped](../behaviors/PoachIdsPastNinetySixAreDropped.md) | engine (Poachers' Den, poach ids) | The Poachers' Den keeps its stock per poach id (a PoachItem row) in fixed arrays of 97 entries (ids 1..96). |

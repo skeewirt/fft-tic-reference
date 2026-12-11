@@ -3,7 +3,7 @@
 - **Address:** `0x14027788C`
 - **Area:** [Unit data](../areas/unit-data.md)
 - **Prototype:** `uint8_t Unit_ApplyEquipAbilities(uint8_t *work)`
-- **Callers:** UnitWork_BuildFromSave, Unit_BuildFromRecord, sub_140275EF4, Unit_ReloadFromJobRow, Unit_ReloadFromJobRowEx
+- **Callers:** UnitWork_BuildFromSave, Unit_BuildFromRecord, UnitWork_BuildPreview, Unit_ReloadFromJobRow, Unit_ReloadFromJobRowEx
 - **Callees:** not recorded
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -20,6 +20,11 @@ Adds the item classes that the unit's equip support abilities allow to its equip
 - V: it only adds bits; the job's own classes are already in the mask when it runs, and it returns the byte it read.
 - V: PartyUnit_FillFromWork copies C+82..86 to the party record +115..119, the mask Item_CanUnitEquip tests for the equipment lists and the shops.
 - I: C+152 is the first byte of the unit's support ability flags (the eight bits are the eight stock equip support abilities: Equip Heavy Armor, Shields, Swords, Katana, Crossbows, Polearms, Axes, Guns); the next byte, C+153, holds JP Boost (0x40).
+
+## Referenced by
+
+- Called by: [UnitWork_BuildPreview](UnitWork_BuildPreview.md)
+- Observed behaviours: [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md)
 
 ## Notes
 

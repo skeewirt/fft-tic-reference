@@ -3,7 +3,7 @@
 - **Address:** `0x140289320`
 - **Area:** [Unit data](../areas/unit-data.md)
 - **Prototype:** `int Party_GetSlotStateSpecial(int party_slot)`
-- **Callers:** sub_14028916C, sub_1403666CC, sub_140366ABC, sub_140366FE0
+- **Callers:** PartyUnit_SetAbilityWord, sub_1403666CC, sub_140366ABC, sub_140366FE0
 - **Callees:** Party_GetSlotState
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -26,6 +26,10 @@ Wrapper around the party slot check that replaces the usable result with the spe
 
 - Calls: [Party_GetSlotState](Party_GetSlotState.md)
 - Reads: [g_PartyUnits](../globals/g_PartyUnits.md)
+
+## Referenced by
+
+- Called by: [PartyUnit_SetAbilityWord](PartyUnit_SetAbilityWord.md)
 
 ## Notes
 

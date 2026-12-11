@@ -3,7 +3,7 @@
 - **Address:** `0x14028A6E8`
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `int JobScreen_BuildJobTabRows(int16 partyIndex, int16 job, int tab, uint16 *out, int mode)`
-- **Callers:** JobScreen_OpenJobPage, JobScreen_ShowJobAbilities, sub_14028A8B0, JobScreen_FindJobOfSkillset, JobScreen_BuildTabList, sub_140367AA0
+- **Callers:** JobScreen_OpenJobPage, JobScreen_ShowJobAbilities, sub_14028A8B0, JobScreen_FindJobOfSkillset, JobScreen_BuildTabList, EquipAbilityList_FillEntry
 - **Callees:** Unit_CollectJobSkillsetPairs, Job_BuildTabAbilityList, sub_14028A474
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -23,7 +23,7 @@ The ability rows of one tab of a job on the job screen, for a party unit.
 
 ## Referenced by
 
-- Called by: [JobScreen_BuildTabList](JobScreen_BuildTabList.md), [JobScreen_FindJobOfSkillset](JobScreen_FindJobOfSkillset.md), [JobScreen_ShowJobAbilities](JobScreen_ShowJobAbilities.md), [sub_14028A8B0](sub_14028A8B0.md), [sub_140367AA0](sub_140367AA0.md)
+- Called by: [EquipAbilityList_FillEntry](EquipAbilityList_FillEntry.md), [JobScreen_BuildTabList](JobScreen_BuildTabList.md), [JobScreen_FindJobOfSkillset](JobScreen_FindJobOfSkillset.md), [JobScreen_ShowJobAbilities](JobScreen_ShowJobAbilities.md), [sub_14028A8B0](sub_14028A8B0.md)
 - Observed behaviours: [PassiveListsJoinTheCurrentAndStockJobs](../behaviors/PassiveListsJoinTheCurrentAndStockJobs.md)
 
 ## Open questions

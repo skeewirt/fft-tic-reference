@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 631, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 121, Tables: 93.
+Functions: 636, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 123, Tables: 93.
 
-## Functions (631)
+## Functions (636)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -432,6 +432,7 @@ Functions: 631, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [PlaceName_GetText](../functions/PlaceName_GetText.md) | `0x1400FB44C` | Returns the text of a PlaceName row (table 85) by its key, or the empty string. |
 | [Poach_GiveResult](../functions/Poach_GiveResult.md) | `0x14030AB70` | Gives the result of a Poach action: an item, or gil when the stock is full, and sends the poach notification. |
 | [PreviewUnit_CommandCardKind](../functions/PreviewUnit_CommandCardKind.md) | `0x1400FBB0C` | Which help card a command row of the battle menu gets: 5 when the set is the unit's job command, 6 when it is its second command, 0 otherwise (-1 for a slot past 20). |
+| [Reaction_PreviewOnHit](../functions/Reaction_PreviewOnHit.md) | `0x14030B4F0` | Works out, for the battle status panel, whether the target (g_BattleActingUnit) would react to the previewed action and with what, on copies of the two units so nothing real changes. |
 | [Reaction_RollAtCritical](../functions/Reaction_RollAtCritical.md) | `0x14030BE68` | The second reaction helper: the same Brave roll as Reaction_RollOnHpDamage, only for a unit with status bit 0x01 at +0x63, and it stores the reaction id without copying the HP result. |
 | [Reaction_RollOnHpDamage](../functions/Reaction_RollOnHpDamage.md) | `0x14030BE18` | The Brave roll that decides whether a reaction fires; on success it stores the reaction id and the amount the reaction acts on in the action block. |
 | [ResultLabel_AnimateScale](../functions/ResultLabel_AnimateScale.md) | `0x140268880` | One frame of a battle result label over a unit: grows its three sprite parts along the scale curves, places them, fades the label out at frame 50 and ends it after frame 60. |
@@ -551,7 +552,6 @@ Functions: 631, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [sub_14030AFEC](../functions/sub_14030AFEC.md) | `0x14030AFEC` | A post-resolution reaction helper: after an action resolves it can queue one of a small set of reaction abilities for the acting unit, under a set of command, unit-flag and item-category conditions. |
 | [sub_14030B1A0](../functions/sub_14030B1A0.md) | `0x14030B1A0` | The preview twin of BattleAct_CheckUseAndPayMp: works out the MP cost of the action under the cursor and the same refusal codes, without paying. |
 | [sub_14030B278](../functions/sub_14030B278.md) | `0x14030B278` | Checks whether the unit can answer with an automatic item: it picks one of the two item words the unit carries, tests that the item is a usable weapon-slot item, and queues the fixed ability `0x1BF` when the test passes. |
-| [sub_14030B4F0](../functions/sub_14030B4F0.md) | `0x14030B4F0` | Reaction and auto-item path: it picks an item or weapon reaction, builds the action for it and applies it without consuming the item. |
 | [sub_14030BF04](../functions/sub_14030BF04.md) | `0x14030BF04` | Handles a break or destroy effect on a piece of equipment: it finds the item, checks whether it can break, and removes it from the slot. |
 | [sub_14030CAA8](../functions/sub_14030CAA8.md) | `0x14030CAA8` | Applies a unit's pending status bits (bitset at unit-state +29..+33) to its status state, subject to immunity and conflict checks. |
 | [sub_14030CD08](../functions/sub_14030CD08.md) | `0x14030CD08` | Finds a unit that learns the current ability from the action, rolling the learn chance; returns the unit index or -1. |
@@ -566,6 +566,7 @@ Functions: 631, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [sub_1403166C0](../functions/sub_1403166C0.md) | `0x1403166C0` | Resets the shared text-cell buffer and rebuilds the action-name row of every unit in the preview table. |
 | [sub_140316B04](../functions/sub_140316B04.md) | `0x140316B04` | Seeds a unit's candidate action slots for its current command before the action row is written. |
 | [sub_1403170CC](../functions/sub_1403170CC.md) | `0x1403170CC` | Answers whether a battle unit has learned slot `slot` of skillset `skillset`: 1 learned (or not tested), 0 not learned. |
+| [sub_140320E18](../functions/sub_140320E18.md) | `0x140320E18` | One step of the AI planner's search for a unit's action; when a plan is kept it records the planned tile and whether the unit's equipped support is Evasive Stance. |
 | [sub_140323D1C](../functions/sub_140323D1C.md) | `0x140323D1C` | Runs the crystal / chest window: lists the abilities the roll chose, asks the player to learn them or restore HP and MP (or announces a chest item) and stores the answer in dword_140D40958. |
 | [sub_140324658](../functions/sub_140324658.md) | `0x140324658` | Opens one of three battle panels for a message-script command: mode 0 a panel through sub_140324970, mode 1 a 19-row list panel (sub_140321DB8), mode 2 the crystal / chest window. |
 | [sub_14032B1A4](../functions/sub_14032B1A4.md) | `0x14032B1A4` | A battle/result panel that copies the 0x141876E90 block into the 0x14078DDD0 render area and draws the unit's equipment summary. |
@@ -582,6 +583,8 @@ Functions: 631, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [sub_14038BF34](../functions/sub_14038BF34.md) | `0x14038BF34` | AI: picks the concrete action for the chosen candidate; for command kind 3 (Arithmeticks) it draws a random castable spell, target and trigger first, then targets as for any action. |
 | [sub_14038C47C](../functions/sub_14038C47C.md) | `0x14038C47C` | AI targeting for the Arithmeticks path: it walks the tiles around a point and returns the ones in range. |
 | [sub_14038C8F8](../functions/sub_14038C8F8.md) | `0x14038C8F8` | Small AI wrapper: it builds the current action and hands it to the shared candidate evaluator. |
+| [sub_14038CA28](../functions/sub_14038CA28.md) | `0x14038CA28` | An AI planner step that picks a target unit for the AI unit and, when a plan is kept, records the planned tile and whether the unit's equipped support is Evasive Stance. |
+| [sub_14038CEC4](../functions/sub_14038CEC4.md) | `0x14038CEC4` | An AI planner step (it calls Ai_CanRemoveStatus) that, when a plan is kept, records the planned tile and whether the unit's equipped support is Evasive Stance. |
 | [sub_14038D65C](../functions/sub_14038D65C.md) | `0x14038D65C` | AI action evaluation: it builds the action, evaluates its target set and stores the chosen target. |
 | [sub_14039651C](../functions/sub_14039651C.md) | `0x14039651C` | Copies the unit's hands into a preview record so the equip preview shows the same items the unit carries. |
 | [sub_140399A64](../functions/sub_140399A64.md) | `0x140399A64` | The battle-side flag-aware equip panel. |
@@ -599,6 +602,7 @@ Functions: 631, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [TurnPanel_HandleChangeDisplay](../functions/TurnPanel_HandleChangeDisplay.md) | `0x140210468` | Handles the 'Change Display' key: cycles the turn panel's display mode in the states whose row allows it. |
 | [TurnPanel_SetTag](../functions/TurnPanel_SetTag.md) | `0x140215540` | Fills one tag of the turn-order panel from a list entry: the unit's portrait data and, for a pending action, the ability name. |
 | [TurnPanel_SetUnitPanel](../functions/TurnPanel_SetUnitPanel.md) | `0x140214FB4` | Fills the unit panel shown for a turn-order entry, with the pending ability's name when the entry is an action. |
+| [Unit_ApplyAfterMoveBonus](../functions/Unit_ApplyAfterMoveBonus.md) | `0x14030C5A0` | Gives a unit that has just moved the one after-move bonus its movement bits ask for: an HP heal, an MP heal, an EXP roll or a JP roll, written into the unit's own result block. |
 | [Unit_BuildInnateStatuses](../functions/Unit_BuildInnateStatuses.md) | `0x140278688` | Builds the three innate status groups of a unit from its job row, its equipment attributes and its permanent extra set, restores the battle-applied set, and refreshes the status display. |
 | [Unit_ChangeBattleStat](../functions/Unit_ChangeBattleStat.md) | `0x14030C080` | Applies one stat change of an action result to a unit stat byte, clamped, and keeps the stat total in step. |
 | [Unit_CheckSpawnTile](../functions/Unit_CheckSpawnTile.md) | `0x140271178` | Answers whether battle record n may stand on its tile: 0 = yes, -1 = no. |
@@ -621,6 +625,7 @@ Functions: 631, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [Unit_MouseHitTest](../functions/Unit_MouseHitTest.md) | `0x1401F6E7C` | Tests the mouse position against the hit areas of the units on the field. |
 | [Unit_ReactionVoiceAllowed](../functions/Unit_ReactionVoiceAllowed.md) | `0x1402178C0` | Answers a yes / no question about a unit's reaction voice line by the rule row of its current ability. |
 | [Unit_ReinitStatusCountdowns](../functions/Unit_ReinitStatusCountdowns.md) | `0x140278600` | Re-initialises the countdown bytes of a unit after its innate status set has been rebuilt: it merges the saved innate status bytes into the effective set and starts a duration for every battle-applied status that has... |
+| [Unit_RollAccrueAmount](../functions/Unit_RollAccrueAmount.md) | `0x140283B78` | Rolls the EXP or JP amount of an after-move Accrue bonus for g_BattleActingUnit: 1 to its Move, at most 99. |
 | [Unit_ScreenSpan](../functions/Unit_ScreenSpan.md) | `0x1402219F0` | Returns the screen x and the y of a unit's base and of its base plus its shape height. |
 | [Unit_SetChargeStateBits](../functions/Unit_SetChargeStateBits.md) | `0x140279370` | Sets which of the four action states Readying, Jumping, Evading, Performing (statuses 4..7) a unit is in, and the charge counter that goes with it. |
 | [Unit_SetTile](../functions/Unit_SetTile.md) | `0x14027192C` | Puts a battle unit on a tile: writes its tile x, y, layer and facing and keeps a rider and its mount together. |
@@ -836,7 +841,7 @@ Functions: 631, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (121)
+## Observed behaviours (123)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -845,9 +850,11 @@ Functions: 631, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [AbilityRefusalBanners](../behaviors/AbilityRefusalBanners.md) | Battle command lists (abilities, items) | When a battle list entry may not be used now, the game names the reason with one of its message rows that carry the error_banner byte (2001..2037, 18000, 18001; 21 rows), shown as the timed red banner. |
 | [AFailedMeshLoadSkipsEveryLaterRendererStep](../behaviors/AFailedMeshLoadSkipsEveryLaterRendererStep.md) | engine (map renderer) | When MapMesh_Load returns anything but 0 (missing file, oversize, wrong header, ids 15 and 33) the texture, system-texture and anim steps are not run and the mesh set's loaded-id field stays at none; the map block's... |
 | [AfterDamageReactionChain](../behaviors/AfterDamageReactionChain.md) | engine (battle action result) | At the end of Battle_ApplyActionResult the unit held in g_BattleActingUnit is tested for passive reactions in a fixed order; the first one present goes to a Brave-roll helper, and the reaction executor then handles... |
+| [AfterMoveBonusGivesOneOfFour](../behaviors/AfterMoveBonusGivesOneOfFour.md) | engine (battle, after a move) | After a move, a unit gets at most one of the four after-move bonuses (Lifefont, Manafont, Accrue EXP, Accrue JP), the first in that order whose movement bit is set; the amounts are a tenth of max HP or MP, or a roll... |
 | [AiActionHintBitsAreAiOnly](../behaviors/AiActionHintBitsAreAiOnly.md) | engine (ability aux flags4) | Bytes 0..2 of an ability's flags4 are hints for the enemy AI: they change what the AI tries and how it scores it, not what the action does. |
 | [AiCommandTableHolds34EntriesAUnit](../behaviors/AiCommandTableHolds34EntriesAUnit.md) | engine (enemy AI) | The AI keeps one command table row of 34 four-byte entries per AI unit number: the unit's Attack, the usable actions of its primary and then its secondary command, and a closing entry; sub_140316B04 builds the row... |
 | [AiDefensiveBuffNeed](../behaviors/AiDefensiveBuffNeed.md) | engine (enemy AI, one acting unit's turn) | The AI drops its pure Protect, Shell, Reflect and Float actions for the turn when the other side has few actions those statuses would stop. |
+| [AiEvasiveStanceReadsTheSupportWord](../behaviors/AiEvasiveStanceReadsTheSupportWord.md) | engine (battle AI) | The AI planner decides whether a unit may end its turn in Evasive Stance from the unit's equipped support word (+0x16 equal to 479), not from the passive bit the battle menu uses. |
 | [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md) | engine | An AI-controlled unit weighs statuses in two places, both limited to the 40 statuses of the five status bytes: the test of whether an action is worth trying on a unit compares the action's status bytes (from its... |
 | [AiStaleFaithGate](../behaviors/AiStaleFaithGate.md) | engine (enemy AI, command list build) | When the AI lists a unit's usable abilities, its Atheist test reads the faith-based bit of whatever action was built last, not of the ability being listed. |
 | [AKnockedOutUnitBecomesACrystalAChestOrGetsUp](../behaviors/AKnockedOutUnitBecomesACrystalAChestOrGetsUp.md) | engine | A KO'd unit counts its countdown (+0x07) down at each of its turn starts; at the turn start after it reaches 0 an Undead unit gets up half of the time, and any other becomes a Crystal or a Chest: a Crystal 75 % of... |
