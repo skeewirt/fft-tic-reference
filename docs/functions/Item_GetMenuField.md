@@ -4,7 +4,7 @@
 - **Area:** [Items and shops](../areas/items.md)
 - **Prototype:** `uint8_t Item_GetMenuField(uint16_t item_id)`
 - **Callers:** sub_1402875A4, sub_14028B354
-- **Callees:** Item_MenuCategory, sub_1402B8C74, sub_1402B8CD4, sub_1402B8D3C, Item_GetRecord, Item_IsInCategory
+- **Callees:** Item_MenuCategory, Item_GetWeaponRecord, Item_GetShieldRecord, sub_1402B8D3C, Item_GetRecord, Item_IsInCategory
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -25,7 +25,7 @@ Returns the one-byte sub-record field an item list shows for an item: the weapon
 
 ## State touched
 
-- Calls: [Item_MenuCategory](Item_MenuCategory.md), [sub_1402B8C74](sub_1402B8C74.md), [sub_1402B8CD4](sub_1402B8CD4.md), [sub_1402B8D3C](sub_1402B8D3C.md), [Item_GetRecord](Item_GetRecord.md), [Item_IsInCategory](Item_IsInCategory.md)
+- Calls: [Item_MenuCategory](Item_MenuCategory.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md), [Item_GetShieldRecord](Item_GetShieldRecord.md), [sub_1402B8D3C](sub_1402B8D3C.md), [Item_GetRecord](Item_GetRecord.md), [Item_IsInCategory](Item_IsInCategory.md)
 
 ## Referenced by
 

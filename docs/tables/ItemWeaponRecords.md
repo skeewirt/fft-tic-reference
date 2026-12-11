@@ -6,7 +6,7 @@
 - **Address:** `0x14080F690`
 - **Rows:** 128 records of 8 bytes (ids 0..0x7F)
 - **Keyed by:** item id (kind 0)
-- **Read by:** [sub_1402B8C74](../functions/sub_1402B8C74.md)
+- **Read by:** [Item_GetWeaponRecord](../functions/Item_GetWeaponRecord.md)
 - **Row layout:** [ItemWeaponRecord](../structs/ItemWeaponRecord.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.

@@ -22,7 +22,7 @@ Brave change with a magic roll that ignores Faith: the magic evade gate, then a 
 ## Calculation
 
 ```text
-Gate: sub_140306D70 (shield and accessory evade)
+Gate: Formula_MagicEvadeGate (shield and accessory evade)
 Hit: Formula_MagicHitNoFaith (MA + X with the magic modifiers, no Faith)
 On success: Brave change byte (R+24) = Y & 0x7F, kind bits 1
 ```

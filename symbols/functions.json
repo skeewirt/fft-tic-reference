@@ -18581,6 +18581,23 @@
       },
       "doc": "docs/functions/Formula_MagicDamageTail.md"
     },
+    "Formula_MagicEvadeGate": {
+      "area": "formulas",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 6,
+            "calls": "sha256:a8a200cb92b3ec28f78677164b78dc22c0075d3488b86ea2b4b0c75959f5154a",
+            "insn_count": 46,
+            "mnemonics": "sha256:daec7ab72fcc5f9355f2e9572bbe88d5829a59f85c6caf31a964e4e35ffae360",
+            "size": 194
+          },
+          "rva": "0x306d70",
+          "size": 194
+        }
+      },
+      "doc": "docs/functions/Formula_MagicEvadeGate.md"
+    },
     "Formula_MagicHitElem": {
       "area": "formulas",
       "builds": {
@@ -18682,6 +18699,23 @@
         }
       },
       "doc": "docs/functions/Formula_PhysStatusHit.md"
+    },
+    "Formula_PhysicalEvadeGate": {
+      "area": "formulas",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 7,
+            "calls": "sha256:5721e684ee9193a41923b5e2c95d948f26132473f969682dbfccbe3a1405975e",
+            "insn_count": 48,
+            "mnemonics": "sha256:6bebac73a5e958bb783c7497efb0da56db873a3273a69a6765e5afb569c1e702",
+            "size": 222
+          },
+          "rva": "0x306c90",
+          "size": 222
+        }
+      },
+      "doc": "docs/functions/Formula_PhysicalEvadeGate.md"
     },
     "Formula_ReactionPrecheck": {
       "area": "formulas",
@@ -25279,6 +25313,23 @@
       },
       "doc": "docs/functions/Item_FindCategoryIndex.md"
     },
+    "Item_GetAccessoryRecord": {
+      "area": "items",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:a3fb6e703d57fc1fff940e2d1138a891a5473319921c22864fcc91797732ade7",
+            "insn_count": 26,
+            "mnemonics": "sha256:d1624283b090ffb4a37acac485d7c565b44d663e71bf019f808c5c935ec0f65f",
+            "size": 99
+          },
+          "rva": "0x2b8da0",
+          "size": 99
+        }
+      },
+      "doc": "docs/functions/Item_GetAccessoryRecord.md"
+    },
     "Item_GetEquipPalette": {
       "area": "items",
       "builds": {
@@ -25329,6 +25380,40 @@
         }
       },
       "doc": "docs/functions/Item_GetRecord.md"
+    },
+    "Item_GetShieldRecord": {
+      "area": "items",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:a3fb6e703d57fc1fff940e2d1138a891a5473319921c22864fcc91797732ade7",
+            "insn_count": 26,
+            "mnemonics": "sha256:66a9056b4ff30abc9d259381c689bd63328dc659caf0c6b0c72225a62b9c1c64",
+            "size": 101
+          },
+          "rva": "0x2b8cd4",
+          "size": 101
+        }
+      },
+      "doc": "docs/functions/Item_GetShieldRecord.md"
+    },
+    "Item_GetWeaponRecord": {
+      "area": "items",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:a3fb6e703d57fc1fff940e2d1138a891a5473319921c22864fcc91797732ade7",
+            "insn_count": 25,
+            "mnemonics": "sha256:20be35febedb37742c0e1e6f6a7b03abb8686dbb7051380c625f0d373b49ed71",
+            "size": 95
+          },
+          "rva": "0x2b8c74",
+          "size": 95
+        }
+      },
+      "doc": "docs/functions/Item_GetWeaponRecord.md"
     },
     "Item_IsInCategory": {
       "area": "items",
@@ -51816,40 +51901,6 @@
       },
       "doc": "docs/functions/sub_1402B89F8.md"
     },
-    "sub_1402B8C74": {
-      "area": "items",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 2,
-            "calls": "sha256:a3fb6e703d57fc1fff940e2d1138a891a5473319921c22864fcc91797732ade7",
-            "insn_count": 25,
-            "mnemonics": "sha256:20be35febedb37742c0e1e6f6a7b03abb8686dbb7051380c625f0d373b49ed71",
-            "size": 95
-          },
-          "rva": "0x2b8c74",
-          "size": 95
-        }
-      },
-      "doc": "docs/functions/sub_1402B8C74.md"
-    },
-    "sub_1402B8CD4": {
-      "area": "items",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 2,
-            "calls": "sha256:a3fb6e703d57fc1fff940e2d1138a891a5473319921c22864fcc91797732ade7",
-            "insn_count": 26,
-            "mnemonics": "sha256:66a9056b4ff30abc9d259381c689bd63328dc659caf0c6b0c72225a62b9c1c64",
-            "size": 101
-          },
-          "rva": "0x2b8cd4",
-          "size": 101
-        }
-      },
-      "doc": "docs/functions/sub_1402B8CD4.md"
-    },
     "sub_1402B8D3C": {
       "area": "items",
       "builds": {
@@ -51866,23 +51917,6 @@
         }
       },
       "doc": "docs/functions/sub_1402B8D3C.md"
-    },
-    "sub_1402B8DA0": {
-      "area": "items",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 2,
-            "calls": "sha256:a3fb6e703d57fc1fff940e2d1138a891a5473319921c22864fcc91797732ade7",
-            "insn_count": 26,
-            "mnemonics": "sha256:d1624283b090ffb4a37acac485d7c565b44d663e71bf019f808c5c935ec0f65f",
-            "size": 99
-          },
-          "rva": "0x2b8da0",
-          "size": 99
-        }
-      },
-      "doc": "docs/functions/sub_1402B8DA0.md"
     },
     "sub_1402B8E04": {
       "area": "items",
@@ -52886,40 +52920,6 @@
         }
       },
       "doc": "docs/functions/sub_1403067D0.md"
-    },
-    "sub_140306C90": {
-      "area": "formulas",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 7,
-            "calls": "sha256:5721e684ee9193a41923b5e2c95d948f26132473f969682dbfccbe3a1405975e",
-            "insn_count": 48,
-            "mnemonics": "sha256:6bebac73a5e958bb783c7497efb0da56db873a3273a69a6765e5afb569c1e702",
-            "size": 222
-          },
-          "rva": "0x306c90",
-          "size": 222
-        }
-      },
-      "doc": "docs/functions/sub_140306C90.md"
-    },
-    "sub_140306D70": {
-      "area": "formulas",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 6,
-            "calls": "sha256:a8a200cb92b3ec28f78677164b78dc22c0075d3488b86ea2b4b0c75959f5154a",
-            "insn_count": 46,
-            "mnemonics": "sha256:daec7ab72fcc5f9355f2e9572bbe88d5829a59f85c6caf31a964e4e35ffae360",
-            "size": 194
-          },
-          "rva": "0x306d70",
-          "size": 194
-        }
-      },
-      "doc": "docs/functions/sub_140306D70.md"
     },
     "sub_1403095E4": {
       "area": "battle",

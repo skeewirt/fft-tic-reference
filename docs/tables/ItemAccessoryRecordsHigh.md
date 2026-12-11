@@ -6,7 +6,7 @@
 - **Address:** `0x140673674`
 - **Rows:** 1 record of 2 bytes (id 0x104)
 - **Keyed by:** item id - 0x104 (kind 8)
-- **Read by:** [sub_1402B8DA0](../functions/sub_1402B8DA0.md)
+- **Read by:** [Item_GetAccessoryRecord](../functions/Item_GetAccessoryRecord.md)
 - **Row layout:** [ItemAccessoryRow](../structs/ItemAccessoryRow.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.

@@ -137,10 +137,12 @@ Functions: 161, Globals: 2, Observed behaviours: 5.
 | [Formula_LoadEvadeBytes](../functions/Formula_LoadEvadeBytes.md) | `0x1403055F0` | Loads the hit baseline and the target's four evade bytes before a physical hit is rolled. |
 | [Formula_MagicAvgDamage](../functions/Formula_MagicAvgDamage.md) | `0x140306F9C` | Sets A = MA and B = (MA + Y) / 2, then jumps into the magic damage tail. |
 | [Formula_MagicDamageTail](../functions/Formula_MagicDamageTail.md) | `0x140306F4C` | The tail of every stock magic damage formula: the magic modifier chain on A, the damage, the scene and affinity steps, and the status tail. |
+| [Formula_MagicEvadeGate](../functions/Formula_MagicEvadeGate.md) | `0x140306D70` | Magic-side counterpart of the physical setup: it seeds the magic working bytes from the caster's hands and accessory. |
 | [Formula_MagicHitElem](../functions/Formula_MagicHitElem.md) | `0x140307028` | Magic hit chance with the element boost and the faith factor: sets A = MA and B = X, runs the magic modifier chain, then the chance roll. |
 | [Formula_MagicHitNoElem](../functions/Formula_MagicHitNoElem.md) | `0x140306FCC` | Magic hit chance without the element boost: A = MA, B = X, then the magic modifier chain, the faith factor and the chance roll. |
 | [Formula_MagicHitNoFaith](../functions/Formula_MagicHitNoFaith.md) | `0x140307088` | Magic hit chance without the faith factor: A = MA, B = X, then the element boost, the magic modifier chain and the chance roll. |
 | [Formula_PhysAttackFull](../functions/Formula_PhysAttackFull.md) | `0x140306EF0` | The whole stock weapon attack as one unit (formulas 1 and 2): weapon stat, bonus, modifiers, critical, damage, affinity. |
+| [Formula_PhysicalEvadeGate](../functions/Formula_PhysicalEvadeGate.md) | `0x140306C90` | Second half of the physical attack setup: it applies the attacker's state modifiers after the hands are read and returns whether the action may continue. |
 | [Formula_PhysMods](../functions/Formula_PhysMods.md) | `0x140306E34` | The full physical modifier chain on A: attacker passives, then Berserk / Toad, the target's passives and statuses, and the zodiac step. |
 | [Formula_PhysStatusHit](../functions/Formula_PhysStatusHit.md) | `0x1403070E4` | Physical status chance: runs the physical caster and target modifier chain on A, adds the zodiac step and rolls the chance. |
 | [Formula_ReactionPrecheck](../functions/Formula_ReactionPrecheck.md) | `0x14030AF88` | Gate of the reaction-style handlers (Speechcraft, Throw): decides whether the reaction roll applies. |
@@ -166,8 +168,6 @@ Functions: 161, Globals: 2, Observed behaviours: 5.
 | [sub_1400FA94C](../functions/sub_1400FA94C.md) | `0x1400FA94C` | Fills an effect description (out) from a usable item's or an action's added-effect record. |
 | [sub_140305C18](../functions/sub_140305C18.md) | `0x140305C18` | Applies the three multiplicative modifiers that follow the attack scale: a 4/3 step, a 3/2 step and a final halving. |
 | [sub_1403064D8](../functions/sub_1403064D8.md) | `0x1403064D8` | The shared stat-sap effect: picks which stat byte the formula writes by the ability being resolved. |
-| [sub_140306C90](../functions/sub_140306C90.md) | `0x140306C90` | Second half of the physical attack setup: it applies the attacker's state modifiers after the hands are read and returns whether the action may continue. |
-| [sub_140306D70](../functions/sub_140306D70.md) | `0x140306D70` | Magic-side counterpart of the physical setup: it seeds the magic working bytes from the caster's hands and accessory. |
 | [Zodiac_PairClass](../functions/Zodiac_PairClass.md) | `0x140305264` | The zodiac class of two units for the preview, stored in dword 0x14186AFFC. |
 
 ## Globals (2)

@@ -168,7 +168,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [ItemScreenPaletteRow](ItemScreenPaletteRow.md) | 2 | [Graphics](../areas/graphics.md) | One row of the ItemScreenPalette table. |
 | [ItemShieldRow](ItemShieldRow.md) | 2 | [Items and shops](../areas/items.md) | Shield sub-record. |
 | [ItemShopMaskRow](ItemShopMaskRow.md) | 2 | [Items and shops](../areas/items.md) | Shop availability of one item. |
-| [ItemWeaponRecord](ItemWeaponRecord.md) | 8 | [Items and shops](../areas/items.md) | The 8-byte weapon sub-record of an item whose category kind is 0 or 5 (sub_1402B8C74). |
+| [ItemWeaponRecord](ItemWeaponRecord.md) | 8 | [Items and shops](../areas/items.md) | The 8-byte weapon sub-record of an item whose category kind is 0 or 5 (Item_GetWeaponRecord). |
 | [JobChangeListAddon](JobChangeListAddon.md) | 19024 | [Job data](../areas/job-data.md) | The Change Job list screen object (the list addon, reached as [[[root]+0x10]+0x58]+0x78 and as field 15 of the screen object): 19 cell records of 148 bytes, 19 cell gadgets of 256 bytes, and the cursor state; every... |
 | [JobListWord](JobListWord.md) | 2 | [Job list and unlock](../areas/job-list.md) | One entry of g_RuntimeJobList: the job id in bits 0..9, bit 13 locked (not unlocked by any party member) and bit 14 current job. |
 | [JobMasteryIdRow](JobMasteryIdRow.md) | 4 | [Job data](../areas/job-data.md) | One job id. |

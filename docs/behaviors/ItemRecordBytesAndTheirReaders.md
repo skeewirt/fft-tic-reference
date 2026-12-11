@@ -3,7 +3,7 @@
 - **Kind:** observed behaviour
 - **Scope:** engine (item tables)
 - **Area:** [Items and shops](../areas/items.md)
-- **Affects:** [ItemRecords](../tables/ItemRecords.md), [ItemWeaponRecords](../tables/ItemWeaponRecords.md), [ItemChemistRecords](../tables/ItemChemistRecords.md), [Item_GetRecord](../functions/Item_GetRecord.md), [sub_1402B8C74](../functions/sub_1402B8C74.md), [sub_1402B8E04](../functions/sub_1402B8E04.md), [Unit_LoadEquipmentAndEvade](../functions/Unit_LoadEquipmentAndEvade.md), [Battle_ResolveAction](../functions/Battle_ResolveAction.md)
+- **Affects:** [ItemRecords](../tables/ItemRecords.md), [ItemWeaponRecords](../tables/ItemWeaponRecords.md), [ItemChemistRecords](../tables/ItemChemistRecords.md), [Item_GetRecord](../functions/Item_GetRecord.md), [Item_GetWeaponRecord](../functions/Item_GetWeaponRecord.md), [sub_1402B8E04](../functions/sub_1402B8E04.md), [Unit_LoadEquipmentAndEvade](../functions/Unit_LoadEquipmentAndEvade.md), [Battle_ResolveAction](../functions/Battle_ResolveAction.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -20,7 +20,7 @@ Which bytes of the 12-byte item record, the 8-byte weapon sub-record and the 3-b
 
 ## Notes
 
-Detail and evidence: the sheets Item_GetRecord, Item_GetWeaponRecord (sub_1402B8C74), Item_GetChemistRecord (sub_1402B8E04) and Unit_LoadEquipmentAndEvade.
+Detail and evidence: the sheets Item_GetRecord, Item_GetWeaponRecord (Item_GetWeaponRecord), Item_GetChemistRecord (sub_1402B8E04) and Unit_LoadEquipmentAndEvade.
 
 ## Open questions
 

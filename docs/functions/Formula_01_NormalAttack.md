@@ -23,7 +23,7 @@ Normal attack: the physical evade gate, then the whole weapon attack (weapon-typ
 ## Calculation
 
 ```text
-Gate: sub_140306C90 (physical evade)
+Gate: Formula_PhysicalEvadeGate (physical evade)
 Formula_PhysAttackFull: A, B from the weapon type (Formula_WeaponAB), A += weapon bonus,
   element boost, Formula_PhysMods, critical, Damage = A x B, element affinity, absorb
 19 % roll (Formula_StatusChance19): Formula_StatusTailKeepHit adds the weapon's status

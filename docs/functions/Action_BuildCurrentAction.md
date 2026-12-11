@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void Action_BuildCurrentAction(const void *entry)`
 - **Callers:** Ai_BuildUnitProfile, Ai_SurveyTargets (two sites), sub_14038BC00 (two sites), sub_14038C8F8, sub_14038D1EC, sub_14038D65C
-- **Callees:** Item_GetRecord, `sub_1402B8C74` (Item_GetWeaponRecord), `sub_1402B8E04` (Item_GetChemistRecord), AbilityAction_GetRecord
+- **Callees:** Item_GetRecord, `Item_GetWeaponRecord` (Item_GetWeaponRecord), `sub_1402B8E04` (Item_GetChemistRecord), AbilityAction_GetRecord
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -48,7 +48,7 @@ commands resolves the item id and the ability that represents it.
 
 ## State touched
 
-- Calls: [Item_GetRecord](Item_GetRecord.md), [sub_1402B8C74](sub_1402B8C74.md), [sub_1402B8E04](sub_1402B8E04.md), [AbilityAction_GetRecord](AbilityAction_GetRecord.md)
+- Calls: [Item_GetRecord](Item_GetRecord.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md), [sub_1402B8E04](sub_1402B8E04.md), [AbilityAction_GetRecord](AbilityAction_GetRecord.md)
 - Writes: [g_CurrentActionBlock](../globals/g_CurrentActionBlock.md)
 
 ## Referenced by

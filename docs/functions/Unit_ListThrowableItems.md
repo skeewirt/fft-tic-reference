@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Unit_ListThrowableItems(int unit_slot, uint8_t command, uint8_t *out)`
 - **Callers:** BattleMenu_BuildCommandList, BattleMenuB_BuildCommandList, Unit_CommandHasUsable
-- **Callees:** `sub_14030DB88`, `sub_14030E368`, `Item_GetRecord`, `sub_1402B8C74` (Item_GetWeaponRecord), `sub_1405DB690` (qsort), `__security_check_cookie`
+- **Callees:** `sub_14030DB88`, `sub_14030E368`, `Item_GetRecord`, `Item_GetWeaponRecord` (Item_GetWeaponRecord), `sub_1405DB690` (qsort), `__security_check_cookie`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -44,7 +44,7 @@ throwable, ordered for the menu.
 
 ## State touched
 
-- Calls: [sub_14030DB88](sub_14030DB88.md), [sub_14030E368](sub_14030E368.md), [Item_GetRecord](Item_GetRecord.md), [sub_1402B8C74](sub_1402B8C74.md)
+- Calls: [sub_14030DB88](sub_14030DB88.md), [sub_14030E368](sub_14030E368.md), [Item_GetRecord](Item_GetRecord.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md)
 - Reads: [g_InventoryCounts](../globals/g_InventoryCounts.md)
 
 ## Referenced by

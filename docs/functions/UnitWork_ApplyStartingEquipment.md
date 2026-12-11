@@ -27,7 +27,7 @@ Seeds a unit work record with its starting equipment while the unit is built fro
 
 ## State touched
 
-- Calls: [UnitWork_PickStartingItem](UnitWork_PickStartingItem.md), [Item_GetRecord](Item_GetRecord.md)
+- Calls: [UnitWork_PickStartingItem](UnitWork_PickStartingItem.md), [Item_GetRecord](Item_GetRecord.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md)
 
 ## Referenced by
 

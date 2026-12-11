@@ -26,7 +26,7 @@ Chooses one item id for a starting-equipment slot: it scans a category of the it
 
 ## State touched
 
-- Calls: [Item_GetRecord](Item_GetRecord.md)
+- Calls: [Item_GetRecord](Item_GetRecord.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md)
 
 ## Referenced by
 

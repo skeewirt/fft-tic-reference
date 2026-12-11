@@ -4,7 +4,7 @@
 - **Area:** [Unit data](../areas/unit-data.md)
 - **Prototype:** `void sub_1400FA7AC(void *state, int itemId, uint8_t slot)`
 - **Callers:** not enumerated
-- **Callees:** Item_GetRecord, sub_1402B8C74, sub_1402B8E04
+- **Callees:** Item_GetRecord, Item_GetWeaponRecord, sub_1402B8E04
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -20,7 +20,7 @@ Adds an equipped item's attribute record and added-effect statuses to a unit's s
 
 ## State touched
 
-- Calls: [Item_GetRecord](Item_GetRecord.md), [sub_1402B8C74](sub_1402B8C74.md), [sub_1402B8E04](sub_1402B8E04.md)
+- Calls: [Item_GetRecord](Item_GetRecord.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md), [sub_1402B8E04](sub_1402B8E04.md)
 
 ## Referenced by
 

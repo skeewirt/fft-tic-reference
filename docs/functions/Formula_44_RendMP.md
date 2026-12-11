@@ -24,7 +24,7 @@ MP damage by force: the physical evade gate, a chance of PA + Y with the physica
 ## Calculation
 
 ```text
-Gate: sub_140306C90 (physical evade)
+Gate: Formula_PhysicalEvadeGate (physical evade)
 Chance: A = PA, B = Y; Formula_PhysMods, Formula_ChanceSum, Formula_ChanceRoll
 Success: MP damage (R+10) = (Y x target max MP (+0x36) + 99) / 100, kind bits 0x20
 ```

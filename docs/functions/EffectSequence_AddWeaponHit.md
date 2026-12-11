@@ -21,7 +21,7 @@ Queues the hit effect of a weapon strike on its target: effect kind 7, 18 or 20 
 
 ## State touched
 
-- Calls: [EffectSequence_AllocEntry](EffectSequence_AllocEntry.md)
+- Calls: [Item_GetWeaponRecord](Item_GetWeaponRecord.md), [EffectSequence_AllocEntry](EffectSequence_AllocEntry.md)
 
 ## Referenced by
 

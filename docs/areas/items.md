@@ -20,9 +20,12 @@ Functions: 114, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [Item_CountEquippedByParty](../functions/Item_CountEquippedByParty.md) | `0x1402874D8` | Counts how many party units hold a given item id in their five equipment words. |
 | [Item_CountTotal](../functions/Item_CountTotal.md) | `0x140287530` | Returns everything the party owns of an item: the inventory count plus the number equipped by the party. |
 | [Item_FindCategoryIndex](../functions/Item_FindCategoryIndex.md) | `0x1402B8BCC` | Turns an item id into its category index: the number of leading entries of the 14-word first-id array (`g_ItemCategoryFirstId`) that are <= the id. |
+| [Item_GetAccessoryRecord](../functions/Item_GetAccessoryRecord.md) | `0x1402B8DA0` | Returns the 2-byte accessory sub-record (copied into the unit's evade group), or null when the item is not of this kind. |
 | [Item_GetEquipPalette](../functions/Item_GetEquipPalette.md) | `0x1402B8E60` | Returns the palette-selector row of an item, chosen by the item's equipment category, or null when the item has no palette. |
 | [Item_GetMenuField](../functions/Item_GetMenuField.md) | `0x140285A98` | Returns the one-byte sub-record field an item list shows for an item: the weapon power, the shield or armour byte, or the accessory field, chosen by the item menu category. |
 | [Item_GetRecord](../functions/Item_GetRecord.md) | `0x1402B8C44` | Returns the 12-byte record of an item. |
+| [Item_GetShieldRecord](../functions/Item_GetShieldRecord.md) | `0x1402B8CD4` | Returns the 2-byte shield sub-record (copied into the unit's evade group, I: physical / magic evade), or null when the item is not of this kind. |
+| [Item_GetWeaponRecord](../functions/Item_GetWeaponRecord.md) | `0x1402B8C74` | Returns the 8-byte weapon sub-record (I: range, attack flags, formula, -, power, evade, element, status effect), or null when the item is not of this kind. |
 | [Item_IsInCategory](../functions/Item_IsInCategory.md) | `0x1402B8EE8` | Tests whether an item belongs to a given menu category, accepting the matching category or one exactly seven apart. |
 | [Item_IsOwned](../functions/Item_IsOwned.md) | `0x140100F78` | Answers whether the party owns an item, either in the inventory or equipped on one of the 54 units. |
 | [Item_IsValidId](../functions/Item_IsValidId.md) | `0x1402B8EBC` | The stock validity test for an item id: one contiguous low range plus a five-id high range. |
@@ -83,10 +86,7 @@ Functions: 114, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [sub_14028B354](../functions/sub_14028B354.md) | `0x14028B354` | Produces the numeric sort key of one item for one field. |
 | [sub_14028B510](../functions/sub_14028B510.md) | `0x14028B510` | Marks the items sold in any open shop. |
 | [sub_1402B89F8](../functions/sub_1402B89F8.md) | `0x1402B89F8` | Returns the Item row byte +0x1A (column noun_class_2) of an item, or -1 when the row is missing. |
-| [sub_1402B8C74](../functions/sub_1402B8C74.md) | `0x1402B8C74` | Returns the 8-byte weapon sub-record (I: range, attack flags, formula, -, power, evade, element, status effect), or null when the item is not of this kind. |
-| [sub_1402B8CD4](../functions/sub_1402B8CD4.md) | `0x1402B8CD4` | Returns the 2-byte shield sub-record (copied into the unit's evade group, I: physical / magic evade), or null when the item is not of this kind. |
 | [sub_1402B8D3C](../functions/sub_1402B8D3C.md) | `0x1402B8D3C` | Returns the 2-byte head / body sub-record (added to the unit's max HP / MP, capped 999: Unit_ApplyEquipment), or null when the item is not of this kind. |
-| [sub_1402B8DA0](../functions/sub_1402B8DA0.md) | `0x1402B8DA0` | Returns the 2-byte accessory sub-record (copied into the unit's evade group), or null when the item is not of this kind. |
 | [sub_1402B8E04](../functions/sub_1402B8E04.md) | `0x1402B8E04` | Returns the 3-byte usable-item sub-record (I: formula, amount, status record index into the 6-byte table at 0x14080FBA0), or null when the item is not of this kind. |
 | [sub_1402C60E4](../functions/sub_1402C60E4.md) | `0x1402C60E4` | Reconciles a unit's equipment words with the inventory: every equipped item is counted, duplicates beyond the cap are sold, and the unit's slots are cleared afterwards. |
 | [sub_1402C8010](../functions/sub_1402C8010.md) | `0x1402C8010` | Sells the equipment a unit owns beyond the 99-per-item cap, the equip-side twin of the inventory overflow pass. |
@@ -144,7 +144,7 @@ Functions: 114, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [ItemRecord](../structs/ItemRecord.md) | 12 | The 12-byte record of an item (Item_GetRecord): icon, level, equipment slot bits, equipment category, attribute index, price and the story progress it is sold from. |
 | [ItemShieldRow](../structs/ItemShieldRow.md) | 2 | Shield sub-record. |
 | [ItemShopMaskRow](../structs/ItemShopMaskRow.md) | 2 | Shop availability of one item. |
-| [ItemWeaponRecord](../structs/ItemWeaponRecord.md) | 8 | The 8-byte weapon sub-record of an item whose category kind is 0 or 5 (sub_1402B8C74). |
+| [ItemWeaponRecord](../structs/ItemWeaponRecord.md) | 8 | The 8-byte weapon sub-record of an item whose category kind is 0 or 5 (Item_GetWeaponRecord). |
 | [MenuListWord](../structs/MenuListWord.md) | 2 | One entry of g_MenuList, the array the shop, equip, item and ability screens reuse: the id in bits 0..9, bit 14 "cannot equip / cannot learn / current", and the list-kind-specific bits 12 and 13. |
 | [NxdDataBookRow](../structs/NxdDataBookRow.md) | 44 | One row of the nxd.book table (English text table; the other languages share the layout). |
 | [NxdDataItemRow](../structs/NxdDataItemRow.md) | 48 | One row of the nxd.item table (English text table; the other languages share the layout). |

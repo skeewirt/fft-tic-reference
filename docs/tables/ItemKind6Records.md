@@ -6,7 +6,7 @@
 - **Address:** `0x140672764`
 - **Rows:** 0 records (empty range)
 - **Keyed by:** kind 6: first id 0x102 equals the next kind first id
-- **Read by:** [sub_1402B8CD4](../functions/sub_1402B8CD4.md)
+- **Read by:** [Item_GetShieldRecord](../functions/Item_GetShieldRecord.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 

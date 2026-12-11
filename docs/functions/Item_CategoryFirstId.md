@@ -3,7 +3,7 @@
 - **Address:** `0x1402B8C0C`
 - **Area:** [Items and shops](../areas/items.md)
 - **Prototype:** `uint32_t Item_CategoryFirstId(uint16_t itemId)`
-- **Callers:** the five sub-record accessors sub_1402B8C74, sub_1402B8CD4, sub_1402B8D3C, sub_1402B8DA0, sub_1402B8E04
+- **Callers:** the five sub-record accessors Item_GetWeaponRecord, Item_GetShieldRecord, sub_1402B8D3C, Item_GetAccessoryRecord, sub_1402B8E04
 - **Callees:** Item_FindCategoryIndex
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -23,7 +23,7 @@ Returns the first item id of the category (type) that contains the given id, so 
 
 ## Referenced by
 
-- Called by: [sub_1402B8C74](sub_1402B8C74.md), [sub_1402B8CD4](sub_1402B8CD4.md), [sub_1402B8D3C](sub_1402B8D3C.md), [sub_1402B8DA0](sub_1402B8DA0.md), [sub_1402B8E04](sub_1402B8E04.md)
+- Called by: [Item_GetAccessoryRecord](Item_GetAccessoryRecord.md), [Item_GetShieldRecord](Item_GetShieldRecord.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md), [sub_1402B8D3C](sub_1402B8D3C.md), [sub_1402B8E04](sub_1402B8E04.md)
 - Reads tables: [ItemCategoryFirstIds](../tables/ItemCategoryFirstIds.md), [ItemCategoryTypes](../tables/ItemCategoryTypes.md), [ItemKindFirstCategories](../tables/ItemKindFirstCategories.md)
 - Resolves registries: [ItemCategories](../registries/ItemCategories.md)
 

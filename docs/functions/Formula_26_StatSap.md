@@ -23,7 +23,7 @@ Stat lowering by magic: the magic evade gate, then a chance of MA + Y (magic mod
 ## Calculation
 
 ```text
-Gate: sub_140306D70 (magic evade)
+Gate: Formula_MagicEvadeGate (magic evade)
 Chance: A = MA, B = Y; element boost, Formula_CasterMagMods, target passive and status,
   Formula_ChanceSum (A + zodiac(B)), Formula_FaithScale, Formula_ChanceRoll
 Success: sub_1403064D8: ability 143 / 197 -> Speed (R+20), 144 / 198 -> PA (R+22),

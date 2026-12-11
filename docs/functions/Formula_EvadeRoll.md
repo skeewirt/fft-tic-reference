@@ -3,7 +3,7 @@
 - **Address:** `0x14030588C`
 - **Area:** [Battle formulas](../areas/formulas.md)
 - **Prototype:** `void Formula_EvadeRoll(void)`
-- **Callers:** sub_140306C90, sub_140306D70, sub_1403072F8
+- **Callers:** Formula_PhysicalEvadeGate, Formula_MagicEvadeGate, sub_1403072F8
 - **Callees:** Formula_EvadeByteRoll
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -30,7 +30,7 @@ The shared evade step of the physical and magic gates: scales the shown hit perc
 
 ## Referenced by
 
-- Called by: [Formula_05_WeaponAttackNoElement](Formula_05_WeaponAttackNoElement.md)
+- Called by: [Formula_05_WeaponAttackNoElement](Formula_05_WeaponAttackNoElement.md), [Formula_MagicEvadeGate](Formula_MagicEvadeGate.md)
 - Observed behaviours: [EvadeCountsByAttackSide](../behaviors/EvadeCountsByAttackSide.md)
 
 ## Notes

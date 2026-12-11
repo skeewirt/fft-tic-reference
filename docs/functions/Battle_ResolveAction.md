@@ -43,7 +43,7 @@ the formula handler and leaves a 40-byte result record for the apply step. This 
 
 ## State touched
 
-- Calls: [sub_1403095E4](sub_1403095E4.md), [Action_SetWeaponItem](Action_SetWeaponItem.md), [Item_FindCategoryIndex](Item_FindCategoryIndex.md), [AbilityAction_GetRecord](AbilityAction_GetRecord.md), [sub_14030AFEC](sub_14030AFEC.md), [Item_IsInCategory](Item_IsInCategory.md), [sub_1403067D0](sub_1403067D0.md), [sub_14030A11C](sub_14030A11C.md), [Mem_CopyChecked](Mem_CopyChecked.md)
+- Calls: [sub_1403095E4](sub_1403095E4.md), [Action_SetWeaponItem](Action_SetWeaponItem.md), [Item_FindCategoryIndex](Item_FindCategoryIndex.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md), [AbilityAction_GetRecord](AbilityAction_GetRecord.md), [sub_14030AFEC](sub_14030AFEC.md), [Item_IsInCategory](Item_IsInCategory.md), [sub_1403067D0](sub_1403067D0.md), [sub_14030A11C](sub_14030A11C.md), [Mem_CopyChecked](Mem_CopyChecked.md)
 - Writes: [FormulaBlock](../structs/FormulaBlock.md), [g_BattleCasterUnit](../globals/g_BattleCasterUnit.md), [g_BattleCasterResult](../globals/g_BattleCasterResult.md), [ActionResult](../structs/ActionResult.md)
 
 ## Referenced by

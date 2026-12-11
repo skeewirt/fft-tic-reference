@@ -3,7 +3,7 @@
 - **Address:** `0x140305788`
 - **Area:** [Battle formulas](../areas/formulas.md)
 - **Prototype:** `void Formula_EvadeByAttackSide(void)`
-- **Callers:** sub_140306C90, Formula_05_WeaponAttackNoElement
+- **Callers:** Formula_PhysicalEvadeGate, Formula_05_WeaponAttackNoElement
 - **Callees:** -
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -21,7 +21,7 @@ Which side the target is hit from (front, side, back) and the evade bytes that c
 
 ## Referenced by
 
-- Called by: [Formula_05_WeaponAttackNoElement](Formula_05_WeaponAttackNoElement.md), [sub_140306C90](sub_140306C90.md)
+- Called by: [Formula_05_WeaponAttackNoElement](Formula_05_WeaponAttackNoElement.md), [Formula_PhysicalEvadeGate](Formula_PhysicalEvadeGate.md)
 - Observed behaviours: [EvadeCountsByAttackSide](../behaviors/EvadeCountsByAttackSide.md)
 
 ## Notes

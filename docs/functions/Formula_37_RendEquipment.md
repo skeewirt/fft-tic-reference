@@ -25,7 +25,7 @@ Break equipment: when Action_PickTargetEquipment finds a piece it resolves a sub
 
 ```text
 Action_PickTargetEquipment != 0: Battle_ResolveAction of a sub-action (caster +0x1A0), flag 0x2000 on a miss
-else Gate: sub_140306C90 (physical evade)
+else Gate: Formula_PhysicalEvadeGate (physical evade)
 Chance: A = PA, B = WP + Y; Formula_PhysMods, Formula_ChanceSum, Formula_ChanceRoll
 Failure: flag word (+18) = 0x2000 outside a forecast
 Success: Formula_StealGate; still a hit -> flag word = 4

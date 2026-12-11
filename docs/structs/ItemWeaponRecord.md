@@ -8,7 +8,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-The 8-byte weapon sub-record of an item whose category kind is 0 or 5 (sub_1402B8C74).
+The 8-byte weapon sub-record of an item whose category kind is 0 or 5 (Item_GetWeaponRecord).
 
 ## Fields
 

@@ -3,7 +3,7 @@
 - **Address:** `0x1402B8BCC`
 - **Area:** [Items and shops](../areas/items.md)
 - **Prototype:** `int32_t Item_FindCategoryIndex(uint16_t itemId)`
-- **Callers:** Item_CategoryFirstId, six item sub-record accessors (sub_1402B8C74 .. Item_GetEquipPalette), Item_IsInCategory, sub_1403099B0 (9 call references)
+- **Callers:** Item_CategoryFirstId, six item sub-record accessors (Item_GetWeaponRecord .. Item_GetEquipPalette), Item_IsInCategory, sub_1403099B0 (9 call references)
 - **Callees:** none
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -20,7 +20,7 @@ Turns an item id into its category index: the number of leading entries of the 1
 
 ## Referenced by
 
-- Called by: [Battle_ResolveAction](Battle_ResolveAction.md), [Item_CategoryFirstId](Item_CategoryFirstId.md), [Item_GetEquipPalette](Item_GetEquipPalette.md), [Item_IsInCategory](Item_IsInCategory.md), [sub_1402B8C74](sub_1402B8C74.md), [sub_1402B8CD4](sub_1402B8CD4.md), [sub_1402B8D3C](sub_1402B8D3C.md), [sub_1402B8DA0](sub_1402B8DA0.md), [sub_1402B8E04](sub_1402B8E04.md), [sub_1403099B0](sub_1403099B0.md)
+- Called by: [Battle_ResolveAction](Battle_ResolveAction.md), [Item_CategoryFirstId](Item_CategoryFirstId.md), [Item_GetAccessoryRecord](Item_GetAccessoryRecord.md), [Item_GetEquipPalette](Item_GetEquipPalette.md), [Item_GetShieldRecord](Item_GetShieldRecord.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md), [Item_IsInCategory](Item_IsInCategory.md), [sub_1402B8D3C](sub_1402B8D3C.md), [sub_1402B8E04](sub_1402B8E04.md), [sub_1403099B0](sub_1403099B0.md)
 - Observed behaviours: [ItemIdSpace](../behaviors/ItemIdSpace.md)
 - Reads tables: [ItemCategoryFirstIds](../tables/ItemCategoryFirstIds.md)
 - Resolves registries: [ItemCategories](../registries/ItemCategories.md)

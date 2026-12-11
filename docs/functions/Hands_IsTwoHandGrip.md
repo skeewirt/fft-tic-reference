@@ -21,7 +21,7 @@ Tells whether a pair of hand words holds one weapon gripped with both hands: a t
 
 ## State touched
 
-- Calls: [Item_IsInCategory](Item_IsInCategory.md)
+- Calls: [Item_IsInCategory](Item_IsInCategory.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md)
 
 ## Notes
 

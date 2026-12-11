@@ -26,7 +26,7 @@ byte from `g_AbilityAnim`, combines it with the ability element and calls the ef
 
 ## State touched
 
-- Calls: [SceneObject_FindBySlot](SceneObject_FindBySlot.md), [AbilityAction_GetRecord](AbilityAction_GetRecord.md), [Effect_SelectForAbility](Effect_SelectForAbility.md)
+- Calls: [SceneObject_FindBySlot](SceneObject_FindBySlot.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md), [AbilityAction_GetRecord](AbilityAction_GetRecord.md), [Effect_SelectForAbility](Effect_SelectForAbility.md)
 
 ## Referenced by
 

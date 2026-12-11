@@ -24,7 +24,7 @@ Stat lowering by force: the physical evade gate, then a chance of PA + Y with th
 ## Calculation
 
 ```text
-Gate: sub_140306C90 (physical evade)
+Gate: Formula_PhysicalEvadeGate (physical evade)
 Chance: A = PA, B = Y; Formula_PhysMods, Formula_ChanceSum, Formula_ChanceRoll
 Success: sub_1403064D8 (ability 143 / 197 Speed, 144 / 198 PA, 145 / 199 MA, lowered by X & 0x7F)
 ```

@@ -3,7 +3,7 @@
 - **Address:** `0x1403055F0`
 - **Area:** [Battle formulas](../areas/formulas.md)
 - **Prototype:** `void Formula_LoadEvadeBytes(void)`
-- **Callers:** Formula_01_NormalAttack, sub_140306C90
+- **Callers:** Formula_01_NormalAttack, Formula_PhysicalEvadeGate
 - **Callees:** Item_GetAccessoryRecord, Item_GetRecord, Item_GetShieldRecord, Item_GetWeaponRecord, Unit_GetActionGateState
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -23,11 +23,11 @@ Loads the hit baseline and the target's four evade bytes before a physical hit i
 
 ## State touched
 
-- Calls: [Item_GetRecord](Item_GetRecord.md), [Unit_GetActionGateState](Unit_GetActionGateState.md)
+- Calls: [Item_GetAccessoryRecord](Item_GetAccessoryRecord.md), [Item_GetRecord](Item_GetRecord.md), [Item_GetShieldRecord](Item_GetShieldRecord.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md), [Unit_GetActionGateState](Unit_GetActionGateState.md)
 
 ## Referenced by
 
-- Called by: [Formula_05_WeaponAttackNoElement](Formula_05_WeaponAttackNoElement.md), [sub_140306C90](sub_140306C90.md)
+- Called by: [Formula_05_WeaponAttackNoElement](Formula_05_WeaponAttackNoElement.md), [Formula_PhysicalEvadeGate](Formula_PhysicalEvadeGate.md)
 - Observed behaviours: [EvadeCountsByAttackSide](../behaviors/EvadeCountsByAttackSide.md)
 
 ## Notes

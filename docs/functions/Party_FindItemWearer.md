@@ -19,7 +19,7 @@ Finds a party unit wearing an item in one of its five equipment words, to take i
 
 ## Referenced by
 
-- Called by: [CombatSet_FreeItems](CombatSet_FreeItems.md)
+- Called by: [CombatSet_FreeItems](CombatSet_FreeItems.md), [EquipItemList_FillEntry](EquipItemList_FillEntry.md)
 
 ## Notes
 

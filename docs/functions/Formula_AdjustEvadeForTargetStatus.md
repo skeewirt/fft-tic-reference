@@ -3,7 +3,7 @@
 - **Address:** `0x14030573C`
 - **Area:** [Battle formulas](../areas/formulas.md)
 - **Prototype:** `char Formula_AdjustEvadeForTargetStatus(void)`
-- **Callers:** Formula_05_WeaponAttackNoElement, sub_140306C90, sub_140306D70
+- **Callers:** Formula_05_WeaponAttackNoElement, Formula_PhysicalEvadeGate, Formula_MagicEvadeGate
 - **Callees:** none
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -20,7 +20,7 @@ Evade-setup step: clears the four evade bytes or halves the baseline byte accord
 
 ## Referenced by
 
-- Called by: [Formula_05_WeaponAttackNoElement](Formula_05_WeaponAttackNoElement.md), [sub_140306C90](sub_140306C90.md), [sub_140306D70](sub_140306D70.md)
+- Called by: [Formula_05_WeaponAttackNoElement](Formula_05_WeaponAttackNoElement.md), [Formula_MagicEvadeGate](Formula_MagicEvadeGate.md), [Formula_PhysicalEvadeGate](Formula_PhysicalEvadeGate.md)
 - Observed behaviours: [EvadeCountsByAttackSide](../behaviors/EvadeCountsByAttackSide.md)
 
 ## Notes

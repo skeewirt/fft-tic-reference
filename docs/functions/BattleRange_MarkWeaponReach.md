@@ -23,7 +23,7 @@ Marks in the range-mark array the tiles one unit's weapon reaches from its tile:
 
 ## State touched
 
-- Calls: [BattleRange_MarkStrikeOrLunge](BattleRange_MarkStrikeOrLunge.md), [BattleRange_SpreadDiamond](BattleRange_SpreadDiamond.md), [BattleRange_ClearWithin2](BattleRange_ClearWithin2.md), [BattleRange_MarkArcReach](BattleRange_MarkArcReach.md), [sub_1402B8C74](sub_1402B8C74.md)
+- Calls: [Item_GetWeaponRecord](Item_GetWeaponRecord.md), [BattleRange_MarkStrikeOrLunge](BattleRange_MarkStrikeOrLunge.md), [BattleRange_SpreadDiamond](BattleRange_SpreadDiamond.md), [BattleRange_ClearWithin2](BattleRange_ClearWithin2.md), [BattleRange_MarkArcReach](BattleRange_MarkArcReach.md)
 - Reads: [UnitWorkRecord.right_weapon](../structs/UnitWorkRecord.md#right_weapon), [UnitWorkRecord.left_weapon](../structs/UnitWorkRecord.md#left_weapon), [UnitWorkRecord.status_16_23](../structs/UnitWorkRecord.md#status_16_23), [UnitWorkRecord.tile_x](../structs/UnitWorkRecord.md#tile_x), [UnitWorkRecord.tile_y](../structs/UnitWorkRecord.md#tile_y), [ItemWeaponRecord.range](../structs/ItemWeaponRecord.md#range), [ItemWeaponRecord.flags](../structs/ItemWeaponRecord.md#flags), [BattleTileRecord.flags6](../structs/BattleTileRecord.md#flags6), [g_BattleMapSize](../globals/g_BattleMapSize.md)
 - Writes: [BattleRangeMarkRecord.reach](../structs/BattleRangeMarkRecord.md#reach), [BattleRangeMarkRecord.frontier](../structs/BattleRangeMarkRecord.md#frontier)
 

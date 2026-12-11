@@ -23,7 +23,7 @@ Works out, for the battle status panel, whether the target (g_BattleActingUnit) 
 
 ## State touched
 
-- Calls: [Mem_CopyChecked](Mem_CopyChecked.md), [Unit_SetAbilityBit](Unit_SetAbilityBit.md), [Formula_ReactionPrecheck](Formula_ReactionPrecheck.md), [AbilityAction_GetRecord](AbilityAction_GetRecord.md), [Item_GetRecord](Item_GetRecord.md), [sub_14030B1A0](sub_14030B1A0.md), [sub_14030B278](sub_14030B278.md)
+- Calls: [Mem_CopyChecked](Mem_CopyChecked.md), [Unit_SetAbilityBit](Unit_SetAbilityBit.md), [Formula_ReactionPrecheck](Formula_ReactionPrecheck.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md), [AbilityAction_GetRecord](AbilityAction_GetRecord.md), [Item_GetRecord](Item_GetRecord.md), [sub_14030B1A0](sub_14030B1A0.md), [sub_14030B278](sub_14030B278.md)
 
 ## Referenced by
 

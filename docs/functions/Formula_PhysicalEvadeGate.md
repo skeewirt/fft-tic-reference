@@ -1,8 +1,8 @@
-# sub_140306C90
+# Formula_PhysicalEvadeGate
 
 - **Address:** `0x140306C90`
 - **Area:** [Battle formulas](../areas/formulas.md)
-- **Prototype:** `int sub_140306C90(void)`
+- **Prototype:** `uint32_t Formula_PhysicalEvadeGate(void)`
 - **Callers:** Formula_01_NormalAttack, Formula_102_WotLPhysical80MPDrain, Formula_104_WotLDistanceScaledPhysical, Formula_37_RendEquipment, Formula_38_StealEquipment, and 18 more
 - **Callees:** Item_GetRecord, SceneVar_Read, Formula_LoadEvadeBytes, Formula_AdjustHitForTargetFlag, Formula_AdjustEvadeForTargetStatus, Formula_EvadeByAttackSide, and 1 more
 
@@ -24,6 +24,9 @@ Second half of the physical attack setup: it applies the attacker's state modifi
 - V: for item category 11 or 12 (record +5 of the item word at g_FormulaBlock +0x0A) it scales the baseline byte by 3/4 when SceneVar 36 is 1 and by 3/4 again when SceneVar 35 is 3 or 4.
 - V: each three-quarter step multiplies the byte by 3 with an address computation, then divides by 4 rounding toward zero (the sign-adjusted shift right by 2) and stores the byte back: the baseline b becomes floor(3b / 4), and with night and weather 3..4 together floor(3 floor(3b / 4) / 4). The steps are at 0x140306D12 (night) and 0x140306D39 (weather).
 - V (seen live 2026-11-30, a night random battle, a category 11 bow at distance 3): the attack preview's hit percent changed when scene variable 36 or 35 was written between two previews, so the preview runs this gate too.
+- V (2026-12-11): renamed from Formula_PhysicalEvadeGate. The unit read for evade is g_BattleActingUnit, the target (as in Formula_LoadEvadeBytes).
+- V: order after Formula_LoadEvadeBytes: the caster's +0x99 bit 0x01 clears the four evade bytes; the caster's +0x62 & 0x30 halves the hit baseline; the caster's +0x63 bit 0x10 clears the four bytes; Formula_AdjustHitForTargetFlag; Formula_AdjustEvadeForTargetStatus; when the item record of the strike's weapon (g_FormulaBlock +0x0A) has category 11 or 12 (byte +5), scene variable 36 == 1 takes the baseline to 3/4 and scene variable 35 being 3 or 4 takes it to 3/4 again; then Formula_EvadeByAttackSide and Formula_EvadeRoll.
+- I: since every modifier writes after the load, a change made to the evade bytes right after Formula_LoadEvadeBytes still passes through the caster's clears and the side rule.
 
 ## State touched
 

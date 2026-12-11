@@ -3,7 +3,7 @@
 - **Address:** `0x140305700`
 - **Area:** [Battle formulas](../areas/formulas.md)
 - **Prototype:** `__int64 Formula_AdjustHitForTargetFlag(void)`
-- **Callers:** Formula_05_WeaponAttackNoElement, sub_140306C90, sub_140306D70
+- **Callers:** Formula_05_WeaponAttackNoElement, Formula_PhysicalEvadeGate, Formula_MagicEvadeGate
 - **Callees:** Unit_GetActionGateState
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -24,7 +24,7 @@ Evade-setup step of the weapon formulas: halves the baseline byte and sets react
 
 ## Referenced by
 
-- Called by: [Formula_05_WeaponAttackNoElement](Formula_05_WeaponAttackNoElement.md), [sub_140306C90](sub_140306C90.md), [sub_140306D70](sub_140306D70.md)
+- Called by: [Formula_05_WeaponAttackNoElement](Formula_05_WeaponAttackNoElement.md), [Formula_MagicEvadeGate](Formula_MagicEvadeGate.md), [Formula_PhysicalEvadeGate](Formula_PhysicalEvadeGate.md)
 
 ## Notes
 

@@ -15,7 +15,7 @@ Weapon attack without the element steps: the physical evade roll, the weapon-typ
 
 ## Behavior
 
-- V: it prepares the evade bytes the way sub_140306C90 does (Formula_LoadEvadeBytes, the caster +0x99, +0x62 and +0x63 tests, Formula_AdjustHitForTargetFlag, Formula_AdjustEvadeForTargetStatus, Formula_EvadeByAttackSide) and calls Formula_EvadeRoll, but without sub_140306C90's weather step for categories 11 and 12.
+- V: it prepares the evade bytes the way Formula_PhysicalEvadeGate does (Formula_LoadEvadeBytes, the caster +0x99, +0x62 and +0x63 tests, Formula_AdjustHitForTargetFlag, Formula_AdjustEvadeForTargetStatus, Formula_EvadeByAttackSide) and calls Formula_EvadeRoll, but without Formula_PhysicalEvadeGate's weather step for categories 11 and 12.
 - V: on a hit: Formula_WeaponAB (A and B from the weapon type), A += the weapon bonus (the low byte of the word at 0x1407B0787, g_FormulaBlock +0x17), Formula_PhysMods, Formula_CritRoll, Formula_DamageAB.
 - V: then Formula_StatusChance19; when it returns 0, Formula_StatusTailKeepHit adds the inflict status.
 - V: unlike Formula_PhysAttackFull there is no Formula_ElemBoostWeapon, no Formula_ElementAffinity and no Formula_FinalizeAbsorb.

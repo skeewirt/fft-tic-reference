@@ -6,7 +6,7 @@
 - **Address:** `0x14080FB30`
 - **Rows:** 32 records of 2 bytes (ids 0xD0..0xEF)
 - **Keyed by:** item id - 0xD0 (kind 3)
-- **Read by:** [sub_1402B8DA0](../functions/sub_1402B8DA0.md)
+- **Read by:** [Item_GetAccessoryRecord](../functions/Item_GetAccessoryRecord.md)
 - **Row layout:** [ItemAccessoryRow](../structs/ItemAccessoryRow.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.

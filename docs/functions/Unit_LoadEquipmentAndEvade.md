@@ -4,7 +4,7 @@
 - **Area:** [Unit data](../areas/unit-data.md)
 - **Prototype:** `void Unit_LoadEquipmentAndEvade(uint8_t *work, void *unused)`
 - **Callers:** not enumerated
-- **Callees:** Item_GetRecord, sub_1402B8C74, sub_1402B8CD4, sub_1402B8DA0
+- **Callees:** Item_GetRecord, Item_GetWeaponRecord, Item_GetShieldRecord, Item_GetAccessoryRecord
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -26,7 +26,7 @@ Fills the unit work record's weapon and evade bytes (+68..+78) from the job row 
 
 ## State touched
 
-- Calls: [Item_GetRecord](Item_GetRecord.md), [sub_1402B8C74](sub_1402B8C74.md), [sub_1402B8CD4](sub_1402B8CD4.md), [sub_1402B8DA0](sub_1402B8DA0.md)
+- Calls: [Item_GetRecord](Item_GetRecord.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md), [Item_GetShieldRecord](Item_GetShieldRecord.md), [Item_GetAccessoryRecord](Item_GetAccessoryRecord.md)
 
 ## Referenced by
 

@@ -20,7 +20,7 @@ Writes one help line of the equipment detail panel: line 0 = the item's descript
 
 ## State touched
 
-- Calls: [ItemTable_GetRow](ItemTable_GetRow.md), [Item_GetRecord](Item_GetRecord.md), [ItemHelp_BuildPageText](ItemHelp_BuildPageText.md), [GUITextNode_SetTextExpandedTemp](GUITextNode_SetTextExpandedTemp.md), [GUINode_ApplyStateAtFrame](GUINode_ApplyStateAtFrame.md)
+- Calls: [ItemTable_GetRow](ItemTable_GetRow.md), [Item_GetRecord](Item_GetRecord.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md), [ItemHelp_BuildPageText](ItemHelp_BuildPageText.md), [GUITextNode_SetTextExpandedTemp](GUITextNode_SetTextExpandedTemp.md), [GUINode_ApplyStateAtFrame](GUINode_ApplyStateAtFrame.md)
 
 ## Referenced by
 
