@@ -16,7 +16,7 @@ The depth-lookup block of the renderer's post-effect state (renderer +0x1020): c
 |---|---|---|---|---|
 | <a id="current"></a>`0x0` | current | `float[8]` | V | The values the depth-of-field passes read each frame. |
 | <a id="start"></a>`0x20` | start | `float[8]` | V | Values the transition blends from. |
-| <a id="target"></a>`0x40` | target | `float[8]` | V | Values the transition blends to: [0] row +0x10, [1] row +0x14, [2] row +0x18, [3] row +0x1C, [4] row +0x20, [5] row +0x24, [6] row +0x08 (coc_delta_high), [7] row +0x0C (coc_delta_low) (PostEffectDepthLut_Load). |
+| <a id="target"></a>`0x40` | target | `float[8]` | V | Values the transition blends to: [0] row +0x10, [1] row +0x14, [2] row +0x18, [3] row +0x1C, [4] row +0x20, [5] row +0x24, [6] row +0x08 (tint_depth_high), [7] row +0x0C (tint_depth_low) (PostEffectDepthLut_Load). |
 | <a id="elapsed"></a>`0x60` | elapsed | `float` | V | Seconds into the transition. |
 | <a id="duration"></a>`0x64` | duration | `float` | V | Transition length in seconds; a negative value means no transition is running. |
 

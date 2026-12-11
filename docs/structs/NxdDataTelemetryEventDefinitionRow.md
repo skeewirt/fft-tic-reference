@@ -17,7 +17,7 @@ One row of the nxd.telemetry_event_definition table (data table). The key is not
 | <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
 | <a id="name"></a>`0x4` | name | `string (int32 offset)` | M | Measured over every stock row: The plain word for what the column holds. Observed in the stock rows: 8 distinct values, 1 empty. |
 | <a id="unknown08"></a>`0x8` | unknown08 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 17, 8 distinct values. |
-| <a id="properties"></a>`0xC` | properties | `int32[] {int32 offset; uint32 count}` | V | Read in the code: The TelemetryProperty keys an event of this definition carries (e.g. updateTrophy: 27 trophyObjectId, 26 trophyProgressValue); the accessor appends each as a node of the event definition's list. Observed in the stock rows: 7 distinct values. |
+| <a id="telemetry_properties"></a>`0xC` | telemetry_properties | `int32[] {int32 offset; uint32 count}` | V | Read in the code: The TelemetryProperty keys an event of this definition carries: TelemetryEventDef_GetDescriptor appends each element of the array as a node of the definition's list; stock: updateTrophy = 27 trophyObjectId, 26 trophyProgressValue. Observed in the stock rows: 7 distinct values. |
 
 ## Referenced by
 

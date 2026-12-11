@@ -14,8 +14,8 @@ Draw pass that builds the circle of confusion and composites the depth-of-field 
 
 ## Behavior
 
-- V: selects shader 1029 (SHADER_ID_DEPTH_OF_FIELD_COC) at 0x1400D006F and uploads the current depth-of-field block as constants 0..3 (0x1400D009A, 0x1400D00B4), then overwrites constant 2 with (renderer +0x1038) minus (renderer +0x103C) (0x1400D00C6): the difference of the depth-lookup pair PostEffectDepthLUT columns coc_delta_high and coc_delta_low.
-- V: later selects shader 1030 (SHADER_ID_DEPTH_OF_FIELD_COMPOSITE) at 0x1400D0A41 and builds its constants from the current depth-lookup block (0x1400D0A79..0x1400D0B3F): each of the six composite values is doubled and multiplied by twice a renderer scale value (renderer +0x1088, +0x108C, +0x1090).
+- V: selects shader 1029 (SHADER_ID_DEPTH_OF_FIELD_COC) at 0x1400D006F and uploads the current depth-of-field block as constants 0..3 (0x1400D009A, 0x1400D00B4), then writes renderer +0x1038 (PostEffectDepthLUT tint_depth_high) and its difference with renderer +0x103C (tint_depth_low) as two further constants of the same block (0x1400D00C1, 0x1400D00CE), which the shader reads as constants 20 and 21: z = saturate((tint_depth_high - depth) / difference) below tint_depth_high, else 0.
+- V: later selects shader 1030 (SHADER_ID_DEPTH_OF_FIELD_COMPOSITE) at 0x1400D0A41 and builds its constants from the current depth-lookup block (0x1400D0A79..0x1400D0B3F): the six composite values are the two tints, high_tint_r/g/b (constants 1-3) and low_tint_r/g/b (constants 20-22), each doubled and multiplied by a renderer channel scale (renderer +0x1088, +0x108C, +0x1090); the shader outputs colour x lerp(high tint, low tint, z).
 
 ## State touched
 
