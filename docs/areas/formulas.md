@@ -137,7 +137,7 @@ Functions: 161, Globals: 2, Observed behaviours: 5.
 | [Formula_LoadEvadeBytes](../functions/Formula_LoadEvadeBytes.md) | `0x1403055F0` | Loads the hit baseline and the target's four evade bytes before a physical hit is rolled. |
 | [Formula_MagicAvgDamage](../functions/Formula_MagicAvgDamage.md) | `0x140306F9C` | Sets A = MA and B = (MA + Y) / 2, then jumps into the magic damage tail. |
 | [Formula_MagicDamageTail](../functions/Formula_MagicDamageTail.md) | `0x140306F4C` | The tail of every stock magic damage formula: the magic modifier chain on A, the damage, the scene and affinity steps, and the status tail. |
-| [Formula_MagicEvadeGate](../functions/Formula_MagicEvadeGate.md) | `0x140306D70` | Magic-side counterpart of the physical setup: it seeds the magic working bytes from the caster's hands and accessory. |
+| [Formula_MagicEvadeGate](../functions/Formula_MagicEvadeGate.md) | `0x140306D70` | The magic evade step of the formulas: loads the target's magic evade from its accessory and its two shields, applies the modifiers, rolls them, and answers whether the action was evaded. |
 | [Formula_MagicHitElem](../functions/Formula_MagicHitElem.md) | `0x140307028` | Magic hit chance with the element boost and the faith factor: sets A = MA and B = X, runs the magic modifier chain, then the chance roll. |
 | [Formula_MagicHitNoElem](../functions/Formula_MagicHitNoElem.md) | `0x140306FCC` | Magic hit chance without the element boost: A = MA, B = X, then the magic modifier chain, the faith factor and the chance roll. |
 | [Formula_MagicHitNoFaith](../functions/Formula_MagicHitNoFaith.md) | `0x140307088` | Magic hit chance without the faith factor: A = MA, B = X, then the element boost, the magic modifier chain and the chance roll. |

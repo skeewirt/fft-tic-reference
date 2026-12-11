@@ -10,12 +10,12 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Magic-side counterpart of the physical setup: it seeds the magic working bytes from the caster's hands and accessory.
+The magic evade step of the formulas: loads the target's magic evade from its accessory and its two shields, applies the modifiers, rolls them, and answers whether the action was evaded.
 
 ## Behavior
 
 - V: It writes 100 to 0x1407B077F and zeroes the dword at 0x1407B0781 at the top.
-- V: Caster +6 & 0x20 skips the hand reads; otherwise it copies byte +1 of the records for the item ids at +0x1E, +0x22 and +0x26 into 0x1407B0781, 0x1407B0782 and 0x1407B0783 (the per-slot accessor is chosen by the item's flag bits 8 and 0x40).
+- V: The target's (g_BattleActingUnit) +6 & 0x20 skips the item reads; otherwise it copies byte +1 of the records for the item ids at +0x1E, +0x22 and +0x26 into 0x1407B0781, 0x1407B0782 and 0x1407B0783 (the per-slot accessor is chosen by the item's flag bits 8 and 0x40).
 - V: It applies the same +0x63 & 0x10 zeroing of the dword at 0x1407B0781 as the physical setup.
 - V: It calls Formula_AdjustHitForTargetFlag, Formula_AdjustEvadeForTargetStatus and Formula_EvadeRoll, then returns (byte == 0) like its physical twin.
 - V: Twenty-two callers, all magic formulas (Black Magick, Gravity, Faith status, Death, the drains, Iaido, Geomancy and others).
