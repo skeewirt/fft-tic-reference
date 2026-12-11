@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-446 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+447 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -442,6 +442,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [VertexColourBytesTruncated](VertexColourBytesTruncated.md) | engine (UI node colours) | A UI node's vertex colour reaches the shader as bytes: each channel is the product of the node colour and its opacity, truncated to an integer. |
 | [VoicePatternChoice](VoicePatternChoice.md) | engine (Job, CharaName, VoicePatternSituation, VoicePattern) | How the game chooses the voice pattern of a unit: the job's pattern first, else the character's, which is either direct or the first met row of a situation set. |
 | [WarriorsGuildCandidatesAreMadeEachVisit](WarriorsGuildCandidatesAreMadeEachVisit.md) | engine (Warriors' Guild recruit list) | The Warriors' Guild's recruit list is 15 candidate records of 564 bytes at 0x1408E6CB0 (the first 564 bytes of a save record's layout), made by Guild_MakeCandidates once per visit of the town (at the first Recruit... |
+| [WeaponAttackStrikes](WeaponAttackStrikes.md) | engine (a weapon attack's strikes: count, weapon, loop, Doublehand) | How the battle counts and runs the strikes of a weapon attack: a strike block at 0x1407B0760 (+2 the count, +3 the strike index, +4 / +6 the right / left weapon) set when the action is built, one strike per... |
 | [WeaponPoseFollowsTheEquipCategory](WeaponPoseFollowsTheEquipCategory.md) | engine (battle sprites, weapon attack motion) | ItemSprite_LoadPalettes stores a weapon's animation type at object +338 from its equipment category (item record byte +5): category 35 becomes 3, any other category of 32 or more becomes 21, and a category below 32... |
 | [WeatherBySeasonIndexing](WeatherBySeasonIndexing.md) | engine (weather table, 56 bytes) | How WorldWeather_Update indexes its table: boundaries at +48, season picks, adjustments in a 4 x 10 block. |
 | [WidgetRootsAreLayers](WidgetRootsAreLayers.md) | every UI widget (the Job Tree, the finger cursor, the footer guides) | Every widget's root component is drawn into its own layer record, whether or not it has an effect: the renderer's feature byte at r+606621 is 1 from the initialiser and the widget byte at +83 is 1 for all 51 widgets... |

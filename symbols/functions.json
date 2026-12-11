@@ -23868,6 +23868,23 @@
       },
       "doc": "docs/functions/Guide_TryAutoShow.md"
     },
+    "Hands_IsTwoHandGrip": {
+      "area": "unit-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:84275a21ff8ea35e33f602b52241ab67e2785fe1f00632b9bf66439e26699268",
+            "insn_count": 36,
+            "mnemonics": "sha256:27975645c07589bc3a6857816a4f577df84b4268f914282e8adb7847179a06a8",
+            "size": 110
+          },
+          "rva": "0x284998",
+          "size": 110
+        }
+      },
+      "doc": "docs/functions/Hands_IsTwoHandGrip.md"
+    },
     "HdGroup_BuildPiece": {
       "area": "graphics",
       "builds": {

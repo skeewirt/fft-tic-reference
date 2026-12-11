@@ -31,6 +31,10 @@ Failure: flag word (+18) = 0x2000 outside a forecast
 Success: Formula_StealGate; still a hit -> flag word = 4
 ```
 
+## Referenced by
+
+- Observed behaviours: [WeaponAttackStrikes](../behaviors/WeaponAttackStrikes.md)
+
 ## Notes
 
 Address and size are current-build values from `symbols/functions.json`. The calculation was verified by decompiling the current function; the earlier formula research was used only as a starting point.

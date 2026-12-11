@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 653, Structures: 81, Globals: 63, Registries: 12, File formats: 6, Flows: 12, Observed behaviours: 128, Tables: 94.
+Functions: 653, Structures: 81, Globals: 63, Registries: 12, File formats: 6, Flows: 12, Observed behaviours: 129, Tables: 94.
 
 ## Functions (653)
 
@@ -861,7 +861,7 @@ Functions: 653, Structures: 81, Globals: 63, Registries: 12, File formats: 6, Fl
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (128)
+## Observed behaviours (129)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -992,6 +992,7 @@ Functions: 653, Structures: 81, Globals: 63, Registries: 12, File formats: 6, Fl
 | [UnitThatBlocksItsAlliesInMoveRanges](../behaviors/UnitThatBlocksItsAlliesInMoveRanges.md) | engine (job table row +25 bit 7) | A job whose table row has bit 7 of byte +25 set makes its units block the tiles they stand on for their own side's movement, unless the moving unit has the bit too. |
 | [UsableAbilityListLearnedBitGroup](../behaviors/UsableAbilityListLearnedBitGroup.md) | engine | The usable-ability list reads a unit's learned bits per job group. |
 | [VoicePatternChoice](../behaviors/VoicePatternChoice.md) | engine (Job, CharaName, VoicePatternSituation, VoicePattern) | How the game chooses the voice pattern of a unit: the job's pattern first, else the character's, which is either direct or the first met row of a situation set. |
+| [WeaponAttackStrikes](../behaviors/WeaponAttackStrikes.md) | engine (a weapon attack's strikes: count, weapon, loop, Doublehand) | How the battle counts and runs the strikes of a weapon attack: a strike block at 0x1407B0760 (+2 the count, +3 the strike index, +4 / +6 the right / left weapon) set when the action is built, one strike per... |
 | [WeaponPoseFollowsTheEquipCategory](../behaviors/WeaponPoseFollowsTheEquipCategory.md) | engine (battle sprites, weapon attack motion) | ItemSprite_LoadPalettes stores a weapon's animation type at object +338 from its equipment category (item record byte +5): category 35 becomes 3, any other category of 32 or more becomes 21, and a category below 32... |
 
 ## Tables (94)

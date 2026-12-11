@@ -33,7 +33,7 @@ Builds the battle preview block for the action a unit is about to take: the prev
 ## Referenced by
 
 - Called by: [BattleAct_BeginAction](BattleAct_BeginAction.md), [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md), [Battle_PreviewUnitAction](Battle_PreviewUnitAction.md), [Battle_ResolveReaction](Battle_ResolveReaction.md)
-- Observed behaviours: [FormulaHandlersChooseTheirEffectByAbilityId](../behaviors/FormulaHandlersChooseTheirEffectByAbilityId.md)
+- Observed behaviours: [FormulaHandlersChooseTheirEffectByAbilityId](../behaviors/FormulaHandlersChooseTheirEffectByAbilityId.md), [WeaponAttackStrikes](../behaviors/WeaponAttackStrikes.md)
 - Reads tables: [CommandKind](../tables/CommandKind.md)
 
 ## Notes

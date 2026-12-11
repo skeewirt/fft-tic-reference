@@ -2,9 +2,9 @@
 
 Unit save, work and party records, stat and growth computation, egg hatching and scripted battle entries.
 
-Functions: 85, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 10, Tables: 1.
+Functions: 86, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 10, Tables: 1.
 
-## Functions (85)
+## Functions (86)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -18,6 +18,7 @@ Functions: 85, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 10
 | [EquipAbilityList_Build](../functions/EquipAbilityList_Build.md) | `0x140367D24` | Builds the list a row of the Equip & Abilities panel opens (second command, reaction, support or movement abilities) for the selected party unit and hands each entry to the screen's list. |
 | [EquipAbilityList_FillEntry](../functions/EquipAbilityList_FillEntry.md) | `0x140367AA0` | Fills one 180-byte list row from a 4-word ability list entry: the ability's name and icon, its job, its JP cost, and the equipped / blocked / not-learnable marks. |
 | [GameState_ResetParty](../functions/GameState_ResetParty.md) | `0x140284500` | Resets the party-wide item state for a new game or a partial reset: the roster markers, the inventory counts, the Poachers' Den stock, the item badge block and the poach arrays, then the starting inventory and gil. |
+| [Hands_IsTwoHandGrip](../functions/Hands_IsTwoHandGrip.md) | `0x140284998` | Tells whether a pair of hand words holds one weapon gripped with both hands: a two-handed weapon, or with the Doublehand flag a weapon that may be held in both hands. |
 | [Item_CanUnitEquip](../functions/Item_CanUnitEquip.md) | `0x1402886D0` | Answers whether a unit's job may equip an item, combining the job's equip-category bits with a small set of item ids the game special-cases. |
 | [Item_CanUnitEquipPreview](../functions/Item_CanUnitEquipPreview.md) | `0x140396F1C` | The preview-record twin of the equip check: it decides whether the job shown in an equip preview could equip the candidate item. |
 | [JobScreen_RefreshAfterChange](../functions/JobScreen_RefreshAfterChange.md) | `0x1402BD05C` | Refreshes the job/equip screen after a change: it copies the selected party record into the 0x1407B27xx record, the 0x141876E90 panel block and the 0x141876C80 tail record, then rebuilds the job list. |

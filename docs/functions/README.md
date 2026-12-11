@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3251 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3252 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1410,6 +1410,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [GUIWidget_Show](GUIWidget_Show.md) | `0x1403F930C` | [UI framework](../areas/ui-framework.md) | Marks a widget shown and plays the Show state of its root component (Hide state stopped); posts owner event 5. |
 | [GUIWidget_Tick](GUIWidget_Tick.md) | `0x1403FC14C` | [UI framework](../areas/ui-framework.md) | Per-frame update of one widget: rebuilds the node lists when flagged, delivers the pending-ready event, ticks the main component, and posts the update event 4 to the widget's owners. |
 | [GUIWidget_UpdateComponentsJob](GUIWidget_UpdateComponentsJob.md) | `0x1403F94EC` | [UI framework](../areas/ui-framework.md) | Work-stealing worker: updates the node tree of the widget's components in chunks of 16, so several threads can share one widget's component vector. |
+| [Hands_IsTwoHandGrip](Hands_IsTwoHandGrip.md) | `0x140284998` | [Unit data](../areas/unit-data.md) | Tells whether a pair of hand words holds one weapon gripped with both hands: a two-handed weapon, or with the Doublehand flag a weapon that may be held in both hands. |
 | [HdGroup_BuildPiece](HdGroup_BuildPiece.md) | `0x1403D0F8C` | [Graphics](../areas/graphics.md) | Builds one texture of a sheet group: a rectangle of the group's sheet pixels, expanded through a converted palette into 32-bit texels. |
 | [HdLayer_BindSheetTexture](HdLayer_BindSheetTexture.md) | `0x14041D670` | [Graphics](../areas/graphics.md) | Binds a sprite sheet texture id of the battle HD layer to the g2d entry that the sheet slot table holds. |
 | [HdLayer_BuildPrimRecord](HdLayer_BuildPrimRecord.md) | `0x140417690` | [Graphics](../areas/graphics.md) | Fills the next 152-byte draw record from one primitive of the game's display list (sprites, effect pieces, flat polygons). |

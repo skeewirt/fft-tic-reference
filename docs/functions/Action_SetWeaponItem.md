@@ -35,6 +35,7 @@ zero written for an empty or out-of-range id.
 ## Referenced by
 
 - Called by: [BattleAct_BuildResult](BattleAct_BuildResult.md), [Battle_ResolveAction](Battle_ResolveAction.md), [sub_1403099B0](sub_1403099B0.md)
+- Observed behaviours: [WeaponAttackStrikes](../behaviors/WeaponAttackStrikes.md)
 - Reads tables: [CommandKind](../tables/CommandKind.md)
 
 ## Notes

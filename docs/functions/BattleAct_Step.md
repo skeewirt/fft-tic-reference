@@ -30,6 +30,7 @@ The scene step that executes the acting object's action: builds the result, sets
 ## Referenced by
 
 - Called by: [sub_140210AF0](sub_140210AF0.md)
+- Observed behaviours: [WeaponAttackStrikes](../behaviors/WeaponAttackStrikes.md)
 
 ## Notes
 

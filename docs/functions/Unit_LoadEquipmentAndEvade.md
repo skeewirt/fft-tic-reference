@@ -31,7 +31,7 @@ Fills the unit work record's weapon and evade bytes (+68..+78) from the job row 
 ## Referenced by
 
 - Called by: [Unit_BuildInnateStatuses](Unit_BuildInnateStatuses.md), [sub_1402760E8](sub_1402760E8.md)
-- Observed behaviours: [ItemRecordBytesAndTheirReaders](../behaviors/ItemRecordBytesAndTheirReaders.md), [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md)
+- Observed behaviours: [ItemRecordBytesAndTheirReaders](../behaviors/ItemRecordBytesAndTheirReaders.md), [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md), [WeaponAttackStrikes](../behaviors/WeaponAttackStrikes.md)
 
 ## Notes
 
