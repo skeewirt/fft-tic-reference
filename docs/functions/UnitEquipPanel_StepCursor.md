@@ -15,7 +15,7 @@ Moves the Equip & Abilities card's cursor row one step for the pad, and to the r
 ## Behavior
 
 - V: the row is the byte panel +2900; column = row / 5 (0 equipment, 1 abilities), line = row % 5 (+ row / 10). For rows below 10 a horizontal step (sub_1400F6D58 on the column, 0..1) moves to the same line of the other column.
-- V: a vertical step (sub_1400F6DD4 on the line, 0..4) wraps: down from line 4 goes to line 0, up from line 0 to line 4. With the hand-layout byte +2901 set (a two-handed weapon holds both hands) the equipment column's line runs 1..4 and its line 1 is replaced by a fallback row (0 when the dword +2368 is above 0, else -1).
+- V: a vertical step (sub_1400F6DD4 on the line, 0..4) wraps: down from line 4 goes to line 0, up from line 0 to line 4. With the hand-layout byte +2901 set (one weapon over both hand rows) the equipment column's line runs 1..4 (row 0 counts as line 1) and line 1 is the row (dword +2368 <= 0): 1 when +2368 is 0 or less, else 0; rows 0 and 1 are one stop and down from line 4 wraps to it (corrected 2026-12-11: the -1 the variable starts with is used only while the byte is clear, where it is never read). Seen 2026-12-11: the byte was set on a Knight holding an Iron Sword with Doublehand set.
 - V: after the pad step, when the dword +2024 (the radio-button menu's hovered index, -1 when the pointer is on no row) is 0 or more and differs from the row, the row becomes that index: a pointer over a row moves the cursor through this same function.
 - V: when the row changed it writes +2900, focuses the row's node (panel +72 + 56 * row, for rows up to 11) with GUICore_FocusNode, writes the event's byte +8 = 1 and dword +4 = the row, and returns 1; else 0.
 

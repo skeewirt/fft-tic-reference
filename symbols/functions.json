@@ -31654,6 +31654,23 @@
       },
       "doc": "docs/functions/Party_CountUnitsAtLevel.md"
     },
+    "Party_DismissSelected": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:62cf6578317c0bb2148b2db50ed8555a5f63a22b96ba5eabe46ddb651876814b",
+            "insn_count": 48,
+            "mnemonics": "sha256:c6c61f3cc9b5dcb140671dcf3582d87d258d172f53e495fbac5f62a3d590ecf9",
+            "size": 359
+          },
+          "rva": "0x284830",
+          "size": 359
+        }
+      },
+      "doc": "docs/functions/Party_DismissSelected.md"
+    },
     "Party_EggUpkeep": {
       "area": "unit-data",
       "builds": {

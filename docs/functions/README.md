@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3242 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3243 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1856,6 +1856,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Party_AnyItemBelow99](Party_AnyItemBelow99.md) | `0x1402D6688` | [Items and shops](../areas/items.md) | Answers whether any item held by the party has reached a high count. |
 | [Party_CountMasteredJobs](Party_CountMasteredJobs.md) | `0x140348828` | [Job data](../areas/job-data.md) | Counts the generic jobs whose every ability is learned and returns half of that count, capped at 7. |
 | [Party_CountUnitsAtLevel](Party_CountUnitsAtLevel.md) | `0x1400DC698` | [Battle](../areas/battle.md) | True when at least 5 party units have reached a level. |
+| [Party_DismissSelected](Party_DismissSelected.md) | `0x140284830` | [UI framework](../areas/ui-framework.md) | Dismisses the selected party unit (the Status screen's Dismiss, after its confirm): its five items go back to the inventory, its save record is emptied and the roster order is renumbered. |
 | [Party_EggUpkeep](Party_EggUpkeep.md) | `0x140289900` | [Unit data](../areas/unit-data.md) | Per-step upkeep of monster eggs over the 54 save slots: counts down existing eggs and hatches them, and may also create a new egg from a monster that carries an Egg key. |
 | [Party_FindItemWearer](Party_FindItemWearer.md) | `0x140289FAC` | [UI framework](../areas/ui-framework.md) | Finds a party unit wearing an item in one of its five equipment words, to take it from: the unit index (0xFFFF when none) and the slot kind in *out_kind. |
 | [Party_GainGil](Party_GainGil.md) | `0x14030CF38` | [Items and shops](../areas/items.md) | Adds gil to the party for a unit on the player side: an amount, plus a quarter of an item's price when an item id is given. |
