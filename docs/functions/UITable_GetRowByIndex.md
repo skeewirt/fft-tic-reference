@@ -24,6 +24,7 @@ Returns the index-th sub-row of a key in a multi-row UI table, or null.
 ## Referenced by
 
 - Called by: [OpeningCredit_Start](OpeningCredit_Start.md)
+- Observed behaviours: [NxdFetchByCacheCookie](../behaviors/NxdFetchByCacheCookie.md), [NxdTablesLoadedButNeverFetched](../behaviors/NxdTablesLoadedButNeverFetched.md)
 
 ## Notes
 

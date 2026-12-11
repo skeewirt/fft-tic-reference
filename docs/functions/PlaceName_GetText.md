@@ -25,7 +25,7 @@ Returns the text of a PlaceName row (table 85) by its key, or the empty string.
 
 ## Referenced by
 
-- Called by: [ContinuousConfirm_SetMapTitle](ContinuousConfirm_SetMapTitle.md), [ContinuousConfirm_SetPointLabel](ContinuousConfirm_SetPointLabel.md), [MapTitle_SetFromMapId](MapTitle_SetFromMapId.md), [SortieConfirmWindow_Fill](SortieConfirmWindow_Fill.md), [WorldMapBaseList_DrawRow](WorldMapBaseList_DrawRow.md), [WorldMapLocation_FillIconAndNames](WorldMapLocation_FillIconAndNames.md)
+- Called by: [ContinuousConfirm_SetMapTitle](ContinuousConfirm_SetMapTitle.md), [ContinuousConfirm_SetPointLabel](ContinuousConfirm_SetPointLabel.md), [MapText_SetPlaceName](MapText_SetPlaceName.md), [MapTitle_SetFromMapId](MapTitle_SetFromMapId.md), [SortieConfirmWindow_Fill](SortieConfirmWindow_Fill.md), [WorldMapBaseList_DrawRow](WorldMapBaseList_DrawRow.md), [WorldMapLocation_FillIconAndNames](WorldMapLocation_FillIconAndNames.md)
 - Observed behaviours: [MapRowPlaceNameKeys](../behaviors/MapRowPlaceNameKeys.md)
 
 ## Notes

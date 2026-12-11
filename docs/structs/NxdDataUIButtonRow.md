@@ -14,9 +14,9 @@ One row of the nxd.ui_button table (data table). The key is not stored in the ro
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: 20 distinct values, 1 empty. |
-| <a id="unknown08"></a>`0x8` | unknown08 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: 2 distinct values, 20 empty. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="texture_part"></a>`0x4` | texture_part | `string (int32 offset)` | V | Read in the code: Name of the button's texture part; the code formats it into 'ui/platform/<platform>/textureparts/<name>_uitx' and asks the widget for that slot group. Observed in the stock rows: 20 distinct values, 1 empty. |
+| <a id="unknown08"></a>`0x8` | unknown08 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 2 distinct values, 20 empty. |
 
 ## Referenced by
 
@@ -28,4 +28,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 3 of 3 columns not decoded.
+None recorded.

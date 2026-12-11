@@ -20,6 +20,7 @@ Fills the sortie confirm window: title, pictures, three text lines, two faces an
 - V: map argument -> Map (table 60) row, PlaceName_GetText(row dword +8) -> 'TextBoardTitle' / 'Title'; text ids -> 'Text01' (event text), 'Text00' (max units text) and 'Text02' (threat text), node +248.
 - V: the two face arguments go through FaceNumber_Remap and FaceTexture_FormatName into the Eye and Mouth parts of 'FaceL' and 'FaceR'.
 - V: its only caller (SortieConfirm_Open, 0x1402478D4) passes row key 0 (a caller-side address, read in SortieConfirm_Open), so only SortieConfirm row 0's button list can ever be used (that list is empty).
+- V: reads the Map row's +8 (place_name) at 0x14014524C only; the block copy at 0x140144F24 is from another table's row (UITable_GetRowByKey(0x36) at 0x140144EE6).
 
 ## State touched
 

@@ -20,10 +20,12 @@ The body of opcode 0xA9: clears bit 0x40 of the unit's byte +0x12C (300) and set
 - V: row = sub_1403D3AE8(table 305, the unit's byte +345). The routine goes on only when the row is present and either its first qword is negative (then unk_1406F5ED0 is used as its data) or its data pointer is not null.
 - V: bit 0 of the byte at data +8 becomes bit 6 of the unit's byte +300; the other bits of that byte are kept.
 - V: when no row is found the bit stays clear. Returns nothing.
+- V: the CharaPartsDrawParam row byte +8 (column negative_light) is read at 0x14026CA87 and becomes bit 0x40 of the unit byte +300; that bit is the negative-light flag SceneUnit_BuildLightRequest passes on.
 
 ## Referenced by
 
 - Called by: [EventSprite_ApplyPalette](EventSprite_ApplyPalette.md), [SceneUnit_BuildFromQueueEntry](SceneUnit_BuildFromQueueEntry.md), [SceneUnit_RunPlacement](SceneUnit_RunPlacement.md)
+- Observed behaviours: [UnitNegativeLightFlag](../behaviors/UnitNegativeLightFlag.md)
 - Reads tables: [NxdDataCharaPartsDrawParam](../tables/NxdDataCharaPartsDrawParam.md)
 
 ## Notes

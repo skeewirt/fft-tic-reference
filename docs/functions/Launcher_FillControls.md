@@ -16,6 +16,7 @@ Fills the controls list of the launcher guide.
 
 - V: lists the control entries of table 278 (cache qword_143CDA570): column +0x18 for the Enhanced set, column +4 for the Classic set.
 - V: entries 4006..4018 get extra glyph lists.
+- V: UIPadGuide (278) columns: +4 (text) at 0x1401BBC19 or +0x18 (text_2) at 0x1401BBBF4 by the mode byte at +612; the other nine dwords of the row are never read. The six special ids 4006, 4007, 4009, 4014, 4016 and 4018 are expanded with a button-icon list from constant arrays; the others are plain text ids.
 
 ## State touched
 

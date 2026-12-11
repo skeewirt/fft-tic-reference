@@ -14,8 +14,8 @@ The loaded config object; the settings record of ConfigSettings_Serialize starts
 ## Referenced by
 
 - Observed behaviours: [SettingsCloseSavesSystemFile](../behaviors/SettingsCloseSavesSystemFile.md)
-- Read by: [BattleSpoils_Collect](../functions/BattleSpoils_Collect.md), [EventControl_RunningTick](../functions/EventControl_RunningTick.md), [GlobalWork_GetFastForwardMode](../functions/GlobalWork_GetFastForwardMode.md), [Guide_IsUnlocked](../functions/Guide_IsUnlocked.md)
-- Written by: [Guide_MarkShown](../functions/Guide_MarkShown.md), [UIAddonFFTOConfig_OnClose](../functions/UIAddonFFTOConfig_OnClose.md)
+- Read by: [BattleSpoils_Collect](../functions/BattleSpoils_Collect.md), [ConfigMenu_MapValuesToOptionIndices](../functions/ConfigMenu_MapValuesToOptionIndices.md), [EventControl_RunningTick](../functions/EventControl_RunningTick.md), [GlobalWork_GetFastForwardMode](../functions/GlobalWork_GetFastForwardMode.md), [Guide_IsUnlocked](../functions/Guide_IsUnlocked.md), [Input_ApplyPadAssignments](../functions/Input_ApplyPadAssignments.md), [KeyBinding_TryAcceptKey](../functions/KeyBinding_TryAcceptKey.md)
+- Written by: [Config_InitDefaultResolution](../functions/Config_InitDefaultResolution.md), [Config_SetResolutionKey](../functions/Config_SetResolutionKey.md), [Config_StoreSettingValue](../functions/Config_StoreSettingValue.md), [Guide_MarkShown](../functions/Guide_MarkShown.md), [UIAddonFFTOConfig_OnClose](../functions/UIAddonFFTOConfig_OnClose.md)
 
 ## Open questions
 

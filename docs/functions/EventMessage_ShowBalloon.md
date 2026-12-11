@@ -20,6 +20,7 @@ Runs one dialogue balloon of the event window in the Enhanced build, from its op
 - V: each frame while the choice waits it calls EventWindow_ChoiceInput(window, the event button mask, ...); when that reports an answer it writes window +132 minus window +144 to dword 24 of the event variable store (off_1407830D8, so event variable 24 at 0x140D400C0) and returns.
 - V (seen live 2026-12-09, a world scene's choice balloon): a hardware watch on 0x140D400C0 caught the write at 0x14022344F, inside this function, on each confirm; the classic choice loop in EventMessage_Task (the 0xFC case at 0x140224A2B) had no hit while the choice was up.
 - ?: the rest of the balloon (text reveal speed, fast-forward and auto-advance, the page wait) was not read in full.
+- V: the balloon's show / hide animation uses the MessageWindowAnimationType row of its key: duration = MessageWindowAnimation_DurationFrames (0x140223059); the hide state is played with MessageWindow_SwitchAnimationState(-1) and waited on while the duration is above 0 or the hide state is playing (near 0x140223535); then the show state (0); during the text loop MessageWindowAnimation_ForceDrawFlag (0x140222DAA) can force the render flush (0x140222E5C). Stock +4 names are 'ShowSpeedNormal' / 'ShowSpeedFast' / 'ShowSpeedSlow' / 'ShowNormalfont' and so on, +8 the matching 'Hide...' names.
 
 ## State touched
 
@@ -27,7 +28,7 @@ Runs one dialogue balloon of the event window in the Enhanced build, from its op
 
 ## Referenced by
 
-- Observed behaviours: [StoryChoiceBalloon](../behaviors/StoryChoiceBalloon.md)
+- Observed behaviours: [ShopVoiceLineHasVoiceFlag](../behaviors/ShopVoiceLineHasVoiceFlag.md), [StoryChoiceBalloon](../behaviors/StoryChoiceBalloon.md)
 
 ## Notes
 

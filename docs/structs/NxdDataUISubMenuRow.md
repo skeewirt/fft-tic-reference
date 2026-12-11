@@ -14,9 +14,9 @@ One row of the nxd.ui_sub_menu table (data table). The key is not stored in the 
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: empty in every row. |
-| <a id="unknown08"></a>`0x8` | unknown08 | `int32[] {int32 offset; uint32 count}` | ? | Not decoded. Observed in the stock rows: 3 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
+| <a id="tab_texts"></a>`0x8` | tab_texts | `int32[] {int32 offset; uint32 count}` | V | Read in the code: TabBar_SetTable reads the tab title text ids from row + dword(+8) (0x1402A97AC: 4*v5 + *((int*)row+2)) for v5 = 0..min(count,4)-1 and puts each into a tab node's +248. Observed in the stock rows: 3 distinct values. |
 | <a id="unknown10"></a>`0x10` | unknown10 | `int32` | ? | Not decoded. Observed in the stock rows: 1 in every row. |
 
 ## Referenced by
@@ -29,4 +29,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 4 of 4 columns not decoded.
+? 1 of 4 columns not decoded.

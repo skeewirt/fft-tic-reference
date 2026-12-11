@@ -14,9 +14,9 @@ One row of the nxd.telemetry_object table (data table). The key is not stored in
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: empty in every row. |
-| <a id="unknown08"></a>`0x8` | unknown08 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: 74 distinct values, 36 empty. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
+| <a id="name"></a>`0x8` | name | `string (int32 offset)` | V | Read in the code: The object's text; the object lookup returns this string as the object and the list builder refuses an object whose string is empty, so this is the string a telemetry event carries for an object-valued property. Observed in the stock rows: 74 distinct values, 36 empty. |
 | <a id="unknown0c"></a>`0xC` | unknown0c | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 4, 4 distinct values. |
 | <a id="unknown10"></a>`0x10` | unknown10 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 75, 7 distinct values. |
 
@@ -30,4 +30,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 5 of 5 columns not decoded.
+? 2 of 5 columns not decoded.

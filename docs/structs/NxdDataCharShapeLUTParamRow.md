@@ -14,12 +14,12 @@ One row of the nxd.char_shape_lut_param table (data table). The key is not store
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: empty in every row. |
-| <a id="unknown08"></a>`0x8` | unknown08 | `float32` | ? | Not decoded. Observed in the stock rows: 0.225 to 0.9, 7 distinct values. |
-| <a id="unknown0c"></a>`0xC` | unknown0c | `float32` | ? | Not decoded. Observed in the stock rows: 0.175 to 2.5, 11 distinct values. |
-| <a id="unknown10"></a>`0x10` | unknown10 | `int16` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown12"></a>`0x12` | unknown12 | `int16` | ? | Not decoded. Observed in the stock rows: -40 to 16, 10 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
+| <a id="lut_width"></a>`0x8` | lut_width | `float32` | V | Read in the code: The width of the character LUT region (W in the LUT UV formula): the float is copied into the LUT record and later the chara LUT lookup divides the quad's x extent by W*64. Observed in the stock rows: 0.225 to 0.9, 7 distinct values. |
+| <a id="lut_height"></a>`0xC` | lut_height | `float32` | V | Read in the code: The height of the character LUT region (H in the LUT UV formula): the float is copied into the LUT record and later the chara LUT lookup divides the quad's y extent by H*64. Observed in the stock rows: 0.175 to 2.5, 11 distinct values. |
+| <a id="lut_offset_x"></a>`0x10` | lut_offset_x | `int16` | V | Read in the code: The x offset of the character LUT region (P in the LUT UV formula): the short is copied into the LUT record and added to the quad's horizontal extent before dividing by the width. Observed in the stock rows: 0 in every row. |
+| <a id="lut_offset_y"></a>`0x12` | lut_offset_y | `int16` | V | Read in the code: The y offset of the character LUT region (Q in the LUT UV formula): the short is copied into the LUT record and added to the quad's vertical extent before dividing by the height. Observed in the stock rows: -40 to 16, 10 distinct values. |
 
 ## Referenced by
 
@@ -31,4 +31,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 6 of 6 columns not decoded.
+None recorded.

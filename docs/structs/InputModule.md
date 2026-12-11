@@ -21,8 +21,11 @@ The UI input module (g_InputModule): device state, the 256 action rows and the b
 | <a id="context_mask"></a>`0x3598` | context_mask | `uint32` | V | Active input contexts (+13720), written once with 0x15 by InputModule_Init (registry InputContext). | [InputModule_Init](../functions/InputModule_Init.md) |
 | <a id="pad_layout"></a>`0x359C` | pad_layout | `uint8` | V | Pad layout number (+13724) given to InputRows_ApplyPadLayout: 0 or 1 in practice. | [InputRows_ApplyPadLayout](../functions/InputRows_ApplyPadLayout.md), [InputRows_Rebuild](../functions/InputRows_Rebuild.md) |
 | <a id="glyph_set"></a>`0x359D` | glyph_set | `uint8` | V | Byte at +13725: when it changes InputRows_Rebuild swaps the keyboard glyph set. |  |
+| <a id="layout_kind"></a>`0x359E` | layout_kind | `uint8` | V | Input-device layout kind (+13726), stored by InputModule_RefreshKeyboardLayout from the connected device's UIKeyboardLayout row; 2, 3 and 4 select the UIKeyDefine glyph column +0x10 / +0x14 / +0x18, any other value +0x0C (registry InputLayoutKind). |  |
 | <a id="rebuilt_flag_a"></a>`0x359F` | rebuilt_flag_a | `uint8` | V | Set to 1 by InputRows_Rebuild (+13727); its reader was not followed. |  |
+| <a id="ui_flag_35a0"></a>`0x35A0` | ui_flag_35a0 | `uint8` | V | Byte at +13728: when set, UIAddon_ApplyRowToWidget marks a widget (+0x4F) whose UIAddon row +0x1C is 0 (? what sets it). |  |
 | <a id="rebuilt_flag_b"></a>`0x35A2` | rebuilt_flag_b | `uint8` | V | Set to 1 by InputRows_Rebuild (+13730); its reader was not followed. |  |
+| <a id="last_device_id"></a>`0x35A8` | last_device_id | `uint32` | V | The last connected device id (+13736); InputModule_RefreshKeyboardLayout re-picks the layout kind when it changes. |  |
 
 ## Behavior
 

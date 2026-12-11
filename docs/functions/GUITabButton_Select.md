@@ -25,7 +25,7 @@ Selects a tab label component and deselects every sibling tab label under the sa
 
 ## Referenced by
 
-- Called by: [TabRow_SelectTab](TabRow_SelectTab.md), [WorldMapBaseList_SelectTab](WorldMapBaseList_SelectTab.md)
+- Called by: [LoreDictionary_SetCategoryTabs](LoreDictionary_SetCategoryTabs.md), [TabRow_SelectTab](TabRow_SelectTab.md), [WorldMapBaseList_SelectTab](WorldMapBaseList_SelectTab.md)
 
 ## Open questions
 

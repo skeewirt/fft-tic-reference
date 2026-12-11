@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 636, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 123, Tables: 93.
+Functions: 643, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 125, Tables: 93.
 
-## Functions (636)
+## Functions (643)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -117,6 +117,7 @@ Functions: 636, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [BattleCommandUi_SetEntry](../functions/BattleCommandUi_SetEntry.md) | `0x1400E4BDC` | Stores one row of the Abilities menu (its name token and its flags) in the Enhanced command screen; rows past 3 are dropped. |
 | [BattleControl_FrameUpdate](../functions/BattleControl_FrameUpdate.md) | `0x1401EA110` | Per-frame update of the battle control object; its first part sets the fast-forward level in battle straight from the held buttons. |
 | [BattleEntry_LoadFile](../functions/BattleEntry_LoadFile.md) | `0x140284098` | Loads the battle entry file that holds the current battle's unit entries: one of five files of the game data pack, chosen by the battle key. |
+| [BattleInput_Ctor](../functions/BattleInput_Ctor.md) | `0x1401F6C6C` | Initialises the battle input object and builds its list of mouse-collision widgets from the UIMouseCollision table. |
 | [BattleLabel_ShowReactionSignal](../functions/BattleLabel_ShowReactionSignal.md) | `0x14014BFFC` | Draws a plain text label (a BattleSignal title) over a unit, in the TextReaction node. |
 | [BattleLabel_ShowStatusSignal](../functions/BattleLabel_ShowStatusSignal.md) | `0x14014B87C` | Draws a styled status label over a unit: the BattleSignal row's title with the icon of the status that names the row. |
 | [BattleLoad_ClearPartyReserve](../functions/BattleLoad_ClearPartyReserve.md) | `0x14033D7E4` | Battle load step (state 1) that sets three script data pointers and writes scene variable 57 = 0. |
@@ -129,6 +130,7 @@ Functions: 636, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [BattleMenu_RunStep](../functions/BattleMenu_RunStep.md) | `0x1402381C4` | Runs one step of the battle menu step table: sets the current menu and starts the step's task. |
 | [BattleMenuB_ConfirmListEntry](../functions/BattleMenuB_ConfirmListEntry.md) | `0x1402EBA70` | The twin of BattleMenu_ConfirmListEntry over the second menu family's globals: decides whether a confirmed list entry may be used now and, if not, which refusal to show. |
 | [BattleMenuWindows_ShowCommandCard](../functions/BattleMenuWindows_ShowCommandCard.md) | `0x14010182C` | Shows a filled command card in the battle menu windows: the help panel is shown when the card has a job part, and the card is drawn. |
+| [BattleMessage_TickVoiceDelay](../functions/BattleMessage_TickVoiceDelay.md) | `0x1401627B8` | Per-frame step of the battle message panel: counts down the voice delay and plays the line's voice when it runs out (the rest of the step drives the panel's fade states). |
 | [BattleMsg_AnnounceAction](../functions/BattleMsg_AnnounceAction.md) | `0x140238444` | When a unit starts an action: the caster's chant (battle message kind 5, a spell quote and its voice line) or the plain message of kind 7. |
 | [BattleMsg_Dispatch](../functions/BattleMsg_Dispatch.md) | `0x1402387C4` | Fills the battle message record from an event: switches on the message kind and writes the kind and id of up to three record entries, starts the message scene tasks and resets the action-list widget states. |
 | [BattleMsg_PopQueue](../functions/BattleMsg_PopQueue.md) | `0x14020558C` | Shows the newest entry of the battle message queue: sets the battle state to 47 and hands the last entry to BattleMsg_Dispatch(17, code, unit, value, 1, 0). |
@@ -180,6 +182,8 @@ Functions: 636, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [BattleVoice_TickQueue](../functions/BattleVoice_TickQueue.md) | `0x1401EC6F8` | Counts down the delays of queued voice cues and plays the ones that are due. |
 | [BattleVoice_UsesRows2And3](../functions/BattleVoice_UsesRows2And3.md) | `0x1401ECEFC` | Tells whether a voice line may be swapped for rows 2 or 3. |
 | [BattleVoiceGroupRate_Chance](../functions/BattleVoiceGroupRate_Chance.md) | `0x1401ED12C` | Returns the play chance in percent of a voice line for the speaker's group. |
+| [BraveStoryVoice_OpenLine](../functions/BraveStoryVoice_OpenLine.md) | `0x1401E3B90` | Picks a BraveStoryVoice entry for a story message line and opens the line's text with its labels. |
+| [BraveStoryVoice_SetVoiceDelay](../functions/BraveStoryVoice_SetVoiceDelay.md) | `0x1401E3F18` | Reads the delay of a story line's voice from the BraveStoryVoice row and arms the countdown, or plays the voice at once when the delay is 0. |
 | [BTurn_FinishUnit](../functions/BTurn_FinishUnit.md) | `0x140310650` | Ends one unit's turn: clears the active flag and applies the post-turn CT bonus. |
 | [BTurn_IsUnitDone](../functions/BTurn_IsUnitDone.md) | `0x140310704` | Decides whether the active unit has nothing left to do this turn, including the two-unit (partner) case. |
 | [BTurn_MarkActionDone](../functions/BTurn_MarkActionDone.md) | `0x1403105B0` | Records that a unit has used its action and ends the turn if the move was already used. |
@@ -385,6 +389,7 @@ Functions: 636, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [EventPreview_RunJobChangeScreen](../functions/EventPreview_RunJobChangeScreen.md) | `0x140214828` | Opens the in-battle job change screen (the two-figure 'before / after' view) when two battle units carry the job-change flags, and runs it to its end. |
 | [EventUnitStatus_DispatchActiveIcons](../functions/EventUnitStatus_DispatchActiveIcons.md) | `0x140241080` | For one preview unit of an event scene, sends the status icon updater a message for every status the unit currently has. |
 | [EventUnitStatus_SaveAndHide](../functions/EventUnitStatus_SaveAndHide.md) | `0x140241128` | For an event scene, saves the status state of a unit into the event unit store and clears the statuses the scene must not show. |
+| [FacilityVoice_PickLine](../functions/FacilityVoice_PickLine.md) | `0x1401D8E90` | Rolls a facility voice line from a FacilityVoicePattern row: each entry of the row's list has a percent chance. |
 | [Fixed_Sqrt](../functions/Fixed_Sqrt.md) | `0x1402746E8` | Square root of a 20.12 fixed-point number, in 20.12 fixed point. |
 | [Job_ReadLearnedBitsForBattle](../functions/Job_ReadLearnedBitsForBattle.md) | `0x14020D190` | Applies learning by being hit: sets the learned bit of every unlearned slot of the learner's current job that holds the ability that hit (3 bytes at C +162 + 3*index), then posts the learning notification. |
 | [Map_LoadBattleData](../functions/Map_LoadBattleData.md) | `0x140251584` | Loads the per-map data of a battle map: its Move-Find row, its draw-index lists and its 4096-byte map block. |
@@ -429,6 +434,8 @@ Functions: 636, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [PanzerLabel_Open](../functions/PanzerLabel_Open.md) | `0x1401EC278` | Opens the text file of a ScionLabels label and returns the line, waiting until the file is loaded. |
 | [PanzerText_PlayLineVoice](../functions/PanzerText_PlayLineVoice.md) | `0x1401DA210` | Starts the voice of one line of a Panzer text, unless that line's voice already plays. |
 | [Party_CountUnitsAtLevel](../functions/Party_CountUnitsAtLevel.md) | `0x1400DC698` | True when at least 5 party units have reached a level. |
+| [PendingMovie_Commit](../functions/PendingMovie_Commit.md) | `0x140257440` | Hands the pending movie chosen by PendingMovie_Select to the movie-start state and clears the pending slot. |
+| [PendingMovie_Select](../functions/PendingMovie_Select.md) | `0x140257384` | Looks up a movie key in the PSPMovieFile table and remembers the movie that goes with the current shop-mode gate as the movie to play next. |
 | [PlaceName_GetText](../functions/PlaceName_GetText.md) | `0x1400FB44C` | Returns the text of a PlaceName row (table 85) by its key, or the empty string. |
 | [Poach_GiveResult](../functions/Poach_GiveResult.md) | `0x14030AB70` | Gives the result of a Poach action: an item, or gil when the stock is full, and sends the poach notification. |
 | [PreviewUnit_CommandCardKind](../functions/PreviewUnit_CommandCardKind.md) | `0x1400FBB0C` | Which help card a command row of the battle menu gets: 5 when the set is the unit's job command, 6 when it is its second command, 0 otherwise (-1 for a slot past 20). |
@@ -841,7 +848,7 @@ Functions: 636, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (123)
+## Observed behaviours (125)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -899,6 +906,7 @@ Functions: 636, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [EquipCategory35IsAWiredSwordKind](../behaviors/EquipCategory35IsAWiredSwordKind.md) | engine (items, battle formulas, menus) | Equipment category 35 has no stock item, but the code treats it as a kind of sword: it draws and sounds as a sword, counts as a sword for the sword flag, and the weapon formula gives it its own attack value, physical... |
 | [EventUnitFaceOfAScenarioRecord](../behaviors/EventUnitFaceOfAScenarioRecord.md) | engine (turn panel portrait) | A scenario setup record can name one event unit and a portrait code: the turn panel shows that unit's small face with the code instead of the face of its look. |
 | [EveryUnitStartsABattleAtCtZero](../behaviors/EveryUnitStartsABattleAtCtZero.md) | engine | Every unit starts a battle with CT 0; the first turn goes to whoever reaches 100 first, so by Speed. |
+| [FacilityVoiceLineChance](../behaviors/FacilityVoiceLineChance.md) | engine (facility voice lines) | A FacilityVoicePattern row lists lines with a percent chance each; a roll decides whether the line is played. |
 | [FallDamagePerStepOverJump](../behaviors/FallDamagePerStepOverJump.md) | engine (a unit dropping from a height) | A unit that drops more steps than its Jump takes max HP x (the steps beyond Jump) / 10. |
 | [FormulaHandlerContract](../behaviors/FormulaHandlerContract.md) | The 106 ability formula handlers and the blocks they call | What a formula handler may assume and has to leave behind, read from the stock handlers and from Battle_ResolveAction: the frame it is called in, how it says 'no effect', which result fields go together, why it must... |
 | [FormulaIdsWithNoHandlerBody](../behaviors/FormulaIdsWithNoHandlerBody.md) | Formula ids 17, 19, 24, 25 and 70 of the formula registry | Five formula ids have no formula of their own: their registry rows point at an empty function, so an action with one of them keeps the reset result (a hit with no amount and no status) and only the post-processing runs. |
@@ -955,6 +963,7 @@ Functions: 636, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [StatusVisualMasks](../behaviors/StatusVisualMasks.md) | scene unit status visuals | A scene unit carries set and clear masks for status visuals; SceneUnit_ApplyStatusVisuals applies them and redraws the pose, and a scene unit build zeroes the words. |
 | [StockBattleEntryListsHoldAtMostSixteenUnits](../behaviors/StockBattleEntryListsHoldAtMostSixteenUnits.md) | engine data (battle unit counts) | Counted over the stock data, a battle's entry list (not the units on the field) holds at most 12 units in battles the commence check lets start, 12 plus a deployment of 5 making 17 listed; an entry's presence bits... |
 | [StockCuresAreInflictRowsWithTheRemoveFlag](../behaviors/StockCuresAreInflictRowsWithTheRemoveFlag.md) | engine (data of the game's tables) | Every stock cure is an added-effect (inflict) record whose flag byte holds 0x10 (remove the statuses), named by the ability's action record (byte +0x0B) or by the chemist item record (byte +2); read from the game's... |
+| [StoryVoiceDelayBeforeLine](../behaviors/StoryVoiceDelayBeforeLine.md) | engine (battle story lines) | A BraveStoryVoice row delays its spoken line by a number of seconds counted down in the battle message panel. |
 | [TerrainTableOnlyTheHarmfulBitIsRead](../behaviors/TerrainTableOnlyTheHarmfulBitIsRead.md) | engine (terrain properties table, 128 bytes) | The terrain properties table has two halves of 64 bytes indexed by the tile's terrain type (tile byte & 0x3F): an ability id per type and a flag byte per type. |
 | [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md) | engine (battle AI) | The battle AI numbers the units on the field 0, 1, 2... and works only when every number is below 16: with a 17th unit on the field (any team) no AI-controlled unit acts at all, and the first player move-range build... |
 | [TheBattleCaptureCopiesFixedCounts](../behaviors/TheBattleCaptureCopiesFixedCounts.md) | engine (battle capture, mid-battle resume) | The battle capture (Battle_SaveCapture / Battle_RestoreCapture, the data a mid-battle save writes) copies fixed counts: 16 scene units, 15 look pool records, 10 face values and the AI block's first 0x19D0 bytes... |

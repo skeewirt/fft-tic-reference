@@ -14,27 +14,27 @@ One row of the nxd.ui_addon table (data table). The key is not stored in the row
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `int32` | ? | Not decoded. Observed in the stock rows: -100 to 260, 40 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="order"></a>`0x4` | order | `int32` | V | Read in the code: Sub_1401D1C6C stores the row word +4 (0x1401D1CAA movzx ecx,word ptr [rax+4]) at widget+0x3E. Observed in the stock rows: -100 to 260, 40 distinct values. |
 | <a id="path"></a>`0x8` | path | `string (int32 offset)` | M | Measured over every stock row: File paths. Observed in the stock rows: 124 distinct values, 140 empty. |
-| <a id="unknown0c"></a>`0xC` | unknown0c | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown0d"></a>`0xD` | unknown0d | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown0e"></a>`0xE` | unknown0e | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown0f"></a>`0xF` | unknown0f | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown10"></a>`0x10` | unknown10 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown11"></a>`0x11` | unknown11 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown12"></a>`0x12` | unknown12 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown13"></a>`0x13` | unknown13 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown14"></a>`0x14` | unknown14 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown15"></a>`0x15` | unknown15 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown16"></a>`0x16` | unknown16 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown17"></a>`0x17` | unknown17 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown18"></a>`0x18` | unknown18 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="widget_flag_0"></a>`0xC` | widget_flag_0 | `uint8` | V | Read in the code: Sub_1401D1C6C copies the 12 row bytes +0x0c..+0x17 into the low 12 bits of the widget's dword array at +0x58: for byte index i it tests row+0x0c+i (0x1401D1D20 cmp byte ptr [r9],0) and sets/clears bit i of the dword at widget+0x58 (0x1401D1D22/0x1401D1D34). Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="widget_flag_1"></a>`0xD` | widget_flag_1 | `uint8` | V | Read in the code: Sub_1401D1C6C copies the 12 row bytes +0x0c..+0x17 into the low 12 bits of the widget's dword array at +0x58: for byte index i it tests row+0x0c+i (0x1401D1D20 cmp byte ptr [r9],0) and sets/clears bit i of the dword at widget+0x58 (0x1401D1D22/0x1401D1D34). Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="widget_flag_2"></a>`0xE` | widget_flag_2 | `uint8` | V | Read in the code: Sub_1401D1C6C copies the 12 row bytes +0x0c..+0x17 into the low 12 bits of the widget's dword array at +0x58: for byte index i it tests row+0x0c+i (0x1401D1D20 cmp byte ptr [r9],0) and sets/clears bit i of the dword at widget+0x58 (0x1401D1D22/0x1401D1D34). Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="widget_flag_3"></a>`0xF` | widget_flag_3 | `uint8` | V | Read in the code: Sub_1401D1C6C copies the 12 row bytes +0x0c..+0x17 into the low 12 bits of the widget's dword array at +0x58: for byte index i it tests row+0x0c+i (0x1401D1D20 cmp byte ptr [r9],0) and sets/clears bit i of the dword at widget+0x58 (0x1401D1D22/0x1401D1D34). Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="widget_flag_4"></a>`0x10` | widget_flag_4 | `uint8` | V | Read in the code: Sub_1401D1C6C copies the 12 row bytes +0x0c..+0x17 into the low 12 bits of the widget's dword array at +0x58: for byte index i it tests row+0x0c+i (0x1401D1D20 cmp byte ptr [r9],0) and sets/clears bit i of the dword at widget+0x58 (0x1401D1D22/0x1401D1D34). Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="widget_flag_5"></a>`0x11` | widget_flag_5 | `uint8` | V | Read in the code: Sub_1401D1C6C copies the 12 row bytes +0x0c..+0x17 into the low 12 bits of the widget's dword array at +0x58: for byte index i it tests row+0x0c+i (0x1401D1D20 cmp byte ptr [r9],0) and sets/clears bit i of the dword at widget+0x58 (0x1401D1D22/0x1401D1D34). Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="widget_flag_6"></a>`0x12` | widget_flag_6 | `uint8` | V | Read in the code: Sub_1401D1C6C copies the 12 row bytes +0x0c..+0x17 into the low 12 bits of the widget's dword array at +0x58: for byte index i it tests row+0x0c+i (0x1401D1D20 cmp byte ptr [r9],0) and sets/clears bit i of the dword at widget+0x58 (0x1401D1D22/0x1401D1D34). Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="widget_flag_7"></a>`0x13` | widget_flag_7 | `uint8` | V | Read in the code: Sub_1401D1C6C copies the 12 row bytes +0x0c..+0x17 into the low 12 bits of the widget's dword array at +0x58: for byte index i it tests row+0x0c+i (0x1401D1D20 cmp byte ptr [r9],0) and sets/clears bit i of the dword at widget+0x58 (0x1401D1D22/0x1401D1D34). Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="widget_flag_8"></a>`0x14` | widget_flag_8 | `uint8` | V | Read in the code: Sub_1401D1C6C copies the 12 row bytes +0x0c..+0x17 into the low 12 bits of the widget's dword array at +0x58: for byte index i it tests row+0x0c+i (0x1401D1D20 cmp byte ptr [r9],0) and sets/clears bit i of the dword at widget+0x58 (0x1401D1D22/0x1401D1D34). Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="widget_flag_9"></a>`0x15` | widget_flag_9 | `uint8` | V | Read in the code: Sub_1401D1C6C copies the 12 row bytes +0x0c..+0x17 into the low 12 bits of the widget's dword array at +0x58: for byte index i it tests row+0x0c+i (0x1401D1D20 cmp byte ptr [r9],0) and sets/clears bit i of the dword at widget+0x58 (0x1401D1D22/0x1401D1D34). Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="widget_flag_10"></a>`0x16` | widget_flag_10 | `uint8` | V | Read in the code: Sub_1401D1C6C copies the 12 row bytes +0x0c..+0x17 into the low 12 bits of the widget's dword array at +0x58: for byte index i it tests row+0x0c+i (0x1401D1D20 cmp byte ptr [r9],0) and sets/clears bit i of the dword at widget+0x58 (0x1401D1D22/0x1401D1D34). Observed in the stock rows: 0 in every row. |
+| <a id="widget_flag_11"></a>`0x17` | widget_flag_11 | `uint8` | V | Read in the code: Sub_1401D1C6C copies the 12 row bytes +0x0c..+0x17 into the low 12 bits of the widget's dword array at +0x58: for byte index i it tests row+0x0c+i (0x1401D1D20 cmp byte ptr [r9],0) and sets/clears bit i of the dword at widget+0x58 (0x1401D1D22/0x1401D1D34). Observed in the stock rows: 0 in every row. |
+| <a id="preload"></a>`0x18` | preload | `uint8` | V | Read in the code: Sub_1401D1148 (called once when the add-on manager starts): for every row with byte +0x18 != 0 (0x1401D11B5 cmp [rax+18h],bpl) it passes the row's path string to sub_1400F4E24, pre-loading that layout, and skips paths starting with '#'. Observed in the stock rows: 0 to 1, 2 distinct values. |
 | <a id="unknown19"></a>`0x19` | unknown19 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
 | <a id="unknown1a"></a>`0x1A` | unknown1a | `uint8` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown1b"></a>`0x1B` | unknown1b | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="event_guide"></a>`0x1B` | event_guide | `uint8` | V | Read in the code: UIAddon_LoadByPath copies row byte +0x1b to addon+0x2e (0x1401D1B43/0x1401D1B5F). Observed in the stock rows: 0 to 1, 2 distinct values. |
 | <a id="unknown1c"></a>`0x1C` | unknown1c | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown1d"></a>`0x1D` | unknown1d | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="unknown1d"></a>`0x1D` | unknown1d | `uint8` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 to 1, 2 distinct values. |
 | <a id="unknown1e"></a>`0x1E` | unknown1e | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
 | <a id="unknown1f"></a>`0x1F` | unknown1f | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
 | <a id="unknown20"></a>`0x20` | unknown20 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
@@ -49,4 +49,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 23 of 24 columns not decoded.
+? 6 of 24 columns not decoded.

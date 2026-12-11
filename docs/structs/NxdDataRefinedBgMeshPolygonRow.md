@@ -14,12 +14,12 @@ One row of the nxd.refined_bg_mesh_polygon table (data table). The key is not st
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 60, 3 distinct values. |
-| <a id="unknown08"></a>`0x8` | unknown08 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 716, 489 distinct values. |
-| <a id="unknown0c"></a>`0xC` | unknown0c | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="kind"></a>`0x4` | kind | `int32` | V | Read in the code: Polygon kind code that selects which of the four per-layer override arrays the row writes: 32, 40, 52 and 60 are the four accepted values, anything else writes nothing. Observed in the stock rows: 0 to 60, 3 distinct values. |
+| <a id="polygon_index"></a>`0x8` | polygon_index | `int32` | V | Read in the code: Index of the polygon inside the chosen per-layer override array; the write only happens when the index is below that array's stored maximum and the array slot receives the row's 16-bit value. Observed in the stock rows: 0 to 716, 489 distinct values. |
+| <a id="layer"></a>`0xC` | layer | `int32` | V | Read in the code: Map layer index (below 9) of the polygon; it strides the override arrays by 607784 bytes per layer. Observed in the stock rows: 0 in every row. |
 | <a id="refined_bg_mesh_polygon_cond"></a>`0x10` | refined_bg_mesh_polygon_cond | `int32` | M | Measured over every stock row: Every value is a key of nxd.RefinedBgMeshPolygonCond. Observed in the stock rows: 0 to 78, 79 distinct values. |
-| <a id="unknown14"></a>`0x14` | unknown14 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 65535, 15 distinct values. |
+| <a id="override_value"></a>`0x14` | override_value | `int32` | V | Read in the code: The 16-bit value stored into the per-polygon override array at the row's kind, layer and index. Observed in the stock rows: 0 to 65535, 15 distinct values. |
 
 ## Referenced by
 
@@ -31,4 +31,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 5 of 6 columns not decoded.
+None recorded.

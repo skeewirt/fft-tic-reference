@@ -24,7 +24,7 @@ Reuses or creates a 72-byte text resource and opens the file named by a ScionFil
 ## Referenced by
 
 - Appears in flows: [ScenarioTextLoadForEvent](../flows/ScenarioTextLoadForEvent.md)
-- Called by: [MovieSubtitles_Step](MovieSubtitles_Step.md), [PanzerLabel_Open](PanzerLabel_Open.md), [ScenarioText_Load](ScenarioText_Load.md)
+- Called by: [BraveStoryVoice_OpenLine](BraveStoryVoice_OpenLine.md), [MovieSubtitles_Step](MovieSubtitles_Step.md), [PanzerLabel_Open](PanzerLabel_Open.md), [ScenarioText_Load](ScenarioText_Load.md)
 - Reads file formats: [PanzerTextFile](../formats/PanzerTextFile.md)
 
 ## Open questions

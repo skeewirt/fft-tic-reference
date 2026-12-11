@@ -18,6 +18,10 @@ Answers a yes / no question about a unit's reaction voice line by the rule row o
 - V: rule value 0 -> true; 1 -> false; 2 -> sub_14026A508(unit); 3 -> not sub_14026A508(unit); 4 -> a once-per-unit gate in byte_141873180 indexed by the unit (+8) or by the other unit (+8 of the second argument); other values -> true.
 - V: returns false when a row is missing.
 - M: the Ability column holds 0 on 486 rows, 2 on 21 rows and 3 on 5 rows; the rule table has rows 0..3.
+- V: the row's dword +0 is never read; the dwords +4..+0x2C are copied one by one (0x14021798E, 0x140217995, 0x14021799C, 0x1402179A3, 0x1402179AA, 0x1402179B1, 0x1402179B8, 0x1402179BF, 0x1402179C6, 0x1402179CD, 0x1402179D4) into an 11-dword local array and the dword picked by the index argument is selected at 0x1402179DB (columns voice_rule_0..voice_rule_10).
+- V: indices passed by the callers: sub_1401FAEE8 -> 5; sub_14020CC50 -> 6; EffectScript_StartTimelinePhase -> 7 or 8, and 0 or 1 at another call; EffectScript_StartTargetPhase -> 9, 10, 2 and 3; EffectScript_OpRunTargetTimeline -> a variable.
+- V: the once-per-unit gate (rule value 4) tests the first unit for the indices 0, 2, 7 and 9 and the second unit for 1, 3, 4, 8 and 10.
+- ?: which situation each index stands for in the calling scene was not identified.
 
 ## State touched
 

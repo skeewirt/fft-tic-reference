@@ -24,7 +24,7 @@ Resolves a label key through ScionLabels and ScionFiles to a text file and a lin
 
 ## Referenced by
 
-- Called by: [MovieSubtitles_ReadEntry](MovieSubtitles_ReadEntry.md), [PanzerLabel_Open](PanzerLabel_Open.md)
+- Called by: [BraveStoryVoice_OpenLine](BraveStoryVoice_OpenLine.md), [MovieSubtitles_ReadEntry](MovieSubtitles_ReadEntry.md), [PanzerLabel_Open](PanzerLabel_Open.md)
 
 ## Open questions
 

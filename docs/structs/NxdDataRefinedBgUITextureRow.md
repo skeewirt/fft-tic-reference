@@ -14,10 +14,10 @@ One row of the nxd.refined_bg_ui_texture table (data table). The key is not stor
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
 | <a id="refined_bg_ui_texture_frameses"></a>`0x4` | refined_bg_ui_texture_frameses | `int32[] {int32 offset; uint32 count}` | M | Measured over every stock row: Every value is a key of nxd.RefinedBgUITextureFrames. Observed in the stock rows: 19 distinct values. |
-| <a id="unknown0c"></a>`0xC` | unknown0c | `int16` | ? | Not decoded. Observed in the stock rows: 1 to 3, 2 distinct values. |
-| <a id="unknown0e"></a>`0xE` | unknown0e | `int16` | ? | Not decoded. Observed in the stock rows: 0 to 29, 2 distinct values. |
+| <a id="frames_per_step"></a>`0xC` | frames_per_step | `int16` | V | Read in the code: The frame timer of each UI-texture slot advances by delta/frames_per_step per rendered frame, so a value of 3 changes the texture every third frame. Observed in the stock rows: 1 to 3, 2 distinct values. |
+| <a id="frame_count"></a>`0xE` | frame_count | `int16` | V | Read in the code: The number of animation frames of the slot's texture; the frame timer wraps modulo this value. Observed in the stock rows: 0 to 29, 2 distinct values. |
 | <a id="unknown10"></a>`0x10` | unknown10 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 6, 2 distinct values. |
 | <a id="unknown11"></a>`0x11` | unknown11 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 5, 2 distinct values. |
 
@@ -31,4 +31,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 5 of 6 columns not decoded.
+? 2 of 6 columns not decoded.

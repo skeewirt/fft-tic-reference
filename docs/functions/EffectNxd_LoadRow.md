@@ -23,6 +23,7 @@ Reads the Enhanced parameter row of the current effect from the RefinedVFXTextur
 - V (2026-11-12): the field it writes at rendererSlot + 88 (g_CharaRenderer + 0x24418 for the effect slot) is written by this function (through rcx + 0x58) and set to -1 at 0x140319FBE (Effect_RunStateMachine) and 0x14031A760 (sub_14031A740); a scan of every instruction for the displacement 0x24418 found no reader (a read through another base register is not excluded: I).
 - V: the first argument is g_CharaRenderer + 0x243C0 (148416; the caller computes it, so the offset is not in this body): row +0x1A -> renderer +148508, row +0x1B -> +148510, the effect id -> +148504.
 - V: readers: renderer +148508 by HdLayer_BuildTextures (slots 299..346) and HdLayer_MarkEffectRecord; +148510 by EffectScript_RunColourTracks (the third colour track's drawing slot).
+- V: the RefinedVFXCameraControl byte +0x0E (0x1400D276F) is the 'disable' column: non-zero sets the lead-in and closing key indexes (+5812, +6276) to -1 and skips the rest.
 
 ## State touched
 

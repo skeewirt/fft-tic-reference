@@ -14,7 +14,7 @@ One row of the nxd.achievement table (English text table; the other languages sh
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
 | <a id="telemetry_achievement"></a>`0x4` | telemetry_achievement | `int32` | M | Measured over every stock row: Every value is a key of nxd.TelemetryAchievement-en. Observed in the stock rows: 0 to 1049, 51 distinct values. |
 | <a id="counter"></a>`0x8` | counter | `int32` | V | Read in the code: Id of the UserSituation counter that the counter-type achievements test (value read from g_UserSituation +24 + 4*id, or +104 + 4*id when the bank bit of +16 is set). Observed in the stock rows: 0 to 2, 3 distinct values. |
 | <a id="threshold"></a>`0xC` | threshold | `int32` | V | Read in the code: The counter achievement is earned when the counter named by +8 is at least this value; 0 never earns. Observed in the stock rows: 0 to 2040, 8 distinct values. |
@@ -32,4 +32,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 1 of 7 columns not decoded.
+None recorded.

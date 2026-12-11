@@ -19,7 +19,7 @@ Ends the UI fade state given (fade +24 = 0).
 
 ## Referenced by
 
-- Called by: [BattleEvent_StartFromVar39](BattleEvent_StartFromVar39.md), [Boot_Update](Boot_Update.md), [OpeningScene_Start](OpeningScene_Start.md), [OpeningTask_10](OpeningTask_10.md), [TitleScene_Task](TitleScene_Task.md), [TitleScene_Update](TitleScene_Update.md), [UISaveLoad_StateEnter](UISaveLoad_StateEnter.md)
+- Called by: [BattleEvent_StartFromVar39](BattleEvent_StartFromVar39.md), [BattleMessage_TickVoiceDelay](BattleMessage_TickVoiceDelay.md), [Boot_Update](Boot_Update.md), [OpeningScene_Start](OpeningScene_Start.md), [OpeningTask_10](OpeningTask_10.md), [TitleScene_Task](TitleScene_Task.md), [TitleScene_Update](TitleScene_Update.md), [UISaveLoad_StateEnter](UISaveLoad_StateEnter.md)
 - Observed behaviours: [FadeLayerRequesterMasks](../behaviors/FadeLayerRequesterMasks.md), [TransitionRowColumns](../behaviors/TransitionRowColumns.md)
 
 ## Open questions

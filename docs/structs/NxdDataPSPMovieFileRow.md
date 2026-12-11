@@ -14,9 +14,9 @@ One row of the nxd.psp_movie_file table (data table). The key is not stored in t
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 22, 8 distinct values. |
-| <a id="unknown08"></a>`0x8` | unknown08 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 15, 15 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="movie"></a>`0x4` | movie | `int32` | V | Read in the code: The movie id used when g_ShopModeGate is 0; the id is stored as the pending movie to play. Observed in the stock rows: 0 to 22, 8 distinct values. |
+| <a id="movie_shop"></a>`0x8` | movie_shop | `int32` | V | Read in the code: The movie id used when g_ShopModeGate is nonzero; the id is stored as the pending movie to play. Observed in the stock rows: 0 to 15, 15 distinct values. |
 
 ## Referenced by
 
@@ -28,4 +28,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 3 of 3 columns not decoded.
+None recorded.

@@ -22,6 +22,10 @@ Mirror of GUIWidget_Show: marks a widget hidden, plays the Hide state of its roo
 - Calls: [GUIWidget_FindFirstKind1Component2](GUIWidget_FindFirstKind1Component2.md), [GUINode_StopState](GUINode_StopState.md), [GUINode_PlayStateAtFrame](GUINode_PlayStateAtFrame.md), [GUIOwners_PostEvent](GUIOwners_PostEvent.md)
 - Reads: [g_UINameTable](../globals/g_UINameTable.md)
 
+## Referenced by
+
+- Called by: [UIAddon_PreloadStep](UIAddon_PreloadStep.md)
+
 ## Notes
 
 The name is ours (IDB: sub_1403F93F8). sub_140134EC8 sits in the job tree address range (next to JobTree_OnCursorLeave at 0x1401346D4) and sub_1401D1BA0 / sub_1401D1EAC next to the JobTree_HandleInput helpers (I that they are tree code).

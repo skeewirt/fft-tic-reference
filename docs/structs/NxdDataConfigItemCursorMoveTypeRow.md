@@ -14,11 +14,11 @@ One row of the nxd.config_item_cursor_move_type table (data table). The key is n
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown08"></a>`0x8` | unknown08 | `int32` | ? | Not decoded. Observed in the stock rows: 3541 to 3542, 2 distinct values. |
-| <a id="unknown0c"></a>`0xC` | unknown0c | `int32` | ? | Not decoded. Observed in the stock rows: 3539 to 3540, 2 distinct values. |
-| <a id="unknown10"></a>`0x10` | unknown10 | `int32` | ? | Not decoded. Observed in the stock rows: 3585 to 3586, 2 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="value"></a>`0x4` | value | `int32` | V | Read in the code: The option's stored value: ConfigMenu_ReadSettings compares it with the live setting (cmp [row+4] at 0x14018D645) to find which option is selected. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="unknown08"></a>`0x8` | unknown08 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 3541 to 3542, 2 distinct values. |
+| <a id="help_text"></a>`0xC` | help_text | `int32` | V | Read in the code: ConfigMenu_SetHelpText item 16: when g_InputModule+13696 != 1 it reads row+0x0c as the help text id (the mov eax,[rax+0Ch] load in the item-16 block of 0x1401928AC). Observed in the stock rows: 3539 to 3540, 2 distinct values. |
+| <a id="help_text_2"></a>`0x10` | help_text_2 | `int32` | V | Read in the code: ConfigMenu_SetHelpText item 16: when g_InputModule+13696 == 1 it reads row+0x10 instead of +0x0c as the help text id (the second load in 0x1401928AC). Observed in the stock rows: 3585 to 3586, 2 distinct values. |
 
 ## Referenced by
 
@@ -30,4 +30,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 5 of 5 columns not decoded.
+None recorded.

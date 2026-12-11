@@ -14,8 +14,8 @@ One row of the nxd.chapter_file table (data table). The key is not stored in the
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="picture"></a>`0x4` | picture | `uint8` | V | Read in the code: 1 makes the chapter play its picture add-on (UIAddonFFTOChapterPicture, layout 0x1D) with the chapter byte at +5 as its parameter; 0 skips the picture. Observed in the stock rows: 0 to 1, 2 distinct values. |
 | <a id="chapter"></a>`0x5` | chapter | `uint8` | M | Measured over every stock row: Every value is a key of nxd.Chapter-en. Observed in the stock rows: 0 to 4, 5 distinct values. |
 
 ## Referenced by
@@ -28,4 +28,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 2 of 3 columns not decoded.
+None recorded.

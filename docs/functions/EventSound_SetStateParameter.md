@@ -15,6 +15,7 @@ Sets the event sound state parameter from a SeadStateParameter key.
 ## Behavior
 
 - V: when g_ShopModeGate == 1: stores the value at +1312 and, when SeadStateParameter (table 235) has that key, calls sub_14009B298(qword_143CD9B60, "enhanced_event_state", (float) row +8).
+- V: the row dword +8 is read with a convert-to-float (0x1401D72A1 and 0x1401D72B4) and passed as the third argument to the sound manager call named 'enhanced_event_state'; +0 and +4 of the row are never read. The battle twin is BattleSound_SetStateParameter.
 
 ## State touched
 

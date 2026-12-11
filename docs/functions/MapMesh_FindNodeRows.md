@@ -15,6 +15,7 @@ Finds the RefinedBgMeshNode rows of one map and variation: a pointer to the firs
 ## Behavior
 
 - V: reads the table by id 153 (cached); needs a triple-keyed table; searches the file's set index for the map, then the child set for the variation, then the first row through the three keys.
+- V: no row field is read in this function; it only returns the entry array and the count for (map key, variation); the row columns are read by MapMesh_InitNodeFlags, MapMesh_NodeMode and MapMesh_NodeFlag16.
 
 ## State touched
 

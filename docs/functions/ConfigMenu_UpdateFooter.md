@@ -23,6 +23,7 @@ Chooses the guide bar key (UIButtonGuide row) for the current row and state.
 
 ## Referenced by
 
+- Called by: [ConfigMenu_OnRowValueChanged](ConfigMenu_OnRowValueChanged.md)
 - Reads tables: [NxdDataConfigItem](../tables/NxdDataConfigItem.md)
 
 ## Notes

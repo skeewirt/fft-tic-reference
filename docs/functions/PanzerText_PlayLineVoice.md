@@ -23,7 +23,7 @@ Starts the voice of one line of a Panzer text, unless that line's voice already 
 ## Referenced by
 
 - Appears in flows: [MovieSubtitleStepPerFrame](../flows/MovieSubtitleStepPerFrame.md)
-- Called by: [BarProfitMessage_Queue](BarProfitMessage_Queue.md), [MovieSubtitles_Step](MovieSubtitles_Step.md), [UnitMessage_Queue](UnitMessage_Queue.md)
+- Called by: [BarProfitMessage_Queue](BarProfitMessage_Queue.md), [BattleMessage_TickVoiceDelay](BattleMessage_TickVoiceDelay.md), [BraveStoryVoice_SetVoiceDelay](BraveStoryVoice_SetVoiceDelay.md), [MovieSubtitles_Step](MovieSubtitles_Step.md), [UnitMessage_Queue](UnitMessage_Queue.md)
 - Reads file formats: [PanzerTextFile](../formats/PanzerTextFile.md)
 
 ## Open questions

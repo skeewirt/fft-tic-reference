@@ -22,6 +22,7 @@ Applies one layer's records of the loaded map block to the draw tables and, for 
 - ?: no code reading those four battle control fields was found (the constructor clears them; BattleControl_FrameUpdate works near +689100 only).
 - V: a mesh load that returns 0 is followed by MapTextures_Reset, the id fields of the texture set, MapTextures_LoadSystemSlots, MapTextures_LoadMapSlots and MapAnim_Load; any other result skips all of them (the result is tested right after the call).
 - V: ids 15 and 33 skip the texture steps as well; id 53 sets one extra node bit; ids 6, 62 and 92 adjust single stock tile records.
+- V: the constructor of the battle control block (sub_1401E9B1C) sets +689064 = 1, +689072 = 0, +689076 = 2.0 and +689084 = 0, and a scan of every function finds no reader of +689068, +689072, +689084 or +689088 (the block's address is passed to two callees that ignore it): the Map variation columns unknown30 and unknown34 therefore end in dead stores.
 
 ## State touched
 
@@ -31,7 +32,7 @@ Applies one layer's records of the loaded map block to the draw tables and, for 
 ## Referenced by
 
 - Called by: [MapBlock_RunCommand](MapBlock_RunCommand.md)
-- Observed behaviours: [AFailedMeshLoadSkipsEveryLaterRendererStep](../behaviors/AFailedMeshLoadSkipsEveryLaterRendererStep.md), [MapVariationChosenBySceneVariables](../behaviors/MapVariationChosenBySceneVariables.md)
+- Observed behaviours: [AFailedMeshLoadSkipsEveryLaterRendererStep](../behaviors/AFailedMeshLoadSkipsEveryLaterRendererStep.md), [MapVariationChosenBySceneVariables](../behaviors/MapVariationChosenBySceneVariables.md), [TableValuesStoredButNeverRead](../behaviors/TableValuesStoredButNeverRead.md)
 
 ## Open questions
 

@@ -2,7 +2,7 @@
 
 Name-to-id tables the engine builds at runtime (sampler, texture and constant-buffer slots, ...): every entry with its id, its value and its meaning.
 
-70 records. Format of a record: [kinds/registry.json](../../kinds/registry.json). Data: [data/registries.jsonl](../../data/registries.jsonl).
+78 records. Format of a record: [kinds/registry.json](../../kinds/registry.json). Data: [data/registries.jsonl](../../data/registries.jsonl).
 
 | Name | Area | Summary |
 |---|---|---|
@@ -21,6 +21,8 @@ Name-to-id tables the engine builds at runtime (sampler, texture and constant-bu
 | [ClassicLayoutScriptOpcodesPart](ClassicLayoutScriptOpcodesPart.md) | [UI framework](../areas/ui-framework.md) | The slots of the 22-slot layout script table (image address 0x140693110, run by ClassicUi_RunLayoutScript, end opcode 22): the long list handler and three small rectangle handlers. |
 | [ClassicMenuControllers](ClassicMenuControllers.md) | [UI framework](../areas/ui-framework.md) | The per-screen controllers of the classic menu system: one contiguous array of input steps at 0x140681400, 55 filled slots (0 to 45 and 48 to 56; 46, 47 and 57 are null), with a further entry at index 58. |
 | [ClassicSubtitleState](ClassicSubtitleState.md) | [UI framework](../areas/ui-framework.md) | The state names of the classic-movie subtitle window and the UIClassicSubtitles line_layout value that picks each. |
+| [ConfigItemControlKind](ConfigItemControlKind.md) | [UI framework](../areas/ui-framework.md) | The values of ConfigItem control_kind (+4): the kind of control a settings row draws. |
+| [ConfigSettingIdResolution](ConfigSettingIdResolution.md) | [UI framework](../areas/ui-framework.md) | The ConfigItem setting ids (+8, a 16-bit id) that Config_ResolveSettingValue resolves through an option table; the paired +0x0C default is a row id of that table. |
 | [CreditLineType](CreditLineType.md) | [UI framework](../areas/ui-framework.md) | The line types of UICreditRow (line_type) and the builder CreditRoll_Step calls for each. |
 | [EffectCallbacks](EffectCallbacks.md) | [Battle](../areas/battle.md) | The 198 effect callbacks (tbl_EffectCallbacks, 0x1406759C0) that effect script opcodes 0x06 / 0x07 attach or call by number: 25 distinct functions. |
 | [EffectScriptOpcodes](EffectScriptOpcodes.md) | [Battle](../areas/battle.md) | The opcodes of the effect scripts run by EffectScript_Run (handler table tbl_EffectScriptHandlers, 0x1406830F0, 120 slots, opcode = instruction word & 0x1FF). |
@@ -34,6 +36,7 @@ Name-to-id tables the engine builds at runtime (sampler, texture and constant-bu
 | [FadeLayerColourKinds](FadeLayerColourKinds.md) | [UI framework](../areas/ui-framework.md) | The fade kinds FadeLayer_GetColours knows, with the start and end colour each gives. |
 | [GuideIconGlyph](GuideIconGlyph.md) | [UI framework](../areas/ui-framework.md) | The guide icon numbers (UIButtonGuide guide_icon / guide_icon_2) and the glyph GuideIcon_ToGlyph draws for them. |
 | [InputContext](InputContext.md) | [Input](../areas/input.md) | The input contexts an action row can belong to: the row's mask against the module's context mask. |
+| [InputLayoutKind](InputLayoutKind.md) | [Input](../areas/input.md) | The input-device layout kind (g_InputModule byte +13726): which UIKeyDefine glyph column sub_1400F6B5C reads. |
 | [ItemCategories](ItemCategories.md) | [Items and shops](../areas/items.md) | The item categories: the stock first-id thresholds of Item_FindCategoryIndex, the record kind of each category (which sub-record table it has) and the menu group Item_MenuCategory gives it. |
 | [ItemClassNumbers](ItemClassNumbers.md) | [Items and shops](../areas/items.md) | The item class numbers (item class n is allowed to a job when bit 7 - n % 8 of byte n / 8 of its exe.job equip_flags is set; the class is the equip_category of the item's exe.item row) with their names. |
 | [JobIdSpace](JobIdSpace.md) | [Job data](../areas/job-data.md) | What a job id (the byte in save record +2 and work record +3) means to the code, and the job index the per-job arrays use for it. |
@@ -44,8 +47,11 @@ Name-to-id tables the engine builds at runtime (sampler, texture and constant-bu
 | [LegacyWorldMainMenuRows](LegacyWorldMainMenuRows.md) | [UI framework](../areas/ui-framework.md) | The rows of node 4 of the old world menu (the old main world menu): row -> next node -> what it opens. |
 | [LegacyWorldMenuNodes](LegacyWorldMenuNodes.md) | [UI framework](../areas/ui-framework.md) | The node tree of the old world menu: four tables of 21 node records of 88 bytes, one per text language (tbl_LegacyWorldMenuStateLang0 0x14080CAB0, Lang1 0x14080D1F0, Lang3 0x14080D930, Lang2 0x14080E070). |
 | [LocationsListInputActions](LocationsListInputActions.md) | [Input](../areas/input.md) | The input actions (rows of the game's input action table) that the Locations list and the old menu number entries read, with their keyboard keys from the table. |
+| [MapMeshNodeFadeModes](MapMeshNodeFadeModes.md) | [Graphics](../areas/graphics.md) | The values of the RefinedBgMeshNode fade_mode column (row +8) as the mesh stepping code uses them. |
 | [MovieControllerFlag](MovieControllerFlag.md) | [UI framework](../areas/ui-framework.md) | The movie controller flag bits Movie_Start sets from the MovieData row (MovieController +24). |
 | [NewUnitStartRows](NewUnitStartRows.md) | [Unit data](../areas/unit-data.md) | The four start rows that Unit_RollStartingStats reads: base and random span of the five stat accumulators in whole raw units, and the seven starting equipment words; a new unit's row is its kind (gender), never its job. |
+| [OpeningCreditKinds](OpeningCreditKinds.md) | [UI framework](../areas/ui-framework.md) | The kind values of the UIOpCredit rows (row +4) and the start routine OpeningCredit_Start calls for each. |
+| [PauseControlIndex](PauseControlIndex.md) | [UI framework](../areas/ui-framework.md) | The eight pause controls (Pause columns control_0..control_7, +0x10..+0x17): the index passed to PauseManager_SetControl. |
 | [ProfitResultKinds](ProfitResultKinds.md) | [UI framework](../areas/ui-framework.md) | The kinds of the result record ProfitResultPanel_Fill reads (its dword 1): what the line reports. |
 | [SamplerSlots](SamplerSlots.md) | [Graphics](../areas/graphics.md) | The sampler names of the render device (31 live) and their slot ids. |
 | [SceneUnitDrawFlagBits](SceneUnitDrawFlagBits.md) | [Battle](../areas/battle.md) | The bits of the scene unit's draw flag word (SceneUnitSlot +0x18). |
@@ -54,6 +60,7 @@ Name-to-id tables the engine builds at runtime (sampler, texture and constant-bu
 | [SpriteNumberTables](SpriteNumberTables.md) | [Graphics](../areas/graphics.md) | Every table the executable indexes by sprite number, with the row count, the bound the code applies. |
 | [SystemBonusLinkTargets](SystemBonusLinkTargets.md) | [UI framework](../areas/ui-framework.md) | The table ids a system-bonus link column can name. |
 | [TablesAndTheirReaders](TablesAndTheirReaders.md) | [Data access](../areas/data.md) | Which functions read some character, animation, battle and texture tables (table id, cache global), found by a census of every NxdRegistry_Find and UITable_* call site; only the tables of this round are listed. |
+| [TelemetryPropertyRefKinds](TelemetryPropertyRefKinds.md) | [UI framework](../areas/ui-framework.md) | The kind numbers a TelemetryEvent property reference can carry (TelemetryEventPropertyRef +0) and the table each names. |
 | [TextColourModes](TextColourModes.md) | [UI framework](../areas/ui-framework.md) | The colour modes of a text node's four colours (fill, outline, glow, shadow) as GUITextNode_Draw combines them through UIColor_CombineSlot. |
 | [TextIdKinds](TextIdKinds.md) | [Data access](../areas/data.md) | The 32 text-id kinds: the 5 bits of a text id, their base (kind x 0x800) and the pool or source each selects. |
 | [TextLanguageCodes](TextLanguageCodes.md) | [Data access](../areas/data.md) | The text language codes the game keeps at `g_LanguageInfo`+8, with the language pack and the name suffix each one selects. |
@@ -67,6 +74,7 @@ Name-to-id tables the engine builds at runtime (sampler, texture and constant-bu
 | [UIAnimCurves](UIAnimCurves.md) | [UI framework](../areas/ui-framework.md) | The easing curves of UI keyframes: curve id to blend function of the position t within a key interval (UIAnim_Curve). |
 | [UIButtonGuideKeysOfGeneralOptions](UIButtonGuideKeysOfGeneralOptions.md) | [UI framework](../areas/ui-framework.md) | The guide bar keys (`UIButtonGuide` rows, UI table 33) the settings screen uses, with the text id of each sub-row; 'right' marks sub-rows drawn on the right (byte +37 `Unknown25`). |
 | [UIDialogRowsOfSettings](UIDialogRowsOfSettings.md) | [UI framework](../areas/ui-framework.md) | The UIDialog rows (nxd 34, `UITable_GetRow(34, row)`) the settings screens and neighbours use, and the UI texts they quote. |
+| [UiPlatformFolder](UiPlatformFolder.md) | [UI framework](../areas/ui-framework.md) | The platform value at dword_141D3B9C4 and the folder name UIButton_BindTexturePart builds the texture part path with. |
 | [UISaveLoadDialogStates](UISaveLoadDialogStates.md) | [Save data](../areas/save-data.md) | The save/load agent's dialog block states (ids 0..2). |
 | [UISaveLoadStates](UISaveLoadStates.md) | [Save data](../areas/save-data.md) | The save/load agent's eleven states (ids 0..10). |
 | [UiScriptOpcodes](UiScriptOpcodes.md) | [UI framework](../areas/ui-framework.md) | The 29-slot handler table (image address 0x1406838F0) that UiScript_Run indexes with the opcode byte of each record; the conditional handlers also index it for the records they govern. |

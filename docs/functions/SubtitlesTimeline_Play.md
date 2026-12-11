@@ -16,6 +16,7 @@ Plays one step of the subtitle timeline on a subtitle component: optionally clea
 
 - V: UISubtitlesTimeline (table 142) row `step`: the component is row +0xC (node at ui +48 + 8 * component); when the row byte +0x14 is set the component's text is cleared first (SubtitlesTimeline_SetText with an empty string).
 - V: the state name is row +0x4, or row +0x10 when flag == 0 and that string is non-empty; the state is played on the component.
+- V: component = row dword +0xC (0x14018183A); when the node at ui + 8 * component + 48 exists and the row byte +0x14 is set (0x14018185C) the text is cleared first; the state name is the row +4 string (0x140181886) unless the caller flag is 0 and the +0x10 string (0x1401818A3) is non-empty; the function also sets the node's +416 to 1. The caller is the movie subtitle step (0x1401810F4), which passes the player byte +0x44 as the flag.
 
 ## State touched
 

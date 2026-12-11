@@ -26,7 +26,7 @@ Turns the pending source pixels into a GPU texture (or updates the existing one)
 
 ## Referenced by
 
-- Called by: [HdGroup_BuildPiece](HdGroup_BuildPiece.md), [HdLayer_BuildTextures](HdLayer_BuildTextures.md), [sub_14041E05C](sub_14041E05C.md)
+- Called by: [EffectRenderer_Init](EffectRenderer_Init.md), [HdGroup_BuildPiece](HdGroup_BuildPiece.md), [HdLayer_BuildTextures](HdLayer_BuildTextures.md), [MapUITextures_Load](MapUITextures_Load.md), [sub_14041E05C](sub_14041E05C.md)
 
 ## Notes
 

@@ -23,6 +23,7 @@ Builds the lesson list of one Lessons tab.
 
 ## Referenced by
 
+- Called by: [GuideMenu_ShowPage](GuideMenu_ShowPage.md)
 - Observed behaviours: [GuideListsAndAutoShowRule](../behaviors/GuideListsAndAutoShowRule.md)
 
 ## Open questions

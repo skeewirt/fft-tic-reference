@@ -2,9 +2,9 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 217, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 4, Flows: 7, Observed behaviours: 68, Tables: 47.
+Functions: 232, Structures: 65, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 4, Flows: 7, Observed behaviours: 70, Tables: 47.
 
-## Functions (217)
+## Functions (232)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -14,6 +14,7 @@ Functions: 217, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [BattleLoad_StepFresh](../functions/BattleLoad_StepFresh.md) | `0x1403044EC` | State machine of one battle scene load: prepares, builds the roster queue, loads every queued look through CharaPalette_ReloadForShape and starts the battle turn engine. |
 | [BattleWepFile_Load](../functions/BattleWepFile_Load.md) | `0x14026EA7C` | Puts the battle weapon and effect file (format BattleWepFile) into place: the weapon palettes and the effect palettes into two tables of the sprite state, and its three 4-bit pictures and one palette row into the... |
 | [BlendDesc_FromWords](../functions/BlendDesc_FromWords.md) | `0x140051284` | Unpacks packed render-target blend words into the Direct3D 12 blend description array of a pipeline state. |
+| [Brightness_ApplyRow](../functions/Brightness_ApplyRow.md) | `0x1400B6CF8` | Fetches the Brightness row of the chosen setting and hands its value to the renderer. |
 | [Camera_UpdateMatrices](../functions/Camera_UpdateMatrices.md) | `0x1403A5674` | Per-frame update of a render camera (vftable faith::Graphics::Object::Camera slot at 0x140720AF8): rebuilds its view matrix, projection matrix, view-projection matrix, inverses, and sets a 'changed' flag when... |
 | [Camera_UpdateSecondaryView](../functions/Camera_UpdateSecondaryView.md) | `0x1403A5ECC` | Tail of Camera_UpdateMatrices: builds the second view (the one belonging to the render target object at target+32), its view-projection and inverse, with the same epsilon dirty tracking. |
 | [Camera_UploadSceneConstants](../functions/Camera_UploadSceneConstants.md) | `0x1403A6240` | Second camera vtable function (0x140720B00): updates the camera-relative origin, the double-buffered matrix history, and writes the 1040-byte scene constant block (matrices current and previous) into a mapped GPU... |
@@ -40,6 +41,7 @@ Functions: 217, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [EffectGroup_UpdateChildren](../functions/EffectGroup_UpdateChildren.md) | `0x140313390` | Steps each child effect object of the current effect group and frees the ones that report they are finished. |
 | [EffectObject_Alloc](../functions/EffectObject_Alloc.md) | `0x140310A60` | Takes one object from a pool of 976-byte effect objects and returns its index (0 when the pool is empty). |
 | [EffectObject_Free](../functions/EffectObject_Free.md) | `0x140310AE0` | Returns an effect object to the pool: unlinks it from the used list and pushes it on the free list head. |
+| [EffectRenderer_Init](../functions/EffectRenderer_Init.md) | `0x1400CEB4C` | Initialises the post-effect renderer block (g_CharaRenderer + 148512): loads the PostEffect row 0 picture, then the first row of the four lookup tables and binds the sampler names. |
 | [EventFade_ApplyToUnitGroup](../functions/EventFade_ApplyToUnitGroup.md) | `0x140241EC4` | Applies a colour fade to every drawn unit of a scene group (or to one unit). |
 | [FaceNumber_Remap](../functions/FaceNumber_Remap.md) | `0x1400F8338` | Replaces a few face numbers by the face the UI shows for them; every other number passes unchanged. |
 | [FaceTexture_FormatName](../functions/FaceTexture_FormatName.md) | `0x1400FC22C` | Formats the texture name of a face: the format string of UI texture path row 4 with the face number and the colour. |
@@ -67,6 +69,7 @@ Functions: 217, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [HdLayer_BuildTextures](../functions/HdLayer_BuildTextures.md) | `0x140415D30` | The battle HD layer's texture pass: for every draw record of the frame it finds or builds the texture of its sheet piece and palette, and writes the texture id into the record. |
 | [HdLayer_FrameUpdate](../functions/HdLayer_FrameUpdate.md) | `0x140257B18` | Per-frame step of the battle HD layer: refreshes it, builds the frame's draw primitives and recomputes the 14 draw-mode-variant depth biases. |
 | [HdLayer_MarkEffectRecord](../functions/HdLayer_MarkEffectRecord.md) | `0x14041EA74` | Clears an effect draw record's +24 and marks +20 when the refined effect texture flag applies. |
+| [HdLayer_ReadUnitLightRecord](../functions/HdLayer_ReadUnitLightRecord.md) | `0x140415BF4` | Copies the light record of a unit into the HD layer's unit entry; a non-zero record byte turns the light factor negative. |
 | [HdLayer_ResolveQuadTexture](../functions/HdLayer_ResolveQuadTexture.md) | `0x14041AE44` | For a battle HD draw quad, turns its draw id (quad +64) into the HD layer's texture slot and finds or adds the quad's sheet piece in the matching sheet group; then writes the quad's vertices. |
 | [HdQuad_CopyFromDrawQuad](../functions/HdQuad_CopyFromDrawQuad.md) | `0x14025DB94` | Copies a draw quad's colour bytes and, with enhanced graphics, its HD draw id and palette words into the quad record the battle HD layer reads. |
 | [HdQuad_SheetRect](../functions/HdQuad_SheetRect.md) | `0x14041AC00` | Turns a battle HD draw quad's four UV pairs into the sheet rectangle its texture piece is cut from, and makes the quad's UVs relative to that piece. |
@@ -86,14 +89,25 @@ Functions: 217, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [LookPool_ClaimForSprite](../functions/LookPool_ClaimForSprite.md) | `0x140268FF4` | Finds or claims the look pool record for a sprite number and returns its index, or 0xFFFF when all 15 records are in use. |
 | [LookPool_ResetForBattleLoad](../functions/LookPool_ResetForBattleLoad.md) | `0x14026F5CC` | Clears the scene-unit in-use flags and the look pool claims before a battle load, and resets the load state machine. |
 | [LookQueue_Add](../functions/LookQueue_Add.md) | `0x1403041A4` | Appends one entry to the 16-entry look load queue that CharaPalette_ReloadForShape later turns into scene units. |
+| [MapAnim_LookupStep](../functions/MapAnim_LookupStep.md) | `0x1400C7734` | Looks up the animation entry for an animation id among the entries the map's RefinedBgAnim rows produced and returns the two step values and their masks. |
+| [MapMesh_NodeFlag16](../functions/MapMesh_NodeFlag16.md) | `0x1400C92C8` | Returns the byte +0x16 of a mesh node's RefinedBgMeshNode row (0 when there is no row): whether the node takes part in overlays and mouse picking. |
+| [MapMesh_NodeIsInvisible](../functions/MapMesh_NodeIsInvisible.md) | `0x1400C9244` | Tests a mesh node's two invisibility thresholds against a value and says whether its primitive is skipped. |
+| [MapMesh_NodeMode](../functions/MapMesh_NodeMode.md) | `0x1400C9324` | Returns the fade mode of a mesh node: the RefinedBgMeshNode row's dword +8, or 0 when the node has no row. |
 | [MapTextures_InitSet](../functions/MapTextures_InitSet.md) | `0x1400CA3C0` | Clears a map texture set to its empty state (MapTextures_Reset is a different function, 0x1400CA95C). |
+| [MapUITextures_GetFrameTexture](../functions/MapUITextures_GetFrameTexture.md) | `0x1400D578C` | Returns the texture handle of a UI texture slot's frame from the 40-byte per-slot records. |
+| [MapUITextures_Load](../functions/MapUITextures_Load.md) | `0x1400CAF20` | Loads the map's user-interface texture slots (1..19) from RefinedBgUITexture and RefinedBgUITextureFrames rows and fills the per-slot animation arrays. |
 | [ModelSkeleton_BuildBoneLinks](../functions/ModelSkeleton_BuildBoneLinks.md) | `0x1403BD428` | Builds the list of bone links of a loaded model by matching its bone names against the 33 bone name pairs. |
 | [NameSlotTable_Lookup](../functions/NameSlotTable_Lookup.md) | `0x140089280` | Turns a shader resource name (constant buffer, texture or sampler) into a small dense slot id, adding the name to the table the first time it is seen. |
 | [Opening_LoadBackground](../functions/Opening_LoadBackground.md) | `0x140380020` | Loads one of the opening's background images into a buffer, unless it is the one loaded last. |
 | [Palette_ConvertToRgba](../functions/Palette_ConvertToRgba.md) | `0x14025EB10` | Converts a 16- or 256-colour palette of 15-bit words into 32-bit colours with alpha. |
 | [PartyUnit_BuildJobRecord](../functions/PartyUnit_BuildJobRecord.md) | `0x1402B5644` | Returns the classic-graphics face value of a save unit record: it finds the record's portrait code the way sub_14032AB3C does (marker, job byte, job row), from its own copy of the code words, and turns the code into... |
+| [PermanentVfx_InitTables](../functions/PermanentVfx_InitTables.md) | `0x1403107EC` | Builds the permanent-effect tables and copies the 22 draw-flag words of RefinedPermanentVFX into the renderer. |
 | [Pixels_ExpandToRgba](../functions/Pixels_ExpandToRgba.md) | `0x14041DDB0` | Expands a block of 4-, 8-, 16- or 32-bit pixels into 32-bit texels. |
 | [PortraitCode_FillCell](../functions/PortraitCode_FillCell.md) | `0x1402E16A8` | Turns a portrait code into the classic portrait atlas cell of a draw record and its colour, and returns the code's low byte. |
+| [PostEffectDepthLut_Load](../functions/PostEffectDepthLut_Load.md) | `0x1400CE9FC` | Loads a PostEffectDepthLUT row (table 284) into the target half of the renderer block's depth lookup values. |
+| [PostEffectDof_Apply](../functions/PostEffectDof_Apply.md) | `0x1400D1AB8` | Applies a PostEffectDOF row (table 227): turns its range values into the near and far depth-of-field distances around the map's focus distance. |
+| [PostEffectDof_LoadRow](../functions/PostEffectDof_LoadRow.md) | `0x1400D1F54` | Reads a PostEffectDOF row (table 227, cached in qword_143CD9F78) into the renderer block's depth-of-field values. |
+| [PostEffectLut_Load](../functions/PostEffectLut_Load.md) | `0x1400D24CC` | Loads a PostEffectLUT row (table 285) as the target colour of the renderer block's colour lookup. |
 | [PostTarget_DrawFitted](../functions/PostTarget_DrawFitted.md) | `0x1403CB9C4` | Draws one textured quad from a render-target descriptor (136-byte entries at unk_142C819D0) into the current UI render target, fitted into the 16:9 area of the window, with the layer-composite selector #9 in... |
 | [Prim_QueueDrawModeChange](../functions/Prim_QueueDrawModeChange.md) | `0x14031E238` | Appends a draw-mode change record to a draw list bucket. |
 | [Prim_QueueKind6Record](../functions/Prim_QueueKind6Record.md) | `0x14031E0E8` | Appends a kind-6 record (command byte 0xF3, constant 576) built from a rectangle to a draw list bucket. |
@@ -135,6 +149,7 @@ Functions: 217, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [SceneUnit_ApplyStatusTint](../functions/SceneUnit_ApplyStatusTint.md) | `0x140269330` | Gives a scene unit its colours: a status tint chosen from the unit's flag dword, or the plain row with the ambient light when no tint flag is set. |
 | [SceneUnit_ApplyStatusVisuals](../functions/SceneUnit_ApplyStatusVisuals.md) | `0x1401FAF54` | Applies a scene unit's status visual set / clear masks and redraws the pose. |
 | [SceneUnit_BuildFromQueueEntry](../functions/SceneUnit_BuildFromQueueEntry.md) | `0x14026EB74` | Builds the scene unit of one look queue entry: takes a scene-unit slot, claims the look pool record of the sprite, picks the palette row, loads the pool's palette and frames, sets the HD sheet slot and links the unit... |
+| [SceneUnit_BuildLightRequest](../functions/SceneUnit_BuildLightRequest.md) | `0x1402705E0` | Builds the 24-byte light request of a scene unit and hands it to CharaRender_UnitLight. |
 | [SceneUnit_EntryById](../functions/SceneUnit_EntryById.md) | `0x1402EFF34` | Returns a scene unit entry of the selector scenes (564 bytes each at 0x1408E6CB0) by its id, or null. |
 | [SceneUnit_FillSpriteRecord](../functions/SceneUnit_FillSpriteRecord.md) | `0x1402C2520` | Builds a work record from the selector-scene unit entry named by the object's byte +180 and fills the object's sprite record (+188) with its preview shape. |
 | [SceneUnit_LoadExtraPage](../functions/SceneUnit_LoadExtraPage.md) | `0x14026C2E8` | Gives a scene unit one of the two extra sprite pages for its second-sheet frames (special poses such as a punch) and points that page's HD sheet slot at the unit's second sheet entry. |
@@ -226,7 +241,7 @@ Functions: 217, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [WinRec_SetRect](../functions/WinRec_SetRect.md) | `0x140379AAC` | Fills one window record from a rectangle and a texture page number, derives the page's packed texture word, and finishes through `sub_1402B4F0C` with the rectangle's width and height. |
 | [WinRec_SetSource](../functions/WinRec_SetSource.md) | `0x140379D34` | Fills a window record's texture source fields from a packed source descriptor, a flags value and an extra qword. |
 
-## Structures (59)
+## Structures (65)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
@@ -243,12 +258,16 @@ Functions: 217, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [ExtraSpritePage](../structs/ExtraSpritePage.md) | 31976 | One of the two extra sprite pages (0x140CE3260 and 0x140CEAF48). |
 | [FixedRampBlockRow](../structs/FixedRampBlockRow.md) | 16 | One block of ResultLabelScaleCurves. |
 | [HdSheetGroup](../structs/HdSheetGroup.md) | 21144 | One of the 20 sheet groups of the battle HD layer (g_HdSheetGroups): a sheet entry kept in memory and the textures cut from it, one per piece and palette. |
+| [HdUnitLightRecord](../structs/HdUnitLightRecord.md) | 40 | One per-slot light record of the HD character renderer, at [g_CharaRenderer + 148128] + 328 + 40 x slot (a slot of 16 or more is taken as 0). |
 | [ItemScreenPaletteRow](../structs/ItemScreenPaletteRow.md) | 2 | One row of the ItemScreenPalette table. |
 | [LookPoolRecord](../structs/LookPoolRecord.md) | 13014 | One of the 15 sprite records at 0x140D005A0 (stride 0x32D6) that hold the loaded graphics of a look; records are shared by every unit that has the same sprite number. |
 | [LookQueueEntry](../structs/LookQueueEntry.md) | 32 | One entry of the 16-entry load queue that Battle_BuildRosterTeam, Battle_AddJoinedUnit and the scene preview code fill (LookQueue_Add) and CharaPalette_ReloadForShape consumes; entry n starts at 0x141856728 + 32 * n... |
+| [MapAnimSetEntry](../structs/MapAnimSetEntry.md) | 8 | One entry of a map mesh set's animation table (mesh +3111840, 32 entries of 8 bytes): the kind and the animation id of one RefinedBgAnim row. |
 | [MapCornerPatchRecord](../structs/MapCornerPatchRecord.md) | 16 | One 16-byte record of a map's corner weld list: it welds the corner of a map quad to a vertex of a map triangle and hides the triangle. |
 | [MapDrawIndexListRecord](../structs/MapDrawIndexListRecord.md) | 24 | One row of the MapDrawIndexLists table. |
+| [MapMeshNodeSlot](../structs/MapMeshNodeSlot.md) | 36 | One of the 32 node slots of a loaded map mesh set (36 bytes each, starting at mesh +5764996): the start flags a RefinedBgMeshNode row gives the node and the two invisibility thresholds of its... |
 | [MapResourcePair](../structs/MapResourcePair.md) | 8 | One file request of a battle map's resource list (exe.map.resource_files): which file to read and how many bytes. |
+| [MapUiTextureSlotArrays](../structs/MapUiTextureSlotArrays.md) |  | The per-slot arrays of the map UI texture manager (20 slots, object at g_CharaRenderer +148104): the frame timer, frame count, speed and pin flags loaded from RefinedBgUITexture rows. |
 | [NameSlotTable](../structs/NameSlotTable.md) |  | A name-to-slot table of the render device (constant buffers, textures, samplers): names hashed into a tree, each with a dense slot id. |
 | [NxdDataDepthBiasRow](../structs/NxdDataDepthBiasRow.md) | 12 | One row of the nxd.depth_bias table (data table). |
 | [NxdDataPostEffectDepthLUTRow](../structs/NxdDataPostEffectDepthLUTRow.md) | 40 | One row of the nxd.post_effect_depth_lut table (data table). |
@@ -273,10 +292,12 @@ Functions: 217, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [PartyFaceIndexRow](../structs/PartyFaceIndexRow.md) | 1 | One face record index. |
 | [PartyFaceRecordRow](../structs/PartyFaceRecordRow.md) | 12 | One portrait rectangle record. |
 | [PortraitCodeRow](../structs/PortraitCodeRow.md) | 2 | One portrait code word. |
+| [PostEffectBlock](../structs/PostEffectBlock.md) |  | The post-effect renderer block at g_CharaRenderer +148512: current, start and target values of the glare, colour lookup, depth lookup and depth-of-field effects that the map variation and event rows drive. |
 | [RenderContext](../structs/RenderContext.md) | 6032 | The per-thread draw state every pass fills before it packs a command: sort key, clip rectangle, render target, blend and raster words, vertex/index buffers and three binding tables (constant buffers, textures... |
 | [Renderer](../structs/Renderer.md) |  | The renderer object (global g_Renderer): output size, the render-target table and the per-type target slot tables, and the UI manager. |
 | [RgbaColourRow](../structs/RgbaColourRow.md) | 4 | One row of GfxColourCubePalette. |
 | [SceneSpriteFaceRow](../structs/SceneSpriteFaceRow.md) | 4 | One face number. |
+| [SceneUnitLutBlock](../structs/SceneUnitLutBlock.md) | 20 | The block of a scene unit object at +960..+979 that sub_14027032C fills from the CharShape row and its CharShapeShadowSize and CharShapeLUTParam rows (through CharaRender_LookupLutParams). |
 | [SceneUnitSlot](../structs/SceneUnitSlot.md) | 1352 | One of the 16 scene-unit records at 0x140D30038 (stride 0x548) that SceneUnit_BuildFromQueueEntry builds for a queued unit; the code addresses it by the pointer it returns, the in-use dword sits 8 bytes before that... |
 | [ShopScreenPaletteRow](../structs/ShopScreenPaletteRow.md) | 2 | One row of the ShopScreenPalette table. |
 | [SlotPermutationRow](../structs/SlotPermutationRow.md) | 16 | One row of SceneSlotPermutations. |
@@ -309,12 +330,13 @@ Functions: 217, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [g_Renderer](../globals/g_Renderer.md) | `0x143CDA098` | `Renderer *` | The renderer object: output size (+6568 / +6572), the render-target table (+20832, 40 B per target), the per-type target and slot tables (+23736, +24224) and the UI manager (+37936). |
 | [g_SceneIdWord](../globals/g_SceneIdWord.md) | `0x141848BB0` | `uint16` | Scene id word; Unit_GetSpriteSetId and SceneUnit_EntryById take the selector branch (scene unit entries) when it is 21, 43, 44 or 51. |
 
-## Registries (4)
+## Registries (5)
 
 | Name | Summary |
 |---|---|
 | [CharAnimStepOpcodes](../registries/CharAnimStepOpcodes.md) | The CharAnimSeq opcodes CharaAnim_Step acts on; every other value is a no-op step. |
 | [LayerPassKeys](../registries/LayerPassKeys.md) | The pass constants OR-ed into the 64-bit sort key of the layer commands. |
+| [MapMeshNodeFadeModes](../registries/MapMeshNodeFadeModes.md) | The values of the RefinedBgMeshNode fade_mode column (row +8) as the mesh stepping code uses them. |
 | [SamplerSlots](../registries/SamplerSlots.md) | The sampler names of the render device (31 live) and their slot ids. |
 | [SpriteNumberTables](../registries/SpriteNumberTables.md) | Every table the executable indexes by sprite number, with the row count, the bound the code applies. |
 
@@ -375,7 +397,7 @@ Functions: 217, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [PartyMenuFaceChain](../flows/PartyMenuFaceChain.md) | How a party unit's face reaches a menu with enhanced graphics: the save record's marker and job give a look index, the index a portrait code, the code a byte and a colour, the byte a face number through the face... |
 | [UiLayerComposite](../flows/UiLayerComposite.md) | One frame of UI, layer by layer, in the order the game does it: how a widget becomes layers, which target a layer's draws go to, when that target is cleared, what runs on it, and how it is blended onto the frame. |
 
-## Observed behaviours (68)
+## Observed behaviours (70)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -422,6 +444,7 @@ Functions: 217, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [MidBattleJoinLoadsLooks](../behaviors/MidBattleJoinLoadsLooks.md) | engine (battle join) | A unit that joins mid-battle is queued by Battle_AddJoinedUnit and loaded by running the look loader once per frame until it returns 0; the loader's file reads are synchronous. |
 | [NamedCharactersKeepTheirOwnLookWhateverTheirJob](../behaviors/NamedCharactersKeepTheirOwnLookWhateverTheirJob.md) | engine (unit look by character byte) | A named character (character byte +0 of the save, party or battle record below 0x80, e.g. |
 | [OnlyTenDistinctLooksDrawCorrectly](../behaviors/OnlyTenDistinctLooksDrawCorrectly.md) | engine (battle unit looks, Enhanced) | A battle can load up to 15 distinct looks (the look pool), but only the units whose look takes pool records 0..9 draw correctly; looks in records 10..14 draw as scrambled pieces, and a 16th distinct look crashes the... |
+| [PermanentVfxDrawFlags](../behaviors/PermanentVfxDrawFlags.md) | engine (permanent effects) | The 22 RefinedPermanentVFX rows give each permanent effect a small draw-flag word that the effect sprite builders copy into every sprite record. |
 | [PoolRecordKeepsItsSpriteAcrossTheReset](../behaviors/PoolRecordKeepsItsSpriteAcrossTheReset.md) | engine (battle sprite loading) | A look pool record keeps the sprite it holds (byte +1) after LookPool_ResetForBattleLoad, and the load pass skips the classic file of a queued sprite that any record's +1 already names; only the battle setup clears... |
 | [PortraitCodeIsAByteOnTheSaveRecordPath](../behaviors/PortraitCodeIsAByteOnTheSaveRecordPath.md) | engine (party faces) | On the save-record path a portrait code can only carry 256 distinct faces: the code reader refuses a code with bit 8 or 9 and the cell function returns the low byte. |
 | [RasterizerSnapsTo1_256Px](../behaviors/RasterizerSnapsTo1_256Px.md) | GPU (the test machine's GPU and driver) | Vertex positions are snapped to 1/256 of a pixel (rounded to nearest) before rasterization, so a UI quad at a third of a pixel (the 2/3 screen scale) is drawn from slightly moved corners and samples its texture at... |
@@ -444,6 +467,7 @@ Functions: 217, Structures: 59, Globals: 14, Registries: 4, Shaders: 9, Shader p
 | [UnitFaceIndexReadsTheTableAfterTheHdTable](../behaviors/UnitFaceIndexReadsTheTableAfterTheHdTable.md) | engine (party faces) | Unit_GetFaceIndex reads the face index of a monster job from the table right after the HD sheet entry table, through a virtual base that falls inside the HD table, so an address-range census counts it as an HD reader... |
 | [UnitFigureRenderSlotNumbers](../behaviors/UnitFigureRenderSlotNumbers.md) | engine (menu unit figures) | Every unit figure a menu draws is registered under a render slot number 0..255; the Change Job list, the Job Tree and the Status header each use fixed numbers, so two figures registered under one number draw as one. |
 | [UnitMovementAnimationTables](../behaviors/UnitMovementAnimationTables.md) | engine (unit sprite animation) | Eight data tables, one per sprite class, hold the unit's movement animations only (standing, walking, floating, turning, jumping, a few single-frame poses): a row per step, keyed by animation id and step number... |
+| [UnitNegativeLightFlag](../behaviors/UnitNegativeLightFlag.md) | engine (unit lighting) | A CharaPartsDrawParam row can make a unit's light negative: the flag travels from the table to the HD light factor. |
 | [UnormStoreRoundsHalfDown](../behaviors/UnormStoreRoundsHalfDown.md) | GPU (the test machine's GPU and driver) | When a shader stores a float into an 8-bit UNORM target, an exact half rounds down: 16.5 stores 16, 9.5 stores 9. |
 | [VertexColourBytesTruncated](../behaviors/VertexColourBytesTruncated.md) | engine (UI node colours) | A UI node's vertex colour reaches the shader as bytes: each channel is the product of the node colour and its opacity, truncated to an integer. |
 | [WordSeventeensArithmeticReachesNewSheetGroups](../behaviors/WordSeventeensArithmeticReachesNewSheetGroups.md) | engine (battle unit looks, Enhanced HD) | Every look past the 10th draws correctly in HD, with its own portrait, once it has a sheet group of its own: the code of sheet word 17 computes slot and group from the draw id by arithmetic that continues past its... |

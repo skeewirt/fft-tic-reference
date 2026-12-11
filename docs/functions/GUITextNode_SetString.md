@@ -23,7 +23,7 @@ Sets a text node's string; marks the layout dirty only when it differs. Always s
 
 ## Referenced by
 
-- Called by: [BUi_CommandAddonFillActionMenu](BUi_CommandAddonFillActionMenu.md), [GUITextNode_SetTextExpanded](GUITextNode_SetTextExpanded.md), [GUITextNode_SetTextFormat](GUITextNode_SetTextFormat.md), [GuideBar_LayoutRow](GuideBar_LayoutRow.md), [MapTitleLabel_SetText](MapTitleLabel_SetText.md), [TextSlot_Apply](TextSlot_Apply.md), [UIGadgetFFTOJobDetailWindow_SetJob](UIGadgetFFTOJobDetailWindow_SetJob.md), [sub_1401A1D78](sub_1401A1D78.md)
+- Called by: [BUi_CommandAddonFillActionMenu](BUi_CommandAddonFillActionMenu.md), [GUITextNode_SetTextExpanded](GUITextNode_SetTextExpanded.md), [GUITextNode_SetTextFormat](GUITextNode_SetTextFormat.md), [GuideBar_LayoutRow](GuideBar_LayoutRow.md), [LandscapeLabel_Show](LandscapeLabel_Show.md), [LandscapeLabel_ShowByParity](LandscapeLabel_ShowByParity.md), [MapText_SetPlaceName](MapText_SetPlaceName.md), [MapTitleLabel_SetText](MapTitleLabel_SetText.md), [TextSlot_Apply](TextSlot_Apply.md), [UIGadgetFFTOJobDetailWindow_SetJob](UIGadgetFFTOJobDetailWindow_SetJob.md), [sub_1401A1D78](sub_1401A1D78.md)
 - Observed behaviours: [GUITextNodeStringSource](../behaviors/GUITextNodeStringSource.md)
 
 ## Notes

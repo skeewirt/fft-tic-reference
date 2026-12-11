@@ -35,7 +35,7 @@ One 72-byte variation element of a Map row (nxd 60, the array named by the row's
 | <a id="background_color_2_green"></a>`0x40` | background_color_2_green | `int16` | V | Byte 5 of colour 2; same rule. |
 | <a id="background_color_2_blue"></a>`0x42` | background_color_2_blue | `int16` | V | Byte 6 of colour 2; same rule. |
 | <a id="unknown44"></a>`0x44` | unknown44 | `uint8` | V | Not read by any code (0 on every stock element). |
-| <a id="unknown45"></a>`0x45` | unknown45 | `uint8` | V | Stored as a dword into the mesh set at +6070656 by MapRenderer_ApplyMapRow; its one reader, the large draw function sub_1403CDA40, tests it to decide whether to set a float triple from three globals (? what the triple does). |
+| <a id="use_scene_light_color"></a>`0x45` | use_scene_light_color | `uint8` | V | Stored as a dword into the mesh set at +6070656 by MapRenderer_ApplyMapRow; its one reader, DrawList_Submit (0x1403CDA40), tests it at 0x1403CE386: when it is non-zero the block is drawn with the scene's light colour (the three floats at 0x142E8006C..0x142E80074 that sub_14027AB34 computes), when it is 0 the block keeps its own colour (where the three values go after the branch: ?). |
 | <a id="lut_row_offset"></a>`0x46` | lut_row_offset | `uint8` | V | Stored at renderer sub-object +1097; for quads of kind 15 sub_14041AE44 passes it to CharaRender_LutUvForQuad, which adds it to the two vertical LUT coordinates (I: which scene objects are kind 15 quads was not followed). |
 | <a id="unknown47"></a>`0x47` | unknown47 | `uint8` | V | Stored inverted (value == 0) into renderer byte +147905 by MapRenderer_ApplyMapRow; no reader of that byte was found (? meaning). |
 
@@ -54,4 +54,4 @@ Detail and evidence: the function sheets MapRow_SelectVariation, MapRenderer_App
 
 ## Open questions
 
-? the meaning of +0x30, +0x34, +0x45 and +0x47, and the drawn effect of effect_scale; what the loaders do with the random-battle lighting kind.
+? the meaning of +0x30, +0x34 and +0x47 (they are stored into fields no code was found to read), and the drawn effect of effect_scale; what the loaders do with the random-battle lighting kind.

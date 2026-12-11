@@ -21,7 +21,7 @@ Finds the top-level widget that a key (name string + hash) names, walking the wi
 
 ## Referenced by
 
-- Called by: [GUICore_GetFocus](GUICore_GetFocus.md)
+- Called by: [GUICore_GetFocus](GUICore_GetFocus.md), [UIMouseCollision_FindWidget](UIMouseCollision_FindWidget.md)
 - Observed behaviours: [BattleCommandMenuStates](../behaviors/BattleCommandMenuStates.md)
 
 ## Notes

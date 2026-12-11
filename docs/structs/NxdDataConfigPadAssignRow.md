@@ -14,9 +14,9 @@ One row of the nxd.config_pad_assign table (data table). The key is not stored i
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `int32[] {int32 offset; uint32 count}` | ? | Not decoded. Observed in the stock rows: 4 distinct values. |
-| <a id="unknown0c"></a>`0xC` | unknown0c | `int32[] {int32 offset; uint32 count}` | ? | Not decoded. Observed in the stock rows: 4 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="unknown04"></a>`0x4` | unknown04 | `int32[] {int32 offset; uint32 count}` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 4 distinct values. |
+| <a id="icon_ids"></a>`0xC` | icon_ids | `int32[] {int32 offset; uint32 count}` | V | Read in the code: Sub_1401925E8 builds the row's icon string: for i = 0..count-1 it formats '<icon=%u>' from the dword at row + dword(+0x0c) + 4*i (0x1401926A7 loads the offset, the loop then reads the elements), count = row+0x10. Observed in the stock rows: 4 distinct values. |
 
 ## Referenced by
 
@@ -28,4 +28,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 3 of 3 columns not decoded.
+None recorded.

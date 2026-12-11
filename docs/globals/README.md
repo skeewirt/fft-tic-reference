@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-372 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+379 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -12,6 +12,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_AbilityKind1_ItemByAbility](g_AbilityKind1_ItemByAbility.md) | `0x140785E18` | `uint8[14]` | The Item-command table: 14 bytes, ability 368 + i maps to item 240 + i (items 240..253). |
 | [g_AbilityKind2_ThrowCategory](g_AbilityKind2_ThrowCategory.md) | `0x140789290` | `uint8[12]` | The Throw table: 12 equip-category bytes, ability 382 + i maps to one category. |
 | [g_AbilityMpCost](g_AbilityMpCost.md) | `0x1407B078E` | `uint8` | The MP cost of the action being started or previewed: the action row's cost byte, halved for a unit with the halving passive; zero when no cost applies. |
+| [g_AchievementArrayTable](g_AchievementArrayTable.md) | `0x143CDA0A0` | `UI system` | Cache of the AchievementArray table (213); read only by AchievementArray_FindListEntry |
 | [g_ActionEffectBusy](g_ActionEffectBusy.md) | `0x140CDB824` | `battle presentation / animation` | int32: not 0 while an action's effect is busy: each battle frame sets it to 2 when EffectSequence_Run reports a running entry and 0 when not (sub_140210AF0, esi = 2 there), 1 while the effect's data still loads... |
 | [g_ActionExp](g_ActionExp.md) | `0x1407B078A` | `uint8` | The largest EXP the current action earned over its targets (g_FormulaBlock +0x1A): BattleResult_RaiseActionExp raises it, Battle_AwardUnitJp adds it to the actor's EXP and gives JP only when it is not 0. |
 | [g_ActionItemIdByte](g_ActionItemIdByte.md) | `0x1407B077E` | `uint8` | The item-id byte the battle action resolver leaves for the item formulas: the item id's low byte plus 0x10, so the formulas rebuild the id by adding 0xF0. |
@@ -175,7 +176,9 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_FloatOneAndHalf](g_FloatOneAndHalf.md) | `0x140722E0C` | `float` | The read-only float 1.5 the code multiplies by: among its 13 code references, Battle_AwardUnitJp's equipment JP Boost (mulss at 0x1402835F3). |
 | [g_FormulaBlock](g_FormulaBlock.md) | `0x1407B0770` | `uint8[16]` | The block the action resolver and the formula handlers share, 0x48 bytes from 0x1407B0770: the request's action type, the ability being worked out (the word at +8, address 0x1407B0778), the weapon or item word, the... |
 | [g_FrameTimestamp](g_FrameTimestamp.md) | `0x143CD9B68` | `int64 (1/300000 s)` | Latest accepted frame timestamp, written by App_RunFrame and read by the frame limiter. |
+| [g_GameAchievementManager](g_GameAchievementManager.md) | `0x143CD9E30` | `UI system` | Pointer to the achievement manager singleton (class GameAchievementManager, 3520 bytes): descriptor count at +24, 24-byte descriptors at +32, hash map at +1224, per-achievement bytes at +3343.., per-list mark bytes... |
 | [g_GameModeTypesTable](g_GameModeTypesTable.md) | `0x143CDA088` | `battle` | Cache of the GameModeTypes table (88): one row per battle state, read by the battle state switches (mouse select, turn panel, camera, tile marks, timeline refresh) |
+| [g_GameTelemetryManager](g_GameTelemetryManager.md) | `0x143CD9E78` | `UI system` | Pointer to the telemetry manager singleton (class GameTelemetryManager): four vtables at +0 / +8 / +16 / +24; built by GameTelemetryManager_Construct. |
 | [g_GameUIManager](g_GameUIManager.md) | `0x143CD9DC8` | `void *` | The game's UI manager object: the movie controller flags are at +0xE0 and the movie host at +200 (record MovieController). |
 | [g_GenerateAttackTeamManager](g_GenerateAttackTeamManager.md) | `0x143CDA740` | `GenerateAttackTeamManager *` | The deployment screen's state object (vtable ffto::Game::Battle::GenerateAttackTeamManager, 0xBC0 bytes, allocated and built by Battle_Init, freed by its two destructors with the same size): the capacity at +0x40... |
 | [g_GlobalWork](g_GlobalWork.md) | `0x143CD9DD0` | `GlobalWork *` | Singleton ffto::Game::GlobalWork (136 bytes, vtable 0x140713EA8, created by sub_1400B532C): fast-forward level +0x58, frame step +0x5C, fast-forward mode +0x60 (record GlobalWork). |
@@ -318,6 +321,10 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_SystemBonusItemContentsTable](g_SystemBonusItemContentsTable.md) | `0x143CDA428` | `UI system` | Cache of the SystemBonusItemContents table (296); read by SystemBonus_Grant, sub_1401007E0, SystemBonus_Refresh and SystemBonusConfirm_FillContents |
 | [g_SystemBonusItemTable](g_SystemBonusItemTable.md) | `0x143CDA420` | `UI system` | Cache of the SystemBonusItem table (297); read by SystemBonus_Refresh |
 | [g_SystemBonusSpecialItemTable](g_SystemBonusSpecialItemTable.md) | `0x143CDA400` | `UI system` | Cache of the SystemBonusSpecialItem table (295); read by SystemBonus_Grant, sub_1401007E0 and SystemBonus_Refresh |
+| [g_TelemetryAchievementTable](g_TelemetryAchievementTable.md) | `0x143CDA0B0` | `UI system` | Cache of the TelemetryAchievement-en table (173); read by Achievement_LookupTelemetryRow and the telemetry achievement getters |
+| [g_TelemetryEventTable](g_TelemetryEventTable.md) | `0x143CDA0D8` | `UI system` | Cache of the TelemetryEvent table (133); read by the telemetry event list, descriptor and value functions |
+| [g_TelemetryObjectTable](g_TelemetryObjectTable.md) | `0x143CDA0C0` | `UI system` | Cache of the TelemetryObject table (314); read by the telemetry object list, descriptor and name functions |
+| [g_TelemetryStatTable](g_TelemetryStatTable.md) | `0x143CDA0D0` | `UI system` | Cache of the TelemetryStat table (134); read by the telemetry stat list, descriptor and name functions |
 | [g_TextCommandSlot](g_TextCommandSlot.md) | `0x140D40940` | `ptr` | The callback slot the battle text command installs: sub_140243390 is stored here and every branch of the text dispatcher calls it. |
 | [g_TextPoolTable](g_TextPoolTable.md) | `0x140D40990` | `char *[32]` | The thirty-two text-pool pointers the generic decoder indexes by a text id's five kind bits. |
 | [g_TextureTable](g_TextureTable.md) | `0x143CD9F20` | `TextureTable *` | Engine texture table: handle -> texture object at +8 + 8 * handle (unit sheets, LUTs). |

@@ -19,6 +19,8 @@ Loads the four post-effect rows that a Map variation element names (glare, colou
 - V: calls sub_1400D1AB8 with the depth-of-field key (it loads a PostEffectDOF row, table 227, through sub_1400D1F54), EventCharaSprite_SetTable256Entry with the glare key (PostEffectGlare, table 256), sub_1400D24CC with the colour lookup key (PostEffectLUT, table 285) and sub_1400CE9FC with the depth lookup key (PostEffectDepthLUT, table 284).
 - V: after the LUT and depth LUT loads it copies the freshly loaded lookup values over the sub-object's current-value copies (the LUT block at +4232 from +4256 / +4264, the depth LUT block at +4128 from +4192 / +4208) and sets one word of each block to -1.0 (+4272 and +4228).
 - I: the copy and the -1.0 words make the new rows take effect at once, without a fade (the words look like a no-fade-running marker).
+- V: the four keys come from the variation element's dwords [10] (DOF, via PostEffectDof_Apply), [5] (glare, EventCharaSprite_SetTable256Entry), [6] (LUT, PostEffectLut_Load) and [7] (depth LUT, PostEffectDepthLut_Load); they are stored at renderer +4320, +4324, +4332 and +4328 in that order.
+- V: the block layouts those loaders fill are in the structure PostEffectBlock; the row columns read are: glare +8..+0x14, LUT +8..+0x10, depth LUT +8..+0x24, DOF +8..+0x18, and none of the four tables reads its +0 or +4.
 
 ## State touched
 

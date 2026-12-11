@@ -23,10 +23,12 @@ Loads a table-256 (PostEffectGlare) row into a sub-object of the unit sprite ren
 - V: table 256 is PostEffectGlare; the key a map variation passes is its post_effect_glare member (Map variation element +0x14).
 - V: when the float is negative, copies the 16 bytes at +3888 to +3856 and to +3872, then calls sub_1400D1CB8 on the sub-object. Otherwise it copies the 16 bytes at +3856 to +3872 only.
 - I: sub_1400D1CB8 computes four positions from the dwords at sub-object +4448 and +4452. It was only partly read.
+- V: the row's +0x14, +0x10, +0xC and +8 are written in that order into the four target floats (0x1400D1C00..0x1400D1C52); sub_1400D234C interpolates the current four floats at +3856 toward them (start copy at +3872, target at +3888, transition time at +3908, -1 = none); CharaRenderer_GlareChain (0x1400D1018) uploads +3856 to shader 1036.
+- ?: the four glare floats are not a normalised colour (one of them ranges up to about 100 in the rows), so no colour meaning is given; their roles inside the shader are open.
 
 ## Referenced by
 
-- Called by: [MapRenderer_ApplyVariationEffects](MapRenderer_ApplyVariationEffects.md)
+- Called by: [EffectRenderer_Init](EffectRenderer_Init.md), [MapRenderer_ApplyVariationEffects](MapRenderer_ApplyVariationEffects.md)
 - Called by event opcodes: [0xCB](../opcodes/README.md)
 - Reads tables: [NxdDataPostEffectGlare](../tables/NxdDataPostEffectGlare.md)
 

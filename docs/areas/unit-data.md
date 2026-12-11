@@ -2,9 +2,9 @@
 
 Unit save, work and party records, stat and growth computation, egg hatching and scripted battle entries.
 
-Functions: 83, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9, Tables: 1.
+Functions: 84, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9, Tables: 1.
 
-## Functions (83)
+## Functions (84)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -80,6 +80,7 @@ Functions: 83, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9,
 | [Unit_RollStartingStats](../functions/Unit_RollStartingStats.md) | `0x1402757B0` | Rolls the five 24-bit stat accumulators (HP, MP, Speed, PA, MA) of a new unit from a base value and a random span taken from the start row; the job is not an input. |
 | [Unit_SetAbilityBit](../functions/Unit_SetAbilityBit.md) | `0x140276E5C` | Records one passive ability (a reaction, support or movement ability) in the battle unit's passive-ability bit map; a reaction-range id also becomes the unit's equipped reaction. |
 | [Unit_TryLearnAbility](../functions/Unit_TryLearnAbility.md) | `0x1402780B0` | Attempts to mark one ability of a job as learned in a work record, optionally charging JP and rolling the ability's learn chance. |
+| [UnitEquipPanel_FillSlot](../functions/UnitEquipPanel_FillSlot.md) | `0x14029643C` | Fills one row of the Equip & Abilities panel: an equipment row (kind 0) with its item cell, or an ability row (kind 1) with the name and icon of the ability or command its slot holds. |
 | [UnitWork_ApplyJobRow](../functions/UnitWork_ApplyJobRow.md) | `0x140276C64` | Copies a unit's JobTable row into its work record: skillset, innate abilities, equipment flags, growth pairs, Move/Jump, status groups, elemental groups and the three trailing bytes. |
 | [UnitWork_ApplyStartingEquipment](../functions/UnitWork_ApplyStartingEquipment.md) | `0x140277564` | Seeds a unit work record with its starting equipment while the unit is built from a setup record: the five slot bytes of the setup record are resolved to item ids and the hand slots and the two-handed state are... |
 | [UnitWork_BuildForSlot](../functions/UnitWork_BuildForSlot.md) | `0x140284F6C` | Builds a unit work record for a party slot from the save record, then applies the job row and the equipment so the caller can read derived stats without touching the live unit. |

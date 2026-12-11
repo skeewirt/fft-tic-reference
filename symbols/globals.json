@@ -54,6 +54,15 @@
       },
       "doc": "docs/globals/g_AbilityMpCost.md"
     },
+    "g_AchievementArrayTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda0a0"
+        }
+      },
+      "doc": "docs/globals/g_AchievementArrayTable.md"
+    },
     "g_ActionEffectBusy": {
       "area": "",
       "builds": {
@@ -1557,6 +1566,15 @@
       },
       "doc": "docs/globals/g_GUIFontTable.md"
     },
+    "g_GameAchievementManager": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cd9e30"
+        }
+      },
+      "doc": "docs/globals/g_GameAchievementManager.md"
+    },
     "g_GameModeTypesTable": {
       "area": "",
       "builds": {
@@ -1565,6 +1583,15 @@
         }
       },
       "doc": "docs/globals/g_GameModeTypesTable.md"
+    },
+    "g_GameTelemetryManager": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cd9e78"
+        }
+      },
+      "doc": "docs/globals/g_GameTelemetryManager.md"
     },
     "g_GameUIManager": {
       "area": "ui-framework",
@@ -2807,6 +2834,42 @@
         }
       },
       "doc": "docs/globals/g_SystemBonusSpecialItemTable.md"
+    },
+    "g_TelemetryAchievementTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda0b0"
+        }
+      },
+      "doc": "docs/globals/g_TelemetryAchievementTable.md"
+    },
+    "g_TelemetryEventTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda0d8"
+        }
+      },
+      "doc": "docs/globals/g_TelemetryEventTable.md"
+    },
+    "g_TelemetryObjectTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda0c0"
+        }
+      },
+      "doc": "docs/globals/g_TelemetryObjectTable.md"
+    },
+    "g_TelemetryStatTable": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cda0d0"
+        }
+      },
+      "doc": "docs/globals/g_TelemetryStatTable.md"
     },
     "g_TextCommandSlot": {
       "area": "battle",

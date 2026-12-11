@@ -14,14 +14,14 @@ One row of the nxd.ui_key_define table (data table). The key is not stored in th
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown08"></a>`0x8` | unknown08 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: empty in every row. |
-| <a id="unknown0c"></a>`0xC` | unknown0c | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 161, 103 distinct values. |
-| <a id="unknown10"></a>`0x10` | unknown10 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 161, 102 distinct values. |
-| <a id="unknown14"></a>`0x14` | unknown14 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 163, 103 distinct values. |
-| <a id="unknown18"></a>`0x18` | unknown18 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 164, 103 distinct values. |
-| <a id="unknown1c"></a>`0x1C` | unknown1c | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 257, 3 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="unknown04"></a>`0x4` | unknown04 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="unknown08"></a>`0x8` | unknown08 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
+| <a id="ui_keyboard_key_icon"></a>`0xC` | ui_keyboard_key_icon | `int32` | V | Read in the code: The key of a UIKeyboardKeyIcon (table 332) row that holds the button-prompt glyph for the default keyboard layout (layout kind not 2, 3 or 4). Observed in the stock rows: 0 to 161, 103 distinct values. |
+| <a id="ui_keyboard_key_icon_2"></a>`0x10` | ui_keyboard_key_icon_2 | `int32` | V | Read in the code: The key of a UIKeyboardKeyIcon (table 332) row that holds the button-prompt glyph for keyboard layout kind 2. Observed in the stock rows: 0 to 161, 102 distinct values. |
+| <a id="ui_keyboard_key_icon_3"></a>`0x14` | ui_keyboard_key_icon_3 | `int32` | V | Read in the code: The key of a UIKeyboardKeyIcon (table 332) row that holds the button-prompt glyph for keyboard layout kind 3. Observed in the stock rows: 0 to 163, 103 distinct values. |
+| <a id="ui_keyboard_key_icon_4"></a>`0x18` | ui_keyboard_key_icon_4 | `int32` | V | Read in the code: The key of a UIKeyboardKeyIcon (table 332) row that holds the button-prompt glyph for keyboard layout kind 4. Observed in the stock rows: 0 to 164, 103 distinct values. |
+| <a id="bindable"></a>`0x1C` | bindable | `int32` | V | Read in the code: Sub_14029EF14 reads the low byte of row+0x1c (0x14029EF7F cmp byte [rdx+1Ch],0): when it is 0 the key is refused (error sound sub_140152494, except key 161). Observed in the stock rows: 0 to 257, 3 distinct values. |
 
 ## Referenced by
 
@@ -33,4 +33,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 8 of 8 columns not decoded.
+None recorded.

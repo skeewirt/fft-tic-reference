@@ -25,6 +25,7 @@ The row of (key1, key2) of a double-keyed table (for a triple-keyed table: the f
 ## Referenced by
 
 - Called by: [CharaColorSkin_Resolve](CharaColorSkin_Resolve.md), [GuideEntry_Fill](GuideEntry_Fill.md), [GuideLessonView_ShowPage](GuideLessonView_ShowPage.md), [GuideList_DrawRow](GuideList_DrawRow.md), [GuideTipView_ShowPage](GuideTipView_ShowPage.md), [GuideWindow_OnCommand](GuideWindow_OnCommand.md), [GuideWindow_ShowPage](GuideWindow_ShowPage.md), [PoachList_ApplySort](PoachList_ApplySort.md), [ShopList_GetSortType](ShopList_GetSortType.md), [StatusScreen_BuildSkinList](StatusScreen_BuildSkinList.md), [WorldMapScreen_SetProgress](WorldMapScreen_SetProgress.md), [WorldMapScreen_StepRouteWalk](WorldMapScreen_StepRouteWalk.md), [sub_1400F7378](sub_1400F7378.md)
+- Observed behaviours: [NxdTablesLoadedButNeverFetched](../behaviors/NxdTablesLoadedButNeverFetched.md)
 
 ## Notes
 

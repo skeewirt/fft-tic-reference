@@ -2,9 +2,9 @@
 
 NXD table accessors, the table registry and other game-data lookups.
 
-Functions: 59, Structures: 112, Globals: 2, Registries: 4, File formats: 6, Flows: 3, Observed behaviours: 17, Tables: 116.
+Functions: 63, Structures: 112, Globals: 2, Registries: 4, File formats: 6, Flows: 3, Observed behaviours: 22, Tables: 116.
 
-## Functions (59)
+## Functions (63)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -12,11 +12,14 @@ Functions: 59, Structures: 112, Globals: 2, Registries: 4, File formats: 6, Flow
 | [BattleMsg_FillArgs](../functions/BattleMsg_FillArgs.md) | `0x1401EC074` | Fills the format-argument vector for the banner: first asks the message-id-specific builder, and when that pushes nothing, copies the object's up to 40 stored argument entries. |
 | [BattleMsg_IdFromDescriptor](../functions/BattleMsg_IdFromDescriptor.md) | `0x1400FCC04` | Turns a message descriptor into the row id used by NXD table 172 (C_Mes_Id_Sample-en). |
 | [BattleMsg_TextFromDescriptor](../functions/BattleMsg_TextFromDescriptor.md) | `0x1400FCBB4` | Returns the template text for a message descriptor from one of two text sources. |
+| [BattleSound_SetStateParameter](../functions/BattleSound_SetStateParameter.md) | `0x1401D72C4` | Sets the sound system's battle state parameter from a SeadStateParameter key (twin of EventSound_SetStateParameter). |
 | [CMesId_GetText](../functions/CMesId_GetText.md) | `0x1400FCB2C` | Returns the text of one row of NXD table 172 (0xAC, the C_Mes_Id_Sample table) and caches the table pointer. |
 | [Deflate_Init2](../functions/Deflate_Init2.md) | `0x14040E9B0` | Initialises a deflate compression stream (the embedded zlib-style compressor): validates the arguments, allocates the 5920-byte state and its buffers, then resets the stream. |
 | [FormatArgs_Push](../functions/FormatArgs_Push.md) | `0x1400FE4E4` | Appends one 264-byte format-argument record to a format-argument vector. |
 | [Glyph_GetAdvance](../functions/Glyph_GetAdvance.md) | `0x140331E60` | Returns the pixel advance of a message glyph. |
 | [ItemTable_GetRow](../functions/ItemTable_GetRow.md) | `0x1400F8674` | Returns the Item-en row (table 45, cache qword_143CDA2E8). |
+| [NovelIcon_Apply](../functions/NovelIcon_Apply.md) | `0x14017E000` | Applies a NovelIcon row to a novel page: icon image, the pin position state and the opaque or translucent background state. |
+| [NovelIcon_SetStates](../functions/NovelIcon_SetStates.md) | `0x14017F44C` | Plays the pin-position state and the background state of a novel page icon node, but only when the value changed. |
 | [NxdEntries_Search2](../functions/NxdEntries_Search2.md) | `0x1403D4304` | Binary search of bound 16-byte entries by (key1, key2), packed as key1 \| key2 << 32. |
 | [NxdEntries_Search3](../functions/NxdEntries_Search3.md) | `0x1403D43C0` | Binary search of bound 16-byte entries by (key1, key2, key3), recursive on the half that can hold the keys. |
 | [NxdEntry_CopyKeys](../functions/NxdEntry_CopyKeys.md) | `0x1403D2F90` | Copies the first n keys of the row an entry points to (the record's leading dwords); false when the entry's kind has fewer than n keys. |
@@ -46,6 +49,7 @@ Functions: 59, Structures: 112, Globals: 2, Registries: 4, File formats: 6, Flow
 | [NxdTable_GetRowById](../functions/NxdTable_GetRowById.md) | `0x1403D3AE8` | The generic row lookup of a loaded Nxd table by id: used by JobTable_GetRow, AbilityTable_GetRow, ItemTable_GetRow, JobCommandTable_GetRow, Icon_FormatPath and over 250 other readers. |
 | [NxdTable_GetSetEntries](../functions/NxdTable_GetSetEntries.md) | `0x1403D3DEC` | The rows of one set of a double-keyed table as a span of bound entries: (entry of the set's first record, record count). |
 | [NxdTable_OnReady](../functions/NxdTable_OnReady.md) | `0x1403D417C` | Marks a table usable after its file loaded: state +12 = 2 when the load status (+80 of the handle) is 1, else 3. |
+| [SeadEvent_Switch](../functions/SeadEvent_Switch.md) | `0x1401D6F9C` | Switches a SEAD sound event on or off by a SeadEvent row key: starts the row's on-event, or ends it with the off-event, through a per-key player object. |
 | [sub_1400FC85C](../functions/sub_1400FC85C.md) | `0x1400FC85C` | Identifies which text pack and which text kind a string-pool pointer belongs to. |
 | [sub_140220E10](../functions/sub_140220E10.md) | `0x140220E10` | Builds a tagged 16-bit text id from a format byte and a bare id. |
 | [sub_140220EA0](../functions/sub_140220EA0.md) | `0x140220EA0` | The message measuring pass: walks a message's byte string (with its argument codes and back-references) without drawing and reports the width of every line, the widest line and the number of lines. |
@@ -220,7 +224,7 @@ Functions: 59, Structures: 112, Globals: 2, Registries: 4, File formats: 6, Flow
 | [NxdMultiKeyLookup](../flows/NxdMultiKeyLookup.md) | How a reader finds a row of a double or triple keyed table, and which parts of the file each path reads. |
 | [NxdTableLoad](../flows/NxdTableLoad.md) | How one nxd table goes from a root.nxl line to rows a reader can look up. |
 
-## Observed behaviours (17)
+## Observed behaviours (22)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -234,9 +238,14 @@ Functions: 59, Structures: 112, Globals: 2, Registries: 4, File formats: 6, Flow
 | [JobNameAndHelpTextTags](../behaviors/JobNameAndHelpTextTags.md) | engine (UI text tags) | The text tags 'jobname' and 'jobhelp' print a Job row's name or help text; each takes a key and a variant, and a variant whose string is empty falls back to the other. |
 | [KeyIconTag](../behaviors/KeyIconTag.md) | engine (UI text) | A 'keyicon' text tag names an input action and the text engine inserts that action's current button glyph. |
 | [MapTablesBytesAndTablesNothingReads](../behaviors/MapTablesBytesAndTablesNothingReads.md) | engine (Map, MapVariationEvent, MapVariationRandomBattle) | Columns and a whole table of the battle map tables that no code reads, found by listing every fetch of each table and every use of the fetched rows, so the stored values decide nothing. |
+| [NxdFetchByCacheCookie](../behaviors/NxdFetchByCacheCookie.md) | engine (nxd table access) | Some code fetches a table by writing the table id as the low dword of the table's own cache pointer plus a constant, so a scan for calls with a literal id misses them. |
+| [NxdTablesLoadedButNeverFetched](../behaviors/NxdTablesLoadedButNeverFetched.md) | engine (nxd table registry) | Sixteen of the tables the registry builds at start are never looked up by any code of the executable: their rows are loaded and then unused, so their columns have no effect on the game. |
 | [RecordBytesTheGameNeverReads](../behaviors/RecordBytesTheGameNeverReads.md) | engine (fixed tables in the executable) | Bytes and bits of several fixed tables that no function of the game reads, found by listing every code reference to each table, so the stored values decide nothing. |
+| [RenderPresentationTablesNeverHoldTheirKey](../behaviors/RenderPresentationTablesNeverHoldTheirKey.md) | engine (nxd table access) | None of the rendering, message window, subtitle, credit and UI path tables listed here repeats its own index key at row +0: that dword is 0 (or an empty string) on every row and no reader loads it. |
+| [SettingsAndUiTableColumnsNothingReads](../behaviors/SettingsAndUiTableColumnsNothingReads.md) | engine (settings, pause, add-on, key, guide, modal tables) | Columns of the settings and UI tables that no code reads: the first dword of every row, and a few named columns. |
 | [SkillsetNamesAndHelpAreKeyedBySetId](../behaviors/SkillsetNamesAndHelpAreKeyedBySetId.md) | engine | A skillset's name and help are found by the set id alone: the name token is 0xB000 \| set (text kind 22) and the help token 0x9800 \| set (kind 19), both 11-bit indexes; the name row is the JobCommand-en NXD row keyed... |
 | [SpriteSheetsAndClassicFilesByNumber](../behaviors/SpriteSheetsAndClassicFilesByNumber.md) | engine (asset loading) | HD sprite sheets are read by number and the loader accepts any number; classic sprite files are read by name only. |
+| [TableValuesStoredButNeverRead](../behaviors/TableValuesStoredButNeverRead.md) | engine (stored values with no reader) | Several table columns are read and copied by the game into fields that nothing ever reads: changing them has no visible effect. |
 | [TextLanguage](../behaviors/TextLanguage.md) | the text language: where it comes from, where it is read, how the text files are chosen | How the game picks and applies its text language. |
 | [TextReferenceIsABankAndAnElevenBitIndex](../behaviors/TextReferenceIsABankAndAnElevenBitIndex.md) | engine (event text lookup) | An event message is named by a 16-bit reference: the top five bits select one of 32 text banks (each a resource), the low 11 bits are the message index inside it; the lookup counts message terminators from the start... |
 | [UIAttributiveGroupsServeEnglishGermanFrench](../behaviors/UIAttributiveGroupsServeEnglishGermanFrench.md) | engine (text tags) | The UIAttributive table (229) holds three groups of word-form strings, one per language: six English forms, sixteen German and sixteen French; the counted-noun text tags pick the group by the tag name. |

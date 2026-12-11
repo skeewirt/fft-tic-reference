@@ -18,6 +18,7 @@ Ticks the pause overlay: when a pause is on the stack, loads its duration from N
 - V: id = byte at `pm+20+depth`; 0 -> return.
 - V: row = NXD table 282 row `id`; missing row or zero dword at row+4 -> `sub_1400B4760(pm)` (pop).
 - V: otherwise `*(float*)(pm+16) = (float)row[+4] / 1000.0` (milliseconds -> seconds).
+- V: the row's +4 is the Pause column duration_ms (zero test at 0x1400B471A, load at 0x1400B4730); a pause row with duration 0 is popped at its first tick.
 
 ## State touched
 

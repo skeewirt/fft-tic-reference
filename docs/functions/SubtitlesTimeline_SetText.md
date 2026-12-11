@@ -15,6 +15,7 @@ Sets the text of the subtitle component a UISubtitlesTimeline row names.
 ## Behavior
 
 - V: UISubtitlesTimeline row `step`; the text node is at ui +688 + 8 * (row +0xC); GUITextNode_SetTextExpandedTemp(node, text or "").
+- V: the text node is at ui + 8 * (row +0xC) + 688 (0x140181776); the movie subtitle step is the caller.
 
 ## State touched
 

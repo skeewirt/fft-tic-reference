@@ -14,7 +14,7 @@ One row of the nxd.config_category table (data table). The key is not stored in 
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
 | <a id="config_items"></a>`0x4` | config_items | `int32[] {int32 offset; uint32 count}` | M | Measured over every stock row: Every value is a key of nxd.ConfigItem. Observed in the stock rows: 11 distinct values. |
 | <a id="name_text"></a>`0xC` | name_text | `int32` | M | Measured over every stock row: Every value is a line of nxd.UI. Observed in the stock rows: 0 to 3612, 10 distinct values. |
 
@@ -28,4 +28,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 1 of 3 columns not decoded.
+None recorded.

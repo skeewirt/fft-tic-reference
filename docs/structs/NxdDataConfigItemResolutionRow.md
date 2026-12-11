@@ -14,7 +14,7 @@ One row of the nxd.config_item_resolution table (data table). The key is not sto
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
 | <a id="resolution"></a>`0x4` | resolution | `int32` | M | Measured over every stock row: Every value is a key of nxd.Resolution. Observed in the stock rows: 1 to 9, 9 distinct values. |
 
 ## Referenced by
@@ -27,4 +27,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 1 of 2 columns not decoded.
+None recorded.

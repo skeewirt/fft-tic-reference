@@ -18,7 +18,7 @@ Linear search of the widget's resource-name vector (w+224..+232, pointers to nam
 
 ## Referenced by
 
-- Called by: [ComponentEffects_Collect](ComponentEffects_Collect.md), [GUINode_DrawKind5](GUINode_DrawKind5.md), [GUINode_DrawKind7](GUINode_DrawKind7.md), [GUIWidget_EnsureSlotGroup](GUIWidget_EnsureSlotGroup.md), [sub_1403DABF0](sub_1403DABF0.md)
+- Called by: [ComponentEffects_Collect](ComponentEffects_Collect.md), [GUINode_DrawKind5](GUINode_DrawKind5.md), [GUINode_DrawKind7](GUINode_DrawKind7.md), [GUIWidget_EnsureSlotGroup](GUIWidget_EnsureSlotGroup.md), [GUIWidget_FindKeyIconImage](GUIWidget_FindKeyIconImage.md), [sub_1403DABF0](sub_1403DABF0.md)
 
 ## Notes
 

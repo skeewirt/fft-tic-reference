@@ -16,6 +16,8 @@ Fills the next 152-byte draw record from one primitive of the game's display lis
 
 - V: flag bit 2 picks the textured form; record byte +1 gets flag 0x40 (untextured, drawn with shader 1000 by DrawList_Submit) on the untextured paths.
 - V: the primitive's draw kind (prim +64, or +148 for the other primitive form) is copied into record +76 when it is 20..25; another path copies 2. Record +76 is the draw mode DrawList_Submit selects the shader by.
+- V: node part: bit 0 of the node slot's flag word (loaded at 0x140417A8C and tested just after it) decides whether the node row is inspected; when set, the row byte +0x15 (0x140417AFC) selects command word 0 (non-zero) or 1 (zero) for a render command record of kind 7, and the chosen state is cached in qword_140906478; with the bit clear the fixed state-1 / command-1 path is taken.
+- V: bit 1 of the slot flags (from the row byte +0x17) sends the primitive list to mesh +192 (0x140346C95..0x140346CA6 in sub_140346728).
 
 ## State touched
 

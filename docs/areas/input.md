@@ -2,18 +2,21 @@
 
 Pointer polling and input state.
 
-Functions: 24, Structures: 12, Globals: 1, Registries: 3, Flows: 1, Observed behaviours: 2, Tables: 9.
+Functions: 29, Structures: 12, Globals: 1, Registries: 4, Flows: 1, Observed behaviours: 3, Tables: 9.
 
-## Functions (24)
+## Functions (29)
 
 | Name | Address | Purpose |
 |---|---|---|
 | [GUIInput_IsPointerOverLayer](../functions/GUIInput_IsPointerOverLayer.md) | `0x1400FE2D0` | Tells whether the mouse pointer is over a widget and hits a target tagged with the given id. |
+| [GUIWidget_FindKeyIconImage](../functions/GUIWidget_FindKeyIconImage.md) | `0x1403DB5B4` | Finds the layout resource of a key icon from its icon id (1100..1265) and returns the resource's id. |
 | [Input_IsActionHeld](../functions/Input_IsActionHeld.md) | `0x1400F0D4C` | True while any of the three bindings of an action row (one pad button, two keys) is held down. |
 | [Input_IsCtrlHeld](../functions/Input_IsCtrlHeld.md) | `0x140021F2C` | Returns true when Ctrl is held **and** Shift is not, no Windows key is down, and a pad state bit is clear. |
 | [Input_IsShiftHeld](../functions/Input_IsShiftHeld.md) | `0x140021F9C` | Returns true when Shift is held and Ctrl is not, no Windows key is down, and the ctx pad bit is clear. |
 | [Input_ListenerBroadcast](../functions/Input_ListenerBroadcast.md) | `0x1400E3AD8` | Delivers the frame's merged input state to the UI core: merges the input object's state into `state`, calls GUICore_OnInputState, then copies the 0x548-byte state back. |
 | [Input_PollCursor](../functions/Input_PollCursor.md) | `0x14001F664` | Reads the mouse: drains the mouse device's relative axes (wheel +24, deltas +28/+32) and stores the client-space cursor position. |
+| [Input_RemapBindingsToKeyboardType](../functions/Input_RemapBindingsToKeyboardType.md) | `0x1400F200C` | Remaps every 16-bit key binding of the input rows from the base keyboard layout to the selected keyboard type. |
+| [Input_RemapButtonForKeyboardType](../functions/Input_RemapButtonForKeyboardType.md) | `0x1400F20C0` | Remaps one input code through the UIKeyboardType rows of the current layout kind. |
 | [Input_RepeatDirection](../functions/Input_RepeatDirection.md) | `0x1402CC9F0` | Menu auto-repeat for six directional actions: returns an action bit on a fresh press and again at the repeat rate while it stays held. |
 | [Input_TestAction](../functions/Input_TestAction.md) | `0x1400FC598` | The event system's "is this action down" test against the current merged button mask. |
 | [Input_TranslateMessage](../functions/Input_TranslateMessage.md) | `0x14001EC2C` | Turns game-window messages into the input object's action queue: keyboard press/release, characters, focus changes and keyboard-layout refresh. |
@@ -22,8 +25,10 @@ Functions: 24, Structures: 12, Globals: 1, Registries: 3, Flows: 1, Observed beh
 | [InputGlyph_AppendId](../functions/InputGlyph_AppendId.md) | `0x1400F3998` | Appends one glyph to a text buffer: the glyph escape code followed by the id with the high marker. |
 | [InputGlyph_AppendPadButton](../functions/InputGlyph_AppendPadButton.md) | `0x1400F39EC` | Writes the glyph text of an action's button into a text buffer: pad glyphs or keyboard modifier and key glyphs. |
 | [InputGlyph_AppendSeparator](../functions/InputGlyph_AppendSeparator.md) | `0x1400F3940` | Appends the separator between two glyphs of a button chord. |
+| [InputGlyph_GetKeyGlyph](../functions/InputGlyph_GetKeyGlyph.md) | `0x1400F6C58` | Returns the glyph id of a button's key for the connected device's layout kind. |
 | [InputKey_ReadBinding](../functions/InputKey_ReadBinding.md) | `0x1400F06AC` | Reads the state of one keyboard or mouse binding of an action row, honouring its modifier flags. |
 | [InputModule_Init](../functions/InputModule_Init.md) | `0x1400F159C` | Initialises the UI input module, among other fields its context mask. |
+| [InputModule_RefreshKeyboardLayout](../functions/InputModule_RefreshKeyboardLayout.md) | `0x1400F1EFC` | Picks the input-device layout kind from the connected device id. |
 | [InputRows_ApplyKeyBindings](../functions/InputRows_ApplyKeyBindings.md) | `0x1400F1B58` | Builds the two keyboard bindings of every action row from the key-assignment table: key code plus modifier and long-press flags. |
 | [InputRows_ApplyPadLayout](../functions/InputRows_ApplyPadLayout.md) | `0x1400F1A84` | Copies one of the three pad-button columns of the key-assignment table into the pad binding of every action row. |
 | [InputRows_Rebuild](../functions/InputRows_Rebuild.md) | `0x1400F1720` | Rebuilds the input module's action bindings after a change of the pad / keyboard glyph set or the button layout. |
@@ -56,11 +61,12 @@ Functions: 24, Structures: 12, Globals: 1, Registries: 3, Flows: 1, Observed beh
 |---|---|---|---|
 | [g_InputModule](../globals/g_InputModule.md) | `0x143CD9EE8` | `void *` | The UI input module: a copy of the device state at +8, 256 action rows of 48 bytes at +1360 (record InputActionRow), the context mask at +13720. |
 
-## Registries (3)
+## Registries (4)
 
 | Name | Summary |
 |---|---|
 | [InputContext](../registries/InputContext.md) | The input contexts an action row can belong to: the row's mask against the module's context mask. |
+| [InputLayoutKind](../registries/InputLayoutKind.md) | The input-device layout kind (g_InputModule byte +13726): which UIKeyDefine glyph column sub_1400F6B5C reads. |
 | [KeyBindingFlag](../registries/KeyBindingFlag.md) | The flag bits of a keyboard binding dword of an action row (low 16 bits = key code), set by InputRows_ApplyKeyBindings from the UIKeyAssign flag bytes. |
 | [LocationsListInputActions](../registries/LocationsListInputActions.md) | The input actions (rows of the game's input action table) that the Locations list and the old menu number entries read, with their keyboard keys from the table. |
 
@@ -70,12 +76,13 @@ Functions: 24, Structures: 12, Globals: 1, Registries: 3, Flows: 1, Observed beh
 |---|---|
 | [InputBindingBuild](../flows/InputBindingBuild.md) | How the UIKeyAssign rows become the live bindings of the input module and how a binding is read each frame. |
 
-## Observed behaviours (2)
+## Observed behaviours (3)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [KeyBindingDwordLayout](../behaviors/KeyBindingDwordLayout.md) | engine (input rows, UIKeyAssign, UIKeyConfig) | How a key binding dword of the input rows is laid out, and how the saved key configuration replaces default keys. |
 | [KeyLongPress](../behaviors/KeyLongPress.md) | engine (input rows) | A long-press binding reports pressed and held only after 1000 ms down: the pad flag 0x10000 and the key flag 0x80000. |
+| [UIKeyDefineIsAPerDeviceGlyphTable](../behaviors/UIKeyDefineIsAPerDeviceGlyphTable.md) | engine (UIKeyDefine, UIKeyboardKeyIcon, UIKeyboardLayout) | UIKeyDefine is the input-binding table: the row key is the button id, +0x1C says whether the action can be rebound, and the four dwords at +0x0C..+0x18 give one UIKeyboardKeyIcon key per input-device layout kind. |
 
 ## Tables (9)
 

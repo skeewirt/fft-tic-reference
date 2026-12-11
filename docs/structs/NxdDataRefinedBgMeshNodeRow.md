@@ -14,15 +14,15 @@ One row of the nxd.refined_bg_mesh_node table (data table). The key is not store
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: empty in every row. |
-| <a id="unknown08"></a>`0x8` | unknown08 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 3, 4 distinct values. |
-| <a id="unknown0c"></a>`0xC` | unknown0c | `int32` | ? | Not decoded. Observed in the stock rows: -100 to 2, 12 distinct values. |
-| <a id="unknown10"></a>`0x10` | unknown10 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown14"></a>`0x14` | unknown14 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
+| <a id="fade_mode"></a>`0x8` | fade_mode | `int32` | V | Read in the code: Node fade mode; 1 selects the fade-in path (state 1, speed 1.0, node marked visible at the end), 2 and 3 select the fade-out path, 3 additionally recomputes the node's bounding mid-point, and any other value skips the fade. Observed in the stock rows: 0 to 3, 4 distinct values. |
+| <a id="unknown0c"></a>`0xC` | unknown0c | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: -100 to 2, 12 distinct values. |
+| <a id="refined_bg_mesh_node_invis_type"></a>`0x10` | refined_bg_mesh_node_invis_type | `int32` | V | Read in the code: Key of a RefinedBgMeshNodeInvisType row (table 312); the two 16-bit values of that row become the node's invisibility values. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="start_visible"></a>`0x14` | start_visible | `uint8` | V | Read in the code: Start-visible flag; it becomes bit 0 of the node's slot flags (a missing row defaults to 1). The fade stepper sets and clears that bit, EventScript_Run sets it, and the primitive builder only takes its row-dependent path when the bit is set (a clear bit falls through to the fixed 'state 1, command word 1' path). Observed in the stock rows: 0 to 1, 2 distinct values. |
 | <a id="unknown15"></a>`0x15` | unknown15 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown16"></a>`0x16` | unknown16 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown17"></a>`0x17` | unknown17 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="interactive"></a>`0x16` | interactive | `uint8` | V | Read in the code: A per-node boolean that makes the node take part in map UI overlays and mouse hit tests; when it is 0 the overlay and hit-test code skips the node, and it also suppresses the fallback texture when set. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="own_list"></a>`0x17` | own_list | `uint8` | V | Read in the code: Node layer-list flag; it becomes bit 1 of the node's slot flags, and when the bit is clear the node's primitive is linked into the fixed list at mesh+192 instead of the node's own list. Observed in the stock rows: 0 to 1, 2 distinct values. |
 | <a id="unknown18"></a>`0x18` | unknown18 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
 
 ## Referenced by
@@ -35,4 +35,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 10 of 10 columns not decoded.
+? 2 of 10 columns not decoded.

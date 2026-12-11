@@ -14,10 +14,10 @@ One row of the nxd.ui_subtitles_component table (data table). The key is not sto
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: empty in every row. |
-| <a id="unknown08"></a>`0x8` | unknown08 | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: 13 distinct values, 0 empty. |
-| <a id="unknown0c"></a>`0xC` | unknown0c | `string (int32 offset)` | ? | Not decoded. Observed in the stock rows: 21 distinct values, 35 empty. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
+| <a id="component_name"></a>`0x8` | component_name | `string (int32 offset)` | V | Read in the code: Name of the widget component (descendant node) that the subtitle uses; the code finds that descendant under the widget and keeps it in an 80-slot array. Observed in the stock rows: 13 distinct values, 0 empty. |
+| <a id="part_name"></a>`0xC` | part_name | `string (int32 offset)` | V | Read in the code: Name of a part inside that component; the code looks it up as a named part of the component's +272 gadget and keeps it only when the part kind is 3. Observed in the stock rows: 21 distinct values, 35 empty. |
 
 ## Referenced by
 
@@ -29,4 +29,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 4 of 4 columns not decoded.
+None recorded.

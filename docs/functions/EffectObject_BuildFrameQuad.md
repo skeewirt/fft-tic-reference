@@ -26,7 +26,7 @@ Builds the textured quad of an effect object's current frame: the frame's textur
 
 ## Referenced by
 
-- Observed behaviours: [EffectSpritesTakeElementPalettes](../behaviors/EffectSpritesTakeElementPalettes.md)
+- Observed behaviours: [EffectSpritesTakeElementPalettes](../behaviors/EffectSpritesTakeElementPalettes.md), [PermanentVfxDrawFlags](../behaviors/PermanentVfxDrawFlags.md)
 - Reads tables: [EffectObjectFramePack](../tables/EffectObjectFramePack.md)
 
 ## Notes

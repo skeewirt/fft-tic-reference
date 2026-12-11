@@ -14,8 +14,8 @@ One row of the nxd.ui_situation_subtitles_showtime table (data table). The key i
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `float32` | ? | Not decoded. Observed in the stock rows: 2 to 10, 6 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="showtime"></a>`0x4` | showtime | `float32` | V | Read in the code: Number of seconds the event caption stays up; it is copied into the caption node's duration field and the caption hides itself when the accumulated time passes it. Observed in the stock rows: 2 to 10, 6 distinct values. |
 
 ## Referenced by
 
@@ -27,4 +27,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 2 of 2 columns not decoded.
+None recorded.

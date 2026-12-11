@@ -19,6 +19,7 @@ Looks up one record of table 226 by key and stores the record pointer in the out
 - V: when the table exists, it stores in *out the result of sub_1403D3AE8 (table, key, arg3, arg4). That is the generic row fetch, and the two extra arguments are passed through.
 - V: returns the output pointer.
 - I: EventScript_Run sets only the key (edx) before the call (the third operand from opcode 0xC4). The register values for arg3 and arg4 were not set in the disassembly, so their values are unresolved.
+- V: the key is the third operand of event opcode 0xC4 (EventScript_Run 0x14023E2C0..0x14023E340); the row's dword +4 (0x14023E322, the showtime column) is copied to the caption object's +76 at 0x14023E332, +72 is cleared (0x14023E335), then EventNode_SetFromTable224(node + 64, operand 1, operand 2) and EventNode_PlayShow run (0x14023E339). SituationCaption_Step counts +72 up to +76 and hides the caption, so +4 is a time in seconds.
 
 ## Referenced by
 

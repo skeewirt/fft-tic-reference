@@ -21,6 +21,8 @@ Steps the credit roll: reads the script rows and builds one line widget per row 
 - V: any other type (0, 13..15 and so on) only adds the script row's spacing (+0x10, a signed byte) to the roll's y position (+548).
 - V: the stepper stops when a builder returns true or the y position reaches 1080; at the end of the script it calls sub_1401BFEB4 and sets byte +93.
 - V: the builders draw with their own template node of the roll object (+288, +312, +360 ...) through sub_1401BED40: type 7 uses nodes 'text01' and 'text02' (template +312), type 10 template +360 with the first caption.
+- V: the credit table is chosen by byte +92 of the roll object (1 selects 308, else 307) and the script row is UITable_GetRow(table, index + 1); when the script row's dword +4 (the UICreditLineArt key) is non-zero the function fetches table 304 by it (0x1401CB2AB) and passes the string at the row's +4 offset to sub_1401BF788 (0x1401CB330); the line-art row's +0 is never read.
+- V: the music is the script row's dword +0xC (CreditRoll_StartMusic / CreditRoll_QueueMusic) and the rest dispatches on the UICreditRow found by the script row's dword +8.
 
 ## State touched
 

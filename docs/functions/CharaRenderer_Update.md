@@ -17,6 +17,7 @@ Per-frame update of the unit renderer: retires finished job records, ticks the s
 - V: clears every 36-byte job record whose state is 2 (4096 records at +0) and decrements the live count at +147456.
 - V: the step used for the 19 timed entries at +148104 is 0 when a pause flag (bit 0x10 of byte +24 of qword_143CD9E60) is set.
 - V: calls CharaAnim_Step (advance the animation) and CharaRender_DrawFrame (draw the frame) for the slots; the update of the sub-objects at +148080 / +148096 / +148104 (19 timed entries) is done first.
+- V: steps the map UI texture slots' frame timers (0x1400D4D99..0x1400D4DE2): wrap count manager +4 * slot + 1680, increment delta x manager +4 * slot + 1760, timer at +1600 (structure MapUiTextureSlotArrays).
 
 ## State touched
 

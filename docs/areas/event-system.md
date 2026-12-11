@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 318, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flows: 7, Observed behaviours: 33, Tables: 29.
+Functions: 327, Structures: 36, Globals: 10, Registries: 6, File formats: 2, Flows: 8, Observed behaviours: 36, Tables: 29.
 
-## Functions (318)
+## Functions (327)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -15,6 +15,7 @@ Functions: 318, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [BattleEventCond_FindUnit](../functions/BattleEventCond_FindUnit.md) | `0x140239144` | Finds the battle unit record a battle condition names: by event unit number first, by character number second. |
 | [BattleTurn_EndEventCheck](../functions/BattleTurn_EndEventCheck.md) | `0x140204B78` | The battle's event check at the end of a unit's turn: probes the battle's end check and starts the event it parks, else lets the battle go on to the next turn. |
 | [BattleTurn_EventCheck](../functions/BattleTurn_EventCheck.md) | `0x14020261C` | One of the battle's event checks during a unit's turn (the battle's end check, BattleMsg_Dispatch kind 8, for the unit of the turn object): at the turn's start and after each move or action; when the check starts an... |
+| [ChapterPicture_Show](../functions/ChapterPicture_Show.md) | `0x14033CCF0` | Plays the chapter picture scene: reads the ChapterFile row of the chapter, creates the chapter-picture add-on and loads the chapter's texture and palette files. |
 | [DspDesc_CallBackend0](../functions/DspDesc_CallBackend0.md) | `0x140608A1C` | Slot 0 of the 20-slot descriptor table at 0x14065CB00: packs a parameter block from a state object and calls the first function of the backend table that `sub_140609E2C` returns. |
 | [DspDesc_CallBackend1](../functions/DspDesc_CallBackend1.md) | `0x140608A74` | Slot 1 of the descriptor table at 0x14065CB00: the same parameter block as slot 0, passed with two extra arguments to the second function of the backend table. |
 | [DspDesc_ResetParamsAndFinish](../functions/DspDesc_ResetParamsAndFinish.md) | `0x140608BCC` | Slot 7 of the descriptor table at 0x14065CB00: sets the first two parameters to 1.0 and calls the state's virtual function at offset 40. |
@@ -158,6 +159,13 @@ Functions: 318, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [Jingle_Play](../functions/Jingle_Play.md) | `0x1401D964C` | Plays a jingle: records its sound id in the playing list and starts the sound entry. |
 | [Jingle_Stop](../functions/Jingle_Stop.md) | `0x1401D7F4C` | Stops a jingle: removes its entries from the playing list and sets its sound entry state. |
 | [JingleMap_Build](../functions/JingleMap_Build.md) | `0x1401D93FC` | Builds the map from music track numbers to Jingle ids, so that a track that is a jingle plays the jingle. |
+| [MessageWindow_GetStateNames](../functions/MessageWindow_GetStateNames.md) | `0x14013AD68` | Resolves a MessageWindowAnimationType row to the two state-name strings it holds. |
+| [MessageWindow_PlayTalkAnimation](../functions/MessageWindow_PlayTalkAnimation.md) | `0x14013946C` | Starts the speaker's talking animation on the message window's face part and applies the animation row's speed. |
+| [MessageWindow_StateA_IsPlaying](../functions/MessageWindow_StateA_IsPlaying.md) | `0x140138774` | Returns whether the show state named by the animation row (row +4) is still playing on the message window. |
+| [MessageWindow_StateB_IsPlaying](../functions/MessageWindow_StateB_IsPlaying.md) | `0x14013889C` | Returns whether the hide state named by the animation row (row +8) is still playing on the message window. |
+| [MessageWindow_SwitchAnimationState](../functions/MessageWindow_SwitchAnimationState.md) | `0x140138084` | Stops one of the two animation states a MessageWindowAnimationType row names and plays the other: the show state or the hide state of the message window. |
+| [MessageWindowAnimation_DurationFrames](../functions/MessageWindowAnimation_DurationFrames.md) | `0x14013624C` | Returns the length of a message window's show / hide animation, in frames, from the MessageWindowAnimationType row of the window's animation key. |
+| [MessageWindowAnimation_ForceDrawFlag](../functions/MessageWindowAnimation_ForceDrawFlag.md) | `0x1401362F8` | Returns whether the animation row asks the text loop to flush the render queue before the next text step. |
 | [MovieSubtitles_Caption](../functions/MovieSubtitles_Caption.md) | `0x140181914` | Shows or hides the situation caption of a movie. |
 | [MovieSubtitles_ReadEntry](../functions/MovieSubtitles_ReadEntry.md) | `0x1401814A4` | Reads one entry of the movie subtitle table into the player's record. |
 | [MovieSubtitles_Step](../functions/MovieSubtitles_Step.md) | `0x1401810F4` | The per-frame step of the movie subtitle player: starts every subtitle entry whose time has come and reacts to the fields that changed. |
@@ -255,6 +263,7 @@ Functions: 318, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [SettlementCond_VarAtMost](../functions/SettlementCond_VarAtMost.md) | `0x1403440F0` | Settlement condition opcode 3: fails unless an event variable is at most a value. |
 | [SettlementCond_VarNotEqual](../functions/SettlementCond_VarNotEqual.md) | `0x140344068` | Settlement condition opcode 1: the entry fails unless an event variable has a value. |
 | [SettlementEvent_EvaluateConditions](../functions/SettlementEvent_EvaluateConditions.md) | `0x140343AF8` | Evaluates the condition lists of one row of the settlement event data table (table 199) and reports whether the settlement's event may start. |
+| [SituationCaption_Step](../functions/SituationCaption_Step.md) | `0x14013B7C4` | Counts a situation caption's showing time and hides the caption when it is over. |
 | [SoundCue_Play](../functions/SoundCue_Play.md) | `0x1402BAA30` | Plays a sound cue on the first free sound channel of 13..19: remaps the cue with IdRemap_Lookup, drops it when the result is above 0x2B1, and returns the channel used or -1. |
 | [sub_1401D9174](../functions/sub_1401D9174.md) | `0x1401D9174` | Starts a background music transition: looks the transition up in the BGMTransition table and binds the music id of the sound entry it names to slot 1. |
 | [sub_1401DEC14](../functions/sub_1401DEC14.md) | `0x1401DEC14` | Walks the inline text of an event instruction: it steps byte by byte, handles the three control codes it knows, measures each text run and advances to the next instruction. |
@@ -327,7 +336,7 @@ Functions: 318, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [WorldWalk_UpdateFigure](../functions/WorldWalk_UpdateFigure.md) | `0x1403423B8` | Turns the walk figure's change flags into the figure's animation id and its drawn position. |
 | [WorldWeather_Update](../functions/WorldWeather_Update.md) | `0x140304330` | Updates the world map weather level when the calendar advances. |
 
-## Structures (35)
+## Structures (36)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
@@ -361,6 +370,7 @@ Functions: 318, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [RoadWayPoint](../structs/RoadWayPoint.md) | 12 | One way point of a world-map road: its position, the heading of the stretch that starts there and that stretch's walk length. |
 | [ScenarioSetupRow](../structs/ScenarioSetupRow.md) | 24 | One row of the ScenarioSetup table: the scene setup of one story event, keyed by the event number; read field by field by ScenarioSetup_ApplyRecord (scene variables) and turned into the per-event word. |
 | [SettlementEventPick](../structs/SettlementEventPick.md) | 10 | One row of the SettlementEventPicks table. |
+| [SituationCaptionObject](../structs/SituationCaptionObject.md) |  | The caption object a situation caption event (opcode 0xC4) fills and steps: the showing time and its counter. |
 | [SpritePieceTemplate](../structs/SpritePieceTemplate.md) | 24 | One row of the WorldMapSpritePieceTemplates table. |
 | [TownMenuKind](../structs/TownMenuKind.md) | 4 | One row of the TownMenuKindBySettlement table. |
 | [TriggerConditionArgCount](../structs/TriggerConditionArgCount.md) | 1 | One row of the TriggerConditionArgCounts table. |
@@ -400,23 +410,26 @@ Functions: 318, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [EvtchrBlock](../formats/EvtchrBlock.md) |  | One event character sprite: a pose library of one character (or a prop set) for story scenes, with its own sequences, frame records, 16 palettes and a 4-bit picture. |
 | [SoundBankSab](../formats/SoundBankSab.md) |  | sound/common/sound.sab (0006.pac, 78 MB, stored uncompressed): a SEAD sound bank ('sabf' version 2) whose 690 sounds are the ids SoundCue_Play accepts (0..0x2B1); the audio is CRI HCA, not encrypted. |
 
-## Flows (7)
+## Flows (8)
 
 | Name | Summary |
 |---|---|
 | [BattleEventStartFlow](../flows/BattleEventStartFlow.md) | How the battle runs an event script in the middle of a fight. |
 | [BattleTriggerConditionsFromRowsToScan](../flows/BattleTriggerConditionsFromRowsToScan.md) | How the EnhancedBattleEvent rows of a scenario become the battle trigger-condition words and when they are scanned. |
+| [MessageBalloonShowHide](../flows/MessageBalloonShowHide.md) | How a message balloon is shown and hidden by its MessageWindowAnimationType row: the hide state runs out, then the show state starts, and the text loop can force a render flush. |
 | [MovieSubtitleStepPerFrame](../flows/MovieSubtitleStepPerFrame.md) | How the subtitles of a movie are started from the UISubtitles rows while the movie plays. |
 | [ScenarioTextLoadForEvent](../flows/ScenarioTextLoadForEvent.md) | How the dialogue file of an event is found and loaded before the event's script runs. |
 | [WorldMapRoadOpenOrClose](../flows/WorldMapRoadOpenOrClose.md) | How a settlement condition entry opens or closes a world-map road: from the condition words to the road flag in the event variables. |
 | [WorldMapStoryEventFlow](../flows/WorldMapStoryEventFlow.md) | How the world map starts a story event and what its scene plays. |
 | [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md) | How the figure walks a road: a stretch is loaded, the step counter runs to its length, the next stretch is loaded, the last one ends the walk. |
 
-## Observed behaviours (33)
+## Observed behaviours (36)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [BattleEventChecksPerTurn](../behaviors/BattleEventChecksPerTurn.md) | engine (battle turns) | When the battle checks for events (the end check, BattleMsg_Dispatch kind 8, which runs the trigger rows): twice at each unit's turn start and once after each move or action in mode 0 (BattleTurn_EventCheck), and... |
+| [CaptionLinkKinds](../behaviors/CaptionLinkKinds.md) | engine (event captions) | A Caption row's link word decides what kind of caption an event shows. |
+| [ChapterPictureFromChapterFile](../behaviors/ChapterPictureFromChapterFile.md) | engine (chapter title pictures) | A ChapterFile row tells the chapter intro whether to show a chapter picture and which picture index to use. |
 | [EntryRowMarksEventSkipOnce](../behaviors/EntryRowMarksEventSkipOnce.md) | engine (event skip) | An entry override row can mark its battle's events as skippable only once: the interpreter checks bytes +0x93, +0x94 and +0x95 of the battle's first row along with the EventId skip-once byte. |
 | [EventConditionTablesAreByteCode](../behaviors/EventConditionTablesAreByteCode.md) | engine (EnhancedBattleEvent, EnhancedWorldEvent) | Both condition tables are byte-code built from rows: a row is one word (the opcode) plus the argument columns that opcode uses; an entry is an AND chain that ends at the first false test or at an action. |
 | [EventIdFlagColumns](../behaviors/EventIdFlagColumns.md) | engine (EventId table) | The read EventId columns and what the code does with them: message_group (message loading), skip_fixup (a fix-up of a skipped event), no_weather_sound, no_story_prompt, no_turn_voice, sead_state_parameter. |
@@ -430,6 +443,7 @@ Functions: 318, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath](../behaviors/MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath.md) | engine (music requests) | The music sound id (1-based; the file is `sound/music/music_%05u.sab` of id minus one) reaches the music player by four routes with different widths: a command byte, a 16-bit state word shared with the slot number, a... |
 | [MusicParameterOfTheAudioQueueIsASmallConstantOrTheCommandWord](../behaviors/MusicParameterOfTheAudioQueueIsASmallConstantOrTheCommandWord.md) | engine (audio command queue, kind 1) | Every stock producer of a kind 1 (play music) entry of the audio command queue passes either a small constant or the 16-bit command word of the command state; no stock parameter has a bit above 0x2FF set, so bits 12... |
 | [MusicTrackFilesAreOpenedByNameThroughTheFileManager](../behaviors/MusicTrackFilesAreOpenedByNameThroughTheFileManager.md) | engine (music) | A music change queued on the audio command queue ends in EventMusic_LoadTrack, which builds the file name sound/music/music_NNNNN.sab from the track number (the music id minus 1) and opens it through the game's file... |
+| [PendingMovieHandoff](../behaviors/PendingMovieHandoff.md) | engine (movie playback) | A movie chosen from the PSPMovieFile table waits in a one-byte slot until the movie-start state takes it. |
 | [RumourNewFlagsAreIndexedByTheLowByteOfTheId](../behaviors/RumourNewFlagsAreIndexedByTheLowByteOfTheId.md) | engine (tavern rumours) | Every reader and the writer of the rumour new flags guards the index with a test of the LOW BYTE of the id (taken as a signed byte, it must be 0..63, and that byte is the index), so an id whose low byte is 0..63... |
 | [RumourReadWritesEventVariables](../behaviors/RumourReadWritesEventVariables.md) | engine (tavern) | Reading a rumour that has a counter raises the counter once and then writes the event variables listed in its row; the variable number 102 is a prefix, not a variable. |
 | [ScenarioSetupRowReaders](../behaviors/ScenarioSetupRowReaders.md) | engine (scenario setup rows, 24 bytes each) | Which bytes of a scenario setup row are read and where. |

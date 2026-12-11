@@ -1,0 +1,36 @@
+# UnitEquipPanel_FillSlot
+
+- **Address:** `0x14029643C`
+- **Area:** [Unit data](../areas/unit-data.md)
+- **Prototype:** `int64_t UnitEquipPanel_FillSlot(void *row, void **slot, const uint8_t *view, char index, int kind)`
+- **Callers:** UnitEquipPanel_Refresh
+- **Callees:** sub_14029AF64, sub_14029AE60, UITable_GetRowByKey, ItemCell_SetItem
+
+Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
+
+## Purpose
+
+Fills one row of the Equip & Abilities panel: an equipment row (kind 0) with its item cell, or an ability row (kind 1) with the name and icon of the ability or command its slot holds.
+
+## Behavior
+
+- V: kind 0: ItemCell_SetItem(row + 24, slot + 1, the view's dword +172 + 16 * index); the row's flag is the view's byte +180 + 16 * index.
+- V: kind 1: the view's entry is +252 + 88 * index; when its byte +324 + 88 * index is set the name comes from sub_14029AF64 (a command), else from sub_14029AE60 (an ability), both given row + 24, the icon widget slot[1], the id (+320 + 88 * index), the text widget slot[2] and the entry; the row's flag is the entry byte +332 + 88 * index.
+- V: kind 1 with slot[6] set: the slot's frame takes the icon of UITable_GetRowByKey(62, index + 5) (row 5 when the view's byte +692 is 2) into slot[6] +248.
+- V: it ends by calling the row's own function at vtable +56 with slot[0] and the flag.
+
+## State touched
+
+- Calls: [UITable_GetRowByKey](UITable_GetRowByKey.md), [ItemCell_SetItem](ItemCell_SetItem.md)
+
+## Referenced by
+
+- Called by: [UnitEquipPanel_Refresh](UnitEquipPanel_Refresh.md)
+
+## Notes
+
+Was sub_14029643C (hand-written sheet replaced: it said another kind returns at once, but the row function is called for every kind). Whole function read (2026-12-10). Index 0..4 of the ability rows are the job command, the second command, the reaction, the support and the movement (panel rows 5..9).
+
+## Open questions
+
+? what the flag passed to the row function draws.

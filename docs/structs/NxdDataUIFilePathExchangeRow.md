@@ -14,8 +14,8 @@ One row of the nxd.ui_file_path_exchange table (data table). The key is not stor
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)[] {int32 offset; uint32 count}` | ? | Not decoded. Observed in the stock rows: 5 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="paths"></a>`0x4` | paths | `string (int32 offset)[] {int32 offset; uint32 count}` | V | Read in the code: List of alternative resource paths (one per platform); the code compares the caller's path with element a7 and, on a match, copies element a6 into the output. Observed in the stock rows: 5 distinct values. |
 
 ## Referenced by
 
@@ -27,4 +27,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 2 of 2 columns not decoded.
+None recorded.

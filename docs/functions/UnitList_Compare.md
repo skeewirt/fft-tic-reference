@@ -18,6 +18,7 @@ Compares two party units for the unit list sort by one key kind: the sign is neg
 - V: the keys of both units come from UnitList_SortKey; key kind 17 falls back to kind 14 when the two keys are equal and not 1.
 - V: the result is the difference (key of b - key of a), negated unless the table-44 row of the key kind has byte +6 non-zero; a missing table or row gives the negated difference (smaller key first).
 - I: bit 2 of the record byte +112 is the unit-list 'favourite' flag, because the unit list screen has a favourite toggle and this is the only per-unit bit the sort puts first.
+- V: the table-44 row is CharacterSortInfo; its byte +6 (column sort_sign, read at 0x14028AEE5) is 0 for a negated difference and non-zero for the plain difference; the key kind indexes the rows; +4 and +7 are never read.
 
 ## State touched
 
@@ -25,7 +26,7 @@ Compares two party units for the unit list sort by one key kind: the sign is neg
 
 ## Referenced by
 
-- Observed behaviours: [SortOrderColumnsOfJobAndAbilityTables](../behaviors/SortOrderColumnsOfJobAndAbilityTables.md)
+- Observed behaviours: [SortOrderColumnsOfJobAndAbilityTables](../behaviors/SortOrderColumnsOfJobAndAbilityTables.md), [UnitListSortDirection](../behaviors/UnitListSortDirection.md)
 
 ## Notes
 

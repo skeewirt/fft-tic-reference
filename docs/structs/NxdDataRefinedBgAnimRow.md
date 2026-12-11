@@ -14,9 +14,9 @@ One row of the nxd.refined_bg_anim table (data table). The key is not stored in 
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 6, 7 distinct values. |
-| <a id="unknown08"></a>`0x8` | unknown08 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 17, 18 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="kind"></a>`0x4` | kind | `int32` | V | Read in the code: Animation-entry kind; a row with kind 0 aborts the whole map-animation load, and the map's animation lookup only accepts kinds 1, 2, 5, 6 and 7. Observed in the stock rows: 0 to 6, 7 distinct values. |
+| <a id="anim_id"></a>`0x8` | anim_id | `int32` | V | Read in the code: Byte stored as the second word of the animation entry; the map-animation lookup matches that word against the animation id it is asked for. Observed in the stock rows: 0 to 17, 18 distinct values. |
 
 ## Referenced by
 
@@ -28,4 +28,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 3 of 3 columns not decoded.
+None recorded.

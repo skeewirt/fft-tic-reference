@@ -25,6 +25,7 @@ Makes the General Options add-on and starts the agent's open state.
 
 - Appears in flows: [GeneralOptionsOpenAndClose](../flows/GeneralOptionsOpenAndClose.md)
 - Called by: [Boot_Update](Boot_Update.md)
+- Observed behaviours: [SettingsScreenModeSelectsRowsAndHelp](../behaviors/SettingsScreenModeSelectsRowsAndHelp.md)
 
 ## Open questions
 

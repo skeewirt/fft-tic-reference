@@ -17,6 +17,7 @@ Writes the title text of a map into the window's map-title label from the map id
 - V: fetches the Map row (table 60, cache qword_143CD9FA0) of the id.
 - V: takes the text of the PlaceName key in row +0x8 (place_name) through PlaceName_GetText and the row byte +0x1C (title_ja_state) and hands both to MapTitleLabel_SetText.
 - V: the Map row's place_name_2 and place_name_3 are not read here (the save list reads them).
+- V: reads Map row +8 (place_name) at 0x140148D96 and +0x1C (title_ja_state) at 0x140148DBF; the second is passed as the label's second argument.
 
 ## State touched
 

@@ -2,7 +2,7 @@
 
 Entry, frame loop, message pump, clock, exception handling and the startup debug/capture gates.
 
-Functions: 71, Structures: 5, Globals: 2, Registries: 1, Flows: 9, Observed behaviours: 7, Tables: 3.
+Functions: 71, Structures: 6, Globals: 2, Registries: 1, Flows: 9, Observed behaviours: 7, Tables: 3.
 
 ## Functions (71)
 
@@ -80,10 +80,11 @@ Functions: 71, Structures: 5, Globals: 2, Registries: 1, Flows: 9, Observed beha
 | [WinMain](../functions/WinMain.md) | `0x140010E70` | The process entry the C runtime calls: it takes the Win32 startup arguments, fills in the system and game listener objects, and hands them to `Game_Main`. |
 | [WorldMap_UpdateFastForward](../functions/WorldMap_UpdateFastForward.md) | `0x14015C0DC` | On the world map (mode 3) sets the fast-forward level to 1 while action 89 is held, else 0. |
 
-## Structures (5)
+## Structures (6)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
+| [AppEntitlementListEntry](../structs/AppEntitlementListEntry.md) | 40 | One 40-byte node of the application's entitlement list (g_Application + 1488), built by BonusEntitlements_Setup from the SystemBonusEntitlement rows. |
 | [EntitlementListNode](../structs/EntitlementListNode.md) | 40 | One node of the application's entitlement list (g_Application +1488), built by BonusEntitlements_Setup. |
 | [GlobalWork](../structs/GlobalWork.md) | 136 | ffto::Game::GlobalWork (vtable 0x140713EA8), the singleton at g_GlobalWork. |
 | [ImportSlotRow](../structs/ImportSlotRow.md) | 8 | One row of SteamApiImportSlots. |

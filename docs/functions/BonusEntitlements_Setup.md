@@ -17,6 +17,7 @@ Builds the application's entitlement list from the SystemBonusEntitlement table 
 - V: for every row with a non-empty entitlement code (+8) a 40-byte list node at g_Application +1488 gets the code (bounded copy to node +16) and the row's byte +0x10 at node +34, unless the code is already listed.
 - V: the row's dlc_path_group (+0xC) is compared with the group number (+8) of every DLCPathList row (table 335): the table is walked row by row and is not looked up by key. The path strings (+4) of the matching rows are collected and passed to sub_140092BA0.
 - V: the platform check later sets node +33 (owned) for the codes it owns.
+- V: SystemBonusEntitlement +8 (entitlement name) is read at 0x1400FFF26; +12 (dlc_path_group) is compared with the DLCPathList group at 0x140100082; the byte +16 is copied into the list node byte +34 (read at 0x1400FFF79 and stored at 0x140100045); no reader of node byte +34 was found among the 99 functions that reference g_Application.
 
 ## State touched
 
@@ -25,7 +26,7 @@ Builds the application's entitlement list from the SystemBonusEntitlement table 
 
 ## Referenced by
 
-- Observed behaviours: [BonusEntitlementGroupMatch](../behaviors/BonusEntitlementGroupMatch.md)
+- Observed behaviours: [BonusEntitlementGroupMatch](../behaviors/BonusEntitlementGroupMatch.md), [TableValuesStoredButNeverRead](../behaviors/TableValuesStoredButNeverRead.md)
 
 ## Notes
 

@@ -2,7 +2,7 @@
 
 Ordered sequences across functions and state: what happens in which order (a frame, a render pass, a load), and why the order matters.
 
-56 records. Format of a record: [kinds/flow.json](../../kinds/flow.json). Data: [data/flows.jsonl](../../data/flows.jsonl).
+58 records. Format of a record: [kinds/flow.json](../../kinds/flow.json). Data: [data/flows.jsonl](../../data/flows.jsonl).
 
 | Name | Area | Summary |
 |---|---|---|
@@ -38,6 +38,7 @@ Ordered sequences across functions and state: what happens in which order (a fra
 | [LayerDropShadow](LayerDropShadow.md) | [Graphics](../areas/graphics.md) | The drop shadow of a UI layer, end to end (decoded and reproduced from mid-frame GPU captures). |
 | [LayerGlowHalfSize](LayerGlowHalfSize.md) | [Graphics](../areas/graphics.md) | The glow of a UI layer with a blur radius from 3.2 to 6.4 (the Job Tree selection ring: radius 4.0), stage by stage, each stage reproduced from a mid-frame GPU capture (2026-10-30). |
 | [MapRendererBuildPath](MapRendererBuildPath.md) | [Battle](../areas/battle.md) | How the Enhanced renderer builds the terrain of a battle map: from the map id to the requests for the mesh, the textures and the anim, and which data table rows steer each step. |
+| [MessageBalloonShowHide](MessageBalloonShowHide.md) | [Event system](../areas/event-system.md) | How a message balloon is shown and hidden by its MessageWindowAnimationType row: the hide state runs out, then the show state starts, and the text loop can force a render flush. |
 | [MovieStart](MovieStart.md) | [UI framework](../areas/ui-framework.md) | How a movie starts and ends: row read, controller flags, sound banks, subtitle window, skip rules. |
 | [MovieSubtitleStepPerFrame](MovieSubtitleStepPerFrame.md) | [Event system](../areas/event-system.md) | How the subtitles of a movie are started from the UISubtitles rows while the movie plays. |
 | [NxdMultiKeyLookup](NxdMultiKeyLookup.md) | [Data access](../areas/data.md) | How a reader finds a row of a double or triple keyed table, and which parts of the file each path reads. |
@@ -53,6 +54,7 @@ Ordered sequences across functions and state: what happens in which order (a fra
 | [SceneTaskDispatch](SceneTaskDispatch.md) | [Application and startup](../areas/app-startup.md) | How the opening and title scenes advance. |
 | [ScreenAddonCreation](ScreenAddonCreation.md) | [UI framework](../areas/ui-framework.md) | How a screen (add-on) is made and shown: allocate, construct, attach to the agent, load its layout from the screen table, then show or hide it. |
 | [ScriptedBattleUnitsFromEntries](ScriptedBattleUnitsFromEntries.md) | [Job data](../areas/job-data.md) | How a scripted battle gets its units: the battle key picks 16 entries, the OverrideEntryData rows of the key overwrite them in place, and battle unit i is built from entry i with row i. |
+| [SettingsDefaultsApplication](SettingsDefaultsApplication.md) | [UI framework](../areas/ui-framework.md) | How the settings' default values reach the config block: two passes over the ConfigItem rows, each resolving the row's (setting id, default) pair through its option table. |
 | [SpokenAbilityLine](SpokenAbilityLine.md) | [Battle](../areas/battle.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](StatusLabelOverAHitUnit.md) | [Battle](../areas/battle.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 | [TitleMenuAction](TitleMenuAction.md) | [UI framework](../areas/ui-framework.md) | From a press on a title menu row to the action: the button event reaches the agent, which dispatches on the row's kind. |

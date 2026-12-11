@@ -14,9 +14,9 @@ One row of the nxd.ui_addon_priority table (data table). The key is not stored i
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
-| <a id="unknown04"></a>`0x4` | unknown04 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 257, 8 distinct values. |
-| <a id="unknown08"></a>`0x8` | unknown08 | `int32` | ? | Not decoded. Observed in the stock rows: -1 to 8, 6 distinct values. |
+| <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
+| <a id="ui_addon"></a>`0x4` | ui_addon | `int32` | V | Read in the code: Sub_1401D1F28 uses row+4 (0x1401D1F4E) as the key for UITable_GetRow(24, key) to find the UIAddon row whose +4 word is added to this row's +8. Observed in the stock rows: 0 to 257, 8 distinct values. |
+| <a id="order_offset"></a>`0x8` | order_offset | `int32` | V | Read in the code: Sub_1401D1F28 adds row+8 to the UIAddon row's +4 word and stores the 16-bit sum at widget+0x3E, the order compared by GUICore_UpdateWidgets (0x1403D7722). Observed in the stock rows: -1 to 8, 6 distinct values. |
 
 ## Referenced by
 
@@ -28,4 +28,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 3 of 3 columns not decoded.
+None recorded.
