@@ -22,6 +22,11 @@ and dual-wield cases.
 - V: Slot 0x36 (the dummy unit) is skipped for the inventory add but still cleared.
 - V: It moves a one-handed second hand into the primary slot and clears the second; it also clears the
   two-handed/double-grip fields for the special jobs.
+- V (2026-12-11): the five words are judged by `sub_140288788(unit, kind, word)`; a result of -1, 0 or -6
+  returns the word to the inventory (not for unit 0x36) and clears it.
+- V (2026-12-11): for jobs 93 (Mime), 161 and 164 it clears the ability words +94..+103 (the qword at +94 and
+  the word at +102); a support word (+100) that `JobScreen_IsInnateAbility(job, word)` names is cleared; a second
+  command word (+96) equal to the job command word (+94) is cleared; then `Party_WriteBackAll` (not for unit 0x36).
 - I: Because `Inventory_AddCount` masks with 0x3FF, a bit-15 word is returned as its id; the flag does not
   corrupt the inventory, but the unit word is cleared as a whole.
 

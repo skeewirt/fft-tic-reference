@@ -25,7 +25,7 @@ Starts a shop entry from list word `index` of word_141811470: the id (masked 0x3
 
 ## Referenced by
 
-- Called by: [ShopEntry_Fill](ShopEntry_Fill.md), [sub_140334A48](sub_140334A48.md), [sub_140336664](sub_140336664.md), [sub_140338060](sub_140338060.md)
+- Called by: [EquipItemList_FillEntry](EquipItemList_FillEntry.md), [ShopEntry_Fill](ShopEntry_Fill.md), [sub_140334A48](sub_140334A48.md), [sub_140338060](sub_140338060.md)
 
 ## Open questions
 

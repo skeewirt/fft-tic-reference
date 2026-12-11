@@ -24,7 +24,7 @@ Writes every party unit's menu record back to its save record (PartyUnit_WriteBa
 
 ## Referenced by
 
-- Called by: [PartyUnit_SetAbilityWord](PartyUnit_SetAbilityWord.md), [Party_ReturnHandItems](Party_ReturnHandItems.md), [Shop_Open](Shop_Open.md), [sub_140288590](sub_140288590.md), [sub_1402888E8](sub_1402888E8.md), [sub_1402D6E14](sub_1402D6E14.md)
+- Called by: [EquipCard_ApplyCandidates](EquipCard_ApplyCandidates.md), [PartyUnit_SetAbilityWord](PartyUnit_SetAbilityWord.md), [Party_ReturnHandItems](Party_ReturnHandItems.md), [Shop_Open](Shop_Open.md), [sub_140288590](sub_140288590.md), [sub_1402888E8](sub_1402888E8.md), [sub_1402D6E14](sub_1402D6E14.md)
 - Observed behaviours: [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md)
 
 ## Notes

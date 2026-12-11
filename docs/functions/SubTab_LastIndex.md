@@ -20,6 +20,10 @@ Returns the index of the last tab of the sub-tab set a screen kind uses.
 
 - Reads: [g_UISubTabTable](../globals/g_UISubTabTable.md)
 
+## Referenced by
+
+- Called by: [EquipItemList_Build](EquipItemList_Build.md), [EquipItemList_BuildSorted](EquipItemList_BuildSorted.md)
+
 ## Open questions
 
 None recorded.

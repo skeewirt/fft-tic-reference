@@ -14,7 +14,7 @@ Fills one row of the Equip & Abilities panel: an equipment row (kind 0) with its
 
 ## Behavior
 
-- V: kind 0: ItemCell_SetItem(row + 24, slot + 1, the view's dword +172 + 16 * index); the row's flag is the view's byte +180 + 16 * index.
+- V: kind 0: ItemCell_SetItem(row + 24, slot + 1, the view's dword +172 + 16 * index, show_empty); the row's flag is the view's byte +180 + 16 * index. show_empty is 1 only for index 0 or 1 (the hands) while the view's hand-layout byte +695 is 0: an empty hand row then reads 'Nothing Equipped', an empty head, body or accessory row (index 2..4) is drawn blank (seen 2026-12-11: an empty head row blank, empty hands with the text).
 - V: kind 1: the view's entry is +252 + 88 * index; when its byte +324 + 88 * index is set the name comes from sub_14029AF64 (a command), else from sub_14029AE60 (an ability), both given row + 24, the icon widget slot[1], the id (+320 + 88 * index), the text widget slot[2] and the entry; the row's flag is the entry byte +332 + 88 * index.
 - V: kind 1 with slot[6] set: the slot's frame takes the icon of UITable_GetRowByKey(62, index + 5) (row 5 when the view's byte +692 is 2) into slot[6] +248.
 - V: it ends by calling the row's own function at vtable +56 with slot[0] and the flag.

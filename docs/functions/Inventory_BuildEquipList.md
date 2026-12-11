@@ -50,7 +50,7 @@ display.
 ## Referenced by
 
 - Appears in flows: [ItemMenuListLifecycle](../flows/ItemMenuListLifecycle.md)
-- Called by: [sub_1402875A4](sub_1402875A4.md), [sub_140333974](sub_140333974.md), [sub_140334A48](sub_140334A48.md), [sub_1403368C0](sub_1403368C0.md), [sub_140336B88](sub_140336B88.md), [sub_140338250](sub_140338250.md), [sub_14036C3EC](sub_14036C3EC.md)
+- Called by: [EquipItemList_Build](EquipItemList_Build.md), [EquipItemList_BuildSorted](EquipItemList_BuildSorted.md), [sub_1402875A4](sub_1402875A4.md), [sub_140333974](sub_140333974.md), [sub_140334A48](sub_140334A48.md), [sub_140338250](sub_140338250.md), [sub_14036C3EC](sub_14036C3EC.md)
 - Observed behaviours: [EquipListsDropRowsAUnitCannotEquip](../behaviors/EquipListsDropRowsAUnitCannotEquip.md), [ItemMenuListWordMarkOverlapsLargeIds](../behaviors/ItemMenuListWordMarkOverlapsLargeIds.md), [MenuListFlagFlow](../behaviors/MenuListFlagFlow.md), [OrderInsideItemGroup](../behaviors/OrderInsideItemGroup.md)
 
 ## Notes

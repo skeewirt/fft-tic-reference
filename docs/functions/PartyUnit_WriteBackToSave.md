@@ -41,7 +41,7 @@ without a mask or flag test.
 
 ## Referenced by
 
-- Called by: [JobScreen_UpdateState](JobScreen_UpdateState.md), [Party_WriteBackAll](Party_WriteBackAll.md), [sub_1402BBBCC](sub_1402BBBCC.md), [sub_1403358FC](sub_1403358FC.md)
+- Called by: [CombatSet_Apply](CombatSet_Apply.md), [JobScreen_UpdateState](JobScreen_UpdateState.md), [Party_WriteBackAll](Party_WriteBackAll.md), [sub_1402BBBCC](sub_1402BBBCC.md), [sub_1403358FC](sub_1403358FC.md)
 - Observed behaviours: [BattleLoadWritesThePartyBackToTheSaveRecords](../behaviors/BattleLoadWritesThePartyBackToTheSaveRecords.md), [CombatSetJobBytesAreOnlyCopied](../behaviors/CombatSetJobBytesAreOnlyCopied.md), [JobChangeReachesTheSaveRecordOnlyThroughWriteBack](../behaviors/JobChangeReachesTheSaveRecordOnlyThroughWriteBack.md), [PartyJobWordIsSixteenBits](../behaviors/PartyJobWordIsSixteenBits.md), [PartyWriteBackCopiesSecondarySetAndReactionLowByteInOneLoop](../behaviors/PartyWriteBackCopiesSecondarySetAndReactionLowByteInOneLoop.md), [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md)
 - Reads tables: [UnitSaveSlots](../tables/UnitSaveSlots.md)
 

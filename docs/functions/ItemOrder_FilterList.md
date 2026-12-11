@@ -34,7 +34,7 @@ Reorders a 0xFFFF-terminated item list by a saved order list, dropping every ent
 ## Referenced by
 
 - Appears in flows: [ItemMenuListLifecycle](../flows/ItemMenuListLifecycle.md)
-- Called by: [Inventory_BuildEquipList](Inventory_BuildEquipList.md), [ShopList_BuildEntries](ShopList_BuildEntries.md), [sub_140286228](sub_140286228.md), [sub_1403368C0](sub_1403368C0.md), [sub_140338250](sub_140338250.md)
+- Called by: [EquipItemList_Build](EquipItemList_Build.md), [Inventory_BuildEquipList](Inventory_BuildEquipList.md), [ShopList_BuildEntries](ShopList_BuildEntries.md), [sub_140286228](sub_140286228.md), [sub_140338250](sub_140338250.md)
 - Observed behaviours: [OrderInsideItemGroup](../behaviors/OrderInsideItemGroup.md)
 
 ## Notes

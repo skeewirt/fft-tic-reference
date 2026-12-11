@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1042, Structures: 174, Globals: 8, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 69, Tables: 233.
+Functions: 1047, Structures: 174, Globals: 8, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 69, Tables: 233.
 
-## Functions (1042)
+## Functions (1047)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -128,6 +128,9 @@ Functions: 1042, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [CollectionDetail_Fill](../functions/CollectionDetail_Fill.md) | `0x140169068` | Fills the Collection detail panel for the entry at a list index. |
 | [CollectionList_DrawRow](../functions/CollectionList_DrawRow.md) | `0x140168C28` | Draws one row of a Collection list: the name and the row's picture frame. |
 | [CollectionLists_Build](../functions/CollectionLists_Build.md) | `0x1401677B8` | Builds the two Collection lists (treasures and unexplored lands) of the Collection screen from the obtained entries. |
+| [CombatSet_Apply](../functions/CombatSet_Apply.md) | `0x1403333F0` | Puts a combat set on the selected party unit: its job, its four ability words and its five items, then writes the unit back. |
+| [CombatSet_CountMissing](../functions/CombatSet_CountMissing.md) | `0x140333884` | Counts the items of a combat set the selected unit could not put on from the inventory. |
+| [CombatSet_FreeItems](../functions/CombatSet_FreeItems.md) | `0x140333640` | Empties the selected unit's five equipment slots and, for each item of a combat set the inventory lacks, takes it off the party unit that wears it. |
 | [ComponentDrawContext_Build](../functions/ComponentDrawContext_Build.md) | `0x1403EDCA4` | Creates the child draw context of a component: copy of the parent (0x258 bytes), composed matrix, opacity and colour. |
 | [ComponentEffects_Collect](../functions/ComponentEffects_Collect.md) | `0x1403E809C` | Copies every enabled effect group of the component's property block into the draw context and reports whether an offscreen layer is needed. |
 | [ComponentLayer_Begin](../functions/ComponentLayer_Begin.md) | `0x1403E8FA4` | Decides whether a component needs its own offscreen layer and opens it. |
@@ -190,9 +193,13 @@ Functions: 1042, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [Element_IconPart](../functions/Element_IconPart.md) | `0x1400FB810` | Returns the icon part number of the highest element in an element mask. |
 | [EquipAbilityList_RefreshMarks](../functions/EquipAbilityList_RefreshMarks.md) | `0x1403369F8` | After an ability is set, refills the open ability list's entries whose id is the old or the new one, so their equipped marks follow. |
 | [EquipAbilityList_ShowEntryDetail](../functions/EquipAbilityList_ShowEntryDetail.md) | `0x14033564C` | Shows the ability card of the ability list's entry under the list cursor. |
+| [EquipCard_ApplyCandidates](../functions/EquipCard_ApplyCandidates.md) | `0x140334208` | Puts the five items of g_EquipCandidates on the selected party unit (the Optimize Equipment result): the unit's five equipment words go back to the inventory and the candidates are taken from it. |
 | [EquipDetail_Refresh](../functions/EquipDetail_Refresh.md) | `0x14029F950` | Refreshes the item detail panel for one selected item: it builds the item's large picture path, then binds the picture and the item name to the panel's parts. |
 | [EquipDetail_SetHelpText](../functions/EquipDetail_SetHelpText.md) | `0x1402A0A08` | Writes one help line of the equipment detail panel: line 0 = the item's description from Item-en, line 1 = three lines built by ItemHelp_BuildPageText, line 2 = weapon notes. |
 | [EquipDetailParam_SetNode](../functions/EquipDetailParam_SetNode.md) | `0x1401261F0` | Sets one parameter line of the status screen: the UIUnitStatusNumParam text formatted with the value. |
+| [EquipItemList_Build](../functions/EquipItemList_Build.md) | `0x1403368C0` | Builds the Equip & Abilities card's equipment list for the card row's slot kind and tab, in the saved item order, and fills its rows. |
+| [EquipItemList_BuildSorted](../functions/EquipItemList_BuildSorted.md) | `0x140336B88` | Builds the Equip & Abilities card's equipment list sorted by the chosen sort, fills its rows, and rewrites the saved item order of all five slot kinds in that sort. |
+| [EquipItemList_FillEntry](../functions/EquipItemList_FillEntry.md) | `0x140336664` | Fills one row of the Equip & Abilities card's equipment list from g_MenuList[index]: the item, its cannot-equip mark, its taken-from-nobody mark and its equipped mark, then hands the row to the list. |
 | [EquipScreen_InitVram](../functions/EquipScreen_InitVram.md) | `0x14033DE68` | Uploads the palette and strips of the equipment screen to VRAM and resets the equipment lists. |
 | [EquipSlotList_SetSubTabs](../functions/EquipSlotList_SetSubTabs.md) | `0x1402A5E38` | Sets the tab row of an equipment or ability slot list from a UISubTab key and shows the tab arrows when there is more than one tab. |
 | [Errand_BoardConfirmInput](../functions/Errand_BoardConfirmInput.md) | `0x1402ED9C8` | Confirm step of an errand window (table index 9): cancel returns to the board, confirm opens the next window (kind 10). |
@@ -632,6 +639,7 @@ Functions: 1042, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [PagedText_Step](../functions/PagedText_Step.md) | `0x14037A3F0` | Per-frame input of a paged message window: confirm turns to the next page, cancel closes it, and holding action 57 scrolls the text line by line. |
 | [PagedText_WaitAndClose](../functions/PagedText_WaitAndClose.md) | `0x14036D870` | Step of a screen that only runs the paged text widget until it finishes (table index 2). |
 | [PanelScreen_InitVram](../functions/PanelScreen_InitVram.md) | `0x14033D88C` | Uploads the palette and strips of the second panel screen to VRAM. |
+| [Party_FindItemWearer](../functions/Party_FindItemWearer.md) | `0x140289FAC` | Finds a party unit wearing an item in one of its five equipment words, to take it from: the unit index (0xFFFF when none) and the slot kind in *out_kind. |
 | [PartyLoader_OpenPrompt](../functions/PartyLoader_OpenPrompt.md) | `0x14034637C` | Opens the party loader of the old world menu: a number entry 0..999 with caption text 47142, and the kind 52 screen that applies it. |
 | [PauseManager_ApplyOff](../functions/PauseManager_ApplyOff.md) | `0x1400B47B4` | Switches a pause off: clears the eight controls and stops the row's sound. |
 | [PauseManager_ApplyOn](../functions/PauseManager_ApplyOn.md) | `0x1400B4968` | Switches a pause on: plays the row's sound and applies its eight control bytes. |
@@ -749,9 +757,6 @@ Functions: 1042, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [sub_1403343E4](../functions/sub_1403343E4.md) | `0x1403343E4` | Refreshes an item detail or help panel for the selected record and builds the help text id that the panel shows. |
 | [sub_1403358FC](../functions/sub_1403358FC.md) | `0x1403358FC` | The interaction handler of the equipment screen: it reads the current slot and the selected unit, builds and sorts the candidate list, fills the row gadgets, and performs the equip, unequip and job actions the player... |
 | [sub_140336444](../functions/sub_140336444.md) | `0x140336444` | The equip screen's item click: it applies a list id to a slot, refreshes the stat block and posts the panel record. |
-| [sub_140336664](../functions/sub_140336664.md) | `0x140336664` | Fills one row of the equipment list from the shared display list at a given index: the item, its price and count, and three boolean flags the row gadget shows. |
-| [sub_1403368C0](../functions/sub_1403368C0.md) | `0x1403368C0` | Builds the equipment screen's candidate list for the current slot: it asks the list builder for the items of the slot's group, filters them through the saved equipment order, publishes the result to the UI and fills... |
-| [sub_140336B88](../functions/sub_140336B88.md) | `0x140336B88` | Rebuilds the equipment order list for the current slot after the player picks a sort: it sorts the candidate list by the chosen field, then copies the sorted result into the saved order list of that slot. |
 | [sub_140338250](../functions/sub_140338250.md) | `0x140338250` | Builds the item menu's display list for one group and, for the hand groups, filters it through the first saved item order list. |
 | [sub_14033DDFC](../functions/sub_14033DDFC.md) | `0x14033DDFC` | The cursor restore of the unit-pointer screens: the same job as sub_1402C0554, reading its saved entries (row, scroll, word) from the table at xmmword_143829E10. |
 | [sub_14033E038](../functions/sub_14033E038.md) | `0x14033E038` | Resets the item menu's text-cell block to its default ids before the menu is filled. |

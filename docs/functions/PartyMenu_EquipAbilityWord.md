@@ -26,6 +26,7 @@ Equips one ability list word into an ability slot of the selected party unit (th
 
 ## Referenced by
 
+- Called by: [CombatSet_Apply](CombatSet_Apply.md)
 - Observed behaviours: [AbilityListWordsCarryFlags](../behaviors/AbilityListWordsCarryFlags.md), [EquipCardRowIsTheSlotIndex](../behaviors/EquipCardRowIsTheSlotIndex.md)
 
 ## Notes

@@ -23,7 +23,7 @@ Returns the item screen's current list mode: the dword at the UI object's `+0x12
 
 ## Referenced by
 
-- Called by: [sub_1403358FC](sub_1403358FC.md), [sub_140336B88](sub_140336B88.md)
+- Called by: [EquipItemList_BuildSorted](EquipItemList_BuildSorted.md), [sub_1403358FC](sub_1403358FC.md)
 
 ## Notes
 

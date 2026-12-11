@@ -22,6 +22,7 @@ True when two job command ids are the same command: equal ids, or rows with the 
 
 ## Referenced by
 
+- Called by: [CombatSet_Apply](CombatSet_Apply.md)
 - Observed behaviours: [JobAndAbilityDisplayFlagColumns](../behaviors/JobAndAbilityDisplayFlagColumns.md)
 
 ## Notes
