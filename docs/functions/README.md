@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3055 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3056 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1670,6 +1670,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Music_StartSceneTracks](Music_StartSceneTracks.md) | `0x140234990` | [Event system](../areas/event-system.md) | Starts a scene's music: resets the event slots, loads the two tracks into music slots 1 and 2, then starts slot 1. |
 | [MusicSlot_FetchRecord](MusicSlot_FetchRecord.md) | `0x1402B1F08` | [Event system](../areas/event-system.md) | Activates an event sound slot: loads its sound id and the three record dwords into the music state. |
 | [NameSlotTable_Lookup](NameSlotTable_Lookup.md) | `0x140089280` | [Graphics](../areas/graphics.md) | Turns a shader resource name (constant buffer, texture or sampler) into a small dense slot id, adding the name to the table the first time it is seen. |
+| [NewGame_GiveStartItemsUnlessPlus](NewGame_GiveStartItemsUnlessPlus.md) | `0x1402842CC` | [Event system](../areas/event-system.md) | Gives a new game its starting items, unless the game is a New Game+ (situation flag 19 set), which keeps the inventory it carried over. |
 | [Novel_GetPageText](Novel_GetPageText.md) | `0x1401E1C10` | [UI framework](../areas/ui-framework.md) | Returns the text of a book page from the Novel table the book names. |
 | [NovelReader_Open](NovelReader_Open.md) | `0x1401DFCD4` | [UI framework](../areas/ui-framework.md) | Opens the book reader on a book (vtable slot at 0x143D36220). |
 | [NovelReader_SendReadThrough](NovelReader_SendReadThrough.md) | `0x1401DFF60` | [UI framework](../areas/ui-framework.md) | Reports that the book was read to the end. |

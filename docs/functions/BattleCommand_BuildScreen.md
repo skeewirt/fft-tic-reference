@@ -25,6 +25,7 @@ The name is too narrow (kept because other records refer to it): this is the gen
 - I: this is the ability/command list screen rather than the item list, because it reads the job record and the ability aux record per row.
 - ?: which page of the screen each caller asks for; the screen mode field is not decoded.
 - V: the ability panel's MP figure is the ability's aux record byte +13 (Ability_GetAuxRecord of the cell & 0x7FF, read at 0x1402E65A7; the twin sub_14022F868 reads it at its own address 0x14022FE5D), halved for a unit with Half of MP, and compared with the unit's MP (+0x34) to colour it.
+- V (seen live 2026-12-11): this loop builds the Enhanced battle list's rows (sub_1400E615C, then sub_140153CA0 per row): the row's MP figure is the value passed as its last argument (r14d, set only on the Half of MP path; with 0 the row shows the ability's own byte +13), and the 16-bit compare of the unit's MP (record +0x34) with the cost (0x1402E65E8; twin 0x14022FE9E) chooses the row's colour: MP below the cost passes a non-null pointer (cmovnb) and the figure is drawn red. A row with cost 0 skips the compare, so it never shows the mark. The menu list's flag words are not read here.
 
 ## State touched
 

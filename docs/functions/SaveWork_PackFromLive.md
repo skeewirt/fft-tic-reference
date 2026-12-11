@@ -18,6 +18,7 @@ Fills the save work copy (`g_SaveWorkCurrent`, 40164 bytes) from the live game s
 - V: builds four 32-byte sprite records (+292..+419) via PreviewUnit_BuildRecord: the first unit whose marker byte is 1..3, then present units in slots 50..53.
 - V: copies the 54 unit records of 600 bytes to work +1304 + 600*n and the 160-byte `g_UnitJobFlags` block (146 bytes used) to +38604.
 - V: chk_sum (+420..+435) and the pad byte +287 are not written (0xFF in the owner's saves).
+- V (2026-12-10): the summary's bytes come from: +281 = situation flag 15 and +286 = situation flag 19 of the situation store (qword_143CD9DE0, flag bytes at +72, or +152 while bit 0 of its +16 is set), +283 = byte +196 of g_ConfigData, the dword +288 = situation counter 0 (+24, or +104); SaveSummary_Serialize names summary bytes 25 and 30 (slot +281, +286) `gameCleared` and `newGamePlus`, so flag 15 is the game-cleared mark and flag 19 the New Game+ mark of a save.
 
 ## State touched
 

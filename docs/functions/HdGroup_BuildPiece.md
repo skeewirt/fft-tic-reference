@@ -16,6 +16,7 @@ Builds one texture of a sheet group: a rectangle of the group's sheet pixels, ex
 
 - V: the source is the group's buffer pointer (+2696); the texture is the group's record `index` (144 bytes each from +2704).
 - V: bpp 4: from byte y * (pitch / 2) + x / 2, w / 2 bytes a row, low nibble first, each nibble an index into `palette`; bpp 8: from byte y * pitch + x, w bytes a row, each byte an index.
+- V: x, y, w and h are not checked against the buffer: any row the rectangle names is read (the group's buffer size is the only bound).
 - V: the texels go to `out`; a texture that exists with the same width and height is updated in place (sub_1403D0BF8), else it is given the buffer as a new 32-bit source (TextureObj_SetSource, TextureObj_Commit) and the group's texture count (+21136) goes up for a new one.
 - V: then stores the hash, in-use 1, the age 60 and x, y, w, h in the record and returns the record's texture id (dword +48).
 

@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 317, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flows: 7, Observed behaviours: 33, Tables: 29.
+Functions: 318, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flows: 7, Observed behaviours: 33, Tables: 29.
 
-## Functions (317)
+## Functions (318)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -163,6 +163,7 @@ Functions: 317, Structures: 35, Globals: 10, Registries: 6, File formats: 2, Flo
 | [MovieSubtitles_Step](../functions/MovieSubtitles_Step.md) | `0x1401810F4` | The per-frame step of the movie subtitle player: starts every subtitle entry whose time has come and reacts to the fields that changed. |
 | [Music_StartSceneTracks](../functions/Music_StartSceneTracks.md) | `0x140234990` | Starts a scene's music: resets the event slots, loads the two tracks into music slots 1 and 2, then starts slot 1. |
 | [MusicSlot_FetchRecord](../functions/MusicSlot_FetchRecord.md) | `0x1402B1F08` | Activates an event sound slot: loads its sound id and the three record dwords into the music state. |
+| [NewGame_GiveStartItemsUnlessPlus](../functions/NewGame_GiveStartItemsUnlessPlus.md) | `0x1402842CC` | Gives a new game its starting items, unless the game is a New Game+ (situation flag 19 set), which keeps the inventory it carried over. |
 | [OpeningCredit_End](../functions/OpeningCredit_End.md) | `0x1401C1124` | Ends the opening-credit entry started for a key: stops one state and plays another on each of its nodes. |
 | [OpeningCredit_Start](../functions/OpeningCredit_Start.md) | `0x1401C06F8` | Starts the opening-credit entries of a UIOpCredit key. |
 | [PanzerText_Open](../functions/PanzerText_Open.md) | `0x1401DA7A4` | Reuses or creates a 72-byte text resource and opens the file named by a ScionFiles row. |

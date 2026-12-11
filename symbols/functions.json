@@ -28288,6 +28288,23 @@
       },
       "doc": "docs/functions/NameSlotTable_Lookup.md"
     },
+    "NewGame_GiveStartItemsUnlessPlus": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 19,
+            "mnemonics": "sha256:bd238a0909cdf6bab513ae015a431805aa2631f5583b5c15f3ced8c2f0527fba",
+            "size": 110
+          },
+          "rva": "0x2842cc",
+          "size": 110
+        }
+      },
+      "doc": "docs/functions/NewGame_GiveStartItemsUnlessPlus.md"
+    },
     "NovelReader_Open": {
       "area": "ui-framework",
       "builds": {
