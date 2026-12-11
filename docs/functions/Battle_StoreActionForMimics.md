@@ -25,6 +25,7 @@ As a unit's action starts, stores it for the units of job 93 (the Mime) to copy 
 
 ## Referenced by
 
+- Called by: [BattleAct_BeginAction](BattleAct_BeginAction.md)
 - Observed behaviours: [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md)
 
 ## Notes

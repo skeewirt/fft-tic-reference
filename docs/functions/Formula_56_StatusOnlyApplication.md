@@ -38,7 +38,7 @@ No damage component — status only
 ## Referenced by
 
 - Called by: [Formula_StatusTailKeepHit](Formula_StatusTailKeepHit.md)
-- Observed behaviours: [StatusLoopsInflictCopyAndBattleTableLifetime](../behaviors/StatusLoopsInflictCopyAndBattleTableLifetime.md)
+- Observed behaviours: [StatusLoopsInflictCopyAndBattleTableLifetime](../behaviors/StatusLoopsInflictCopyAndBattleTableLifetime.md), [StockCuresAreInflictRowsWithTheRemoveFlag](../behaviors/StockCuresAreInflictRowsWithTheRemoveFlag.md)
 
 ## Notes
 

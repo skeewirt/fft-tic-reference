@@ -1275,6 +1275,23 @@
       },
       "doc": "docs/functions/BarTop_Setup.md"
     },
+    "BattleAct_BeginAction": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:1d96f207c4e55a4092ee3d87d33598bd33ae0457a6f6459f4a809ccc19e115ee",
+            "insn_count": 48,
+            "mnemonics": "sha256:212877f475cb3f83cd694ac797077afdc7a3cf5df1a2b604a6af5b212a6f303c",
+            "size": 215
+          },
+          "rva": "0x28198c",
+          "size": 215
+        }
+      },
+      "doc": "docs/functions/BattleAct_BeginAction.md"
+    },
     "BattleAct_BuildResult": {
       "area": "battle",
       "builds": {

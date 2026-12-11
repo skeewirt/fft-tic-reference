@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 630, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 120, Tables: 93.
+Functions: 631, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 121, Tables: 93.
 
-## Functions (630)
+## Functions (631)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -87,6 +87,7 @@ Functions: 630, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [Battle_TurnStep](../functions/Battle_TurnStep.md) | `0x1402029DC` | Runs one step of the turn engine on the player path and dispatches the returned action code to the scene/UI. |
 | [Battle_UnitStatusFill](../functions/Battle_UnitStatusFill.md) | `0x1402158F4` | Fills the battle status panel's view record (and the addon's cached fields) from the live unit table, for one slot. |
 | [Battle_UnitStatusFillAlt](../functions/Battle_UnitStatusFillAlt.md) | `0x140228778` | Builds and animates one of four variants of the battle unit status panel: it fills the panel's attribute record, places its sprite cells, draws ten number fields into two staging buffers, copies them into Vram, and... |
+| [BattleAct_BeginAction](../functions/BattleAct_BeginAction.md) | `0x14028198C` | Starts the action a battle unit has chosen: checks that it can be used (and its MP), builds the action and makes the battle's copy of it. |
 | [BattleAct_BuildResult](../functions/BattleAct_BuildResult.md) | `0x140281CE8` | Resolves the unit's queued action against its targets and fills the scene object's result record (obj +0x1A8): target list, flags and the effect word +0x14 the presentation is keyed by. |
 | [BattleAct_CheckUseAndPayMp](../functions/BattleAct_CheckUseAndPayMp.md) | `0x1402828E4` | Returns a small action-mode code for a unit from its command flags and its current ability, special-casing ability 367 and job 93. |
 | [BattleAct_EndStep](../functions/BattleAct_EndStep.md) | `0x1402059AC` | Battle state 46, the end of an action: reports it to the achievement system, finishes each target, applies the caster's own result and shows its labels. |
@@ -835,7 +836,7 @@ Functions: 630, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (120)
+## Observed behaviours (121)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -946,6 +947,7 @@ Functions: 630, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [StatusSignalAndVoiceColumns](../behaviors/StatusSignalAndVoiceColumns.md) | engine (battle status effects) | Three UIStatusEffect columns decide what a status does in the battle UI: whether it is listed and raises a signal, which BattleSignal popup it shows, and which battle voice line it speaks. |
 | [StatusVisualMasks](../behaviors/StatusVisualMasks.md) | scene unit status visuals | A scene unit carries set and clear masks for status visuals; SceneUnit_ApplyStatusVisuals applies them and redraws the pose, and a scene unit build zeroes the words. |
 | [StockBattleEntryListsHoldAtMostSixteenUnits](../behaviors/StockBattleEntryListsHoldAtMostSixteenUnits.md) | engine data (battle unit counts) | Counted over the stock data, a battle's entry list (not the units on the field) holds at most 12 units in battles the commence check lets start, 12 plus a deployment of 5 making 17 listed; an entry's presence bits... |
+| [StockCuresAreInflictRowsWithTheRemoveFlag](../behaviors/StockCuresAreInflictRowsWithTheRemoveFlag.md) | engine (data of the game's tables) | Every stock cure is an added-effect (inflict) record whose flag byte holds 0x10 (remove the statuses), named by the ability's action record (byte +0x0B) or by the chemist item record (byte +2); read from the game's... |
 | [TerrainTableOnlyTheHarmfulBitIsRead](../behaviors/TerrainTableOnlyTheHarmfulBitIsRead.md) | engine (terrain properties table, 128 bytes) | The terrain properties table has two halves of 64 bytes indexed by the tile's terrain type (tile byte & 0x3F): an ability id per type and a flag byte per type. |
 | [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md) | engine (battle AI) | The battle AI numbers the units on the field 0, 1, 2... and works only when every number is below 16: with a 17th unit on the field (any team) no AI-controlled unit acts at all, and the first player move-range build... |
 | [TheBattleCaptureCopiesFixedCounts](../behaviors/TheBattleCaptureCopiesFixedCounts.md) | engine (battle capture, mid-battle resume) | The battle capture (Battle_SaveCapture / Battle_RestoreCapture, the data a mid-battle save writes) copies fixed counts: 16 scene units, 15 look pool records, 10 face values and the AI block's first 0x19D0 bytes... |

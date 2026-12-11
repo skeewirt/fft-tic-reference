@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3056 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3057 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -127,6 +127,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_TurnStep](Battle_TurnStep.md) | `0x1402029DC` | [Battle](../areas/battle.md) | Runs one step of the turn engine on the player path and dispatches the returned action code to the scene/UI. |
 | [Battle_UnitStatusFill](Battle_UnitStatusFill.md) | `0x1402158F4` | [Battle](../areas/battle.md) | Fills the battle status panel's view record (and the addon's cached fields) from the live unit table, for one slot. |
 | [Battle_UnitStatusFillAlt](Battle_UnitStatusFillAlt.md) | `0x140228778` | [Battle](../areas/battle.md) | Builds and animates one of four variants of the battle unit status panel: it fills the panel's attribute record, places its sprite cells, draws ten number fields into two staging buffers, copies them into Vram, and... |
+| [BattleAct_BeginAction](BattleAct_BeginAction.md) | `0x14028198C` | [Battle](../areas/battle.md) | Starts the action a battle unit has chosen: checks that it can be used (and its MP), builds the action and makes the battle's copy of it. |
 | [BattleAct_BuildResult](BattleAct_BuildResult.md) | `0x140281CE8` | [Battle](../areas/battle.md) | Resolves the unit's queued action against its targets and fills the scene object's result record (obj +0x1A8): target list, flags and the effect word +0x14 the presentation is keyed by. |
 | [BattleAct_CheckUseAndPayMp](BattleAct_CheckUseAndPayMp.md) | `0x1402828E4` | [Battle](../areas/battle.md) | Returns a small action-mode code for a unit from its command flags and its current ability, special-casing ability 367 and job 93. |
 | [BattleAct_EndStep](BattleAct_EndStep.md) | `0x1402059AC` | [Battle](../areas/battle.md) | Battle state 46, the end of an action: reports it to the achievement system, finishes each target, applies the caster's own result and shows its labels. |

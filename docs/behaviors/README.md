@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-405 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+406 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -343,6 +343,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [StatusSignalAndVoiceColumns](StatusSignalAndVoiceColumns.md) | engine (battle status effects) | Three UIStatusEffect columns decide what a status does in the battle UI: whether it is listed and raises a signal, which BattleSignal popup it shows, and which battle voice line it speaks. |
 | [StatusVisualMasks](StatusVisualMasks.md) | scene unit status visuals | A scene unit carries set and clear masks for status visuals; SceneUnit_ApplyStatusVisuals applies them and redraws the pose, and a scene unit build zeroes the words. |
 | [StockBattleEntryListsHoldAtMostSixteenUnits](StockBattleEntryListsHoldAtMostSixteenUnits.md) | engine data (battle unit counts) | Counted over the stock data, a battle's entry list (not the units on the field) holds at most 12 units in battles the commence check lets start, 12 plus a deployment of 5 making 17 listed; an entry's presence bits... |
+| [StockCuresAreInflictRowsWithTheRemoveFlag](StockCuresAreInflictRowsWithTheRemoveFlag.md) | engine (data of the game's tables) | Every stock cure is an added-effect (inflict) record whose flag byte holds 0x10 (remove the statuses), named by the ability's action record (byte +0x0B) or by the chemist item record (byte +2); read from the game's... |
 | [StockFormulaHandlersAreBlockSequences](StockFormulaHandlersAreBlockSequences.md) | engine | The 106 stock formula handlers are plain functions with no arguments over the frame Battle_ResolveAction sets up; 47 of them are sequences of the game's own building blocks. |
 | [StockJobRowData](StockJobRowData.md) | stock job-related table rows | Facts about the stock job rows of job.en, generaljob and jobtype: unused rows still carry numbers, the generic jobs map to texture part indices, and Ramza's jobs share the Squire's job type. |
 | [StockTown22Entry11WritesVariable0](StockTown22Entry11WritesVariable0.md) | engine (EnhancedWorldEvent, stock data) | The stock entry 11 of town 22 (opcode 31 with values [0]) makes the callers that act on mask 64 write event variable 0 = 0 whenever it is reached. |
