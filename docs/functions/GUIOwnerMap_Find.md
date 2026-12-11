@@ -16,6 +16,10 @@ Looks an int key up in a std::map<int, T*> (red-black tree head at m+16) and ret
 
 - V: lower_bound walk from head->parent (+8): node key is the int at node+32, left = +0, right = +16, sentinel flag = byte +25; value = node+40. Returns 0 when not found (lower bound is the head or its key > the wanted one).
 
+## Referenced by
+
+- Called by: [UIModal_FindActiveRow](UIModal_FindActiveRow.md)
+
 ## Notes
 
 The name is ours (IDB: sub_1403DC1A8). 3184 hits per 4 s. A plain MSVC std::map find; no arithmetic.

@@ -20,6 +20,10 @@ The action record of each action ability. At first use it is copied into a writa
 - V: AbilityAction_GetRecord returns working table + 20 * id and null above 0x16F; 39 call sites in 33 functions.
 - V: the working copy and the override agree on the 47 bytes that differ from the stock table (seen live).
 
+## Referenced by
+
+- Observed behaviours: [AbilityActionRecordBytesAndTheirReaders](../behaviors/AbilityActionRecordBytesAndTheirReaders.md)
+
 ## Notes
 
 Our names. Tags per member and behaviour line; read statically in the decompilation of the Enhanced executable.

@@ -26,6 +26,7 @@ Runs one step of a battle unit's body sequence: carries out every 0xFF command u
 - V: other state: 0xE0 / 0xE1 set the byte +0x318 to 1 / 0; 0xC3 / 0xC5 set the byte +0x360 to 0 / 1; 0xC4 a b copy a and b to +0x362 / +0x363.
 - V: commands that do nothing but skip their arguments: 0xC2, 0xDA (none); 0xCA, 0xD7, 0xE3, 0xE4, 0xE9, 0xED, 0xF3, 0xF4, 0xF5 (one byte); 0xC7, 0xC8, 0xC9, 0xE6, 0xE7, 0xE8, 0xEA, 0xF1, 0xF8, 0xFB (two); 0xF7 (three). A command below 0xBE does nothing and takes no argument.
 - V (seen live 2026-11-30 .. 12-02, sequences written for tests and the stock Jump landing): 0xC1 with programs 3, 5, 8, 12, 13, 16 and 17, 0xC0 0xFE, 0xBF / 0xBE, 0xCD, 0xD1, 0xD4 0 / 1, 0xDE, 0xD6 0xFE, 0xE2, 0xF2 and 0xFA did what is written above (record SequenceCommandsMoveTheSprite).
+- V: the motion argument of SceneUnit_DrawFrame (call at 0x14026BAC1) comes from SpriteMotionByKind (row 0 at 0x14026BAA3 when the request mask hits the sprite's flag, row 1 at 0x14026BA8A otherwise), indexed by the frame kind of the look (SpriteLookAttributes byte +0).
 
 ## State touched
 

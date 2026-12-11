@@ -14,9 +14,9 @@ One row of BattleEffectLabelRectsLang0.
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="uv"></a>`0x0` | uv | `uint16` | I | packed texture position of the label picture (low bits x, high bits y) |
+| <a id="uv"></a>`0x0` | uv | `uint16` | I | two separate bytes: the picture's x (+0) and y (+1) in a 256 x 256 label picture; the readers load them one by one |
 | <a id="width"></a>`0x2` | width | `uint8` | I | width of the label in pixels |
-| <a id="height_flags"></a>`0x3` | height_flags | `uint8` | I | height and page flags |
+| <a id="height_flags"></a>`0x3` | height_flags | `uint8` | I | height of the label picture in pixels (8..10 in stock); no flag bit is present |
 
 ## Referenced by
 

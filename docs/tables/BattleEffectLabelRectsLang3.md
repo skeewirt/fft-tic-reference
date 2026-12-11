@@ -25,5 +25,4 @@ Our names. Tags: V layout, I fields.
 
 ## Open questions
 
-- ?: field meaning of the packed word
 - ?: which label each number is

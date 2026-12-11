@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1027, Structures: 174, Globals: 8, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 67, Tables: 233.
+Functions: 1042, Structures: 174, Globals: 8, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 69, Tables: 233.
 
-## Functions (1027)
+## Functions (1042)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -56,6 +56,9 @@ Functions: 1027, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [BookShelf_Fill](../functions/BookShelf_Fill.md) | `0x140166E08` | Fills the five slots of the Reading Materials shelf. |
 | [Boot_MovieFrame](../functions/Boot_MovieFrame.md) | `0x1402F2E40` | Per-frame handler of the boot movie: ends it on the skip rules and copies the decoded frame into three textures. |
 | [ButtonIcon_Draw](../functions/ButtonIcon_Draw.md) | `0x1402BE284` | Draws one animated button icon: the sprite pieces of an icon group with a press animation. |
+| [CharaRenderer_DofBlurPass](../functions/CharaRenderer_DofBlurPass.md) | `0x1400CF9BC` | Draw pass of the depth-of-field effect that blurs with the Gaussian blur shader and the depth-of-field shader: uploads the current depth-of-field block as pixel constants. |
+| [CharaRenderer_DofCocAndCompositePass](../functions/CharaRenderer_DofCocAndCompositePass.md) | `0x1400CFF04` | Draw pass that builds the circle of confusion and composites the depth-of-field result: uploads the current depth-of-field block and the depth-lookup block as pixel constants. |
+| [CharaRenderer_UpdatePostEffects](../functions/CharaRenderer_UpdatePostEffects.md) | `0x1400D4EC8` | Per-frame driver of the renderer's post-effect transitions: depth of field, glare and depth lookup are each advanced by their own step function. |
 | [ChronicleCharaList_BuildForPeriod](../functions/ChronicleCharaList_BuildForPeriod.md) | `0x140174088` | Collects the characters shown for one Chronicle period into the list gadget. |
 | [ChronicleCharaList_FillCell](../functions/ChronicleCharaList_FillCell.md) | `0x140176604` | Fills the name and icon of one cell of the Chronicle character list. |
 | [ChronicleCharaList_GetEntry](../functions/ChronicleCharaList_GetEntry.md) | `0x1401E6164` | Returns the UIChronicleCharaList row of a (set key, entry key) pair. |
@@ -181,6 +184,9 @@ Functions: 1027, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [CursorFrame_FromCycle](../functions/CursorFrame_FromCycle.md) | `0x1402E30A4` | Returns the animation frame of the screen cursor for the current tick. |
 | [DeepDungeonDetail_Fill](../functions/DeepDungeonDetail_Fill.md) | `0x140161C70` | Fills the deep-dungeon detail panel: name and description. |
 | [DeepDungeonList_DrawRow](../functions/DeepDungeonList_DrawRow.md) | `0x140161704` | Draws one row of the deep-dungeon list: the row's name in the 'Title' part. |
+| [DrawList_AppendPair](../functions/DrawList_AppendPair.md) | `0x1403CA7D0` | Appends one (data offset, length) pair to the draw builder's pair array and advances the running data offset. |
+| [DrawList_ApplyStateRecord](../functions/DrawList_ApplyStateRecord.md) | `0x1403CEB3C` | Applies one state-change record of the draw list (kinds 5 to 14) to the renderer: the sampler settings of the four texture slots and a device callback. |
+| [DrawList_SetSamplerFlag](../functions/DrawList_SetSamplerFlag.md) | `0x1403CCDCC` | Writes the low four bits of the sampler state word of one texture slot: 0xA for flag 0 and 0 for flag 1. |
 | [Element_IconPart](../functions/Element_IconPart.md) | `0x1400FB810` | Returns the icon part number of the highest element in an element mask. |
 | [EquipAbilityList_RefreshMarks](../functions/EquipAbilityList_RefreshMarks.md) | `0x1403369F8` | After an ability is set, refills the open ability list's entries whose id is the old or the new one, so their equipped marks follow. |
 | [EquipAbilityList_ShowEntryDetail](../functions/EquipAbilityList_ShowEntryDetail.md) | `0x14033564C` | Shows the ability card of the ability list's entry under the list cursor. |
@@ -219,6 +225,7 @@ Functions: 1027, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [FontPaletteBlock_Equals](../functions/FontPaletteBlock_Equals.md) | `0x1403DCB8C` | Equality test of two font palette blocks (the first 68 bytes of the 80-byte UIFontSet row) used to find an existing SDFPalette entry before appending a new one. |
 | [FreeCursor_StepFromSticks](../functions/FreeCursor_StepFromSticks.md) | `0x14016D440` | Moves a screen-space pointer (the finger cursor) from the left stick or from four direction actions and hit-tests what is under it. |
 | [GameTelemetryManager_Construct](../functions/GameTelemetryManager_Construct.md) | `0x1400B2738` | Builds the telemetry manager singleton and stores it in qword_143CD9E78. |
+| [GlareChain_Rebuild](../functions/GlareChain_Rebuild.md) | `0x1400D1CB8` | Rebuilds the sixteen levels of the glare blur chain: four-float position records per level, spaced by the glare spread value. |
 | [Glossary_OnSortInput](../functions/Glossary_OnSortInput.md) | `0x140173AC4` | Handles the glossary's sort command. |
 | [GlossaryCharacterPage_Fill](../functions/GlossaryCharacterPage_Fill.md) | `0x140177004` | Fills the glossary's character page, whose entry comes through a pair of table 283. |
 | [GlossaryDetail_Fill](../functions/GlossaryDetail_Fill.md) | `0x140172B70` | Fills the glossary detail page (part read). |
@@ -575,6 +582,7 @@ Functions: 1027, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [MapRow_GetById](../functions/MapRow_GetById.md) | `0x1400F85F4` | Returns the Map table (60) row of a map id. |
 | [MapText_SetPlaceName](../functions/MapText_SetPlaceName.md) | `0x140102BDC` | Sets a window's text node to the place name of a map. |
 | [MapTitleLabel_SetText](../functions/MapTitleLabel_SetText.md) | `0x140149148` | Fills the 'Text' and 'Text00' nodes of the 'TextMapGrade' label of a window and plays its 'En' or 'Ja' state. |
+| [MapUITextures_GetSheetGrid](../functions/MapUITextures_GetSheetGrid.md) | `0x1400CB45C` | Returns the reciprocal of the map UI texture sheet's column and row counts: the factors that turn a frame index into texture coordinates. |
 | [MarkerSprite_Animate](../functions/MarkerSprite_Animate.md) | `0x1400FD49C` | Animates the walking marker sprite on the continuous-battle map. |
 | [MenuButtonLeft_BindNodes](../functions/MenuButtonLeft_BindNodes.md) | `0x1402AB7E8` | Binds the left menu button gadget to its GUI nodes and fills it from a UIMenuButtonLeft row. |
 | [MenuButtonLeft_Ctor](../functions/MenuButtonLeft_Ctor.md) | `0x1402AB6F4` | Constructor of the left menu button gadget (UIGadgetFFTOMenuButtonLeft). |
@@ -630,6 +638,8 @@ Functions: 1027, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [PauseManager_SetControl](../functions/PauseManager_SetControl.md) | `0x1400B4894` | Sets or clears one of the eight pause controls. |
 | [PlaceCaption_SetTwoLines](../functions/PlaceCaption_SetTwoLines.md) | `0x14013AEE0` | Sets the caption of an event unit's place label to one or two lines. |
 | [PlaceName_GetMapLabel](../functions/PlaceName_GetMapLabel.md) | `0x1400FB4DC` | Returns the label a world-map node shows for a place: the long form when the row has one, else the plain name. |
+| [PostEffectDepthLut_Step](../functions/PostEffectDepthLut_Step.md) | `0x1400CE8B4` | Advances the depth-lookup block's transition: blends its start values toward its target values by elapsed / duration and snaps to the target when the time is up. |
+| [PostEffectGlare_Step](../functions/PostEffectGlare_Step.md) | `0x1400D234C` | Advances the glare block's transition from its start values to its target values and rebuilds the glare chain when the spread value changed. |
 | [ProfitResultPanel_Fill](../functions/ProfitResultPanel_Fill.md) | `0x1401A5398` | Fills the result panel of a profit / bonus line: the bonus item's name or the obtained book / collection title, and the gil amount. |
 | [RangeOverlay_BuildRowMasks](../functions/RangeOverlay_BuildRowMasks.md) | `0x140389B50` | Builds the 18 row words of the range overlay diamond for a given distance. |
 | [ScreenReopen_Step](../functions/ScreenReopen_Step.md) | `0x1403797F8` | Step of a short controller (table index 49) that waits a few frames, then re-opens the screen whose kind is in its first dword. |
@@ -646,14 +656,18 @@ Functions: 1027, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [ShopVoice_PickKey](../functions/ShopVoice_PickKey.md) | `0x1401E2EDC` | Picks one voice key of a ShopVoice set at random, never the one used last time. |
 | [ShopVoice_Resolve](../functions/ShopVoice_Resolve.md) | `0x1401E2E08` | Chooses a shop keeper voice line and reports whether it has a voice. |
 | [SortMenu_SetLines](../functions/SortMenu_SetLines.md) | `0x1402AA524` | Sets the title lines (up to five) of the sort menu from a UIMenuSortList set. |
+| [SoundManager_StartOrCancelTransition](../functions/SoundManager_StartOrCancelTransition.md) | `0x1401D7DDC` | Takes the oldest queued music transition off the sound manager's transition list when it is the one named, and either starts its temporary music (mode 1) or just drops it (mode 2). |
+| [SoundManager_Update](../functions/SoundManager_Update.md) | `0x1401D6988` | The sound manager's per-frame update: advances the voice list and the two music transition countdowns. |
 | [SpriteAnim_Step](../functions/SpriteAnim_Step.md) | `0x14038EDD4` | Advances one opening / title sprite animation by a tick and queues the cells of its current frame. |
 | [StatusGlossary_Input](../functions/StatusGlossary_Input.md) | `0x14036E360` | Input step of a page of rows linked by direction (table index 56): moves between rows by a link table and shows each row's help text. |
 | [StatusGlossary_Open](../functions/StatusGlossary_Open.md) | `0x14036E1D8` | Opens the help page of a list of cursor rows and pushes kind 56. |
 | [StatusScreen_BuildSkinList](../functions/StatusScreen_BuildSkinList.md) | `0x140125F38` | Builds the list of palette skins the status screen offers for the shown unit and sends the footer event for the screen mode. |
+| [StatusScreen_CopyEquipRequest](../functions/StatusScreen_CopyEquipRequest.md) | `0x140115320` | Copies the Status screen's kept card request (704 bytes) out of its addon. |
 | [StatusScreen_EquipGuideKind](../functions/StatusScreen_EquipGuideKind.md) | `0x140125C04` | Tells the footer guide whether the card's cursor is on the job command or second command row holding a command. |
 | [StatusScreen_EquipInput](../functions/StatusScreen_EquipInput.md) | `0x14012579C` | The Status screen's per-frame input on the Equip & Abilities card (state 1200): confirm opens the slot's list, back leaves, the other keys open their pages, else the cursor step. |
 | [StatusScreen_HandleInput](../functions/StatusScreen_HandleInput.md) | `0x140124DEC` | Reads the status screen's input; the part read here is the skin cycle. |
 | [StatusScreen_RefocusEquipRow](../functions/StatusScreen_RefocusEquipRow.md) | `0x14012574C` | Focuses the card row the cursor is on again (after a list closes or a state changes). |
+| [StatusScreen_SetEquipRequest](../functions/StatusScreen_SetEquipRequest.md) | `0x1401247E0` | Gives the Status screen's Equip & Abilities card a new request: keeps a copy in the addon and refreshes the card from it. |
 | [StatusScreen_SetSummary](../functions/StatusScreen_SetSummary.md) | `0x140124224` | Copies the 100-byte unit summary into the status screen and refreshes the tabs. |
 | [StatusScreen_ShowButtonHelp](../functions/StatusScreen_ShowButtonHelp.md) | `0x140126514` | Shows the help text of the status screen's left menu button under the cursor and posts the matching screen event. |
 | [StatusScreen_ShowStatDeltas](../functions/StatusScreen_ShowStatDeltas.md) | `0x140124A8C` | Shows, for the 15 stats, how much a previewed change moves them. |
@@ -914,6 +928,7 @@ Functions: 1027, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [UIMenuFunction_OnInput](../functions/UIMenuFunction_OnInput.md) | `0x1402AB4D8` | The shared menu input of the `UIFFTOMenuFunctionBase` part (the title menu's part at +48). |
 | [UIMessageBanner_Show](../functions/UIMessageBanner_Show.md) | `0x140111D20` | Shows a message in the centre banner: resolves the banner's 'Title' text node, fills the format arguments and stores the template text, then starts the banner state selected by the dword at banner+80. |
 | [UIModal_BuildRecords](../functions/UIModal_BuildRecords.md) | `0x1400FDD98` | Builds the list of modal records from the UIModal table (333), one 28-byte record per row. |
+| [UIModal_FindActiveRow](../functions/UIModal_FindActiveRow.md) | `0x1400FDFF4` | Finds the first modal row whose first listed add-on is currently showing something visible, and keeps that row's number as the active modal row. |
 | [UIMouseCollision_FindWidget](../functions/UIMouseCollision_FindWidget.md) | `0x1400FE40C` | Finds the widget a UIMouseCollision row belongs to. |
 | [UIName_Assign](../functions/UIName_Assign.md) | `0x1403D87F4` | Copy-assignment of an interned name handle: takes a reference on src's entry, drops dst's old reference and copies pointer and id. |
 | [UIName_Intern](../functions/UIName_Intern.md) | `0x1403D8A24` | Interns a UI name string: finds or adds it in the name table and fills `outKey` with its key id, adding one reference. |
@@ -1294,7 +1309,7 @@ Functions: 1027, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [TitleMenuAction](../flows/TitleMenuAction.md) | From a press on a title menu row to the action: the button event reaches the agent, which dispatches on the row's kind. |
 | [UIAgentLifecycle](../flows/UIAgentLifecycle.md) | From the manager's construction to its teardown: the 184-byte manager is built once, fills a 54-slot agent vector, attaches addons to agents, ticks them each frame, changes their states, and finally deletes every... |
 
-## Observed behaviours (67)
+## Observed behaviours (69)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1341,6 +1356,7 @@ Functions: 1027, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [ShopVoiceLineHasVoiceFlag](../behaviors/ShopVoiceLineHasVoiceFlag.md) | engine (shop keeper lines) | A shop keeper line is chosen from a ShopVoice set without repeating the last one, and the row's flag byte (column voiced) decides whether the line is voiced through the balloon code. |
 | [SystemBonusRefreshAndGrant](../behaviors/SystemBonusRefreshAndGrant.md) | engine (SystemBonus tables) | A system bonus is owned through an entitlement; owning it grants its contents once and may set a situation flag whose removal re-applies unit colours. |
 | [SystemParamTablesAreNeverRead](../behaviors/SystemParamTablesAreNeverRead.md) | engine (data tables) | The SystemParam (84) and UISystemParam (23) tables are loaded with the other tables, but no code of the game looks either of them up. |
+| [TelemetryAccessorsHaveNoCallInTheExecutable](../behaviors/TelemetryAccessorsHaveNoCallInTheExecutable.md) | engine (platform telemetry) | The telemetry manager's two accessor interfaces are built into the manager object, but no call to any of their methods was found in the executable: the getters are reached only through their vtables. |
 | [TelemetryTablesAreListedByAccessors](../behaviors/TelemetryTablesAreListedByAccessors.md) | engine (telemetry) | The telemetry tables are read only through the telemetry manager's two accessors: list functions that skip reserved keys and incomplete rows, and descriptor functions that copy a row's columns out. |
 | [TextNodeDrawGate](../behaviors/TextNodeDrawGate.md) | UI text nodes (GUITextNode_Draw) | GUITextNode_Draw returns before drawing unless a byte at node +0xCC is non-zero, a byte at +0x91 is zero, the string size at +0xE8 is non-zero and a font-table / font-set lookup returns true. |
 | [TitleAndSaveListScreens](../behaviors/TitleAndSaveListScreens.md) | title screens, Continue / Load Game save list | The screens between launch and a loaded game, the keys they take, and how the save list is built, as seen live. |
@@ -1352,6 +1368,7 @@ Functions: 1027, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [UIAbilityIconTableUnread](../behaviors/UIAbilityIconTableUnread.md) | engine (UIAbilityIcon table 31) | The UIAbilityIcon table has no reader in the executable. |
 | [UIAddonBaseEventRouting](../behaviors/UIAddonBaseEventRouting.md) | how a screen's events reach its handlers | Every add-on's event handler calls UIAddon_OnEventBase first; input reaches the add-on's slot 12 only when its id is not excluded, byte +47 is clear and slot 3 allows it. |
 | [UIAddonRowFlagsAreCopiedToTheRootWidget](../behaviors/UIAddonRowFlagsAreCopiedToTheRootWidget.md) | engine (UIAddon, UIAddonPriority) | Each screen's UIAddon row decides its layout path, preload, order key and a handful of flag bytes on the screen's root widget; the order can be shifted by a UIAddonPriority row. |
+| [UIAddonRowFlagsAreReadByTheGuiCoreWalks](../behaviors/UIAddonRowFlagsAreReadByTheGuiCoreWalks.md) | engine (UIAddon row flags) | What the UIAddon row columns that reach the root widget do in the GUI core: whether the screen is shown at load, whether it is shown with its group, whether it blocks the widgets behind it, whether it may be skipped... |
 | [UIEquipAbilitySlotFeedsIconAndSubTabs](../behaviors/UIEquipAbilitySlotFeedsIconAndSubTabs.md) | engine (equipment screens) | The UIEquipAbilitySlot table (62) gives each equipment or ability slot its symbol part number and the two UISubTab keys that build the slot list's tabs. |
 | [UIFontTypeColumnsInUse](../behaviors/UIFontTypeColumnsInUse.md) | engine (UIFontType table 27) | Which UIFontType columns the text code reads and what for. |
 | [UIItemCategoryNamesTheTownPanelIconAndTheDetailHeader](../behaviors/UIItemCategoryNamesTheTownPanelIconAndTheDetailHeader.md) | engine (item categories) | The UIItemCategory table (38) has two readers: the town information panel binds each category's symbol node from town_icon_node, and the equipment detail panel takes the category name for its header. |

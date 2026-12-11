@@ -25,8 +25,8 @@ One 28-byte record that UIModal_BuildRecords builds from a UIModal row (nxd 333)
 
 ## Notes
 
-Written by UIModal_BuildRecords. No consumer of the records was identified, so the meaning of the three row values stays open.
+Written by UIModal_BuildRecords. The array is read by UIAddon_OnEventBase (compared with the add-on's own id while a modal is active) and the row number by UIModal_FindActiveRow; the row's +8 and +0x14 values have no reader.
 
 ## Open questions
 
-? who reads the record list.
+? who reads record +0x14 and +0x18.

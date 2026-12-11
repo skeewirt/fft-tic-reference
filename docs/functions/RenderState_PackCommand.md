@@ -25,7 +25,7 @@ Packs the current pipeline state (blend words, flags, shader constants, texture 
 
 ## Referenced by
 
-- Called by: [DrawList_Submit](DrawList_Submit.md), [GUILayer_BlurShadowPass](GUILayer_BlurShadowPass.md), [GUILayer_CopyToTarget](GUILayer_CopyToTarget.md), [GUILayer_EffectPass0](GUILayer_EffectPass0.md), [PostTarget_DrawFitted](PostTarget_DrawFitted.md), [UIBlur_CopyTarget](UIBlur_CopyTarget.md), [UIBlur_DrawPass](UIBlur_DrawPass.md), [UIBlur_DrawTexturedPass](UIBlur_DrawTexturedPass.md), [UIRender_DrawLetterbox](UIRender_DrawLetterbox.md), [UIRender_DrawOverlayQuads](UIRender_DrawOverlayQuads.md), [sub_1403B5170](sub_1403B5170.md)
+- Called by: [CharaRenderer_DofBlurPass](CharaRenderer_DofBlurPass.md), [CharaRenderer_DofCocAndCompositePass](CharaRenderer_DofCocAndCompositePass.md), [DrawList_Submit](DrawList_Submit.md), [GUILayer_BlurShadowPass](GUILayer_BlurShadowPass.md), [GUILayer_CopyToTarget](GUILayer_CopyToTarget.md), [GUILayer_EffectPass0](GUILayer_EffectPass0.md), [PostTarget_DrawFitted](PostTarget_DrawFitted.md), [UIBlur_CopyTarget](UIBlur_CopyTarget.md), [UIBlur_DrawPass](UIBlur_DrawPass.md), [UIBlur_DrawTexturedPass](UIBlur_DrawTexturedPass.md), [UIRender_DrawLetterbox](UIRender_DrawLetterbox.md), [UIRender_DrawOverlayQuads](UIRender_DrawOverlayQuads.md), [sub_1403B5170](sub_1403B5170.md)
 
 ## Notes
 

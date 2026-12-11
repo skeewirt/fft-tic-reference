@@ -26,8 +26,8 @@ One 72-byte variation element of a Map row (nxd 60, the array named by the row's
 | <a id="user_situation"></a>`0x24` | user_situation | `int32` | V | UserSituation condition that must hold (story branch); 0 = none. |
 | <a id="post_effect_dof"></a>`0x28` | post_effect_dof | `int32` | V | Key of a PostEffectDOF row (nxd 227) loaded as the map's depth of field. |
 | <a id="depth_bias"></a>`0x2C` | depth_bias | `int32` | V | Key of a DepthBias row (nxd 315); when non-zero its float replaces the renderer's default depth bias. |
-| <a id="unknown30"></a>`0x30` | unknown30 | `float32` | V | Stored as a float into the battle control block at +689068 and as (value * 12 - 36) * 4096 at +689084 by MapBlock_ApplyLayerCommand; no reader of those fields was found (? meaning). |
-| <a id="unknown34"></a>`0x34` | unknown34 | `float32` | V | Stored the same way at +689072 and +689088; no reader found (? meaning). |
+| <a id="unknown30"></a>`0x30` | unknown30 | `float32` | V | Stored as a float into the battle control block at +689068 and as (value * 12 - 36) * 4096 at +689084 by MapBlock_ApplyLayerCommand; nothing reads either (a scan of every function, and seen live: only writes over two battle loads and several turns), so the value has no effect. Stock: 0.0 everywhere. |
+| <a id="unknown34"></a>`0x34` | unknown34 | `float32` | V | Stored the same way at +689072 and +689088; never read (same scan and live watch), so no effect. Stock: 27.0 on 268 of 271 elements (30.0 and 31.0 on the others). |
 | <a id="background_color_1_red"></a>`0x38` | background_color_1_red | `int16` | V | Byte 0 of the scene colour pair (colour 1); a value above 255 (stock -1) keeps the byte of the map block's light command (MapBlock_RunCommand command 50). |
 | <a id="background_color_1_green"></a>`0x3A` | background_color_1_green | `int16` | V | Byte 1 of colour 1; same rule. |
 | <a id="background_color_1_blue"></a>`0x3C` | background_color_1_blue | `int16` | V | Byte 2 of colour 1; same rule. |
@@ -37,7 +37,7 @@ One 72-byte variation element of a Map row (nxd 60, the array named by the row's
 | <a id="unknown44"></a>`0x44` | unknown44 | `uint8` | V | Not read by any code (0 on every stock element). |
 | <a id="use_scene_light_color"></a>`0x45` | use_scene_light_color | `uint8` | V | Stored as a dword into the mesh set at +6070656 by MapRenderer_ApplyMapRow; its one reader, DrawList_Submit (0x1403CDA40), tests it at 0x1403CE386: when it is non-zero the block is drawn with the scene's light colour (the three floats at 0x142E8006C..0x142E80074 that sub_14027AB34 computes), when it is 0 the block keeps its own colour (where the three values go after the branch: ?). |
 | <a id="lut_row_offset"></a>`0x46` | lut_row_offset | `uint8` | V | Stored at renderer sub-object +1097; for quads of kind 15 sub_14041AE44 passes it to CharaRender_LutUvForQuad, which adds it to the two vertical LUT coordinates (I: which scene objects are kind 15 quads was not followed). |
-| <a id="unknown47"></a>`0x47` | unknown47 | `uint8` | V | Stored inverted (value == 0) into renderer byte +147905 by MapRenderer_ApplyMapRow; no reader of that byte was found (? meaning). |
+| <a id="no_depth_write"></a>`0x47` | no_depth_write | `uint8` | V | Non-zero turns off depth writing for draw layer 7: MapRenderer_ApplyMapRow stores (value == 0) into that layer's depth_write byte of CharaRendererLayerStates (g_CharaRenderer + 0x241C1, 0x1400D5500), which DrawList_Submit reads every frame (seen live). Stock: 1 in 17 of 271 elements. |
 
 ## Behavior
 
@@ -54,4 +54,4 @@ Detail and evidence: the function sheets MapRow_SelectVariation, MapRenderer_App
 
 ## Open questions
 
-? the meaning of +0x30, +0x34 and +0x47 (they are stored into fields no code was found to read), and the drawn effect of effect_scale; what the loaders do with the random-battle lighting kind.
+? the drawn effect of effect_scale; what the loaders do with the random-battle lighting kind.

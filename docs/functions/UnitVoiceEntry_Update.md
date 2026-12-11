@@ -24,6 +24,10 @@ Per-frame step of a unit voice entry (a vtable method): counts the delay down, p
 - Reads: [UnitVoiceEntry](../structs/UnitVoiceEntry.md)
 - Writes: [UnitVoiceEntry](../structs/UnitVoiceEntry.md)
 
+## Referenced by
+
+- Called by: [SoundManager_Update](SoundManager_Update.md)
+
 ## Open questions
 
 ? what ends the entry when the lifetime reaches 0 (its remover is not read).

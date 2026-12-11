@@ -2,7 +2,7 @@
 
 Ordered sequences across functions and state: what happens in which order (a frame, a render pass, a load), and why the order matters.
 
-58 records. Format of a record: [kinds/flow.json](../../kinds/flow.json). Data: [data/flows.jsonl](../../data/flows.jsonl).
+59 records. Format of a record: [kinds/flow.json](../../kinds/flow.json). Data: [data/flows.jsonl](../../data/flows.jsonl).
 
 | Name | Area | Summary |
 |---|---|---|
@@ -29,6 +29,7 @@ Ordered sequences across functions and state: what happens in which order (a fra
 | [ErrandDayPickerFromBoardEntry](ErrandDayPickerFromBoardEntry.md) | [Errands](../areas/errands.md) | How the chosen number of days of a dispatch is set from the board entry and confirmed. |
 | [FrameUiSubmission](FrameUiSubmission.md) | [Graphics](../areas/graphics.md) | How one frame's UI reaches the GPU, and why the order matters: commands are packed on the CPU in one order and executed by sort key in another, and every pass inherits the context state it does not set. |
 | [GeneralOptionsOpenAndClose](GeneralOptionsOpenAndClose.md) | [UI framework](../areas/ui-framework.md) | How the settings screen opens from the mode select or the in-game menu and closes again, through the System agent. |
+| [GeomancyCommandFromMenuToResolution](GeomancyCommandFromMenuToResolution.md) | [Battle](../areas/battle.md) | How the terrain command goes from the abilities menu to its effect: the menu names the terrain ability, the range preview and cost builder use it, the request is built and the resolver (or the charged release, or the... |
 | [InBattleJobChangeScreen](InBattleJobChangeScreen.md) | [Battle](../areas/battle.md) | How a pair of flagged battle units becomes the two-figure job change screen at the end of the preview-units event. |
 | [InputBindingBuild](InputBindingBuild.md) | [Input](../areas/input.md) | How the UIKeyAssign rows become the live bindings of the input module and how a binding is read each frame. |
 | [ItemMenuListLifecycle](ItemMenuListLifecycle.md) | [Items and shops](../areas/items.md) | Where a shop or equip list word is written, reordered and read: one producer fills g_MenuList for the screen, the saved-order filter rewrites it right after a mode-1 build, and seven functions read single words back... |

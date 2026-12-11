@@ -20,6 +20,8 @@ Fills a 34-entry table that maps a draw mode number to a shader id, a variant nu
 - V: modes 20 and 21 get variant 9, mode 22 variant 10, modes 23 and 24 variant 0 with the flag set, mode 25 neither: within 20..25 the table itself does not tell 20 from 21 or 23 from 24 (DrawList_Submit does, through m_uiShaderType).
 - V: DrawList_Submit reads the shader id for a textured record, and the variant and flag only when two render globals are set (dword_142E7FC98 non-zero and unk_142E7FAFC == 1).
 - I: the variant numbers 1..13 select a sub-variant of the shader (rest on their grouping by mode only).
+- V: of the two modes that share shader 1010 (SHADER_ID_REFINED_BG_NONE), mode 7 gets variant 2 and flag 1 and mode 8 gets variant 1 and flag 1; the variant is the index of a 24-byte depth-state record at g_CharaRenderer +147716 + 24 x variant that DrawList_Submit reads. Those records are zeroed by the renderer's initialiser and no instruction writes them afterwards.
+- I: the two modes therefore draw alike (same shader, zeroed depth-state records); they differ only in that a change of mode starts a new batch (DrawList_Submit compares the mode of consecutive records).
 
 ## Referenced by
 

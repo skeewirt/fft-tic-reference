@@ -23,7 +23,7 @@ Builds the list of one tab of the ability screen of the selected party unit into
 ## Referenced by
 
 - Called by: [EquipAbilityList_Build](EquipAbilityList_Build.md)
-- Observed behaviours: [SecondarySkillsetListsTakeEveryUnlockedJob](../behaviors/SecondarySkillsetListsTakeEveryUnlockedJob.md)
+- Observed behaviours: [JobAbilityPairListUsesTwoOfFourWords](../behaviors/JobAbilityPairListUsesTwoOfFourWords.md), [SecondarySkillsetListsTakeEveryUnlockedJob](../behaviors/SecondarySkillsetListsTakeEveryUnlockedJob.md)
 
 ## Notes
 

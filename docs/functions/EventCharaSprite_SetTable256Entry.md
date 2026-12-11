@@ -30,6 +30,7 @@ Loads a table-256 (PostEffectGlare) row into a sub-object of the unit sprite ren
 
 - Called by: [EffectRenderer_Init](EffectRenderer_Init.md), [MapRenderer_ApplyVariationEffects](MapRenderer_ApplyVariationEffects.md)
 - Called by event opcodes: [0xCB](../opcodes/README.md)
+- Observed behaviours: [PostEffectRowValuesReachTheShadersAsPixelConstants](../behaviors/PostEffectRowValuesReachTheShadersAsPixelConstants.md)
 - Reads tables: [NxdDataPostEffectGlare](../tables/NxdDataPostEffectGlare.md)
 
 ## Notes

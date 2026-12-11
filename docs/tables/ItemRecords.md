@@ -21,6 +21,10 @@ The item records the executable keeps for equipment and chemist data. Item_GetRe
 - V: there is no upper bound check in Item_GetRecord.
 - I: the price word and the category thresholds of the sub-tables are aligned by hand with this table.
 
+## Referenced by
+
+- Observed behaviours: [ItemRecordBytesAndTheirReaders](../behaviors/ItemRecordBytesAndTheirReaders.md)
+
 ## Notes
 
 Our names. Tags per member and behaviour line; read statically in the decompilation of the Enhanced executable.

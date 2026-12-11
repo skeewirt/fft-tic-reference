@@ -22,6 +22,7 @@ Starts the next reaction a result left pending: finds a unit whose reaction word
 - V: 434 builds command 1 and then sets request bytes +1 = 1 and +10 = 5; 440 goes through sub_1402831D8; 441 uses an item on the unit itself: the first of a fixed list of three the party holds, or item 240 for a unit whose side bits (+0x1EE & 0x30) are set.
 - V: any other id runs the reaction ability itself (refused when byte_14067F58A[id] has 0x30) aimed at the reacting unit's own tile; 446 is aimed at the attacker instead.
 - V: on success it writes the reaction id to *reactionOut and returns the reacting unit's slot; with no pending reaction it writes 0 and returns -1.
+- V: for the pending reaction word 437 it reads the unit's tile terrain ability (0x140283105), sets the command to 17 (0x14028310E) and calls BattleAction_BuildUnitRequest (0x140283014) with command 17 and that ability; word 435 uses the unit's word +486 and 436 uses ability 147 with a different command.
 
 ## State touched
 
@@ -29,9 +30,10 @@ Starts the next reaction a result left pending: finds a unit whose reaction word
 
 ## Referenced by
 
+- Appears in flows: [GeomancyCommandFromMenuToResolution](../flows/GeomancyCommandFromMenuToResolution.md)
 - Called by: [Ai_SimulateActionOnTargets](Ai_SimulateActionOnTargets.md)
-- Observed behaviours: [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md), [OneOnHitReactionIsPickedByBitOrder](../behaviors/OneOnHitReactionIsPickedByBitOrder.md), [TerrainTableOnlyTheHarmfulBitIsRead](../behaviors/TerrainTableOnlyTheHarmfulBitIsRead.md)
-- Reads tables: [SkillsetTableMonster](../tables/SkillsetTableMonster.md)
+- Observed behaviours: [GeomancyAbilityFollowsTheTerrainUnderTheUnit](../behaviors/GeomancyAbilityFollowsTheTerrainUnderTheUnit.md), [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md), [OneOnHitReactionIsPickedByBitOrder](../behaviors/OneOnHitReactionIsPickedByBitOrder.md), [TerrainTableOnlyTheHarmfulBitIsRead](../behaviors/TerrainTableOnlyTheHarmfulBitIsRead.md)
+- Reads tables: [SkillsetTableMonster](../tables/SkillsetTableMonster.md), [TerrainProperties](../tables/TerrainProperties.md)
 
 ## Notes
 

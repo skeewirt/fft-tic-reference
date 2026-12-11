@@ -25,10 +25,14 @@ One 12-byte placement record of the deployment areas (the table at 0x1407AE2D0, 
 
 - V: Deployment_SelectArea and Deployment_LoadAreaPlacement select it by 12 * area id; GridScreen_Task and Deployment_PrepareCandidates read it too (the latter copies the count byte into scene variable 57 for a battle without a scenario record).
 
+## Referenced by
+
+- Described by tables: [DeploymentAreaPlacements](../tables/DeploymentAreaPlacements.md)
+
 ## Notes
 
 Detail and evidence: the sheets Deployment_SelectArea and Deployment_LoadAreaPlacement.
 
 ## Open questions
 
-? byte +9 (0 on most rows, 0x55 on row 554); the u16 at +10 equals the row number (M); the exact roles of +4 .. +7.
+? which nibble of byte +7 is the facing and which the rotation; ? what byte +9 (the map id key) holds on the rows no scan matches.

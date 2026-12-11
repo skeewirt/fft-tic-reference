@@ -12,7 +12,8 @@ qword: the sound manager; +1264 is the unit voice list, +1384 the jingle player 
 
 ## Referenced by
 
-- Read by: [PauseManager_ApplyOff](../functions/PauseManager_ApplyOff.md), [PauseManager_ApplyOn](../functions/PauseManager_ApplyOn.md), [UnitVoice_Request](../functions/UnitVoice_Request.md)
+- Read by: [PauseManager_ApplyOff](../functions/PauseManager_ApplyOff.md), [PauseManager_ApplyOn](../functions/PauseManager_ApplyOn.md), [SoundManager_StartOrCancelTransition](../functions/SoundManager_StartOrCancelTransition.md), [SoundManager_Update](../functions/SoundManager_Update.md), [UnitVoice_Request](../functions/UnitVoice_Request.md)
+- Written by: [SoundManager_StartOrCancelTransition](../functions/SoundManager_StartOrCancelTransition.md), [SoundManager_Update](../functions/SoundManager_Update.md)
 
 ## Open questions
 

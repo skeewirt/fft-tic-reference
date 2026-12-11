@@ -2,7 +2,7 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 327, Structures: 36, Globals: 10, Registries: 6, File formats: 2, Flows: 8, Observed behaviours: 36, Tables: 29.
+Functions: 327, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flows: 8, Observed behaviours: 37, Tables: 29.
 
 ## Functions (327)
 
@@ -336,7 +336,7 @@ Functions: 327, Structures: 36, Globals: 10, Registries: 6, File formats: 2, Flo
 | [WorldWalk_UpdateFigure](../functions/WorldWalk_UpdateFigure.md) | `0x1403423B8` | Turns the walk figure's change flags into the figure's animation id and its drawn position. |
 | [WorldWeather_Update](../functions/WorldWeather_Update.md) | `0x140304330` | Updates the world map weather level when the calendar advances. |
 
-## Structures (36)
+## Structures (39)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
@@ -371,10 +371,13 @@ Functions: 327, Structures: 36, Globals: 10, Registries: 6, File formats: 2, Flo
 | [ScenarioSetupRow](../structs/ScenarioSetupRow.md) | 24 | One row of the ScenarioSetup table: the scene setup of one story event, keyed by the event number; read field by field by ScenarioSetup_ApplyRecord (scene variables) and turned into the per-event word. |
 | [SettlementEventPick](../structs/SettlementEventPick.md) | 10 | One row of the SettlementEventPicks table. |
 | [SituationCaptionObject](../structs/SituationCaptionObject.md) |  | The caption object a situation caption event (opcode 0xC4) fills and steps: the showing time and its counter. |
+| [SoundManagerMusicInsert](../structs/SoundManagerMusicInsert.md) |  | The sound manager fields that hold the music transition list and the single 'temporary music insert' countdown (offsets relative to g_SoundManager). |
+| [SoundTransitionNode](../structs/SoundTransitionNode.md) | 48 | One node of the sound manager's music transition list (the manager object plus 0x530): a queued background-music transition with its two countdowns' first half and the music state to restore. |
 | [SpritePieceTemplate](../structs/SpritePieceTemplate.md) | 24 | One row of the WorldMapSpritePieceTemplates table. |
 | [TownMenuKind](../structs/TownMenuKind.md) | 4 | One row of the TownMenuKindBySettlement table. |
 | [TriggerConditionArgCount](../structs/TriggerConditionArgCount.md) | 1 | One row of the TriggerConditionArgCounts table. |
 | [UnitVoiceEntry](../structs/UnitVoiceEntry.md) | 48 | The object (at +16 of a 72-byte list node) that plays the menu and deployment voice lines of one voice pattern. |
+| [WorldMapMarkerRecord](../structs/WorldMapMarkerRecord.md) | 52 | One of the 48 marker records (base unk_140D4AFD0) that WorldMap_InitLocations builds from the rows of LocationMarkerOffsets. |
 | [WorldMapRoad](../structs/WorldMapRoad.md) | 8 | One row of the WorldMapRoads table. |
 
 ## Globals (10)
@@ -423,7 +426,7 @@ Functions: 327, Structures: 36, Globals: 10, Registries: 6, File formats: 2, Flo
 | [WorldMapStoryEventFlow](../flows/WorldMapStoryEventFlow.md) | How the world map starts a story event and what its scene plays. |
 | [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md) | How the figure walks a road: a stretch is loaded, the step counter runs to its length, the next stretch is loaded, the last one ends the walk. |
 
-## Observed behaviours (36)
+## Observed behaviours (37)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -443,6 +446,7 @@ Functions: 327, Structures: 36, Globals: 10, Registries: 6, File formats: 2, Flo
 | [MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath](../behaviors/MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath.md) | engine (music requests) | The music sound id (1-based; the file is `sound/music/music_%05u.sab` of id minus one) reaches the music player by four routes with different widths: a command byte, a 16-bit state word shared with the slot number, a... |
 | [MusicParameterOfTheAudioQueueIsASmallConstantOrTheCommandWord](../behaviors/MusicParameterOfTheAudioQueueIsASmallConstantOrTheCommandWord.md) | engine (audio command queue, kind 1) | Every stock producer of a kind 1 (play music) entry of the audio command queue passes either a small constant or the 16-bit command word of the command state; no stock parameter has a bit above 0x2FF set, so bits 12... |
 | [MusicTrackFilesAreOpenedByNameThroughTheFileManager](../behaviors/MusicTrackFilesAreOpenedByNameThroughTheFileManager.md) | engine (music) | A music change queued on the audio command queue ends in EventMusic_LoadTrack, which builds the file name sound/music/music_NNNNN.sab from the track number (the music id minus 1) and opens it through the game's file... |
+| [MusicTransitionRowsAreTwoSecondsCountdowns](../behaviors/MusicTransitionRowsAreTwoSecondsCountdowns.md) | engine (background music transitions) | A BGMTransition row gives two durations in seconds: how long the queued transition holds before music slot 1 is replaced by sound id 127, and how long a temporary music insert plays before the earlier music is restored. |
 | [PendingMovieHandoff](../behaviors/PendingMovieHandoff.md) | engine (movie playback) | A movie chosen from the PSPMovieFile table waits in a one-byte slot until the movie-start state takes it. |
 | [RumourNewFlagsAreIndexedByTheLowByteOfTheId](../behaviors/RumourNewFlagsAreIndexedByTheLowByteOfTheId.md) | engine (tavern rumours) | Every reader and the writer of the rumour new flags guards the index with a test of the LOW BYTE of the id (taken as a signed byte, it must be 0..63, and that byte is the index), so an id whose low byte is 0..63... |
 | [RumourReadWritesEventVariables](../behaviors/RumourReadWritesEventVariables.md) | engine (tavern) | Reading a rumour that has a counter raises the counter once and then writes the event variables listed in its row; the variable number 102 is a prefix, not a variable. |
@@ -474,7 +478,7 @@ Functions: 327, Structures: 36, Globals: 10, Registries: 6, File formats: 2, Flo
 | [EventOperandLengths](../tables/EventOperandLengths.md) | Executable |  | 256 rows of 1 byte | Operand byte count of every event script opcode; the instruction length reader and three other event functions use it. |
 | [EventPanelRowsDefault](../tables/EventPanelRowsDefault.md) | Executable (initialised data) |  | 14 rows of 56 bytes | Event panel rows used by the 0x7D event task, for every language except language 0. |
 | [EventPanelRowsLanguage0](../tables/EventPanelRowsLanguage0.md) | Executable (initialised data) |  | 14 rows of 56 bytes | Event panel rows for language 0. |
-| [EventPoseCodeFlags](../tables/EventPoseCodeFlags.md) | Executable |  | 83 rows of 1 bytes | Small per-code values read by an event unit block step. |
+| [EventPoseCodeFlags](../tables/EventPoseCodeFlags.md) | Executable |  | 83 rows of 1 bytes | Face code to portrait cell remap read by the unit status portrait page builder (index = face code, value = cell index). |
 | [EventSideYawTargets](../tables/EventSideYawTargets.md) | Executable |  | 4 rows of 2 bytes | The four facing yaw angles an event turn command may snap to. |
 | [EventSoundGroups](../tables/EventSoundGroups.md) | Executable |  | 56 rows of 4 bytes | Four sound effect numbers per group, played together by one event command. |
 | [EventViewerList](../tables/EventViewerList.md) | Executable (initialised data) |  | 88 rows of 2 bytes | Story event numbers of the scenes in the replay list. |

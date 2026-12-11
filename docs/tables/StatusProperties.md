@@ -19,6 +19,10 @@ Per status: priority, countdown, group flags, the statuses it cancels and the st
 
 - V: statuses 24..39 have countdown slots; two readers use folded displacements inside the aux table and the kind 6 table.
 
+## Referenced by
+
+- Observed behaviours: [StatusPropertyRecordHasNoIconField](../behaviors/StatusPropertyRecordHasNoIconField.md)
+
 ## Notes
 
 Our names. Tags per member and behaviour line; read statically in the decompilation of the Enhanced executable.

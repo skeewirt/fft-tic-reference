@@ -25,7 +25,7 @@ Filters the pending status add and remove sets of the acting unit (g_BattleActin
 ## Referenced by
 
 - Called by: [BTurn_QueueTerrainPoison](BTurn_QueueTerrainPoison.md), [Battle_ApplyActionResult](Battle_ApplyActionResult.md), [Battle_StatusApply](Battle_StatusApply.md), [Battle_StatusResolve](Battle_StatusResolve.md), [Battle_TurnEngine](Battle_TurnEngine.md), [Formula_ElementAffinity](Formula_ElementAffinity.md), [MoveFind_ApplyTrap](MoveFind_ApplyTrap.md), [sub_140271AC0](sub_140271AC0.md), [sub_1403067D0](sub_1403067D0.md), [sub_1403095E4](sub_1403095E4.md), [sub_14030CAA8](sub_14030CAA8.md)
-- Observed behaviours: [StatusLoopsInflictCopyAndBattleTableLifetime](../behaviors/StatusLoopsInflictCopyAndBattleTableLifetime.md), [StatusesAreFortyBitSetsInEightRegions](../behaviors/StatusesAreFortyBitSetsInEightRegions.md)
+- Observed behaviours: [StatusLoopsInflictCopyAndBattleTableLifetime](../behaviors/StatusLoopsInflictCopyAndBattleTableLifetime.md), [StatusPropertyRecordHasNoIconField](../behaviors/StatusPropertyRecordHasNoIconField.md), [StatusesAreFortyBitSetsInEightRegions](../behaviors/StatusesAreFortyBitSetsInEightRegions.md)
 
 ## Notes
 

@@ -23,6 +23,7 @@ Marks the outer ring of tiles an action can reach, from the twenty-byte action b
 - V: the ability id is compared with the 0x170 boundary at the gate named battle_ring_range.
 - I: this is the ring preview only; the filled effect area is produced by the companion BattleRange_ApplyShape and BattleRange_MarkArea.
 - ?: whether the return value is a radius, a tile count or a status; the callers use it as a small range value but the unit is not proven.
+- V: for command kind 4 (the terrain command, command 17) the ability is the byte tbl_TerrainProperties[tile kind] of the acting unit's tile (read at 0x14027FEDA; kind = tile byte 0 & 0x3F); an id of 0x170 or more is rejected, the ability's action record is fetched and its flag bytes decide whether the ability needs no target, and the id is stored as the ability word of the 20-byte action block before the area is marked (store at 0x14027FFB1).
 
 ## State touched
 
@@ -31,8 +32,9 @@ Marks the outer ring of tiles an action can reach, from the twenty-byte action b
 
 ## Referenced by
 
+- Appears in flows: [GeomancyCommandFromMenuToResolution](../flows/GeomancyCommandFromMenuToResolution.md)
 - Called by: [Ai_TryTargetTile](Ai_TryTargetTile.md), [BattleAction_BuildUnitRequest](BattleAction_BuildUnitRequest.md), [Battle_StoreActionForMimics](Battle_StoreActionForMimics.md)
-- Observed behaviours: [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md), [TerrainTableOnlyTheHarmfulBitIsRead](../behaviors/TerrainTableOnlyTheHarmfulBitIsRead.md)
+- Observed behaviours: [GeomancyAbilityFollowsTheTerrainUnderTheUnit](../behaviors/GeomancyAbilityFollowsTheTerrainUnderTheUnit.md), [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md), [TerrainTableOnlyTheHarmfulBitIsRead](../behaviors/TerrainTableOnlyTheHarmfulBitIsRead.md)
 - Reads tables: [TerrainProperties](../tables/TerrainProperties.md)
 
 ## Notes

@@ -22,6 +22,10 @@ The stock job table: per job the skillset, always-on abilities, equipment classe
 - V: the unit job byte (save record +2, work record +3) is the index.
 - V: 28 functions read this table (cross-references in the database); the first ten are linked.
 
+## Referenced by
+
+- Observed behaviours: [JobRowByteFortyEightIsCopiedToTheUnitAtBuild](../behaviors/JobRowByteFortyEightIsCopiedToTheUnitAtBuild.md)
+
 ## Notes
 
 Our names. Tags per member and behaviour line; read statically in the decompilation of the Enhanced executable.

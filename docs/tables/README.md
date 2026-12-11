@@ -2,7 +2,7 @@
 
 Where the game keeps its data tables, NXD files and the fixed tables inside the executable: what each holds, how it is keyed, how big its rows are, and which code reads it. Describes the tables; it does not reproduce their contents.
 
-676 records. Format of a record: [kinds/table.json](../../kinds/table.json). Data: [data/tables.jsonl](../../data/tables.jsonl).
+679 records. Format of a record: [kinds/table.json](../../kinds/table.json). Data: [data/tables.jsonl](../../data/tables.jsonl).
 
 | Name | Storage | NXD table id | Rows | Summary |
 |---|---|---|---|---|
@@ -12,6 +12,7 @@ Where the game keeps its data tables, NXD files and the fixed tables inside the 
 | [AbilityAnim](AbilityAnim.md) | Executable |  | 454 rows of 3 bytes | Battle presentation of each ability: charge type, execution motion and text selector. |
 | [AbilityAux](AbilityAux.md) | Executable |  | 512 rows of 8 bytes | The per-ability auxiliary records: classic JP cost, learn percent and two flag fields. |
 | [AbilityEffectNumbers](AbilityEffectNumbers.md) | Executable |  | 454 rows of 2 bytes | Battle effect number and flag of each ability. |
+| [AbilityEventPairs](AbilityEventPairs.md) | Executable |  | 15 rows of 4 bytes (the last key is 0xFFFF) | Pairs of (key, event variable) the change-job preview screen walks: each entry whose key equals the selected unit's marker byte writes its event variable with the value 12. |
 | [AbilityKind1_ItemByAbility](AbilityKind1_ItemByAbility.md) | Executable |  | 14 rows of 1 byte | Item-command table: ability 368 + i maps to one item id; the only table that pairs an Item-command ability with its item. |
 | [AbilityKind2_ThrowCategory](AbilityKind2_ThrowCategory.md) | Executable |  | 12 rows of 1 byte | Throw table: ability 382 + i maps to one equip category; an item is throwable when its category matches a row of one of the unit throw abilities. |
 | [AbilityKind3_JumpReach](AbilityKind3_JumpReach.md) | Executable |  | 12 rows of 2 bytes | Horizontal and vertical reach of each Jump ability. |
@@ -53,6 +54,7 @@ Where the game keeps its data tables, NXD files and the fixed tables inside the 
 | [CalendarDaysBeforeMonth](CalendarDaysBeforeMonth.md) | Executable |  | 12 rows of 2 bytes | Days of a non-leap year before each month. |
 | [CalendarDaysPerMonth](CalendarDaysPerMonth.md) | Executable |  | 13 rows of 1 byte | Days per month for the new-game birthday picker (February 28); right behind it a table of the 12 zodiac sign start dates (month, day) and a dword table of 7 values (75 to 465, step 65). |
 | [CalendarTrackedDates](CalendarTrackedDates.md) | Executable |  | 64 rows of 2 bytes | Month and day of 63 tracked dates; slot 0 is the player's date from event variables 95 and 96. |
+| [CalendarZodiacStartDays](CalendarZodiacStartDays.md) | Executable |  | 12 rows of 2 bytes | Twelve 16-bit day-of-year thresholds, one per zodiac sign start. |
 | [CharaRectSizeTable](CharaRectSizeTable.md) | Executable (constant) |  |  | Width and height of a frame rectangle by its size code, in 8-pixel units (width at 2 * code, height at 2 * code + 4 words): read by CharaRender_DrawFrame. |
 | [ChargeMotionPairs](ChargeMotionPairs.md) | Executable (constant) |  |  | 2 bytes per charge type of g_AbilityAnim: +0 the motion sub_140206C14 sets, +1 the motion BattleAnim_SetChargeMotion sets (each + 1; 0 = none) |
 | [CharGridOrder](CharGridOrder.md) | Executable |  | 97 rows of 1 bytes | Which symbol each cell of the 97-cell character selection grid shows. |
@@ -70,6 +72,7 @@ Where the game keeps its data tables, NXD files and the fixed tables inside the 
 | [CommandMenuSteps](CommandMenuSteps.md) | Executable (initialised data) |  | 61 rows of 32 bytes | The 61 rows of the stock battle menu step table with the task pointer of the command menu task. |
 | [CosineTable](CosineTable.md) | Executable |  | 4097 rows of 4 bytes | Shared cosine lookup: 4097 signed 32-bit samples (the last repeats the first so an interpolation can read index + 1), then 12 bytes of padding up to the sine table. |
 | [DeflateErrorMessages](DeflateErrorMessages.md) | Executable |  | 10 rows of 8 bytes | Result code messages of the embedded compression library in its usual order: need dictionary, stream end, (empty), file error, stream error, data error, insufficient memory, buffer error, incompatible version, (empty). |
+| [DeploymentAreaPlacements](DeploymentAreaPlacements.md) | Executable |  | 768 rows of 12 bytes | The placement records of the deployment areas: a 25-bit cell mask, the grid anchor, a facing bit, an orientation byte, the number of party units the area takes, a map id byte and a row number. |
 | [DissolveOffsets](DissolveOffsets.md) | Executable (initialised data) |  | 32 rows of 64 bytes | Pixel-order table of a dissolve (reveal) effect: 32 steps, each with 32 offsets. |
 | [EaseCurvesSetA](EaseCurvesSetA.md) | Executable |  | 56 rows of 4 bytes | Easing curve set for legacy screen animations: 6 curves of 9 samples (linear up, linear down, ease up, ease down, bump, constant 1.0) plus a short tail. |
 | [EaseCurvesSetB](EaseCurvesSetB.md) | Executable |  | 44 rows of 4 bytes | Easing curve set b: 44 samples in 9-sample curves (five-step ramps, S-curves and two bumps). |
@@ -130,7 +133,7 @@ Where the game keeps its data tables, NXD files and the fixed tables inside the 
 | [EventOperandLengths](EventOperandLengths.md) | Executable |  | 256 rows of 1 byte | Operand byte count of every event script opcode; the instruction length reader and three other event functions use it. |
 | [EventPanelRowsDefault](EventPanelRowsDefault.md) | Executable (initialised data) |  | 14 rows of 56 bytes | Event panel rows used by the 0x7D event task, for every language except language 0. |
 | [EventPanelRowsLanguage0](EventPanelRowsLanguage0.md) | Executable (initialised data) |  | 14 rows of 56 bytes | Event panel rows for language 0. |
-| [EventPoseCodeFlags](EventPoseCodeFlags.md) | Executable |  | 83 rows of 1 bytes | Small per-code values read by an event unit block step. |
+| [EventPoseCodeFlags](EventPoseCodeFlags.md) | Executable |  | 83 rows of 1 bytes | Face code to portrait cell remap read by the unit status portrait page builder (index = face code, value = cell index). |
 | [EventSideYawTargets](EventSideYawTargets.md) | Executable |  | 4 rows of 2 bytes | The four facing yaw angles an event turn command may snap to. |
 | [EventSoundGroups](EventSoundGroups.md) | Executable |  | 56 rows of 4 bytes | Four sound effect numbers per group, played together by one event command. |
 | [EventSpriteHdTextures](EventSpriteHdTextures.md) | Executable |  | 144 rows of 4 bytes | Per event character sprite, its HD texture id. |
@@ -590,10 +593,10 @@ Where the game keeps its data tables, NXD files and the fixed tables inside the 
 | [SpriteClassicFilesByShapeB](SpriteClassicFilesByShapeB.md) | Executable |  | 170 rows of 8 bytes | Second copy of the classic sprite file locator table, read when the language code is 0; byte-identical to SpriteClassicFilesByShape. |
 | [SpriteDirection16MirrorFlags](SpriteDirection16MirrorFlags.md) | Executable |  | 16 rows of 2 bytes | Which of 16 facing directions draw a sprite mirrored. |
 | [SpriteDirectionTables](SpriteDirectionTables.md) | Executable |  | 184 bytes in six sub-tables | Small per-facing tables read by the sprite record code: mirror flag words, frame flag masks, walk phase steps and palette base words. |
-| [SpriteEffectKindFlags](SpriteEffectKindFlags.md) | Executable |  | 32 rows of 1 byte | One flag byte per sprite record kind read by the effect placement code. |
+| [SpriteEffectKindFlags](SpriteEffectKindFlags.md) | Executable |  | 32 rows of 1 byte | One flag byte per sprite record kind: a recolour switch compared with the draw call's colour argument. |
 | [SpriteHdEntryByShape](SpriteHdEntryByShape.md) | Executable |  | 170 rows of 4 bytes | First HD sheet entry of every look in the g2d pack. |
-| [SpriteLayerByteRows](SpriteLayerByteRows.md) | Executable |  | 3 rows of 24 bytes (80 to the next symbol) | Three rows of per-kind bytes stored into the sprite object (+18 / +19). |
-| [SpriteLookAttributes](SpriteLookAttributes.md) | Executable |  | 170 rows of 4 bytes | Per look: which frame file and animation sequence file kind it uses, the pose remap flag and a scale byte. |
+| [SpriteLayerByteRows](SpriteLayerByteRows.md) | Executable |  | 3 rows of 24 bytes (80 to the next symbol) | Three rows of bytes stored into the piece-list object of a unit's overhead status icon (+18 / +19), indexed by the icon index (row 0 by a projectile kind). |
+| [SpriteLookAttributes](SpriteLookAttributes.md) | Executable |  | 170 rows of 4 bytes | Per look: which frame file and animation sequence file kind it uses, the pose remap flag and the sprite height. |
 | [SpriteMotionByKind](SpriteMotionByKind.md) | Executable |  | 2 rows of 16 bytes | Motion number per sprite kind class, in two variants chosen by a flag test. |
 | [SpritePaletteLimits](SpritePaletteLimits.md) | Executable |  | 208 rows of 1 bytes | Per sprite sheet, the highest palette number its units may use. |
 | [SpritePieceTemplates](SpritePieceTemplates.md) | Executable (initialised data) |  | 221 rows of 24 bytes | Sprite piece templates of the world-map objects: thirteen sets of 17 pieces. |

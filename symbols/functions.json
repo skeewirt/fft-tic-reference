@@ -629,6 +629,23 @@
       },
       "doc": "docs/functions/Ai_ArcPathClear.md"
     },
+    "Ai_BuildTargetTileMasks": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:5bc423817eec7dbde96d20a7cd6f87dacd9d3cd7badb84379109c10c0ca2f087",
+            "insn_count": 48,
+            "mnemonics": "sha256:6b70ea1bcff7a7f48ea230e98e32585e6ba1ed3c027f9c96143e21df215ffd79",
+            "size": 1530
+          },
+          "rva": "0x389554",
+          "size": 1530
+        }
+      },
+      "doc": "docs/functions/Ai_BuildTargetTileMasks.md"
+    },
     "Ai_BuildUnitProfile": {
       "area": "battle",
       "builds": {
@@ -866,6 +883,23 @@
         }
       },
       "doc": "docs/functions/Ai_SurveyTargets.md"
+    },
+    "Ai_TileAllowsChosenAction": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:385828bc5fcf7c60a701c86fd613092fa6ca8d9c0bc5a3c51605be07f1b1258d",
+            "insn_count": 48,
+            "mnemonics": "sha256:dff71d71384cce9a4d84fa73d3fb5f34f2b577d2badaa65a99d682289d13266e",
+            "size": 484
+          },
+          "rva": "0x3888d8",
+          "size": 484
+        }
+      },
+      "doc": "docs/functions/Ai_TileAllowsChosenAction.md"
     },
     "Ai_TryTargetTile": {
       "area": "battle",
@@ -1496,6 +1530,23 @@
       },
       "doc": "docs/functions/BarTop_Setup.md"
     },
+    "BattleAct_ActionUsesFormula30Group": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:52436d1121b61c16a9d5250fe16a622af873c28ded9537c8cd60905e8c95e912",
+            "insn_count": 23,
+            "mnemonics": "sha256:4e1d846cb605964ffa04c7180d6873895f712763cb275a6b8e571ff574dbd62f",
+            "size": 80
+          },
+          "rva": "0x20cabc",
+          "size": 80
+        }
+      },
+      "doc": "docs/functions/BattleAct_ActionUsesFormula30Group.md"
+    },
     "BattleAct_BeginAction": {
       "area": "battle",
       "builds": {
@@ -1835,6 +1886,23 @@
         }
       },
       "doc": "docs/functions/BattleAnim_StartMotion.md"
+    },
+    "BattleCamera_CursorMarginStep": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:07fb435e2fed3656a94a9bf67f55b49b7ec61ffb2e211c830b59343644f700c8",
+            "insn_count": 48,
+            "mnemonics": "sha256:df00f1421fe0e60923f1868b6217c8c706641e469cea9af02ee114e76810c07b",
+            "size": 264
+          },
+          "rva": "0x202100",
+          "size": 264
+        }
+      },
+      "doc": "docs/functions/BattleCamera_CursorMarginStep.md"
     },
     "BattleCamera_FollowStep": {
       "area": "battle",
@@ -5151,6 +5219,23 @@
       },
       "doc": "docs/functions/CMesId_IsErrorBanner.md"
     },
+    "Calendar_ZodiacIndexFromDayOfYear": {
+      "area": "unit-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 22,
+            "mnemonics": "sha256:af9ffd9479d68c61d50f695f60468998dde42a5b63c6b0deb54376df06d343d0",
+            "size": 72
+          },
+          "rva": "0x279328",
+          "size": 72
+        }
+      },
+      "doc": "docs/functions/Calendar_ZodiacIndexFromDayOfYear.md"
+    },
     "Callback_InvokeWithHandle": {
       "area": "resource",
       "builds": {
@@ -5661,6 +5746,40 @@
       },
       "doc": "docs/functions/CharaRender_UnitLight.md"
     },
+    "CharaRenderer_DofBlurPass": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 8,
+            "calls": "sha256:24d9ecc09e4f1d7c1a32bb8f169cd55d109db407f68fb1f2f068a7c5576e4751",
+            "insn_count": 48,
+            "mnemonics": "sha256:3a5a90eea47a27a755d00f855151544ed572c63856e527bac63b936866cb60ef",
+            "size": 1350
+          },
+          "rva": "0xcf9bc",
+          "size": 1350
+        }
+      },
+      "doc": "docs/functions/CharaRenderer_DofBlurPass.md"
+    },
+    "CharaRenderer_DofCocAndCompositePass": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 7,
+            "calls": "sha256:8aa35093849345733945f89cc415e9847e218572ec38645fb50935d23879fdb1",
+            "insn_count": 48,
+            "mnemonics": "sha256:96e8e5e90ef88d3e4a315b7444c004afd67d5ced126ac2dfcb12e88ebc7cbae7",
+            "size": 3640
+          },
+          "rva": "0xcff04",
+          "size": 3640
+        }
+      },
+      "doc": "docs/functions/CharaRenderer_DofCocAndCompositePass.md"
+    },
     "CharaRenderer_GlareChain": {
       "area": "graphics",
       "builds": {
@@ -5728,6 +5847,23 @@
         }
       },
       "doc": "docs/functions/CharaRenderer_Update.md"
+    },
+    "CharaRenderer_UpdatePostEffects": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 7,
+            "calls": "sha256:dce16110e0b1ebbb01ff60e68d6c0cebee375662b303370b73f16134adcdf3c4",
+            "insn_count": 48,
+            "mnemonics": "sha256:c44d5f27f648e15265c03d947fad0e82de998f1849481f6dda54f5f2ac7b2a74",
+            "size": 400
+          },
+          "rva": "0xd4ec8",
+          "size": 400
+        }
+      },
+      "doc": "docs/functions/CharaRenderer_UpdatePostEffects.md"
     },
     "CharaSlot_Reset": {
       "area": "unit-rendering",
@@ -8738,6 +8874,23 @@
       },
       "doc": "docs/functions/Deployment_CountUnitsInArea.md"
     },
+    "Deployment_FillAreaCellGrid": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:abab2d5a057780f4be8e63f605923675d63df28702d874c52597989efbf01a12",
+            "size": 457
+          },
+          "rva": "0x2ff440",
+          "size": 457
+        }
+      },
+      "doc": "docs/functions/Deployment_FillAreaCellGrid.md"
+    },
     "Deployment_FindFreeCell": {
       "area": "battle",
       "builds": {
@@ -8976,6 +9129,40 @@
       },
       "doc": "docs/functions/DrawCmd_PrintNumber.md"
     },
+    "DrawList_AppendPair": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 19,
+            "mnemonics": "sha256:dc12e4fc237b832ec4d23d4a88d8ce16dd822068096d616004119235375e82d9",
+            "size": 63
+          },
+          "rva": "0x3ca7d0",
+          "size": 63
+        }
+      },
+      "doc": "docs/functions/DrawList_AppendPair.md"
+    },
+    "DrawList_ApplyStateRecord": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:4fb6893a75dfdd1117fadee89565b1c315ea25df343d9ea7d2a405301aa98fc2",
+            "size": 446
+          },
+          "rva": "0x3ceb3c",
+          "size": 446
+        }
+      },
+      "doc": "docs/functions/DrawList_ApplyStateRecord.md"
+    },
     "DrawList_BindTextures": {
       "area": "graphics",
       "builds": {
@@ -9026,6 +9213,23 @@
         }
       },
       "doc": "docs/functions/DrawList_SetSamplerFilter.md"
+    },
+    "DrawList_SetSamplerFlag": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:76fcf950e61fd49c5b310fcd0fd16554525ef3dc8109031a0734f502bd7a12db",
+            "insn_count": 47,
+            "mnemonics": "sha256:dae0509b711d475337cce5bf0b2dcc075a0884d2523883a024667f902a79cc52",
+            "size": 165
+          },
+          "rva": "0x3ccdcc",
+          "size": 165
+        }
+      },
+      "doc": "docs/functions/DrawList_SetSamplerFlag.md"
     },
     "DrawList_Submit": {
       "area": "graphics",
@@ -9842,6 +10046,23 @@
         }
       },
       "doc": "docs/functions/EffectHeap_Free.md"
+    },
+    "EffectModel_Draw": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 7,
+            "calls": "sha256:7d11eefe2875a45fa1c663b08ef29a2c9028f6e969bbcf85f0881e744e58e344",
+            "insn_count": 48,
+            "mnemonics": "sha256:822fc572f0771b7e39bf6e644148297c975ef5b3dcd62ce5d9b571449bec7d26",
+            "size": 4043
+          },
+          "rva": "0x310ce4",
+          "size": 4043
+        }
+      },
+      "doc": "docs/functions/EffectModel_Draw.md"
     },
     "EffectNxd_AdjustSpriteKind": {
       "area": "battle",
@@ -22814,6 +23035,23 @@
       },
       "doc": "docs/functions/GfxPacket_QueueRect.md"
     },
+    "GlareChain_Rebuild": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:14d08f8d3e2c8d88b26d65a1119087142fe1c7f87d1e37f921e0e602bbb3b516",
+            "size": 668
+          },
+          "rva": "0xd1cb8",
+          "size": 668
+        }
+      },
+      "doc": "docs/functions/GlareChain_Rebuild.md"
+    },
     "GlobalWork_GetFastForwardMode": {
       "area": "app-startup",
       "builds": {
@@ -22949,6 +23187,23 @@
         }
       },
       "doc": "docs/functions/Glyph_GetAdvance.md"
+    },
+    "Gpu_SetDepthState": {
+      "area": "graphics",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:76fcf950e61fd49c5b310fcd0fd16554525ef3dc8109031a0734f502bd7a12db",
+            "insn_count": 48,
+            "mnemonics": "sha256:5437b68ba835842f2f3f6f069d68bf7f9707a9118f2428d6e79aee356077b918",
+            "size": 206
+          },
+          "rva": "0x3d13c8",
+          "size": 206
+        }
+      },
+      "doc": "docs/functions/Gpu_SetDepthState.md"
     },
     "GradientWindow_ColourFromPaletteA": {
       "area": "ui-framework",
@@ -25210,6 +25465,23 @@
         }
       },
       "doc": "docs/functions/JobChange_FillUnitEntry.md"
+    },
+    "JobChange_PreviewScreenStep": {
+      "area": "job-list",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 22,
+            "calls": "sha256:9af431cbc11f8af7a92854151b60bc9f7e8a8d63a5ff937ee0f72e0469a4597e",
+            "insn_count": 48,
+            "mnemonics": "sha256:b32ad7a4f3d9e20fb3610086dc3141ade35f011851ed38a8f53821c482405bae",
+            "size": 1757
+          },
+          "rva": "0x369ab0",
+          "size": 1757
+        }
+      },
+      "doc": "docs/functions/JobChange_PreviewScreenStep.md"
     },
     "JobChange_RunPreviewAnim": {
       "area": "job-list",
@@ -28270,6 +28542,23 @@
         }
       },
       "doc": "docs/functions/MapUITextures_GetFrameTexture.md"
+    },
+    "MapUITextures_GetSheetGrid": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 20,
+            "mnemonics": "sha256:0bc8badd661e33d9a091a59262c9367a86a957fc9cd4a94505b94db3ef69284d",
+            "size": 79
+          },
+          "rva": "0xcb45c",
+          "size": 79
+        }
+      },
+      "doc": "docs/functions/MapUITextures_GetSheetGrid.md"
     },
     "MapUITextures_Load": {
       "area": "graphics",
@@ -31875,6 +32164,23 @@
       },
       "doc": "docs/functions/PostEffectDepthLut_Load.md"
     },
+    "PostEffectDepthLut_Step": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:71968b651513aab5e5d7b3d344a3947e10daf39ed64d88d4bdef862567ac2065",
+            "size": 328
+          },
+          "rva": "0xce8b4",
+          "size": 328
+        }
+      },
+      "doc": "docs/functions/PostEffectDepthLut_Step.md"
+    },
     "PostEffectDof_Apply": {
       "area": "graphics",
       "builds": {
@@ -31908,6 +32214,23 @@
         }
       },
       "doc": "docs/functions/PostEffectDof_LoadRow.md"
+    },
+    "PostEffectGlare_Step": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:11c6d3433fd9f24f99578c1a31435a71bf060e6047bb1cced9c966bceac9e769",
+            "insn_count": 40,
+            "mnemonics": "sha256:debd178839a11632e8ccd03b304be9dc997858653e03e5ff8252b2ecbd400f75",
+            "size": 199
+          },
+          "rva": "0xd234c",
+          "size": 199
+        }
+      },
+      "doc": "docs/functions/PostEffectGlare_Step.md"
     },
     "PostEffectLut_Load": {
       "area": "graphics",
@@ -32945,6 +33268,23 @@
         }
       },
       "doc": "docs/functions/ResultLabel_QueueFromUnit.md"
+    },
+    "ResultLabel_ShowFixedRects": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:cc1289e3bea945b2e3ec8a1b4abd658d4804c29631ee97d88d8f6ba2cc87f73f",
+            "insn_count": 48,
+            "mnemonics": "sha256:cda5692118f40b086361391350863a805dda7914cd0abc0b8022a3bc5dd0d250",
+            "size": 1212
+          },
+          "rva": "0x268350",
+          "size": 1212
+        }
+      },
+      "doc": "docs/functions/ResultLabel_ShowFixedRects.md"
     },
     "ResultLabel_ShowNext": {
       "area": "battle",
@@ -34748,6 +35088,40 @@
       },
       "doc": "docs/functions/SceneObject_FindByUnitIndex.md"
     },
+    "SceneObject_GetLookHeightBySlot": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:cdb9a74ace07ff4056ded9832e9a47200c8d0970ff8d2a84c7463a8d6ac9b5f8",
+            "insn_count": 15,
+            "mnemonics": "sha256:47dcc701458b94d0b602c3d6aed2847e48f1e297ec135cb798564b668bdf3f94",
+            "size": 56
+          },
+          "rva": "0x273698",
+          "size": 56
+        }
+      },
+      "doc": "docs/functions/SceneObject_GetLookHeightBySlot.md"
+    },
+    "SceneObject_GetLookHeightByUnitIndex": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:28335763b108d9ca315428af553c39075fcc392eca57fd121dacbba8a00f6bb9",
+            "insn_count": 15,
+            "mnemonics": "sha256:47dcc701458b94d0b602c3d6aed2847e48f1e297ec135cb798564b668bdf3f94",
+            "size": 56
+          },
+          "rva": "0x2736d0",
+          "size": 56
+        }
+      },
+      "doc": "docs/functions/SceneObject_GetLookHeightByUnitIndex.md"
+    },
     "SceneObject_SnapFieldBands": {
       "area": "event-system",
       "builds": {
@@ -35257,6 +35631,23 @@
         }
       },
       "doc": "docs/functions/SceneUnit_BuildPoint.md"
+    },
+    "SceneUnit_BuildStatusIconPieces": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 6,
+            "calls": "sha256:1dd8c3215e07946ce004a09d1191da4c45d5a72058307f46e665597c2d9bc7ba",
+            "insn_count": 48,
+            "mnemonics": "sha256:8eddfb4e336e48623211637ef38226d2014d264261146cd9ccaae24f66b1bb67",
+            "size": 605
+          },
+          "rva": "0x2664c8",
+          "size": 605
+        }
+      },
+      "doc": "docs/functions/SceneUnit_BuildStatusIconPieces.md"
     },
     "SceneUnit_CallbackSend19": {
       "area": "event-system",
@@ -37264,6 +37655,40 @@
       },
       "doc": "docs/functions/SoundCue_Play.md"
     },
+    "SoundManager_StartOrCancelTransition": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 6,
+            "calls": "sha256:3b91a3e642d6eaab3fe22b2650b1e88c9c35f99c9795cef9c32ebc47ec9eab2e",
+            "insn_count": 48,
+            "mnemonics": "sha256:e0801f74ca38e3051606838f4ad02263ef2041885a623d9eb43fe675e040a92b",
+            "size": 368
+          },
+          "rva": "0x1d7ddc",
+          "size": 368
+        }
+      },
+      "doc": "docs/functions/SoundManager_StartOrCancelTransition.md"
+    },
+    "SoundManager_Update": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 10,
+            "calls": "sha256:5dd8e0ace14be77a0097701793c7a7260b13d42724f29a93937044c3427720ed",
+            "insn_count": 48,
+            "mnemonics": "sha256:450748ae57a5b90f2fa88888f81e582f1d0fa3672463275da0b212f1f7cc225f",
+            "size": 1061
+          },
+          "rva": "0x1d6988",
+          "size": 1061
+        }
+      },
+      "doc": "docs/functions/SoundManager_Update.md"
+    },
     "Sound_PlayNovelSe": {
       "area": "resource",
       "builds": {
@@ -37723,6 +38148,23 @@
       },
       "doc": "docs/functions/StatusScreen_BuildSkinList.md"
     },
+    "StatusScreen_CopyEquipRequest": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 35,
+            "mnemonics": "sha256:13cbcf02144228b527c130becc852565377f0c16ae49085a2838fa3432136253",
+            "size": 129
+          },
+          "rva": "0x115320",
+          "size": 129
+        }
+      },
+      "doc": "docs/functions/StatusScreen_CopyEquipRequest.md"
+    },
     "StatusScreen_DrawLists": {
       "area": "battle",
       "builds": {
@@ -37841,6 +38283,23 @@
         }
       },
       "doc": "docs/functions/StatusScreen_SetEntry.md"
+    },
+    "StatusScreen_SetEquipRequest": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:2ea0fe6c5459f5cc6afc540730e5271cbdca37c1b9bd70a487c26786db4fb825",
+            "insn_count": 41,
+            "mnemonics": "sha256:cdad17f6c22185b12b9d1541193d7ad849dc11842f92f737b7e193977f5327d3",
+            "size": 175
+          },
+          "rva": "0x1247e0",
+          "size": 175
+        }
+      },
+      "doc": "docs/functions/StatusScreen_SetEquipRequest.md"
     },
     "StatusScreen_SetSummary": {
       "area": "ui-framework",
@@ -42074,6 +42533,23 @@
         }
       },
       "doc": "docs/functions/UIModal_BuildRecords.md"
+    },
+    "UIModal_FindActiveRow": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:fc7c4bab78fb0baed922be0b13987945bb1abd49a47d1c697acc0d7099cfba81",
+            "insn_count": 48,
+            "mnemonics": "sha256:444bd8bc49953279010e16cf738126bb762106bb808bf7d501b34c05bcb62196",
+            "size": 414
+          },
+          "rva": "0xfdff4",
+          "size": 414
+        }
+      },
+      "doc": "docs/functions/UIModal_FindActiveRow.md"
     },
     "UIMouseCollision_FindWidget": {
       "area": "ui-framework",

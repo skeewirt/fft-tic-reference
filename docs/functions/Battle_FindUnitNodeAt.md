@@ -27,7 +27,7 @@ Returns the scene object for a unit standing at a tile coordinate, preferring th
 ## Referenced by
 
 - Appears in flows: [BattleTimelineCameraFlow](../flows/BattleTimelineCameraFlow.md)
-- Called by: [BattleAction_ConfirmCommand](BattleAction_ConfirmCommand.md), [Battle_TimelineFocusCamera](Battle_TimelineFocusCamera.md), [CursorUnit_TopPoint](CursorUnit_TopPoint.md), [Deployment_AreaOfPlacedUnit](Deployment_AreaOfPlacedUnit.md), [Deployment_CountUnitsInArea](Deployment_CountUnitsInArea.md), [TileCursor_Draw](TileCursor_Draw.md), [sub_140203450](sub_140203450.md), [sub_140206F90](sub_140206F90.md)
+- Called by: [BattleAction_ConfirmCommand](BattleAction_ConfirmCommand.md), [BattleCamera_CursorMarginStep](BattleCamera_CursorMarginStep.md), [Battle_TimelineFocusCamera](Battle_TimelineFocusCamera.md), [CursorUnit_TopPoint](CursorUnit_TopPoint.md), [Deployment_AreaOfPlacedUnit](Deployment_AreaOfPlacedUnit.md), [Deployment_CountUnitsInArea](Deployment_CountUnitsInArea.md), [TileCursor_Draw](TileCursor_Draw.md), [sub_140203450](sub_140203450.md), [sub_140206F90](sub_140206F90.md)
 
 ## Notes
 

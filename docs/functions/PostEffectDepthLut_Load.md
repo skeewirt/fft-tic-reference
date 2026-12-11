@@ -21,6 +21,7 @@ Loads a PostEffectDepthLUT row (table 284) into the target half of the renderer 
 ## Referenced by
 
 - Called by: [EffectRenderer_Init](EffectRenderer_Init.md)
+- Observed behaviours: [PostEffectRowValuesReachTheShadersAsPixelConstants](../behaviors/PostEffectRowValuesReachTheShadersAsPixelConstants.md)
 
 ## Open questions
 

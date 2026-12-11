@@ -16,11 +16,11 @@ One row of the nxd.post_effect_dof table (data table). The key is not stored in 
 |---|---|---|---|---|
 | <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
 | <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
-| <a id="unknown08"></a>`0x8` | unknown08 | `float32` | ? | Not decoded. Observed in the stock rows: -100 to 0.157, 21 distinct values. |
-| <a id="unknown0c"></a>`0xC` | unknown0c | `float32` | ? | Not decoded. Observed in the stock rows: -0.03 to 0.175, 26 distinct values. |
+| <a id="near_range"></a>`0x8` | near_range | `float32` | V | Read in the code: The near depth bound, as an offset added to the camera focus distance (renderer+0x0FF0). The resulting world distance is the first of the four floats uploaded as pixel constants 0..3 of the depth-of-field shader, and it is eased from the old value over the row's transition time. Observed in the stock rows: -100 to 0.157, 21 distinct values. |
+| <a id="far_range"></a>`0xC` | far_range | `float32` | V | Read in the code: The far depth bound, as an offset subtracted from the camera focus distance. The resulting world distance is the second of the four floats uploaded as pixel constants 0..3 of the depth-of-field shader. Observed in the stock rows: -0.03 to 0.175, 26 distinct values. |
 | <a id="unknown10"></a>`0x10` | unknown10 | `float32` | ? | Not decoded. Observed in the stock rows: 0 to 100, 18 distinct values. |
 | <a id="unknown14"></a>`0x14` | unknown14 | `float32` | ? | Not decoded. Observed in the stock rows: 0 to 100, 23 distinct values. |
-| <a id="unknown18"></a>`0x18` | unknown18 | `int32` | ? | Not decoded. Observed in the stock rows: 0 to 100, 11 distinct values. |
+| <a id="blur_span"></a>`0x18` | blur_span | `int32` | V | Read in the code: An integer blur span: only the low byte is read, it is kept as an integer beside the four floats, rounded at each step of the depth-of-field transition, and then converted to float and uploaded as pixel constant 3 of the gaussian blur pass that blurs the depth-of-field source. Observed in the stock rows: 0 to 100, 11 distinct values. |
 
 ## Referenced by
 
@@ -32,4 +32,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 5 of 7 columns not decoded.
+? 2 of 7 columns not decoded.

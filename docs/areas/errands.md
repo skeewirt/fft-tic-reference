@@ -2,7 +2,7 @@
 
 The timed dispatch system: records, scoring, rewards, start and finish.
 
-Functions: 34, Structures: 11, Globals: 2, Flows: 1, Observed behaviours: 5, Tables: 11.
+Functions: 34, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tables: 11.
 
 ## Functions (34)
 
@@ -59,12 +59,13 @@ Functions: 34, Structures: 11, Globals: 2, Flows: 1, Observed behaviours: 5, Tab
 | [NxdDataProfitRow](../structs/NxdDataProfitRow.md) | 40 | One row of the nxd.profit table (English text table; the other languages share the layout). |
 | [NxdDataProfitTypeRow](../structs/NxdDataProfitTypeRow.md) | 20 | One row of the nxd.profit_type table (data table). |
 
-## Globals (2)
+## Globals (3)
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
 | [g_ErrandActive](../globals/g_ErrandActive.md) | `0x1411A71A0` | `uint8[8][9]` | The eight active errand slot records, nine bytes each: flags, errand id, town and the three dispatched unit ids. |
 | [g_ErrandDelay](../globals/g_ErrandDelay.md) | `0x1411A7140` | `uint8[96]` | The per-errand delay byte, one per errand id 0..95, saved with the game. |
+| [g_ErrandRow](../globals/g_ErrandRow.md) | `0x140D49430` | `uint16[23]` | The errand record the last Errand_LoadRecord call filled: the 23 record bytes widened to words, with words 8 and 10 replaced by entries of the blob's 16-bit table. |
 
 ## Flows (1)
 
@@ -72,12 +73,13 @@ Functions: 34, Structures: 11, Globals: 2, Flows: 1, Observed behaviours: 5, Tab
 |---|---|
 | [ErrandDayPickerFromBoardEntry](../flows/ErrandDayPickerFromBoardEntry.md) | How the chosen number of days of a dispatch is set from the board entry and confirmed. |
 
-## Observed behaviours (5)
+## Observed behaviours (6)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [EightErrandsAtOnce](../behaviors/EightErrandsAtOnce.md) | engine (the tavern's errand board) | The tavern refuses a new errand while eight are running. |
 | [ErrandBlobReaders](../behaviors/ErrandBlobReaders.md) | engine (errand data block, 2768 bytes) | Who reads which part of the errand data block, which parts nothing reads, and the overflow reads that happen with stock data. |
+| [ErrandBonusRollTableFillsTheBytesAfterTheTreasurePairs](../behaviors/ErrandBonusRollTableFillsTheBytesAfterTheTreasurePairs.md) | engine (errand data block) | The bonus roll table of the errand block has 3 tiers x 8 categories of 2 bytes (48 bytes), so the bytes 2640 to 2671 are part of it and not a gap between the tables. |
 | [ErrandReportTextByGrade](../behaviors/ErrandReportTextByGrade.md) | engine (errand report) | The errand report window shows one of four Profit texts, chosen by the grade of the result and by whether a second unit was sent. |
 | [ErrandStateIsSpreadOverFiveStores](../behaviors/ErrandStateIsSpreadOverFiveStores.md) | engine | An errand is an index 0..95 into five stores: its 23-byte record, a 4-bit state nibble in the event variables (864 + id), a delay byte, 9 bits of finish date and two new flags, plus the eight active slots that name... |
 | [TavernErrandsOpenAtSituationCounter450](../behaviors/TavernErrandsOpenAtSituationCounter450.md) | engine | The tavern's errand row is open only when UserSituation 3220 holds: situation counter 0 (the dword at g_UserSituation +24, or +104 with the bank bit) is at least 450, which event opcode 0xE9 raises with the story. |

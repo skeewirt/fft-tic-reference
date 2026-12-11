@@ -30,6 +30,7 @@ Battle state 46, the end of an action: reports it to the achievement system, fin
 ## Referenced by
 
 - Called by: [sub_14020CC50](sub_14020CC50.md)
+- Observed behaviours: [AbilityAnimBytesAndTheirReaders](../behaviors/AbilityAnimBytesAndTheirReaders.md)
 - Reads tables: [AbilityAnim](../tables/AbilityAnim.md)
 
 ## Notes

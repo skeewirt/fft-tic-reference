@@ -13,7 +13,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-Per look: which frame file and animation sequence file kind it uses, the pose remap flag and a scale byte.
+Per look: which frame file and animation sequence file kind it uses, the pose remap flag and the sprite height.
 
 ## Behavior
 
@@ -26,4 +26,4 @@ Our names. Tags per member and behaviour line; read statically in the decompilat
 
 ## Open questions
 
-- ?: what scale_byte measures
+None recorded.

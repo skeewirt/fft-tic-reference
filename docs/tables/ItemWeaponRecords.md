@@ -19,6 +19,10 @@ Weapon sub-records of the first 128 items; two more in ItemWeaponRecordsHigh.
 
 - V: the next sub-table follows without padding at +0x400.
 
+## Referenced by
+
+- Observed behaviours: [ItemRecordBytesAndTheirReaders](../behaviors/ItemRecordBytesAndTheirReaders.md)
+
 ## Notes
 
 Our names. Tags per member and behaviour line; read statically in the decompilation of the Enhanced executable.

@@ -14,7 +14,7 @@ One row of the EventPoseCodeFlags table.
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="value"></a>`0x0` | value | `uint8` | I | small value substituted for the code (1 for most entries, 0 at three places) |
+| <a id="value"></a>`0x0` | value | `uint8` | V | portrait cell that replaces the face code (row = value / 60, column = value % 60 on the portrait page); rows 63..82 hold a permutation of 62..81, rows 0..62 are never read |
 
 ## Referenced by
 

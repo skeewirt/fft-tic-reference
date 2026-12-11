@@ -21,7 +21,7 @@ Motion number per sprite kind class, in two variants chosen by a flag test. Verd
 
 ## Referenced by
 
-- Observed behaviours: [StandingFrameDependsOnTheViewVariant](../behaviors/StandingFrameDependsOnTheViewVariant.md)
+- Observed behaviours: [ExeTablesReadThroughImageRelativeDisplacements](../behaviors/ExeTablesReadThroughImageRelativeDisplacements.md), [StandingFrameDependsOnTheViewVariant](../behaviors/StandingFrameDependsOnTheViewVariant.md)
 
 ## Notes
 

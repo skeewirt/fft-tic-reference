@@ -24,6 +24,7 @@ Activates the agent's add-ons that carry the 'grouped' row flag, all at once, un
 ## Referenced by
 
 - Called by: [UIAddon_ApplyRowToWidget](UIAddon_ApplyRowToWidget.md)
+- Observed behaviours: [UIAddonRowFlagsAreReadByTheGuiCoreWalks](../behaviors/UIAddonRowFlagsAreReadByTheGuiCoreWalks.md)
 
 ## Notes
 

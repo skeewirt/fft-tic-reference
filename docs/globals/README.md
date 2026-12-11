@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-379 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+380 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -146,6 +146,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_ErrandDelay](g_ErrandDelay.md) | `0x1411A7140` | `uint8[96]` | The per-errand delay byte, one per errand id 0..95, saved with the game. |
 | [g_ErrandFinishDay](g_ErrandFinishDay.md) | `0x1411A70D0` | `errands` | uint8[108]: the finish date of each errand as 9 bits (day 5 bits, month 4 bits) at bit 9 * errand: 96 x 9 bits = 108 bytes (DateBits_Store9), saved with the game (world save field mouke_finishday). |
 | [g_ErrandNewFlags](g_ErrandNewFlags.md) | `0x1411A7319` | `errands` | uint8[96][2]: per errand two flags (is new, is new arrival) of the tavern board menu, saved in ffto_world bar.mouke.menu_new. |
+| [g_ErrandRow](g_ErrandRow.md) | `0x140D49430` | `uint16[23]` | The errand record the last Errand_LoadRecord call filled: the 23 record bytes widened to words, with words 8 and 10 replaced by entries of the blob's 16-bit table. |
 | [g_EventCharaDrawSlots](g_EventCharaDrawSlots.md) | `0x140783038` | `graphics` | four words: the drawing slots of the special characters 100..103 (1000 = none), reset by EventScript_Run at each script start and read by CharaRender_LoadMapLights |
 | [g_EventControl](g_EventControl.md) | `0x143CD9FD0` | `EventControl *` | Singleton ffto::Game::Event::EventControl: the event pause overlay state machine; +8 state 0 off / 1 running / 2 paused / 3 skip chosen (record EventControl). |
 | [g_EventEffectWord](g_EventEffectWord.md) | `0x140D40930` | `event system` | int16: the effect word set by event command 0x18 (a 16-bit little-endian operand of script bytes 1 and 2), -1 = none; the event effect starter reads it with a sign extension and passes it to EventEffect_Start; the... |

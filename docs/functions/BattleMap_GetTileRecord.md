@@ -18,6 +18,7 @@ Returns the address of the 8-byte tile record for a map position, clamping every
 - V: the record address is `g_BattleTileTable` + 8*x + 8*width*y + 2048*layer.
 - V: a special first step lowers y to H-1 when the battle state is 52, `dword_140782A94` is 275 and the loaded map id is 8; the clamp that follows already gives the same result, so the step changes nothing.
 - V: callers that compare the result with null (for example `ClutFade_UnitSlotByTerrain`) test for a case this function cannot produce.
+- V: none of the ten readers of the terrain ability table calls this accessor: each inlines the same fetch (2048 x layer + 8 x x + 8 x width x y into g_BattleTileTable, taking x, y and the layer from the unit record's tile bytes at +0x4F, +0x50 and bit 7 of +0x51, read in those readers), so the tile fetch has three spellings: the unit record, an explicit {x, layer, y} triple and unit slot 0 through absolute addresses.
 
 ## Referenced by
 

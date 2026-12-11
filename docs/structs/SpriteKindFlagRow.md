@@ -14,7 +14,7 @@ One row of SpriteEffectKindFlags.
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="flag"></a>`0x0` | flag | `uint8` | I | 1 for kinds 4, 5 and 20..28; the effect position code skips copying the position when the flag is set |
+| <a id="flag"></a>`0x0` | flag | `uint8` | I | 1 for kinds 4, 5 and 20..28 (0 otherwise): the piece is recoloured when this byte differs from the draw call's colour argument (kinds 8, 9, 30 or a global switch) |
 
 ## Referenced by
 

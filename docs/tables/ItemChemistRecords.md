@@ -15,6 +15,10 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 Formula, amount and inflict index of the chemist items (the Item-command items 240..253 and two more).
 
+## Referenced by
+
+- Observed behaviours: [ItemRecordBytesAndTheirReaders](../behaviors/ItemRecordBytesAndTheirReaders.md)
+
 ## Notes
 
 Our names. Tags per member and behaviour line; read statically in the decompilation of the Enhanced executable.

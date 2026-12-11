@@ -23,6 +23,7 @@ Applies one layer's records of the loaded map block to the draw tables and, for 
 - V: a mesh load that returns 0 is followed by MapTextures_Reset, the id fields of the texture set, MapTextures_LoadSystemSlots, MapTextures_LoadMapSlots and MapAnim_Load; any other result skips all of them (the result is tested right after the call).
 - V: ids 15 and 33 skip the texture steps as well; id 53 sets one extra node bit; ids 6, 62 and 92 adjust single stock tile records.
 - V: the constructor of the battle control block (sub_1401E9B1C) sets +689064 = 1, +689072 = 0, +689076 = 2.0 and +689084 = 0, and a scan of every function finds no reader of +689068, +689072, +689084 or +689088 (the block's address is passed to two callees that ignore it): the Map variation columns unknown30 and unknown34 therefore end in dead stores.
+- V: seen live: a watch on the four stored values (+689068, +689072, +689084, +689088) over two battle loads, the deployment and several turns logged only writes (the block clear, the constructor sub_1401E9B1C at 0x1401E9B80 and this function's four stores); no instruction read them, so the Map variation floats +0x30 and +0x34 have no effect.
 
 ## State touched
 

@@ -2,7 +2,7 @@
 
 Item records and categories, and the shops.
 
-Functions: 114, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 20, Tables: 33.
+Functions: 114, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 21, Tables: 33.
 
 ## Functions (114)
 
@@ -204,7 +204,7 @@ Functions: 114, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [EquipSessionFlagFlow](../flows/EquipSessionFlagFlow.md) | The Outfitter/equip session: build candidates, buy or apply a slot word with bit 15, then commit (strip the bit, charge the price, save) or cancel (restore the override). |
 | [ItemMenuListLifecycle](../flows/ItemMenuListLifecycle.md) | Where a shop or equip list word is written, reordered and read: one producer fills g_MenuList for the screen, the saved-order filter rewrites it right after a mode-1 build, and seven functions read single words back... |
 
-## Observed behaviours (20)
+## Observed behaviours (21)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -214,6 +214,7 @@ Functions: 114, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [ItemDisplayInShopAndEquipPanels](../behaviors/ItemDisplayInShopAndEquipPanels.md) | the shop lists and the equipment detail panel for an item id | What a shop row and the detail panel show for an item, all keyed by the item id: name and description from the Item-en row, price from the item record, icon files named by the id. |
 | [ItemIdSpace](../behaviors/ItemIdSpace.md) | the item functions and every bound on an item id | Item ids are u16 wherever they are stored for units (roster, party, battle and preview records), but the code bounds them in three ways: the item functions serve 0..0x104 (two stock record arrays split at 0x100)... |
 | [ItemMenuListWordMarkOverlapsLargeIds](../behaviors/ItemMenuListWordMarkOverlapsLargeIds.md) | engine (shop and equip list) | A shop or equip list word holds the item id in its low bits and the 'cannot equip' mark in bit 14; an item id can be up to 15 bits wide, so for an id of 16,384 and above the id's own bit 14 and the mark are the same bit. |
+| [ItemRecordBytesAndTheirReaders](../behaviors/ItemRecordBytesAndTheirReaders.md) | engine (item tables) | Which bytes of the 12-byte item record, the 8-byte weapon sub-record and the 3-byte chemist sub-record the game reads, and the one place where a census by record pointer is easy to get wrong. |
 | [ItemRowGrammarBytesAndGates](../behaviors/ItemRowGrammarBytesAndGates.md) | engine (item rows) | Item row bytes +0x18..+0x1B are the four grammar bytes of the counted-noun record; +0x2C gates the 'item owned' story condition and the flagged state of the sell list row. |
 | [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md) | engine | No item may be held more than 99 times (the bag count plus the copies the party wears). |
 | [MenuListFlagFlow](../behaviors/MenuListFlagFlow.md) | g_MenuList and the three list kinds that reuse it (shop, equip, ability), plus the job list | The two high bits of the 16-bit list words are per-list-kind state, not part of the id: bit 14 is cannot-equip / cannot-learn / current, bit 15 is not written to g_MenuList at all but marks the equip-candidate buffers. |

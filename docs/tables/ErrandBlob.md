@@ -20,6 +20,10 @@ The errand data block: 96 errand records and every table the errand scoring and 
 - V: job columns are fixed at 22 (jobs 74..93 plus two spare).
 - V: 49 / 31 / 16 stock errands use treasure pool 0 / 1 / 2.
 
+## Referenced by
+
+- Observed behaviours: [ErrandBonusRollTableFillsTheBytesAfterTheTreasurePairs](../behaviors/ErrandBonusRollTableFillsTheBytesAfterTheTreasurePairs.md)
+
 ## Notes
 
 Our names. Tags per member and behaviour line; read statically in the decompilation of the Enhanced executable.

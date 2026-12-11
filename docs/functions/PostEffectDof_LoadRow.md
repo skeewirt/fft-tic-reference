@@ -18,7 +18,8 @@ Reads a PostEffectDOF row (table 227, cached in qword_143CD9F78) into the render
 
 ## Referenced by
 
-- Called by: [PostEffectDof_Apply](PostEffectDof_Apply.md)
+- Called by: [CharaRenderer_UpdatePostEffects](CharaRenderer_UpdatePostEffects.md), [PostEffectDof_Apply](PostEffectDof_Apply.md)
+- Observed behaviours: [PostEffectRowValuesReachTheShadersAsPixelConstants](../behaviors/PostEffectRowValuesReachTheShadersAsPixelConstants.md)
 
 ## Open questions
 

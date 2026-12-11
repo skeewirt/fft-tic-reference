@@ -19,10 +19,13 @@ Shows the next pending label over a unit: a number (HP / MP / stat change), a fi
 - V: then the status queue: while the count task +469 is non-zero it decrements it, takes the entry task +476[count] (so the queue is shown from its last entry), stores entry & 0x7F as the BattleSignal id and kind 96, or 112 when bit 0x80 is set.
 - V: kinds 96 / 112 call sub_14014B87C(object, slot, signal id, 0 / 1): the status label; other kinds call sub_14014BFFC or sub_14014C224 with fixed BattleSignal ids (for example 49 Miss!, 64 Evaded!, 65 Chicken, 66 Toad).
 - V: the slot is the unit byte +1 (task +328 points at the unit); the drawing object is the battle screen agent reached from qword_143CD9DA8.
+- V: reads single bytes of fixed rows of the language's effect label rectangle table (rows 55, 54, 57, 56, 51, 50, 49 and 28 at the sites named by their kind) and one row picked by a byte argument (the 4 bytes at r11 + 4 x row); the result is written to the label draw node's payload as {+16 width, +17 height, +18 x, +19 y}.
+- V: a text label puts a four-character string in the same payload instead, so node bytes +16..+19 are a four-byte union.
 
 ## State touched
 
 - Calls: [BattleLabel_ShowStatusSignal](BattleLabel_ShowStatusSignal.md), [BattleLabel_ShowReactionSignal](BattleLabel_ShowReactionSignal.md)
+- Writes: [ResultLabelDrawNode.rect_x](../structs/ResultLabelDrawNode.md#rect_x), [ResultLabelDrawNode.rect_y](../structs/ResultLabelDrawNode.md#rect_y), [ResultLabelDrawNode.rect_width](../structs/ResultLabelDrawNode.md#rect_width), [ResultLabelDrawNode.rect_height](../structs/ResultLabelDrawNode.md#rect_height)
 
 ## Referenced by
 

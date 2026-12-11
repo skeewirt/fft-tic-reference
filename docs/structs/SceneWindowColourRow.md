@@ -14,7 +14,7 @@ One row of BattleSceneWindowColours.
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="flag"></a>`0x0` | flag | `uint32` | I | 0 or 1 |
+| <a id="flag"></a>`0x0` | flag | `uint32` | V | not read by any code (the scaler reads only the four colour dwords) |
 | <a id="corners"></a>`0x4` | corners | `uint8[16]` | V | four colours (red, green, blue, 0): the four corners of the window gradient |
 
 ## Referenced by

@@ -2,7 +2,7 @@
 
 Ability NXD row accessor, JP cost, aux header and the ability action records.
 
-Functions: 6, Structures: 12, Registries: 2, Flows: 1, Observed behaviours: 7, Tables: 14.
+Functions: 6, Structures: 12, Registries: 2, Flows: 1, Observed behaviours: 8, Tables: 14.
 
 ## Functions (6)
 
@@ -45,10 +45,11 @@ Functions: 6, Structures: 12, Registries: 2, Flows: 1, Observed behaviours: 7, T
 |---|---|
 | [AbilityLifecycle](../flows/AbilityLifecycle.md) | The order in which the game reads an ability, from the skillset row that offers it to the presentation and the save: where it comes from for a unit, the menus and lists, choosing and targeting, the action request and... |
 
-## Observed behaviours (7)
+## Observed behaviours (8)
 
 | Name | Scope | Summary |
 |---|---|---|
+| [AbilityActionRecordBytesAndTheirReaders](../behaviors/AbilityActionRecordBytesAndTheirReaders.md) | engine (ability action table) | Which bytes of the 20-byte ability action record the game's code reads, and where: bytes +0 to +13 are read, +10 only through the current-action copy, and +14 to +19 are read by nothing. |
 | [AbilityListWordsCarryFlags](../behaviors/AbilityListWordsCarryFlags.md) | engine | An ability list word holds the ability id in bits 0..9 and flags above it (0x800 equipped or innate, 0x1000 learned, 0x4000 greyed); every consumer strips them with & 0x3FF before the id is stored or looked up. |
 | [AbilityTextKeysPast2047](../behaviors/AbilityTextKeysPast2047.md) | engine | The game names an ability by the 16-bit key pool << 11 \| id (11 bits). |
 | [BattleItemsAreUsedThroughItemAbilities](../behaviors/BattleItemsAreUsedThroughItemAbilities.md) | engine | A battle item is used through an Item ability: the Chemist's Items command lists skillset 6's abilities 368..381 as items through the kind1 table, and the action's ability word is item + 0x80. |

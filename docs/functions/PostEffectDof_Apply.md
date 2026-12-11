@@ -24,6 +24,7 @@ Applies a PostEffectDOF row (table 227): turns its range values into the near an
 ## Referenced by
 
 - Called by: [EffectRenderer_Init](EffectRenderer_Init.md)
+- Observed behaviours: [PostEffectRowValuesReachTheShadersAsPixelConstants](../behaviors/PostEffectRowValuesReachTheShadersAsPixelConstants.md)
 
 ## Open questions
 

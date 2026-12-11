@@ -18,6 +18,8 @@ Fills the next 152-byte draw record from one primitive of the game's display lis
 - V: the primitive's draw kind (prim +64, or +148 for the other primitive form) is copied into record +76 when it is 20..25; another path copies 2. Record +76 is the draw mode DrawList_Submit selects the shader by.
 - V: node part: bit 0 of the node slot's flag word (loaded at 0x140417A8C and tested just after it) decides whether the node row is inspected; when set, the row byte +0x15 (0x140417AFC) selects command word 0 (non-zero) or 1 (zero) for a render command record of kind 7, and the chosen state is cached in qword_140906478; with the bit clear the fixed state-1 / command-1 path is taken.
 - V: bit 1 of the slot flags (from the row byte +0x17) sends the primitive list to mesh +192 (0x140346C95..0x140346CA6 in sub_140346728).
+- V: the command emitted for the node byte is a 152-byte record of kind 7 (a layer separator) whose 80-byte data block starts with a dword that is 1 for a zero node byte and 0 for a non-zero one (0x140417BC5); the record is submitted with DrawList_AppendPair (0x140417BC8) and DrawList_Submit hands it to DrawList_ApplyStateRecord, which turns that first dword into the sampler flag of texture slot 0.
+- V: the same 0 / 1 is cached in qword_140906478, which other functions compare (HdLayer_FrameUpdate, HdQuad_CopyFromDrawQuad, HdLayer_BuildTextures, sub_14025CE60, sub_14025D00C, sub_14025EC68, sub_14025F1C8).
 
 ## State touched
 

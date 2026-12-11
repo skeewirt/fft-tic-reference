@@ -16,6 +16,7 @@ Moves the battle camera toward the cursor, with a dead zone on the screen when t
 
 - V: with row byte +0x13 (column camera_dead_zone) set, a cursor whose projected screen position lies in x 202..310 and y 88..152 (y less the unit height) zeroes the camera step; in x 173..339 and y 72..168 it takes the slow step (sub_140201590); otherwise the double step (sub_140201690).
 - V: sub_140202100 does the same without the table.
+- V: the unit height used for the cursor tile is half of the look's SpriteLookAttributes byte +3 times [g_CharaRenderer + 0x240D0], shifted right 12 (a screen offset).
 
 ## State touched
 

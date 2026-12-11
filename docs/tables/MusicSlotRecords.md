@@ -18,7 +18,7 @@ Per event sound id: an enable flag and two numbers loaded into the music state w
 ## Behavior
 
 - V: the slot activation function copies the id and the three dwords into the music state block, which the track loader reads
-- I: the two numbers look like positions (multiples of 1024 less 64)
+- V: after the copy into the current music state nothing reads the two numbers: they have no effect
 
 ## Notes
 
@@ -26,5 +26,4 @@ Our names. Tags: V layout, I meaning, I count.
 
 ## Open questions
 
-- ?: meaning of the two numbers
 - ?: the exact row count

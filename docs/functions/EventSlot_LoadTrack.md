@@ -17,6 +17,10 @@ Loads a music track number into an event music slot when that slot is free.
 - V: returns 0 and changes nothing when qword_1418623F8[slot] is already set.
 - V: otherwise dword_142E7FB08[slot] = track, qword_1418623F8[slot] = the address of the shared record unk_14185A2E0, qword_1418623C0[slot] = 0, and it returns the slot.
 
+## Referenced by
+
+- Called by: [SoundManager_StartOrCancelTransition](SoundManager_StartOrCancelTransition.md)
+
 ## Notes
 
 Slot count: the arrays are indexed 1 and 2 by every caller read; EventSlots_ResetAll clears both.

@@ -20,6 +20,7 @@ Runs a battle unit's sprite for one frame: starts the motion requested at +0x10,
 - V (seen live 2026-12-01): a sequence numbered past the table's count ran its commands but drew none of its second-sheet frames: the body stayed in the last first-sheet frame while the held weapon layer kept moving. With the count raised past that sequence the page was taken and the frames drew.
 - V: it calls EquipSprite_BuildPieces for the held item's pieces of the frame.
 - V: tbl_SpriteDir16MirrorFlags is read at two sites (0x14026CBAA, 0x14026CFB9): the unit's +0x18 is ANDed with 0xFFF9 and the whole 16-bit table word for the facing is ORed in, so bits other than 1 and 2 that the table sets stay on the unit (see SceneUnitDrawFlagBits).
+- V: the motion argument of SceneUnit_DrawFrame (call at 0x14026CE28) is read from SpriteMotionByKind at the kind's column (0x14026CDF6 row 0 when the low bit of v26 is set, 0x14026CDFF row 1), through an image-relative displacement; the kind is byte +0 of the look's SpriteLookAttributes row (the frame kind: 0..4, 6 and 7 in stock, so columns 5 and 8..15 are never reached).
 
 ## State touched
 

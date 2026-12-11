@@ -24,7 +24,7 @@ Thin wrapper that opens a message popup: forwards to sub_14031E94C, sets a scree
 
 ## Referenced by
 
-- Called by: [JobScreen_BuildLearnList](JobScreen_BuildLearnList.md), [JobScreen_FillUnitRows](JobScreen_FillUnitRows.md), [sub_140366FE0](sub_140366FE0.md)
+- Called by: [JobChange_PreviewScreenStep](JobChange_PreviewScreenStep.md), [JobScreen_BuildLearnList](JobScreen_BuildLearnList.md), [JobScreen_FillUnitRows](JobScreen_FillUnitRows.md), [sub_140366FE0](sub_140366FE0.md)
 
 ## Open questions
 

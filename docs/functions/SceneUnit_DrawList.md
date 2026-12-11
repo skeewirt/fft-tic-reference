@@ -25,7 +25,7 @@ Draws the pieces of one piece list of a battle unit.
 
 ## Referenced by
 
-- Called by: [SceneUnit_Draw](SceneUnit_Draw.md), [SceneUnit_DrawExtraCopies](SceneUnit_DrawExtraCopies.md)
+- Called by: [SceneUnit_BuildStatusIconPieces](SceneUnit_BuildStatusIconPieces.md), [SceneUnit_Draw](SceneUnit_Draw.md), [SceneUnit_DrawExtraCopies](SceneUnit_DrawExtraCopies.md)
 - Observed behaviours: [ABattleUnitDrawsFourSpriteLayersInItsOrderRow](../behaviors/ABattleUnitDrawsFourSpriteLayersInItsOrderRow.md)
 
 ## Notes

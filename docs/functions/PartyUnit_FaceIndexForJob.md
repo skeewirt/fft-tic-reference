@@ -14,7 +14,8 @@ Maps a job id to the face (portrait) record index of a generic unit.
 
 ## Behavior
 
-- V: Mime (0x5D) gets a fixed index; ids below 0xA0 give 2*job - 124; 0xA2 / 0xA3 give 88 / 89; other ids 2*job - 236.
+- V: a job id of 52 or less gives the byte g_PartyFaceIndex[job]; 0x5B gives 58, 0x5C gives 59 and 0x5D (Mime) gives 60, each plus 1 when the second argument (a sex flag) is non-zero; other ids below 0xA0 give 2*job - 124; 162 and 163 give 88 and 89 with no sex adjustment; every other id gives 2*job - 236.
+- V: when the caller passes an output record it receives a copy of the 12-byte face record (the qword at +0 and the dword at +8) at 0x14028986A and 0x140289878.
 
 ## Referenced by
 

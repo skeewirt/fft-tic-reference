@@ -19,6 +19,7 @@ Sets the charging motion from the charge byte of g_AbilityAnim (the effect word 
 ## Referenced by
 
 - Called by: [sub_140206CE8](sub_140206CE8.md)
+- Observed behaviours: [AbilityAnimBytesAndTheirReaders](../behaviors/AbilityAnimBytesAndTheirReaders.md)
 
 ## Notes
 

@@ -31,7 +31,7 @@ byte from `g_AbilityAnim`, combines it with the ability element and calls the ef
 ## Referenced by
 
 - Called by: [BattleAct_Step](BattleAct_Step.md)
-- Observed behaviours: [BattleEffectsAreOneFilePerNumber](../behaviors/BattleEffectsAreOneFilePerNumber.md)
+- Observed behaviours: [AbilityAnimBytesAndTheirReaders](../behaviors/AbilityAnimBytesAndTheirReaders.md), [BattleEffectsAreOneFilePerNumber](../behaviors/BattleEffectsAreOneFilePerNumber.md)
 - Reads tables: [AbilityAnim](../tables/AbilityAnim.md)
 
 ## Notes

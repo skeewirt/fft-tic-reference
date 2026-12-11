@@ -19,6 +19,10 @@ Working copy of AbilityActionRecords built at first use and read by every action
 
 - V: written at run time (three code sites).
 
+## Referenced by
+
+- Observed behaviours: [AbilityActionRecordBytesAndTheirReaders](../behaviors/AbilityActionRecordBytesAndTheirReaders.md)
+
 ## Notes
 
 Our names. Tags per member and behaviour line; read statically in the decompilation of the Enhanced executable.

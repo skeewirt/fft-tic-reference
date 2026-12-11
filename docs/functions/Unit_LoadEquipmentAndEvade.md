@@ -22,6 +22,7 @@ Fills the unit work record's weapon and evade bytes (+68..+78) from the job row 
 - V: keeps the work pointer in r11 across every item call.
 - I: +30 accessory, +32 / +36 right / left hand, +34 / +38 shields; +68.. weapon power, +70.. weapon evade, +72..+74 physical and +76..+78 magic evade.
 - V: the paths of the 0xA1 test meet at 0x140277905 (row in rax); rax = row x 49 is first read at 0x140277915.
+- V: the same local pointer holds the item record first and the weapon sub-record later, so the byte read at 0x1402779D7 (record +4) belongs to the weapon sub-record, not to the item record.
 
 ## State touched
 
@@ -30,7 +31,7 @@ Fills the unit work record's weapon and evade bytes (+68..+78) from the job row 
 ## Referenced by
 
 - Called by: [Unit_BuildInnateStatuses](Unit_BuildInnateStatuses.md), [sub_1402760E8](sub_1402760E8.md)
-- Observed behaviours: [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md)
+- Observed behaviours: [ItemRecordBytesAndTheirReaders](../behaviors/ItemRecordBytesAndTheirReaders.md), [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md)
 
 ## Notes
 

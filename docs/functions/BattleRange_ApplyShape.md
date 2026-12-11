@@ -23,6 +23,7 @@ Applies the range shape and the effect area of an action to the cursor mask: it 
 - V: the tile bits are set through 0x14041FAE0, the same mask helper the ring marker uses.
 - I: the two range functions split the work: this one owns the shape and the area, the ring marker owns the outer boundary.
 - ?: how the directional bits in the action block select between the single-tile and line shapes; that branch was not decoded.
+- V: for command kind 4 (the terrain command) the ability is tbl_TerrainProperties[tile kind] read from unit slot 0's record through absolute addresses (the byte is read at 0x1402800C4); an id of 0x170 or more returns -1, otherwise it is stored as the ability word of the action block (0x140280139) before BattleRange_MarkArea runs.
 
 ## State touched
 
@@ -31,9 +32,10 @@ Applies the range shape and the effect area of an action to the cursor mask: it 
 
 ## Referenced by
 
-- Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md), [BattleTimelineCameraFlow](../flows/BattleTimelineCameraFlow.md)
+- Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md), [BattleTimelineCameraFlow](../flows/BattleTimelineCameraFlow.md), [GeomancyCommandFromMenuToResolution](../flows/GeomancyCommandFromMenuToResolution.md)
 - Called by: [BattleAction_GetRangeInfo](BattleAction_GetRangeInfo.md), [Battle_TimelineFocusCamera](Battle_TimelineFocusCamera.md)
-- Observed behaviours: [TerrainTableOnlyTheHarmfulBitIsRead](../behaviors/TerrainTableOnlyTheHarmfulBitIsRead.md)
+- Observed behaviours: [GeomancyAbilityFollowsTheTerrainUnderTheUnit](../behaviors/GeomancyAbilityFollowsTheTerrainUnderTheUnit.md), [TerrainTableOnlyTheHarmfulBitIsRead](../behaviors/TerrainTableOnlyTheHarmfulBitIsRead.md)
+- Reads tables: [TerrainProperties](../tables/TerrainProperties.md)
 
 ## Notes
 

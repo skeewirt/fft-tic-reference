@@ -27,6 +27,10 @@ Per-frame UI update (raw event 1): finds the node under the mouse pointer and mo
 - Calls: [GUIWidget_HitTestPoint](GUIWidget_HitTestPoint.md), [GUILayerXform_MapPointFloat](GUILayerXform_MapPointFloat.md), [GUICore_SetFocusComponent](GUICore_SetFocusComponent.md)
 - Reads: [g_GUICore](../globals/g_GUICore.md)
 
+## Referenced by
+
+- Observed behaviours: [UIAddonRowFlagsAreReadByTheGuiCoreWalks](../behaviors/UIAddonRowFlagsAreReadByTheGuiCoreWalks.md)
+
 ## Open questions
 
 Pad (stick) focus movement shares this function and is not documented (?).

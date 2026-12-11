@@ -12,11 +12,16 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-One flag byte per sprite record kind read by the effect placement code. Verdict: engine-data.
+One flag byte per sprite record kind: a recolour switch compared with the draw call's colour argument. Verdict: engine-data.
 
 ## Behavior
 
-- V: the byte at index (record word +4) & 0x1F is compared with zero when the placement decides to copy the three position floats
+- V: the byte at index (record word +4) & 0x1F is compared (inequality) with the draw call's colour argument, for the kinds 8, 9 and 30 or when dword_142E8017C is set; a difference recolours the piece
+- V: the one reader reaches the table through an image-relative displacement
+
+## Referenced by
+
+- Observed behaviours: [ExeTablesReadThroughImageRelativeDisplacements](../behaviors/ExeTablesReadThroughImageRelativeDisplacements.md)
 
 ## Notes
 

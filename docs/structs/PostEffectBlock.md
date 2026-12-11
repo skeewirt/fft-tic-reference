@@ -31,6 +31,10 @@ The post-effect renderer block at g_CharaRenderer +148512: current, start and ta
 
 - V: MapRenderer_ApplyVariationEffects stores the four row keys at +4320 (DOF), +4324 (glare), +4332 (LUT) and +4328 (depth LUT).
 
+## Referenced by
+
+- Observed behaviours: [PostEffectRowValuesReachTheShadersAsPixelConstants](../behaviors/PostEffectRowValuesReachTheShadersAsPixelConstants.md)
+
 ## Notes
 
 Partial block: only the fields the loaders and interpolators touch. The size is not given because the block is a sub-object of the renderer.

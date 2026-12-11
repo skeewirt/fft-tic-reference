@@ -16,8 +16,8 @@ One row of the nxd.post_effect_depth_lut table (data table). The key is not stor
 |---|---|---|---|---|
 | <a id="unknown00"></a>`0x0` | unknown00 | `int32` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 in every row. |
 | <a id="unknown04"></a>`0x4` | unknown04 | `string (int32 offset)` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: empty in every row. |
-| <a id="unknown08"></a>`0x8` | unknown08 | `float32` | ? | Not decoded. Observed in the stock rows: 0.498 to 1, 19 distinct values. |
-| <a id="unknown0c"></a>`0xC` | unknown0c | `float32` | ? | Not decoded. Observed in the stock rows: 0 to 0.561, 20 distinct values. |
+| <a id="coc_delta_high"></a>`0x8` | coc_delta_high | `float32` | V | Read in the code: One of two values that only act together: their difference (this one minus the +0x0C one) is computed per frame and uploaded as pixel constant 2 of the circle-of-confusion pass, so the pair spans a blur delta rather than two independent numbers. Observed in the stock rows: 0.498 to 1, 19 distinct values. |
+| <a id="coc_delta_low"></a>`0xC` | coc_delta_low | `float32` | V | Read in the code: The subtracted side of the pair above: pixel constant 2 of the circle-of-confusion pass is (value at +0x08) minus this value. Observed in the stock rows: 0 to 0.561, 20 distinct values. |
 | <a id="unknown10"></a>`0x10` | unknown10 | `float32` | ? | Not decoded. Observed in the stock rows: 0 to 0.834, 23 distinct values. |
 | <a id="unknown14"></a>`0x14` | unknown14 | `float32` | ? | Not decoded. Observed in the stock rows: 0.063 to 0.7, 23 distinct values. |
 | <a id="unknown18"></a>`0x18` | unknown18 | `float32` | ? | Not decoded. Observed in the stock rows: 0.26 to 0.762, 21 distinct values. |
@@ -35,4 +35,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 8 of 10 columns not decoded.
+? 6 of 10 columns not decoded.

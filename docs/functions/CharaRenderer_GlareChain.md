@@ -25,6 +25,7 @@ Runs the glare (bloom) passes on the unit renderer's scene target: bright-pass (
 ## Referenced by
 
 - Called by: [CharaRenderer_PostFrame](CharaRenderer_PostFrame.md)
+- Observed behaviours: [PostEffectRowValuesReachTheShadersAsPixelConstants](../behaviors/PostEffectRowValuesReachTheShadersAsPixelConstants.md)
 
 ## Notes
 

@@ -30,13 +30,13 @@ One row of the nxd.ui_addon table (data table). The key is not stored in the row
 | <a id="widget_flag_10"></a>`0x16` | widget_flag_10 | `uint8` | V | Read in the code: Sub_1401D1C6C copies the 12 row bytes +0x0c..+0x17 into the low 12 bits of the widget's dword array at +0x58: for byte index i it tests row+0x0c+i (0x1401D1D20 cmp byte ptr [r9],0) and sets/clears bit i of the dword at widget+0x58 (0x1401D1D22/0x1401D1D34). Observed in the stock rows: 0 in every row. |
 | <a id="widget_flag_11"></a>`0x17` | widget_flag_11 | `uint8` | V | Read in the code: Sub_1401D1C6C copies the 12 row bytes +0x0c..+0x17 into the low 12 bits of the widget's dword array at +0x58: for byte index i it tests row+0x0c+i (0x1401D1D20 cmp byte ptr [r9],0) and sets/clears bit i of the dword at widget+0x58 (0x1401D1D22/0x1401D1D34). Observed in the stock rows: 0 in every row. |
 | <a id="preload"></a>`0x18` | preload | `uint8` | V | Read in the code: Sub_1401D1148 (called once when the add-on manager starts): for every row with byte +0x18 != 0 (0x1401D11B5 cmp [rax+18h],bpl) it passes the row's path string to sub_1400F4E24, pre-loading that layout, and skips paths starting with '#'. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown19"></a>`0x19` | unknown19 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown1a"></a>`0x1A` | unknown1a | `uint8` | ? | Not decoded. Observed in the stock rows: 0 in every row. |
+| <a id="activates_on_apply"></a>`0x19` | activates_on_apply | `uint8` | V | Read in the code: Turns the add-on on when its row is applied: it gates both the 'blocks the widgets behind' byte and the whole activation step, so a row without it installs the widget but never shows it. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="grouped_activation"></a>`0x1A` | grouped_activation | `uint8` | V | Read in the code: Marks the add-on as a member of a group that is shown together: when set, the add-on is not shown on its own but waits until every add-on whose row also sets this byte is ready, then all of them are shown at once. Observed in the stock rows: 0 in every row. |
 | <a id="event_guide"></a>`0x1B` | event_guide | `uint8` | V | Read in the code: UIAddon_LoadByPath copies row byte +0x1b to addon+0x2e (0x1401D1B43/0x1401D1B5F). Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown1c"></a>`0x1C` | unknown1c | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown1d"></a>`0x1D` | unknown1d | `uint8` | V | Read in the code: No code of the game reads this column. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown1e"></a>`0x1E` | unknown1e | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="unknown1f"></a>`0x1F` | unknown1f | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="no_skip"></a>`0x1C` | no_skip | `uint8` | V | Read in the code: Zero lets the add-on be marked 'skip' (widget+0x4F): a widget with that byte set is not drawn, is not hit-tested and gets no input. The mark is only applied when the input module's context flag at +0x35A0 is non-zero, and nothing in this image ever writes that flag, so in this build the column changes nothing. (So in the shipped game the byte has no visible effect.). Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="unknown1d"></a>`0x1D` | unknown1d | `uint8` | V | Read in the code: Read at 0x1401D219E into the widget's byte +0x4D (UIAddon_OnEventBase); what that byte does is not established. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="blocks_widgets_behind"></a>`0x1E` | blocks_widgets_behind | `uint8` | V | Read in the code: Makes the add-on's widget a barrier: while it is shown the input walk stops at it, so widgets behind it in the widget list get no input events and cannot be hit with the pointer. Observed in the stock rows: 0 to 1, 2 distinct values. |
+| <a id="tick_time_source"></a>`0x1F` | tick_time_source | `uint8` | V | Read in the code: Selects which frame delta the widget's animation tick receives: 0 = the slowed delta (frame time x 0.4) and 1 = the game-step delta (frame time x the fast-forward multiplier); any value above 1 stops the widget's tick altogether. Observed in the stock rows: 0 to 1, 2 distinct values. |
 | <a id="unknown20"></a>`0x20` | unknown20 | `uint8` | ? | Not decoded. Observed in the stock rows: 0 to 1, 2 distinct values. |
 
 ## Referenced by
@@ -49,4 +49,4 @@ Offsets are bytes from the row start; strings are stored as offsets into the fil
 
 ## Open questions
 
-? 6 of 24 columns not decoded.
+? 1 of 24 columns not decoded.

@@ -26,6 +26,7 @@ Switches a SEAD sound event on or off by a SeadEvent row key: starts the row's o
 
 ## Referenced by
 
+- Called by: [SoundManager_Update](SoundManager_Update.md)
 - Observed behaviours: [NxdFetchByCacheCookie](../behaviors/NxdFetchByCacheCookie.md), [RenderPresentationTablesNeverHoldTheirKey](../behaviors/RenderPresentationTablesNeverHoldTheirKey.md)
 
 ## Open questions

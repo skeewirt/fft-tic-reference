@@ -25,7 +25,7 @@ Per-frame UI commit: resets the renderer, runs every widget's draw, then expands
 ## Referenced by
 
 - Appears in flows: [UiLayerComposite](../flows/UiLayerComposite.md)
-- Observed behaviours: [JobTreeLayerList](../behaviors/JobTreeLayerList.md)
+- Observed behaviours: [JobTreeLayerList](../behaviors/JobTreeLayerList.md), [UIAddonRowFlagsAreReadByTheGuiCoreWalks](../behaviors/UIAddonRowFlagsAreReadByTheGuiCoreWalks.md)
 
 ## Open questions
 

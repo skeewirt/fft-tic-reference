@@ -20,6 +20,10 @@ Battle presentation of each ability: charge type, execution motion and text sele
 
 - V: the effect word and this table are indexed by the same ability id; an id of 454 or more reads past the table and 512 is the no-ability sentinel.
 
+## Referenced by
+
+- Observed behaviours: [AbilityAnimBytesAndTheirReaders](../behaviors/AbilityAnimBytesAndTheirReaders.md)
+
 ## Notes
 
 Our names. Tags per member and behaviour line; read statically in the decompilation of the Enhanced executable.

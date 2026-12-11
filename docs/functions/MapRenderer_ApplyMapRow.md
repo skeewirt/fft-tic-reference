@@ -22,7 +22,8 @@ Tears down a mesh set that belongs to another map or variation, then applies the
 - V: element float +0x20 is stored in dword_1407DC6DC; the effect scale limits are max(1.0, dword_1407DC6E0, +0x20, dword_1407DC6E4) times dword_142E7FAF8, stored times 4096 in dword_1407DC4F8 and times 2048 in dword_1407DC6C8 (the same formula as EffectNxd_LoadRow).
 - V: the variation element's byte +0x45 is read at 0x1400D54B1, +0x46 at 0x1400D54C9 and +0x47 at 0x1400D54F0; the float +0x20 at 0x1400D5560 and the dword +0x2C at 0x1400D5539; the byte +0x44 is touched by no code anywhere, and the keys at +0x18, +0x1C and +0x28 are read in MapRenderer_ApplyVariationEffects, not here.
 - V: the stored +0x45 value is read back by DrawList_Submit (the load is in that function): non-zero selects the scene light colour for the block's draw (column use_scene_light_color).
-- V: the byte written to g_CharaRenderer + 147905 from +0x47 has no reader; the two bytes at +147904 belong to a 24-byte render-state record like the one at +147840.
+- V: the variation byte +0x47 sets the depth write of draw layer 7 of the renderer's layer state table (structure CharaRendererLayerStates at g_CharaRenderer + 0x24104): the word at +0x241C0 (layer 7 depth test and depth write) is set to 0x0101 (0x1400D54D2), the layer 7 compare function +0x241BC is written (0x1400D54EA), then +0x241C1 = (byte +0x47 == 0) (0x1400D5500), so a non-zero +0x47 turns depth writing off for that layer (column no_depth_write). Layer 5 is set to depth test and write on (+0x24190 = 0x0101, 0x1400D54F4).
+- V: seen live: DrawList_Submit reads the layer 7 record every frame of a battle (0x1403CE4A1, 0x1403CE4A9, 0x1403CE4B1) and passes it to Gpu_SetDepthState.
 
 ## State touched
 

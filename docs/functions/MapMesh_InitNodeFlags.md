@@ -27,7 +27,7 @@ Sets the 32 node slots of the mesh set to their start flags from the node rows, 
 ## Referenced by
 
 - Called by: [MapMesh_Load](MapMesh_Load.md), [MapRenderer_ReuseLoadedMesh](MapRenderer_ReuseLoadedMesh.md)
-- Observed behaviours: [MapRendererTableRowFallbacks](../behaviors/MapRendererTableRowFallbacks.md), [RenderPresentationTablesNeverHoldTheirKey](../behaviors/RenderPresentationTablesNeverHoldTheirKey.md)
+- Observed behaviours: [MapMeshNodesHideByTheSceneColourPairOrAFixedDistance](../behaviors/MapMeshNodesHideByTheSceneColourPairOrAFixedDistance.md), [MapRendererTableRowFallbacks](../behaviors/MapRendererTableRowFallbacks.md), [RenderPresentationTablesNeverHoldTheirKey](../behaviors/RenderPresentationTablesNeverHoldTheirKey.md)
 
 ## Open questions
 

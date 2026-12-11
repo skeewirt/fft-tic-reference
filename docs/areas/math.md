@@ -2,7 +2,7 @@
 
 Matrix and conversion helpers.
 
-Functions: 8, Structures: 5, Tables: 6.
+Functions: 8, Structures: 5, Tables: 7.
 
 ## Functions (8)
 
@@ -27,11 +27,12 @@ Functions: 8, Structures: 5, Tables: 6.
 | [TrigSample](../structs/TrigSample.md) | 4 | One row of the CosineTable table. |
 | [WeatherBySeasonRow](../structs/WeatherBySeasonRow.md) | 56 | The whole WeatherBySeason object. |
 
-## Tables (6)
+## Tables (7)
 
 | Name | Storage | NXD table id | Rows | Summary |
 |---|---|---|---|---|
 | [CalendarDaysBeforeMonth](../tables/CalendarDaysBeforeMonth.md) | Executable |  | 12 rows of 2 bytes | Days of a non-leap year before each month. |
+| [CalendarZodiacStartDays](../tables/CalendarZodiacStartDays.md) | Executable |  | 12 rows of 2 bytes | Twelve 16-bit day-of-year thresholds, one per zodiac sign start. |
 | [CosineTable](../tables/CosineTable.md) | Executable |  | 4097 rows of 4 bytes | Shared cosine lookup: 4097 signed 32-bit samples (the last repeats the first so an interpolation can read index + 1), then 12 bytes of padding up to the sine table. |
 | [MathBytePopcount](../tables/MathBytePopcount.md) | Executable |  | 256 rows of 1 byte | Number of set bits of each byte value, used to count the bits of a 32-bit mask four bytes at a time. |
 | [PrimeNumbers](../tables/PrimeNumbers.md) | Executable |  | 54 rows of 1 byte | Primes below 256. |

@@ -20,7 +20,7 @@ Copies a 176-byte block into the bound shader's pixel constant buffer, when it d
 
 ## Referenced by
 
-- Called by: [DrawList_Submit](DrawList_Submit.md)
+- Called by: [CharaRenderer_DofBlurPass](CharaRenderer_DofBlurPass.md), [CharaRenderer_DofCocAndCompositePass](CharaRenderer_DofCocAndCompositePass.md), [DrawList_Submit](DrawList_Submit.md)
 - Observed behaviours: [RefinedVfxShaderHalvesAlpha](../behaviors/RefinedVfxShaderHalvesAlpha.md)
 
 ## Notes

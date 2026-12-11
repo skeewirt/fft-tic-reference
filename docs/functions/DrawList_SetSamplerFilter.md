@@ -18,7 +18,7 @@ Writes bits 6..9 of the sampler state word of one texture slot.
 
 ## Referenced by
 
-- Called by: [DrawList_BindTextures](DrawList_BindTextures.md), [DrawList_Submit](DrawList_Submit.md)
+- Called by: [DrawList_ApplyStateRecord](DrawList_ApplyStateRecord.md), [DrawList_BindTextures](DrawList_BindTextures.md), [DrawList_Submit](DrawList_Submit.md)
 
 ## Notes
 

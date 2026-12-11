@@ -18,6 +18,8 @@ Sequence kind 4 handler: the screen flash effect that tints the view with an ele
 - V: the element mask is matched against ElementMaskOrder (nine masks) and replaced by the position of the first match, which later picks the tint of ElementColours (three bytes per slot).
 - V: copies the seven profile words into the live flash state; the high byte of the last word picks a row of EffectBlendWeights, whose seven weights scale the tint (weight * colour >> 8) while the flash runs.
 - I: later states animate the flash and write the scaled colours into the sprite colour records.
+- V: the parameter word of the effect kind record is used whole as the profile index (7-byte records of tbl_EffectFlashProfiles, no bounds check) at its table read (0x140314809).
+- I: stock parameter words are 0, 1, 0x800, 0x801, 0xC02 and 0xFFFF (none); read as a whole 16-bit index the rows 0x800 and 0xC02 would lie far outside the profile table, so the flash path is presumably reached only for small values (the high byte holds flags read elsewhere).
 
 ## Referenced by
 

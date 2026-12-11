@@ -18,6 +18,7 @@ Selects a tab: puts the cursor / focus on tab 'index' of the bar's nodes and pla
 - V: builds an option block {0, 0, 0, 1} and calls sub_1400F5BCC to move the focus: when byte t+425 == 0 it is called with a null focus root and followed by GUICore_FocusNode(0) (focus cleared); otherwise with root = *(t+16)+496 (the bar's widget) so the selected tab node takes the focus. sub_1400F5BCC(root, nodes, count, index, opts) focuses nodes[index] (sub_1400F5674: GUICore_FocusNode with node+557 cleared under a g_CharaRenderMgr condition) and applies sub_1400F5C78(node, opts, i == index) to every node (the CursorOver / CursorOut / Check / Uncheck state logic of a component).
 - V: then for every tab i < count: i == index plays 'Active' and stops 'Deactive'; others stop 'Active' and play 'Deactive' (state +104 = 1 + GUINode_PlayState).
 - V: t+420 = index.
+- V: the byte t+425 is the UISubMenu column keeps_focus_on_select copied by TabBar_SetTable: the compare against 0 is at 0x1402A9991. Zero clears the keyboard focus after the cursor-over states are applied (the bar never takes focus); non-zero passes the bar's widget as the focus root so the selected tab takes it.
 
 ## State touched
 

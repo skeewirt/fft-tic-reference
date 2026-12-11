@@ -1260,6 +1260,15 @@
       },
       "doc": "docs/globals/g_ErrandNewFlags.md"
     },
+    "g_ErrandRow": {
+      "area": "errands",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd49430"
+        }
+      },
+      "doc": "docs/globals/g_ErrandRow.md"
+    },
     "g_EventCharaDrawSlots": {
       "area": "",
       "builds": {

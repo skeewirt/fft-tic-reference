@@ -35,7 +35,7 @@ motion from the per-ability table, then starts it on the unit.
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md)
 - Called by: [BattleAct_NoEffectStep](BattleAct_NoEffectStep.md)
-- Observed behaviours: [BattleMotionNumbers](../behaviors/BattleMotionNumbers.md), [SequenceCommandsMoveTheSprite](../behaviors/SequenceCommandsMoveTheSprite.md)
+- Observed behaviours: [AbilityAnimBytesAndTheirReaders](../behaviors/AbilityAnimBytesAndTheirReaders.md), [BattleMotionNumbers](../behaviors/BattleMotionNumbers.md), [SequenceCommandsMoveTheSprite](../behaviors/SequenceCommandsMoveTheSprite.md)
 - Reads tables: [SpriteLookAttributes](../tables/SpriteLookAttributes.md)
 
 ## Notes

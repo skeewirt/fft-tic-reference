@@ -20,7 +20,7 @@ Allocates one command of the given size from the context's current 8 KB command 
 
 ## Referenced by
 
-- Called by: [DrawList_Submit](DrawList_Submit.md), [GUILayer_BlitFinal](GUILayer_BlitFinal.md), [GUILayer_Composite](GUILayer_Composite.md), [RenderCommand_ClearTarget](RenderCommand_ClearTarget.md)
+- Called by: [CharaRenderer_DofBlurPass](CharaRenderer_DofBlurPass.md), [CharaRenderer_DofCocAndCompositePass](CharaRenderer_DofCocAndCompositePass.md), [DrawList_Submit](DrawList_Submit.md), [GUILayer_BlitFinal](GUILayer_BlitFinal.md), [GUILayer_Composite](GUILayer_Composite.md), [RenderCommand_ClearTarget](RenderCommand_ClearTarget.md)
 
 ## Notes
 

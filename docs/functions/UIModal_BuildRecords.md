@@ -24,7 +24,7 @@ Builds the list of modal records from the UIModal table (333), one 28-byte recor
 
 ## Notes
 
-Name is ours. No consumer of the record list was identified, so the meaning of UIModal +8, +0x0C (array) and +0x14 stays open.
+Name is ours. The records are read by UIAddon_OnEventBase (the add-on id array, element +0x00..+0x0F: the UIModal column ui_addons) and by UIModal_FindActiveRow (element +0x10, the row number). The meaning of UIModal +8 and +0x14 stays open: they are copied into the record and no reader of record +0x14 or +0x18 was found.
 
 ## Open questions
 

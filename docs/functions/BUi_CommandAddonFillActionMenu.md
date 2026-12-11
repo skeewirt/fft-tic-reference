@@ -19,6 +19,7 @@ Fills the four rows of the Abilities menu (ActionMenu, the addon's +80): each ro
 - V: builds the icon path with JobCommand_FormatIconPath(set), makes sure the widget (addon +24) has that slot group (GUIWidget_EnsureSlotGroup), sets the row's Icon part (kind 2) to it and its Title part (kind 3) to the command's name with GUITextNode_SetString.
 - V: set 17 (Geomancy, JobCommand-en row 17) takes a second path: the title is text 3018 expanded with two values, the command's name and the name of the terrain ability under the acting unit (tbl_TerrainProperties of its tile, AbilityTable_GetRow).
 - V (seen live 2026-12-09): with three commands the frame keeps its four-row height and the fourth row is empty.
+- V: the terrain table byte of the displayed unit's tile is read at 0x1401565C8 (the unit's tile record, kind = byte 0 & 0x3F) and the ability's name comes from AbilityTable_GetRow at 0x1401565D1; the menu text is the command name joined with that ability's name.
 
 ## State touched
 
@@ -26,7 +27,9 @@ Fills the four rows of the Abilities menu (ActionMenu, the addon's +80): each ro
 
 ## Referenced by
 
-- Observed behaviours: [SkillsetNamesAndHelpAreKeyedBySetId](../behaviors/SkillsetNamesAndHelpAreKeyedBySetId.md)
+- Appears in flows: [GeomancyCommandFromMenuToResolution](../flows/GeomancyCommandFromMenuToResolution.md)
+- Observed behaviours: [GeomancyAbilityFollowsTheTerrainUnderTheUnit](../behaviors/GeomancyAbilityFollowsTheTerrainUnderTheUnit.md), [SkillsetNamesAndHelpAreKeyedBySetId](../behaviors/SkillsetNamesAndHelpAreKeyedBySetId.md)
+- Reads tables: [TerrainProperties](../tables/TerrainProperties.md)
 
 ## Notes
 

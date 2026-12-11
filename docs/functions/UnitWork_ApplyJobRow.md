@@ -33,7 +33,7 @@ Copies a unit's JobTable row into its work record: skillset, innate abilities, e
 ## Referenced by
 
 - Called by: [UnitWork_BuildFromSave](UnitWork_BuildFromSave.md), [UnitWork_BuildPreview](UnitWork_BuildPreview.md), [UnitWork_InitFromSpawnRecord](UnitWork_InitFromSpawnRecord.md)
-- Observed behaviours: [EntryGrowthBonusesByPlayMode](../behaviors/EntryGrowthBonusesByPlayMode.md), [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md), [SkillsetIdsPastTheByte](../behaviors/SkillsetIdsPastTheByte.md), [SpriteNumberStoreWidths](../behaviors/SpriteNumberStoreWidths.md), [UnitThatBlocksItsAlliesInMoveRanges](../behaviors/UnitThatBlocksItsAlliesInMoveRanges.md)
+- Observed behaviours: [EntryGrowthBonusesByPlayMode](../behaviors/EntryGrowthBonusesByPlayMode.md), [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md), [JobRowByteFortyEightIsCopiedToTheUnitAtBuild](../behaviors/JobRowByteFortyEightIsCopiedToTheUnitAtBuild.md), [SkillsetIdsPastTheByte](../behaviors/SkillsetIdsPastTheByte.md), [SpriteNumberStoreWidths](../behaviors/SpriteNumberStoreWidths.md), [UnitThatBlocksItsAlliesInMoveRanges](../behaviors/UnitThatBlocksItsAlliesInMoveRanges.md)
 
 ## Notes
 

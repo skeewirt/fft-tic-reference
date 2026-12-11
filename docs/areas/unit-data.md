@@ -2,15 +2,16 @@
 
 Unit save, work and party records, stat and growth computation, egg hatching and scripted battle entries.
 
-Functions: 84, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9, Tables: 1.
+Functions: 85, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 10, Tables: 1.
 
-## Functions (84)
+## Functions (85)
 
 | Name | Address | Purpose |
 |---|---|---|
 | [Battle_BuildEntryUnits](../functions/Battle_BuildEntryUnits.md) | `0x14030428C` | Builds the battle units of the current battle from its 16 entries: fetches the entry block, lets the battle's OverrideEntryData rows overwrite the entries, then places the units. |
 | [Battle_GetEntryBlock](../functions/Battle_GetEntryBlock.md) | `0x14028416C` | The 16 spawn entries (40 bytes each, 640 bytes) of the current battle inside the loaded entry data. |
 | [Battle_PlaceEntryUnits](../functions/Battle_PlaceEntryUnits.md) | `0x14027128C` | Builds battle unit i (g_PreviewUnitTable + 512 x i) from entry i for the 16 entries of a battle, decides who is placed and queues each placed unit's look. |
+| [Calendar_ZodiacIndexFromDayOfYear](../functions/Calendar_ZodiacIndexFromDayOfYear.md) | `0x140279328` | Returns the zodiac sign index (0..11) of a day of the year by counting how many of twelve start-day thresholds the day has reached. |
 | [CharaColorSkin_Resolve](../functions/CharaColorSkin_Resolve.md) | `0x1401E39BC` | Resolves a CharCLUT chara_color_skin value to the skin to use. |
 | [CharaName_GetDisplayName](../functions/CharaName_GetDisplayName.md) | `0x1401E8B7C` | Returns the display name of a name key: the CharaName table's name, or the unit's own stored name string when the row says so. |
 | [CharClut_GetColorSkin](../functions/CharClut_GetColorSkin.md) | `0x1401E3A10` | Reads the chara_color_skin column (+0x10) of the CharCLUT row (key, 0) and resolves it. |
@@ -123,7 +124,7 @@ Functions: 84, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9,
 | [UnitIdentityIds](../registries/UnitIdentityIds.md) | A unit is identified by its marker (save record +0, the character template), not by its job (+2): the job changes, the marker stays. |
 | [VoicePatternLinkTags](../registries/VoicePatternLinkTags.md) | The tags of the typed reference in CharaName's link column (VoicePatternSituation_Resolve). |
 
-## Observed behaviours (9)
+## Observed behaviours (10)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -131,6 +132,7 @@ Functions: 84, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 9,
 | [EntryAbilityListsOfPreplacedUnits](../behaviors/EntryAbilityListsOfPreplacedUnits.md) | engine (battle unit build) | A pre-placed unit's OverrideEntryData row can name abilities its skillsets start with learned and abilities that the learning pass leaves out, and can turn off the JP cost of the learning. |
 | [EntryGrowthBonusesByPlayMode](../behaviors/EntryGrowthBonusesByPlayMode.md) | engine (battle unit build) | A pre-placed unit's OverrideEntryData row can hold four arrays indexed by the play mode that add to the unit's HP and Speed growth pairs, and one word that adds to its final Speed. |
 | [GeneratedUnitPassivesReadOnlySlots16To21](../behaviors/GeneratedUnitPassivesReadOnlySlots16To21.md) | engine (generated units) | A generated unit's 'random' reaction, support or movement request picks among slots 16..21 of the generic jobs' skillsets only, testing the third learned byte; a passive in another slot is never picked for it. |
+| [JobRowByteFortyEightIsCopiedToTheUnitAtBuild](../behaviors/JobRowByteFortyEightIsCopiedToTheUnitAtBuild.md) | engine (job table) | The last byte of the 49-byte job row is read when a unit's job state is built: it is copied to the unit work record and read from there by the dragon formulas, so it is not an unread byte. |
 | [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md) | engine (battle unit record) | A battle unit's reactions, supports and movement abilities are kept as an 88-bit map (ids 422..509) in bytes +0x94..+0x9E of its record, rebuilt from the innate ability words and the three equipped words; the game's... |
 | [PerJobSlotStateLayouts](../behaviors/PerJobSlotStateLayouts.md) | engine (party, battle and save unit records) | Per-job state (learned flags, level nibbles, JP, total JP) sits in several unit layouts at different offsets, indexed by the job slot that Job_IdToIndex returns. |
 | [PreplacedUnitsStartWithOneByteItems](../behaviors/PreplacedUnitsStartWithOneByteItems.md) | engine (scripted battle entries) | A pre-placed unit of a scripted battle takes its starting equipment from one-byte item ids, so no item above id 255 can be a starting item. |

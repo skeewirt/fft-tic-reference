@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 643, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Flows: 11, Observed behaviours: 125, Tables: 93.
+Functions: 653, Structures: 81, Globals: 63, Registries: 12, File formats: 6, Flows: 12, Observed behaviours: 128, Tables: 94.
 
-## Functions (643)
+## Functions (653)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -16,6 +16,7 @@ Functions: 643, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [ActiveUnit_OverheadMark](../functions/ActiveUnit_OverheadMark.md) | `0x140265284` | Places the overhead mark of the active unit. |
 | [Ai_ActionWorthOnUnit](../functions/Ai_ActionWorthOnUnit.md) | `0x14038B34C` | Tells the AI whether the action in g_AiCurrentAction is worth trying on unit `slot`: 0 no, 1 yes, 2 the harmful case (I: helping an enemy or hurting an ally). |
 | [Ai_ArcPathClear](../functions/Ai_ArcPathClear.md) | `0x14031278C` | Walks an arc from the user to the target and tells whether no obstacle unit is hit. |
+| [Ai_BuildTargetTileMasks](../functions/Ai_BuildTargetTileMasks.md) | `0x140389554` | Builds the AI's per-row bit masks of tiles an action could be aimed at, one 16-bit word per map row and height layer, and for the terrain command keeps only tiles whose terrain gives the chosen ability. |
 | [Ai_BuildUnitProfile](../functions/Ai_BuildUnitProfile.md) | `0x1403167E4` | Builds one unit's AI profile (16 bytes in g_AiUnitProfiles): its standing order from the battle entry and three counts over its candidate actions. |
 | [Ai_CanRemoveStatus](../functions/Ai_CanRemoveStatus.md) | `0x14038D1EC` | Tells the AI whether the acting unit has a usable action that removes `status` from `unit` (resumable: it returns -1 while target planning is still running). |
 | [Ai_CollectObstacleUnits](../functions/Ai_CollectObstacleUnits.md) | `0x1403124E8` | Lists the units that can block a line or arc between units a and b. |
@@ -30,6 +31,7 @@ Functions: 643, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [Ai_SolveArcs](../functions/Ai_SolveArcs.md) | `0x1403122E4` | Computes the two launch angles of an arcing action between two points, kept under the tile ceiling. |
 | [Ai_StatusLastsTurns](../functions/Ai_StatusLastsTurns.md) | `0x14038BAB4` | Tells the battle AI whether a unit has a status and will still have it after the given number of its turns. |
 | [Ai_SurveyTargets](../functions/Ai_SurveyTargets.md) | `0x14031FD40` | Before planning, goes over every unit and every action in the acting unit's action list and notes what those actions could do to each unit (hurt it, help it), then marks which of its own actions are worth planning with. |
+| [Ai_TileAllowsChosenAction](../functions/Ai_TileAllowsChosenAction.md) | `0x1403888D8` | Answers whether a candidate tile suits the action the AI is evaluating: for the terrain command the tile's terrain must give the chosen ability, for any other action a nearby-unit test applies when the action's flag... |
 | [Ai_TryTargetTile](../functions/Ai_TryTargetTile.md) | `0x140389D84` | Tests whether the current AI action can be aimed at a tile, including the path rules of line and arc actions. |
 | [Ai_UnitHasRemovableStatus](../functions/Ai_UnitHasRemovableStatus.md) | `0x14038D614` | Tells whether `unit` has `status`, not innate, and the acting unit's side can remove it. |
 | [Ai_UnitTurnStep](../functions/Ai_UnitTurnStep.md) | `0x14031F130` | Runs one step of an AI-controlled unit's decision (several frames per turn) and, when it is done, writes the chosen move and action. |
@@ -87,6 +89,7 @@ Functions: 643, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [Battle_TurnStep](../functions/Battle_TurnStep.md) | `0x1402029DC` | Runs one step of the turn engine on the player path and dispatches the returned action code to the scene/UI. |
 | [Battle_UnitStatusFill](../functions/Battle_UnitStatusFill.md) | `0x1402158F4` | Fills the battle status panel's view record (and the addon's cached fields) from the live unit table, for one slot. |
 | [Battle_UnitStatusFillAlt](../functions/Battle_UnitStatusFillAlt.md) | `0x140228778` | Builds and animates one of four variants of the battle unit status panel: it fills the panel's attribute record, places its sprite cells, draws ten number fields into two staging buffers, copies them into Vram, and... |
+| [BattleAct_ActionUsesFormula30Group](../functions/BattleAct_ActionUsesFormula30Group.md) | `0x14020CABC` | True when the scene object's unit has an action of command kind 0 or 6 whose formula is 30, 31 or 94. |
 | [BattleAct_BeginAction](../functions/BattleAct_BeginAction.md) | `0x14028198C` | Starts the action a battle unit has chosen: checks that it can be used (and its MP), builds the action and makes the battle's copy of it. |
 | [BattleAct_BuildResult](../functions/BattleAct_BuildResult.md) | `0x140281CE8` | Resolves the unit's queued action against its targets and fills the scene object's result record (obj +0x1A8): target list, flags and the effect word +0x14 the presentation is keyed by. |
 | [BattleAct_CheckUseAndPayMp](../functions/BattleAct_CheckUseAndPayMp.md) | `0x1402828E4` | Returns a small action-mode code for a unit from its command flags and its current ability, special-casing ability 367 and job 93. |
@@ -107,6 +110,7 @@ Functions: 643, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [BattleAnim_SelectWeaponMotion](../functions/BattleAnim_SelectWeaponMotion.md) | `0x140269790` | Chooses the motion of a plain weapon attack from the attacker's weapon animation type and, for some types, from how high the target stands, then starts it. |
 | [BattleAnim_SetChargeMotion](../functions/BattleAnim_SetChargeMotion.md) | `0x140269920` | Sets the charging motion from the charge byte of g_AbilityAnim (the effect word +0x142). |
 | [BattleAnim_StartMotion](../functions/BattleAnim_StartMotion.md) | `0x140268E04` | Starts a motion on a battle unit's scene object: stores the animation number and the facing value the unit's animation will use. |
+| [BattleCamera_CursorMarginStep](../functions/BattleCamera_CursorMarginStep.md) | `0x140202100` | Moves the battle camera when the cursor tile's screen position leaves the central region, taking the height of the unit standing on the tile into account. |
 | [BattleCamera_FollowStep](../functions/BattleCamera_FollowStep.md) | `0x140201AF0` | Moves the battle camera toward the cursor, with a dead zone on the screen when the battle state's row asks for it. |
 | [BattleCommand_BuildMenu](../functions/BattleCommand_BuildMenu.md) | `0x1402EAD14` | The battle command task: it reads the cell text of the command menu, starts the list and screen tasks, and runs the menu until the unit action is chosen. |
 | [BattleCommand_BuildScreen](../functions/BattleCommand_BuildScreen.md) | `0x1402E600C` | Builds the battle command/ability screen: the unit panels, the job record, the ability list entries and the equip detail panel the player navigates during a turn. |
@@ -234,6 +238,7 @@ Functions: 643, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [Deployment_CompactPlaced](../functions/Deployment_CompactPlaced.md) | `0x1401EE6DC` | Moves the placed party indices of the deployment state to the front of their array. |
 | [Deployment_CountPlaced](../functions/Deployment_CountPlaced.md) | `0x1401EE6AC` | Counts the placed party units of the deployment state. |
 | [Deployment_CountUnitsInArea](../functions/Deployment_CountUnitsInArea.md) | `0x1401EE830` | Counts the units that stand on the deployment cells of area 0 or 1. |
+| [Deployment_FillAreaCellGrid](../functions/Deployment_FillAreaCellGrid.md) | `0x1402FF440` | Expands the current deployment area's 25-bit cell mask into a 5 x 5 grid in one of four fill orders and writes the 25 cell entries of the area preview into the caller's buffer. |
 | [Deployment_FindFreeCell](../functions/Deployment_FindFreeCell.md) | `0x1401F5238` | Finds a free placeable cell in one area's grid (25 cell records of Deployment_LoadAreaPlacement): the cell under (x, y, layer) when free, else the nearest free one; writes it back and returns 1, or returns 0. |
 | [Deployment_FindPlacedUnitArea](../functions/Deployment_FindPlacedUnitArea.md) | `0x1401F3E3C` | Finds which deployment area a placed party unit (by its battle slot) stands in, and its order among the placed units of that area. |
 | [Deployment_Finish](../functions/Deployment_Finish.md) | `0x1401F014C` | Ends the deployment state (battle state 84): restores what the deployment setup kept, fades the dimmed units back and restarts the scene music. |
@@ -287,6 +292,7 @@ Functions: 643, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [EffectFile_UploadTexture](../functions/EffectFile_UploadTexture.md) | `0x1402741E0` | Registers the two palettes and copies the picture stored at the end of the loaded effect file into the 1024 by 512 video page. |
 | [EffectFlash_Start](../functions/EffectFlash_Start.md) | `0x140313F34` | Sequence kind 4 handler: the screen flash effect that tints the view with an element colour. |
 | [EffectHeap_Free](../functions/EffectHeap_Free.md) | `0x14038DC58` | Returns a block to the effect heap: removes it from its class's list of live blocks and puts it back into the address-sorted free list, merging with free neighbours. |
+| [EffectModel_Draw](../functions/EffectModel_Draw.md) | `0x140310CE4` | Draws one sub-effect object chosen by an index; the fifth argument is the effect kind record's parameter word, of which only the low byte is used. |
 | [EffectNxd_AdjustSpriteKind](../functions/EffectNxd_AdjustSpriteKind.md) | `0x1400D2D30` | Changes an effect sprite's draw kind when the effect row's flag asks for it. |
 | [EffectNxd_DepthBiasFloat](../functions/EffectNxd_DepthBiasFloat.md) | `0x1400D2D6C` | Returns the depth bias float of a DepthBias table row. |
 | [EffectNxd_HasFlag24](../functions/EffectNxd_HasFlag24.md) | `0x1400D2AB8` | Reports whether the RefinedVFXTexture row of an effect has its byte at +24 set. |
@@ -444,12 +450,16 @@ Functions: 643, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [Reaction_RollOnHpDamage](../functions/Reaction_RollOnHpDamage.md) | `0x14030BE18` | The Brave roll that decides whether a reaction fires; on success it stores the reaction id and the amount the reaction acts on in the action block. |
 | [ResultLabel_AnimateScale](../functions/ResultLabel_AnimateScale.md) | `0x140268880` | One frame of a battle result label over a unit: grows its three sprite parts along the scale curves, places them, fades the label out at frame 50 and ends it after frame 60. |
 | [ResultLabel_QueueFromUnit](../functions/ResultLabel_QueueFromUnit.md) | `0x14026801C` | Fills a unit's label task from the unit's action-result block: which number and text labels to show, and the queue of status labels (BattleSignal ids) for the statuses the action added or removed. |
+| [ResultLabel_ShowFixedRects](../functions/ResultLabel_ShowFixedRects.md) | `0x140268350` | Starts two fixed result labels whose rectangles are rows 52 and 53 of the effect label rectangle table of the text language. |
 | [ResultLabel_ShowNext](../functions/ResultLabel_ShowNext.md) | `0x140266A68` | Shows the next pending label over a unit: a number (HP / MP / stat change), a fixed text, or the next queued status label. |
 | [Scenario_CheckBattleRecord](../functions/Scenario_CheckBattleRecord.md) | `0x14020DFA8` | Finds the scenario setup record of the current event and lets the battle set-up continue only for a battle record. |
 | [SceneColourPair_WriteVertexColours](../functions/SceneColourPair_WriteVertexColours.md) | `0x14024A6E8` | Writes the scene's two-colour pair (qword_14114A4E8) into the colour entries of four vertices of a render block, a two-colour vertical gradient. |
+| [SceneObject_GetLookHeightBySlot](../functions/SceneObject_GetLookHeightBySlot.md) | `0x140273698` | Returns the sprite height byte of the look of the scene object in a slot, or 0 when the object is missing or hidden. |
+| [SceneObject_GetLookHeightByUnitIndex](../functions/SceneObject_GetLookHeightByUnitIndex.md) | `0x1402736D0` | The same accessor as SceneObject_GetLookHeightBySlot, finding the scene object by unit index. |
 | [SceneObjects_DrawAll](../functions/SceneObjects_DrawAll.md) | `0x14026DEF8` | Each frame, draws every battle unit of the scene object list. |
 | [SceneObjects_StepStates](../functions/SceneObjects_StepStates.md) | `0x14026E194` | Per-update pass over the drawn units: runs three per-unit helpers and, for a unit whose two state bits read 'gone', takes it off the field and releases its drawing. |
 | [SceneUnit_BuildExtraPageList](../functions/SceneUnit_BuildExtraPageList.md) | `0x14026AB20` | Writes a frame's pieces into a piece list for one of the two extra sprite pages (the attack page of the unit that is acting). |
+| [SceneUnit_BuildStatusIconPieces](../functions/SceneUnit_BuildStatusIconPieces.md) | `0x1402664C8` | Fills the piece-list object of a scene unit's overhead status icon (the two layer bytes and the draw arguments) and submits it to SceneUnit_DrawList. |
 | [SceneUnit_ClampToGround](../functions/SceneUnit_ClampToGround.md) | `0x140266180` | Each frame, keeps a battle unit's sprite from sinking below the ground under it, unless it is flagged airborne; also runs a short hover and settle. |
 | [SceneUnit_CycleStatusIcon](../functions/SceneUnit_CycleStatusIcon.md) | `0x140266288` | Steps a battle unit's overhead status icon: every 16 frames it moves to the next icon index (0..21) that the unit's scene flags call for, and sets the icon's height offset from the unit's look. |
 | [SceneUnit_Draw](../functions/SceneUnit_Draw.md) | `0x14026D200` | Draws one battle unit: its body and its up to three other sprite layers, in the order of the unit's row of tbl_SceneSlotPermutations. |
@@ -652,7 +662,7 @@ Functions: 643, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [VramPage_CopyRect](../functions/VramPage_CopyRect.md) | `0x14025FA60` | Copies a rectangle of 16-bit pixels into the 1024 by 512 video page (g_SaveYoxPage) and marks that area for upload. |
 | [WorldEncounter_StartBattle](../functions/WorldEncounter_StartBattle.md) | `0x140248254` | Starts the random battle WorldEncounter_Roll picked: writes the scene variables the battle load reads (the entry, one deployment area and its row) and clears the story event number. |
 
-## Structures (79)
+## Structures (81)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
@@ -726,6 +736,8 @@ Functions: 643, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [PostBattleCalc](../structs/PostBattleCalc.md) | 3400 | The per-formula post-processing object of a battle: a virtual function table pointer and 106 rows of 32 bytes, one per formula id, that sub_14030A11C runs after a formula handler. |
 | [PostBattleCalcRow](../structs/PostBattleCalcRow.md) | 32 | One row of PostBattleCalc: an entry thunk, its argument, and the callback the thunk jumps to. |
 | [RangeRowMasksRow](../structs/RangeRowMasksRow.md) | 2 | One row of the RangeRowMasks table. |
+| [ResultLabelDrawNode](../structs/ResultLabelDrawNode.md) |  | The label draw node at result-label task +856: a primitive-type word and a four-byte payload that is either a picture rectangle from the effect label rectangle table or a short text. |
+| [SceneUnitPieceList](../structs/SceneUnitPieceList.md) |  | The piece-list header object that a scene unit points to at +888: the draw count, the sprite record kind and the two layer bytes that the overhead status icon builder fills before the list is drawn. |
 | [ScriptedActorPresetsRow](../structs/ScriptedActorPresetsRow.md) | 8 | One row of the ScriptedActorPresets table. |
 | [StatusIconFlagMaskRow](../structs/StatusIconFlagMaskRow.md) | 4 | One row of BattleStatusIconFlagMasks. |
 | [StatusPanelFrameLine](../structs/StatusPanelFrameLine.md) | 7 | One row of the StatusPanelFrameLines table. |
@@ -832,7 +844,7 @@ Functions: 643, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [EffectSoundTracks](../formats/EffectSoundTracks.md) |  | An effect file names its sounds in three places: three sound tracks in section 7 say when, a slot list in section 6 says which value, and section 8 gives the cue base. |
 | [EffectTimeline](../formats/EffectTimeline.md) |  | Section 7 of a battle effect file: 6,280 bytes in every game effect, read through g_EffectCameraBlock (and g_EffectTimelineTracks = + 8). |
 
-## Flows (11)
+## Flows (12)
 
 | Name | Summary |
 |---|---|
@@ -842,17 +854,19 @@ Functions: 643, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [ContinuousBattleConfirmScreen](../flows/ContinuousBattleConfirmScreen.md) | How the continuous-battle confirm screen is started from an event, shown, driven by input and left. |
 | [CrystalAbilityLearning](../flows/CrystalAbilityLearning.md) | A unit that stops on a Crystal or Chest unit's tile triggers a roll of the abilities the dead unit had learned in jobs the picker has unlocked, a window where a player-controlled unit chooses between learning them... |
 | [EquipPanelBlockFill](../flows/EquipPanelBlockFill.md) | How the five hand words travel from a unit record to the two panel blocks and what the two flag-aware panels do with them. |
+| [GeomancyCommandFromMenuToResolution](../flows/GeomancyCommandFromMenuToResolution.md) | How the terrain command goes from the abilities menu to its effect: the menu names the terrain ability, the range preview and cost builder use it, the request is built and the resolver (or the charged release, or the... |
 | [InBattleJobChangeScreen](../flows/InBattleJobChangeScreen.md) | How a pair of flagged battle units becomes the two-figure job change screen at the end of the preview-units event. |
 | [MapRendererBuildPath](../flows/MapRendererBuildPath.md) | How the Enhanced renderer builds the terrain of a battle map: from the map id to the requests for the mesh, the textures and the anim, and which data table rows steer each step. |
 | [ObjectiveBannerAnnounce](../flows/ObjectiveBannerAnnounce.md) | How a battle objective is announced at the start of a battle: from the BattleObjective row to the banner's style. |
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (125)
+## Observed behaviours (128)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [AbilityAboveStockBoundaryHasNoMpCheckOrCost](../behaviors/AbilityAboveStockBoundaryHasNoMpCheckOrCost.md) | engine (action start and preview) | The MP check and payment (BattleAct_CheckUseAndPayMp) and its preview twin (sub_14030B1A0) only look at ids up to 0x16F (367): an ability id above that boundary pays no MP, has no MP check and shows no cost. |
+| [AbilityAnimBytesAndTheirReaders](../behaviors/AbilityAnimBytesAndTheirReaders.md) | engine (ability presentation table) | Which code reads the three bytes of an ability's presentation row: the charge / effect type, the motion and the text selector. |
 | [AbilityLearnedByBeingHit](../behaviors/AbilityLearnedByBeingHit.md) | engine (ability aux flags3 bit 0x20) | An ability whose AbilityAux flags3 has bit 0x20 can be learned by a unit it hits, when the unit's job skillset lists it. |
 | [AbilityRefusalBanners](../behaviors/AbilityRefusalBanners.md) | Battle command lists (abilities, items) | When a battle list entry may not be used now, the game names the reason with one of its message rows that carry the error_banner byte (2001..2037, 18000, 18001; 21 rows), shown as the timed red banner. |
 | [AFailedMeshLoadSkipsEveryLaterRendererStep](../behaviors/AFailedMeshLoadSkipsEveryLaterRendererStep.md) | engine (map renderer) | When MapMesh_Load returns anything but 0 (missing file, oversize, wrong header, ids 15 and 33) the texture, system-texture and anim steps are not run and the mesh set's loaded-id field stays at none; the map block's... |
@@ -912,6 +926,7 @@ Functions: 643, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [FormulaIdsWithNoHandlerBody](../behaviors/FormulaIdsWithNoHandlerBody.md) | Formula ids 17, 19, 24, 25 and 70 of the formula registry | Five formula ids have no formula of their own: their registry rows point at an empty function, so an action with one of them keeps the reset result (a hit with no amount and no status) and only the post-processing runs. |
 | [FormulaPostHooksAreKeyedByFormulaId](../behaviors/FormulaPostHooksAreKeyedByFormulaId.md) | engine | After a formula handler runs, sub_14030A11C looks the formula byte up in a 106-row hook table (PostBattleCalc) and runs the row's callback, if any: twelve formulas have an Undead rule there. |
 | [GameModeTypesRowsAreKeyedByBattleState](../behaviors/GameModeTypesRowsAreKeyedByBattleState.md) | engine (battle state switches) | GameModeTypes has one row per battle state (0 to 105); its columns are per-state switches read by the mouse, camera, turn panel, tile overlay and timeline code. |
+| [GeomancyAbilityFollowsTheTerrainUnderTheUnit](../behaviors/GeomancyAbilityFollowsTheTerrainUnderTheUnit.md) | engine (battle command 17) | The Geomancy command (command 17, command kind 4) has no ability list of its own: the ability it uses is the byte of a 64-entry table picked by the terrain kind of the tile the unit stands on, and ten places read... |
 | [HalfOfMpHalvesInSixPlaces](../behaviors/HalfOfMpHalvesInSixPlaces.md) | engine (support Half of MP, unit +0x99 bit 0x80) | Half of MP halves an action's MP cost (rounded down). |
 | [HeldWeaponsDrawFromOneSheetPageByAByteRow](../behaviors/HeldWeaponsDrawFromOneSheetPageByAByteRow.md) | engine (battle sprites, the weapon a unit holds) | The weapon a unit holds is drawn from one sheet: g2d entry 161, 512 x 512 pixels at 4 bits a pixel in the HD renderer (the classic sheet's 256 x 256 drawn twice the size), in HD sheet group 2. |
 | [HitLabelsAndThePanelEffectLineAreSeparateLists](../behaviors/HitLabelsAndThePanelEffectLineAreSeparateLists.md) | engine | The status label over a unit hit by an action and the effect line of the unit status panel are two different lists. |
@@ -958,6 +973,7 @@ Functions: 643, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [StatusBitWritersAndTheRemovalPath](../behaviors/StatusBitWritersAndTheRemovalPath.md) | engine | The effective set +0x61 of a unit is written at the end of a fixed group of functions; the applied set is written only from the pending sets, from its own saved copy or derived from +0x61; the game removes a status... |
 | [StatusesAreFortyBitSetsInEightRegions](../behaviors/StatusesAreFortyBitSetsInEightRegions.md) | engine | A unit's statuses are 40-bit sets (status s = bit 0x80 >> (s & 7) of byte s >> 3) kept in eight regions of the battle unit record: innate a, innate b, the effective set, the applied set, the pending add and remove... |
 | [StatusLoopsInflictCopyAndBattleTableLifetime](../behaviors/StatusLoopsInflictCopyAndBattleTableLifetime.md) | engine | The status pipeline (Battle_StatusResolve) runs a filter, a refresh and an apply loop over the status ids in order; the inflict copy of a result is read only by formula 56; the battle task clears the unit table at... |
+| [StatusPropertyRecordHasNoIconField](../behaviors/StatusPropertyRecordHasNoIconField.md) | engine (status property table) | The 16-byte status property record has no icon: its first two bytes are read by nothing and the status icon shown over a unit comes from the flag-mask table and a scene-unit routine. |
 | [StatusScreenReadersAndIconPath](../behaviors/StatusScreenReadersAndIconPath.md) | engine | The battle Status screen lists a unit's statuses in two dword lists (gains, ailments) and reads each one's name, category, sort key and caption from its UIStatusEffect row (key id + 1); the icon path s_%03d is... |
 | [StatusSignalAndVoiceColumns](../behaviors/StatusSignalAndVoiceColumns.md) | engine (battle status effects) | Three UIStatusEffect columns decide what a status does in the battle UI: whether it is listed and raises a signal, which BattleSignal popup it shows, and which battle voice line it speaks. |
 | [StatusVisualMasks](../behaviors/StatusVisualMasks.md) | scene unit status visuals | A scene unit carries set and clear masks for status visuals; SceneUnit_ApplyStatusVisuals applies them and redraws the pose, and a scene unit build zeroes the words. |
@@ -978,7 +994,7 @@ Functions: 643, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [VoicePatternChoice](../behaviors/VoicePatternChoice.md) | engine (Job, CharaName, VoicePatternSituation, VoicePattern) | How the game chooses the voice pattern of a unit: the job's pattern first, else the character's, which is either direct or the first met row of a situation set. |
 | [WeaponPoseFollowsTheEquipCategory](../behaviors/WeaponPoseFollowsTheEquipCategory.md) | engine (battle sprites, weapon attack motion) | ItemSprite_LoadPalettes stores a weapon's animation type at object +338 from its equipment category (item record byte +5): category 35 becomes 3, any other category of 32 or more becomes 21, and a category below 32... |
 
-## Tables (93)
+## Tables (94)
 
 | Name | Storage | NXD table id | Rows | Summary |
 |---|---|---|---|---|
@@ -1001,6 +1017,7 @@ Functions: 643, Structures: 79, Globals: 63, Registries: 12, File formats: 6, Fl
 | [CommandKindMessageOffsets](../tables/CommandKindMessageOffsets.md) | Executable |  | 24 rows of 1 bytes | Offset of the screen / message code of each battle command kind (code = 0x1000 + offset). |
 | [CommandKindParams](../tables/CommandKindParams.md) | Executable (initialised data) |  | 16 rows of 4 bytes | Two small values for each battle command kind; the same 16 rows sit in front of the stock menu step table. |
 | [CommandMenuSteps](../tables/CommandMenuSteps.md) | Executable (initialised data) |  | 61 rows of 32 bytes | The 61 rows of the stock battle menu step table with the task pointer of the command menu task. |
+| [DeploymentAreaPlacements](../tables/DeploymentAreaPlacements.md) | Executable |  | 768 rows of 12 bytes | The placement records of the deployment areas: a 25-bit cell mask, the grid anchor, a facing bit, an orientation byte, the number of party units the area takes, a map id byte and a row number. |
 | [EffectBlendWeights](../tables/EffectBlendWeights.md) | Executable |  | 5 rows of 7 bytes | Four ramps of seven 0..255 blend weights for the flash effect and a fifth row listing five palette slots. |
 | [EffectFileLocatorsLang0](../tables/EffectFileLocatorsLang0.md) | Executable |  | 512 rows of 8 bytes | Pack file number and size of every battle effect file (text language 0). |
 | [EffectFileLocatorsLangOther](../tables/EffectFileLocatorsLangOther.md) | Executable |  | 512 rows of 8 bytes | Pack file number and size of every battle effect file (text language 1, 2 or 3 (and when no language record exists)). |

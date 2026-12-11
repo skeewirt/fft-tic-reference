@@ -19,6 +19,10 @@ The telemetry tables are read only through the telemetry manager's two accessors
 - V: column +0x00 of every one of these tables is 0 on every row and is never read.
 - V: the TelemetryAchievementGrade (135) and UDSActivity (313) tables are not fetched by any code.
 
+## Referenced by
+
+- Observed behaviours: [TelemetryAccessorsHaveNoCallInTheExecutable](TelemetryAccessorsHaveNoCallInTheExecutable.md)
+
 ## Open questions
 
 ? what the gate columns and the other numbers mean to the platform telemetry code that calls the accessors.
