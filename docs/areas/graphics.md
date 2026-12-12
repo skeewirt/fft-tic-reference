@@ -2,7 +2,7 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 233, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 4, Flows: 7, Observed behaviours: 73, Tables: 47.
+Functions: 233, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 5, Flows: 7, Observed behaviours: 73, Tables: 47.
 
 ## Functions (233)
 
@@ -380,12 +380,13 @@ Functions: 233, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [RT3_EffectAlpha](../render-targets/RT3_EffectAlpha.md) | RT 3 | output size (1280 x 720 at 720p) | `R8G8B8A8_UNORM` | Effect alpha atlas: each layer with a drop shadow copies its alpha here (inside its atlas rectangle), the UI blur blurs it in place, and the shadow pass samples it. |
 | [UITarget_Frame](../render-targets/UITarget_Frame.md) | per-type slot 2 (Renderer +0x5CB8 + 800 x type) | output size (1280 x 720 at 720p) | `UNORM (8 bits per channel by the captures)` | The UI frame target: the render target every layer blit composites onto (GUILayer_BlitFinal, GUILayer_BlurShadowPass and the glow pass take it from the same per-type table entry, slot 2 of the 800-byte row of the... |
 
-## File formats (4)
+## File formats (5)
 
 | Name | Extension | Summary |
 |---|---|---|
 | [BattleWepFile](../formats/BattleWepFile.md) |  | fftpack/unit/battle_wep_spr.bin (85,504 bytes): the held-weapon picture and the attack-effect pictures of battle, each with its own palettes. |
 | [HeldItemFrameFile](../formats/HeldItemFrameFile.md) |  | fftpack/unit/battle_wep1_shp.bin and battle_wep2_shp.bin: the frames a held item (weapon, shield) is drawn with, per animation type. |
+| [HeldItemSequenceFile](../formats/HeldItemSequenceFile.md) |  | fftpack/unit/battle_wep1_seq.bin and battle_wep2_seq.bin: the sequences the held-item sprite layer plays (a body sequence starts one with 0xFF 0xF2 01 n). |
 | [SpriteSheetEntries](../formats/SpriteSheetEntries.md) | `(g2d entries)` | The sprite data of a unit look: two HD sheet entries, the classic sprite file and its palette rows. |
 | [tec](../formats/tec.md) | `.tec` | Shader technique file (for example uirender.tec): the DXBC shader containers of a technique, its programs, sampler presets and the binding tables that tie each shader's registers to engine names. |
 

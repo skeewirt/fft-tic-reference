@@ -2,7 +2,7 @@
 
 Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS: The Ivalice Chronicles** (`FFT_enhanced.exe`): functions, runtime structures, globals, registries, shaders, render targets, file formats, flows and observed behaviours, every fact tagged by how it was established.
 
-5819 records in 12 kinds; 3259 functions.
+5820 records in 12 kinds; 3259 functions.
 
 ## By kind
 
@@ -16,7 +16,7 @@ Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS:
 | [Shaders](docs/shaders/README.md) | 9 | GPU shader programs from the game's technique files: stage, interface, bindings and what they compute (in words; no bytecode). |
 | [Shader programs](docs/programs/README.md) | 4 | Engine shader programs: a selector and program index resolved to its vertex and pixel shader, and the passes that use it. |
 | [Render targets](docs/render-targets/README.md) | 8 | GPU surfaces the renderer keeps by index: size, format and what each one holds at which point of the frame. |
-| [File formats](docs/formats/README.md) | 29 | Layouts of the game's file formats (described, never copied): headers, records, string pools. |
+| [File formats](docs/formats/README.md) | 30 | Layouts of the game's file formats (described, never copied): headers, records, string pools. |
 | [Flows](docs/flows/README.md) | 59 | Ordered sequences across functions and state: what happens in which order (a frame, a render pass, a load), and why the order matters. |
 | [Observed behaviours](docs/behaviors/README.md) | 448 | Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence. |
 | [Tables](docs/tables/README.md) | 679 | Where the game keeps its data tables, NXD files and the fixed tables inside the executable: what each holds, how it is keyed, how big its rows are, and which code reads it. Describes the tables; it does not reproduce their contents. |
@@ -34,7 +34,7 @@ Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS:
 | [Event commands](docs/areas/event-commands.md) | Functions: 59 |
 | [Event system](docs/areas/event-system.md) | Functions: 327, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flows: 8, Observed behaviours: 37, Tables: 29 |
 | [Battle formulas](docs/areas/formulas.md) | Functions: 161, Globals: 2, Observed behaviours: 5 |
-| [Graphics](docs/areas/graphics.md) | Functions: 233, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 4, Flows: 7, Observed behaviours: 73, Tables: 47 |
+| [Graphics](docs/areas/graphics.md) | Functions: 233, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 5, Flows: 7, Observed behaviours: 73, Tables: 47 |
 | [Input](docs/areas/input.md) | Functions: 29, Structures: 12, Globals: 1, Registries: 4, Flows: 1, Observed behaviours: 3, Tables: 9 |
 | [Items and shops](docs/areas/items.md) | Functions: 114, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 21, Tables: 33 |
 | [Job data](docs/areas/job-data.md) | Functions: 51, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 36, Tables: 15 |

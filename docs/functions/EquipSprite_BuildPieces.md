@@ -37,7 +37,7 @@ Builds the sprite piece records of a unit's held item for one animation frame.
 
 - Called by: [SceneUnit_UpdateMotion](SceneUnit_UpdateMotion.md)
 - Observed behaviours: [ABattleUnitDrawsFourSpriteLayersInItsOrderRow](../behaviors/ABattleUnitDrawsFourSpriteLayersInItsOrderRow.md), [HeldWeaponsDrawFromOneSheetPageByAByteRow](../behaviors/HeldWeaponsDrawFromOneSheetPageByAByteRow.md), [WeaponPoseFollowsTheEquipCategory](../behaviors/WeaponPoseFollowsTheEquipCategory.md)
-- Reads file formats: [HeldItemFrameFile](../formats/HeldItemFrameFile.md)
+- Reads file formats: [HeldItemFrameFile](../formats/HeldItemFrameFile.md), [HeldItemSequenceFile](../formats/HeldItemSequenceFile.md)
 
 ## Open questions
 
