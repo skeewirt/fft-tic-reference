@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-447 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+448 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -431,6 +431,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [UnitListSortDirection](UnitListSortDirection.md) | engine (unit list screen) | The CharacterSortInfo row of the sort kind says whether the unit list sorts in the plain or the reversed order. |
 | [UnitMovementAnimationTables](UnitMovementAnimationTables.md) | engine (unit sprite animation) | Eight data tables, one per sprite class, hold the unit's movement animations only (standing, walking, floating, turning, jumping, a few single-frame poses): a row per step, keyed by animation id and step number... |
 | [UnitNegativeLightFlag](UnitNegativeLightFlag.md) | engine (unit lighting) | A CharaPartsDrawParam row can make a unit's light negative: the flag travels from the table to the HD light factor. |
+| [UnitOwnJobComesFromItsCharacterMarker](UnitOwnJobComesFromItsCharacterMarker.md) | engine (job lists, Job Tree, Change Job grid, job change screen) | A unit's own job, the one its job list always holds first (Squire's place on the Change Job grid and the Job Tree), is not stored: each reader derives it from the unit's character marker (save record +0, party record... |
 | [UnitPanelBlocksAreRewritten](UnitPanelBlocksAreRewritten.md) | engine (unit status panels) | The rect blocks of the unit status panels live in the writable data section and the panel code rewrites parts of them at each fill, so some stock values are never drawn. |
 | [UnitPlayerControlBit](UnitPlayerControlBit.md) | engine (battle unit byte +5) | Bit 3 (0x08) of a battle unit's byte +5 marks a unit the player controls; the battle UI tests it through the unit's scene object copy (+340), which SceneUnit_SyncControlFlag makes. |
 | [UnitThatBlocksItsAlliesInMoveRanges](UnitThatBlocksItsAlliesInMoveRanges.md) | engine (job table row +25 bit 7) | A job whose table row has bit 7 of byte +25 set makes its units block the tiles they stand on for their own side's movement, unless the moving unit has the bit too. |

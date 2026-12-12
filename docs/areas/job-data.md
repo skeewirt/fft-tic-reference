@@ -2,7 +2,7 @@
 
 Job table accessors, job records, skillsets, learning and job icon paths.
 
-Functions: 51, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 35, Tables: 15.
+Functions: 51, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 36, Tables: 15.
 
 ## Functions (51)
 
@@ -101,7 +101,7 @@ Functions: 51, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed beh
 |---|---|
 | [ScriptedBattleUnitsFromEntries](../flows/ScriptedBattleUnitsFromEntries.md) | How a scripted battle gets its units: the battle key picks 16 entries, the OverrideEntryData rows of the key overwrite them in place, and battle unit i is built from entry i with row i. |
 
-## Observed behaviours (35)
+## Observed behaviours (36)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -139,6 +139,7 @@ Functions: 51, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed beh
 | [SortOrderColumnsOfJobAndAbilityTables](../behaviors/SortOrderColumnsOfJobAndAbilityTables.md) | engine (job and ability lists) | The sort_order columns of the Job and Ability tables and the order keys the lists use. |
 | [SpawnedUnitsCarryAOneByteJob](../behaviors/SpawnedUnitsCarryAOneByteJob.md) | engine (spawn records, scripted battle entries) | A spawned unit's job is one byte of its spawn record (+10), copied into the work record's job byte; the scripted-battle table OverrideEntryData has a 32-bit job column, but the copy keeps only its low byte. |
 | [StockJobRowData](../behaviors/StockJobRowData.md) | stock job-related table rows | Facts about the stock job rows of job.en, generaljob and jobtype: unused rows still carry numbers, the generic jobs map to texture part indices, and Ramza's jobs share the Squire's job type. |
+| [UnitOwnJobComesFromItsCharacterMarker](../behaviors/UnitOwnJobComesFromItsCharacterMarker.md) | engine (job lists, Job Tree, Change Job grid, job change screen) | A unit's own job, the one its job list always holds first (Squire's place on the Change Job grid and the Job Tree), is not stored: each reader derives it from the unit's character marker (save record +0, party record... |
 | [UnlockMaskStreamRunsIntoLearnedBitsPastIndex23](../behaviors/UnlockMaskStreamRunsIntoLearnedBitsPastIndex23.md) | engine (per-unit job state) | The unit's unlock mask is 3 bytes (24 bits) read through a bit stream, and the learned-ability bits follow it directly in the same record, so a bit read at a job index of 24 or more lands in the learned bits of the... |
 
 ## Tables (15)

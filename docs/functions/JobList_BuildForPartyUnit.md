@@ -24,7 +24,7 @@ Builds the job list of one party unit: points the bit reader at its unlock mask 
 ## Referenced by
 
 - Called by: [JobScreen_FillUnitRows](JobScreen_FillUnitRows.md), [Unit_CollectJobSkillsetPairs](Unit_CollectJobSkillsetPairs.md), [Unit_CollectJobSkillsets](Unit_CollectJobSkillsets.md), [sub_14028A8B0](sub_14028A8B0.md)
-- Observed behaviours: [JobListBuilderCallersHold24Words](../behaviors/JobListBuilderCallersHold24Words.md), [JobTreeLevelBoardsAndDependents](../behaviors/JobTreeLevelBoardsAndDependents.md), [JobTreeLockState](../behaviors/JobTreeLockState.md), [RuntimeJobListCanLiveInAnyBlockWithinReach](../behaviors/RuntimeJobListCanLiveInAnyBlockWithinReach.md), [SecondarySkillsetListsTakeEveryUnlockedJob](../behaviors/SecondarySkillsetListsTakeEveryUnlockedJob.md)
+- Observed behaviours: [JobListBuilderCallersHold24Words](../behaviors/JobListBuilderCallersHold24Words.md), [JobTreeLevelBoardsAndDependents](../behaviors/JobTreeLevelBoardsAndDependents.md), [JobTreeLockState](../behaviors/JobTreeLockState.md), [RuntimeJobListCanLiveInAnyBlockWithinReach](../behaviors/RuntimeJobListCanLiveInAnyBlockWithinReach.md), [SecondarySkillsetListsTakeEveryUnlockedJob](../behaviors/SecondarySkillsetListsTakeEveryUnlockedJob.md), [UnitOwnJobComesFromItsCharacterMarker](../behaviors/UnitOwnJobComesFromItsCharacterMarker.md)
 
 ## Open questions
 

@@ -24,6 +24,10 @@ Starts the action a battle unit has chosen: checks that it can be used (and its 
 
 - Calls: [BattleAct_CheckUseAndPayMp](BattleAct_CheckUseAndPayMp.md), [BattlePreview_BuildAction](BattlePreview_BuildAction.md), [Battle_StoreActionForMimics](Battle_StoreActionForMimics.md)
 
+## Referenced by
+
+- Called by: [Ai_SimulateActionOnTargets](Ai_SimulateActionOnTargets.md)
+
 ## Notes
 
 The name is ours (IDB: sub_14028198C).

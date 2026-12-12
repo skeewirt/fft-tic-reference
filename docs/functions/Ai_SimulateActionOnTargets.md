@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Ai_SimulateActionOnTargets(uint8_t *request, int nested)`
 - **Callers:** sub_14038AB28 (and itself, nested)
-- **Callees:** BattleAct_BuildResult, Battle_ApplyActionResult, BattleAction_ReleaseCharged, sub_140321740, sub_14030C1C4, sub_14028198C, sub_1402829FC
+- **Callees:** BattleAct_BuildResult, Battle_ApplyActionResult, BattleAction_ReleaseCharged, sub_140321740, sub_14030C1C4, BattleAct_BeginAction, sub_1402829FC
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -23,7 +23,7 @@ Simulates the current AI action on the units it would hit and scores the result 
 
 ## State touched
 
-- Calls: [BattleAct_BuildResult](BattleAct_BuildResult.md), [Battle_ApplyActionResult](Battle_ApplyActionResult.md), [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md)
+- Calls: [BattleAct_BuildResult](BattleAct_BuildResult.md), [Battle_ApplyActionResult](Battle_ApplyActionResult.md), [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md), [BattleAct_BeginAction](BattleAct_BeginAction.md)
 - Reads: [g_PreviewUnitTable](../globals/g_PreviewUnitTable.md), [g_AiCurrentAction](../globals/g_AiCurrentAction.md), [g_AiUnitProfiles](../globals/g_AiUnitProfiles.md), [g_AiSelfWorth](../globals/g_AiSelfWorth.md)
 - Writes: [g_AiSelfWorthFits](../globals/g_AiSelfWorthFits.md)
 

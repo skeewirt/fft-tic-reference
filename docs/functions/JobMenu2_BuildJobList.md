@@ -25,7 +25,7 @@ Builds the job list of the unit qword_141D3B778 points at into word_143C521A0 (e
 
 ## Referenced by
 
-- Observed behaviours: [BardDancerRefusedBySex](../behaviors/BardDancerRefusedBySex.md)
+- Observed behaviours: [BardDancerRefusedBySex](../behaviors/BardDancerRefusedBySex.md), [UnitOwnJobComesFromItsCharacterMarker](../behaviors/UnitOwnJobComesFromItsCharacterMarker.md)
 
 ## Notes
 

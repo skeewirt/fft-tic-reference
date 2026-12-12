@@ -2,7 +2,7 @@
 
 Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS: The Ivalice Chronicles** (`FFT_enhanced.exe`): functions, runtime structures, globals, registries, shaders, render targets, file formats, flows and observed behaviours, every fact tagged by how it was established.
 
-5818 records in 12 kinds; 3259 functions.
+5819 records in 12 kinds; 3259 functions.
 
 ## By kind
 
@@ -18,7 +18,7 @@ Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS:
 | [Render targets](docs/render-targets/README.md) | 8 | GPU surfaces the renderer keeps by index: size, format and what each one holds at which point of the frame. |
 | [File formats](docs/formats/README.md) | 29 | Layouts of the game's file formats (described, never copied): headers, records, string pools. |
 | [Flows](docs/flows/README.md) | 59 | Ordered sequences across functions and state: what happens in which order (a frame, a render pass, a load), and why the order matters. |
-| [Observed behaviours](docs/behaviors/README.md) | 447 | Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence. |
+| [Observed behaviours](docs/behaviors/README.md) | 448 | Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence. |
 | [Tables](docs/tables/README.md) | 679 | Where the game keeps its data tables, NXD files and the fixed tables inside the executable: what each holds, how it is keyed, how big its rows are, and which code reads it. Describes the tables; it does not reproduce their contents. |
 
 ## By area
@@ -37,7 +37,7 @@ Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS:
 | [Graphics](docs/areas/graphics.md) | Functions: 233, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 4, Flows: 7, Observed behaviours: 73, Tables: 47 |
 | [Input](docs/areas/input.md) | Functions: 29, Structures: 12, Globals: 1, Registries: 4, Flows: 1, Observed behaviours: 3, Tables: 9 |
 | [Items and shops](docs/areas/items.md) | Functions: 114, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 21, Tables: 33 |
-| [Job data](docs/areas/job-data.md) | Functions: 51, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 35, Tables: 15 |
+| [Job data](docs/areas/job-data.md) | Functions: 51, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 36, Tables: 15 |
 | [Job list and unlock](docs/areas/job-list.md) | Functions: 22, Structures: 3, Observed behaviours: 1, Tables: 1 |
 | [Job tree](docs/areas/job-tree.md) | Functions: 43, Structures: 4, Flows: 1, Observed behaviours: 10 |
 | [Math](docs/areas/math.md) | Functions: 8, Structures: 5, Tables: 7 |

@@ -38,7 +38,7 @@ Builds the runtime job list `g_RuntimeJobList` (uint16[], length `g_RuntimeJobLi
 ## Referenced by
 
 - Called by: [JobList_BuildForPartyUnit](JobList_BuildForPartyUnit.md), [sub_14028668C](sub_14028668C.md)
-- Observed behaviours: [BardDancerRefusedBySex](../behaviors/BardDancerRefusedBySex.md), [JobListEntryWordMeaning](../behaviors/JobListEntryWordMeaning.md), [JobTreeLevelBoardsAndDependents](../behaviors/JobTreeLevelBoardsAndDependents.md), [JobTreeLockState](../behaviors/JobTreeLockState.md), [JobTreePanelSprite](../behaviors/JobTreePanelSprite.md), [RuntimeJobListIs48WordsFollowedByAnotherGlobal](../behaviors/RuntimeJobListIs48WordsFollowedByAnotherGlobal.md), [UnlockMaskStreamRunsIntoLearnedBitsPastIndex23](../behaviors/UnlockMaskStreamRunsIntoLearnedBitsPastIndex23.md)
+- Observed behaviours: [BardDancerRefusedBySex](../behaviors/BardDancerRefusedBySex.md), [JobListEntryWordMeaning](../behaviors/JobListEntryWordMeaning.md), [JobTreeLevelBoardsAndDependents](../behaviors/JobTreeLevelBoardsAndDependents.md), [JobTreeLockState](../behaviors/JobTreeLockState.md), [JobTreePanelSprite](../behaviors/JobTreePanelSprite.md), [RuntimeJobListIs48WordsFollowedByAnotherGlobal](../behaviors/RuntimeJobListIs48WordsFollowedByAnotherGlobal.md), [UnitOwnJobComesFromItsCharacterMarker](../behaviors/UnitOwnJobComesFromItsCharacterMarker.md), [UnlockMaskStreamRunsIntoLearnedBitsPastIndex23](../behaviors/UnlockMaskStreamRunsIntoLearnedBitsPastIndex23.md)
 
 ## Notes
 

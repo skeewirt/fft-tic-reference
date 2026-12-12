@@ -3,7 +3,7 @@
 - **Address:** `0x14030D0E4`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void Battle_StoreActionForMimics(BattleUnit *unit)`
-- **Callers:** sub_14028198C
+- **Callers:** BattleAct_BeginAction
 - **Callees:** Mem_CopyChecked, BattleRange_MarkRing
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
