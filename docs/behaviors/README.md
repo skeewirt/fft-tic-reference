@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-449 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+450 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -380,6 +380,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [StockJobRowData](StockJobRowData.md) | stock job-related table rows | Facts about the stock job rows of job.en, generaljob and jobtype: unused rows still carry numbers, the generic jobs map to texture part indices, and Ramza's jobs share the Squire's job type. |
 | [StockTown22Entry11WritesVariable0](StockTown22Entry11WritesVariable0.md) | engine (EnhancedWorldEvent, stock data) | The stock entry 11 of town 22 (opcode 31 with values [0]) makes the callers that act on mask 64 write event variable 0 = 0 whenever it is reached. |
 | [StoryChoiceBalloon](StoryChoiceBalloon.md) | story scenes: a dialogue balloon with several selectable lines | A choice balloon is an ordinary dialogue line whose text holds the tags <cursor> and <cursorend>: the lines from the one of <cursor> to the one of <cursorend> are the options (EventText_ParseChoice). |
+| [StoryDismissesPartyUnitsByCharacterByte](StoryDismissesPartyUnitsByCharacterByte.md) | engine (story event scripts) | A story scene takes a unit out of the party with event opcode 0x7A, which finds the first live unit-save entry whose first byte (the character byte) equals its operand and marks it empty; the job is not compared. |
 | [StoryEventListBuildsASharedBoardArrayFromBitVariablesAndHoldsTextReferences](StoryEventListBuildsASharedBoardArrayFromBitVariablesAndHoldsTextReferences.md) | engine (tavern list pages, story event list) | A list of replayable story events has 78 entries: 64 plain ones that read event variables 444 to 507 and 14 special ones that read 427 to 440 (only 430, 433 and 440 can be listed); a listed entry is a 16-bit text... |
 | [StoryProgressEventVariable110DecidesWhichStoryBattleAWorldMapSiteLoads](StoryProgressEventVariable110DecidesWhichStoryBattleAWorldMapSiteLoads.md) | engine (story progress) | Event variable 110 holds the story's progress step. |
 | [StoryVoiceDelayBeforeLine](StoryVoiceDelayBeforeLine.md) | engine (battle story lines) | A BraveStoryVoice row delays its spoken line by a number of seconds counted down in the battle message panel. |

@@ -4061,7 +4061,6 @@
             "mnemonics": "sha256:d52a208856a7dd26db169e5c55a823a3ba9463d38fe206b8c1850ef0862403c3",
             "size": 769
           },
-          "nargs": 3,
           "rva": "0x202b08",
           "size": 769
         }
@@ -4295,7 +4294,6 @@
             "mnemonics": "sha256:e614f055ec99a27525e69ddce959efe30776dc6685d5a8c282f825de192e2a07",
             "size": 6109
           },
-          "nargs": 3,
           "rva": "0x154624",
           "size": 6109
         }
@@ -5123,7 +5121,6 @@
             "mnemonics": "sha256:49afb170a26c86192488e2588c886170b829d4f52be99e51ecacb4222fc51e3f",
             "size": 130
           },
-          "nargs": 1,
           "rva": "0x360a74",
           "size": 130
         }
@@ -22691,7 +22688,6 @@
             "mnemonics": "sha256:4cc258ea4806f24acf64c87be9eac476ed49eed8778c3241611575d9969b8658",
             "size": 45
           },
-          "nargs": 3,
           "rva": "0x409134",
           "size": 45
         }
@@ -22961,7 +22957,6 @@
             "mnemonics": "sha256:d5ee94243e990360cd3c3f43f0075ba5e5badae25895c27f60079bd4abafcb32",
             "size": 65
           },
-          "nargs": 2,
           "rva": "0x3f0610",
           "size": 65
         }
@@ -27317,7 +27312,6 @@
             "mnemonics": "sha256:5f277371ec6bff94f4d2e95a852ad918dbcdff08dcc095cc4bbee60cc1e60108",
             "size": 1639
           },
-          "nargs": 4,
           "rva": "0x33751c",
           "size": 1639
         }
@@ -27569,7 +27563,6 @@
             "mnemonics": "sha256:f32b5dcd4bce2b99d3466116e7302c63a5bab9f3d7316ef9edd098b643062912",
             "size": 288
           },
-          "nargs": 0,
           "rva": "0x28b6b0",
           "size": 288
         }
@@ -28217,7 +28210,6 @@
             "mnemonics": "sha256:ee5623bbefc67abd12886457ea4f1249858928b1a8fd09612691e40a9a226cca",
             "size": 287
           },
-          "nargs": 2,
           "rva": "0x134980",
           "size": 287
         }
@@ -28235,7 +28227,6 @@
             "mnemonics": "sha256:b328e33499afe858ec597eea2a53d23fe27982fbdb585fb70e12f0aea0cf8be1",
             "size": 320
           },
-          "nargs": 2,
           "rva": "0x134594",
           "size": 320
         }
@@ -28253,7 +28244,6 @@
             "mnemonics": "sha256:a233176ad726e31d7613555956cc52b15ed5563a65b855af983746df8ba95c0c",
             "size": 262
           },
-          "nargs": 2,
           "rva": "0x1346d4",
           "size": 262
         }
@@ -28343,7 +28333,6 @@
             "mnemonics": "sha256:7343e44cf9de8b6b68d516e80c9887e288b28de5da6b539ef775460f98a8098e",
             "size": 211
           },
-          "nargs": 4,
           "rva": "0x1347dc",
           "size": 211
         }
@@ -28361,7 +28350,6 @@
             "mnemonics": "sha256:0fb44c9c2bd198111282a0f7638f110c80c9cf24e549cd7fbecee053e7a79a73",
             "size": 208
           },
-          "nargs": 4,
           "rva": "0x1348b0",
           "size": 208
         }
@@ -28379,7 +28367,6 @@
             "mnemonics": "sha256:6423aeb6bd5ab084635dcf459865aee045dbf896c2dbc466238ff42b68b49ca2",
             "size": 904
           },
-          "nargs": 3,
           "rva": "0x13420c",
           "size": 904
         }
@@ -28451,7 +28438,6 @@
             "mnemonics": "sha256:67cec7f5fb5fb998542cecf3871e47b77fa01ef2aa6adf5ab8fcf771f2560555",
             "size": 51
           },
-          "nargs": 1,
           "rva": "0x2b8f18",
           "size": 51
         }
@@ -28505,7 +28491,6 @@
             "mnemonics": "sha256:f78d1865c59051e5e6544f0a27da2ade812cffa960b480311786c42c07e834c4",
             "size": 144
           },
-          "nargs": 1,
           "rva": "0x28641c",
           "size": 144
         }
@@ -30791,7 +30776,6 @@
             "mnemonics": "sha256:d6eb9282d3046ee61e3aeca68ff8d7538445c5577b8e1959709c89325ff5d570",
             "size": 175
           },
-          "nargs": 4,
           "rva": "0x2630c",
           "size": 175
         }
@@ -33851,7 +33835,6 @@
             "mnemonics": "sha256:afd79d0a7805277ea8896aa8685952e2f50c5c525416e7cd7c2df1f9e3e047f0",
             "size": 55
           },
-          "nargs": 1,
           "rva": "0x2863e4",
           "size": 55
         }
@@ -34607,7 +34590,6 @@
             "mnemonics": "sha256:ebcd009b6d49abd2628f34fc78c3a697344541c147aef60626666079e037b1d1",
             "size": 299
           },
-          "nargs": 9,
           "rva": "0xfb038",
           "size": 299
         }
@@ -46523,7 +46505,6 @@
             "mnemonics": "sha256:3e3bba5ab326d30ae2d58f04b63d5aaf3db7dca53bafc1df0eba84645e8c7f3b",
             "size": 109
           },
-          "nargs": 2,
           "rva": "0x3dbc74",
           "size": 109
         }
@@ -48233,7 +48214,6 @@
             "mnemonics": "sha256:b8186b696369a9ec87e36066bbfe08ccd58792adeaea986602dcab3ea2644bfd",
             "size": 357
           },
-          "nargs": 7,
           "rva": "0x2c1d40",
           "size": 357
         }
@@ -48845,7 +48825,6 @@
             "mnemonics": "sha256:ac79122365a74f43b3ee7ef46bedafdc4fbcec20fe88775b6563dd3b470ebe69",
             "size": 204
           },
-          "nargs": 3,
           "rva": "0x278edc",
           "size": 204
         }
@@ -49187,7 +49166,6 @@
             "mnemonics": "sha256:644ad0bca7fb82b997cc8404fbcac030c2739c84d39140bd9bdfd54c9eba989e",
             "size": 215
           },
-          "nargs": 4,
           "rva": "0x10e70",
           "size": 215
         }

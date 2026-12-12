@@ -2,7 +2,7 @@
 
 - **Address:** `0x1402863E4`
 - **Area:** [Job list and unlock](../areas/job-list.md)
-- **Prototype:** `int Party_GetUnitJobId(int partyIndex)`
+- **Prototype:** `int Party_GetUnitJobId(int16_t partyIndex)`
 - **Callers:** JobList_Build, JobTree_FillJobRecords, sub_140286A78, sub_14028A8B0
 - **Callees:** -
 
