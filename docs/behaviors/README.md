@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-448 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+449 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -261,6 +261,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [MusicTrackFilesAreOpenedByNameThroughTheFileManager](MusicTrackFilesAreOpenedByNameThroughTheFileManager.md) | engine (music) | A music change queued on the audio command queue ends in EventMusic_LoadTrack, which builds the file name sound/music/music_NNNNN.sab from the track number (the music id minus 1) and opens it through the game's file... |
 | [MusicTransitionRowsAreTwoSecondsCountdowns](MusicTransitionRowsAreTwoSecondsCountdowns.md) | engine (background music transitions) | A BGMTransition row gives two durations in seconds: how long the queued transition holds before music slot 1 is replaced by sound id 127, and how long a temporary music insert plays before the earlier music is restored. |
 | [NamedCharactersKeepTheirOwnLookWhateverTheirJob](NamedCharactersKeepTheirOwnLookWhateverTheirJob.md) | engine (unit look by character byte) | A named character (character byte +0 of the save, party or battle record below 0x80, e.g. |
+| [NamedCharactersShowNoJobCard](NamedCharactersShowNoJobCard.md) | engine (Status panel, job change screen) | The Status panel draws a job card only for a unit whose own job is Squire 74 (a generic unit): the panel's fill asks JobRecord_FillIconAndGenericFlag in mode 0 with the unit's own job, which sets the 'not a generic... |
 | [NewGameCadetsJoinFromEntryKey392](NewGameCadetsJoinFromEntryKey392.md) | engine (New Game party, chapter 1 opening) | The six level-1 units of a New Game party besides Ramza are not made by the party reset: they are entries 2..7 of entry key 392 (the unit list of events 7 and 8, map 24), each with bit 0x10 of entry +1, and the event... |
 | [NewUnitsGetStartingJpInEveryJob](NewUnitsGetStartingJpInEveryJob.md) | engine (starting JP of a new unit) | A new unit (a spawn: battle entries, the New Game party, recruits built by Unit_BuildFromRecord) gets starting JP in every job by the game's own rule for stock jobs (Unit_InitJobJp: the curve's value at the level... |
 | [NxdFetchByCacheCookie](NxdFetchByCacheCookie.md) | engine (nxd table access) | Some code fetches a table by writing the table id as the low dword of the table's own cache pointer plus a constant, so a scan for calls with a literal id misses them. |

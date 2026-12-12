@@ -27,7 +27,7 @@ Fills one 704-byte unit entry of the job-change screen: unit name, job list stat
 
 ## Referenced by
 
-- Observed behaviours: [JobListBuilderCallersHold24Words](../behaviors/JobListBuilderCallersHold24Words.md), [UnitOwnJobComesFromItsCharacterMarker](../behaviors/UnitOwnJobComesFromItsCharacterMarker.md)
+- Observed behaviours: [JobListBuilderCallersHold24Words](../behaviors/JobListBuilderCallersHold24Words.md), [NamedCharactersShowNoJobCard](../behaviors/NamedCharactersShowNoJobCard.md), [UnitOwnJobComesFromItsCharacterMarker](../behaviors/UnitOwnJobComesFromItsCharacterMarker.md)
 
 ## Notes
 

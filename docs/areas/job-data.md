@@ -2,7 +2,7 @@
 
 Job table accessors, job records, skillsets, learning and job icon paths.
 
-Functions: 51, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 36, Tables: 15.
+Functions: 51, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 37, Tables: 15.
 
 ## Functions (51)
 
@@ -101,7 +101,7 @@ Functions: 51, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed beh
 |---|---|
 | [ScriptedBattleUnitsFromEntries](../flows/ScriptedBattleUnitsFromEntries.md) | How a scripted battle gets its units: the battle key picks 16 entries, the OverrideEntryData rows of the key overwrite them in place, and battle unit i is built from entry i with row i. |
 
-## Observed behaviours (36)
+## Observed behaviours (37)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -127,6 +127,7 @@ Functions: 51, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed beh
 | [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md) | engine (battle actions, party records, menus) | Job id 93 (Mime in the stock Job text table) is not a value in one place: the code compares a job with 93 at about 30 instructions, which give the job four rules: it repeats its side's actions in battle, it holds no... |
 | [JobTreePanelCountLimits](../behaviors/JobTreePanelCountLimits.md) | engine (Job Tree) | What bounds the number of Job Tree panels: the immediate widths of the count and cap compares, the render slots 80 + panel and the per-panel arrow capacity. |
 | [LearnedAbilityBitFollowsTheSlot](../behaviors/LearnedAbilityBitFollowsTheSlot.md) | engine (learned bits) | A unit's learned state of a job is 24 bits, one per slot position of the job's skillset (3 bytes per job, bit 0x80 >> (slot % 8) of byte slot / 8); the bit belongs to the position, whatever kind of ability sits there. |
+| [NamedCharactersShowNoJobCard](../behaviors/NamedCharactersShowNoJobCard.md) | engine (Status panel, job change screen) | The Status panel draws a job card only for a unit whose own job is Squire 74 (a generic unit): the panel's fill asks JobRecord_FillIconAndGenericFlag in mode 0 with the unit's own job, which sets the 'not a generic... |
 | [NewUnitsGetStartingJpInEveryJob](../behaviors/NewUnitsGetStartingJpInEveryJob.md) | engine (starting JP of a new unit) | A new unit (a spawn: battle entries, the New Game party, recruits built by Unit_BuildFromRecord) gets starting JP in every job by the game's own rule for stock jobs (Unit_InitJobJp: the curve's value at the level... |
 | [PartyJobWordIsSixteenBits](../behaviors/PartyJobWordIsSixteenBits.md) | engine (party and save records, Jobs screen) | The party record's 16-bit job word (+0x24) carries a job id above 255 through the Jobs screen, the status header and the skillset lookup; only the save record's byte (+2) cannot. |
 | [PartyWriteBackCopiesSecondarySetAndReactionLowByteInOneLoop](../behaviors/PartyWriteBackCopiesSecondarySetAndReactionLowByteInOneLoop.md) | engine (party record to save record) | PartyUnit_WriteBackToSave copies two bytes in one two-pass loop: the low byte of the party record's secondary command word into save +7, then the low byte of the equipped reaction word into save +8; the reaction's... |
