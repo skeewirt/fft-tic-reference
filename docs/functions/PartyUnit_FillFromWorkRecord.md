@@ -16,6 +16,8 @@ Builds a party record B from a work record C alone (the per-job arrays come from
 
 - V: copies the unlock mask byte-swapped (C +159..161 -> B +120..122), learned bits, levels, JP and total JP in 16-byte blocks.
 - V: fixes JP and total JP of the current job to at least the value it already had (two compares per word).
+- V (2026-12-12 reading): the identity words of B come from C as words: +30 = C +2 (the save index; 0xFF for a unit without a save record), +34 = C +1 (the battle slot), +36 = C +3 (the job), +44 = C +1 again. So a B built here holds the battle slot where a B built from a save record (PartyUnit_FillFromWork) holds the save index (+44).
+- V (seen live 2026-12-12): an enemy Knight's battle Status (battle slot 6) read +30 0xFF, +34 6, +36 76, +44 6 in the menus' record g_PartyUnits[9]; that record is a whole-record copy of the one this function filled (a different address).
 
 ## Referenced by
 
