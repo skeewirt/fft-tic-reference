@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3252 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3254 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -432,6 +432,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [CombatSet_Apply](CombatSet_Apply.md) | `0x1403333F0` | [UI framework](../areas/ui-framework.md) | Puts a combat set on the selected party unit: its job, its four ability words and its five items, then writes the unit back. |
 | [CombatSet_CountMissing](CombatSet_CountMissing.md) | `0x140333884` | [UI framework](../areas/ui-framework.md) | Counts the items of a combat set the selected unit could not put on from the inventory. |
 | [CombatSet_FreeItems](CombatSet_FreeItems.md) | `0x140333640` | [UI framework](../areas/ui-framework.md) | Empties the selected unit's five equipment slots and, for each item of a combat set the inventory lacks, takes it off the party unit that wears it. |
+| [CombatSet_Save](CombatSet_Save.md) | `0x140337F50` | [UI framework](../areas/ui-framework.md) | Saves the selected party unit's job, five item words and five ability words into the combat set the set screen has selected. |
+| [CombatSet_SelectedIndex](CombatSet_SelectedIndex.md) | `0x1400ED5C0` | [UI framework](../areas/ui-framework.md) | The combat set the Status screen's set view has selected (0, 1 or 2). |
 | [CommandCard_Fill](CommandCard_Fill.md) | `0x140335140` | [Battle](../areas/battle.md) | Fills the help card of a battle command: its name and description from the command's row, and the job record of the job that holds it. |
 | [CommandCard_Init](CommandCard_Init.md) | `0x140127960` | [Battle](../areas/battle.md) | Clears a command help card before it is filled: sixteen 88-byte display rows, the name part, the job part and the trailing fields. |
 | [ComponentDrawContext_Build](ComponentDrawContext_Build.md) | `0x1403EDCA4` | [UI framework](../areas/ui-framework.md) | Creates the child draw context of a component: copy of the parent (0x258 bytes), composed matrix, opacity and colour. |

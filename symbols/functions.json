@@ -7242,6 +7242,40 @@
       },
       "doc": "docs/functions/CombatSet_FreeItems.md"
     },
+    "CombatSet_Save": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:ab8763b1897956c8e2016b1a305055cd91d23c48f9bd889b861bb38da642a249",
+            "insn_count": 48,
+            "mnemonics": "sha256:959b6906260aab5fb908cdf75074fc941fb111cbecf2525f0eb1aacdc56f9315",
+            "size": 272
+          },
+          "rva": "0x337f50",
+          "size": 272
+        }
+      },
+      "doc": "docs/functions/CombatSet_Save.md"
+    },
+    "CombatSet_SelectedIndex": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 19,
+            "mnemonics": "sha256:6414749c71ed7e426609cbeb1418be53bc3d789766155062600c4e48cd9c398c",
+            "size": 68
+          },
+          "rva": "0xed5c0",
+          "size": 68
+        }
+      },
+      "doc": "docs/functions/CombatSet_SelectedIndex.md"
+    },
     "CommandCard_Fill": {
       "area": "battle",
       "builds": {

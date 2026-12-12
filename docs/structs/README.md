@@ -2,7 +2,7 @@
 
 Runtime records: objects and blocks the game keeps in memory, field by field, with who writes and who reads each field.
 
-621 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
+622 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
 
 | Name | Size (bytes) | Area | Summary |
 |---|---|---|---|
@@ -71,6 +71,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [ClutBank](ClutBank.md) | 2450 | [Graphics](../areas/graphics.md) | One of the 14 banks of the palette manager (g_ClutManager, from +8): 16 rows of 16 colours with a timer per row, the state of every colour and the bank's base rows. |
 | [CodePointerRow](CodePointerRow.md) | 8 | [UI framework](../areas/ui-framework.md) | One row of UiLegacyLayoutScriptOps. |
 | [ColourPair](ColourPair.md) | 4 | [UI framework](../areas/ui-framework.md) | One row of the EquipPanelColourPairs table. |
+| [CombatSetRecord](CombatSetRecord.md) | 88 | [UI framework](../areas/ui-framework.md) | One combat set of a party unit: three of them follow each other in the party menu record from +376 (88 bytes each, to the record's end at 640). |
 | [CommandKindMessageOffset](CommandKindMessageOffset.md) | 1 | [Battle](../areas/battle.md) | One row of the CommandKindMessageOffsets table. |
 | [CommandKindParam](CommandKindParam.md) | 4 | [Battle](../areas/battle.md) | One row of the CommandKindParams table. |
 | [CommandKindRow](CommandKindRow.md) | 1 | [Job data](../areas/job-data.md) | One byte per skillset id. |

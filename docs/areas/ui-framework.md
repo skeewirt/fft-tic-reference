@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1068, Structures: 174, Globals: 8, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 69, Tables: 233.
+Functions: 1070, Structures: 175, Globals: 8, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 69, Tables: 233.
 
-## Functions (1068)
+## Functions (1070)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -131,6 +131,8 @@ Functions: 1068, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [CombatSet_Apply](../functions/CombatSet_Apply.md) | `0x1403333F0` | Puts a combat set on the selected party unit: its job, its four ability words and its five items, then writes the unit back. |
 | [CombatSet_CountMissing](../functions/CombatSet_CountMissing.md) | `0x140333884` | Counts the items of a combat set the selected unit could not put on from the inventory. |
 | [CombatSet_FreeItems](../functions/CombatSet_FreeItems.md) | `0x140333640` | Empties the selected unit's five equipment slots and, for each item of a combat set the inventory lacks, takes it off the party unit that wears it. |
+| [CombatSet_Save](../functions/CombatSet_Save.md) | `0x140337F50` | Saves the selected party unit's job, five item words and five ability words into the combat set the set screen has selected. |
+| [CombatSet_SelectedIndex](../functions/CombatSet_SelectedIndex.md) | `0x1400ED5C0` | The combat set the Status screen's set view has selected (0, 1 or 2). |
 | [ComponentDrawContext_Build](../functions/ComponentDrawContext_Build.md) | `0x1403EDCA4` | Creates the child draw context of a component: copy of the parent (0x258 bytes), composed matrix, opacity and colour. |
 | [ComponentEffects_Collect](../functions/ComponentEffects_Collect.md) | `0x1403E809C` | Copies every enabled effect group of the component's property block into the draw context and reports whether an offscreen layer is needed. |
 | [ComponentLayer_Begin](../functions/ComponentLayer_Begin.md) | `0x1403E8FA4` | Decides whether a component needs its own offscreen layer and opens it. |
@@ -1077,7 +1079,7 @@ Functions: 1068, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [ZodiacStone_FillTip](../functions/ZodiacStone_FillTip.md) | `0x14016D72C` | Fills the stone's tip (icon, name, summary). |
 | [ZodiacStoneBoard_Setup](../functions/ZodiacStoneBoard_Setup.md) | `0x14016C414` | Sets up the Zodiac Stone board: for each of the 13 stones picks the row to show, plays the stone's state and sets its name. |
 
-## Structures (174)
+## Structures (175)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
@@ -1090,6 +1092,7 @@ Functions: 1068, Structures: 174, Globals: 8, Registries: 35, File formats: 7, F
 | [ClassicSubtitleStepper](../structs/ClassicSubtitleStepper.md) |  | The stepper of the classic-movie subtitle window (ClassicSubtitles_Step): the current layout state and the keep-shown byte. |
 | [CodePointerRow](../structs/CodePointerRow.md) | 8 | One row of UiLegacyLayoutScriptOps. |
 | [ColourPair](../structs/ColourPair.md) | 4 | One row of the EquipPanelColourPairs table. |
+| [CombatSetRecord](../structs/CombatSetRecord.md) | 88 | One combat set of a party unit: three of them follow each other in the party menu record from +376 (88 bytes each, to the record's end at 640). |
 | [ConfigMenuListEntry](../structs/ConfigMenuListEntry.md) | 12 | One entry of the settings screen's row list (the list ConfigMenu_FillCategoryRows builds): the item, its value and whether it is enabled. |
 | [CreditRoll](../structs/CreditRoll.md) |  | The credit roll object stepped by CreditRoll_Step: the script position, the line templates and the y position. |
 | [CursorPosition](../structs/CursorPosition.md) | 2 | One row of the LegacyCursorPositions table. |
