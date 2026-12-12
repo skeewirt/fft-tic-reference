@@ -3,7 +3,7 @@
 - **Address:** `0x140282E38`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int BattleAction_ReleaseCharged(uint16_t *reactionOut)`
-- **Callers:** sub_140206344
+- **Callers:** sub_140206344, Ai_SimulateActionOnTargets
 - **Callees:** Unit_GetActionGateState, Unit_HasStatusGroup, Mem_CopyChecked, BattleAction_BuildUnitRequest, BattleAct_CheckUseAndPayMp, BattlePreview_BuildAction, sub_1402831D8, BattleAction_ApplyRequest
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -22,6 +22,7 @@ Starts the next reaction a result left pending: finds a unit whose reaction word
 - V: 434 builds command 1 and then sets request bytes +1 = 1 and +10 = 5; 440 goes through sub_1402831D8; 441 uses an item on the unit itself: the first of a fixed list of three the party holds, or item 240 for a unit whose side bits (+0x1EE & 0x30) are set.
 - V: any other id runs the reaction ability itself (refused when byte_14067F58A[id] has 0x30) aimed at the reacting unit's own tile; 446 is aimed at the attacker instead.
 - V: on success it writes the reaction id to *reactionOut and returns the reacting unit's slot; with no pending reaction it writes 0 and returns -1.
+- V (seen live 2026-12-12): it can take a reaction out of the word (cleared at 0x140282F31) and still return -1 when building it fails: a Chemist's Counter Tackle (436) aimed at an adjacent ally attacker was cleared and refused every time. sub_140206344 then adds 1 to the action phase (dword_142FCE87C, 2 -> 3) and the reactions of that action end, for every unit, whatever other unit still holds a word.
 - V: for the pending reaction word 437 it reads the unit's tile terrain ability (0x140283105), sets the command to 17 (0x14028310E) and calls BattleAction_BuildUnitRequest (0x140283014) with command 17 and that ability; word 435 uses the unit's word +486 and 436 uses ability 147 with a different command.
 
 ## State touched
@@ -41,4 +42,4 @@ Read whole in IDA (2026-11-30). The name is older than this reading: it starts p
 
 ## Open questions
 
-? why 440 is started even when the unit is otherwise held back.
+? why 440 is started even when the unit is otherwise held back. ? why building Counter Tackle (436) failed in the live case above (BattleAction_BuildUnitRequest with command 11, ability 147 was not followed).

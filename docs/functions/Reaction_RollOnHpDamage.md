@@ -17,7 +17,8 @@ The Brave roll that decides whether a reaction fires; on success it stores the r
 - V: runs only when the action block's flag byte +39 has bit 7 set (the result may be reacted to).
 - V: in a simulation (g_BattleSimulating non-zero) it passes without a roll; otherwise it rolls Rng_Percent(100, unit byte +0x2B) on the unit at g_BattleActingUnit and passes on the roll's failure value as the code is written (the helper's polarity was not read; I: the Brave percent roll).
 - V: on a pass it copies the block's word +6 (the HP result) to word +40 and stores the reaction id at word +16.
-- V (2026-11-30): Rng_Percent returns 1 when (15-bit random x 100) >> 15 reaches the threshold, so the reaction fires on 0: with probability Brave %. The 100 is the mov ecx, 64h before the call.
+- V: it does not ask Formula_ReactionPrecheck (nor the action kind byte): its caller does, and reaches it only when the precheck answers 0.
+- V (seen live 2026-12-12): Auto-Potion (441) on a unit of Brave 100 that took 27 HP damage stored 441 and the parameter 27.
 
 ## State touched
 
@@ -30,8 +31,8 @@ The Brave roll that decides whether a reaction fires; on success it stores the r
 
 ## Notes
 
-Read 2026-11-10: 78 bytes, read whole. Behaviour: AfterDamageReactionChain.
+Source: read 2026-11-10. 78 bytes, read whole. Behaviour: AfterDamageReactionChain.
 
 ## Open questions
 
-None.
+? whether Rng_Percent returns true on success (decides the polarity of the Brave roll).

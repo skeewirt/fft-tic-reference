@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-380 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+381 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -37,6 +37,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_Application](g_Application.md) | `0x140C6AD30` | `object *` | Application object passed to App_RunFrame, Game_Main and the application vfuncs. |
 | [g_BattleActingUnit](g_BattleActingUnit.md) | `0x14186AF68` | `ptr` | Pointer to the unit record the current battle action is worked out on: the TARGET of the action (the unit hit), although the name says acting; its byte at +0x97 carries the reaction flags and its byte at +0x61 the... |
 | [g_BattleActionBlock](g_BattleActionBlock.md) | `0x14186AF70` | `ActionResult *` | Pointer to the result block of the current action on its target: unit +0x1BE of the target's slot (the formula handlers' R). |
+| [g_BattleActionPhase](g_BattleActionPhase.md) | `0x142FCE87C` | `int32` | Which part of a unit's action the battle task is in: 0 First Strike (BattleAction_BuildReaction), 1 the unit's own action (BattleAct_BeginAction), 2 the pending reactions (BattleAction_ReleaseCharged), 3 done. |
 | [g_BattleActionWord](g_BattleActionWord.md) | `0x14186AFF0` | `battle` | int16: the ability word of the action being resolved, written by sub_14030D740 and set to the reaction's id by BattleAction_ReleaseCharged and BattleAction_BuildReaction. |
 | [g_BattleActorSlot](g_BattleActorSlot.md) | `0x14186AFF4` | `battle` | int32: the slot of the turn's acting unit, written per action by sub_14030D740 and by BattleAction_BuildReaction; BattleAction_ReleaseCharged skips that slot when it looks for a pending reaction. |
 | [g_BattleCaptureTrackedDateCounters](g_BattleCaptureTrackedDateCounters.md) | `0x1408B885C` | `event system` | uint8[64]: the battle capture buffer's copy of the tracked date counters (capture buffer 0x1408B8588 + 0x2D4): written by the errand-state copy (SaveWork_CopyErrandState, direction 0, called by Battle_SaveCapture)... |

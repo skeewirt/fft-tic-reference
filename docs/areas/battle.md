@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 653, Structures: 81, Globals: 63, Registries: 12, File formats: 6, Flows: 12, Observed behaviours: 129, Tables: 94.
+Functions: 653, Structures: 81, Globals: 64, Registries: 12, File formats: 6, Flows: 12, Observed behaviours: 129, Tables: 94.
 
 ## Functions (653)
 
@@ -748,7 +748,7 @@ Functions: 653, Structures: 81, Globals: 63, Registries: 12, File formats: 6, Fl
 | [UnitPanelLayoutTable](../structs/UnitPanelLayoutTable.md) | 64 | The eight slots of a language's unit status panel layout (exe.ui.status_panel_layouts and exe.ui.panel_cell_group_pointers, 8 pointers per language): rect lists of panel kinds 0..3 and the frame piece lists. |
 | [WeaponHitSoundCuesRow](../structs/WeaponHitSoundCuesRow.md) | 1 | One row of BattleWeaponHitSoundCues. |
 
-## Globals (63)
+## Globals (64)
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -766,6 +766,7 @@ Functions: 653, Structures: 81, Globals: 63, Registries: 12, File formats: 6, Fl
 | [g_AiTargetUnit](../globals/g_AiTargetUnit.md) | `0x1418716C7` | `battle ai` | byte: target unit slot in mode 6 |
 | [g_BattleActingUnit](../globals/g_BattleActingUnit.md) | `0x14186AF68` | `ptr` | Pointer to the unit record the current battle action is worked out on: the TARGET of the action (the unit hit), although the name says acting; its byte at +0x97 carries the reaction flags and its byte at +0x61 the... |
 | [g_BattleActionBlock](../globals/g_BattleActionBlock.md) | `0x14186AF70` | `ActionResult *` | Pointer to the result block of the current action on its target: unit +0x1BE of the target's slot (the formula handlers' R). |
+| [g_BattleActionPhase](../globals/g_BattleActionPhase.md) | `0x142FCE87C` | `int32` | Which part of a unit's action the battle task is in: 0 First Strike (BattleAction_BuildReaction), 1 the unit's own action (BattleAct_BeginAction), 2 the pending reactions (BattleAction_ReleaseCharged), 3 done. |
 | [g_BattleCasterResult](../globals/g_BattleCasterResult.md) | `0x14186AF60` | `ActionResult *` | Pointer to the caster's own result block of the action being resolved: a static ActionResult at 0x14186AFC0, apart from the unit records. |
 | [g_BattleCasterUnit](../globals/g_BattleCasterUnit.md) | `0x14186AF78` | `uint8 *` | Pointer to the unit record of the one who does the action, as the formula handlers read it: the entry of g_PreviewUnitTable chosen by byte 0 of the request. |
 | [g_BattleCommandBytes](../globals/g_BattleCommandBytes.md) | `0x140D40838` | `uint8[8]` | The battle command menu's byte list for the unit whose menu is open: the command (skillset) byte of each row, 0xFF-terminated. |

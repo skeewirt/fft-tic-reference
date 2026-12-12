@@ -279,6 +279,15 @@
       },
       "doc": "docs/globals/g_BattleActionBlock.md"
     },
+    "g_BattleActionPhase": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x2fce87c"
+        }
+      },
+      "doc": "docs/globals/g_BattleActionPhase.md"
+    },
     "g_BattleActionWord": {
       "area": "",
       "builds": {
