@@ -27,6 +27,10 @@
       "required": true,
       "label": "Prototype"
     },
+    "signature": {
+      "type": "signature",
+      "label": "Signature (read from the prototype: the result and each argument's name and machine type)"
+    },
     "callers": {
       "type": "string",
       "label": "Callers (as recorded)"
