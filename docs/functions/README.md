@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3259 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3260 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -923,6 +923,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EventText_NextChar](EventText_NextChar.md) | `0x140221404` | [Event system](../areas/event-system.md) | Advances through an event message byte stream by one position, following the stream's back-reference codes. |
 | [EventText_ParseChoice](EventText_ParseChoice.md) | `0x1402F0CF4` | [Event system](../areas/event-system.md) | Copies a dialogue line into a text record and finds its choice: whether it has one and on which lines it starts and ends. |
 | [EventText_ParseCommands](EventText_ParseCommands.md) | `0x1401E226C` | [Event system](../areas/event-system.md) | Scans an event window's text for command tags (<name>, <name=value>, <name(...)>), records the ones with a meaning for the window and cuts them out of the text. |
+| [EventThread_Main](EventThread_Main.md) | `0x1402F3698` | [Event system](../areas/event-system.md) | The body each of the 17 task threads runs (Boot_StartThreads creates them, 'task00'..'task16'): it calls its task's entry function, and calls it again whenever it returns. |
 | [EventThread_PumpAudioWhileBusy](EventThread_PumpAudioWhileBusy.md) | `0x140343564` | [Event system](../areas/event-system.md) | Loops, one frame at a time, until the high dword of `qword_141856AB0` (0x141856AB4) is zero; each pass services the audio command queue and hands the baton back to the scheduler. |
 | [EventThread_ReturnToEntry](EventThread_ReturnToEntry.md) | `0x1402F3710` | [Event system](../areas/event-system.md) | Restarts the calling event task thread from its saved entry context. |
 | [EventThread_Yield](EventThread_Yield.md) | `0x1402F377C` | [Event system](../areas/event-system.md) | Hands control from the calling event task back to the scheduler and sleeps until that task is resumed. |

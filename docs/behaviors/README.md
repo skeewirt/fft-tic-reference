@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-450 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+452 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -19,6 +19,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [AFailedMeshLoadSkipsEveryLaterRendererStep](AFailedMeshLoadSkipsEveryLaterRendererStep.md) | engine (map renderer) | When MapMesh_Load returns anything but 0 (missing file, oversize, wrong header, ids 15 and 33) the texture, system-texture and anim steps are not run and the mesh set's loaded-id field stays at none; the map block's... |
 | [AFaultInAGameTaskFreezesTheGame](AFaultInAGameTaskFreezesTheGame.md) | engine | Game logic runs in task threads that the main thread hands control to each frame (GameTasks_RunFrameSteps waits on them). |
 | [AFrameAngleTurnsTheWholeBody](AFrameAngleTurnsTheWholeBody.md) | engine (battle unit sprites) | The angle index in byte 0 of a body frame record turns the whole body about its ground point in the HD drawing too. |
+| [AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags](AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags.md) | engine (end of a battle) | At the end of a battle sub_1402C60E4 decides which battle units go into the save's unit records. |
 | [AfterDamageReactionChain](AfterDamageReactionChain.md) | engine (battle action result) | At the end of Battle_ApplyActionResult the unit held in g_BattleActingUnit is tested for passive reactions in a fixed order; the first one present goes to a Brave-roll helper, and the reaction executor then handles... |
 | [AfterMoveBonusGivesOneOfFour](AfterMoveBonusGivesOneOfFour.md) | engine (battle, after a move) | After a move, a unit gets at most one of the four after-move bonuses (Lifefont, Manafont, Accrue EXP, Accrue JP), the first in that order whose movement bit is set; the amounts are a tenth of max HP or MP, or a roll... |
 | [AiActionHintBitsAreAiOnly](AiActionHintBitsAreAiOnly.md) | engine (ability aux flags4) | Bytes 0..2 of an ability's flags4 are hints for the enemy AI: they change what the AI tries and how it scores it, not what the action does. |
@@ -332,6 +333,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [ScenarioSetupRowReaders](ScenarioSetupRowReaders.md) | engine (scenario setup rows, 24 bytes each) | Which bytes of a scenario setup row are read and where. |
 | [ScenarioWeatherLevelAndNightFlag](ScenarioWeatherLevelAndNightFlag.md) | engine (scene variables 35 and 36) | The weather level (0..4) and the night flag (0 / 1) that a scenario setup record gives a scene decide which variation of the battle map is drawn, bow hit chances, the movement cost of terrain, an elemental modifier... |
 | [ScenarioWordLinksRecordsByATenBitKeyAndLivesInTheBattleCapture](ScenarioWordLinksRecordsByATenBitKeyAndLivesInTheBattleCapture.md) | engine (scenario setup, battle capture) | The scenario setup records are turned into one 16-bit word per EVENT NUMBER (an 887-word array indexed by scene variable 39); a word holds a 10-bit link to another record by event number plus flag bits, and the... |
+| [SceneScriptsNameStoryCharactersByCharacterByte](SceneScriptsNameStoryCharactersByCharacterByte.md) | engine (event unit references) | An event instruction's unit reference is first looked up as an event unit number; when none matches and the reference is 1 to 73, 162 or 163, EventRef_ResolveSlot takes the unit whose character byte it is... |
 | [SceneSkipState](SceneSkipState.md) | every skippable story scene: event scripts (world map, town, battle) and movies | Whether the scene on screen can be skipped with the pause overlay + hold, and which kind of scene it is, read from memory without any input. |
 | [SceneUnitShapeIsTheQueueWord](SceneUnitShapeIsTheQueueWord.md) | engine (battle unit shape) | A scene unit's shape (sprite byte +0xA) is the sprite word of its load queue entry; a battle unit's shape byte +0x18F is written only by the unit builders and comes back in the battle snapshot, while the save keeps... |
 | [SceneWindowColourRowsOnlyCornerBytesRead](SceneWindowColourRowsOnlyCornerBytesRead.md) | engine (battle scene window colours, 6 x 20 bytes) | Of a scene window colour row (struct SceneWindowColourRow) only the twelve corner colour bytes are read; the flag dword and the fourth byte of each colour are not. |

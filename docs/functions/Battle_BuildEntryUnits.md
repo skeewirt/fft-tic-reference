@@ -26,7 +26,7 @@ Builds the battle units of the current battle from its 16 entries: fetches the e
 
 ## Referenced by
 
-- Observed behaviours: [BattleEntryDataIsFiveFilesByKey](../behaviors/BattleEntryDataIsFiveFilesByKey.md)
+- Observed behaviours: [AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags](../behaviors/AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags.md), [BattleEntryDataIsFiveFilesByKey](../behaviors/BattleEntryDataIsFiveFilesByKey.md)
 
 ## Notes
 

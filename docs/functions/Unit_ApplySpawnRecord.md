@@ -34,7 +34,7 @@ Applies a 40-byte spawn entry to a unit work record before the job and stat buil
 ## Referenced by
 
 - Called by: [Unit_BuildFromRecord](Unit_BuildFromRecord.md)
-- Observed behaviours: [LearnedAbilityBitFollowsTheSlot](../behaviors/LearnedAbilityBitFollowsTheSlot.md), [NewGameCadetsJoinFromEntryKey392](../behaviors/NewGameCadetsJoinFromEntryKey392.md), [SpawnRecordRollsBraveFaithExp](../behaviors/SpawnRecordRollsBraveFaithExp.md)
+- Observed behaviours: [AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags](../behaviors/AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags.md), [LearnedAbilityBitFollowsTheSlot](../behaviors/LearnedAbilityBitFollowsTheSlot.md), [NewGameCadetsJoinFromEntryKey392](../behaviors/NewGameCadetsJoinFromEntryKey392.md), [SpawnRecordRollsBraveFaithExp](../behaviors/SpawnRecordRollsBraveFaithExp.md)
 
 ## Notes
 

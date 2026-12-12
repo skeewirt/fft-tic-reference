@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 327, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flows: 8, Observed behaviours: 38, Tables: 29.
+Functions: 328, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flows: 8, Observed behaviours: 40, Tables: 29.
 
-## Functions (327)
+## Functions (328)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -122,6 +122,7 @@ Functions: 327, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flo
 | [EventText_NextChar](../functions/EventText_NextChar.md) | `0x140221404` | Advances through an event message byte stream by one position, following the stream's back-reference codes. |
 | [EventText_ParseChoice](../functions/EventText_ParseChoice.md) | `0x1402F0CF4` | Copies a dialogue line into a text record and finds its choice: whether it has one and on which lines it starts and ends. |
 | [EventText_ParseCommands](../functions/EventText_ParseCommands.md) | `0x1401E226C` | Scans an event window's text for command tags (<name>, <name=value>, <name(...)>), records the ones with a meaning for the window and cuts them out of the text. |
+| [EventThread_Main](../functions/EventThread_Main.md) | `0x1402F3698` | The body each of the 17 task threads runs (Boot_StartThreads creates them, 'task00'..'task16'): it calls its task's entry function, and calls it again whenever it returns. |
 | [EventThread_PumpAudioWhileBusy](../functions/EventThread_PumpAudioWhileBusy.md) | `0x140343564` | Loops, one frame at a time, until the high dword of `qword_141856AB0` (0x141856AB4) is zero; each pass services the audio command queue and hands the baton back to the scheduler. |
 | [EventThread_ReturnToEntry](../functions/EventThread_ReturnToEntry.md) | `0x1402F3710` | Restarts the calling event task thread from its saved entry context. |
 | [EventThread_Yield](../functions/EventThread_Yield.md) | `0x1402F377C` | Hands control from the calling event task back to the scheduler and sleeps until that task is resumed. |
@@ -426,10 +427,11 @@ Functions: 327, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flo
 | [WorldMapStoryEventFlow](../flows/WorldMapStoryEventFlow.md) | How the world map starts a story event and what its scene plays. |
 | [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md) | How the figure walks a road: a stretch is loaded, the step counter runs to its length, the next stretch is loaded, the last one ends the walk. |
 
-## Observed behaviours (38)
+## Observed behaviours (40)
 
 | Name | Scope | Summary |
 |---|---|---|
+| [AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags](../behaviors/AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags.md) | engine (end of a battle) | At the end of a battle sub_1402C60E4 decides which battle units go into the save's unit records. |
 | [BattleEventChecksPerTurn](../behaviors/BattleEventChecksPerTurn.md) | engine (battle turns) | When the battle checks for events (the end check, BattleMsg_Dispatch kind 8, which runs the trigger rows): twice at each unit's turn start and once after each move or action in mode 0 (BattleTurn_EventCheck), and... |
 | [CaptionLinkKinds](../behaviors/CaptionLinkKinds.md) | engine (event captions) | A Caption row's link word decides what kind of caption an event shows. |
 | [ChapterPictureFromChapterFile](../behaviors/ChapterPictureFromChapterFile.md) | engine (chapter title pictures) | A ChapterFile row tells the chapter intro whether to show a chapter picture and which picture index to use. |
@@ -452,6 +454,7 @@ Functions: 327, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flo
 | [RumourReadWritesEventVariables](../behaviors/RumourReadWritesEventVariables.md) | engine (tavern) | Reading a rumour that has a counter raises the counter once and then writes the event variables listed in its row; the variable number 102 is a prefix, not a variable. |
 | [ScenarioSetupRowReaders](../behaviors/ScenarioSetupRowReaders.md) | engine (scenario setup rows, 24 bytes each) | Which bytes of a scenario setup row are read and where. |
 | [ScenarioWordLinksRecordsByATenBitKeyAndLivesInTheBattleCapture](../behaviors/ScenarioWordLinksRecordsByATenBitKeyAndLivesInTheBattleCapture.md) | engine (scenario setup, battle capture) | The scenario setup records are turned into one 16-bit word per EVENT NUMBER (an 887-word array indexed by scene variable 39); a word holds a 10-bit link to another record by event number plus flag bits, and the... |
+| [SceneScriptsNameStoryCharactersByCharacterByte](../behaviors/SceneScriptsNameStoryCharactersByCharacterByte.md) | engine (event unit references) | An event instruction's unit reference is first looked up as an event unit number; when none matches and the reference is 1 to 73, 162 or 163, EventRef_ResolveSlot takes the unit whose character byte it is... |
 | [SceneSkipState](../behaviors/SceneSkipState.md) | every skippable story scene: event scripts (world map, town, battle) and movies | Whether the scene on screen can be skipped with the pause overlay + hold, and which kind of scene it is, read from memory without any input. |
 | [ScreenMusicComesFromBGMTransitionRows](../behaviors/ScreenMusicComesFromBGMTransitionRows.md) | engine (music) | Screens such as the title's play-mode page, the save and load list and the tavern start their music through sub_1401D9174 with a BGMTransition row number: the row names a SoundEnhanced row, whose Unknown10 is the... |
 | [SoundCuesAreRemappedBeforeTheyPlay](../behaviors/SoundCuesAreRemappedBeforeTheyPlay.md) | engine | Every sound cue goes through SoundCue_Play, which first remaps it with IdRemap_Lookup (table g_IdRemapPairs, 406 rows of 7 from/to pairs) and drops any result above 0x2B1. |

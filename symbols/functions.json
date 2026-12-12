@@ -16503,6 +16503,24 @@
       },
       "doc": "docs/functions/EventText_ParseCommands.md"
     },
+    "EventThread_Main": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:a085d3bb2b58cbf2b7e8c5d20a39ad4e69d07eb221d57b2451ccb74a13ff714c",
+            "insn_count": 32,
+            "mnemonics": "sha256:ba1aa92561fdbe110e6498fc6ffd24f27ec46c748b3ecd953d92349aedac7644",
+            "size": 120
+          },
+          "nargs": 1,
+          "rva": "0x2f3698",
+          "size": 120
+        }
+      },
+      "doc": "docs/functions/EventThread_Main.md"
+    },
     "EventThread_PumpAudioWhileBusy": {
       "area": "event-system",
       "builds": {
