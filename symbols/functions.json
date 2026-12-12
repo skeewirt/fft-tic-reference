@@ -12172,6 +12172,57 @@
       },
       "doc": "docs/functions/EquipItemList_FillEntry.md"
     },
+    "EquipNotice_FillRemovedRow": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:673a88f808bfad4e788c63b3362ed462b758ac4576a4d2fd3ef74e872a185e07",
+            "insn_count": 38,
+            "mnemonics": "sha256:7d44c2df1fb07aa844a7bdcfe964efeed41f535ac5371c9e146c7a6fe19f792b",
+            "size": 136
+          },
+          "rva": "0x28a0b0",
+          "size": 136
+        }
+      },
+      "doc": "docs/functions/EquipNotice_FillRemovedRow.md"
+    },
+    "EquipNotice_RowsGrowInsert": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:b0742b449f1cbc71a7c9da6a8ddb52ea76e894f03fb9c5437eb5ca019b9e1b09",
+            "insn_count": 48,
+            "mnemonics": "sha256:b0d6b54099dca5fc16391c2ebb4e7990eecfbcb9817ab3466d30c860089f7760",
+            "size": 593
+          },
+          "rva": "0x1c996c",
+          "size": 593
+        }
+      },
+      "doc": "docs/functions/EquipNotice_RowsGrowInsert.md"
+    },
+    "EquipNotice_ShowRemoved": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 6,
+            "calls": "sha256:ae52c5d6efd2398c649cbdd90121ad93e38d79e243135418c37653eadb97308f",
+            "insn_count": 48,
+            "mnemonics": "sha256:fc506d5f8da54c158e2488f1ef6ad9745a688c2437a59127527b93e9f8e6db89",
+            "size": 311
+          },
+          "rva": "0x12a59c",
+          "size": 311
+        }
+      },
+      "doc": "docs/functions/EquipNotice_ShowRemoved.md"
+    },
     "EquipScreen_InitVram": {
       "area": "ui-framework",
       "builds": {
@@ -16387,6 +16438,23 @@
         }
       },
       "doc": "docs/functions/FieldSchema_Run.md"
+    },
+    "FixedString64_Assign": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:d8fc8f48d2cef4fe773beb6454bb65ed6819935bf63140daea06905b6c301ddb",
+            "insn_count": 16,
+            "mnemonics": "sha256:b53d6c2a95e73a6454310f8635b363887fec61f8df0d2d972c415260c626cd52",
+            "size": 58
+          },
+          "rva": "0xfbb40",
+          "size": 58
+        }
+      },
+      "doc": "docs/functions/FixedString64_Assign.md"
     },
     "Fixed_Sqrt": {
       "area": "battle",
@@ -31943,6 +32011,23 @@
       },
       "doc": "docs/functions/Party_ReturnHandItems.md"
     },
+    "Party_SetSlotItem": {
+      "area": "unit-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:23a95cb15afafe76b2223dcfebbeeeca6782aa9edd770e2a38768991af65c631",
+            "insn_count": 48,
+            "mnemonics": "sha256:506402f938813504bb04a47adfbcf3756ce15892f10840d4cd8644ed2c42b3fa",
+            "size": 318
+          },
+          "rva": "0x288590",
+          "size": 318
+        }
+      },
+      "doc": "docs/functions/Party_SetSlotItem.md"
+    },
     "Party_WriteBackAll": {
       "area": "unit-data",
       "builds": {
@@ -33659,6 +33744,23 @@
         }
       },
       "doc": "docs/functions/RootSignature_CreateWithSampler.md"
+    },
+    "RosterCell_RefreshUnit": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 13,
+            "calls": "sha256:ec7828359f8237fbca3e979d3a2863ddabada2ad22ee4271490a1b2883ef9ef4",
+            "insn_count": 48,
+            "mnemonics": "sha256:eac252be5784e0580b9e56aeaeb06bdc1fba46ace48d425fd726afba0a93bac5",
+            "size": 875
+          },
+          "rva": "0x2c2778",
+          "size": 875
+        }
+      },
+      "doc": "docs/functions/RosterCell_RefreshUnit.md"
     },
     "SDFFontBatch_SortCompare": {
       "area": "graphics",
@@ -51594,23 +51696,6 @@
         }
       },
       "doc": "docs/functions/sub_140287D9C.md"
-    },
-    "sub_140288590": {
-      "area": "unit-data",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 4,
-            "calls": "sha256:23a95cb15afafe76b2223dcfebbeeeca6782aa9edd770e2a38768991af65c631",
-            "insn_count": 48,
-            "mnemonics": "sha256:506402f938813504bb04a47adfbcf3756ce15892f10840d4cd8644ed2c42b3fa",
-            "size": 318
-          },
-          "rva": "0x288590",
-          "size": 318
-        }
-      },
-      "doc": "docs/functions/sub_140288590.md"
     },
     "sub_140288788": {
       "area": "unit-data",

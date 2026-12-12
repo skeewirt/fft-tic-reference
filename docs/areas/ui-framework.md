@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1070, Structures: 175, Globals: 8, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 69, Tables: 233.
+Functions: 1075, Structures: 175, Globals: 9, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 69, Tables: 233.
 
-## Functions (1070)
+## Functions (1075)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -202,6 +202,9 @@ Functions: 1070, Structures: 175, Globals: 8, Registries: 35, File formats: 7, F
 | [EquipItemList_Build](../functions/EquipItemList_Build.md) | `0x1403368C0` | Builds the Equip & Abilities card's equipment list for the card row's slot kind and tab, in the saved item order, and fills its rows. |
 | [EquipItemList_BuildSorted](../functions/EquipItemList_BuildSorted.md) | `0x140336B88` | Builds the Equip & Abilities card's equipment list sorted by the chosen sort, fills its rows, and rewrites the saved item order of all five slot kinds in that sort. |
 | [EquipItemList_FillEntry](../functions/EquipItemList_FillEntry.md) | `0x140336664` | Fills one row of the Equip & Abilities card's equipment list from g_MenuList[index]: the item, its cannot-equip mark, its taken-from-nobody mark and its equipped mark, then hands the row to the list. |
+| [EquipNotice_FillRemovedRow](../functions/EquipNotice_FillRemovedRow.md) | `0x14028A0B0` | Fills one row of the 'Removed From' notice (84 bytes) for taking an item from a party unit's equipment word. |
+| [EquipNotice_RowsGrowInsert](../functions/EquipNotice_RowsGrowInsert.md) | `0x1401C996C` | Inserts one 84-byte notice row into a growable array when it is full: a new buffer of 1.5 times the capacity (at least one more row), the row copied in at its place and the old rows around it. |
+| [EquipNotice_ShowRemoved](../functions/EquipNotice_ShowRemoved.md) | `0x14012A59C` | Shows the 'Removed From' notice (the item, then the unit it was taken from) for the first queued row, or the first two when both carry the same item, and takes them off the queue. |
 | [EquipScreen_InitVram](../functions/EquipScreen_InitVram.md) | `0x14033DE68` | Uploads the palette and strips of the equipment screen to VRAM and resets the equipment lists. |
 | [EquipSlotList_SetSubTabs](../functions/EquipSlotList_SetSubTabs.md) | `0x1402A5E38` | Sets the tab row of an equipment or ability slot list from a UISubTab key and shows the tab arrows when there is more than one tab. |
 | [Errand_BoardConfirmInput](../functions/Errand_BoardConfirmInput.md) | `0x1402ED9C8` | Confirm step of an errand window (table index 9): cancel returns to the board, confirm opens the next window (kind 10). |
@@ -231,6 +234,7 @@ Functions: 1070, Structures: 175, Globals: 8, Registries: 35, File formats: 7, F
 | [FadeLayer_GetColours](../functions/FadeLayer_GetColours.md) | `0x1401D2554` | Gives the start and end colour of a fade for a fade kind. |
 | [FadeLayer_Request](../functions/FadeLayer_Request.md) | `0x1401164F0` | Registers a requester on a fade layer and, when it is the first, starts the layer's fade to full colour. |
 | [FadeLayer_SetLevel](../functions/FadeLayer_SetLevel.md) | `0x1401DDE04` | Sets a fade layer at once to a level between its start and end colour, registering or releasing the requester. |
+| [FixedString64_Assign](../functions/FixedString64_Assign.md) | `0x1400FBB40` | Copies a C string of at most 64 characters into a 64-byte fixed string. |
 | [FontPaletteBlock_Equals](../functions/FontPaletteBlock_Equals.md) | `0x1403DCB8C` | Equality test of two font palette blocks (the first 68 bytes of the 80-byte UIFontSet row) used to find an existing SDFPalette entry before appending a new one. |
 | [FreeCursor_StepFromSticks](../functions/FreeCursor_StepFromSticks.md) | `0x14016D440` | Moves a screen-space pointer (the finger cursor) from the left stick or from four direction actions and hit-tests what is under it. |
 | [GameTelemetryManager_Construct](../functions/GameTelemetryManager_Construct.md) | `0x1400B2738` | Builds the telemetry manager singleton and stores it in qword_143CD9E78. |
@@ -654,6 +658,7 @@ Functions: 1070, Structures: 175, Globals: 8, Registries: 35, File formats: 7, F
 | [PostEffectGlare_Step](../functions/PostEffectGlare_Step.md) | `0x1400D234C` | Advances the glare block's transition from its start values to its target values and rebuilds the glare chain when the spread value changed. |
 | [ProfitResultPanel_Fill](../functions/ProfitResultPanel_Fill.md) | `0x1401A5398` | Fills the result panel of a profit / bonus line: the bonus item's name or the obtained book / collection title, and the gil amount. |
 | [RangeOverlay_BuildRowMasks](../functions/RangeOverlay_BuildRowMasks.md) | `0x140389B50` | Builds the 18 row words of the range overlay diamond for a given distance. |
+| [RosterCell_RefreshUnit](../functions/RosterCell_RefreshUnit.md) | `0x1402C2778` | Rebuilds a party unit's roster cell (job, name, sprite, the combat set badge, the away state) and hands it to the roster. |
 | [ScreenReopen_Step](../functions/ScreenReopen_Step.md) | `0x1403797F8` | Step of a short controller (table index 49) that waits a few frames, then re-opens the screen whose kind is in its first dword. |
 | [ScrollBar_SetPosition](../functions/ScrollBar_SetPosition.md) | `0x14040B994` | Game setter for the native scroll bar component (vtable 0x140722238, kind 8 at node+536). |
 | [ScrollHelper_Bind](../functions/ScrollHelper_Bind.md) | `0x1402AADD8` | Binds a screen's scrolling gadget: finds the child named `VScroll` (a scroll bar node, type 8) and its guide part, records the binding and refits the gadget. |
@@ -1259,7 +1264,7 @@ Functions: 1070, Structures: 175, Globals: 8, Registries: 35, File formats: 7, F
 | [WorldMapBaseList](../structs/WorldMapBaseList.md) | 1856 | The Locations list addon of the world map (X on the map): addon +80 of the world map agent, made once by WorldMapAgent_CreateAddons from UI addon row 133. |
 | [WorldMapLocationRecord](../structs/WorldMapLocationRecord.md) | 64 | One 64-byte record per world-map location that the location-list builder accepts (location ids 0..46): what is on offer there and its state at the current story progress. |
 
-## Globals (8)
+## Globals (9)
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -1267,6 +1272,7 @@ Functions: 1070, Structures: 175, Globals: 8, Registries: 35, File formats: 7, F
 | [g_ListAlias](../globals/g_ListAlias.md) | `0x14184A9B0` | `uint8 *` | A second published alias of the list object, written by the task functions that open a list (the command task, the event runner and others). |
 | [g_ListObject](../globals/g_ListObject.md) | `0x1418716A0` | `uint8[1024]` | The static list object: u16 cell words at +0 (stride 2), a property word array at +0xA4, the bare-id array at +0x148 and five byte arrays after it. |
 | [g_ListObjectPtr](../globals/g_ListObjectPtr.md) | `0x141871698` | `uint8 *` | The published pointer to the static list object. |
+| [g_PartyUnitCount](../globals/g_PartyUnitCount.md) | `0x1437414A8` | `int16` | How many party menu records g_PartyUnits holds: the party walks of the menus run 0 .. this - 1. |
 | [g_StatusIconTileX](../globals/g_StatusIconTileX.md) | `0x143D1B588` | `uint16` | Tile x of the status/item icon the status screen last set, copied from the icon state. |
 | [g_StatusIconTileY](../globals/g_StatusIconTileY.md) | `0x143D1B58A` | `uint16` | Tile y of the status/item icon the status screen last set, copied from the icon state. |
 | [g_StatusIconWord](../globals/g_StatusIconWord.md) | `0x143D1B590` | `uint16` | The packed page-and-palette word of the status/item icon the status screen last set. |

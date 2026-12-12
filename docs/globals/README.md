@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-381 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+382 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -246,6 +246,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_NxdDefaultRow](g_NxdDefaultRow.md) | `0x1406F5ED0` | `uint8[]` | The static row an nxd entry with a negative first qword stands for (the default row CharShape_ApplyClut and the formation draw use). |
 | [g_PageListFlags](g_PageListFlags.md) | `0x140D497D0` | `event system` | uint16[128]: the word beside each entry of the shared list of the tavern pages (g_ErrandBoardList); the list builders store 0 or a per-entry flag (the replayable story event builder stores 0, Errand_BuildActiveList 8... |
 | [g_PartyCount](g_PartyCount.md) | `0x140D407BB` | `byte` | number of party members considered by Job_IsLockedForParty |
+| [g_PartyUnitCount](g_PartyUnitCount.md) | `0x1437414A8` | `int16` | How many party menu records g_PartyUnits holds: the party walks of the menus run 0 .. this - 1. |
 | [g_PartyUnits](g_PartyUnits.md) | `0x141800F50` | `data` | qword_141800F50[]: pointers to party unit records (unlock bitfield at unit+120, job levels at +202) |
 | [g_PartyUnitScratch](g_PartyUnitScratch.md) | `0x141801100` | `unit data` | Pointer to the scratch party record (g_PartyUnitScratchRecord), set by the party list sort sub_140285C30; PartyUnit_CopyToScratch fills it with a copy of one party record, which the job change and equipment menus... |
 | [g_PartyUnitScratchRecord](g_PartyUnitScratchRecord.md) | `0x143749CA0` | `unit data` | 640 bytes: the scratch party record g_PartyUnitScratch points at (a copy of one party record, PartyUnit_CopyToScratch) |

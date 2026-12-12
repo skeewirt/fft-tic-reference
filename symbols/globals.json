@@ -2160,6 +2160,15 @@
       },
       "doc": "docs/globals/g_PartyCount.md"
     },
+    "g_PartyUnitCount": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x37414a8"
+        }
+      },
+      "doc": "docs/globals/g_PartyUnitCount.md"
+    },
     "g_PartyUnitScratch": {
       "area": "",
       "builds": {

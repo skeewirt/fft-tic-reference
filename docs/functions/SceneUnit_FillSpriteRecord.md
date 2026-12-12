@@ -3,7 +3,7 @@
 - **Address:** `0x1402C2520`
 - **Area:** [Graphics](../areas/graphics.md)
 - **Prototype:** `bool SceneUnit_FillSpriteRecord(void *obj)`
-- **Callers:** sub_1402C2778 (and a function-pointer slot)
+- **Callers:** RosterCell_RefreshUnit (and a function-pointer slot)
 - **Callees:** SceneUnit_EntryById, UnitWork_BuildFromSave, Unit_ResolvePreviewShape, SpriteRecord_Fill
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -24,6 +24,10 @@ Builds a work record from the selector-scene unit entry named by the object's by
 ## State touched
 
 - Calls: [SceneUnit_EntryById](SceneUnit_EntryById.md), [UnitWork_BuildFromSave](UnitWork_BuildFromSave.md), [Unit_ResolvePreviewShape](Unit_ResolvePreviewShape.md), [SpriteRecord_Fill](SpriteRecord_Fill.md)
+
+## Referenced by
+
+- Called by: [RosterCell_RefreshUnit](RosterCell_RefreshUnit.md)
 
 ## Notes
 

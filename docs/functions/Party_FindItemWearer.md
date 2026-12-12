@@ -3,7 +3,7 @@
 - **Address:** `0x140289FAC`
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `uint16_t Party_FindItemWearer(uint8_t *out_kind, int item, uint8_t kind, const int16_t *skip, int skip_count)`
-- **Callers:** EquipItemList_FillEntry, JobChange_FillUnitEntry, sub_140333640, sub_1403358FC
+- **Callers:** EquipItemList_FillEntry, JobChange_FillUnitEntry, CombatSet_FreeItems, sub_1403358FC
 - **Callees:** not recorded
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -14,7 +14,7 @@ Finds a party unit wearing an item in one of its five equipment words, to take i
 
 ## Behavior
 
-- V: walks the party (count word_1437414A8, g_PartyUnits) and each unit's words +84..+92 (kinds 0..4), skipping the selected unit's own word of `kind` and units whose byte +359 is set.
+- V: walks the party (count g_PartyUnitCount, g_PartyUnits) and each unit's words +84..+92 (kinds 0..4), skipping the selected unit's own word of `kind` and units whose byte +359 is set (a unit away on an errand: RosterCell_RefreshUnit draws it as away with its days left).
 - V: a (unit, kind) pair listed in skip (skip_count pairs of int16) is passed over; among the rest the one with the lowest record word +0 wins, the selected unit's own other slots counted 10000 higher (so another unit is taken first).
 
 ## Referenced by
@@ -27,4 +27,4 @@ Was sub_140289FAC. Read whole in IDA (2026-12-11). Only the five words are searc
 
 ## Open questions
 
-? what the menu record byte +359 marks (a unit that lends no items); ? what the record word +0 orders.
+? what the record word +0 orders.

@@ -4,7 +4,7 @@
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `void Party_DismissSelected(void)`
 - **Callers:** JobChange_PreviewScreenStep
-- **Callees:** sub_140288590, sub_14011BA58
+- **Callees:** Party_SetSlotItem, sub_14011BA58
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -15,14 +15,14 @@ Dismisses the selected party unit (the Status screen's Dismiss, after its confir
 ## Behavior
 
 - V: only when the menu record byte +114 is not 1..3 and the save index (word +44) is below 50.
-- V: sub_140288590(unit, kind, 0) for kinds 0..4 (each item back to the inventory).
+- V: Party_SetSlotItem(unit, kind, 0) for kinds 0..4 (each item back to the inventory).
 - V: the save record's byte +1 (g_UnitSaveData + 600 * index + 1) = 0xFF.
 - V: then the roster order byte +290 of every record still in use is renumbered 0, 1, 2 ... from the lowest old value (54 records).
 - V: ends with sub_14011BA58 on the Status screen's list object +64 child when its vtable +16 answers.
 
 ## State touched
 
-- Calls: [sub_140288590](sub_140288590.md)
+- Calls: [Party_SetSlotItem](Party_SetSlotItem.md)
 
 ## Notes
 

@@ -3,7 +3,7 @@
 - **Address:** `0x1402C1D40`
 - **Area:** [Unit rendering](../areas/unit-rendering.md)
 - **Prototype:** `int Unit_BuildPreviewSpriteRecord(SpriteRecord *out, int partyIndex, unsigned char slot, char a4, char a5, char a6, char a7)`
-- **Callers:** JobTree_FillJobRecords (slot 0), sub_1402C1EA8, sub_1402C2778, sub_1402C2BFC, sub_140368B4C
+- **Callers:** JobTree_FillJobRecords (slot 0), sub_1402C1EA8, RosterCell_RefreshUnit, sub_1402C2BFC, sub_140368B4C
 - **Callees:** PreviewUnit_BuildRecord, PreviewUnit_BuildSpriteRecord, PreviewUnit_ResolveShape, sub_1400FAFB0
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -24,7 +24,7 @@ Builds the sprite record for a party unit's preview. In normal play it just forw
 
 ## Referenced by
 
-- Called by: [JobScreen_UpdateState](JobScreen_UpdateState.md)
+- Called by: [JobScreen_UpdateState](JobScreen_UpdateState.md), [RosterCell_RefreshUnit](RosterCell_RefreshUnit.md)
 
 ## Open questions
 
