@@ -26,7 +26,7 @@ Returns the job id of a party member, normalising the generic-unit marker values
 ## Referenced by
 
 - Called by: [StatusPreview_FillAbilityRows](StatusPreview_FillAbilityRows.md), [sub_140286A78](sub_140286A78.md), [sub_14028A8B0](sub_14028A8B0.md)
-- Observed behaviours: [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md), [UnitOwnJobComesFromItsCharacterMarker](../behaviors/UnitOwnJobComesFromItsCharacterMarker.md)
+- Observed behaviours: [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md), [CharacterNumberIsAlsoItsJobAndShape](../behaviors/CharacterNumberIsAlsoItsJobAndShape.md), [UnitOwnJobComesFromItsCharacterMarker](../behaviors/UnitOwnJobComesFromItsCharacterMarker.md)
 
 ## Notes
 

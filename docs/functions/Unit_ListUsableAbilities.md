@@ -11,7 +11,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Builds a unit's usable ability list for skillset a2 (ids plus cost, value, flag and availability arrays); sibling of sub_14030E368.
+Builds a unit's usable ability list for skillset a2 (ids plus cost, value, flag and availability arrays); sibling of Unit_ListLearnedSetAbilities.
 
 ## Behavior
 

@@ -15,7 +15,7 @@ Writes a story character's state variable: the scene variable the game keeps for
 ## Behavior
 
 - V: character 162 writes scene variable 1013 and character 163 variable 1012, with the value given (SceneVar_Write).
-- V: any other character walks tbl_CharacterStateVars (rows of three character bytes and a variable number, eight bytes each) and writes the variable of every row that holds the character in one of its three bytes; a character in no row writes nothing.
+- V: any other character walks tbl_CharacterStateVars (rows of eight bytes: three character numbers and the variable number, each a 16-bit word) and writes the variable of every row that holds the character in one of its three bytes; a character in no row writes nothing.
 - I: the stock rows name eleven characters, one byte each, except one row that lists 15 in all three places and another that lists 72 with the same variable (two bytes of one character).
 
 ## State touched

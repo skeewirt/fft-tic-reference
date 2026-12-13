@@ -30,7 +30,7 @@ Maps a unit job and its variant byte to the face index the portrait and unit pan
 
 ## Referenced by
 
-- Observed behaviours: [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md), [StoryTestBelowSeventyFourOrOneSixtyTwoAndThree](../behaviors/StoryTestBelowSeventyFourOrOneSixtyTwoAndThree.md), [UnitFaceIndexReadsTheTableAfterTheHdTable](../behaviors/UnitFaceIndexReadsTheTableAfterTheHdTable.md)
+- Observed behaviours: [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md), [CharacterNumberIsAlsoItsJobAndShape](../behaviors/CharacterNumberIsAlsoItsJobAndShape.md), [StoryTestBelowSeventyFourOrOneSixtyTwoAndThree](../behaviors/StoryTestBelowSeventyFourOrOneSixtyTwoAndThree.md), [UnitFaceIndexReadsTheTableAfterTheHdTable](../behaviors/UnitFaceIndexReadsTheTableAfterTheHdTable.md)
 - Reads tables: [PartyFaceIndex](../tables/PartyFaceIndex.md), [SpriteHdEntryByShape](../tables/SpriteHdEntryByShape.md)
 
 ## Notes

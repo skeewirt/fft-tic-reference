@@ -4,7 +4,7 @@
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `void BattleMenuB_BuildCommandList(int mode)`
 - **Callers:** BattleCommand_BuildMenu
-- **Callees:** sub_14030E368, Unit_ListItemCommandItems, Unit_ListThrowableItems, sub_14030E94C, Unit_ListArithmeticksSpells, sub_14030EC48, Unit_ListIaidoItems, Unit_ListAimAbilities
+- **Callees:** Unit_ListLearnedSetAbilities, Unit_ListItemCommandItems, Unit_ListThrowableItems, sub_14030E94C, Unit_ListArithmeticksSpells, sub_14030EC48, Unit_ListIaidoItems, Unit_ListAimAbilities
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -20,7 +20,7 @@ The twin of BattleMenu_BuildCommandList over the other family's globals.
 
 ## State touched
 
-- Calls: [sub_14030E368](sub_14030E368.md), [Unit_ListItemCommandItems](Unit_ListItemCommandItems.md), [Unit_ListThrowableItems](Unit_ListThrowableItems.md), [sub_14030E94C](sub_14030E94C.md), [Unit_ListArithmeticksSpells](Unit_ListArithmeticksSpells.md), [sub_14030EC48](sub_14030EC48.md), [Unit_ListIaidoItems](Unit_ListIaidoItems.md), [Unit_ListAimAbilities](Unit_ListAimAbilities.md)
+- Calls: [Unit_ListLearnedSetAbilities](Unit_ListLearnedSetAbilities.md), [Unit_ListItemCommandItems](Unit_ListItemCommandItems.md), [Unit_ListThrowableItems](Unit_ListThrowableItems.md), [sub_14030E94C](sub_14030E94C.md), [Unit_ListArithmeticksSpells](Unit_ListArithmeticksSpells.md), [sub_14030EC48](sub_14030EC48.md), [Unit_ListIaidoItems](Unit_ListIaidoItems.md), [Unit_ListAimAbilities](Unit_ListAimAbilities.md)
 - Reads: [g_InventoryCounts](../globals/g_InventoryCounts.md)
 
 ## Referenced by

@@ -24,6 +24,7 @@ Copies a unit's JobTable row into its work record: skillset, innate abilities, e
 - V: bytes 42..45 (four element masks, bits as ElementBits) go to +118..+121, which Formula_ElementAffinity reads as absorb, null, half and weak; +122 is cleared.
 - V: bytes 46, 47 and 48 are copied to +399, +400 and +398. For marker byte 130, Unit_ResolvePreviewShape returns work+399 as the sprite shape and work+400 as the palette byte, so row byte 46 is the shape id and 47 the palette for such units. Byte 48 lands in +398, which damage formulas for dragon-type units read (I: species or family).
 - V: separately, work+402 gets the skillset id of the row indexed by marker byte work[0] when that byte is below 0x4A (special characters), or is 162 or 163; otherwise 0.
+- V: +402 is the unit's own command: Unit_ListLearnedSetAbilities and Unit_IsSetAbilityLearned read a set outside the generic jobs' (5..23) and 224 from job index 0 when it equals +18 or +402, and count every place of any other such set as learned (seen live 2026-12-13: a generic-byte unit with set 29 as its second command and +402 = 0 listed every Holy Sword ability).
 - V: the three trailing bytes are zero in the stock generic rows and in rows 160 and 161 read from the running game.
 
 ## State touched
@@ -33,7 +34,7 @@ Copies a unit's JobTable row into its work record: skillset, innate abilities, e
 ## Referenced by
 
 - Called by: [UnitWork_BuildFromSave](UnitWork_BuildFromSave.md), [UnitWork_BuildPreview](UnitWork_BuildPreview.md), [UnitWork_InitFromSpawnRecord](UnitWork_InitFromSpawnRecord.md)
-- Observed behaviours: [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md), [EntryGrowthBonusesByPlayMode](../behaviors/EntryGrowthBonusesByPlayMode.md), [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md), [JobRowByteFortyEightIsCopiedToTheUnitAtBuild](../behaviors/JobRowByteFortyEightIsCopiedToTheUnitAtBuild.md), [SkillsetIdsPastTheByte](../behaviors/SkillsetIdsPastTheByte.md), [SpriteNumberStoreWidths](../behaviors/SpriteNumberStoreWidths.md), [StoryTestBelowSeventyFourOrOneSixtyTwoAndThree](../behaviors/StoryTestBelowSeventyFourOrOneSixtyTwoAndThree.md), [UnitThatBlocksItsAlliesInMoveRanges](../behaviors/UnitThatBlocksItsAlliesInMoveRanges.md)
+- Observed behaviours: [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md), [EntryGrowthBonusesByPlayMode](../behaviors/EntryGrowthBonusesByPlayMode.md), [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md), [JobRowByteFortyEightIsCopiedToTheUnitAtBuild](../behaviors/JobRowByteFortyEightIsCopiedToTheUnitAtBuild.md), [SkillsetIdsPastTheByte](../behaviors/SkillsetIdsPastTheByte.md), [SpriteNumberStoreWidths](../behaviors/SpriteNumberStoreWidths.md), [StoryCommandLearnedBitsAtJobIndexZero](../behaviors/StoryCommandLearnedBitsAtJobIndexZero.md), [StoryTestBelowSeventyFourOrOneSixtyTwoAndThree](../behaviors/StoryTestBelowSeventyFourOrOneSixtyTwoAndThree.md), [UnitThatBlocksItsAlliesInMoveRanges](../behaviors/UnitThatBlocksItsAlliesInMoveRanges.md)
 
 ## Notes
 

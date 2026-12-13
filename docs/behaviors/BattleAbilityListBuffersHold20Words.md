@@ -3,7 +3,7 @@
 - **Kind:** observed behaviour
 - **Scope:** engine (battle ability list callers)
 - **Area:** [Battle](../areas/battle.md)
-- **Affects:** [sub_14027F270](../functions/sub_14027F270.md), [sub_14030E368](../functions/sub_14030E368.md), [Unit_CommandHasUsable](../functions/Unit_CommandHasUsable.md), [BattleMenu_BuildCommandList](../functions/BattleMenu_BuildCommandList.md), [BattleMenuB_BuildCommandList](../functions/BattleMenuB_BuildCommandList.md)
+- **Affects:** [sub_14027F270](../functions/sub_14027F270.md), [Unit_ListLearnedSetAbilities](../functions/Unit_ListLearnedSetAbilities.md), [Unit_CommandHasUsable](../functions/Unit_CommandHasUsable.md), [BattleMenu_BuildCommandList](../functions/BattleMenu_BuildCommandList.md), [BattleMenuB_BuildCommandList](../functions/BattleMenuB_BuildCommandList.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 

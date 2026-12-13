@@ -2,7 +2,7 @@
 
 Unit save, work and party records, stat and growth computation, egg hatching and scripted battle entries.
 
-Functions: 89, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 19, Tables: 1.
+Functions: 89, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 22, Tables: 1.
 
 ## Functions (89)
 
@@ -120,7 +120,7 @@ Functions: 89, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 19
 | [qword_141801100](../globals/qword_141801100.md) | `0x141801100` | `PartyUnitB *` | Pointer to a 640-byte scratch party record (unk_143749CA0). |
 | [tbl_AbilityEventPairs](../globals/tbl_AbilityEventPairs.md) | `0x14071F090` | `data` | Pairs of a character byte (signed word, -1 ends the list) and a scene variable (word), 15 pairs: when a unit is dismissed on the Status screen, JobChange_PreviewScreenStep writes 12 into the variable of every pair... |
 | [tbl_CharacterMessageRows](../globals/tbl_CharacterMessageRows.md) | `0x140680DB0` | `data` | Rows of three character bytes, 73 rows (the walk ends at 0x140680E8B); the row a character byte is found in is added to a message base by AfterBattle_ListBraveFaithWarnings and AfterBattle_ListLeavingUnits. |
-| [tbl_CharacterStateVars](../globals/tbl_CharacterStateVars.md) | `0x140680E90` | `data` | Story characters' state variables: rows of eight bytes (three character bytes, then the scene variable number as a word), read by Party_WriteCharacterStateVar through the variable word; 11 rows, the walk ends at the... |
+| [tbl_CharacterStateVars](../globals/tbl_CharacterStateVars.md) | `0x140680E90` | `data` | Story characters' state variables: rows of eight bytes (three character numbers, then the scene variable number, each a 16-bit word), read by Party_WriteCharacterStateVar through the variable word; 11 rows, the walk... |
 
 ## Registries (4)
 
@@ -131,11 +131,13 @@ Functions: 89, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 19
 | [UnitIdentityIds](../registries/UnitIdentityIds.md) | A unit is identified by its marker (save record +0, the character template), not by its job (+2): the job changes, the marker stays. |
 | [VoicePatternLinkTags](../registries/VoicePatternLinkTags.md) | The tags of the typed reference in CharaName's link column (VoicePatternSituation_Resolve). |
 
-## Observed behaviours (19)
+## Observed behaviours (22)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md) | engine (every reader of the character byte) | The character byte is read in bands, and the bands are not the same for every reader: 1..3 is the leader; below 0x4A (1..73) a story character for the face, errand, roster and own-skillset readers; below 0x80 a story... |
+| [CharacterNumberIsAlsoItsJobAndShape](../behaviors/CharacterNumberIsAlsoItsJobAndShape.md) | engine (what one character byte stands for) | A story character's byte is at the same time its own job's id, its sprite shape and its row in the face, portrait code and CharaName tables: the game has no separate list of characters. |
+| [CharacterNumbersAboveTheGenericOnes](../behaviors/CharacterNumbersAboveTheGenericOnes.md) | engine data (character bytes 131..255, event unit numbers) | Above the generic markers 128..130 the stock data uses only 162..169 as character bytes, and only in the fifth entry file (keys from 512); 162 and 163 are story characters whose name rows, job names and texts are... |
 | [CharaNameVoices](../behaviors/CharaNameVoices.md) | engine (nxd.CharaName's voice link, all 1024 rows) | Each CharaName row names a voice in its link column: a fixed voice pattern (kind 124 and the pattern) or a VoicePatternSituation set the story picks from (Ramza, Delita, Argath, Zalbaag, Gaffgarion, Marach, Wiegraf... |
 | [EggsAreCountedDownAndLaidOncePerCalendarStep](../behaviors/EggsAreCountedDownAndLaidOncePerCalendarStep.md) | engine (Egg table, save records) | Once per calendar step every egg record counts down and hatches at 0; then a random roll may add a new egg from a monster parent. |
 | [EntryAbilityListsOfPreplacedUnits](../behaviors/EntryAbilityListsOfPreplacedUnits.md) | engine (battle unit build) | A pre-placed unit's OverrideEntryData row can name abilities its skillsets start with learned and abilities that the learning pass leaves out, and can turn off the JP cost of the learning. |
@@ -149,6 +151,7 @@ Functions: 89, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 19
 | [PreplacedUnitsStartWithOneByteItems](../behaviors/PreplacedUnitsStartWithOneByteItems.md) | engine (scripted battle entries) | A pre-placed unit of a scripted battle takes its starting equipment from one-byte item ids, so no item above id 255 can be a starting item. |
 | [SpecificCharacterBytesTestedInCode](../behaviors/SpecificCharacterBytesTestedInCode.md) | engine (fixed character bytes) | Besides the bands, the code tests a few character bytes by value: 15 and 72 (one character in two forms), 25, 30, 31, 42, 162 and 163. |
 | [StoryCharactersHaveStateVariables](../behaviors/StoryCharactersHaveStateVariables.md) | engine (party membership of story characters) | Twelve story characters have a scene variable of their own (974..1013) that the game writes when the character leaves or comes back: 12 dismissed or refused, 13 left with low Brave, 14 left with high Faith, 15 lost... |
+| [StoryCommandLearnedBitsAtJobIndexZero](../behaviors/StoryCommandLearnedBitsAtJobIndexZero.md) | engine (battle ability lists, AI, crystal roll) | A story character keeps the learned bits of its own job at job index 0, where a generic unit keeps Squire's; the battle lists find them through the unit's own command (+402), and a command set that is neither a... |
 | [StoryTestBelowSeventyFourOrOneSixtyTwoAndThree](../behaviors/StoryTestBelowSeventyFourOrOneSixtyTwoAndThree.md) | engine (faces, errands, roster, own skillset) | A second story-character test, byte below 0x4A or 162 / 163, decides the face, whether an errand may take the unit, which units some roster lists skip, the dismiss line and the unit's own skillset. |
 | [TheLeaderIsCharacterByteOneToThree](../behaviors/TheLeaderIsCharacterByteOneToThree.md) | engine (leader tests) | The leader is the unit whose character byte is 1, 2 or 3 (one byte per chapter form). |
 | [UnitEventFlagWord](../behaviors/UnitEventFlagWord.md) | engine (battle unit table) | A battle unit's dword +504 holds one bit per OverrideEntryData flag byte (bits 0..10) and bit 11 from the equipment build. |

@@ -1,17 +1,16 @@
-# sub_140271EFC
+# Unit_RollAbilityLearning
 
 - **Address:** `0x140271EFC`
 - **Area:** [Battle](../areas/battle.md)
-- **Prototype:** `int *__fastcall sub_140271EFC(unsigned __int8 *a1, __int64 a2, __int64 a3, __int64 a4)`
+- **Prototype:** `int *__fastcall Unit_RollAbilityLearning(unsigned __int8 *a1, __int64 a2, __int64 a3, __int64 a4)`
 - **Callers:** sub_14020435C
 - **Callees:** sub_1402723EC, Skillset_GetAbility, Rng_Percent, Battle_IsTileOccupied, __report_rangecheckfailure
-- **Proposed name:** `Unit_RollAbilityLearning`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Rolls which abilities a unit learns from the unit on the tile it names; fills the result block at dword_1411A6AB0 and returns its address.
+Rolls which abilities a unit learns from the unit on the tile it names; fills the result block g_CrystalRollResult and returns its address.
 
 ## Behavior
 
@@ -24,6 +23,8 @@ Rolls which abilities a unit learns from the unit on the tile it names; fills th
 - V: bit 0 of the result word is set when any slot was marked.
 - V (2026-11-09): the job byte +3 of either unit is never read: every row id is 74..92 or a character byte, and the indices stop at 18; the result block holds 19 job entries.
 - I: Rng_Percent(100, p) returning 0 is the success case here (the code treats `!Rng_Percent` as learned).
+- V (seen live 2026-12-13, a direct call with two battle records of the generic female byte 0x81 on one tile, the dead one a crystal with every Squire slot learned): index 0 was entered with job 74 (result +158 = 74).
+- I: so any two generic units of one sex share the Squire group (the same byte), and two story characters share index 0 only with the same byte; a story character's index 0 holds its own job's bits (StoryCommandLearnedBitsAtJobIndexZero).
 
 ## State touched
 
@@ -33,9 +34,11 @@ Rolls which abilities a unit learns from the unit on the tile it names; fills th
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md), [CrystalAbilityLearning](../flows/CrystalAbilityLearning.md)
 - Called by: [sub_14020435C](sub_14020435C.md)
-- Observed behaviours: [BardDancerRefusedBySex](../behaviors/BardDancerRefusedBySex.md), [CrystalRollMarksAbilitiesBySlotAndId](../behaviors/CrystalRollMarksAbilitiesBySlotAndId.md)
+- Observed behaviours: [BardDancerRefusedBySex](../behaviors/BardDancerRefusedBySex.md), [CrystalRollMarksAbilitiesBySlotAndId](../behaviors/CrystalRollMarksAbilitiesBySlotAndId.md), [StoryCommandLearnedBitsAtJobIndexZero](../behaviors/StoryCommandLearnedBitsAtJobIndexZero.md)
 
 ## Notes
+
+The name is ours (the database label was sub_140271EFC); the result block's name g_CrystalRollResult is ours too (dword_1411A6AB0).
 
 The walk, the 19 three-byte roll entries and the 19 64-byte bit sets of the result block are sized for the 19 stock jobs.
 

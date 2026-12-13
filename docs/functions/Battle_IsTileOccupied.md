@@ -3,7 +3,7 @@
 - **Address:** `0x140282A7C`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Battle_IsTileOccupied(int x, int y, int layer, int flags)`
-- **Callers:** sub_14027192C, sub_140271AC0, sub_140271D80, sub_140271EFC, sub_140280170, sub_1402804D8, sub_140281A64, Knockback_PickLandingLayer
+- **Callers:** sub_14027192C, sub_140271AC0, sub_140271D80, Unit_RollAbilityLearning, sub_140280170, sub_1402804D8, sub_140281A64, Knockback_PickLandingLayer
 - **Callees:** Unit_HasStatusGroup
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -31,7 +31,7 @@ Tests a map tile for the targeting cursor: bounds, terrain passability, the unit
 
 ## Referenced by
 
-- Called by: [Knockback_PickLandingLayer](Knockback_PickLandingLayer.md), [MoveFind_ProbeTile](MoveFind_ProbeTile.md), [Unit_SetTile](Unit_SetTile.md), [sub_140271AC0](sub_140271AC0.md), [sub_140271EFC](sub_140271EFC.md)
+- Called by: [Knockback_PickLandingLayer](Knockback_PickLandingLayer.md), [MoveFind_ProbeTile](MoveFind_ProbeTile.md), [Unit_RollAbilityLearning](Unit_RollAbilityLearning.md), [Unit_SetTile](Unit_SetTile.md), [sub_140271AC0](sub_140271AC0.md)
 - Observed behaviours: [MountsAreTheChocoboJobRange](../behaviors/MountsAreTheChocoboJobRange.md)
 
 ## Notes

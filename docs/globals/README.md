@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-385 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+386 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -106,6 +106,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_ContinuousBattleFlag](g_ContinuousBattleFlag.md) | `0x142FF9F04` | `battle` | Set to 1 at the first battle of a continuous sequence (ContinuousBattle_Begin) and by WorldEncounter_StartBattle (meaning: ?) |
 | [g_ContinuousBattleTimelineTable](g_ContinuousBattleTimelineTable.md) | `0x143CDA4B8` | `battle ui` | Cache of the ContinuousBattleTimeline table (231) |
 | [g_ContinuousSortieConfirmTable](g_ContinuousSortieConfirmTable.md) | `0x143CDA4B0` | `battle ui` | Cache of the ContinuousSortieConfirm table (230); read by ContinuousBattle_Begin, ContinuousBattle_PickRow, ContinuousConfirm_SetMapTitle and SaveLoadList_FillItem |
+| [g_CrystalRollResult](g_CrystalRollResult.md) | `0x1411A6AB0` | `data` | The crystal pickup roll's result block, written by Unit_RollAbilityLearning: the outcome dword at +0 (-1 nothing on the tile, 2 a crystal, \| 1 when something was learned, 4 a chest), the bits learned per job group at... |
 | [g_CurrentActionBlock](g_CurrentActionBlock.md) | `0x1418716A0` | `uint8[?]` | The current-action block Action_BuildCurrentAction fills for the AI and the action preview: command at +0, packed action word at +2, item id at +6, flags at +0x10 and the ability aux flags further in. |
 | [g_CurrentEffectNumber](g_CurrentEffectNumber.md) | `0x141D330BC` | `battle action data` | s16: the battle effect now loaded or running (-1 = none, 0..511 after the 0x1FF mask). |
 | [g_CurrentMapId](g_CurrentMapId.md) | `0x140784478` | `int` | 32-bit id of the map being loaded or in play, stored by the map load task before it calls Map_LoadBattleData; MapResource_Read indexes the per-map resource pointer tables with it; 0x77777777 means no map; the other... |
@@ -378,7 +379,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [tbl_AbilityEventPairs](tbl_AbilityEventPairs.md) | `0x14071F090` | `data` | Pairs of a character byte (signed word, -1 ends the list) and a scene variable (word), 15 pairs: when a unit is dismissed on the Status screen, JobChange_PreviewScreenStep writes 12 into the variable of every pair... |
 | [tbl_AiStatusValue](tbl_AiStatusValue.md) | `0x1407B22F0` | `battle ai` | int16[40]: how much each status (index = status id) is worth to a unit in the AI's score of a simulated outcome, on the scale where full HP is 128: Crystal / KO / Chest -192, Traitor -231, Stone / Vampire -116, Doom... |
 | [tbl_CharacterMessageRows](tbl_CharacterMessageRows.md) | `0x140680DB0` | `data` | Rows of three character bytes, 73 rows (the walk ends at 0x140680E8B); the row a character byte is found in is added to a message base by AfterBattle_ListBraveFaithWarnings and AfterBattle_ListLeavingUnits. |
-| [tbl_CharacterStateVars](tbl_CharacterStateVars.md) | `0x140680E90` | `data` | Story characters' state variables: rows of eight bytes (three character bytes, then the scene variable number as a word), read by Party_WriteCharacterStateVar through the variable word; 11 rows, the walk ends at the... |
+| [tbl_CharacterStateVars](tbl_CharacterStateVars.md) | `0x140680E90` | `data` | Story characters' state variables: rows of eight bytes (three character numbers, then the scene variable number, each a 16-bit word), read by Party_WriteCharacterStateVar through the variable word; 11 rows, the walk... |
 | [tbl_ChargeEffectKinds](tbl_ChargeEffectKinds.md) | `0x140682B98` | `battle effects` | uint8[14]: per ability charge type (g_AbilityAnim byte 0), the effect kind Effect_SelectForAbility queues as an effect starts (0 = none; stock 1 -> 2, the screen flash; 2 -> 5, the ring). |
 | [tbl_EffectObjectFrameScripts](tbl_EffectObjectFrameScripts.md) | `0x1407B07C0` | `int16[17] + scripts` | Frame scripts of the battle effect sprites: a word offset per script (from the table start), then at each a word count and (frame << 8 \| wait) words; spawn group byte +0 picks one (EffectSprites_Spawn... |
 | [tbl_GlossaryTabCategory](tbl_GlossaryTabCategory.md) | `0x14070E768` | `UI system` | dword per glossary tab: the LoreDictionary_BuildList category of the tab (4 = all). |

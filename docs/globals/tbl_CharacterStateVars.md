@@ -9,7 +9,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-Story characters' state variables: rows of eight bytes (three character bytes, then the scene variable number as a word), read by Party_WriteCharacterStateVar through the variable word; 11 rows, the walk ends at the address 0x140680EEE.
+Story characters' state variables: rows of eight bytes (three character numbers, then the scene variable number, each a 16-bit word), read by Party_WriteCharacterStateVar through the variable word; 11 rows, the walk ends at the address 0x140680EEE.
 
 ## Referenced by
 

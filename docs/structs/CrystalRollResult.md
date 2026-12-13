@@ -30,7 +30,7 @@ The block Unit_RollAbilityLearning fills at dword_1411A6AB0 (1393 bytes, the nex
 
 ## Notes
 
-Written by sub_140271EFC; sheet of each reader linked from the CrystalAbilityLearning flow.
+Written by Unit_RollAbilityLearning; sheet of each reader linked from the CrystalAbilityLearning flow.
 
 ## Open questions
 

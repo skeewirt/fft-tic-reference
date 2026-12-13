@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Unit_ListThrowableItems(int unit_slot, uint8_t command, uint8_t *out)`
 - **Callers:** BattleMenu_BuildCommandList, BattleMenuB_BuildCommandList, Unit_CommandHasUsable
-- **Callees:** `sub_14030DB88`, `sub_14030E368`, `Item_GetRecord`, `Item_GetWeaponRecord` (Item_GetWeaponRecord), `sub_1405DB690` (qsort), `__security_check_cookie`
+- **Callees:** `sub_14030DB88`, `Unit_ListLearnedSetAbilities`, `Item_GetRecord`, `Item_GetWeaponRecord` (Item_GetWeaponRecord), `sub_1405DB690` (qsort), `__security_check_cookie`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -17,7 +17,7 @@ throwable, ordered for the menu.
 
 - V: the arguments are a battle unit slot, a command id and the caller's output buffer.
 - V: it returns 0 when the unit slot has no live unit, and 0 when the command id is not 20.
-- V: it calls `sub_14030E368` to build the command's usable ability list, then converts the throw abilities 382..393
+- V: it calls `Unit_ListLearnedSetAbilities` to build the command's usable ability list, then converts the throw abilities 382..393
   into the twelve equip-category bytes of the table at `0x140789290`; the table read is at 0x14030E886.
 - V: it then scans item ids from 0 to 255 inclusive; an item numbered 256 or above is never examined.
 - V: an item is kept only when its record's equip-category byte at +5 is one of those twelve values.
@@ -40,11 +40,11 @@ throwable, ordered for the menu.
 - I: sort_order is an order key, not a price: lists sorted by it place the smaller value first.
 - V: the usable list goes to a 20-word stack list (rsp + 0xB8) and the category bytes to a 17-byte local (rsp + 0x40, cleared
   first; one byte per list entry, 0 for an entry outside 382..393); the item scan compares each item's category with the
-  first count bytes. The list has at most 16 entries (the slot loop of sub_14030E368 ends at 16).
+  first count bytes. The list has at most 16 entries (the slot loop of Unit_ListLearnedSetAbilities ends at 16).
 
 ## State touched
 
-- Calls: [sub_14030DB88](sub_14030DB88.md), [sub_14030E368](sub_14030E368.md), [Item_GetRecord](Item_GetRecord.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md)
+- Calls: [sub_14030DB88](sub_14030DB88.md), [Unit_ListLearnedSetAbilities](Unit_ListLearnedSetAbilities.md), [Item_GetRecord](Item_GetRecord.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md)
 - Reads: [g_InventoryCounts](../globals/g_InventoryCounts.md)
 
 ## Referenced by
