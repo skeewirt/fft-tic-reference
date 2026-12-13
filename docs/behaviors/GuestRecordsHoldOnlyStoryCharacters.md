@@ -3,7 +3,7 @@
 - **Kind:** observed behaviour
 - **Scope:** engine (guest records 50..53)
 - **Area:** [Unit data](../areas/unit-data.md)
-- **Affects:** [UnitWork_StoreToSaveSlot](../functions/UnitWork_StoreToSaveSlot.md), [Party_LendCharacterToGuestRecord](../functions/Party_LendCharacterToGuestRecord.md), [Party_ReturnLentCharacter](../functions/Party_ReturnLentCharacter.md), [ScenarioSetup_ApplyRecord](../functions/ScenarioSetup_ApplyRecord.md), [EventMode_Dispatch](../functions/EventMode_Dispatch.md), [sub_1402C60E4](../functions/sub_1402C60E4.md)
+- **Affects:** [UnitWork_StoreToSaveSlot](../functions/UnitWork_StoreToSaveSlot.md), [Party_LendCharacterToGuestRecord](../functions/Party_LendCharacterToGuestRecord.md), [Party_ReturnLentCharacter](../functions/Party_ReturnLentCharacter.md), [ScenarioSetup_ApplyRecord](../functions/ScenarioSetup_ApplyRecord.md), [EventMode_Dispatch](../functions/EventMode_Dispatch.md), [AfterBattle_StoreUnits](../functions/AfterBattle_StoreUnits.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 

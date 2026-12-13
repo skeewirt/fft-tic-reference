@@ -2,9 +2,9 @@
 
 Item records and categories, and the shops.
 
-Functions: 114, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 21, Tables: 33.
+Functions: 113, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 21, Tables: 33.
 
-## Functions (114)
+## Functions (113)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -88,7 +88,6 @@ Functions: 114, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [sub_1402B89F8](../functions/sub_1402B89F8.md) | `0x1402B89F8` | Returns the Item row byte +0x1A (column noun_class_2) of an item, or -1 when the row is missing. |
 | [sub_1402B8D3C](../functions/sub_1402B8D3C.md) | `0x1402B8D3C` | Returns the 2-byte head / body sub-record (added to the unit's max HP / MP, capped 999: Unit_ApplyEquipment), or null when the item is not of this kind. |
 | [sub_1402B8E04](../functions/sub_1402B8E04.md) | `0x1402B8E04` | Returns the 3-byte usable-item sub-record (I: formula, amount, status record index into the 6-byte table at 0x14080FBA0), or null when the item is not of this kind. |
-| [sub_1402C60E4](../functions/sub_1402C60E4.md) | `0x1402C60E4` | Reconciles a unit's equipment words with the inventory: every equipped item is counted, duplicates beyond the cap are sold, and the unit's slots are cleared afterwards. |
 | [sub_1402C8010](../functions/sub_1402C8010.md) | `0x1402C8010` | Sells the equipment a unit owns beyond the 99-per-item cap, the equip-side twin of the inventory overflow pass. |
 | [sub_1402C80D8](../functions/sub_1402C80D8.md) | `0x1402C80D8` | Counts the copies of an item a unit has equipped, used by the equip screens to show whether another copy is available. |
 | [sub_1402EEC2C](../functions/sub_1402EEC2C.md) | `0x1402EEC2C` | Sums the prices of the five items a party unit has equipped and adds a fixed base amount. |

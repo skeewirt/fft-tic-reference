@@ -3,7 +3,7 @@
 - **Address:** `0x14027260C`
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `void *ScenePreview_FindEntry(char key, int32_t *status)`
-- **Callers:** 17 routines (26 call sites): EventScript_Run (3), EventRef_ResolveSlot (4), sub_1402DE204 (4), sub_1402C60E4 (2), and about 11 others including sub_1400CB870, sub_140226CA0, sub_140227458, EventUnitBlock_RunTask, sub_140239144, sub_140239294, sub_140240B8C, sub_1402416C8 and sub_14033BE88.
+- **Callers:** 17 routines (26 call sites): EventScript_Run (3), EventRef_ResolveSlot (4), sub_1402DE204 (4), AfterBattle_StoreUnits (2), and about 11 others including sub_1400CB870, sub_140226CA0, sub_140227458, EventUnitBlock_RunTask, sub_140239144, sub_140239294, sub_140240B8C, sub_1402416C8 and sub_14033BE88.
 - **Callees:** None
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -22,7 +22,7 @@ Finds a preview-unit record by a one-byte key and reports how it was found throu
 
 ## Referenced by
 
-- Called by: [AfterBattle_ListBraveFaithWarnings](AfterBattle_ListBraveFaithWarnings.md), [AfterBattle_ListLeavingUnits](AfterBattle_ListLeavingUnits.md), [BattleEventCond_Eval](BattleEventCond_Eval.md), [BattleEventCond_FindUnit](BattleEventCond_FindUnit.md), [BattleUnitEditor_Run](BattleUnitEditor_Run.md), [CharaRender_LoadMapLights](CharaRender_LoadMapLights.md), [EventCmd_PlaceUnit](EventCmd_PlaceUnit.md), [EventRef_ResolveSlot](EventRef_ResolveSlot.md), [EventRef_ResolveSlotForMessage](EventRef_ResolveSlotForMessage.md), [EventUnitBlock_RunTask](EventUnitBlock_RunTask.md), [EventUnitStatus_RunMembers](EventUnitStatus_RunMembers.md), [sub_1402C60E4](sub_1402C60E4.md)
+- Called by: [AfterBattle_ListBraveFaithWarnings](AfterBattle_ListBraveFaithWarnings.md), [AfterBattle_ListLeavingUnits](AfterBattle_ListLeavingUnits.md), [AfterBattle_StoreUnits](AfterBattle_StoreUnits.md), [BattleEventCond_Eval](BattleEventCond_Eval.md), [BattleEventCond_FindUnit](BattleEventCond_FindUnit.md), [BattleUnitEditor_Run](BattleUnitEditor_Run.md), [CharaRender_LoadMapLights](CharaRender_LoadMapLights.md), [EventCmd_PlaceUnit](EventCmd_PlaceUnit.md), [EventRef_ResolveSlot](EventRef_ResolveSlot.md), [EventRef_ResolveSlotForMessage](EventRef_ResolveSlotForMessage.md), [EventUnitBlock_RunTask](EventUnitBlock_RunTask.md), [EventUnitStatus_RunMembers](EventUnitStatus_RunMembers.md)
 - Called by event opcodes: [0x45](../opcodes/README.md)
 
 ## Notes

@@ -666,6 +666,24 @@
       },
       "doc": "docs/functions/AfterBattle_ListLeavingUnits.md"
     },
+    "AfterBattle_StoreUnits": {
+      "area": "unit-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 9,
+            "calls": "sha256:0843fa1e17fe012079da71812c94bac19f862a4885f244729cbed5c4a377555d",
+            "insn_count": 48,
+            "mnemonics": "sha256:c829811c1e52974836f28403cdcac01d1d241ee5ba2ac6cb1bfdd07c6e2d2c0d",
+            "size": 1069
+          },
+          "nargs": 0,
+          "rva": "0x2c60e4",
+          "size": 1069
+        }
+      },
+      "doc": "docs/functions/AfterBattle_StoreUnits.md"
+    },
     "Ai_ActionWorthOnUnit": {
       "area": "battle",
       "builds": {
@@ -37044,6 +37062,24 @@
       },
       "doc": "docs/functions/SavePageState_Serialize.md"
     },
+    "SaveRecord_StampJoinOrder": {
+      "area": "unit-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 36,
+            "mnemonics": "sha256:26fe1516ce51728bbb24788bbfa093c5739dc504335328d33eed1128ef8cd7b4",
+            "size": 146
+          },
+          "nargs": 3,
+          "rva": "0x279508",
+          "size": 146
+        }
+      },
+      "doc": "docs/functions/SaveRecord_StampJoinOrder.md"
+    },
     "SaveShopPoach_Serialize": {
       "area": "save-data",
       "builds": {
@@ -55471,24 +55507,6 @@
         }
       },
       "doc": "docs/functions/sub_1402C53F0.md"
-    },
-    "sub_1402C60E4": {
-      "area": "items",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 9,
-            "calls": "sha256:0843fa1e17fe012079da71812c94bac19f862a4885f244729cbed5c4a377555d",
-            "insn_count": 48,
-            "mnemonics": "sha256:c829811c1e52974836f28403cdcac01d1d241ee5ba2ac6cb1bfdd07c6e2d2c0d",
-            "size": 1069
-          },
-          "nargs": 0,
-          "rva": "0x2c60e4",
-          "size": 1069
-        }
-      },
-      "doc": "docs/functions/sub_1402C60E4.md"
     },
     "sub_1402C6514": {
       "area": "event-system",

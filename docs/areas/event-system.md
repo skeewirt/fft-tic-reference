@@ -432,7 +432,7 @@ Functions: 329, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flo
 
 | Name | Scope | Summary |
 |---|---|---|
-| [AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags](../behaviors/AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags.md) | engine (end of a battle) | At the end of a battle sub_1402C60E4 decides which battle units go into the save's unit records. |
+| [AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags](../behaviors/AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags.md) | engine (end of a battle) | At the end of a battle AfterBattle_StoreUnits decides which battle units go into the save's unit records. |
 | [BattleEventChecksPerTurn](../behaviors/BattleEventChecksPerTurn.md) | engine (battle turns) | When the battle checks for events (the end check, BattleMsg_Dispatch kind 8, which runs the trigger rows): twice at each unit's turn start and once after each move or action in mode 0 (BattleTurn_EventCheck), and... |
 | [CaptionLinkKinds](../behaviors/CaptionLinkKinds.md) | engine (event captions) | A Caption row's link word decides what kind of caption an event shows. |
 | [ChapterPictureFromChapterFile](../behaviors/ChapterPictureFromChapterFile.md) | engine (chapter title pictures) | A ChapterFile row tells the chapter intro whether to show a chapter picture and which picture index to use. |

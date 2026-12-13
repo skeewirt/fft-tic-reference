@@ -3,7 +3,7 @@
 - **Kind:** observed behaviour
 - **Scope:** engine data (stock battle entries)
 - **Area:** [Battle](../areas/battle.md)
-- **Affects:** [Unit_ApplySpawnRecord](../functions/Unit_ApplySpawnRecord.md), [sub_1402C60E4](../functions/sub_1402C60E4.md), [OverrideEntry_FillUnitEntry](../functions/OverrideEntry_FillUnitEntry.md)
+- **Affects:** [Unit_ApplySpawnRecord](../functions/Unit_ApplySpawnRecord.md), [AfterBattle_StoreUnits](../functions/AfterBattle_StoreUnits.md), [OverrideEntry_FillUnitEntry](../functions/OverrideEntry_FillUnitEntry.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 

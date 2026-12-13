@@ -2,12 +2,13 @@
 
 Unit save, work and party records, stat and growth computation, egg hatching and scripted battle entries.
 
-Functions: 89, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 22, Tables: 1.
+Functions: 91, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 22, Tables: 1.
 
-## Functions (89)
+## Functions (91)
 
 | Name | Address | Purpose |
 |---|---|---|
+| [AfterBattle_StoreUnits](../functions/AfterBattle_StoreUnits.md) | `0x1402C60E4` | After a won battle, writes the battle's units back to the save records: party and guest units to their records (a unit that fell returns its equipment to the inventory and leaves), new guests to free guest records... |
 | [Battle_BuildEntryUnits](../functions/Battle_BuildEntryUnits.md) | `0x14030428C` | Builds the battle units of the current battle from its 16 entries: fetches the entry block, lets the battle's OverrideEntryData rows overwrite the entries, then places the units. |
 | [Battle_GetEntryBlock](../functions/Battle_GetEntryBlock.md) | `0x14028416C` | The 16 spawn entries (40 bytes each, 640 bytes) of the current battle inside the loaded entry data. |
 | [Battle_PlaceEntryUnits](../functions/Battle_PlaceEntryUnits.md) | `0x14027128C` | Builds battle unit i (g_PreviewUnitTable + 512 x i) from entry i for the 16 entries of a battle, decides who is placed and queues each placed unit's look. |
@@ -44,6 +45,7 @@ Functions: 89, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 22
 | [PartyUnit_SetAbilityWord](../functions/PartyUnit_SetAbilityWord.md) | `0x14028916C` | Stores one word in a party unit's ability slots (job command, second command, reaction, support, movement), writes every party unit back to its save record and, when asked, picks the unit's gear again. |
 | [PartyUnit_WriteBackToSave](../functions/PartyUnit_WriteBackToSave.md) | `0x140285744` | Writes one party unit's record back into its 600-byte save row. |
 | [Recruit_GenerateUnit](../functions/Recruit_GenerateUnit.md) | `0x140275310` | Fills a fresh save record with a newly generated unit: identity marker, starting job, birth sign, Brave and Faith, stat accumulators, equipment and sprite palette. |
+| [SaveRecord_StampJoinOrder](../functions/SaveRecord_StampJoinOrder.md) | `0x140279508` | Gives a save record that a unit just joined its two order numbers (one past the highest each live record holds) and clears its trailing 3 x 88-byte block. |
 | [sub_1400DC4C8](../functions/sub_1400DC4C8.md) | `0x1400DC4C8` | One of the battle targeting predicates: it decides whether a unit (or its target list) qualifies, and in this variant it accepts only a Mime and then walks the unit's stored target list through the caller's callback. |
 | [sub_1400DDC70](../functions/sub_1400DDC70.md) | `0x1400DDC70` | The complement of the Mime predicate: it accepts a battle unit that is not a Mime and carries a particular marker, then walks the target list looking for an entry that is flagged. |
 | [sub_1400FA7AC](../functions/sub_1400FA7AC.md) | `0x1400FA7AC` | Adds an equipped item's attribute record and added-effect statuses to a unit's status state. |

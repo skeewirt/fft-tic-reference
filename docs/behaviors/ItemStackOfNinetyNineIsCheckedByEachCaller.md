@@ -13,7 +13,7 @@ No item may be held more than 99 times (the bag count plus the copies the party 
 
 ## Behavior
 
-- V (code read): a gain while the bag + worn copies are already 99 is paid in gil (the item's sale price) instead: cmp eax, 63h after Item_CountOwnedAndEquipped in BattleMsg_Dispatch (0x140238E4E), BattleSpoils_Award (0x1402CA04C), Inventory_ReturnItem (0x14030CF05), sub_140323D1C (0x140323F8B) and sub_140364408 (0x140364667); sub_1402C60E4, sub_1402C8010 and sub_1402C80D8 test 100 (cmp eax, 64h at 0x1402C62B2, 0x1402C8075, 0x1402C8171).
+- V (code read): a gain while the bag + worn copies are already 99 is paid in gil (the item's sale price) instead: cmp eax, 63h after Item_CountOwnedAndEquipped in BattleMsg_Dispatch (0x140238E4E), BattleSpoils_Award (0x1402CA04C), Inventory_ReturnItem (0x14030CF05), sub_140323D1C (0x140323F8B) and sub_140364408 (0x140364667); AfterBattle_StoreUnits, sub_1402C8010 and sub_1402C80D8 test 100 (cmp eax, 64h at 0x1402C62B2, 0x1402C8075, 0x1402C8171).
 - V (code read): Inventory_AddWithOverflow adds, then sells the part above 99 (lea ebp, [rax-63h] at 0x14010109B) through Party_AddGil and cuts the bag count; Inventory_SellOverflow does the same for every id over 99 (cmp eax, 63h / lea edi, [rax-63h] at 0x1402846F0 / 0x1402846FC).
 - V (code read): Party_AnyItemBelow99 returns 1 when any id reaches 100 (cmp byte, 64h at 0x1402D678D).
 - V (code read): the Outfitter: sub_14019A6D0 sets the most one purchase may buy to min(gil / price, 99 - held) (mov ecx, 63h at 0x14019A73C) and sub_14019A7A8 refuses a row whose held count is 99 with message 0x1F7 (0x14019A820); sub_1402A6710 marks a row full at 99 (0x1402A69A3, 0x1402A69B6) and ShopItemList_DrawRow draws it so (0x1402A580D).

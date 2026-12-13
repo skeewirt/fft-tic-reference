@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3270 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3271 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -43,6 +43,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [AdditionalKerning_Lookup](AdditionalKerning_Lookup.md) | `0x1403BA2D4` | [UI framework](../areas/ui-framework.md) | Looks up the (left, right) glyph pair in the .ker table's std::map and returns its extra (x, y) kerning (0 when missing); builds the map first when it is dirty. |
 | [AfterBattle_ListBraveFaithWarnings](AfterBattle_ListBraveFaithWarnings.md) | `0x1402C59C4` | [Battle](../areas/battle.md) | At the end of a battle moves every party unit's Brave and Faith a quarter of the way toward their battle values and lists the units whose new Brave or Faith is near a limit, with the message each one says. |
 | [AfterBattle_ListLeavingUnits](AfterBattle_ListLeavingUnits.md) | `0x1402C5D68` | [Battle](../areas/battle.md) | At the end of a battle lists the party units whose Brave fell below 6 or whose Faith rose above 94, with the message each one says, and marks a story character's state variable as gone. |
+| [AfterBattle_StoreUnits](AfterBattle_StoreUnits.md) | `0x1402C60E4` | [Unit data](../areas/unit-data.md) | After a won battle, writes the battle's units back to the save records: party and guest units to their records (a unit that fell returns its equipment to the inventory and leaves), new guests to free guest records... |
 | [Ai_ActionWorthOnUnit](Ai_ActionWorthOnUnit.md) | `0x14038B34C` | [Battle](../areas/battle.md) | Tells the AI whether the action in g_AiCurrentAction is worth trying on unit `slot`: 0 no, 1 yes, 2 the harmful case (I: helping an enemy or hurting an ally). |
 | [Ai_ArcPathClear](Ai_ArcPathClear.md) | `0x14031278C` | [Battle](../areas/battle.md) | Walks an arc from the user to the target and tells whether no obstacle unit is hit. |
 | [Ai_BuildTargetTileMasks](Ai_BuildTargetTileMasks.md) | `0x140389554` | [Battle](../areas/battle.md) | Builds the AI's per-row bit masks of tiles an action could be aimed at, one 16-bit word per map row and height layer, and for the terrain command keeps only tiles whose terrain gives the chosen ability. |
@@ -98,7 +99,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_FindUnitNodeAt](Battle_FindUnitNodeAt.md) | `0x140260824` | [Battle](../areas/battle.md) | Returns the scene object for a unit standing at a tile coordinate, preferring the current actor when several objects match. |
 | [Battle_GetEntryBlock](Battle_GetEntryBlock.md) | `0x14028416C` | [Unit data](../areas/unit-data.md) | The 16 spawn entries (40 bytes each, 640 bytes) of the current battle inside the loaded entry data. |
 | [Battle_Init](Battle_Init.md) | `0x14020EF10` | [Battle](../areas/battle.md) | Allocates and resets the battle singletons when a battle starts: BattleControl, post-battle calculator, a 3008-byte battle object, the map-view camera manager, markers and the command menu. |
-| [Battle_InitScene](Battle_InitScene.md) | `0x1402C8818` | [Battle](../areas/battle.md) | The after-battle 'New Party Member' screen, started by event opcode 0x78 mode 7 in battle-end events: when units ask to join the party (sub_1402C60E4 lists them) it shows each one with Recruit / Refuse and waits for... |
+| [Battle_InitScene](Battle_InitScene.md) | `0x1402C8818` | [Battle](../areas/battle.md) | The after-battle 'New Party Member' screen, started by event opcode 0x78 mode 7 in battle-end events: when units ask to join the party (AfterBattle_StoreUnits lists them) it shows each one with Recruit / Refuse and... |
 | [Battle_IsTileOccupied](Battle_IsTileOccupied.md) | `0x140282A7C` | [Battle](../areas/battle.md) | Tests a map tile for the targeting cursor: bounds, terrain passability, the unit standing there and the mount exception for jobs 94..96 (the Chocobos). |
 | [Battle_JoinUnitAndLoad](Battle_JoinUnitAndLoad.md) | `0x1401F2E4C` | [Graphics](../areas/graphics.md) | The mid-battle join: runs Battle_AddJoinedUnit, then the look loader once per frame until it returns 0. |
 | [Battle_MenuClose](Battle_MenuClose.md) | `0x1402100F4` | [Battle](../areas/battle.md) | Closes the command menu for the acting unit. |
@@ -2052,6 +2053,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SaveNewFlags_Serialize](SaveNewFlags_Serialize.md) | `0x1400B73F0` | [Save data](../areas/save-data.md) | Describes a two-flag record: `is_new` and `is_newarrival`. |
 | [SaveOpenedFlag_Serialize](SaveOpenedFlag_Serialize.md) | `0x1400BFA84` | [Save data](../areas/save-data.md) | Describes an exists/opened flag pair. |
 | [SavePageState_Serialize](SavePageState_Serialize.md) | `0x1400B8698` | [Save data](../areas/save-data.md) | Describes the state of a scripted page or scene: its data table, address, flags, page and step, work value, book number and page, picture and position, music number, effect mode and ambient sound. |
+| [SaveRecord_StampJoinOrder](SaveRecord_StampJoinOrder.md) | `0x140279508` | [Unit data](../areas/unit-data.md) | Gives a save record that a unit just joined its two order numbers (one past the highest each live record holds) and clears its trailing 3 x 88-byte block. |
 | [SaveShopPoach_Serialize](SaveShopPoach_Serialize.md) | `0x1400BCDBC` | [Save data](../areas/save-data.md) | Describes shop and poach item bookkeeping: the shop new flag, the poach item count, obtain order, sort order and new flags. |
 | [SaveSlot_BuildClassicTitle](SaveSlot_BuildClassicTitle.md) | `0x14021C07C` | [Save data](../areas/save-data.md) | Builds the CLASSIC-mode slot title text: hero name, job name, level, date and location, in the classic text encoding. |
 | [SaveSlot_LoadToLive](SaveSlot_LoadToLive.md) | `0x1400C45A0` | [Save data](../areas/save-data.md) | Loads one save slot: copies it from the RAM cache into the work copy and unpacks it into the live arrays. |
@@ -2576,7 +2578,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_1402C20F0](sub_1402C20F0.md) | `0x1402C20F0` | [UI framework](../areas/ui-framework.md) | Applies an item id to the first slot that does not already hold it and updates the equip block and the stat readout. |
 | [sub_1402C4D1C](sub_1402C4D1C.md) | `0x1402C4D1C` | [Battle](../areas/battle.md) | One of the battle unit panel builders: it fills the panel rows for a unit's equipment from the unit's item slots. |
 | [sub_1402C53F0](sub_1402C53F0.md) | `0x1402C53F0` | [Battle](../areas/battle.md) | Run as a task by EventMode_DispatchTask; the part read picks the top unit of the placed party for a result page. |
-| [sub_1402C60E4](sub_1402C60E4.md) | `0x1402C60E4` | [Items and shops](../areas/items.md) | Reconciles a unit's equipment words with the inventory: every equipped item is counted, duplicates beyond the cap are sold, and the unit's slots are cleared afterwards. |
 | [sub_1402C6514](sub_1402C6514.md) | `0x1402C6514` | [Event system](../areas/event-system.md) | One of the scene-task bodies event opcode 0x78 starts (mode 5): it places the units of the scene, shows their speech balloons and unit markers, and runs until the task is stopped. |
 | [sub_1402C72B8](sub_1402C72B8.md) | `0x1402C72B8` | [Event system](../areas/event-system.md) | One of the scene-task bodies event opcode 0x78 starts (mode 6): a unit-display scene that also drives the desertion marker, built on the same balloon and unit-marker task skeleton as mode 5. |
 | [sub_1402C8010](sub_1402C8010.md) | `0x1402C8010` | [Items and shops](../areas/items.md) | Sells the equipment a unit owns beyond the 99-per-item cap, the equip-side twin of the inventory overflow pass. |

@@ -3,13 +3,13 @@
 - **Kind:** observed behaviour
 - **Scope:** engine (end of a battle)
 - **Area:** [Event system](../areas/event-system.md)
-- **Affects:** [sub_1402C60E4](../functions/sub_1402C60E4.md), [UnitWork_StoreToSaveSlot](../functions/UnitWork_StoreToSaveSlot.md), [Unit_ApplySpawnRecord](../functions/Unit_ApplySpawnRecord.md), [OverrideEntry_FillUnitEntry](../functions/OverrideEntry_FillUnitEntry.md), [Battle_BuildEntryUnits](../functions/Battle_BuildEntryUnits.md)
+- **Affects:** [AfterBattle_StoreUnits](../functions/AfterBattle_StoreUnits.md), [UnitWork_StoreToSaveSlot](../functions/UnitWork_StoreToSaveSlot.md), [Unit_ApplySpawnRecord](../functions/Unit_ApplySpawnRecord.md), [OverrideEntry_FillUnitEntry](../functions/OverrideEntry_FillUnitEntry.md), [Battle_BuildEntryUnits](../functions/Battle_BuildEntryUnits.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-At the end of a battle sub_1402C60E4 decides which battle units go into the save's unit records. Byte +6 of a battle unit carries two of the flags: bit 0x10 (copied from byte +1 of its 40-byte spawn entry) or the Traitor status makes a unit with no save record a candidate; with bit 0x01 as well it is stored at once as a guest record (50 to 53), otherwise it is listed for the 'New Party Member' screen. A story character (character byte below 0x80) is listed only when no live save record holds the same character byte.
+At the end of a battle AfterBattle_StoreUnits decides which battle units go into the save's unit records. Byte +6 of a battle unit carries two of the flags: bit 0x10 (copied from byte +1 of its 40-byte spawn entry) or the Traitor status makes a unit with no save record a candidate; with bit 0x01 as well it is stored at once as a guest record (50 to 53), otherwise it is listed for the 'New Party Member' screen. A story character (character byte below 0x80) is listed only when no live save record holds the same character byte.
 
 ## Behavior
 

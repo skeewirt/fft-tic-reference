@@ -4,7 +4,7 @@
 - **Area:** [Unit data](../areas/unit-data.md)
 - **Prototype:** `int Recruit_GenerateUnit(uint8_t *save, unsigned int kind)`
 - **Callers:** sub_14027528C (one new recruit, called by GameState_ResetParty and Party_EggUpkeep), Guild_MakeCandidates (the Warriors' Guild's 15 recruit candidates)
-- **Callees:** Unit_RollStartingStats, sub_140279328, sub_140279508
+- **Callees:** Unit_RollStartingStats, sub_140279328, SaveRecord_StampJoinOrder
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -25,11 +25,11 @@ Fills a fresh save record with a newly generated unit: identity marker, starting
 - V: the equipment words at +14..+27 are seven 16-bit words copied from bytes 5..11 of the kind's 12-byte start row: kinds 0 and 1 = 157, 186, 255, 19, 255, 255, 255; kind 2 = 157, 186, 208, 19, 255, 255, 255; kind 3 = all 255 (255 means empty).
 - V: when the flag byte +4 has bit 6 or 7 set (kinds 0, 1 and 2), each of the 20 generic jobs gets the same random 100..199 as current JP (word at +128 + 2i) and total JP (word at +174 + 2i), and the level byte +116 + i/2 is set to 0x11 (level 1 for both nibbles); the Bard slot (i = 17) is skipped for flag 0x40 and the Dancer slot (i = 18) for flag 0x80, and the bytes +124 / +125 are then set to 0x10 / 0x01, so a female unit has no Bard level and a male unit no Dancer level.
 - I: the dword at +560 is a name id: a base of 256 (male), 512 (female) or 768 (kind 3), 0 for the story kind, plus a random 0..255, redrawn until no live save record with the same marker holds it.
-- V: returns the result of sub_140279508 on the record.
+- V: returns the result of SaveRecord_StampJoinOrder on the record.
 
 ## State touched
 
-- Calls: [Unit_RollStartingStats](Unit_RollStartingStats.md)
+- Calls: [Unit_RollStartingStats](Unit_RollStartingStats.md), [SaveRecord_StampJoinOrder](SaveRecord_StampJoinOrder.md)
 
 ## Referenced by
 
