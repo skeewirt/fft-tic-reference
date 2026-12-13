@@ -2,7 +2,7 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 328, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flows: 8, Observed behaviours: 40, Tables: 29.
+Functions: 328, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flows: 8, Observed behaviours: 41, Tables: 29.
 
 ## Functions (328)
 
@@ -427,7 +427,7 @@ Functions: 328, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flo
 | [WorldMapStoryEventFlow](../flows/WorldMapStoryEventFlow.md) | How the world map starts a story event and what its scene plays. |
 | [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md) | How the figure walks a road: a stretch is loaded, the step counter runs to its length, the next stretch is loaded, the last one ends the walk. |
 
-## Observed behaviours (40)
+## Observed behaviours (41)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -463,6 +463,7 @@ Functions: 328, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flo
 | [StoryDismissesPartyUnitsByCharacterByte](../behaviors/StoryDismissesPartyUnitsByCharacterByte.md) | engine (story event scripts) | A story scene takes a unit out of the party with event opcode 0x7A, which finds the first live unit-save entry whose first byte (the character byte) equals its operand and marks it empty; the job is not compared. |
 | [StoryEventListBuildsASharedBoardArrayFromBitVariablesAndHoldsTextReferences](../behaviors/StoryEventListBuildsASharedBoardArrayFromBitVariablesAndHoldsTextReferences.md) | engine (tavern list pages, story event list) | A list of replayable story events has 78 entries: 64 plain ones that read event variables 444 to 507 and 14 special ones that read 427 to 440 (only 430, 433 and 440 can be listed); a listed entry is a 16-bit text... |
 | [StoryProgressEventVariable110DecidesWhichStoryBattleAWorldMapSiteLoads](../behaviors/StoryProgressEventVariable110DecidesWhichStoryBattleAWorldMapSiteLoads.md) | engine (story progress) | Event variable 110 holds the story's progress step. |
+| [StoryStepCountsTheStoryScenes](../behaviors/StoryStepCountsTheStoryScenes.md) | engine (story event scripts) | Event variable 110, the story step, is set by the stock Enhanced story scripts one value per story scene: each such script clears it (opcode 0xBE) and adds a fixed number (opcode 0xB0), from 1 in event 12 up to 53 in... |
 | [TavernRumoursListGossipRowsByIdTownMaskAndUnlockVariable](../behaviors/TavernRumoursListGossipRowsByIdTownMaskAndUnlockVariable.md) | engine (tavern rumours) | The tavern's Rumors list holds the nxd Gossip rows whose ids pass an availability test: ids 0..63 are walked; an id is listed when its Gossip row exists, its condition is met, and either its Gossip flag is set or the... |
 | [TestBattleModeVariable510](../behaviors/TestBattleModeVariable510.md) | engine (battle set-up) | Variable 510 marks a test battle started from the old world menu's map number entry; several battle set-up steps read it and take a shortened path. |
 | [TodaysCalendarDateIsHeldInEventVariables46And47](../behaviors/TodaysCalendarDateIsHeldInEventVariables46And47.md) | engine (calendar) | The calendar's current month and day are event variables 46 (month 1..12) and 47 (day). |

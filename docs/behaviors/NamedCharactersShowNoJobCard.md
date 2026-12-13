@@ -18,6 +18,7 @@ The Status panel draws a job card only for a unit whose own job is Squire 74 (a 
 - V (data): JobType rows 2 (Holy Knight) and 7 (Sword Saint) name Icon 0 for both cards; jobs 1, 2 (Ramza's Squire), 3 (Gallant Knight), 4 (Delita's Squire) and 7 (Argath's Squire) have job type 1, the generic Squire's.
 - V (seen live 2026-12-12): Ramza's Status panel showed no card while a generic Knight's showed his.
 - V (seen live 2026-12-12, the byte cleared for a unit in its own job): the panel drew that job's card for Ramza in his own Squire job, so the byte alone hides it; a generic unit (marker 0x81) in story job 5 had the byte clear (its own job reads 74) and drew the card its job type names.
+- V (code read + seen live 2026-12-12): the Change Job grid's popup card follows the hide byte of JobTree_FillJobRecords's mode-1 call per cell (record +0 = the cell's job, +4 = Party_GetUnitJobId, the unit's own job, +8 the sex byte): a generic job's cell (74..93) shows its card for any unit, Ramza's own Squire cell (job 1) shows none; with the byte cleared on that cell the popup drew the card its job type names. JobRecord_FillIconAndGenericFlag has three callers: sub_1402C185C and JobChange_FillUnitEntry (mode 0) and JobTree_FillJobRecords (mode 1).
 
 ## Open questions
 

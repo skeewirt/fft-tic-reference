@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-452 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+453 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -385,6 +385,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [StoryDismissesPartyUnitsByCharacterByte](StoryDismissesPartyUnitsByCharacterByte.md) | engine (story event scripts) | A story scene takes a unit out of the party with event opcode 0x7A, which finds the first live unit-save entry whose first byte (the character byte) equals its operand and marks it empty; the job is not compared. |
 | [StoryEventListBuildsASharedBoardArrayFromBitVariablesAndHoldsTextReferences](StoryEventListBuildsASharedBoardArrayFromBitVariablesAndHoldsTextReferences.md) | engine (tavern list pages, story event list) | A list of replayable story events has 78 entries: 64 plain ones that read event variables 444 to 507 and 14 special ones that read 427 to 440 (only 430, 433 and 440 can be listed); a listed entry is a 16-bit text... |
 | [StoryProgressEventVariable110DecidesWhichStoryBattleAWorldMapSiteLoads](StoryProgressEventVariable110DecidesWhichStoryBattleAWorldMapSiteLoads.md) | engine (story progress) | Event variable 110 holds the story's progress step. |
+| [StoryStepCountsTheStoryScenes](StoryStepCountsTheStoryScenes.md) | engine (story event scripts) | Event variable 110, the story step, is set by the stock Enhanced story scripts one value per story scene: each such script clears it (opcode 0xBE) and adds a fixed number (opcode 0xB0), from 1 in event 12 up to 53 in... |
 | [StoryVoiceDelayBeforeLine](StoryVoiceDelayBeforeLine.md) | engine (battle story lines) | A BraveStoryVoice row delays its spoken line by a number of seconds counted down in the battle message panel. |
 | [SystemBonusRefreshAndGrant](SystemBonusRefreshAndGrant.md) | engine (SystemBonus tables) | A system bonus is owned through an entitlement; owning it grants its contents once and may set a situation flag whose removal re-applies unit colours. |
 | [SystemParamTablesAreNeverRead](SystemParamTablesAreNeverRead.md) | engine (data tables) | The SystemParam (84) and UISystemParam (23) tables are loaded with the other tables, but no code of the game looks either of them up. |
