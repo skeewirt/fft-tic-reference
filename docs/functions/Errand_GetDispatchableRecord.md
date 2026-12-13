@@ -17,6 +17,7 @@ Returns the save record of a unit an errand may take, or null: a live, present g
 - V: returns null when the record's byte +286 is not 0, when its byte +1 is 0xFF (empty), or when bit 0x20 of its byte +4 is set.
 - V: returns null when the character byte +0 is below 0x4A or is 162 or 163; otherwise returns the record.
 - V (read in the callers' code): Errand_ConfirmDialogInput walks the records 0..49 with it and, when none qualifies, shows message 47138 instead of going on; sub_1401A2FC8 counts the records it accepts.
+- V (seen live 2026-12-13, direct calls): save index 0 (Ramza, byte 1) gave null; a recruit (byte 0x80) gave its record.
 - I: byte +286 non-zero is a unit away on an errand (the party record's +359 is read the same way by the roster), and bit 0x20 of +4 the monster kind (Recruit_GenerateUnit writes the man, woman and monster kind bits into that byte).
 
 ## State touched
