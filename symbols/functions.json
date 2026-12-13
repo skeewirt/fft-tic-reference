@@ -25483,6 +25483,24 @@
       },
       "doc": "docs/functions/Guide_TryAutoShow.md"
     },
+    "Guild_ScreenAction": {
+      "area": "unit-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 32,
+            "calls": "sha256:07b623510262f833c81d403c857573c054f2b3b7c1ee1b2fc813b97fac9dfab7",
+            "insn_count": 48,
+            "mnemonics": "sha256:7d826b87323ef4c4b0537c5faf6a024d99f1b6a3eef4be02aeb5f48fb05bad58",
+            "size": 3501
+          },
+          "nargs": 0,
+          "rva": "0x2eee30",
+          "size": 3501
+        }
+      },
+      "doc": "docs/functions/Guild_ScreenAction.md"
+    },
     "Hands_IsTwoHandGrip": {
       "area": "unit-data",
       "builds": {

@@ -25,7 +25,7 @@ Returns the voice pattern id of a unit: from its job row, else by a rule over th
 ## Referenced by
 
 - Called by: [UnitHelpMessage_PickLine](UnitHelpMessage_PickLine.md), [UnitMessage_Queue](UnitMessage_Queue.md), [UnitVoice_PlayForUnit](UnitVoice_PlayForUnit.md), [VoicePattern_HasSpellMessage](VoicePattern_HasSpellMessage.md)
-- Observed behaviours: [NameNumberReaders](../behaviors/NameNumberReaders.md), [VoicePatternChoice](../behaviors/VoicePatternChoice.md)
+- Observed behaviours: [CharaNameVoices](../behaviors/CharaNameVoices.md), [NameNumberReaders](../behaviors/NameNumberReaders.md), [VoicePatternChoice](../behaviors/VoicePatternChoice.md)
 
 ## Notes
 

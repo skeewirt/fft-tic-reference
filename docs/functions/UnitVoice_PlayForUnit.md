@@ -16,6 +16,7 @@ Plays a voice line of a given kind for a unit: the voice pattern comes from the 
 
 - V: asks Unit_GetVoicePatternId with the job byte, the name number and the flag argument, then calls UnitVoice_Request on the manager +1264 with the kind and the pattern it got.
 - V (read in the callers' code): the callers pass the unit's job byte (+3) and name number (+508), with the flag set when the unit has a save record (+2 not 0xFF); Battle_InitScene uses kind 6 when a unit joins at the after-battle screen and kind 7 when it is refused; other callers use kinds 5, 8 and 9.
+- V: Guild_ScreenAction calls it for the recruit candidate g_SelectedUnitIndex with the candidate record's job byte (+2) and name number (+0x230) and one of the kinds 2, 3 and 5 picked at random; seen live 2026-12-12: pad R3 ('Listen to Voice') on a candidate ran it with that candidate's name number.
 
 ## State touched
 
@@ -23,7 +24,8 @@ Plays a voice line of a given kind for a unit: the voice pattern comes from the 
 
 ## Referenced by
 
-- Observed behaviours: [NameNumberReaders](../behaviors/NameNumberReaders.md)
+- Called by: [Guild_ScreenAction](Guild_ScreenAction.md)
+- Observed behaviours: [CharaNameVoices](../behaviors/CharaNameVoices.md), [NameNumberReaders](../behaviors/NameNumberReaders.md)
 
 ## Notes
 
@@ -31,4 +33,4 @@ The name is ours (the database label was sub_1401D7874).
 
 ## Open questions
 
-? what kinds 5, 8 and 9 stand for.
+? what kinds 2, 3, 5, 8 and 9 stand for (the Warriors' Guild's 'Listen to Voice' picks one of 2, 3 and 5 at random).

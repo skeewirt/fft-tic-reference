@@ -23,7 +23,7 @@ Returns the voice pattern of a named character: the CharaName row's pattern reco
 ## Referenced by
 
 - Called by: [BarProfitMessage_Queue](BarProfitMessage_Queue.md)
-- Observed behaviours: [VoicePatternChoice](../behaviors/VoicePatternChoice.md)
+- Observed behaviours: [CharaNameVoices](../behaviors/CharaNameVoices.md), [VoicePatternChoice](../behaviors/VoicePatternChoice.md)
 
 ## Open questions
 

@@ -2,9 +2,9 @@
 
 Unit save, work and party records, stat and growth computation, egg hatching and scripted battle entries.
 
-Functions: 88, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 18, Tables: 1.
+Functions: 89, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 19, Tables: 1.
 
-## Functions (88)
+## Functions (89)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -18,6 +18,7 @@ Functions: 88, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 18
 | [EquipAbilityList_Build](../functions/EquipAbilityList_Build.md) | `0x140367D24` | Builds the list a row of the Equip & Abilities panel opens (second command, reaction, support or movement abilities) for the selected party unit and hands each entry to the screen's list. |
 | [EquipAbilityList_FillEntry](../functions/EquipAbilityList_FillEntry.md) | `0x140367AA0` | Fills one 180-byte list row from a 4-word ability list entry: the ability's name and icon, its job, its JP cost, and the equipped / blocked / not-learnable marks. |
 | [GameState_ResetParty](../functions/GameState_ResetParty.md) | `0x140284500` | Resets the party-wide item state for a new game or a partial reset: the roster markers, the inventory counts, the Poachers' Den stock, the item badge block and the poach arrays, then the starting inventory and gil. |
+| [Guild_ScreenAction](../functions/Guild_ScreenAction.md) | `0x1402EEE30` | The Warriors' Guild screen's action handler: it moves the screen between its pages (the Recruit list, a candidate's page, the fee, the hire) and answers the footer actions, among them 'Listen to Voice'. |
 | [Hands_IsTwoHandGrip](../functions/Hands_IsTwoHandGrip.md) | `0x140284998` | Tells whether a pair of hand words holds one weapon gripped with both hands: a two-handed weapon, or with the Doublehand flag a weapon that may be held in both hands. |
 | [Item_CanUnitEquip](../functions/Item_CanUnitEquip.md) | `0x1402886D0` | Answers whether a unit's job may equip an item, combining the job's equip-category bits with a small set of item ids the game special-cases. |
 | [Item_CanUnitEquipPreview](../functions/Item_CanUnitEquipPreview.md) | `0x140396F1C` | The preview-record twin of the equip check: it decides whether the job shown in an equip preview could equip the candidate item. |
@@ -130,11 +131,12 @@ Functions: 88, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 18
 | [UnitIdentityIds](../registries/UnitIdentityIds.md) | A unit is identified by its marker (save record +0, the character template), not by its job (+2): the job changes, the marker stays. |
 | [VoicePatternLinkTags](../registries/VoicePatternLinkTags.md) | The tags of the typed reference in CharaName's link column (VoicePatternSituation_Resolve). |
 
-## Observed behaviours (18)
+## Observed behaviours (19)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md) | engine (every reader of the character byte) | The character byte is read in bands, and the bands are not the same for every reader: 1..3 is the leader; below 0x4A (1..73) a story character for the face, errand, roster and own-skillset readers; below 0x80 a story... |
+| [CharaNameVoices](../behaviors/CharaNameVoices.md) | engine (nxd.CharaName's voice link, all 1024 rows) | Each CharaName row names a voice in its link column: a fixed voice pattern (kind 124 and the pattern) or a VoicePatternSituation set the story picks from (Ramza, Delita, Argath, Zalbaag, Gaffgarion, Marach, Wiegraf... |
 | [EggsAreCountedDownAndLaidOncePerCalendarStep](../behaviors/EggsAreCountedDownAndLaidOncePerCalendarStep.md) | engine (Egg table, save records) | Once per calendar step every egg record counts down and hatches at 0; then a random roll may add a new egg from a monster parent. |
 | [EntryAbilityListsOfPreplacedUnits](../behaviors/EntryAbilityListsOfPreplacedUnits.md) | engine (battle unit build) | A pre-placed unit's OverrideEntryData row can name abilities its skillsets start with learned and abilities that the learning pass leaves out, and can turn off the JP cost of the learning. |
 | [EntryGrowthBonusesByPlayMode](../behaviors/EntryGrowthBonusesByPlayMode.md) | engine (battle unit build) | A pre-placed unit's OverrideEntryData row can hold four arrays indexed by the play mode that add to the unit's HP and Speed growth pairs, and one word that adds to its final Speed. |

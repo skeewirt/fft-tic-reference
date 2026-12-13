@@ -25,7 +25,7 @@ Turns an id record (a kind word and an id) of a CharaName row into a voice patte
 ## Referenced by
 
 - Called by: [CharaName_GetVoicePattern](CharaName_GetVoicePattern.md)
-- Observed behaviours: [VoicePatternChoice](../behaviors/VoicePatternChoice.md)
+- Observed behaviours: [CharaNameVoices](../behaviors/CharaNameVoices.md), [VoicePatternChoice](../behaviors/VoicePatternChoice.md)
 - Resolves registries: [VoicePatternLinkTags](../registries/VoicePatternLinkTags.md)
 
 ## Notes

@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3269 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3270 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1309,6 +1309,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [GUILayerXform_MapPointFloat](GUILayerXform_MapPointFloat.md) | `0x1403F8C3C` | [UI framework](../areas/ui-framework.md) | Same transform as GUILayerXform_MapPointInt without rounding; used by GUICore_UpdateFrame to bring the pointer into UI coordinates before the hit test. |
 | [GUILayerXform_MapPointInt](GUILayerXform_MapPointInt.md) | `0x1403F8CA4` | [UI framework](../areas/ui-framework.md) | Maps an integer point through the layer's 2x3 matrix (x' = x*m0 + y*m2 + m4, y' = x*m1 + y*m3 + m5) and rounds back to integers (roundf). |
 | [GUILayerXform_Recompute](GUILayerXform_Recompute.md) | `0x1403F8A20` | [UI framework](../areas/ui-framework.md) | Recomputes a GUI layer transform (one of the window-to-UI layers at GUICore + 216 + 144 * index): a letterbox fit of the UI size into the viewport, as a forward matrix, an inverse matrix and the scale. |
+| [Guild_ScreenAction](Guild_ScreenAction.md) | `0x1402EEE30` | [Unit data](../areas/unit-data.md) | The Warriors' Guild screen's action handler: it moves the screen between its pages (the Recruit list, a candidate's page, the fee, the hire) and answers the footer actions, among them 'Listen to Voice'. |
 | [GUIList_SetCount](GUIList_SetCount.md) | `0x1402A3230` | [UI framework](../areas/ui-framework.md) | Sizes and refreshes a list gadget: it stores the row count, rebinds the name key of the list node, toggles the empty-list label and selects a tab of the list's tab row. |
 | [GUIMessageHandler_Dispatch](GUIMessageHandler_Dispatch.md) | `0x1403DC390` | [UI framework](../areas/ui-framework.md) | Maps a raw UI event id to a virtual method of the handler (1->+16, 3->+32, 4->+40, 5->+48, 6->+56, 7..14 -> +64..+120 by id, 15..21 -> +128..+176, 22..25 -> +184..+208, 26 -> +216). |
 | [GUINineGridNode_Draw](GUINineGridNode_Draw.md) | `0x1403EAF9C` | [UI framework](../areas/ui-framework.md) | Draws a Ninegrid node (runtime kind 4): the node's part cut into 3 x 3 cells by the node's own borders and drawn into the node box. |

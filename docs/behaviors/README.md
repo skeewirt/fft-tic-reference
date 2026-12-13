@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-462 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+463 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -82,6 +82,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [CharacterAndEffectColumnsNoCodeReads](CharacterAndEffectColumnsNoCodeReads.md) | engine (nxd columns of this round) | The columns of this round for which the code was searched and no reader was found, or whose stores have no reader. |
 | [CharacterByteRangesAndTheirReaders](CharacterByteRangesAndTheirReaders.md) | engine (every reader of the character byte) | The character byte is read in bands, and the bands are not the same for every reader: 1..3 is the leader; below 0x4A (1..73) a story character for the face, errand, roster and own-skillset readers; below 0x80 a story... |
 | [CharacterSkinChoiceOnTheStatusScreen](CharacterSkinChoiceOnTheStatusScreen.md) | engine (Chara, CharaColorSkin, CharCLUT) | A character whose Chara row has chara_color_skin = 1 gets a skin switch on the status screen; the chosen skin becomes the palette of the unit's sprite in previews and in battle. |
+| [CharaNameVoices](CharaNameVoices.md) | engine (nxd.CharaName's voice link, all 1024 rows) | Each CharaName row names a voice in its link column: a fixed voice pattern (kind 124 and the pattern) or a VoicePatternSituation set the story picks from (Ramza, Delita, Argath, Zalbaag, Gaffgarion, Marach, Wiegraf... |
 | [CharShapeDepthSortOffset](CharShapeDepthSortOffset.md) | engine (unit sprites) | CharShape +0x2D is a signed byte added to the unit's height coordinate before the sprite depth value is computed; +0x2E is copied into the scene object and read by nothing. |
 | [CharShapeKeyByteSites](CharShapeKeyByteSites.md) | engine (CharShape key) | CharShape_ApplyClut takes its key as a byte: the callee's zero-extending byte load of the key at 0x14026C7C0, the menu caller's byte move of the look at 0x14026E806 and the battle copy loop's byte mask at 0x14026E8D0. |
 | [CharShapeRowMissingFaultsTheFormation](CharShapeRowMissingFaultsTheFormation.md) | engine (battle formation) | The battle formation code reads a CharShape row (NXD 174) keyed by the scene unit's sprite byte and, on one path, reads the row's byte +0x2C with no row: a sprite number without a CharShape row faults. |

@@ -29,6 +29,7 @@ Sells down every inventory count above 99 and adds the gil, which is the overflo
 
 ## Referenced by
 
+- Called by: [Guild_ScreenAction](Guild_ScreenAction.md)
 - Observed behaviours: [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md)
 
 ## Notes
