@@ -2,9 +2,9 @@
 
 The schema layer for save and config records: the generic descriptor walker, the schemas for the save file and its sections, and the config file.
 
-Functions: 145, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flows: 4, Observed behaviours: 8, Tables: 10.
+Functions: 148, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flows: 4, Observed behaviours: 8, Tables: 10.
 
-## Functions (145)
+## Functions (148)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -21,6 +21,8 @@ Functions: 145, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flow
 | [ConfigVolume_Serialize](../functions/ConfigVolume_Serialize.md) | `0x1400C48FC` | Describes the volume settings: overall, music, sound effects, voice and movie volume, and the visual-effect switch. |
 | [FieldSchema_LoadFromNode](../functions/FieldSchema_LoadFromNode.md) | `0x1400B059C` | The load half of the field-schema walker: for each descriptor of a schema it looks a node up by name and decodes it into the record. |
 | [FieldSchema_Run](../functions/FieldSchema_Run.md) | `0x1400B024C` | The generic walker behind the game's save and config records: it takes a table of field descriptors and turns one in-memory record into a tree of named value nodes (or, for the other direction, fills a record from... |
+| [Party_LendCharacterToGuestRecord](../functions/Party_LendCharacterToGuestRecord.md) | `0x140326080` | Moves the save record of a party character into a free guest record (50..53) for one battle, so the battle builds the unit as a guest; the scenario setup calls it for three story events. |
+| [Party_ReturnLentCharacter](../functions/Party_ReturnLentCharacter.md) | `0x140326180` | After a battle that borrowed a party character as a guest, stores the battle unit with that character byte back into an ordinary party record and clears the lending flag. |
 | [Save_ResumeCheckpoint](../functions/Save_ResumeCheckpoint.md) | `0x1402D03D8` | After a slot load, decides whether the auto-slot checkpoint is a plain world-map one: only then it copies the checkpoint into the save work block and unpacks it to the live records. |
 | [SaveAnimUnit_Serialize](../functions/SaveAnimUnit_Serialize.md) | `0x1400B7970` | Describes one animated unit's state: animation work id, unit id, colour and colour offset, flags and animation sequence. |
 | [SaveBattleCamera_Serialize](../functions/SaveBattleCamera_Serialize.md) | `0x1400C24CC` | Describes the battle camera reserve record. |
@@ -28,6 +30,7 @@ Functions: 145, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flow
 | [SaveCameraSettings_Serialize](../functions/SaveCameraSettings_Serialize.md) | `0x1400C23B8` | Describes two camera settings (`m_zoom` and `m_fukan`). |
 | [SaveCard_Serialize](../functions/SaveCard_Serialize.md) | `0x1400B75A8` | Describes the memory-card style block header: magic, type, block entry, title, timestamp and icon. |
 | [SaveDarlavon_Serialize](../functions/SaveDarlavon_Serialize.md) | `0x1400BFC68` | Describes the Darlavon opened flag and an arrival flag. |
+| [SaveData_FindByCharacter](../functions/SaveData_FindByCharacter.md) | `0x1402752E0` | Returns the index of the first live save record (0..53) whose character byte equals the argument, or -1 when none does. |
 | [SaveData_InflateEntry](../functions/SaveData_InflateEntry.md) | `0x14003425C` | Decodes one container entry: unscrambles it and inflates it with zlib using a 32768-byte preset dictionary. |
 | [SaveData_InitHeaderStrings](../functions/SaveData_InitHeaderStrings.md) | `0x140245A88` | Fills the save-data header text slots (a title, a save-slot caption and a data description) in the language the game is running in, sets two size fields and points the slot-cache table pointer at the slot cache. |
 | [SaveData_Scramble](../functions/SaveData_Scramble.md) | `0x1400341BC` | XOR-scrambles (and unscrambles: it is its own inverse) a buffer with the container's fixed key. |

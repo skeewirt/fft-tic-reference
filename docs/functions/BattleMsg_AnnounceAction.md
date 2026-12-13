@@ -29,7 +29,7 @@ When a unit starts an action: the caster's chant (battle message kind 5, a spell
 ## Referenced by
 
 - Appears in flows: [SpokenAbilityLine](../flows/SpokenAbilityLine.md)
-- Observed behaviours: [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md)
+- Observed behaviours: [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md), [NameNumberReaders](../behaviors/NameNumberReaders.md)
 
 ## Notes
 

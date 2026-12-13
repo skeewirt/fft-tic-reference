@@ -25,6 +25,7 @@ Returns the display name of a name key: the CharaName table's name, or the unit'
 ## Referenced by
 
 - Called by: [Battle_TimelineRefresh](Battle_TimelineRefresh.md), [Battle_UnitStatusFillAlt](Battle_UnitStatusFillAlt.md)
+- Observed behaviours: [NameNumberReaders](../behaviors/NameNumberReaders.md)
 
 ## Open questions
 

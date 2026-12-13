@@ -24,9 +24,11 @@ One step of the change-job preview screen's controller: sets up the preview stat
 ## State touched
 
 - Calls: [EventVar_Write](EventVar_Write.md), [EventVar_Read](EventVar_Read.md), [JobScreen_ShowPopup](JobScreen_ShowPopup.md), [EventTask_Start](EventTask_Start.md), [EventThread_Yield](EventThread_Yield.md), [EventTask_WaitFrame](EventTask_WaitFrame.md)
+- Reads: [tbl_AbilityEventPairs](../globals/tbl_AbilityEventPairs.md)
 
 ## Referenced by
 
+- Observed behaviours: [SpecificCharacterBytesTestedInCode](../behaviors/SpecificCharacterBytesTestedInCode.md), [StoryCharactersHaveStateVariables](../behaviors/StoryCharactersHaveStateVariables.md), [StoryTestBelowSeventyFourOrOneSixtyTwoAndThree](../behaviors/StoryTestBelowSeventyFourOrOneSixtyTwoAndThree.md), [TheLeaderIsCharacterByteOneToThree](../behaviors/TheLeaderIsCharacterByteOneToThree.md)
 - Reads tables: [AbilityEventPairs](../tables/AbilityEventPairs.md)
 
 ## Notes

@@ -25,7 +25,7 @@ Copies the fields of a save unit record A into the work record C. It defines the
 ## Referenced by
 
 - Called by: [UnitWork_BuildFromSave](UnitWork_BuildFromSave.md), [UnitWork_BuildPreview](UnitWork_BuildPreview.md)
-- Observed behaviours: [AKnockedOutUnitBecomesACrystalAChestOrGetsUp](../behaviors/AKnockedOutUnitBecomesACrystalAChestOrGetsUp.md)
+- Observed behaviours: [AKnockedOutUnitBecomesACrystalAChestOrGetsUp](../behaviors/AKnockedOutUnitBecomesACrystalAChestOrGetsUp.md), [NameNumberReaders](../behaviors/NameNumberReaders.md)
 - Reads tables: [UnitSaveSlots](../tables/UnitSaveSlots.md)
 
 ## Notes

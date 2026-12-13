@@ -2,9 +2,9 @@
 
 The timed dispatch system: records, scoring, rewards, start and finish.
 
-Functions: 34, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tables: 11.
+Functions: 35, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tables: 11.
 
-## Functions (34)
+## Functions (35)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -19,6 +19,7 @@ Functions: 34, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tab
 | [Errand_ComputeRewards](../functions/Errand_ComputeRewards.md) | `0x1402D29C0` | Computes JP and gil rewards, the grade and the bonus loot for one active errand when it ends. |
 | [Errand_ConfirmDialogInput](../functions/Errand_ConfirmDialogInput.md) | `0x1402EDCC0` | Per-frame input handler of a two-choice confirmation dialog in the errand screens: moves the choice, then on confirm tests the errand list with `sub_1402EE37C` (I: that an errand is free) and that the player has... |
 | [Errand_Finish](../functions/Errand_Finish.md) | `0x14036FF30` | Ends an active errand: totals the gil, queues a result entry and applies the result. |
+| [Errand_GetDispatchableRecord](../functions/Errand_GetDispatchableRecord.md) | `0x1402EE37C` | Returns the save record of a unit an errand may take, or null: a live, present generic unit; story characters, the leader and the units of the 0x20 kind are refused. |
 | [Errand_IsAvailable](../functions/Errand_IsAvailable.md) | `0x1402CCE20` | Decides whether an errand is offered at a town right now. |
 | [Errand_IsOffered](../functions/Errand_IsOffered.md) | `0x1402EE0A4` | Whether an errand is offered at a town now: not dispatched, not completed, no delay left, and available there. |
 | [Errand_LoadRecord](../functions/Errand_LoadRecord.md) | `0x1402CCDC4` | Copies one 23-byte errand (dispatch) definition out of the executable's errand data block into 23 16-bit words, resolving the two fee fields. |

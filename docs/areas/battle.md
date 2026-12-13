@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 653, Structures: 81, Globals: 64, Registries: 12, File formats: 6, Flows: 12, Observed behaviours: 129, Tables: 94.
+Functions: 655, Structures: 81, Globals: 64, Registries: 12, File formats: 6, Flows: 12, Observed behaviours: 130, Tables: 94.
 
-## Functions (653)
+## Functions (655)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -14,6 +14,8 @@ Functions: 653, Structures: 81, Globals: 64, Registries: 12, File formats: 6, Fl
 | [Action_PickTargetEquipment](../functions/Action_PickTargetEquipment.md) | `0x1403065C4` | Chooses which equipment slot a steal or break action aims at, from the target unit's hand and body slots, and reports the chosen slot and item to the action builder. |
 | [Action_SetWeaponItem](../functions/Action_SetWeaponItem.md) | `0x1403098CC` | Fills the weapon item id of a battle action from the acting unit's equipped weapon, with 255 standing for empty hands and zero written for an empty or out-of-range id. |
 | [ActiveUnit_OverheadMark](../functions/ActiveUnit_OverheadMark.md) | `0x140265284` | Places the overhead mark of the active unit. |
+| [AfterBattle_ListBraveFaithWarnings](../functions/AfterBattle_ListBraveFaithWarnings.md) | `0x1402C59C4` | At the end of a battle moves every party unit's Brave and Faith a quarter of the way toward their battle values and lists the units whose new Brave or Faith is near a limit, with the message each one says. |
+| [AfterBattle_ListLeavingUnits](../functions/AfterBattle_ListLeavingUnits.md) | `0x1402C5D68` | At the end of a battle lists the party units whose Brave fell below 6 or whose Faith rose above 94, with the message each one says, and marks a story character's state variable as gone. |
 | [Ai_ActionWorthOnUnit](../functions/Ai_ActionWorthOnUnit.md) | `0x14038B34C` | Tells the AI whether the action in g_AiCurrentAction is worth trying on unit `slot`: 0 no, 1 yes, 2 the harmful case (I: helping an enemy or hurting an ally). |
 | [Ai_ArcPathClear](../functions/Ai_ArcPathClear.md) | `0x14031278C` | Walks an arc from the user to the target and tells whether no obstacle unit is hit. |
 | [Ai_BuildTargetTileMasks](../functions/Ai_BuildTargetTileMasks.md) | `0x140389554` | Builds the AI's per-row bit masks of tiles an action could be aimed at, one 16-bit word per map row and height layer, and for the terrain command keeps only tiles whose terrain gives the chosen ability. |
@@ -862,7 +864,7 @@ Functions: 653, Structures: 81, Globals: 64, Registries: 12, File formats: 6, Fl
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (129)
+## Observed behaviours (130)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -978,6 +980,7 @@ Functions: 653, Structures: 81, Globals: 64, Registries: 12, File formats: 6, Fl
 | [StatusScreenReadersAndIconPath](../behaviors/StatusScreenReadersAndIconPath.md) | engine | The battle Status screen lists a unit's statuses in two dword lists (gains, ailments) and reads each one's name, category, sort key and caption from its UIStatusEffect row (key id + 1); the icon path s_%03d is... |
 | [StatusSignalAndVoiceColumns](../behaviors/StatusSignalAndVoiceColumns.md) | engine (battle status effects) | Three UIStatusEffect columns decide what a status does in the battle UI: whether it is listed and raises a signal, which BattleSignal popup it shows, and which battle voice line it speaks. |
 | [StatusVisualMasks](../behaviors/StatusVisualMasks.md) | scene unit status visuals | A scene unit carries set and clear masks for status visuals; SceneUnit_ApplyStatusVisuals applies them and redraws the pose, and a scene unit build zeroes the words. |
+| [StockBattleEntriesCarryTheGuestAndOfferBits](../behaviors/StockBattleEntriesCarryTheGuestAndOfferBits.md) | engine data (stock battle entries) | In the stock entry files, 60 entries carry the guest bit 0x01 (all with a story byte below 0x80, or 162 / 163) and 69 the offer bit 0x10; the generic and monster entries that carry 0x10 never carry 0x01. |
 | [StockBattleEntryListsHoldAtMostSixteenUnits](../behaviors/StockBattleEntryListsHoldAtMostSixteenUnits.md) | engine data (battle unit counts) | Counted over the stock data, a battle's entry list (not the units on the field) holds at most 12 units in battles the commence check lets start, 12 plus a deployment of 5 making 17 listed; an entry's presence bits... |
 | [StockCuresAreInflictRowsWithTheRemoveFlag](../behaviors/StockCuresAreInflictRowsWithTheRemoveFlag.md) | engine (data of the game's tables) | Every stock cure is an added-effect (inflict) record whose flag byte holds 0x10 (remove the statuses), named by the ability's action record (byte +0x0B) or by the chemist item record (byte +2); read from the game's... |
 | [StoryVoiceDelayBeforeLine](../behaviors/StoryVoiceDelayBeforeLine.md) | engine (battle story lines) | A BraveStoryVoice row delays its spoken line by a number of seconds counted down in the battle message panel. |

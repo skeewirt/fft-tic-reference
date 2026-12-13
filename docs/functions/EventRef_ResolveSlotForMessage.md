@@ -22,6 +22,10 @@ The message code's copy of EventRef_ResolveSlot: turns a script reference id int
 
 - Calls: [ScenePreview_FindEntry](ScenePreview_FindEntry.md), [SceneObject_FindBySlot](SceneObject_FindBySlot.md), [ScenePreview_IndexOfSlot](ScenePreview_IndexOfSlot.md)
 
+## Referenced by
+
+- Observed behaviours: [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md), [UnitsAreFoundByTheirCharacterByte](../behaviors/UnitsAreFoundByTheirCharacterByte.md)
+
 ## Notes
 
 Name is ours.

@@ -30,6 +30,7 @@ Finds a preview-unit slot for a 16-bit reference, copies its 512-byte record int
 ## Referenced by
 
 - Called by event opcodes: [0xC3](../opcodes/README.md)
+- Observed behaviours: [SpecificCharacterBytesTestedInCode](../behaviors/SpecificCharacterBytesTestedInCode.md), [UnitsAreFoundByTheirCharacterByte](../behaviors/UnitsAreFoundByTheirCharacterByte.md)
 
 ## Notes
 

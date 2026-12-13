@@ -24,6 +24,10 @@ Dismisses the selected party unit (the Status screen's Dismiss, after its confir
 
 - Calls: [Party_SetSlotItem](Party_SetSlotItem.md)
 
+## Referenced by
+
+- Observed behaviours: [TheLeaderIsCharacterByteOneToThree](../behaviors/TheLeaderIsCharacterByteOneToThree.md)
+
 ## Notes
 
 Was sub_140284830. Read in IDA (2026-12-11); the write of +1 caught live with a write watch on a dismissed unit (rip 0x1402848B2), after the notice page closed.

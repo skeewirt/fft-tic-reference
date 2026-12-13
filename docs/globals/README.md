@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-382 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+385 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -375,7 +375,10 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_ZodiacClassPercent](g_ZodiacClassPercent.md) | `0x140723720` | `int32[4]` | The zodiac percent of classes 0..3: 100, 75, 125, 100 (classes 4 and 5 are the immediates 50 and 150 beside its two readers). |
 | [g_ZodiacStoneOwnerTimelineTable](g_ZodiacStoneOwnerTimelineTable.md) | `0x143CDA470` | `UI system` | Cache of the ZodiacStoneOwnerTimeline table (238); read only by ZodiacStoneBoard_Setup |
 | [qword_141801100](qword_141801100.md) | `0x141801100` | `PartyUnitB *` | Pointer to a 640-byte scratch party record (unk_143749CA0). |
+| [tbl_AbilityEventPairs](tbl_AbilityEventPairs.md) | `0x14071F090` | `data` | Pairs of a character byte (signed word, -1 ends the list) and a scene variable (word), 15 pairs: when a unit is dismissed on the Status screen, JobChange_PreviewScreenStep writes 12 into the variable of every pair... |
 | [tbl_AiStatusValue](tbl_AiStatusValue.md) | `0x1407B22F0` | `battle ai` | int16[40]: how much each status (index = status id) is worth to a unit in the AI's score of a simulated outcome, on the scale where full HP is 128: Crystal / KO / Chest -192, Traitor -231, Stone / Vampire -116, Doom... |
+| [tbl_CharacterMessageRows](tbl_CharacterMessageRows.md) | `0x140680DB0` | `data` | Rows of three character bytes, 73 rows (the walk ends at 0x140680E8B); the row a character byte is found in is added to a message base by AfterBattle_ListBraveFaithWarnings and AfterBattle_ListLeavingUnits. |
+| [tbl_CharacterStateVars](tbl_CharacterStateVars.md) | `0x140680E90` | `data` | Story characters' state variables: rows of eight bytes (three character bytes, then the scene variable number as a word), read by Party_WriteCharacterStateVar through the variable word; 11 rows, the walk ends at the... |
 | [tbl_ChargeEffectKinds](tbl_ChargeEffectKinds.md) | `0x140682B98` | `battle effects` | uint8[14]: per ability charge type (g_AbilityAnim byte 0), the effect kind Effect_SelectForAbility queues as an effect starts (0 = none; stock 1 -> 2, the screen flash; 2 -> 5, the ring). |
 | [tbl_EffectObjectFrameScripts](tbl_EffectObjectFrameScripts.md) | `0x1407B07C0` | `int16[17] + scripts` | Frame scripts of the battle effect sprites: a word offset per script (from the table start), then at each a word count and (frame << 8 \| wait) words; spawn group byte +0 picks one (EffectSprites_Spawn... |
 | [tbl_GlossaryTabCategory](tbl_GlossaryTabCategory.md) | `0x14070E768` | `UI system` | dword per glossary tab: the LoreDictionary_BuildList category of the tab (4 = all). |

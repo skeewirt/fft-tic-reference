@@ -2,9 +2,9 @@
 
 Unit save, work and party records, stat and growth computation, egg hatching and scripted battle entries.
 
-Functions: 86, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 10, Tables: 1.
+Functions: 88, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 18, Tables: 1.
 
-## Functions (86)
+## Functions (88)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -27,9 +27,11 @@ Functions: 86, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 10
 | [Party_EggUpkeep](../functions/Party_EggUpkeep.md) | `0x140289900` | Per-step upkeep of monster eggs over the 54 save slots: counts down existing eggs and hatches them, and may also create a new egg from a monster that carries an Egg key. |
 | [Party_GetSlotState](../functions/Party_GetSlotState.md) | `0x140289298` | Returns the availability state of one party slot: usable, absent, blocked or a special job, as a small signed code. |
 | [Party_GetSlotStateSpecial](../functions/Party_GetSlotStateSpecial.md) | `0x140289320` | Wrapper around the party slot check that replaces the usable result with the special-job code for jobs 161 and 164. |
+| [Party_MarkCharacterGone](../functions/Party_MarkCharacterGone.md) | `0x1402C5178` | Sets the state variable of the character a unit is (Party_WriteCharacterStateVar) to the given value when the unit leaves; for the two bytes 15 and 72 only when no other save record still holds either. |
 | [Party_ReturnHandItems](../functions/Party_ReturnHandItems.md) | `0x140288A24` | Returns a party unit's equipment to the inventory and clears its slots, with special handling for the two-handed and dual-wield cases. |
 | [Party_SetSlotItem](../functions/Party_SetSlotItem.md) | `0x140288590` | Puts an item into one of a party unit's five equipment words (0 takes the item off): the old item goes back to the inventory, the hands are kept in the game's order. |
 | [Party_WriteBackAll](../functions/Party_WriteBackAll.md) | `0x140285A6C` | Writes every party unit's menu record back to its save record (PartyUnit_WriteBackToSave for each). |
+| [Party_WriteCharacterStateVar](../functions/Party_WriteCharacterStateVar.md) | `0x1402C50E4` | Writes a story character's state variable: the scene variable the game keeps for that character, found from its character byte. |
 | [PartyMenu_EquipAbilityWord](../functions/PartyMenu_EquipAbilityWord.md) | `0x140333338` | Equips one ability list word into an ability slot of the selected party unit (the Equip & Abilities lists and the combat sets): it checks the word's list flags, then stores the plain id through PartyUnit_SetAbilityWord. |
 | [PartyUnit_BuildPreviewStats](../functions/PartyUnit_BuildPreviewStats.md) | `0x140286FEC` | Fills two small stat blocks with what a party unit would have after a job, equipment or ability change, through UnitWork_BuildPreview and PartyUnit_FillFromWork. |
 | [PartyUnit_CopyToScratch](../functions/PartyUnit_CopyToScratch.md) | `0x140289894` | Copies party record `index` (g_PartyUnits[index], 640 bytes) whole into the scratch party record that g_PartyUnitScratch points at. |
@@ -105,7 +107,7 @@ Functions: 86, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 10
 | [UnitSaveRecordEggFields](../structs/UnitSaveRecordEggFields.md) | 600 | The save record bytes that make a monster an egg (g_UnitSaveData, 600 bytes per record). |
 | [UnitWorkRecord](../structs/UnitWorkRecord.md) | 512 | The working copy of a unit: the 21 battle units (g_BattleUnits) and temporary copies for previews and the job screens. |
 
-## Globals (6)
+## Globals (9)
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -115,6 +117,9 @@ Functions: 86, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 10
 | [g_UnitEquipOverride](../globals/g_UnitEquipOverride.md) | `0x14184A680` | `uint16[]` | Five override equipment words per unit, ten bytes per unit index: when the pair is non-zero the equip pickers use it in place of the unit record's own hand words. |
 | [g_UnitSaveData](../globals/g_UnitSaveData.md) | `0x1411A7D10` | `data` | 54 x 600 bytes; builder sub_140275C70 -> sub_140275B84 -> sub_140276758 |
 | [qword_141801100](../globals/qword_141801100.md) | `0x141801100` | `PartyUnitB *` | Pointer to a 640-byte scratch party record (unk_143749CA0). |
+| [tbl_AbilityEventPairs](../globals/tbl_AbilityEventPairs.md) | `0x14071F090` | `data` | Pairs of a character byte (signed word, -1 ends the list) and a scene variable (word), 15 pairs: when a unit is dismissed on the Status screen, JobChange_PreviewScreenStep writes 12 into the variable of every pair... |
+| [tbl_CharacterMessageRows](../globals/tbl_CharacterMessageRows.md) | `0x140680DB0` | `data` | Rows of three character bytes, 73 rows (the walk ends at 0x140680E8B); the row a character byte is found in is added to a message base by AfterBattle_ListBraveFaithWarnings and AfterBattle_ListLeavingUnits. |
+| [tbl_CharacterStateVars](../globals/tbl_CharacterStateVars.md) | `0x140680E90` | `data` | Story characters' state variables: rows of eight bytes (three character bytes, then the scene variable number as a word), read by Party_WriteCharacterStateVar through the variable word; 11 rows, the walk ends at the... |
 
 ## Registries (4)
 
@@ -125,19 +130,27 @@ Functions: 86, Structures: 5, Globals: 6, Registries: 4, Observed behaviours: 10
 | [UnitIdentityIds](../registries/UnitIdentityIds.md) | A unit is identified by its marker (save record +0, the character template), not by its job (+2): the job changes, the marker stays. |
 | [VoicePatternLinkTags](../registries/VoicePatternLinkTags.md) | The tags of the typed reference in CharaName's link column (VoicePatternSituation_Resolve). |
 
-## Observed behaviours (10)
+## Observed behaviours (18)
 
 | Name | Scope | Summary |
 |---|---|---|
+| [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md) | engine (every reader of the character byte) | The character byte is read in bands, and the bands are not the same for every reader: 1..3 is the leader; below 0x4A (1..73) a story character for the face, errand, roster and own-skillset readers; below 0x80 a story... |
 | [EggsAreCountedDownAndLaidOncePerCalendarStep](../behaviors/EggsAreCountedDownAndLaidOncePerCalendarStep.md) | engine (Egg table, save records) | Once per calendar step every egg record counts down and hatches at 0; then a random roll may add a new egg from a monster parent. |
 | [EntryAbilityListsOfPreplacedUnits](../behaviors/EntryAbilityListsOfPreplacedUnits.md) | engine (battle unit build) | A pre-placed unit's OverrideEntryData row can name abilities its skillsets start with learned and abilities that the learning pass leaves out, and can turn off the JP cost of the learning. |
 | [EntryGrowthBonusesByPlayMode](../behaviors/EntryGrowthBonusesByPlayMode.md) | engine (battle unit build) | A pre-placed unit's OverrideEntryData row can hold four arrays indexed by the play mode that add to the unit's HP and Speed growth pairs, and one word that adds to its final Speed. |
 | [GeneratedUnitPassivesReadOnlySlots16To21](../behaviors/GeneratedUnitPassivesReadOnlySlots16To21.md) | engine (generated units) | A generated unit's 'random' reaction, support or movement request picks among slots 16..21 of the generic jobs' skillsets only, testing the third learned byte; a passive in another slot is never picked for it. |
+| [GuestRecordsHoldOnlyStoryCharacters](../behaviors/GuestRecordsHoldOnlyStoryCharacters.md) | engine (guest records 50..53) | Only a unit whose character byte is below 0x80, or 162 / 163, can be stored in a guest record: for any other byte the guest flag is dropped when the unit is written back. |
 | [JobRowByteFortyEightIsCopiedToTheUnitAtBuild](../behaviors/JobRowByteFortyEightIsCopiedToTheUnitAtBuild.md) | engine (job table) | The last byte of the 49-byte job row is read when a unit's job state is built: it is copied to the unit work record and read from there by the dragon formulas, so it is not an unread byte. |
+| [NameNumberReaders](../behaviors/NameNumberReaders.md) | engine (every reader of the name number) | The name number (save record +0x230, battle unit +508, the row of the CharaName table) chooses the name shown, the voice, the unit's help line and some story tests; it is kept apart from the name text (save record... |
 | [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md) | engine (battle unit record) | A battle unit's reactions, supports and movement abilities are kept as an 88-bit map (ids 422..509) in bytes +0x94..+0x9E of its record, rebuilt from the innate ability words and the three equipped words; the game's... |
 | [PerJobSlotStateLayouts](../behaviors/PerJobSlotStateLayouts.md) | engine (party, battle and save unit records) | Per-job state (learned flags, level nibbles, JP, total JP) sits in several unit layouts at different offsets, indexed by the job slot that Job_IdToIndex returns. |
 | [PreplacedUnitsStartWithOneByteItems](../behaviors/PreplacedUnitsStartWithOneByteItems.md) | engine (scripted battle entries) | A pre-placed unit of a scripted battle takes its starting equipment from one-byte item ids, so no item above id 255 can be a starting item. |
+| [SpecificCharacterBytesTestedInCode](../behaviors/SpecificCharacterBytesTestedInCode.md) | engine (fixed character bytes) | Besides the bands, the code tests a few character bytes by value: 15 and 72 (one character in two forms), 25, 30, 31, 42, 162 and 163. |
+| [StoryCharactersHaveStateVariables](../behaviors/StoryCharactersHaveStateVariables.md) | engine (party membership of story characters) | Twelve story characters have a scene variable of their own (974..1013) that the game writes when the character leaves or comes back: 12 dismissed or refused, 13 left with low Brave, 14 left with high Faith, 15 lost... |
+| [StoryTestBelowSeventyFourOrOneSixtyTwoAndThree](../behaviors/StoryTestBelowSeventyFourOrOneSixtyTwoAndThree.md) | engine (faces, errands, roster, own skillset) | A second story-character test, byte below 0x4A or 162 / 163, decides the face, whether an errand may take the unit, which units some roster lists skip, the dismiss line and the unit's own skillset. |
+| [TheLeaderIsCharacterByteOneToThree](../behaviors/TheLeaderIsCharacterByteOneToThree.md) | engine (leader tests) | The leader is the unit whose character byte is 1, 2 or 3 (one byte per chapter form). |
 | [UnitEventFlagWord](../behaviors/UnitEventFlagWord.md) | engine (battle unit table) | A battle unit's dword +504 holds one bit per OverrideEntryData flag byte (bits 0..10) and bit 11 from the equipment build. |
+| [UnitsAreFoundByTheirCharacterByte](../behaviors/UnitsAreFoundByTheirCharacterByte.md) | engine (lookups by character byte) | Several parts of the game find a unit by its character byte alone: scene scripts and battle conditions name story characters by it, a battle entry builds a party member from the first save record with its byte, a... |
 | [WarriorsGuildCandidatesAreMadeEachVisit](../behaviors/WarriorsGuildCandidatesAreMadeEachVisit.md) | engine (Warriors' Guild recruit list) | The Warriors' Guild's recruit list is 15 candidate records of 564 bytes at 0x1408E6CB0 (the first 564 bytes of a save record's layout), made by Guild_MakeCandidates once per visit of the town (at the first Recruit... |
 
 ## Tables (1)

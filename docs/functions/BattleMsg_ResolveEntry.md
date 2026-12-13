@@ -36,7 +36,7 @@ Renders one battle message record entry: reads its kind and id, resolves the tex
 ## Referenced by
 
 - Called by: [sub_1401EC01C](sub_1401EC01C.md)
-- Observed behaviours: [AbilityTextKeysPast2047](../behaviors/AbilityTextKeysPast2047.md)
+- Observed behaviours: [AbilityTextKeysPast2047](../behaviors/AbilityTextKeysPast2047.md), [NameNumberReaders](../behaviors/NameNumberReaders.md)
 
 ## Notes
 

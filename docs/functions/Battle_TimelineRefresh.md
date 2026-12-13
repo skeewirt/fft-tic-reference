@@ -39,6 +39,7 @@ Refreshes the Combat Timeline panel: builds the forecast, copies it into `g_Turn
 
 - Appears in flows: [BattleTimelineCameraFlow](../flows/BattleTimelineCameraFlow.md)
 - Called by: [Battle_TimelineFocusCamera](Battle_TimelineFocusCamera.md)
+- Observed behaviours: [NameNumberReaders](../behaviors/NameNumberReaders.md)
 
 ## Notes
 

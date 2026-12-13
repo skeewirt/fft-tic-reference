@@ -24,6 +24,7 @@ Picks, at random, one help line of the unit's voice pattern and opens it as a Pa
 ## Referenced by
 
 - Called by: [UnitMessage_Queue](UnitMessage_Queue.md)
+- Observed behaviours: [NameNumberReaders](../behaviors/NameNumberReaders.md)
 
 ## Open questions
 

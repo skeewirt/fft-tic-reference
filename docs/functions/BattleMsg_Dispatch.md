@@ -40,7 +40,7 @@ Fills the battle message record from an event: switches on the message kind and 
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md), [BattleEventStartFlow](../flows/BattleEventStartFlow.md)
 - Called by: [BattleAct_EndStep](BattleAct_EndStep.md), [BattleMsg_AnnounceAction](BattleMsg_AnnounceAction.md), [BattleMsg_PopQueue](BattleMsg_PopQueue.md), [BattleTurn_EndEventCheck](BattleTurn_EndEventCheck.md), [BattleTurn_EventCheck](BattleTurn_EventCheck.md), [Battle_ShowJobLevelUp](Battle_ShowJobLevelUp.md), [Battle_ShowUnitLevelUp](Battle_ShowUnitLevelUp.md), [sub_14020435C](sub_14020435C.md)
-- Observed behaviours: [BattleEventChecksPerTurn](../behaviors/BattleEventChecksPerTurn.md), [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md), [TestBattleModeVariable510](../behaviors/TestBattleModeVariable510.md)
+- Observed behaviours: [BattleEventChecksPerTurn](../behaviors/BattleEventChecksPerTurn.md), [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md), [TestBattleModeVariable510](../behaviors/TestBattleModeVariable510.md), [TheLeaderIsCharacterByteOneToThree](../behaviors/TheLeaderIsCharacterByteOneToThree.md), [UnitsAreFoundByTheirCharacterByte](../behaviors/UnitsAreFoundByTheirCharacterByte.md)
 - Reads tables: [BattleMenuSteps](../tables/BattleMenuSteps.md)
 
 ## Notes

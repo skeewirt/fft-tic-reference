@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 328, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flows: 8, Observed behaviours: 41, Tables: 29.
+Functions: 329, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flows: 8, Observed behaviours: 41, Tables: 29.
 
-## Functions (328)
+## Functions (329)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -309,6 +309,7 @@ Functions: 328, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flo
 | [TavernRumours_BuildList](../functions/TavernRumours_BuildList.md) | `0x14036EE50` | Builds the tavern's Rumors list: walks rumour ids 0..63, keeps the ones the current town may show, and pushes each into the list widget with its new marker. |
 | [Town_IsMarked](../functions/Town_IsMarked.md) | `0x1401DF4F0` | Tells whether a town carries the 'marked' state that settlement opcode 42 tests. |
 | [UIAddonFFTOEvent_vfunc_2](../functions/UIAddonFFTOEvent_vfunc_2.md) | `0x140137B80` | The event window's UI event handler: hides and shows its balloons, and passes its option nodes' focus and press events to the event agent. |
+| [UnitVoice_PlayForUnit](../functions/UnitVoice_PlayForUnit.md) | `0x1401D7874` | Plays a voice line of a given kind for a unit: the voice pattern comes from the unit's job and name number, and the request goes to the unit voice player. |
 | [UnitVoice_Request](../functions/UnitVoice_Request.md) | `0x1401D861C` | Asks for a unit voice line (a menu or deployment cue) of a voice pattern: rolls its chance, picks the cue and starts or queues it on the pattern's voice object. |
 | [UnitVoiceEntry_Create](../functions/UnitVoiceEntry_Create.md) | `0x1401D9AE0` | Builds a unit voice entry for a pattern and links it into the unit voice list. |
 | [UnitVoiceEntry_Destroy](../functions/UnitVoiceEntry_Destroy.md) | `0x1401D8170` | Destructor of a unit voice entry: stops and releases its playing handles and releases the voice bank resource. |

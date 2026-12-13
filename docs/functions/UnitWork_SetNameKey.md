@@ -22,6 +22,7 @@ Sets a unit's name key (work dword +508) and name string (work +332).
 ## Referenced by
 
 - Called by: [sub_1402760E8](sub_1402760E8.md)
+- Observed behaviours: [NameNumberReaders](../behaviors/NameNumberReaders.md)
 
 ## Open questions
 

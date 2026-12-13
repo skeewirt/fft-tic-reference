@@ -35,6 +35,7 @@ The after-battle 'New Party Member' screen, started by event opcode 0x78 mode 7 
 ## Referenced by
 
 - Called by: [EventMode_Dispatch](EventMode_Dispatch.md)
+- Observed behaviours: [StoryCharactersHaveStateVariables](../behaviors/StoryCharactersHaveStateVariables.md)
 
 ## Notes
 

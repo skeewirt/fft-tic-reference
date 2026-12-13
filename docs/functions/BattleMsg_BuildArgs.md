@@ -33,6 +33,7 @@ Fills the format-argument vector for a message descriptor: selects the message i
 ## Referenced by
 
 - Called by: [BattleMsg_FillArgs](BattleMsg_FillArgs.md)
+- Observed behaviours: [NameNumberReaders](../behaviors/NameNumberReaders.md)
 
 ## Notes
 

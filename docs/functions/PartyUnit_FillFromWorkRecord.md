@@ -21,7 +21,7 @@ Builds a party record B from a work record C alone (the per-job arrays come from
 
 ## Referenced by
 
-- Observed behaviours: [BattleRosterCopiesCarryTheBattleSlotAt44](../behaviors/BattleRosterCopiesCarryTheBattleSlotAt44.md)
+- Observed behaviours: [BattleRosterCopiesCarryTheBattleSlotAt44](../behaviors/BattleRosterCopiesCarryTheBattleSlotAt44.md), [NameNumberReaders](../behaviors/NameNumberReaders.md)
 
 ## Open questions
 

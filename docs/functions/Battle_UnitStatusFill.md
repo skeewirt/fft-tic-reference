@@ -48,7 +48,7 @@ This is the best independent reader of the record's stat offsets.
 ## Referenced by
 
 - Called by: [Battle_TimelineRefresh](Battle_TimelineRefresh.md)
-- Observed behaviours: [BattlePanelsNameTheJobByte](../behaviors/BattlePanelsNameTheJobByte.md)
+- Observed behaviours: [BattlePanelsNameTheJobByte](../behaviors/BattlePanelsNameTheJobByte.md), [NameNumberReaders](../behaviors/NameNumberReaders.md)
 
 ## Notes
 

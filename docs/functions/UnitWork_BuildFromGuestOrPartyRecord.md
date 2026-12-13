@@ -24,6 +24,7 @@ Finds the save record a spawn entry names and builds the work record from it.
 ## Referenced by
 
 - Called by: [Unit_ApplySpawnRecord](Unit_ApplySpawnRecord.md)
+- Observed behaviours: [UnitsAreFoundByTheirCharacterByte](../behaviors/UnitsAreFoundByTheirCharacterByte.md)
 
 ## Open questions
 

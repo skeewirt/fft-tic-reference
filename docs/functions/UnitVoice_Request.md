@@ -26,6 +26,10 @@ Asks for a unit voice line (a menu or deployment cue) of a voice pattern: rolls 
 - Reads: [g_VoicePatternTable](../globals/g_VoicePatternTable.md), [g_UnitVoiceTable](../globals/g_UnitVoiceTable.md), [g_SoundManager](../globals/g_SoundManager.md)
 - Writes: [UnitVoiceEntry](../structs/UnitVoiceEntry.md)
 
+## Referenced by
+
+- Called by: [UnitVoice_PlayForUnit](UnitVoice_PlayForUnit.md)
+
 ## Notes
 
 The list is the sound manager's unit voice list (manager +1264). sub_1401E8AF4 is the game's xorshift128 generator.

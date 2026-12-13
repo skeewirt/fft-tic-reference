@@ -26,6 +26,10 @@ Per-frame input handler of a two-choice confirmation dialog in the errand screen
 
 - Calls: [Input_TestAction](Input_TestAction.md), [Input_RepeatDirection](Input_RepeatDirection.md), [sub_1401D80A8](sub_1401D80A8.md), [EventVar_Read](EventVar_Read.md), [Errand_BuildBoard](Errand_BuildBoard.md)
 
+## Referenced by
+
+- Observed behaviours: [StoryTestBelowSeventyFourOrOneSixtyTwoAndThree](../behaviors/StoryTestBelowSeventyFourOrOneSixtyTwoAndThree.md)
+
 ## Notes
 
 Whole body read; action ids 0x1A and 0x1B are confirm and cancel by use. The scan bound in the code is 0x32 (50), so the last index is 0x31; the table address 0x140681400 is the pointer table listing this function at index 10 (reached by data reference, not in the body).

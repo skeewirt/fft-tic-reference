@@ -31,7 +31,7 @@ The dialogue-window task used by the first task table: it shows a scripted event
 ## Referenced by
 
 - Called by: [EventCmd_ShowMessage](EventCmd_ShowMessage.md)
-- Observed behaviours: [LookSitesUseTheSaveRecordNotTheSlot](../behaviors/LookSitesUseTheSaveRecordNotTheSlot.md), [LookSumSeesTheBaseJob](../behaviors/LookSumSeesTheBaseJob.md), [SpriteTablesCanLiveInBlocksOf1300Rows](../behaviors/SpriteTablesCanLiveInBlocksOf1300Rows.md), [StoryChoiceBalloon](../behaviors/StoryChoiceBalloon.md)
+- Observed behaviours: [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md), [LookSitesUseTheSaveRecordNotTheSlot](../behaviors/LookSitesUseTheSaveRecordNotTheSlot.md), [LookSumSeesTheBaseJob](../behaviors/LookSumSeesTheBaseJob.md), [NameNumberReaders](../behaviors/NameNumberReaders.md), [SpriteTablesCanLiveInBlocksOf1300Rows](../behaviors/SpriteTablesCanLiveInBlocksOf1300Rows.md), [StoryChoiceBalloon](../behaviors/StoryChoiceBalloon.md)
 - Reads tables: [JobTable](../tables/JobTable.md), [PortraitCodes](../tables/PortraitCodes.md)
 
 ## Notes

@@ -28,6 +28,10 @@ Then validate the target (team, redirect, unit id/type)
 On valid: attack-type flags = 2 (recruit/charm)
 ```
 
+## Referenced by
+
+- Observed behaviours: [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md)
+
 ## Notes
 
 Address and size are current-build values from `symbols/functions.json`. The calculation was verified by decompiling the current function; the earlier formula research was used only as a starting point.

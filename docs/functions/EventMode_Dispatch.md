@@ -22,6 +22,10 @@ Starts the helper task an event opcode 0x78 asks for, by its mode (operand 1) an
 
 - Calls: [BattleStart_ObjectiveTask](BattleStart_ObjectiveTask.md), [SceneTask_FindFree](SceneTask_FindFree.md), [SceneTask_Start](SceneTask_Start.md), [SceneVar_Read](SceneVar_Read.md), [Battle_InitScene](Battle_InitScene.md), [SceneTask_Terminate](SceneTask_Terminate.md)
 
+## Referenced by
+
+- Observed behaviours: [GuestRecordsHoldOnlyStoryCharacters](../behaviors/GuestRecordsHoldOnlyStoryCharacters.md)
+
 ## Notes
 
 Name is ours (was sub_1402CB9E8). Counts of each mode in the stock scripts: the 0x78 opcode record.

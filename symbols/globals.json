@@ -3321,6 +3321,15 @@
       },
       "doc": "docs/globals/qword_141801100.md"
     },
+    "tbl_AbilityEventPairs": {
+      "area": "unit-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x71f090"
+        }
+      },
+      "doc": "docs/globals/tbl_AbilityEventPairs.md"
+    },
     "tbl_AiStatusValue": {
       "area": "",
       "builds": {
@@ -3329,6 +3338,24 @@
         }
       },
       "doc": "docs/globals/tbl_AiStatusValue.md"
+    },
+    "tbl_CharacterMessageRows": {
+      "area": "unit-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x680db0"
+        }
+      },
+      "doc": "docs/globals/tbl_CharacterMessageRows.md"
+    },
+    "tbl_CharacterStateVars": {
+      "area": "unit-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x680e90"
+        }
+      },
+      "doc": "docs/globals/tbl_CharacterStateVars.md"
     },
     "tbl_ChargeEffectKinds": {
       "area": "",

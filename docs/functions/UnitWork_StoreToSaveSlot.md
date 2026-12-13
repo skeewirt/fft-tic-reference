@@ -24,8 +24,8 @@ Writes a work record back into a save record: the unit's slot (a new slot for a 
 
 ## Referenced by
 
-- Called by: [Party_RebuildFromBattleEntry](Party_RebuildFromBattleEntry.md), [sub_1402C60E4](sub_1402C60E4.md)
-- Observed behaviours: [AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags](../behaviors/AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags.md)
+- Called by: [Party_RebuildFromBattleEntry](Party_RebuildFromBattleEntry.md), [Party_ReturnLentCharacter](Party_ReturnLentCharacter.md), [sub_1402C60E4](sub_1402C60E4.md)
+- Observed behaviours: [AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags](../behaviors/AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags.md), [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md), [GuestRecordsHoldOnlyStoryCharacters](../behaviors/GuestRecordsHoldOnlyStoryCharacters.md), [NameNumberReaders](../behaviors/NameNumberReaders.md)
 
 ## Notes
 

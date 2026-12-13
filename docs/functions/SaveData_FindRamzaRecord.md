@@ -20,6 +20,7 @@ Returns the index of Ramza's save record: the first used record whose character 
 ## Referenced by
 
 - Called by: [SettlementCond_RamzaBraveAtLeast](SettlementCond_RamzaBraveAtLeast.md), [SettlementCond_RamzaBraveAtMost](SettlementCond_RamzaBraveAtMost.md), [SettlementCond_RamzaFaithAtLeast](SettlementCond_RamzaFaithAtLeast.md), [SettlementCond_RamzaFaithAtMost](SettlementCond_RamzaFaithAtMost.md)
+- Observed behaviours: [TheLeaderIsCharacterByteOneToThree](../behaviors/TheLeaderIsCharacterByteOneToThree.md)
 
 ## Notes
 
