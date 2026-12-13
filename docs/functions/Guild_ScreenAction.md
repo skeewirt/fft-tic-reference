@@ -16,7 +16,7 @@ The Warriors' Guild screen's action handler: it moves the screen between its pag
 
 - V: state 13 clears the gate byte 0x142FEC54A; state 0x2B (the Recruit page) calls Guild_MakeCandidates only while that byte is 0, then sets it to 1.
 - V: state 0x18 (the hire) pays the fee, copies the 564 bytes of candidate g_SelectedUnitIndex into the save record named by the i16 at +44 of g_PartyUnits[g_SelectedUnitIndex], then calls Guild_RemoveHired.
-- V: one action stops the unit voice player (sub_1401D78C0), picks one of the voice kinds 2, 3 and 5 at random and calls UnitVoice_PlayForUnit with the job byte (+2) and the name number (+0x230) of candidate g_SelectedUnitIndex in the candidate array (564-byte records at 0x1408E6CB0); seen live 2026-12-12: pad R3, the footer's 'Listen to Voice', runs it.
+- V: one action stops the unit voice player (sub_1401D78C0), picks one of the voice kinds 2, 3 and 5 at random and calls UnitVoice_PlayForUnit with the job byte (+2) and the name number (+0x230) of candidate g_SelectedUnitIndex in the candidate array (564-byte records at 0x1408E6CB0; the code reads the two fields base-relative, as 0x8E6CB2 and 0x8E6EE0 plus 564 times the index); seen live 2026-12-12: pad R3, the footer's 'Listen to Voice', runs it.
 - I: the action is chosen by a switch on the UI action id (the code subtracts 45 and steps through the cases); which id each footer button sends was not read.
 
 ## State touched
