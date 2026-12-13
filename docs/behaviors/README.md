@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-466 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+467 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -394,6 +394,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [StoryCommandLearnedBitsAtJobIndexZero](StoryCommandLearnedBitsAtJobIndexZero.md) | engine (battle ability lists, AI, crystal roll) | A story character keeps the learned bits of its own job at job index 0, where a generic unit keeps Squire's; the battle lists find them through the unit's own command (+402), and a command set that is neither a... |
 | [StoryDismissesPartyUnitsByCharacterByte](StoryDismissesPartyUnitsByCharacterByte.md) | engine (story event scripts) | A story scene takes a unit out of the party with event opcode 0x7A, which finds the first live unit-save entry whose first byte (the character byte) equals its operand and marks it empty; the job is not compared. |
 | [StoryEventListBuildsASharedBoardArrayFromBitVariablesAndHoldsTextReferences](StoryEventListBuildsASharedBoardArrayFromBitVariablesAndHoldsTextReferences.md) | engine (tavern list pages, story event list) | A list of replayable story events has 78 entries: 64 plain ones that read event variables 444 to 507 and 14 special ones that read 427 to 440 (only 430, 433 and 440 can be listed); a listed entry is a 16-bit text... |
+| [StoryJobNamesByLanguage](StoryJobNamesByLanguage.md) | nxd.Job, every language | The Enhanced job table leaves the names of 18 story job rows empty in English (0, 6, 10, 11, 14, 19, 24, 28, 29, 33, 35, 49, 53..59) and in German, Korean and both Chinese tables; the Japanese table holds... |
 | [StoryProgressEventVariable110DecidesWhichStoryBattleAWorldMapSiteLoads](StoryProgressEventVariable110DecidesWhichStoryBattleAWorldMapSiteLoads.md) | engine (story progress) | Event variable 110 holds the story's progress step. |
 | [StoryStepCountsTheStoryScenes](StoryStepCountsTheStoryScenes.md) | engine (story event scripts) | Event variable 110, the story step, is set by the stock Enhanced story scripts one value per story scene: each such script clears it (opcode 0xBE) and adds a fixed number (opcode 0xB0), from 1 in event 12 up to 53 in... |
 | [StoryTestBelowSeventyFourOrOneSixtyTwoAndThree](StoryTestBelowSeventyFourOrOneSixtyTwoAndThree.md) | engine (faces, errands, roster, own skillset) | A second story-character test, byte below 0x4A or 162 / 163, decides the face, whether an errand may take the unit, which units some roster lists skip, the dismiss line and the unit's own skillset. |

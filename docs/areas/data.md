@@ -2,7 +2,7 @@
 
 NXD table accessors, the table registry and other game-data lookups.
 
-Functions: 63, Structures: 112, Globals: 2, Registries: 4, File formats: 6, Flows: 3, Observed behaviours: 23, Tables: 116.
+Functions: 63, Structures: 112, Globals: 2, Registries: 4, File formats: 7, Flows: 3, Observed behaviours: 24, Tables: 116.
 
 ## Functions (63)
 
@@ -205,10 +205,11 @@ Functions: 63, Structures: 112, Globals: 2, Registries: 4, File formats: 6, Flow
 | [TextLanguageCodes](../registries/TextLanguageCodes.md) | The text language codes the game keeps at `g_LanguageInfo`+8, with the language pack and the name suffix each one selects. |
 | [TextTagName](../registries/TextTagName.md) | The first 40 records of the UI text engine's tag-name table (16 bytes each: a name pointer and a flag dword). |
 
-## File formats (6)
+## File formats (7)
 
 | Name | Extension | Summary |
 |---|---|---|
+| [ClassicTextList](../formats/ClassicTextList.md) | `.mes` | `fftpack/text_sys/9999_sys_*.<lang>.mes` (English in pack `0002.en.pac`): the Classic mode's name lists, one entry per id, each entry ended by the byte 0xFE, in the Classic character code (not UTF-8). |
 | [ItemHelpToken](../formats/ItemHelpToken.md) |  | The 0x6800-tagged text id that asks for an item's help string: kind 13, index = item id. |
 | [NxdMultiKeyIndex](../formats/NxdMultiKeyIndex.md) | `.nxd` | The index of a double or triple keyed nxd file (header byte 8 = 2 or 3): sets by key1, per set an array (double) or children by key2 with their leaves (triple), and one flat entry table of every row sorted by the key... |
 | [NxdSingleKeyHeader](../formats/NxdSingleKeyHeader.md) | `.nxd` | The header bytes of an nxd file that the game's loader (NxdTable_BindRows) reads for a single-key table, and the contiguous-keys flag that decides whether a key is read by position or searched. |
@@ -224,7 +225,7 @@ Functions: 63, Structures: 112, Globals: 2, Registries: 4, File formats: 6, Flow
 | [NxdMultiKeyLookup](../flows/NxdMultiKeyLookup.md) | How a reader finds a row of a double or triple keyed table, and which parts of the file each path reads. |
 | [NxdTableLoad](../flows/NxdTableLoad.md) | How one nxd table goes from a root.nxl line to rows a reader can look up. |
 
-## Observed behaviours (23)
+## Observed behaviours (24)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -246,6 +247,7 @@ Functions: 63, Structures: 112, Globals: 2, Registries: 4, File formats: 6, Flow
 | [SettingsAndUiTableColumnsNothingReads](../behaviors/SettingsAndUiTableColumnsNothingReads.md) | engine (settings, pause, add-on, key, guide, modal tables) | Columns of the settings and UI tables that no code reads: the first dword of every row, and a few named columns. |
 | [SkillsetNamesAndHelpAreKeyedBySetId](../behaviors/SkillsetNamesAndHelpAreKeyedBySetId.md) | engine | A skillset's name and help are found by the set id alone: the name token is 0xB000 \| set (text kind 22) and the help token 0x9800 \| set (kind 19), both 11-bit indexes; the name row is the JobCommand-en NXD row keyed... |
 | [SpriteSheetsAndClassicFilesByNumber](../behaviors/SpriteSheetsAndClassicFilesByNumber.md) | engine (asset loading) | HD sprite sheets are read by number and the loader accepts any number; classic sprite files are read by name only. |
+| [StoryJobNamesByLanguage](../behaviors/StoryJobNamesByLanguage.md) | nxd.Job, every language | The Enhanced job table leaves the names of 18 story job rows empty in English (0, 6, 10, 11, 14, 19, 24, 28, 29, 33, 35, 49, 53..59) and in German, Korean and both Chinese tables; the Japanese table holds... |
 | [TableValuesStoredButNeverRead](../behaviors/TableValuesStoredButNeverRead.md) | engine (stored values with no reader) | Several table columns are read and copied by the game into fields that nothing ever reads: changing them has no visible effect. |
 | [TextLanguage](../behaviors/TextLanguage.md) | the text language: where it comes from, where it is read, how the text files are chosen | How the game picks and applies its text language. |
 | [TextReferenceIsABankAndAnElevenBitIndex](../behaviors/TextReferenceIsABankAndAnElevenBitIndex.md) | engine (event text lookup) | An event message is named by a 16-bit reference: the top five bits select one of 32 text banks (each a resource), the low 11 bits are the message index inside it; the lookup counts message terminators from the start... |
