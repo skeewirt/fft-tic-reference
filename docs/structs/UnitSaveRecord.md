@@ -25,7 +25,7 @@ A unit as the save keeps it (54 records at g_UnitSaveData; copied whole into the
 | <a id="reaction_ability"></a>`0x8` | reaction_ability | `uint8[2]` | I | Two bytes (saved as reaction_ability_1 and _2) that hold the equipped reaction ability id, low byte first. |  |  |  |
 | <a id="support_ability"></a>`0xA` | support_ability | `uint8[2]` | I | Equipped support ability id, two bytes as above. |  |  |  |
 | <a id="movement_ability"></a>`0xC` | movement_ability | `uint8[2]` | I | Equipped movement ability id, two bytes as above. |  |  |  |
-| <a id="equipped_items"></a>`0xE` | equipped_items | `int16[7]` | V | Seven equipped item ids (saved as equip_item, signed 16-bit each); slot order as the equipment screen rows. |  |  |  |
+| <a id="equipped_items"></a>`0xE` | equipped_items | `int16[7]` | V | Seven equipped item ids (saved as equip_item, signed 16-bit each), in the battle record's order (+0x1A): head, body, accessory, right hand weapon, right hand shield, left hand weapon, left hand shield; UnitWork_StoreToSaveSlot copies the 14 bytes straight from the battle record. An empty slot holds 255 (seen live 2026-12-14: a unit with empty hands read 0x00FF in all four hand words; Unit_ApplyEquipment skips a word of 255). |  |  |  |
 | <a id="exp"></a>`0x1C` | exp | `uint8` | V | Experience points of the current level (saved as exp). |  |  |  |
 | <a id="level"></a>`0x1D` | level | `uint8` | V | Unit level. |  |  |  |
 | <a id="start_brave"></a>`0x1E` | start_brave | `uint8` | V | Starting bravery (saved as start_bcp). |  |  |  |
