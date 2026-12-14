@@ -2,7 +2,7 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 233, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 5, Flows: 7, Observed behaviours: 73, Tables: 47.
+Functions: 233, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 5, Flows: 7, Observed behaviours: 74, Tables: 47.
 
 ## Functions (233)
 
@@ -402,12 +402,13 @@ Functions: 233, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [PartyMenuFaceChain](../flows/PartyMenuFaceChain.md) | How a party unit's face reaches a menu with enhanced graphics: the save record's marker and job give a look index, the index a portrait code, the code a byte and a colour, the byte a face number through the face... |
 | [UiLayerComposite](../flows/UiLayerComposite.md) | One frame of UI, layer by layer, in the order the game does it: how a widget becomes layers, which target a layer's draws go to, when that target is cleared, what runs on it, and how it is blended onto the frame. |
 
-## Observed behaviours (73)
+## Observed behaviours (74)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [ABattleUnitDrawsFourSpriteLayersInItsOrderRow](../behaviors/ABattleUnitDrawsFourSpriteLayersInItsOrderRow.md) | engine (battle unit sprites) | A battle unit's sprite is up to four piece lists: the body and three more layers (the held item is layer 1). |
 | [AFrameAngleTurnsTheWholeBody](../behaviors/AFrameAngleTurnsTheWholeBody.md) | engine (battle unit sprites) | The angle index in byte 0 of a body frame record turns the whole body about its ground point in the HD drawing too. |
+| [AnAttackRunsTurnStandingThenOneSwingSequence](../behaviors/AnAttackRunsTurnStandingThenOneSwingSequence.md) | engine (battle unit sprites) | Traced every 2 ms on a human unit with a sword (Ramza): an attack plays a standing loop that opens with turn frames (motion 1 or 2) for a few frames, then one swing sequence that holds the hit command 0xFF 0xDE 18... |
 | [AnEleventhLookDrawsInHdWithItsOwnSheetGroup](../behaviors/AnEleventhLookDrawsInHdWithItsOwnSheetGroup.md) | engine (battle unit looks, Enhanced HD) | Look pool 10 draws correctly in HD as soon as it has a sheet group of its own: the scrambled image of looks past the 10th is only the shared sheet word, and nothing else in the HD path stands in the way. |
 | [AOneColourRowMakesASilhouette](../behaviors/AOneColourRowMakesASilhouette.md) | engine (battle unit sprites) | A colour row whose 15 visible colours are one colour, copied into a unit's row of colour bank 3, draws that unit as a flat silhouette in the HD drawing, whatever its sprite: the row's index layout does not matter. |
 | [ASpriteFrameIsPiecesOfOneSheetPage](../behaviors/ASpriteFrameIsPiecesOfOneSheetPage.md) | engine (battle unit sprites) | A frame of a battle unit's body sprite is a record of up to 8 pieces, each a rectangle of the unit's sheet placed from the unit's ground point. |
