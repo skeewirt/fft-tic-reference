@@ -38592,6 +38592,24 @@
       },
       "doc": "docs/functions/SceneUnit_FrameRecord.md"
     },
+    "SceneUnit_GetDrawPoint": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 25,
+            "mnemonics": "sha256:b9df16368779bcd8c1e492d2f9706630bbe53f385d4bd031fcc6a503774556a0",
+            "size": 108
+          },
+          "nargs": 2,
+          "rva": "0x261f60",
+          "size": 108
+        }
+      },
+      "doc": "docs/functions/SceneUnit_GetDrawPoint.md"
+    },
     "SceneUnit_LoadExtraPage": {
       "area": "graphics",
       "builds": {

@@ -20,6 +20,7 @@ Traced every 2 ms on a human unit with a sword (Ramza): an attack plays a standi
 - V (seen live, two moves): motion 12 (sequence 24 / 25) played from the first step to the last, the position words +0x4C / +0x4E / +0x50 moving every frame, then motion 3.
 - V (seen live, game data): a hit taken plays motion 25 (sequence 50 front, 51 behind): frame 68 (or 69) twice with 0xFF 0xCC / 0xFF 0xD0 (height offset -1, +1), then 0xFF 0xD5, so it shakes until the game starts motion 3.
 - V (seen live, game data): an enemy attack the unit evaded played motion 24 (sequence 48): frames 12 and 25 with 0xFF 0xF0 -2 / +2 (a step across the facing and back), then the unit's counter-attack swing (sequence 124). I: motion 24 is the evade sidestep.
+- V (seen live 2026-12-13): a unit in Critical (status 23, 11 of 82 HP) shows motion 36 (sequence 72 front, 73 behind): a held single frame (read position 2, wait 0) from the start of its turn, again after its own attack and on the facing prompt; I: the low-HP kneel.
 - V (seen live): the frame-step counter of the unit drawing pass runs once per displayed frame also at fast-forward: 121 drawn frames and 449 game steps in 2 s at speed x5 (HdLayer_BuildTextures called once a frame; steps summed from GlobalWork_GetSpeedMultiplier, whose argument is the GlobalWork object, null during boot).
 
 ## Open questions

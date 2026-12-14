@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 655, Structures: 81, Globals: 64, Registries: 12, File formats: 6, Flows: 12, Observed behaviours: 130, Tables: 94.
+Functions: 656, Structures: 81, Globals: 64, Registries: 12, File formats: 6, Flows: 12, Observed behaviours: 130, Tables: 94.
 
-## Functions (655)
+## Functions (656)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -470,6 +470,7 @@ Functions: 655, Structures: 81, Globals: 64, Registries: 12, File formats: 6, Fl
 | [SceneUnit_DrawList](../functions/SceneUnit_DrawList.md) | `0x140261B14` | Draws the pieces of one piece list of a battle unit. |
 | [SceneUnit_FaceToward](../functions/SceneUnit_FaceToward.md) | `0x140204CDC` | Turns a scene unit toward another scene unit, or toward a target tile when other is null. |
 | [SceneUnit_FrameRecord](../functions/SceneUnit_FrameRecord.md) | `0x14026AC58` | Picks the record of one frame of a battle unit's sprite: the plain one, or its variant for a unit standing in water. |
+| [SceneUnit_GetDrawPoint](../functions/SceneUnit_GetDrawPoint.md) | `0x140261F60` | Writes the point a battle unit's sprite is drawn at, in the scene unit's classic units: its position plus the offsets its sequence and its other motion add. |
 | [SceneUnit_MoveAlongFacing](../functions/SceneUnit_MoveAlongFacing.md) | `0x14026B2CC` | Shifts a unit's sprite offset forward along its facing by a signed amount (a sprite sequence step). |
 | [SceneUnit_PlayWeaponSound](../functions/SceneUnit_PlayWeaponSound.md) | `0x140269554` | Plays the sound of the unit's weapon: its swing (which = 0) or the sound of the blow on each target (which = 1). |
 | [SceneUnit_Release](../functions/SceneUnit_Release.md) | `0x14026E0F4` | Frees a drawn unit's scene unit (drawing slot) and, when no other drawn unit uses the same look pool record, frees that record too. |
