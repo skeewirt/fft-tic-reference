@@ -3,7 +3,7 @@
 - **Address:** `0x140278688`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void Unit_BuildInnateStatuses(void *unit, int reload)`
-- **Callers:** sub_140278C1C, sub_14028531C, PartyUnit_ReloadEquipment, sub_14030BF04, sub_14033E4C4, sub_14039651C
+- **Callers:** sub_140278C1C, sub_14028531C, PartyUnit_ReloadEquipment, Battle_ApplyStealBreak, sub_14033E4C4, sub_14039651C
 - **Callees:** sub_140276DF4, sub_140277C58, Unit_LoadEquipmentAndEvade, Unit_ApplyEquipment, sub_14027788C, Unit_ReinitStatusCountdowns, BattleUnit_SetStatusVisual
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.

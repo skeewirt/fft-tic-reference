@@ -4050,6 +4050,24 @@
       },
       "doc": "docs/functions/Battle_ApplyCasterResult.md"
     },
+    "Battle_ApplyStealBreak": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:cc656ee9eb2d6d364ff040b8506e668ef7b05bbb0d8eba39c678db26a870569a",
+            "insn_count": 48,
+            "mnemonics": "sha256:d551231eb6f508937f7e92cf87652fb836eade1dc46abca0f0e43931d8d3418c",
+            "size": 379
+          },
+          "nargs": 0,
+          "rva": "0x30bf04",
+          "size": 379
+        }
+      },
+      "doc": "docs/functions/Battle_ApplyStealBreak.md"
+    },
     "Battle_AwardActorJp": {
       "area": "battle",
       "builds": {
@@ -56533,24 +56551,6 @@
         }
       },
       "doc": "docs/functions/sub_14030B278.md"
-    },
-    "sub_14030BF04": {
-      "area": "battle",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 3,
-            "calls": "sha256:cc656ee9eb2d6d364ff040b8506e668ef7b05bbb0d8eba39c678db26a870569a",
-            "insn_count": 48,
-            "mnemonics": "sha256:d551231eb6f508937f7e92cf87652fb836eade1dc46abca0f0e43931d8d3418c",
-            "size": 379
-          },
-          "nargs": 0,
-          "rva": "0x30bf04",
-          "size": 379
-        }
-      },
-      "doc": "docs/functions/sub_14030BF04.md"
     },
     "sub_14030CAA8": {
       "area": "battle",

@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-386 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+388 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -322,6 +322,8 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_StatusIconTileX](g_StatusIconTileX.md) | `0x143D1B588` | `uint16` | Tile x of the status/item icon the status screen last set, copied from the icon state. |
 | [g_StatusIconTileY](g_StatusIconTileY.md) | `0x143D1B58A` | `uint16` | Tile y of the status/item icon the status screen last set, copied from the icon state. |
 | [g_StatusIconWord](g_StatusIconWord.md) | `0x143D1B590` | `uint16` | The packed page-and-palette word of the status/item icon the status screen last set. |
+| [g_StealBreakItems](g_StealBreakItems.md) | `0x1437A5BA0` | `data` | Seven dwords, one per equipment word: the item Battle_ApplyStealBreak stole from that word (0 when none); cleared at each call; read by BattleMsg_Dispatch for the result messages. |
+| [g_StealBreakReturns](g_StealBreakReturns.md) | `0x1437A5BC0` | `data` | Seven dwords beside g_StealBreakItems: Inventory_ReturnItem's return value for each stolen item; read by BattleMsg_Dispatch and BattleMsg_QueueTargetResults. |
 | [g_SystemBonusItemContentsTable](g_SystemBonusItemContentsTable.md) | `0x143CDA428` | `UI system` | Cache of the SystemBonusItemContents table (296); read by SystemBonus_Grant, sub_1401007E0, SystemBonus_Refresh and SystemBonusConfirm_FillContents |
 | [g_SystemBonusItemTable](g_SystemBonusItemTable.md) | `0x143CDA420` | `UI system` | Cache of the SystemBonusItem table (297); read by SystemBonus_Refresh |
 | [g_SystemBonusSpecialItemTable](g_SystemBonusSpecialItemTable.md) | `0x143CDA400` | `UI system` | Cache of the SystemBonusSpecialItem table (295); read by SystemBonus_Grant, sub_1401007E0 and SystemBonus_Refresh |

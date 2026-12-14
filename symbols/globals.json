@@ -2844,6 +2844,24 @@
       },
       "doc": "docs/globals/g_StatusIconWord.md"
     },
+    "g_StealBreakItems": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x37a5ba0"
+        }
+      },
+      "doc": "docs/globals/g_StealBreakItems.md"
+    },
+    "g_StealBreakReturns": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x37a5bc0"
+        }
+      },
+      "doc": "docs/globals/g_StealBreakReturns.md"
+    },
     "g_SystemBonusItemContentsTable": {
       "area": "",
       "builds": {

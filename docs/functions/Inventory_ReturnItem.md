@@ -3,7 +3,7 @@
 - **Address:** `0x14030CEA4`
 - **Area:** [Items and shops](../areas/items.md)
 - **Prototype:** `int Inventory_ReturnItem(void *unit, uint16_t item)`
-- **Callers:** sub_1402722D8, Battle_ApplyActionResult (two sites), sub_14030BF04
+- **Callers:** sub_1402722D8, Battle_ApplyActionResult (two sites), Battle_ApplyStealBreak
 - **Callees:** `sub_140278FEC` (Item_CountOwnedAndEquipped), `Party_GainGil`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -43,7 +43,7 @@ counterpart of the item-consume path and leaves the same store it takes from.
 
 ## Referenced by
 
-- Called by: [sub_1402722D8](sub_1402722D8.md), [sub_14030BF04](sub_14030BF04.md)
+- Called by: [Battle_ApplyStealBreak](Battle_ApplyStealBreak.md), [sub_1402722D8](sub_1402722D8.md)
 - Observed behaviours: [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md)
 
 ## Notes
