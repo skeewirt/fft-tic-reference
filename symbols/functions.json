@@ -666,6 +666,42 @@
       },
       "doc": "docs/functions/AfterBattle_ListLeavingUnits.md"
     },
+    "AfterBattle_ShowBraveFaithWarnings": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 42,
+            "calls": "sha256:da66a402978029502e351442da4339155f07aecb96b763d3221ba144b0653f1d",
+            "insn_count": 48,
+            "mnemonics": "sha256:c1df7ae03bffda3c1b4481a1d63e039a9e8d7aafe441a41c145efed4aa759281",
+            "size": 3376
+          },
+          "nargs": 3,
+          "rva": "0x2c6514",
+          "size": 3376
+        }
+      },
+      "doc": "docs/functions/AfterBattle_ShowBraveFaithWarnings.md"
+    },
+    "AfterBattle_ShowLeavingUnits": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 41,
+            "calls": "sha256:0013337b0421801bd3d81d41c2b64275a1eccf38ed14f15b7a6159d92f0fb100",
+            "insn_count": 48,
+            "mnemonics": "sha256:ab72f99798a6f0a4d811e8d964c11ba42f8a2c0c0fdc4f834ecd2d2081c52135",
+            "size": 2802
+          },
+          "nargs": 3,
+          "rva": "0x2c72b8",
+          "size": 2802
+        }
+      },
+      "doc": "docs/functions/AfterBattle_ShowLeavingUnits.md"
+    },
     "AfterBattle_StoreUnits": {
       "area": "unit-data",
       "builds": {
@@ -37062,6 +37098,24 @@
       },
       "doc": "docs/functions/SavePageState_Serialize.md"
     },
+    "SaveRecord_RenumberJoinOrder": {
+      "area": "unit-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:0309eaa9fd6189c81669c86e7d352764e3b649b3c8c9bb79288ed7d9dbc57950",
+            "insn_count": 43,
+            "mnemonics": "sha256:be6e8291d706c2c920e990416b333879e5e3c20cc564b1b7fed227816ca5c8c2",
+            "size": 150
+          },
+          "nargs": 0,
+          "rva": "0x279470",
+          "size": 150
+        }
+      },
+      "doc": "docs/functions/SaveRecord_RenumberJoinOrder.md"
+    },
     "SaveRecord_StampJoinOrder": {
       "area": "unit-data",
       "builds": {
@@ -37073,7 +37127,7 @@
             "mnemonics": "sha256:26fe1516ce51728bbb24788bbfa093c5739dc504335328d33eed1128ef8cd7b4",
             "size": 146
           },
-          "nargs": 3,
+          "nargs": 1,
           "rva": "0x279508",
           "size": 146
         }
@@ -55525,42 +55579,6 @@
         }
       },
       "doc": "docs/functions/sub_1402C53F0.md"
-    },
-    "sub_1402C6514": {
-      "area": "event-system",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 42,
-            "calls": "sha256:da66a402978029502e351442da4339155f07aecb96b763d3221ba144b0653f1d",
-            "insn_count": 48,
-            "mnemonics": "sha256:c1df7ae03bffda3c1b4481a1d63e039a9e8d7aafe441a41c145efed4aa759281",
-            "size": 3376
-          },
-          "nargs": 3,
-          "rva": "0x2c6514",
-          "size": 3376
-        }
-      },
-      "doc": "docs/functions/sub_1402C6514.md"
-    },
-    "sub_1402C72B8": {
-      "area": "event-system",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 41,
-            "calls": "sha256:0013337b0421801bd3d81d41c2b64275a1eccf38ed14f15b7a6159d92f0fb100",
-            "insn_count": 48,
-            "mnemonics": "sha256:ab72f99798a6f0a4d811e8d964c11ba42f8a2c0c0fdc4f834ecd2d2081c52135",
-            "size": 2802
-          },
-          "nargs": 3,
-          "rva": "0x2c72b8",
-          "size": 2802
-        }
-      },
-      "doc": "docs/functions/sub_1402C72B8.md"
     },
     "sub_1402C8010": {
       "area": "items",

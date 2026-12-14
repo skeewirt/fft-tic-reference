@@ -27,6 +27,7 @@ At the end of a battle moves every party unit's Brave and Faith a quarter of the
 
 ## Referenced by
 
+- Called by: [AfterBattle_ShowBraveFaithWarnings](AfterBattle_ShowBraveFaithWarnings.md)
 - Observed behaviours: [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md), [TheLeaderIsCharacterByteOneToThree](../behaviors/TheLeaderIsCharacterByteOneToThree.md)
 
 ## Notes

@@ -2,9 +2,9 @@
 
 Unit save, work and party records, stat and growth computation, egg hatching and scripted battle entries.
 
-Functions: 91, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 22, Tables: 1.
+Functions: 92, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 22, Tables: 1.
 
-## Functions (91)
+## Functions (92)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -45,6 +45,7 @@ Functions: 91, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 22
 | [PartyUnit_SetAbilityWord](../functions/PartyUnit_SetAbilityWord.md) | `0x14028916C` | Stores one word in a party unit's ability slots (job command, second command, reaction, support, movement), writes every party unit back to its save record and, when asked, picks the unit's gear again. |
 | [PartyUnit_WriteBackToSave](../functions/PartyUnit_WriteBackToSave.md) | `0x140285744` | Writes one party unit's record back into its 600-byte save row. |
 | [Recruit_GenerateUnit](../functions/Recruit_GenerateUnit.md) | `0x140275310` | Fills a fresh save record with a newly generated unit: identity marker, starting job, birth sign, Brave and Faith, stat accumulators, equipment and sprite palette. |
+| [SaveRecord_RenumberJoinOrder](../functions/SaveRecord_RenumberJoinOrder.md) | `0x140279470` | Renumbers the join-order byte +292 of every live save record 0, 1, 2 ... in the order of the values they hold, closing the gaps a unit that left made. |
 | [SaveRecord_StampJoinOrder](../functions/SaveRecord_StampJoinOrder.md) | `0x140279508` | Gives a save record that a unit just joined its two order numbers (one past the highest each live record holds) and clears its trailing 3 x 88-byte block. |
 | [sub_1400DC4C8](../functions/sub_1400DC4C8.md) | `0x1400DC4C8` | One of the battle targeting predicates: it decides whether a unit (or its target list) qualifies, and in this variant it accepts only a Mime and then walks the unit's stored target list through the caller's callback. |
 | [sub_1400DDC70](../functions/sub_1400DDC70.md) | `0x1400DDC70` | The complement of the Mime predicate: it accepts a battle unit that is not a Mime and carries a particular marker, then walks the target list looking for an entry that is flagged. |

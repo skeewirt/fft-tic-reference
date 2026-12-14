@@ -8,6 +8,8 @@ Functions: 329, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flo
 
 | Name | Address | Purpose |
 |---|---|---|
+| [AfterBattle_ShowBraveFaithWarnings](../functions/AfterBattle_ShowBraveFaithWarnings.md) | `0x1402C6514` | The after-battle scene task (event opcode 0x78, mode 5) that shows each Brave / Faith warning AfterBattle_ListBraveFaithWarnings lists: the unit's panel and the line its voice says. |
+| [AfterBattle_ShowLeavingUnits](../functions/AfterBattle_ShowLeavingUnits.md) | `0x1402C72B8` | The after-battle scene task (event opcode 0x78, mode 6) that shows each unit AfterBattle_ListLeavingUnits lists (the Desertion page, the unit's line) and then empties its save record. |
 | [AudioQueue_WaitIdle](../functions/AudioQueue_WaitIdle.md) | `0x140340088` | Blocks the calling event thread until the audio command queue has nothing running and nothing queued. |
 | [BannerWords_FillQuads](../functions/BannerWords_FillQuads.md) | `0x1402DF154` | Fills the gradient quads of one banner (a row of word cells) from the legacy banner tables. |
 | [BattleEvent_StartFromVar39](../functions/BattleEvent_StartFromVar39.md) | `0x140236378` | Starts the event script whose number is in scene variable 39 as task 1 of the second task table, from inside a running battle. |
@@ -273,8 +275,6 @@ Functions: 329, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flo
 | [sub_1401EA2F0](../functions/sub_1401EA2F0.md) | `0x1401EA2F0` | The objective camera tour of a battle: visits each unit marked as an objective target, an attack target or a boss, holding the camera on it for 120 frames with a sound. |
 | [sub_14024138C](../functions/sub_14024138C.md) | `0x14024138C` | Applies or clears a status on a preview unit from an event command, then refreshes the unit's status display. |
 | [sub_1402BAB78](../functions/sub_1402BAB78.md) | `0x1402BAB78` | Applies the pending music request: starts the requested track, stops the current one, and runs the pending fade. |
-| [sub_1402C6514](../functions/sub_1402C6514.md) | `0x1402C6514` | One of the scene-task bodies event opcode 0x78 starts (mode 5): it places the units of the scene, shows their speech balloons and unit markers, and runs until the task is stopped. |
-| [sub_1402C72B8](../functions/sub_1402C72B8.md) | `0x1402C72B8` | One of the scene-task bodies event opcode 0x78 starts (mode 6): a unit-display scene that also drives the desertion marker, built on the same balloon and unit-marker task skeleton as mode 5. |
 | [sub_1402DF374](../functions/sub_1402DF374.md) | `0x1402DF374` | Builds and runs an event message scene: it resolves the message text, places the speaking units and their sprites, and waits frame by frame until the message ends. |
 | [sub_1402F2500](../functions/sub_1402F2500.md) | `0x1402F2500` | Records the music sound id a command script asked for: frees the old slot, binds the id to a slot and stores the id with the slot in the 16-bit word of the command state. |
 | [sub_1402F2C70](../functions/sub_1402F2C70.md) | `0x1402F2C70` | Dispatches one of the six scene text commands: the command number picks a branch and the branch forwards the remaining arguments to the handler whose address sits in the slot at 0x14184B3B0. |

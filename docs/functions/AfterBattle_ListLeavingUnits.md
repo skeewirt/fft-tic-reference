@@ -17,6 +17,7 @@ At the end of a battle lists the party units whose Brave fell below 6 or whose F
 - V: the same unit filter as AfterBattle_ListBraveFaithWarnings (own event unit, a save record below 50, a non-zero event number, neither the character byte nor the event number 1..3).
 - V: Brave (+42) below 6 lists the unit with kind 0; else Faith (+44) above 94 lists it with kind 1.
 - V: a character byte below 0x80 gives the message 4120 + row (Brave) or 4194 + row (Faith) from tbl_CharacterMessageRows and calls Party_MarkCharacterGone with 13 (Brave) or 14 (Faith); bytes 162 and 163 take sub_1402CBC30(byte, 2 or 3) and the same call; any other byte gives 4 x (byte + 384 or + 896) for Brave and 4 x (byte + 387 or + 899) for Faith by the language branch, plus the slot's low two bits, and no state variable is written.
+- V (seen live 2026-12-13): a party unit whose Brave bytes (+42, +43) were set to 3 before a battle was won was listed and left the party on the Desertion page (AfterBattle_ShowLeavingUnits).
 - I: these are the units that leave the party after the battle (low Brave or high Faith).
 
 ## State touched
@@ -26,6 +27,7 @@ At the end of a battle lists the party units whose Brave fell below 6 or whose F
 
 ## Referenced by
 
+- Called by: [AfterBattle_ShowLeavingUnits](AfterBattle_ShowLeavingUnits.md)
 - Observed behaviours: [StoryCharactersHaveStateVariables](../behaviors/StoryCharactersHaveStateVariables.md)
 
 ## Notes

@@ -3,7 +3,7 @@
 - **Kind:** observed behaviour
 - **Scope:** engine (nxd.CharaName's voice link, all 1024 rows)
 - **Area:** [Unit data](../areas/unit-data.md)
-- **Affects:** [Unit_GetVoicePatternId](../functions/Unit_GetVoicePatternId.md), [CharaName_GetVoicePattern](../functions/CharaName_GetVoicePattern.md), [VoicePatternSituation_Resolve](../functions/VoicePatternSituation_Resolve.md), [BattleVoice_AssignPatterns](../functions/BattleVoice_AssignPatterns.md), [UnitVoice_PlayForUnit](../functions/UnitVoice_PlayForUnit.md), [Guild_ScreenAction](../functions/Guild_ScreenAction.md)
+- **Affects:** [Unit_GetVoicePatternId](../functions/Unit_GetVoicePatternId.md), [CharaName_GetVoicePattern](../functions/CharaName_GetVoicePattern.md), [VoicePatternSituation_Resolve](../functions/VoicePatternSituation_Resolve.md), [BattleVoice_AssignPatterns](../functions/BattleVoice_AssignPatterns.md), [UnitVoice_PlayForUnit](../functions/UnitVoice_PlayForUnit.md), [Guild_ScreenAction](../functions/Guild_ScreenAction.md), [AfterBattle_ShowBraveFaithWarnings](../functions/AfterBattle_ShowBraveFaithWarnings.md), [AfterBattle_ShowLeavingUnits](../functions/AfterBattle_ShowLeavingUnits.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -21,6 +21,7 @@ Each CharaName row names a voice in its link column: a fixed voice pattern (kind
 - M: the lines spoken in a voice are rows keyed by its pattern: UnitHelpMessage (572 rows) and UnitCommunMessage (72) have patterns 1..17, 21..50, 78..94, 98 and 99; UnitBarProfitResultMessage (240, the errand report) has 21..50 only, 8 rows each.
 - V: a pattern with no row speaks no line: UnitHelpMessage_PickLine and UnitMessage_Queue return without queuing when the finder gives no row, BarProfitMessage_Queue when the (pattern, key) row is missing; Errand_ShowResultUnit clears its text buffer and the voice record before asking, so the report then has no quote.
 - V (seen live 2026-12-12): opening a unit's Status plays a line through UnitVoice_PlayForUnit; opening the dismissal prompt (pad BACK held on Status) queues a UnitCommunMessage line through UnitMessage_Queue (kind 2), shown above the prompt.
+- V: the after-battle lines are rows of the unit's pattern too: AfterBattle_ShowBraveFaithWarnings reads table 190 (nxd.UnitWarnMessage) and AfterBattle_ShowLeavingUnits table 191 (nxd.UnitPartMessage), column +4 for Brave, +8 for Faith; the message numbers the after-battle lists keep (the classic ones) are not what these screens show.
 - M: named rows with no voice: Larg, Goltanna, Marcel, Simon, Delacroix, Tietra, Barrington, Valmafra, Ludovich, Ajora, Gustav, Gragoroth.
 - V (seen live 2026-12-12, a battle start): BattleVoice_AssignPatterns took pattern 15 for name number 17 (Gaffgarion's set 4 at that point of the story), 3 for 30 (Agrias) and 1 for Ramza; Unit_GetVoicePatternId and CharaName_GetVoicePattern gave 15 for 17 and 21 for a man's name number 421 when called directly.
 
