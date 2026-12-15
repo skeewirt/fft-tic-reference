@@ -5883,6 +5883,42 @@
       },
       "doc": "docs/functions/CharaColorSkin_Resolve.md"
     },
+    "CharaMenu_ApplyState": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 22,
+            "calls": "sha256:7dbbfca2c94cad545e6665a99f69ec81a40740d38765f3e2a79d0a2b3f8ec07f",
+            "insn_count": 48,
+            "mnemonics": "sha256:2ecf513324c2635d9b45d1ec2ef2529e28f5fef30fc354d2bb51c84b38641f8f",
+            "size": 1219
+          },
+          "nargs": 1,
+          "rva": "0xebfc4",
+          "size": 1219
+        }
+      },
+      "doc": "docs/functions/CharaMenu_ApplyState.md"
+    },
+    "CharaMenu_RequestState": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:a6343851706afa1037b3450a605fa5b3418c42292d81c63ae2a863bc3a5daed7",
+            "insn_count": 14,
+            "mnemonics": "sha256:2e8a7dca243390a14e26f02e5ccba20fe13717e27b3872d4cc0a108bb40c2596",
+            "size": 58
+          },
+          "nargs": 2,
+          "rva": "0xebf88",
+          "size": 58
+        }
+      },
+      "doc": "docs/functions/CharaMenu_RequestState.md"
+    },
     "CharaName_GetDisplayName": {
       "area": "unit-data",
       "builds": {

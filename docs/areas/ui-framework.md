@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1075, Structures: 175, Globals: 9, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 69, Tables: 233.
+Functions: 1077, Structures: 175, Globals: 9, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 69, Tables: 233.
 
-## Functions (1075)
+## Functions (1077)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -56,6 +56,8 @@ Functions: 1075, Structures: 175, Globals: 9, Registries: 35, File formats: 7, F
 | [BookShelf_Fill](../functions/BookShelf_Fill.md) | `0x140166E08` | Fills the five slots of the Reading Materials shelf. |
 | [Boot_MovieFrame](../functions/Boot_MovieFrame.md) | `0x1402F2E40` | Per-frame handler of the boot movie: ends it on the skip rules and copies the decoded frame into three textures. |
 | [ButtonIcon_Draw](../functions/ButtonIcon_Draw.md) | `0x1402BE284` | Draws one animated button icon: the sprite pieces of an icon group with a press animation. |
+| [CharaMenu_ApplyState](../functions/CharaMenu_ApplyState.md) | `0x1400EBFC4` | Makes the unit menus' requested state current and shows or hides the menu addons that state uses. |
+| [CharaMenu_RequestState](../functions/CharaMenu_RequestState.md) | `0x1400EBF88` | Asks the unit menus for a new screen state: writes it as the next state, which CharaMenu_ApplyState makes current. |
 | [CharaRenderer_DofBlurPass](../functions/CharaRenderer_DofBlurPass.md) | `0x1400CF9BC` | Draw pass of the depth-of-field effect that blurs with the Gaussian blur shader and the depth-of-field shader: uploads the current depth-of-field block as pixel constants. |
 | [CharaRenderer_DofCocAndCompositePass](../functions/CharaRenderer_DofCocAndCompositePass.md) | `0x1400CFF04` | Draw pass that builds the circle of confusion and composites the depth-of-field result: uploads the current depth-of-field block and the depth-lookup block as pixel constants. |
 | [CharaRenderer_UpdatePostEffects](../functions/CharaRenderer_UpdatePostEffects.md) | `0x1400D4EC8` | Per-frame driver of the renderer's post-effect transitions: depth of field, glare and depth lookup are each advanced by their own step function. |

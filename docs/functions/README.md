@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3273 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3275 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -328,6 +328,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [CharaAnim_ReadStep](CharaAnim_ReadStep.md) | `0x1400CC6C0` | [Unit rendering](../areas/unit-rendering.md) | Reads one step of an animation from the unit's sequence table: row (animation id, step) -> opcode, value and delay. |
 | [CharaAnim_Step](CharaAnim_Step.md) | `0x1400CC994` | [Unit rendering](../areas/unit-rendering.md) | Advances the slot's animation by one step of its CharAnimSeq table and, for a frame command, makes sure its atlas texture is loaded (CharaRender_LoadCheck). |
 | [CharaColorSkin_Resolve](CharaColorSkin_Resolve.md) | `0x1401E39BC` | [Unit data](../areas/unit-data.md) | Resolves a CharCLUT chara_color_skin value to the skin to use. |
+| [CharaMenu_ApplyState](CharaMenu_ApplyState.md) | `0x1400EBFC4` | [UI framework](../areas/ui-framework.md) | Makes the unit menus' requested state current and shows or hides the menu addons that state uses. |
+| [CharaMenu_RequestState](CharaMenu_RequestState.md) | `0x1400EBF88` | [UI framework](../areas/ui-framework.md) | Asks the unit menus for a new screen state: writes it as the next state, which CharaMenu_ApplyState makes current. |
 | [CharaName_GetDisplayName](CharaName_GetDisplayName.md) | `0x1401E8B7C` | [Unit data](../areas/unit-data.md) | Returns the display name of a name key: the CharaName table's name, or the unit's own stored name string when the row says so. |
 | [CharaName_GetVoicePattern](CharaName_GetVoicePattern.md) | `0x1400F88A4` | [Battle](../areas/battle.md) | Returns the voice pattern of a named character: the CharaName row's pattern record resolved by VoicePatternSituation_Resolve. |
 | [CharaPalette_LoadClassic](CharaPalette_LoadClassic.md) | `0x14026E750` | [Unit rendering](../areas/unit-rendering.md) | Fills a 256-colour palette (16 palettes of 16 colours) for a sprite shape from the shape's classic sprite file, then lets the shape's colour-override rows adjust it. |
