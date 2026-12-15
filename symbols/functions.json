@@ -40050,6 +40050,60 @@
       },
       "doc": "docs/functions/ShaderProgram_ApplyState.md"
     },
+    "ShaderReflection_CacheGet": {
+      "area": "graphics",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 11,
+            "calls": "sha256:9703bda8c82fa0ee96ab7f377cb1ded038e465e38d794dcae5f7a93af82c4c8c",
+            "insn_count": 48,
+            "mnemonics": "sha256:50b622d4881aea5c1850c2b6f524b7e1317b7b593af0241c214c15243eaa2e17",
+            "size": 650
+          },
+          "nargs": 3,
+          "rva": "0x8d13c",
+          "size": 650
+        }
+      },
+      "doc": "docs/functions/ShaderReflection_CacheGet.md"
+    },
+    "ShaderReflection_Hash": {
+      "area": "graphics",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 29,
+            "mnemonics": "sha256:369659cfa2583617f5b4393cf24e3d43da3adfdd18027633394c130252f48330",
+            "size": 103
+          },
+          "nargs": 3,
+          "rva": "0x8d3c8",
+          "size": 103
+        }
+      },
+      "doc": "docs/functions/ShaderReflection_Hash.md"
+    },
+    "ShaderReflection_Init": {
+      "area": "graphics",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:7083b65338174d9584c95bf6e32146b160ee30e74aa1e857d6d154ec3296f7e8",
+            "insn_count": 48,
+            "mnemonics": "sha256:99168ea8362904edb2bd0bc0ccbed24b1d4be030e1367977301c08f339e514d0",
+            "size": 474
+          },
+          "nargs": 3,
+          "rva": "0x3d694",
+          "size": 474
+        }
+      },
+      "doc": "docs/functions/ShaderReflection_Init.md"
+    },
     "ShaderSelector_Apply": {
       "area": "graphics",
       "builds": {
@@ -42173,6 +42227,60 @@
         }
       },
       "doc": "docs/functions/TecFile_Parse.md"
+    },
+    "TecResource_Load": {
+      "area": "graphics",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:8d4bee07d77b906e2f6dd5404eef37fdda9f5867b37a7749bb48824d7034c8af",
+            "insn_count": 23,
+            "mnemonics": "sha256:3b960b7fc85cdfb10896337847b4f54d00c72622da873b61a4de303c65597ffe",
+            "size": 81
+          },
+          "nargs": 1,
+          "rva": "0x3ba95c",
+          "size": 81
+        }
+      },
+      "doc": "docs/functions/TecResource_Load.md"
+    },
+    "Technique_Create": {
+      "area": "graphics",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:80ef689eb04f195daed888c0ddc3053529c450c54bd45911da52c203464d5e35",
+            "insn_count": 48,
+            "mnemonics": "sha256:4f0358afea4a08fb55eedd6822a69e02dadc8296d68d675e526289e71cbf9168",
+            "size": 187
+          },
+          "nargs": 2,
+          "rva": "0x39eb08",
+          "size": 187
+        }
+      },
+      "doc": "docs/functions/Technique_Create.md"
+    },
+    "Technique_InitSlot": {
+      "area": "graphics",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:66aa3f10c095bf701344d706fa499a85752d73c308803a24fab09af5586189eb",
+            "insn_count": 48,
+            "mnemonics": "sha256:ff75984da2bc1418bfcb321dfb239929eb907fcc5b1e77d8d8b2d792847c9515",
+            "size": 178
+          },
+          "nargs": 3,
+          "rva": "0x39ebc4",
+          "size": 178
+        }
+      },
+      "doc": "docs/functions/Technique_InitSlot.md"
     },
     "TelemetryAchievementAccessor_GetField0C": {
       "area": "ui-framework",

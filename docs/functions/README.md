@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3277 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3283 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -2234,6 +2234,9 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Shader_SetPixelConstants](Shader_SetPixelConstants.md) | `0x1403D0694` | [Graphics](../areas/graphics.md) | Copies a 176-byte block into the bound shader's pixel constant buffer, when it differs from the last one. |
 | [ShaderManager_RegisterBuiltinShaders](ShaderManager_RegisterBuiltinShaders.md) | `0x1403CD018` | [Application and startup](../areas/app-startup.md) | Registers the 37 built-in shaders, ids 1000 to 1036, each with a name, a vertex blob and a pixel blob, in the shader manager at qword_140D3AD60+432. |
 | [ShaderProgram_ApplyState](ShaderProgram_ApplyState.md) | `0x1403A39CC` | [Graphics](../areas/graphics.md) | Binds one program: its shader objects into the thread state and the pipeline-state words (raster word, blend state word, the blend words of the render targets, blend-factor flags) from its 64-byte entry. |
+| [ShaderReflection_CacheGet](ShaderReflection_CacheGet.md) | `0x14008D13C` | [Graphics](../areas/graphics.md) | Returns the ShaderReflection for a 56-byte shader descriptor and its binding list, from a hash map cache, creating and inserting it on the first request. |
+| [ShaderReflection_Hash](ShaderReflection_Hash.md) | `0x14008D3C8` | [Graphics](../areas/graphics.md) | FNV-1 hash of a 56-byte shader descriptor and the binding records that belong to it; the cache key that finds an existing ShaderReflection. |
+| [ShaderReflection_Init](ShaderReflection_Init.md) | `0x14003D694` | [Graphics](../areas/graphics.md) | Fills a ShaderReflection object from a 56-byte shader descriptor and its 4-byte binding records: copies the descriptor, copies the bindings and records the register span of each of the four binding groups. |
 | [ShaderSelector_Apply](ShaderSelector_Apply.md) | `0x14039EC9C` | [Graphics](../areas/graphics.md) | Resolves the selector's current permutation index to a program table and applies the program with the given index (within that permutation) to the thread state. |
 | [ShaderSelector_SetDigit](ShaderSelector_SetDigit.md) | `0x1403C4AA8` | [Graphics](../areas/graphics.md) | Sets one mixed-radix digit of the selector's state dword (the permutation index that ShaderSelector_Apply uses) and marks the state dirty. |
 | [Shop_BuildItemList](Shop_BuildItemList.md) | `0x140288E54` | [Items and shops](../areas/items.md) | Builds the item id list of one shop or of the Poachers' Den into a caller-supplied buffer, applying the shop mask, the story-progress gate, a menu-category filter and an optional equipment check, and returns the... |
@@ -2794,6 +2797,9 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TavernRumourPage_Show](TavernRumourPage_Show.md) | `0x1401A041C` | [UI framework](../areas/ui-framework.md) | Shows a rumour's text and picture. |
 | [TavernRumours_BuildList](TavernRumours_BuildList.md) | `0x14036EE50` | [Event system](../areas/event-system.md) | Builds the tavern's Rumors list: walks rumour ids 0..63, keeps the ones the current town may show, and pushes each into the list widget with its new marker. |
 | [TecFile_Parse](TecFile_Parse.md) | `0x1403A33F0` | [Graphics](../areas/graphics.md) | Parses a .tec shader technique file held in memory and fills a ShaderTechnique: the selector, program-state, program and shader-index tables, the shader reflections, one shader program object per matching program... |
+| [Technique_Create](Technique_Create.md) | `0x14039EB08` | [Graphics](../areas/graphics.md) | Creates an 80-byte Technique selector object for one selector slot of a parsed .tec technique and initialises it from that slot's 32-byte record. |
+| [Technique_InitSlot](Technique_InitSlot.md) | `0x14039EBC4` | [Graphics](../areas/graphics.md) | Binds a Technique selector object to one 32-byte selector record of a parsed .tec technique and caches the six table pointers the selector applies. |
+| [TecResource_Load](TecResource_Load.md) | `0x1403BA95C` | [Graphics](../areas/graphics.md) | Resource callback of a .tec file: parses the loaded bytes into the ShaderTechnique embedded at resource +96, releases the loaded file data and reports success or the parse error. |
 | [TelemetryAchievementAccessor_GetField0C](TelemetryAchievementAccessor_GetField0C.md) | `0x1400E16CC` | [UI framework](../areas/ui-framework.md) | Returns the +0x0C number of a TelemetryAchievement row. |
 | [TelemetryAchievementAccessor_GetField24](TelemetryAchievementAccessor_GetField24.md) | `0x1400E163C` | [UI framework](../areas/ui-framework.md) | Returns the +0x24 number of a TelemetryAchievement row. |
 | [TelemetryAchievementAccessor_GetField28](TelemetryAchievementAccessor_GetField28.md) | `0x1400E175C` | [UI framework](../areas/ui-framework.md) | Returns the +0x28 number of a TelemetryAchievement row. |

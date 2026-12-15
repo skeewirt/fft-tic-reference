@@ -21,6 +21,10 @@ Frees a handle's file buffer (+56) with Mem_Free unless flag 0x100 (+92) says th
 - Calls: [Mem_Free](Mem_Free.md)
 - Reads: [NexResourceHandle.flags](../structs/NexResourceHandle.md#flags)
 
+## Referenced by
+
+- Called by: [TecResource_Load](TecResource_Load.md)
+
 ## Notes
 
 The engine frees whatever +56 holds with Mem_Free, so a buffer stored there must have been allocated with Mem_Alloc from the handle's own heap.

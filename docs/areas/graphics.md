@@ -2,9 +2,9 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 234, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 5, Flows: 7, Observed behaviours: 74, Tables: 47.
+Functions: 240, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 5, Flows: 7, Observed behaviours: 74, Tables: 47.
 
-## Functions (234)
+## Functions (240)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -171,6 +171,9 @@ Functions: 234, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [SDFFontRenderer_ResetFrame](../functions/SDFFontRenderer_ResetFrame.md) | `0x1403A9100` | Virtual slot that clears the per-frame emit counters so the next frame starts at quad / batch index 0. |
 | [Shader_SetPixelConstants](../functions/Shader_SetPixelConstants.md) | `0x1403D0694` | Copies a 176-byte block into the bound shader's pixel constant buffer, when it differs from the last one. |
 | [ShaderProgram_ApplyState](../functions/ShaderProgram_ApplyState.md) | `0x1403A39CC` | Binds one program: its shader objects into the thread state and the pipeline-state words (raster word, blend state word, the blend words of the render targets, blend-factor flags) from its 64-byte entry. |
+| [ShaderReflection_CacheGet](../functions/ShaderReflection_CacheGet.md) | `0x14008D13C` | Returns the ShaderReflection for a 56-byte shader descriptor and its binding list, from a hash map cache, creating and inserting it on the first request. |
+| [ShaderReflection_Hash](../functions/ShaderReflection_Hash.md) | `0x14008D3C8` | FNV-1 hash of a 56-byte shader descriptor and the binding records that belong to it; the cache key that finds an existing ShaderReflection. |
+| [ShaderReflection_Init](../functions/ShaderReflection_Init.md) | `0x14003D694` | Fills a ShaderReflection object from a 56-byte shader descriptor and its 4-byte binding records: copies the descriptor, copies the bindings and records the register span of each of the four binding groups. |
 | [ShaderSelector_Apply](../functions/ShaderSelector_Apply.md) | `0x14039EC9C` | Resolves the selector's current permutation index to a program table and applies the program with the given index (within that permutation) to the thread state. |
 | [ShaderSelector_SetDigit](../functions/ShaderSelector_SetDigit.md) | `0x1403C4AA8` | Sets one mixed-radix digit of the selector's state dword (the permutation index that ShaderSelector_Apply uses) and marks the state dirty. |
 | [SpriteShape_ToHdTexture](../functions/SpriteShape_ToHdTexture.md) | `0x14027411C` | Returns the HD texture id of a sprite shape number, or -1 when the shape has none. |
@@ -194,6 +197,9 @@ Functions: 234, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [sub_1403D0898](../functions/sub_1403D0898.md) | `0x1403D0898` | Initialises a 96-byte texture-create parameter block to defaults: dword +92 = 1, floats +8 / +84 / +88 = 1.0, the rest zero, and the two arrays of four ids (+96..+111) = 0xFF. |
 | [sub_14041E05C](../functions/sub_14041E05C.md) | `0x14041E05C` | Builds the texture of one pending request record of the battle HD layer: a fixed sheet entry with the record's own palette, or pixels another routine prepared. |
 | [TecFile_Parse](../functions/TecFile_Parse.md) | `0x1403A33F0` | Parses a .tec shader technique file held in memory and fills a ShaderTechnique: the selector, program-state, program and shader-index tables, the shader reflections, one shader program object per matching program... |
+| [Technique_Create](../functions/Technique_Create.md) | `0x14039EB08` | Creates an 80-byte Technique selector object for one selector slot of a parsed .tec technique and initialises it from that slot's 32-byte record. |
+| [Technique_InitSlot](../functions/Technique_InitSlot.md) | `0x14039EBC4` | Binds a Technique selector object to one 32-byte selector record of a parsed .tec technique and caches the six table pointers the selector applies. |
+| [TecResource_Load](../functions/TecResource_Load.md) | `0x1403BA95C` | Resource callback of a .tec file: parses the loaded bytes into the ShaderTechnique embedded at resource +96, releases the loaded file data and reports success or the parse error. |
 | [TexHeader_TableSize](../functions/TexHeader_TableSize.md) | `0x1403BA9B0` | Size of the sub-image table of a TEX file header: returns (low dword = bytes of the table after the 40-byte header start, high dword = 40), or 0 for a header that is not version 4. |
 | [TexHeader_ValidateCopy](../functions/TexHeader_ValidateCopy.md) | `0x1403BAA14` | Checks that a TEX header table fits and copies it: returns 0 on success, 2 for a wrong version, 3 for an entry count of 0 or above 255, 4 when the table is larger than the data available. |
 | [TextureLoadInfo_Alloc](../functions/TextureLoadInfo_Alloc.md) | `0x1403BAABC` | Allocates and zero-initialises the 280-byte streaming state record of a texture load (the header copy, the image pointer array and the id array). |

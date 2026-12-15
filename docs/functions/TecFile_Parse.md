@@ -32,6 +32,7 @@ Parses a .tec shader technique file held in memory and fills a ShaderTechnique: 
 
 ## Referenced by
 
+- Called by: [TecResource_Load](TecResource_Load.md)
 - Reads file formats: [tec](../formats/tec.md)
 
 ## Notes
