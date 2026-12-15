@@ -2,9 +2,9 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 233, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 5, Flows: 7, Observed behaviours: 74, Tables: 47.
+Functions: 234, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 5, Flows: 7, Observed behaviours: 74, Tables: 47.
 
-## Functions (233)
+## Functions (234)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -193,6 +193,7 @@ Functions: 233, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [sub_1403BA80C](../functions/sub_1403BA80C.md) | `0x1403BA80C` | Slot 13 of every resource handle class: calls virtual +168; when it returns >= 0 returns virtual +272(h, arg), else the negative result. |
 | [sub_1403D0898](../functions/sub_1403D0898.md) | `0x1403D0898` | Initialises a 96-byte texture-create parameter block to defaults: dword +92 = 1, floats +8 / +84 / +88 = 1.0, the rest zero, and the two arrays of four ids (+96..+111) = 0xFF. |
 | [sub_14041E05C](../functions/sub_14041E05C.md) | `0x14041E05C` | Builds the texture of one pending request record of the battle HD layer: a fixed sheet entry with the record's own palette, or pixels another routine prepared. |
+| [TecFile_Parse](../functions/TecFile_Parse.md) | `0x1403A33F0` | Parses a .tec shader technique file held in memory and fills a ShaderTechnique: the selector, program-state, program and shader-index tables, the shader reflections, one shader program object per matching program... |
 | [TexHeader_TableSize](../functions/TexHeader_TableSize.md) | `0x1403BA9B0` | Size of the sub-image table of a TEX file header: returns (low dword = bytes of the table after the 40-byte header start, high dword = 40), or 0 for a header that is not version 4. |
 | [TexHeader_ValidateCopy](../functions/TexHeader_ValidateCopy.md) | `0x1403BAA14` | Checks that a TEX header table fits and copies it: returns 0 on success, 2 for a wrong version, 3 for an entry count of 0 or above 255, 4 when the table is larger than the data available. |
 | [TextureLoadInfo_Alloc](../functions/TextureLoadInfo_Alloc.md) | `0x1403BAABC` | Allocates and zero-initialises the 280-byte streaming state record of a texture load (the header copy, the image pointer array and the id array). |
@@ -388,7 +389,7 @@ Functions: 233, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [HeldItemFrameFile](../formats/HeldItemFrameFile.md) |  | fftpack/unit/battle_wep1_shp.bin and battle_wep2_shp.bin: the frames a held item (weapon, shield) is drawn with, per animation type. |
 | [HeldItemSequenceFile](../formats/HeldItemSequenceFile.md) |  | fftpack/unit/battle_wep1_seq.bin and battle_wep2_seq.bin: the sequences the held-item sprite layer plays (a body sequence starts one with 0xFF 0xF2 01 n). |
 | [SpriteSheetEntries](../formats/SpriteSheetEntries.md) | `(g2d entries)` | The sprite data of a unit look: two HD sheet entries, the classic sprite file and its palette rows. |
-| [tec](../formats/tec.md) | `.tec` | Shader technique file (for example uirender.tec): the DXBC shader containers of a technique, its programs, sampler presets and the binding tables that tie each shader's registers to engine names. |
+| [tec](../formats/tec.md) | `.tec` | Shader technique file (for example uirender.tec): a 0x70-byte header, then one payload holding the selector, program-state, program, shader-index, descriptor, binding and string tables, the DXBC bytecode blobs and... |
 
 ## Flows (7)
 

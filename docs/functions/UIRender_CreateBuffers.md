@@ -30,7 +30,6 @@ Allocates the UI renderer's command and vertex buffers and its 32 UIContext obje
 ## Referenced by
 
 - Called by: [UIRender_LoadShaders](UIRender_LoadShaders.md)
-- Reads file formats: [tec](../formats/tec.md)
 
 ## Notes
 

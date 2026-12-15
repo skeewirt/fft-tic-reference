@@ -32,7 +32,7 @@ Layouts of the game's file formats (described, never copied): headers, records, 
 | [SavePngContainer](SavePngContainer.md) | `.png` | A game save file: an ordinary PNG whose private `ffTo` chunk carries a `UMIF` container. |
 | [SoundBankSab](SoundBankSab.md) |  | sound/common/sound.sab (0006.pac, 78 MB, stored uncompressed): a SEAD sound bank ('sabf' version 2) whose 690 sounds are the ids SoundCue_Play accepts (0..0x2B1); the audio is CRI HCA, not encrypted. |
 | [SpriteSheetEntries](SpriteSheetEntries.md) | `(g2d entries)` | The sprite data of a unit look: two HD sheet entries, the classic sprite file and its palette rows. |
-| [tec](tec.md) | `.tec` | Shader technique file (for example uirender.tec): the DXBC shader containers of a technique, its programs, sampler presets and the binding tables that tie each shader's registers to engine names. |
+| [tec](tec.md) | `.tec` | Shader technique file (for example uirender.tec): a 0x70-byte header, then one payload holding the selector, program-state, program, shader-index, descriptor, binding and string tables, the DXBC bytecode blobs and... |
 | [TextId](TextId.md) |  | A 16-bit text id in two fields: the top 5 bits select one of 32 string pools, the low 11 bits index the strings inside that pool. |
 | [TexturePartFile](TexturePartFile.md) | `.utexpt` | The part file that names the texture a UI image part shows (ui/ffto/icon/<kind>/textureparts/<name>.utexpt). |
 | [TitleMenuLayout](TitleMenuLayout.md) | `.uib` | `ui/ffto/title/ffto_title_enhanced.uib` (pack 0008), the layout of the Enhanced title menu: nine components, of which `Menu` carries the row layouts the add-on plays by name. |

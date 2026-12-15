@@ -42156,6 +42156,24 @@
       },
       "doc": "docs/functions/Tavern_TopInput.md"
     },
+    "TecFile_Parse": {
+      "area": "graphics",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 16,
+            "calls": "sha256:e5ec2bbf5794637f870e50b6ae536e0022c510a2e0f6d5d599028afa30a61164",
+            "insn_count": 48,
+            "mnemonics": "sha256:bc9884a53c1b368a9d0b9bca4ee1311d0ad291bb0e9d59539aeb87f1fcab5b07",
+            "size": 1497
+          },
+          "nargs": 2,
+          "rva": "0x3a33f0",
+          "size": 1497
+        }
+      },
+      "doc": "docs/functions/TecFile_Parse.md"
+    },
     "TelemetryAchievementAccessor_GetField0C": {
       "area": "ui-framework",
       "builds": {

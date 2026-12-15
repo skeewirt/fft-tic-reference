@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3276 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3277 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -2793,6 +2793,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TavernRumour_IsAvailable](TavernRumour_IsAvailable.md) | `0x14036F53C` | [Event system](../areas/event-system.md) | Answers whether rumour `id` may be listed in the tavern of `town`. |
 | [TavernRumourPage_Show](TavernRumourPage_Show.md) | `0x1401A041C` | [UI framework](../areas/ui-framework.md) | Shows a rumour's text and picture. |
 | [TavernRumours_BuildList](TavernRumours_BuildList.md) | `0x14036EE50` | [Event system](../areas/event-system.md) | Builds the tavern's Rumors list: walks rumour ids 0..63, keeps the ones the current town may show, and pushes each into the list widget with its new marker. |
+| [TecFile_Parse](TecFile_Parse.md) | `0x1403A33F0` | [Graphics](../areas/graphics.md) | Parses a .tec shader technique file held in memory and fills a ShaderTechnique: the selector, program-state, program and shader-index tables, the shader reflections, one shader program object per matching program... |
 | [TelemetryAchievementAccessor_GetField0C](TelemetryAchievementAccessor_GetField0C.md) | `0x1400E16CC` | [UI framework](../areas/ui-framework.md) | Returns the +0x0C number of a TelemetryAchievement row. |
 | [TelemetryAchievementAccessor_GetField24](TelemetryAchievementAccessor_GetField24.md) | `0x1400E163C` | [UI framework](../areas/ui-framework.md) | Returns the +0x24 number of a TelemetryAchievement row. |
 | [TelemetryAchievementAccessor_GetField28](TelemetryAchievementAccessor_GetField28.md) | `0x1400E175C` | [UI framework](../areas/ui-framework.md) | Returns the +0x28 number of a TelemetryAchievement row. |

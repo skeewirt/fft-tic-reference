@@ -27,6 +27,10 @@ Loads the five UI shader containers and creates the UI renderer, its command rin
 - Reads: [Renderer.output_width](../structs/Renderer.md#output_width), [Renderer.output_height](../structs/Renderer.md#output_height), [g_RenderDevice](../globals/g_RenderDevice.md), [g_Renderer](../globals/g_Renderer.md)
 - Writes: [UIRender.slot_cUIRenderRemap](../structs/UIRender.md#slot_cuirenderremap), [UIRender.slot_cUIRender](../structs/UIRender.md#slot_cuirender), [UIRender.slot_cSDF](../structs/UIRender.md#slot_csdf), [UIRender.slot_g_Sampler](../structs/UIRender.md#slot_g_sampler), [UIRender.slot_tTexture0](../structs/UIRender.md#slot_ttexture0), [UIRender.slot_g_Sampler_tMaskBuffer](../structs/UIRender.md#slot_g_sampler_tmaskbuffer)
 
+## Referenced by
+
+- Reads file formats: [tec](../formats/tec.md)
+
 ## Notes
 
 Command memory sizes are 2 MiB commands, 6 MiB vertices, 1 MiB indices (V from v46). The renderer's cSDF / g_Sampler slots are resolved in UIRender_CreateBuffers, not here.
