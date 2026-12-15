@@ -28,6 +28,7 @@ FrequentUtilRenderer set-up: loads shader/FrequentUtil.tec, creates six small co
 
 ## Referenced by
 
+- Observed behaviours: [EngineTextureFiles](../behaviors/EngineTextureFiles.md)
 - Reads tables: [GfxBlueNoiseTexturePaths](../tables/GfxBlueNoiseTexturePaths.md)
 
 ## Notes

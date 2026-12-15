@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3292 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3293 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1959,6 +1959,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Prim_QueueKind6Record](Prim_QueueKind6Record.md) | `0x14031E0E8` | [Graphics](../areas/graphics.md) | Appends a kind-6 record (command byte 0xF3, constant 576) built from a rectangle to a draw list bucket. |
 | [Prim_QueueLine](Prim_QueueLine.md) | `0x14031D960` | [Graphics](../areas/graphics.md) | Appends a coloured line primitive to a draw list bucket. |
 | [ProfitResultPanel_Fill](ProfitResultPanel_Fill.md) | `0x1401A5398` | [UI framework](../areas/ui-framework.md) | Fills the result panel of a profit / bonus line: the bonus item's name or the obtained book / collection title, and the gil amount. |
+| [RadialBlur_Ctor](RadialBlur_Ctor.md) | `0x1403C55E4` | [Graphics](../areas/graphics.md) | Constructor of the RadialBlur post-process object: installs its vtable, loads its shader technique and lookup texture, creates its 64-byte constant buffer and resolves the cConstant0, t0 and tLUT slots. |
 | [RangeOverlay_BuildRowMasks](RangeOverlay_BuildRowMasks.md) | `0x140389B50` | [UI framework](../areas/ui-framework.md) | Builds the 18 row words of the range overlay diamond for a given distance. |
 | [Reaction_PickOnHit](Reaction_PickOnHit.md) | `0x14030BBA8` | [Battle formulas](../areas/formulas.md) | Picks the one reaction the target (g_BattleActingUnit) rolls for when a result is applied, from its reaction bits. |
 | [Reaction_PreviewOnHit](Reaction_PreviewOnHit.md) | `0x14030B4F0` | [Battle](../areas/battle.md) | Works out, for the battle status panel, whether the target (g_BattleActingUnit) would react to the previewed action and with what, on copies of the two units so nothing real changes. |

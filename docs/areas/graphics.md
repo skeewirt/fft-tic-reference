@@ -2,9 +2,9 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 240, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 5, Flows: 7, Observed behaviours: 74, Tables: 47.
+Functions: 241, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 5, Flows: 7, Observed behaviours: 75, Tables: 47.
 
-## Functions (240)
+## Functions (241)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -113,6 +113,7 @@ Functions: 240, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [Prim_QueueDrawModeChange](../functions/Prim_QueueDrawModeChange.md) | `0x14031E238` | Appends a draw-mode change record to a draw list bucket. |
 | [Prim_QueueKind6Record](../functions/Prim_QueueKind6Record.md) | `0x14031E0E8` | Appends a kind-6 record (command byte 0xF3, constant 576) built from a rectangle to a draw list bucket. |
 | [Prim_QueueLine](../functions/Prim_QueueLine.md) | `0x14031D960` | Appends a coloured line primitive to a draw list bucket. |
+| [RadialBlur_Ctor](../functions/RadialBlur_Ctor.md) | `0x1403C55E4` | Constructor of the RadialBlur post-process object: installs its vtable, loads its shader technique and lookup texture, creates its 64-byte constant buffer and resolves the cConstant0, t0 and tLUT slots. |
 | [RenderCommand_Allocate](../functions/RenderCommand_Allocate.md) | `0x140069A38` | Allocates one command of the given size from the context's current 8 KB command block, writes its type, and returns the pointer. |
 | [RenderCommand_ClearTarget](../functions/RenderCommand_ClearTarget.md) | `0x140054C24` | Render-thread executor of the command type 0 that GUILayer_Composite and RenderContext_ResetFrame queue: clears one render target to the colour stored in the command. |
 | [RenderCommand_Submit](../functions/RenderCommand_Submit.md) | `0x140069980` | Appends a finished command to the context's list as a {sort key, command pointer} pair; the list is later executed in key order (the sort itself was not read here). |
@@ -409,7 +410,7 @@ Functions: 240, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [PartyMenuFaceChain](../flows/PartyMenuFaceChain.md) | How a party unit's face reaches a menu with enhanced graphics: the save record's marker and job give a look index, the index a portrait code, the code a byte and a colour, the byte a face number through the face... |
 | [UiLayerComposite](../flows/UiLayerComposite.md) | One frame of UI, layer by layer, in the order the game does it: how a widget becomes layers, which target a layer's draws go to, when that target is cleared, what runs on it, and how it is blended onto the frame. |
 
-## Observed behaviours (74)
+## Observed behaviours (75)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -432,6 +433,7 @@ Functions: 240, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [CursorDrawnThroughLayerTarget](../behaviors/CursorDrawnThroughLayerTarget.md) | the finger cursor's glove (UI layer) | The glove reaches the screen in two 8-bit stores: it is drawn into a cleared layer target (premultiplied, rounded) and that layer is then blended onto the frame (dst = layer + dst * (1 - layer alpha), rounded again). |
 | [DebugShadersAreRegisteredButNeverRequested](../behaviors/DebugShadersAreRegisteredButNeverRequested.md) | engine (shader library) | The shader library registers two debug shaders, a line shader (id 1020) and a depth shader (id 1021), like the other 35. |
 | [EffectPassesInheritDefaultSampler](../behaviors/EffectPassesInheritDefaultSampler.md) | engine | Layer effect passes read their textures through g_Sampler without setting it; because they are packed before the UI draws that set it, they always get the default word (point filter, wrap). |
+| [EngineTextureFiles](../behaviors/EngineTextureFiles.md) | engine (0007.pac system/graphics) | The 31 .tex files under system/graphics are three groups: 14 SDF font atlases in font2, 16 64 x 64 blue-noise textures in texture/noise, and one 16 x 16 radial-blur lookup texture. |
 | [EnhancedDrawsHdSheetsWithTheClassicFilePalette](../behaviors/EnhancedDrawsHdSheetsWithTheClassicFilePalette.md) | engine (unit sprites) | In the enhanced build a unit's HD sprite sheet is drawn with the palette taken from the classic sprite file named in the classic file table, so the colours follow that file, not the sheet. |
 | [EventSpritePaletteOutlastsThePose](../behaviors/EventSpritePaletteOutlastsThePose.md) | engine (battle unit sprites) | A palette given by opcode 0x7F replaces the unit's colour rows; it stays after the unit returns to its own frames. |
 | [EventSpritesDrawOnAnyUnit](../behaviors/EventSpritesDrawOnAnyUnit.md) | engine (battle unit sprites) | An event character sprite is not tied to the character it shows. |

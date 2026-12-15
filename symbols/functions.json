@@ -35136,6 +35136,24 @@
       },
       "doc": "docs/functions/ProfitResultPanel_Fill.md"
     },
+    "RadialBlur_Ctor": {
+      "area": "graphics",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 6,
+            "calls": "sha256:d984deb6b144db9327ff073d4f2bb54d07ad6b0f999c6eabc908e2faec7521cd",
+            "insn_count": 48,
+            "mnemonics": "sha256:f54166845ca3dc5ba473c32e5f2177a24e87b70f14a1e21dbd1378a7b5e1b4e9",
+            "size": 498
+          },
+          "nargs": 2,
+          "rva": "0x3c55e4",
+          "size": 498
+        }
+      },
+      "doc": "docs/functions/RadialBlur_Ctor.md"
+    },
     "RangeOverlay_BuildRowMasks": {
       "area": "ui-framework",
       "builds": {

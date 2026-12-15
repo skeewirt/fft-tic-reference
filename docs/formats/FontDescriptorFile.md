@@ -48,6 +48,10 @@ SDF UI font descriptor (system/graphics/font2/<name>.fnt in 0007.pac): a 0x40-by
 - I: metric units are about 1 / 0.75 atlas pixels for the Latin fonts except FFTO BO-NOWStd-MB (0.5), fitted from the space glyph's x0 and the measured 16 px SDF padding; the two header floats at 0x24 / 0x28 are probably typographic ascender / descender.
 - V: the .ker resource named by kerning_path is an additional kerning table and is added to, not substituted for, the .fnt rows (format AdditionalKerningFile).
 
+## Referenced by
+
+- Observed behaviours: [EngineTextureFiles](../behaviors/EngineTextureFiles.md)
+
 ## Open questions
 
 ? the loader that copies the .fnt into memory (no FNT-magic immediate was found in the executable; the format was read from the files and the table readers); ? the meaning of version_word, format_flags (0x10) and the two floats at 0x24 / 0x28; ? whether code points above U+FFFF use a second table in the CJK fonts.

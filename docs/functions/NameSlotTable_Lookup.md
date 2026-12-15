@@ -35,7 +35,7 @@ Turns a shader resource name (constant buffer, texture or sampler) into a small 
 
 ## Referenced by
 
-- Called by: [TecFile_Parse](TecFile_Parse.md), [UIRender_CreateBuffers](UIRender_CreateBuffers.md)
+- Called by: [RadialBlur_Ctor](RadialBlur_Ctor.md), [TecFile_Parse](TecFile_Parse.md), [UIRender_CreateBuffers](UIRender_CreateBuffers.md)
 - Resolves registries: [SamplerSlots](../registries/SamplerSlots.md)
 
 ## Notes
