@@ -25825,6 +25825,42 @@
       },
       "doc": "docs/functions/Guide_TryAutoShow.md"
     },
+    "Guild_MakeCandidates": {
+      "area": "unit-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:e3e7668a7ce420f3206ce90f35935a5e1319a1bf1e9741f191d233c2aceb7f4c",
+            "insn_count": 48,
+            "mnemonics": "sha256:903b7e4a27e17855cbe1378f78f16f5a9a4be32b6f10f0a374449c5ef78cde59",
+            "size": 288
+          },
+          "nargs": 0,
+          "rva": "0x2efbe0",
+          "size": 288
+        }
+      },
+      "doc": "docs/functions/Guild_MakeCandidates.md"
+    },
+    "Guild_RemoveHired": {
+      "area": "unit-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:e935b420c2cfab79654c5f2a836d10863269204b74a93c1b7aca0caa6f579dfd",
+            "insn_count": 48,
+            "mnemonics": "sha256:989400026284fab12678fc42f4a84fc1af437a17e75efb377e1e1efe654f1563",
+            "size": 562
+          },
+          "nargs": 0,
+          "rva": "0x2efd00",
+          "size": 562
+        }
+      },
+      "doc": "docs/functions/Guild_RemoveHired.md"
+    },
     "Guild_ScreenAction": {
       "area": "unit-data",
       "builds": {
@@ -53581,6 +53617,42 @@
         }
       },
       "doc": "docs/functions/sub_1401A4188.md"
+    },
+    "sub_1401ACAA4": {
+      "area": "unit-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 9,
+            "calls": "sha256:d9cdb77c12c0589a1feab8b83dae6ebc2a90a4f0c329a9e61e00cc64ecbf21e5",
+            "insn_count": 48,
+            "mnemonics": "sha256:8a80a26cdb4584a3d7702cc78d3c95c3f9773bc3cdab3932c1c9380b2a81f044",
+            "size": 749
+          },
+          "nargs": 3,
+          "rva": "0x1acaa4",
+          "size": 749
+        }
+      },
+      "doc": "docs/functions/sub_1401ACAA4.md"
+    },
+    "sub_1401ACD94": {
+      "area": "unit-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 7,
+            "calls": "sha256:e194d2ca16ac38a611dbe71e520a3c283bafd918cd6474351b383a00ec6794cd",
+            "insn_count": 48,
+            "mnemonics": "sha256:d92007297414aa5d94489f54dd5b5ea87815c3bb124ee034559e02c7a045d618",
+            "size": 677
+          },
+          "nargs": 3,
+          "rva": "0x1acd94",
+          "size": 677
+        }
+      },
+      "doc": "docs/functions/sub_1401ACD94.md"
     },
     "sub_1401AEEF0": {
       "area": "items",

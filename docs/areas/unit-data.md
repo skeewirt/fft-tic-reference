@@ -2,9 +2,9 @@
 
 Unit save, work and party records, stat and growth computation, egg hatching and scripted battle entries.
 
-Functions: 92, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 22, Tables: 1.
+Functions: 96, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 22, Tables: 1.
 
-## Functions (92)
+## Functions (96)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -19,6 +19,8 @@ Functions: 92, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 22
 | [EquipAbilityList_Build](../functions/EquipAbilityList_Build.md) | `0x140367D24` | Builds the list a row of the Equip & Abilities panel opens (second command, reaction, support or movement abilities) for the selected party unit and hands each entry to the screen's list. |
 | [EquipAbilityList_FillEntry](../functions/EquipAbilityList_FillEntry.md) | `0x140367AA0` | Fills one 180-byte list row from a 4-word ability list entry: the ability's name and icon, its job, its JP cost, and the equipped / blocked / not-learnable marks. |
 | [GameState_ResetParty](../functions/GameState_ResetParty.md) | `0x140284500` | Resets the party-wide item state for a new game or a partial reset: the roster markers, the inventory counts, the Poachers' Den stock, the item badge block and the poach arrays, then the starting inventory and gil. |
+| [Guild_MakeCandidates](../functions/Guild_MakeCandidates.md) | `0x1402EFBE0` | Makes the Warriors' Guild's 15 recruit candidates: save-shaped records of 564 bytes at 0x1408E6CB0, each a new level-1 generic unit, about half of them men and half women. |
+| [Guild_RemoveHired](../functions/Guild_RemoveHired.md) | `0x1402EFD00` | After a hire: takes the hired candidate out of the Warriors' Guild's list (it moves to the end with no save record) and gives the others the next free save record and the next join order. |
 | [Guild_ScreenAction](../functions/Guild_ScreenAction.md) | `0x1402EEE30` | The Warriors' Guild screen's action handler: it moves the screen between its pages (the Recruit list, a candidate's page, the fee, the hire) and answers the footer actions, among them 'Listen to Voice'. |
 | [Hands_IsTwoHandGrip](../functions/Hands_IsTwoHandGrip.md) | `0x140284998` | Tells whether a pair of hand words holds one weapon gripped with both hands: a two-handed weapon, or with the Doublehand flag a weapon that may be held in both hands. |
 | [Item_CanUnitEquip](../functions/Item_CanUnitEquip.md) | `0x1402886D0` | Answers whether a unit's job may equip an item, combining the job's equip-category bits with a small set of item ids the game special-cases. |
@@ -50,6 +52,8 @@ Functions: 92, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 22
 | [sub_1400DC4C8](../functions/sub_1400DC4C8.md) | `0x1400DC4C8` | One of the battle targeting predicates: it decides whether a unit (or its target list) qualifies, and in this variant it accepts only a Mime and then walks the unit's stored target list through the caller's callback. |
 | [sub_1400DDC70](../functions/sub_1400DDC70.md) | `0x1400DDC70` | The complement of the Mime predicate: it accepts a battle unit that is not a Mime and carries a particular marker, then walks the target list looking for an entry that is flagged. |
 | [sub_1400FA7AC](../functions/sub_1400FA7AC.md) | `0x1400FA7AC` | Adds an equipped item's attribute record and added-effect statuses to a unit's status state. |
+| [sub_1401ACAA4](../functions/sub_1401ACAA4.md) | `0x1401ACAA4` | Sets a new state of the Warriors' Guild screen: hands it to each of its pages and sets the footer guide text and the input mode for it. |
+| [sub_1401ACD94](../functions/sub_1401ACD94.md) | `0x1401ACD94` | The Warriors' Guild screen's input step for one state: reads the page's result and sets the next state in *next. |
 | [sub_1401EA910](../functions/sub_1401EA910.md) | `0x1401EA910` | Adds an OverrideEntryData row's HP and Speed growth bonuses to a unit work record, by the play mode (the configuration byte +196). |
 | [sub_1402760E8](../functions/sub_1402760E8.md) | `0x1402760E8` | The end of a unit build: loads the unit's equipment, applies the equipment attributes and the move and jump bonuses, then sets the name key. |
 | [sub_140287118](../functions/sub_140287118.md) | `0x140287118` | The stat calculator behind `sub_140287354`: it masks the five unit and candidate words and computes the attack/defence differences into the block. |

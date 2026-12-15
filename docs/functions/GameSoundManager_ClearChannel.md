@@ -20,6 +20,7 @@ Stops and marks for release every resource on a logical channel across all five 
 
 ## Referenced by
 
+- Called by: [EventMusic_LoadTrack](EventMusic_LoadTrack.md)
 - Observed behaviours: [GameSoundChannels](../behaviors/GameSoundChannels.md)
 
 ## Notes

@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3312 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3316 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1328,6 +1328,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [GUILayerXform_MapPointFloat](GUILayerXform_MapPointFloat.md) | `0x1403F8C3C` | [UI framework](../areas/ui-framework.md) | Same transform as GUILayerXform_MapPointInt without rounding; used by GUICore_UpdateFrame to bring the pointer into UI coordinates before the hit test. |
 | [GUILayerXform_MapPointInt](GUILayerXform_MapPointInt.md) | `0x1403F8CA4` | [UI framework](../areas/ui-framework.md) | Maps an integer point through the layer's 2x3 matrix (x' = x*m0 + y*m2 + m4, y' = x*m1 + y*m3 + m5) and rounds back to integers (roundf). |
 | [GUILayerXform_Recompute](GUILayerXform_Recompute.md) | `0x1403F8A20` | [UI framework](../areas/ui-framework.md) | Recomputes a GUI layer transform (one of the window-to-UI layers at GUICore + 216 + 144 * index): a letterbox fit of the UI size into the viewport, as a forward matrix, an inverse matrix and the scale. |
+| [Guild_MakeCandidates](Guild_MakeCandidates.md) | `0x1402EFBE0` | [Unit data](../areas/unit-data.md) | Makes the Warriors' Guild's 15 recruit candidates: save-shaped records of 564 bytes at 0x1408E6CB0, each a new level-1 generic unit, about half of them men and half women. |
+| [Guild_RemoveHired](Guild_RemoveHired.md) | `0x1402EFD00` | [Unit data](../areas/unit-data.md) | After a hire: takes the hired candidate out of the Warriors' Guild's list (it moves to the end with no save record) and gives the others the next free save record and the next join order. |
 | [Guild_ScreenAction](Guild_ScreenAction.md) | `0x1402EEE30` | [Unit data](../areas/unit-data.md) | The Warriors' Guild screen's action handler: it moves the screen between its pages (the Recruit list, a candidate's page, the fee, the hire) and answers the footer actions, among them 'Listen to Voice'. |
 | [GUIList_SetCount](GUIList_SetCount.md) | `0x1402A3230` | [UI framework](../areas/ui-framework.md) | Sizes and refreshes a list gadget: it stores the row count, rebinds the name key of the list node, toggles the empty-list label and selects a tab of the list's tab row. |
 | [GUIMessageHandler_Dispatch](GUIMessageHandler_Dispatch.md) | `0x1403DC390` | [UI framework](../areas/ui-framework.md) | Maps a raw UI event id to a virtual method of the handler (1->+16, 3->+32, 4->+40, 5->+48, 6->+56, 7..14 -> +64..+120 by id, 15..21 -> +128..+176, 22..25 -> +184..+208, 26 -> +216). |
@@ -2467,6 +2469,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_1401A161C](sub_1401A161C.md) | `0x1401A161C` | [Errands](../areas/errands.md) | The menu screen's decide step: it counts the entries in a list owned by the screen, reads the selected record's kind and switches the screen to the matching sub-state or help page. |
 | [sub_1401A1D78](sub_1401A1D78.md) | `0x1401A1D78` | [Errands](../areas/errands.md) | Fills the errand detail panel: the errand's title and description, and the client's name. |
 | [sub_1401A4188](sub_1401A4188.md) | `0x1401A4188` | [Errands](../areas/errands.md) | Fills the errand report window: the title line and the report text chosen by the grade of the result. |
+| [sub_1401ACAA4](sub_1401ACAA4.md) | `0x1401ACAA4` | [Unit data](../areas/unit-data.md) | Sets a new state of the Warriors' Guild screen: hands it to each of its pages and sets the footer guide text and the input mode for it. |
+| [sub_1401ACD94](sub_1401ACD94.md) | `0x1401ACD94` | [Unit data](../areas/unit-data.md) | The Warriors' Guild screen's input step for one state: reads the page's result and sets the next state in *next. |
 | [sub_1401AEEF0](sub_1401AEEF0.md) | `0x1401AEEF0` | [Items and shops](../areas/items.md) | Refreshes the equip and possession detail panel for one item, including its shop-new flag, and rebuilds the panel's text and icon slots. |
 | [sub_1401CAB50](sub_1401CAB50.md) | `0x1401CAB50` | [Items and shops](../areas/items.md) | Insertion sort of a list of 24-byte poach entries by the poach item's sort name, ascending; ties fall back to the id. |
 | [sub_1401CAC8C](sub_1401CAC8C.md) | `0x1401CAC8C` | [Items and shops](../areas/items.md) | Insertion sort of 24-byte poach entries by the PoachItem sort byte (+0x35), larger value first; ties fall back to the id, smaller first. |

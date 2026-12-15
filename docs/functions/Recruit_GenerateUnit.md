@@ -33,6 +33,7 @@ Fills a fresh save record with a newly generated unit: identity marker, starting
 
 ## Referenced by
 
+- Called by: [Guild_MakeCandidates](Guild_MakeCandidates.md)
 - Observed behaviours: [BardDancerRefusedBySex](../behaviors/BardDancerRefusedBySex.md), [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md), [NameNumberReaders](../behaviors/NameNumberReaders.md), [WarriorsGuildCandidatesAreMadeEachVisit](../behaviors/WarriorsGuildCandidatesAreMadeEachVisit.md)
 - Resolves registries: [NewUnitStartRows](../registries/NewUnitStartRows.md), [UnitIdentityIds](../registries/UnitIdentityIds.md)
 

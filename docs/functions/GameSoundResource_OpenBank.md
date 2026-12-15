@@ -24,6 +24,7 @@ Initialises a 56-byte GameSoundResource: stores channel and sound id, opens the 
 
 ## Referenced by
 
+- Called by: [EventMusic_LoadTrack](EventMusic_LoadTrack.md)
 - Reads file formats: [SoundBankSab](../formats/SoundBankSab.md)
 
 ## Notes

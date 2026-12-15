@@ -19,6 +19,10 @@ Renumbers the join-order byte +292 of every live save record 0, 1, 2 ... in the 
 - V (seen live 2026-12-13): a write watch on a save record's +292 caught this function (0x1402794F4) at the end of a won battle; after a unit was dismissed, a direct call moved the +292 of the records behind it down (0x0e -> 0x0d, 8 -> 7).
 - I: with SaveRecord_StampJoinOrder (one past the highest for a unit that joins) it keeps +292 a dense join order.
 
+## Referenced by
+
+- Called by: [Guild_MakeCandidates](Guild_MakeCandidates.md)
+
 ## Notes
 
 The name is ours (the database label was sub_140279470).

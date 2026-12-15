@@ -25,7 +25,7 @@ Plays a jingle: records its sound id in the playing list and starts the sound en
 
 ## Referenced by
 
-- Called by: [BattleAct_EndStep](BattleAct_EndStep.md)
+- Called by: [BattleAct_EndStep](BattleAct_EndStep.md), [EventMusic_LoadTrack](EventMusic_LoadTrack.md)
 - Observed behaviours: [MusicTrackIndex](../behaviors/MusicTrackIndex.md)
 
 ## Open questions

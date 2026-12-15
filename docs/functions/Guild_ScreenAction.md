@@ -21,7 +21,7 @@ The Warriors' Guild screen's action handler: it moves the screen between its pag
 
 ## State touched
 
-- Calls: [UnitVoice_PlayForUnit](UnitVoice_PlayForUnit.md), [Party_AddGil](Party_AddGil.md), [UnitWork_BuildForSlot](UnitWork_BuildForSlot.md), [Inventory_SellOverflow](Inventory_SellOverflow.md), [JobScreen_RefreshAfterChange](JobScreen_RefreshAfterChange.md), [GUINode_PlayShowHide](GUINode_PlayShowHide.md)
+- Calls: [Guild_MakeCandidates](Guild_MakeCandidates.md), [Guild_RemoveHired](Guild_RemoveHired.md), [UnitVoice_PlayForUnit](UnitVoice_PlayForUnit.md), [Party_AddGil](Party_AddGil.md), [UnitWork_BuildForSlot](UnitWork_BuildForSlot.md), [Inventory_SellOverflow](Inventory_SellOverflow.md), [JobScreen_RefreshAfterChange](JobScreen_RefreshAfterChange.md), [GUINode_PlayShowHide](GUINode_PlayShowHide.md)
 
 ## Referenced by
 
