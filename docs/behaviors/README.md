@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-471 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+472 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -302,6 +302,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [PlaceCaptionTwoLines](PlaceCaptionTwoLines.md) | engine (PlaceName table) | A place caption on an event unit can have two lines: the PlaceName's title, and the title of a second PlaceName row named by its place_name column. |
 | [PlaceNameOfABattleComesFromTheMapRowOfTheLoadedId](PlaceNameOfABattleComesFromTheMapRowOfTheLoadedId.md) | engine (battle title card, pause menu, save list) | The title card, the objective header of the pause menu and the place label of the save list all show the place name belonging to the loaded map id's Map row, and a mid-battle autosave resumes the battle on the saved id. |
 | [PlaceTextOfAMapIdComesFromTheMapRowAndTheTownRow](PlaceTextOfAMapIdComesFromTheMapRowAndTheTownRow.md) | engine (battle HUD, save list, title card) | The battle's place text reads the place-name id at row +8 of the Map row of variable 51; the save list reads row +12 (else +8) of the Map row of the low byte of the map id for a battle save, and the Town row of the... |
+| [PlatformGlyphTextureFiles](PlatformGlyphTextureFiles.md) | engine (ui/platform/<platform>/texture and textureparts in 0008.pac) | The 231 platform button-prompt textures and their part files: 63 console buttons across the Xbox, PS5 and Switch 2 folders, and 168 PC glyphs (166 keyboard key icons and 2 controller overviews). |
 | [PlayerDeploymentAreaTableHasSevenHundredSixtyEightRows](PlayerDeploymentAreaTableHasSevenHundredSixtyEightRows.md) | engine (battle deployment) | The origin of the player's deployment grid comes from a 12-byte-row table of 768 rows in the executable (row number in the u16 at +10), indexed by the deployment area ids in variables 53 and 54 with no bound check... |
 | [PlayModeDamagePercent](PlayModeDamagePercent.md) | engine (play mode) | The play mode (configuration byte +196) is the key of a DifficultyLevel row; the row's four percentages scale the HP and MP damage of every resolved action, one pair for each side of the target and a second pair for... |
 | [PoachersDenFirstVisit](PoachersDenFirstVisit.md) | engine (Poachers' Den, a settlement's town menu) | The town menu lists 'Poachers' Den' (its fourth item) in a settlement whose Town row has poachers_den set once event variable 144 is non-zero; the first visit plays a tutorial page and the tradesman's lines and gives... |

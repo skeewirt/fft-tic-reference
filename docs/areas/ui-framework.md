@@ -2,7 +2,7 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1087, Structures: 175, Globals: 9, Registries: 35, File formats: 10, Flows: 9, Observed behaviours: 69, Tables: 233.
+Functions: 1087, Structures: 175, Globals: 9, Registries: 35, File formats: 10, Flows: 9, Observed behaviours: 70, Tables: 233.
 
 ## Functions (1087)
 
@@ -1359,7 +1359,7 @@ Functions: 1087, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [TitleMenuAction](../flows/TitleMenuAction.md) | From a press on a title menu row to the action: the button event reaches the agent, which dispatches on the row's kind. |
 | [UIAgentLifecycle](../flows/UIAgentLifecycle.md) | From the manager's construction to its teardown: the 184-byte manager is built once, fills a 54-slot agent vector, attaches addons to agents, ticks them each frame, changes their states, and finally deletes every... |
 
-## Observed behaviours (69)
+## Observed behaviours (70)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1399,6 +1399,7 @@ Functions: 1087, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [OutfitterPlainBuyConfirmHasTwoButtons](../behaviors/OutfitterPlainBuyConfirmHasTwoButtons.md) | Outfitter > Buy / Sell > confirm | A purchase or sale chosen from the Outfitter's Buy or Sell list is confirmed with two buttons, Buy / Cancel or Sell / Cancel, the cursor on the first. |
 | [PerLanguageValueArrays](../behaviors/PerLanguageValueArrays.md) | engine (WorldSituationBalloon) | Rows that hold seven per-language values store them in the order of the registry LanguageColumnOrder; element 0 is the default. |
 | [PlaceCaptionTwoLines](../behaviors/PlaceCaptionTwoLines.md) | engine (PlaceName table) | A place caption on an event unit can have two lines: the PlaceName's title, and the title of a second PlaceName row named by its place_name column. |
+| [PlatformGlyphTextureFiles](../behaviors/PlatformGlyphTextureFiles.md) | engine (ui/platform/<platform>/texture and textureparts in 0008.pac) | The 231 platform button-prompt textures and their part files: 63 console buttons across the Xbox, PS5 and Switch 2 folders, and 168 PC glyphs (166 keyboard key icons and 2 controller overviews). |
 | [SdfPaletteSlotMeaning](../behaviors/SdfPaletteSlotMeaning.md) | engine (UIFontSet, SDFFont shader) | What each slot of the 192-byte SDF text palette entry does in the text shaders, read from the shader file's compiled pixel and vertex programs; the UIFontSet columns feed them (see UIFontSetRuntimeRow). |
 | [SettingsCloseSavesSystemFile](../behaviors/SettingsCloseSavesSystemFile.md) | what closing the settings screen writes | Closing the settings screen requests a settings save, and the save rewrites the SYSTEM save file with the settings and the save manager's bytes +656..+895, among them the game-cleared byte. |
 | [SettingsOptionTablesValueAndLabelColumns](../behaviors/SettingsOptionTablesValueAndLabelColumns.md) | engine (ConfigItem option tables 251, 252, 259, 260, 268, 271, 288, 323) | Every option table of the settings screen has a value column (+4) that the screen compares with the live setting; the other columns are mostly unread: only the language tables' names (+8) and the cursor-move table's... |

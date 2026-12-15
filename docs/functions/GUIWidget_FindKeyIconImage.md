@@ -22,6 +22,10 @@ Finds the layout resource of a key icon from its icon id (1100..1265) and return
 
 - Calls: [UITable_GetRowByKey](UITable_GetRowByKey.md), [sub_1403DC8D0](sub_1403DC8D0.md), [GUIWidget_FindResourceByName](GUIWidget_FindResourceByName.md)
 
+## Referenced by
+
+- Observed behaviours: [PlatformGlyphTextureFiles](../behaviors/PlatformGlyphTextureFiles.md)
+
 ## Notes
 
 Name is ours. The stock icon ids lie in this 166-entry window, so it is the inverse of InputGlyph_GetKeyGlyph's last step.

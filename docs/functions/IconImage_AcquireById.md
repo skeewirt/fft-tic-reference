@@ -20,6 +20,10 @@ Loads the image of an icon id.
 
 - Calls: [GUIFontSlots_AcquireImage](GUIFontSlots_AcquireImage.md)
 
+## Referenced by
+
+- Observed behaviours: [PlatformGlyphTextureFiles](../behaviors/PlatformGlyphTextureFiles.md)
+
 ## Notes
 
 Name is ours.
