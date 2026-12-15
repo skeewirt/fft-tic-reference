@@ -34,6 +34,6 @@ Layouts of the game's file formats (described, never copied): headers, records, 
 | [SpriteSheetEntries](SpriteSheetEntries.md) | `(g2d entries)` | The sprite data of a unit look: two HD sheet entries, the classic sprite file and its palette rows. |
 | [tec](tec.md) | `.tec` | Shader technique file (for example uirender.tec): a 0x70-byte header, then one payload holding the selector, program-state, program, shader-index, descriptor, binding and string tables, the DXBC bytecode blobs and... |
 | [TextId](TextId.md) |  | A 16-bit text id in two fields: the top 5 bits select one of 32 string pools, the low 11 bits index the strings inside that pool. |
-| [TexturePartFile](TexturePartFile.md) | `.utexpt` | The part file that names the texture a UI image part shows (ui/ffto/icon/<kind>/textureparts/<name>.utexpt). |
+| [TexturePartFile](TexturePartFile.md) | `.utexpt` | The part file that names the texture a UI atlas part shows and gives each part's rectangle (ui/ffto/<screen>/textureparts/<name>.utexpt). |
 | [TitleMenuLayout](TitleMenuLayout.md) | `.uib` | `ui/ffto/title/ffto_title_enhanced.uib` (pack 0008), the layout of the Enhanced title menu: nine components, of which `Menu` carries the row layouts the add-on plays by name. |
 | [TitleScreenLayout](TitleScreenLayout.md) | `.uib` | `ffto_title_enhanced.uib` (pack 0008): the title screen behind the menu: backdrop, logo, version, copyright and the `Menu` component with its six buttons. |
