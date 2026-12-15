@@ -33,6 +33,7 @@ Builds the three innate status groups of a unit from its job row, its equipment 
 
 ## Referenced by
 
+- Called by: [Battle_ApplyStealBreak](Battle_ApplyStealBreak.md)
 - Observed behaviours: [Job161UsesRow164AtLevelEight](../behaviors/Job161UsesRow164AtLevelEight.md), [StatusBitWritersAndTheRemovalPath](../behaviors/StatusBitWritersAndTheRemovalPath.md)
 
 ## Notes

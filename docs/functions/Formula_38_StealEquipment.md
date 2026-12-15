@@ -28,6 +28,10 @@ Physical evade check, then Speed + X through the magic chain
 On success: steals the item (attack-type flags = 16)
 ```
 
+## Referenced by
+
+- Observed behaviours: [AStealOnTheCastersOwnSideDoesNothing](../behaviors/AStealOnTheCastersOwnSideDoesNothing.md)
+
 ## Notes
 
 Address and size are current-build values from `symbols/functions.json`. The calculation was verified by decompiling the current function; the earlier formula research was used only as a starting point.

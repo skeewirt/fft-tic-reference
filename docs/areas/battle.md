@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 656, Structures: 81, Globals: 64, Registries: 12, File formats: 6, Flows: 12, Observed behaviours: 130, Tables: 94.
+Functions: 656, Structures: 81, Globals: 64, Registries: 12, File formats: 6, Flows: 12, Observed behaviours: 131, Tables: 94.
 
 ## Functions (656)
 
@@ -865,7 +865,7 @@ Functions: 656, Structures: 81, Globals: 64, Registries: 12, File formats: 6, Fl
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (130)
+## Observed behaviours (131)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -885,6 +885,7 @@ Functions: 656, Structures: 81, Globals: 64, Registries: 12, File formats: 6, Fl
 | [AKnockedOutUnitBecomesACrystalAChestOrGetsUp](../behaviors/AKnockedOutUnitBecomesACrystalAChestOrGetsUp.md) | engine | A KO'd unit counts its countdown (+0x07) down at each of its turn starts; at the turn start after it reaches 0 an Undead unit gets up half of the time, and any other becomes a Crystal or a Chest: a Crystal 75 % of... |
 | [AnAbilityKeepsTheWeaponOnlyWithItsFlagBits](../behaviors/AnAbilityKeepsTheWeaponOnlyWithItsFlagBits.md) | engine | For an ability (id below 368, command kinds 0 / 3 / 6), Battle_ResolveAction sets the formula frame's weapon word (g_FormulaBlock +0xA) to the user's weapon and then clears it to 0 unless byte 3 of the ability's... |
 | [AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget](../behaviors/AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget.md) | engine | The acting unit's EXP for an action is set while each target's result is applied: Battle_ApplyActionResult passes 'did this target change' to BattleResult_RaiseActionExp, which keeps the largest EXP amount in a... |
+| [AStealOnTheCastersOwnSideDoesNothing](../behaviors/AStealOnTheCastersOwnSideDoesNothing.md) | engine | A steal aimed at a unit of the caster's own side forecasts '??%' and takes nothing: Formula_38_StealEquipment never runs for that target, neither in the forecast nor when the action is carried out. |
 | [AttackWeaponReach](../behaviors/AttackWeaponReach.md) | battle: the tiles the Attack command can target, from the equipped weapon or bare hands | Which tiles a unit's basic Attack can target: one weapon is chosen, its flag byte picks one of four shapes (strike, lunge, direct, arc), heights are compared in half-steps, the unit's own tile and some flagged tiles... |
 | [BattleAbilityListBuffersHold20Words](../behaviors/BattleAbilityListBuffersHold20Words.md) | engine (battle ability list callers) | Two callers of the battle ability list give it a word buffer of 40 bytes (19 entries and the 0xFFFF terminator), followed by another local, and byte side-arrays of 24; the list itself writes at most 16 entries and... |
 | [BattleAbilityListsReadOnlySlots0To15](../behaviors/BattleAbilityListsReadOnlySlots0To15.md) | engine (battle ability list, enemy AI) | The battle's list of a command's usable abilities, its twin, and the enemy AI's action choice read only slots 0..15 of a skillset; the battle list also appends any id it does not treat as an action, so a passive id... |

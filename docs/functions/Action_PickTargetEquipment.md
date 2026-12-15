@@ -47,7 +47,7 @@ chosen slot and item to the action builder.
 
 ## Referenced by
 
-- Observed behaviours: [FormulaHandlersBranchOnTheAbilityId](../behaviors/FormulaHandlersBranchOnTheAbilityId.md), [FormulaHandlersChooseTheirEffectByAbilityId](../behaviors/FormulaHandlersChooseTheirEffectByAbilityId.md)
+- Observed behaviours: [AStealOnTheCastersOwnSideDoesNothing](../behaviors/AStealOnTheCastersOwnSideDoesNothing.md), [FormulaHandlersBranchOnTheAbilityId](../behaviors/FormulaHandlersBranchOnTheAbilityId.md), [FormulaHandlersChooseTheirEffectByAbilityId](../behaviors/FormulaHandlersChooseTheirEffectByAbilityId.md)
 
 ## Notes
 

@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-468 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+469 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -38,6 +38,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [AOneColourRowMakesASilhouette](AOneColourRowMakesASilhouette.md) | engine (battle unit sprites) | A colour row whose 15 visible colours are one colour, copied into a unit's row of colour bank 3, draws that unit as a flat silhouette in the HD drawing, whatever its sprite: the row's index layout does not matter. |
 | [ArrayColumnsAreReadFromRowStart](ArrayColumnsAreReadFromRowStart.md) | engine (nxd table access) | A list column is stored as an offset dword and a count dword; the code reads the elements at the row start plus the offset, not at the field's own position. |
 | [ASpriteFrameIsPiecesOfOneSheetPage](ASpriteFrameIsPiecesOfOneSheetPage.md) | engine (battle unit sprites) | A frame of a battle unit's body sprite is a record of up to 8 pieces, each a rectangle of the unit's sheet placed from the unit's ground point. |
+| [AStealOnTheCastersOwnSideDoesNothing](AStealOnTheCastersOwnSideDoesNothing.md) | engine | A steal aimed at a unit of the caster's own side forecasts '??%' and takes nothing: Formula_38_StealEquipment never runs for that target, neither in the forecast nor when the action is carried out. |
 | [AttackWeaponReach](AttackWeaponReach.md) | battle: the tiles the Attack command can target, from the equipped weapon or bare hands | Which tiles a unit's basic Attack can target: one weapon is chosen, its flag byte picks one of four shapes (strike, lunge, direct, arc), heights are compared in half-steps, the unit's own tile and some flagged tiles... |
 | [BardDancerRefusedBySex](BardDancerRefusedBySex.md) | engine | Bard (job 91, index 17) is refused to units whose flag byte (+6 of a unit, +4 of a save record) has 0x40, Dancer (92, index 18) to units with 0x80; a unit with neither bit (a monster) is refused neither. |
 | [BattleAbilityListBuffersHold20Words](BattleAbilityListBuffersHold20Words.md) | engine (battle ability list callers) | Two callers of the battle ability list give it a word buffer of 40 bytes (19 entries and the 0xFFFF terminator), followed by another local, and byte side-arrays of 24; the list itself writes at most 16 entries and... |
