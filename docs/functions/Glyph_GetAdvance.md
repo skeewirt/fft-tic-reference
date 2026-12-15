@@ -21,6 +21,7 @@ Returns the pixel advance of a message glyph.
 
 ## Referenced by
 
+- Called by: [MessageGlyph_DrawEvent](MessageGlyph_DrawEvent.md), [MessageGlyph_DrawEventAlt](MessageGlyph_DrawEventAlt.md), [MessageGlyph_DrawScene](MessageGlyph_DrawScene.md)
 - Reads tables: [GlyphAdvanceWidths](../tables/GlyphAdvanceWidths.md)
 
 ## Notes

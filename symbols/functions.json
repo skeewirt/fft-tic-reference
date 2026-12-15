@@ -31592,6 +31592,114 @@
       },
       "doc": "docs/functions/MenuEntry_UpdateCompleteMark.md"
     },
+    "MessageGlyph_DrawDigits": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:8fc1dc0209ccdc2366d222945e53d15bfffb1617137a289631809518e09c5077",
+            "insn_count": 48,
+            "mnemonics": "sha256:f9092235eb46076a2f546dddd8ff19c206ca55c9b82f1398801e9e13d04331a7",
+            "size": 396
+          },
+          "nargs": 4,
+          "rva": "0x3619dc",
+          "size": 396
+        }
+      },
+      "doc": "docs/functions/MessageGlyph_DrawDigits.md"
+    },
+    "MessageGlyph_DrawEvent": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:a9dd1dcc466b9ab87812c7f19070491e9920279be656ccff38480fca19ee06b2",
+            "insn_count": 48,
+            "mnemonics": "sha256:bcd0059be25f638901dbf2230e09f8e77b87a409e047bbd05bca1fdb81f43118",
+            "size": 450
+          },
+          "nargs": 4,
+          "rva": "0x38f918",
+          "size": 450
+        }
+      },
+      "doc": "docs/functions/MessageGlyph_DrawEvent.md"
+    },
+    "MessageGlyph_DrawEventAlt": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:87deb8145f1fc0ba7a7ccc97ce2cb06bdea4ace673fbdf81f7df7579430b848b",
+            "insn_count": 48,
+            "mnemonics": "sha256:51e5c2382bcf6434b095d6454b3283228b529c55c3d773e5e17c5262d713f54c",
+            "size": 591
+          },
+          "nargs": 4,
+          "rva": "0x395a64",
+          "size": 591
+        }
+      },
+      "doc": "docs/functions/MessageGlyph_DrawEventAlt.md"
+    },
+    "MessageGlyph_DrawScene": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:3968b1dd778caee1956efb72ac3e1ec175763832a9c5219e75dda3dca035a9fc",
+            "insn_count": 48,
+            "mnemonics": "sha256:bcd0059be25f638901dbf2230e09f8e77b87a409e047bbd05bca1fdb81f43118",
+            "size": 450
+          },
+          "nargs": 4,
+          "rva": "0x31e50c",
+          "size": 450
+        }
+      },
+      "doc": "docs/functions/MessageGlyph_DrawScene.md"
+    },
+    "MessageGlyph_Read2": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 32,
+            "mnemonics": "sha256:4a164aec4f31a6873bf68240e1f9a06918bf463b3d559b46cd9bbe12e1faee11",
+            "size": 117
+          },
+          "nargs": 1,
+          "rva": "0x39ea0c",
+          "size": 117
+        }
+      },
+      "doc": "docs/functions/MessageGlyph_Read2.md"
+    },
+    "MessageGlyph_Read2Alt": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 35,
+            "mnemonics": "sha256:49afb170a26c86192488e2588c886170b829d4f52be99e51ecacb4222fc51e3f",
+            "size": 130
+          },
+          "nargs": 1,
+          "rva": "0x39ea84",
+          "size": 130
+        }
+      },
+      "doc": "docs/functions/MessageGlyph_Read2Alt.md"
+    },
     "MessageWindowAnimation_DurationFrames": {
       "area": "event-system",
       "builds": {

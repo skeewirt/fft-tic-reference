@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3286 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3292 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1762,6 +1762,12 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MenuCtl_Entry54](MenuCtl_Entry54.md) | `0x1402D1DA8` | [UI framework](../areas/ui-framework.md) | Step of a one-shot window controller (table index 54): a state dword starts a window action, then it pops. |
 | [MenuCtl_ListCursorStep](MenuCtl_ListCursorStep.md) | `0x140378B88` | [UI framework](../areas/ui-framework.md) | Moves the cursor of a vertical list screen by one row on an up or down press. |
 | [MenuEntry_UpdateCompleteMark](MenuEntry_UpdateCompleteMark.md) | `0x140163968` | [UI framework](../areas/ui-framework.md) | Sets the 'complete' flag of a chronicle-menu entry (part read: the Collection and one further case). |
+| [MessageGlyph_DrawDigits](MessageGlyph_DrawDigits.md) | `0x1403619DC` | [UI framework](../areas/ui-framework.md) | Draws a decimal number in the message font, digit by digit, advancing the pen and returning the pen update. |
+| [MessageGlyph_DrawEvent](MessageGlyph_DrawEvent.md) | `0x14038F918` | [UI framework](../areas/ui-framework.md) | Draws one 10 x 14 message glyph from the font/font.bin glyph records into a 4-bit destination buffer through the 2-bit glyph reader, then returns the glyph's advance width. |
+| [MessageGlyph_DrawEventAlt](MessageGlyph_DrawEventAlt.md) | `0x140395A64` | [UI framework](../areas/ui-framework.md) | Second event message glyph blitter: the same 10 x 14, 2-bit unpacking as MessageGlyph_DrawEvent through MessageGlyph_Read2Alt. |
+| [MessageGlyph_DrawScene](MessageGlyph_DrawScene.md) | `0x14031E50C` | [UI framework](../areas/ui-framework.md) | Scene-task message glyph blitter: the same 10 x 14, 2-bit unpacking as the event blitters, reading from the scene-task font base and BitReader_ReadBits. |
+| [MessageGlyph_Read2](MessageGlyph_Read2.md) | `0x14039EA0C` | [UI framework](../areas/ui-framework.md) | Reads bitCount bits (MSB first) from the message-glyph bit stream and advances the stream cursor. |
+| [MessageGlyph_Read2Alt](MessageGlyph_Read2Alt.md) | `0x14039EA84` | [UI framework](../areas/ui-framework.md) | Second message-glyph bit reader, identical to MessageGlyph_Read2 but over the scene-task stream pointer and state. |
 | [MessageWindow_GetStateNames](MessageWindow_GetStateNames.md) | `0x14013AD68` | [Event system](../areas/event-system.md) | Resolves a MessageWindowAnimationType row to the two state-name strings it holds. |
 | [MessageWindow_OpenMode0](MessageWindow_OpenMode0.md) | `0x1402E092C` | [Battle](../areas/battle.md) | Opens the legacy unit info message window for the acting unit with level and experience (mode 0). |
 | [MessageWindow_OpenMode1](MessageWindow_OpenMode1.md) | `0x1402E09DC` | [Battle](../areas/battle.md) | Opens the legacy unit info message window for the acting unit with the hit chance, after a preview of the action (mode 1). |

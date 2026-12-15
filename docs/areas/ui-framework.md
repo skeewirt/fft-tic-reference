@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1081, Structures: 175, Globals: 9, Registries: 35, File formats: 9, Flows: 9, Observed behaviours: 69, Tables: 233.
+Functions: 1087, Structures: 175, Globals: 9, Registries: 35, File formats: 10, Flows: 9, Observed behaviours: 69, Tables: 233.
 
-## Functions (1081)
+## Functions (1087)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -631,6 +631,12 @@ Functions: 1081, Structures: 175, Globals: 9, Registries: 35, File formats: 9, F
 | [MenuCtl_Entry54](../functions/MenuCtl_Entry54.md) | `0x1402D1DA8` | Step of a one-shot window controller (table index 54): a state dword starts a window action, then it pops. |
 | [MenuCtl_ListCursorStep](../functions/MenuCtl_ListCursorStep.md) | `0x140378B88` | Moves the cursor of a vertical list screen by one row on an up or down press. |
 | [MenuEntry_UpdateCompleteMark](../functions/MenuEntry_UpdateCompleteMark.md) | `0x140163968` | Sets the 'complete' flag of a chronicle-menu entry (part read: the Collection and one further case). |
+| [MessageGlyph_DrawDigits](../functions/MessageGlyph_DrawDigits.md) | `0x1403619DC` | Draws a decimal number in the message font, digit by digit, advancing the pen and returning the pen update. |
+| [MessageGlyph_DrawEvent](../functions/MessageGlyph_DrawEvent.md) | `0x14038F918` | Draws one 10 x 14 message glyph from the font/font.bin glyph records into a 4-bit destination buffer through the 2-bit glyph reader, then returns the glyph's advance width. |
+| [MessageGlyph_DrawEventAlt](../functions/MessageGlyph_DrawEventAlt.md) | `0x140395A64` | Second event message glyph blitter: the same 10 x 14, 2-bit unpacking as MessageGlyph_DrawEvent through MessageGlyph_Read2Alt. |
+| [MessageGlyph_DrawScene](../functions/MessageGlyph_DrawScene.md) | `0x14031E50C` | Scene-task message glyph blitter: the same 10 x 14, 2-bit unpacking as the event blitters, reading from the scene-task font base and BitReader_ReadBits. |
+| [MessageGlyph_Read2](../functions/MessageGlyph_Read2.md) | `0x14039EA0C` | Reads bitCount bits (MSB first) from the message-glyph bit stream and advances the stream cursor. |
+| [MessageGlyph_Read2Alt](../functions/MessageGlyph_Read2Alt.md) | `0x14039EA84` | Second message-glyph bit reader, identical to MessageGlyph_Read2 but over the scene-task stream pointer and state. |
 | [Movie_Start](../functions/Movie_Start.md) | `0x1400D8304` | Starts the playback of a movie from its MovieData row: picks the file, the sound banks, the subtitle window and the controller flags. |
 | [MovieControl_IdleHint](../functions/MovieControl_IdleHint.md) | `0x14027A128` | While a movie plays unpaused, shows the 'Pause' button hint for about 5 seconds after any input. |
 | [MovieControl_PausedTick](../functions/MovieControl_PausedTick.md) | `0x14027A1CC` | Paused frame of the movie overlay: a completed hold with byte +25 set takes the skip (state 3); the pause or back action resumes. |
@@ -1324,7 +1330,7 @@ Functions: 1081, Structures: 175, Globals: 9, Registries: 35, File formats: 9, F
 | [WorldMapAgentStates](../registries/WorldMapAgentStates.md) | States of the world map UI agent (agent 20, state dword +228) set by WorldMapAgent_SetState: which of its addons each state shows and the footer guide it sets. |
 | [WorldMapFooterGuideKeys](../registries/WorldMapFooterGuideKeys.md) | The UIButtonGuide keys WorldMap_GuideKeyForCursor returns for the world-map footer, by what is under the cursor. |
 
-## File formats (9)
+## File formats (10)
 
 | Name | Extension | Summary |
 |---|---|---|
@@ -1334,6 +1340,7 @@ Functions: 1081, Structures: 175, Globals: 9, Registries: 35, File formats: 9, F
 | [ConfigScreenLayout](../formats/ConfigScreenLayout.md) | `.uib` | `ffto_config_enhanced_ver02.uib` and `ffto_config_parts.uib` (pack 0008): the layout of the settings screen and its row, switch, select and slider parts. |
 | [FontDescriptorFile](../formats/FontDescriptorFile.md) | `.fnt` | SDF UI font descriptor (system/graphics/font2/<name>.fnt in 0007.pac): a 0x40-byte metrics header, the atlas and kerning-resource paths, then one flat 65536-entry BMP code-point-to-glyph table, 32-byte glyph records... |
 | [ItemIconPath](../formats/ItemIconPath.md) | `.utexpt with .tex` | The two per-item picture paths: a detail picture (Icon table row 12) and a list picture (row 13), both formatted from the item id and both texture-parts URIs. |
+| [MessageFontFile](../formats/MessageFontFile.md) | `font/font.bin` | Legacy event and scene message font: 2912 fixed 35-byte glyph records with no header. |
 | [TexturePartFile](../formats/TexturePartFile.md) | `.utexpt` | The part file that names the texture a UI atlas part shows and gives each part's rectangle (ui/ffto/<screen>/textureparts/<name>.utexpt). |
 | [TitleMenuLayout](../formats/TitleMenuLayout.md) | `.uib` | `ui/ffto/title/ffto_title_enhanced.uib` (pack 0008), the layout of the Enhanced title menu: nine components, of which `Menu` carries the row layouts the add-on plays by name. |
 | [TitleScreenLayout](../formats/TitleScreenLayout.md) | `.uib` | `ffto_title_enhanced.uib` (pack 0008): the title screen behind the menu: backdrop, logo, version, copyright and the `Menu` component with its six buttons. |

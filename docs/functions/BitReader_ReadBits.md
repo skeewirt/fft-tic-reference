@@ -20,7 +20,7 @@ Reads n bits, most significant first, from the bit stream the job-list builders 
 
 ## Referenced by
 
-- Called by: [Item_CanUnitEquip](Item_CanUnitEquip.md), [JobAbilityList_Build](JobAbilityList_Build.md), [JobScreen_BuildLearnableList](JobScreen_BuildLearnableList.md), [Party_CountMasteredJobs](Party_CountMasteredJobs.md), [sub_14028A474](sub_14028A474.md)
+- Called by: [Item_CanUnitEquip](Item_CanUnitEquip.md), [JobAbilityList_Build](JobAbilityList_Build.md), [JobScreen_BuildLearnableList](JobScreen_BuildLearnableList.md), [MessageGlyph_DrawScene](MessageGlyph_DrawScene.md), [Party_CountMasteredJobs](Party_CountMasteredJobs.md), [sub_14028A474](sub_14028A474.md)
 
 ## Notes
 
