@@ -18,6 +18,7 @@ Builds the Equip & Abilities card's equipment list sorted by the chosen sort, fi
 - V: Inventory_BuildEquipList as in EquipItemList_Build, then sub_140286228(sort, g_MenuList, 0) and EquipItemList_FillEntry per row.
 - V: then for each kind 0..4 it builds that kind's full list (mode 0) into a 146-word stack buffer, sorts it (sub_140286228 with -1) and copies it into the kind's order list (tbl_ItemEquipmentOrderListPointers[kind - 1], kind 0 using entry 0), ended by 255.
 - V: the copy into the order list stops only on the 0xFFFF end word of the buffer: it has no length check of its own (the order lists are stock-sized).
+- V (seen live 2026-12-14): after the sorted build the list words in g_MenuList end with the word 0xFFFF, as the order buffers do; it does not call sub_1400ED328, so the list keeps the row count it had.
 
 ## State touched
 

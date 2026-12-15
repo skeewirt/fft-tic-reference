@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3275 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3276 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -2302,6 +2302,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [StatusScreen_EquipInput](StatusScreen_EquipInput.md) | `0x14012579C` | [UI framework](../areas/ui-framework.md) | The Status screen's per-frame input on the Equip & Abilities card (state 1200): confirm opens the slot's list, back leaves, the other keys open their pages, else the cursor step. |
 | [StatusScreen_HandleInput](StatusScreen_HandleInput.md) | `0x140124DEC` | [UI framework](../areas/ui-framework.md) | Reads the status screen's input; the part read here is the skin cycle. |
 | [StatusScreen_RefocusEquipRow](StatusScreen_RefocusEquipRow.md) | `0x14012574C` | [UI framework](../areas/ui-framework.md) | Focuses the card row the cursor is on again (after a list closes or a state changes). |
+| [StatusScreen_RefreshList](StatusScreen_RefreshList.md) | `0x140115C78` | [UI framework](../areas/ui-framework.md) | Makes the Status screen's list widget take the rows a list builder has just filled: the last step of the card's item and ability list builds. |
 | [StatusScreen_SetCaption](StatusScreen_SetCaption.md) | `0x140113388` | [Battle](../areas/battle.md) | Shows the caption (the help text) of the selected status on the Status screen. |
 | [StatusScreen_SetEntry](StatusScreen_SetEntry.md) | `0x140112E84` | [Battle](../areas/battle.md) | Sets one entry of the Status screen list: the status icon and the status name. |
 | [StatusScreen_SetEquipRequest](StatusScreen_SetEquipRequest.md) | `0x1401247E0` | [UI framework](../areas/ui-framework.md) | Gives the Status screen's Equip & Abilities card a new request: keeps a copy in the addon and refreshes the card from it. |

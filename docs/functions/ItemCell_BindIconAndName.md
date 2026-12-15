@@ -17,6 +17,7 @@ Binds an item's icon image and name text to a cell's parts; a missing Item-en ro
 - V: the name is ItemTable_GetName(itemId); the cell is 'set' when the name exists and itemId >= 0.
 - V: when itemId != 0 or showEmpty: with a third part (parts[2]) the icon goes to parts[0] and the name into the third part's text arguments; without it JobTreePanel_SetTextKey binds the icon path to parts[0] and the name to parts[1].
 - V: writes the 'set' flag (0 or 1) to byte +144 of parts[0] and parts[1]; with itemId 0 and no showEmpty the flag is 0.
+- V (seen live 2026-12-14): byte +144 is the part's visible byte: on the Status card's empty armour row (both parts hidden by this function) a string written into the name part (parts[1]) with +144 set to 1 was drawn in the row.
 
 ## State touched
 
@@ -30,4 +31,4 @@ Binds an item's icon image and name text to a cell's parts; a missing Item-en ro
 
 ## Open questions
 
-? what byte +144 of a GUI part controls (I: shown / hidden).
+None recorded.

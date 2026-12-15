@@ -41256,6 +41256,24 @@
       },
       "doc": "docs/functions/StatusScreen_RefocusEquipRow.md"
     },
+    "StatusScreen_RefreshList": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:80ada4800714f5750d4196fc7b6d3c87a4dfb2b6eaeb57bedd4e2877b0e36904",
+            "insn_count": 20,
+            "mnemonics": "sha256:f7815a7c7b65a243b37eea06d63b0d4d2507b8a68a44ef44ee93f55358ef0ca4",
+            "size": 77
+          },
+          "nargs": 3,
+          "rva": "0x115c78",
+          "size": 77
+        }
+      },
+      "doc": "docs/functions/StatusScreen_RefreshList.md"
+    },
     "StatusScreen_SetCaption": {
       "area": "battle",
       "builds": {

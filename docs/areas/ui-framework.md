@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1077, Structures: 175, Globals: 9, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 69, Tables: 233.
+Functions: 1078, Structures: 175, Globals: 9, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 69, Tables: 233.
 
-## Functions (1077)
+## Functions (1078)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -686,6 +686,7 @@ Functions: 1077, Structures: 175, Globals: 9, Registries: 35, File formats: 7, F
 | [StatusScreen_EquipInput](../functions/StatusScreen_EquipInput.md) | `0x14012579C` | The Status screen's per-frame input on the Equip & Abilities card (state 1200): confirm opens the slot's list, back leaves, the other keys open their pages, else the cursor step. |
 | [StatusScreen_HandleInput](../functions/StatusScreen_HandleInput.md) | `0x140124DEC` | Reads the status screen's input; the part read here is the skin cycle. |
 | [StatusScreen_RefocusEquipRow](../functions/StatusScreen_RefocusEquipRow.md) | `0x14012574C` | Focuses the card row the cursor is on again (after a list closes or a state changes). |
+| [StatusScreen_RefreshList](../functions/StatusScreen_RefreshList.md) | `0x140115C78` | Makes the Status screen's list widget take the rows a list builder has just filled: the last step of the card's item and ability list builds. |
 | [StatusScreen_SetEquipRequest](../functions/StatusScreen_SetEquipRequest.md) | `0x1401247E0` | Gives the Status screen's Equip & Abilities card a new request: keeps a copy in the addon and refreshes the card from it. |
 | [StatusScreen_SetSummary](../functions/StatusScreen_SetSummary.md) | `0x140124224` | Copies the 100-byte unit summary into the status screen and refreshes the tabs. |
 | [StatusScreen_ShowButtonHelp](../functions/StatusScreen_ShowButtonHelp.md) | `0x140126514` | Shows the help text of the status screen's left menu button under the cursor and posts the matching screen event. |

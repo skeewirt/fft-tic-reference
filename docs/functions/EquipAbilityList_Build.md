@@ -4,7 +4,7 @@
 - **Area:** [Unit data](../areas/unit-data.md)
 - **Prototype:** `void EquipAbilityList_Build(int64_t screen, unsigned int tab, char keep_selection)`
 - **Callers:** sub_1403358FC
-- **Callees:** sub_1400ED3E8, JobScreen_BuildTabList, sub_1400ED328, memset, EquipAbilityList_FillEntry, sub_140128FFC, sub_1400ED474, sub_1400ED42C, sub_140115C78
+- **Callees:** sub_1400ED3E8, JobScreen_BuildTabList, sub_1400ED328, memset, EquipAbilityList_FillEntry, sub_140128FFC, sub_1400ED474, sub_1400ED42C, StatusScreen_RefreshList
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -18,11 +18,11 @@ Builds the list a row of the Equip & Abilities panel opens (second command, reac
 - V: JobScreen_BuildTabList(row - 5, kind) fills g_JobAbilityPairList and returns the entry count; without keep_selection (or with tab 1) sub_1400ED328 sets the tab state.
 - V: each entry (4 words: job, ability or skillset word with its list flags) is turned into a list row by EquipAbilityList_FillEntry and added to the screen's list (sub_140128FFC) when the screen is open.
 - V: the entry filler's flag argument is 1 only for row 6 (the second command list) of a unit whose +62 word is 0 (row 5 never gets this far).
-- V: with keep_selection the selection is clamped to the new count (sub_1400ED474, sub_1400ED42C); otherwise the list is refreshed by sub_140115C78.
+- V: with keep_selection the selection is clamped to the new count (sub_1400ED474, sub_1400ED42C); otherwise the list is refreshed by StatusScreen_RefreshList.
 
 ## State touched
 
-- Calls: [sub_1400ED3E8](sub_1400ED3E8.md), [JobScreen_BuildTabList](JobScreen_BuildTabList.md), [sub_1400ED328](sub_1400ED328.md), [EquipAbilityList_FillEntry](EquipAbilityList_FillEntry.md)
+- Calls: [sub_1400ED3E8](sub_1400ED3E8.md), [JobScreen_BuildTabList](JobScreen_BuildTabList.md), [sub_1400ED328](sub_1400ED328.md), [EquipAbilityList_FillEntry](EquipAbilityList_FillEntry.md), [StatusScreen_RefreshList](StatusScreen_RefreshList.md)
 
 ## Referenced by
 
