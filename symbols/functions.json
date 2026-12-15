@@ -24655,6 +24655,186 @@
       },
       "doc": "docs/functions/GameData_StartTrackedRead.md"
     },
+    "GameSoundManager_ClearChannel": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:800ddcf2d662c96bf9bc0efd0986b8060b50fcb16015c79a87420684f6ffc8d4",
+            "insn_count": 44,
+            "mnemonics": "sha256:84dc0c1d40c488a9b454469a865d6d1ac302207def8e480a0853217f4f69cf85",
+            "size": 168
+          },
+          "nargs": 2,
+          "rva": "0x1d7760",
+          "size": 168
+        }
+      },
+      "doc": "docs/functions/GameSoundManager_ClearChannel.md"
+    },
+    "GameSoundManager_Construct": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:dbaf8aa6ea35f82cb50751f7e30d3abd54c7ce85285dc63301e36653ecba8fea",
+            "insn_count": 48,
+            "mnemonics": "sha256:5d74b18969dad5a9c700e4ef1db62ec408ae61728081c4dea6a84c5bf47a70cc",
+            "size": 676
+          },
+          "nargs": 1,
+          "rva": "0x1d61b0",
+          "size": 676
+        }
+      },
+      "doc": "docs/functions/GameSoundManager_Construct.md"
+    },
+    "GameSoundManager_FadeChannel": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:e1cb7803c1a4d8154fe374b7ddcc9506524e398753a7ed230e4a6636af296125",
+            "insn_count": 29,
+            "mnemonics": "sha256:f7b068493a8fdd7234ae77d3d72c484f375b7f0462688feeebc22ce20c240ba0",
+            "size": 111
+          },
+          "nargs": 4,
+          "rva": "0x1d6f2c",
+          "size": 111
+        }
+      },
+      "doc": "docs/functions/GameSoundManager_FadeChannel.md"
+    },
+    "GameSoundManager_InitBanks": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:2c14f4a407d2471f48e44b3ed8082996d24fc8a0106b5bd9fe46b11320386681",
+            "insn_count": 48,
+            "mnemonics": "sha256:4ec598991c19d43c22e3b4791bd14bf76e4ce31f9fd7879399cb64c5ded98c8f",
+            "size": 235
+          },
+          "nargs": 1,
+          "rva": "0x1d6600",
+          "size": 235
+        }
+      },
+      "doc": "docs/functions/GameSoundManager_InitBanks.md"
+    },
+    "GameSoundManager_IsChannelBusy": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:82df62be76e1a1a7836829037d135fbffb6c104826499d5861d14e3d77371140",
+            "insn_count": 36,
+            "mnemonics": "sha256:3d58d3e9b296bc1b866723952db89a0a0ff3970cca3cefbdae45567e5dbf8cf9",
+            "size": 108
+          },
+          "nargs": 2,
+          "rva": "0x1d7808",
+          "size": 108
+        }
+      },
+      "doc": "docs/functions/GameSoundManager_IsChannelBusy.md"
+    },
+    "GameSoundManager_IsCuePlaying": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:82df62be76e1a1a7836829037d135fbffb6c104826499d5861d14e3d77371140",
+            "insn_count": 46,
+            "mnemonics": "sha256:31b996dc198c67774217f27fbc4151b8478893e130b749cd04776f4b89d1004c",
+            "size": 152
+          },
+          "nargs": 3,
+          "rva": "0x1d6db0",
+          "size": 152
+        }
+      },
+      "doc": "docs/functions/GameSoundManager_IsCuePlaying.md"
+    },
+    "GameSoundManager_SetVolumeSlider": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:a4695513eff5b23f6b55f164d892e1da8761f4e3569690bc8d51a7df7c91b641",
+            "insn_count": 48,
+            "mnemonics": "sha256:fce909ece97de65e197b8134855d0bc3c09fb45ac7ce4dbbd36ef71fcdc2b61a",
+            "size": 227
+          },
+          "nargs": 4,
+          "rva": "0x1d6e48",
+          "size": 227
+        }
+      },
+      "doc": "docs/functions/GameSoundManager_SetVolumeSlider.md"
+    },
+    "GameSoundManager_StopCue": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:311c89cf2e2709fe61518af5bb9bce461eabb7bfe2ad87bab78738d2f1be829c",
+            "insn_count": 22,
+            "mnemonics": "sha256:e062e12d5572c00690137a6bdaca01f7144ad7a28cf7a395abd8904878417b49",
+            "size": 77
+          },
+          "nargs": 3,
+          "rva": "0x1d80ec",
+          "size": 77
+        }
+      },
+      "doc": "docs/functions/GameSoundManager_StopCue.md"
+    },
+    "GameSoundResource_OpenBank": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:ff12f7ab7c876f62b85d1225779cb428e011f13b79248d4d42f735170fba0da1",
+            "insn_count": 34,
+            "mnemonics": "sha256:cb7515fab2d5dfe8d46757d4d094ae5d2d51af7c945003802b3fa4054e5f3229",
+            "size": 130
+          },
+          "nargs": 4,
+          "rva": "0x1d5eb0",
+          "size": 130
+        }
+      },
+      "doc": "docs/functions/GameSoundResource_OpenBank.md"
+    },
+    "GameSoundResource_StartCue": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:cb4aa8bc087f93ac91d50394b7542440649292f3d288ad057159eb895790e4fe",
+            "insn_count": 48,
+            "mnemonics": "sha256:fe27224da1a16160136bc35bbdaaab8ebafac9e01495aba3b55cf367aec7fafa",
+            "size": 226
+          },
+          "nargs": 4,
+          "rva": "0x1d736c",
+          "size": 226
+        }
+      },
+      "doc": "docs/functions/GameSoundResource_StartCue.md"
+    },
     "GameSoundResource_Step": {
       "area": "event-system",
       "builds": {
@@ -39564,6 +39744,96 @@
       },
       "doc": "docs/functions/ScrollHelper_Bind.md"
     },
+    "SeadCategory_ApplyVolume": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:2bd7b651e6fde470fcde9ab55d612af6d04b57030cab9d9a9bf978717b92b5d5",
+            "insn_count": 30,
+            "mnemonics": "sha256:78083cdc3d5c8598f06cabe1d10e55b80bd54fa9f9aab51c913e8b1598108649",
+            "size": 105
+          },
+          "nargs": 4,
+          "rva": "0x52d160",
+          "size": 105
+        }
+      },
+      "doc": "docs/functions/SeadCategory_ApplyVolume.md"
+    },
+    "SeadCategory_LoadOne": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:60d86b93a2d40bf284af44e3e3dda430810c82b160b9efa4ce5d3a5b4bc9ffe7",
+            "insn_count": 48,
+            "mnemonics": "sha256:689f92becca8040863464712ab4cb823b70aefb5abab23068c8076dbd2c2d157",
+            "size": 840
+          },
+          "nargs": 3,
+          "rva": "0x52c570",
+          "size": 840
+        }
+      },
+      "doc": "docs/functions/SeadCategory_LoadOne.md"
+    },
+    "SeadConfig_LoadBuses": {
+      "area": "resource",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 16,
+            "calls": "sha256:dcc32e2d5d03fd3a265f365b1c00371739dc25ae2abc92d35484ca671b7d5796",
+            "insn_count": 48,
+            "mnemonics": "sha256:c4d191e07ff4faf169740863b7c67c95ed30cf51bea55096477be03031467c37",
+            "size": 4332
+          },
+          "nargs": 2,
+          "rva": "0x528260",
+          "size": 4332
+        }
+      },
+      "doc": "docs/functions/SeadConfig_LoadBuses.md"
+    },
+    "SeadConfig_LoadCategories": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 6,
+            "calls": "sha256:65a6a9e14f438f88c3243a6cbd80c1eff8e1cfbc1222bbece0a358bcbf9c1ec7",
+            "insn_count": 48,
+            "mnemonics": "sha256:9f499cc4221d041509d20f3e473e0e928b8315b50923742b62e6313c57608d56",
+            "size": 1054
+          },
+          "nargs": 2,
+          "rva": "0x4f9e50",
+          "size": 1054
+        }
+      },
+      "doc": "docs/functions/SeadConfig_LoadCategories.md"
+    },
+    "SeadConfig_LoadCategoryLayers": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:c0bddd88a3e346d0adc6022800e3e2877465f050f45170008249f2f6464f3193",
+            "insn_count": 48,
+            "mnemonics": "sha256:f5caf2af002b9b34edd96e90e62c9e7bb7ec760b4204980f71879f6334fea681",
+            "size": 429
+          },
+          "nargs": 2,
+          "rva": "0x4fa270",
+          "size": 429
+        }
+      },
+      "doc": "docs/functions/SeadConfig_LoadCategoryLayers.md"
+    },
     "SeadEvent_Switch": {
       "area": "data",
       "builds": {
@@ -40823,6 +41093,78 @@
         }
       },
       "doc": "docs/functions/SortieScreen_ShowAreaBoxes.md"
+    },
+    "SoundBank_ReadSoundPreset": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:d10e308ac0e5786df8002454896eeaf9f946fdaee2146f605058e8b68410bc15",
+            "insn_count": 48,
+            "mnemonics": "sha256:1c65451109ec19f19448bb726e6e0025e33f12f5560fd24e8d942e62d3f0de36",
+            "size": 532
+          },
+          "nargs": 2,
+          "rva": "0x4fd7e0",
+          "size": 532
+        }
+      },
+      "doc": "docs/functions/SoundBank_ReadSoundPreset.md"
+    },
+    "SoundBase_AddSequence": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 11,
+            "calls": "sha256:44975b114062e100a6ad66ca2ebc8b09a644beacea7f828a922c39effcfb8bc5",
+            "insn_count": 48,
+            "mnemonics": "sha256:5db245484168163686fb430dd0dc4025b91ba49b6347a6262cc326374562292b",
+            "size": 367
+          },
+          "nargs": 2,
+          "rva": "0x504640",
+          "size": 367
+        }
+      },
+      "doc": "docs/functions/SoundBase_AddSequence.md"
+    },
+    "SoundBase_LoadSequences": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 7,
+            "calls": "sha256:c2a83564079bd5eb48646fa9d51553d46efa949eceeb6b99b8b188a618e19793",
+            "insn_count": 48,
+            "mnemonics": "sha256:23520660a333abff1c961a97d026b04688f6824a4696aecf3ec975095a8e7d9b",
+            "size": 396
+          },
+          "nargs": 1,
+          "rva": "0x53ec60",
+          "size": 396
+        }
+      },
+      "doc": "docs/functions/SoundBase_LoadSequences.md"
+    },
+    "SoundBase_StartTrack": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 26,
+            "calls": "sha256:2b663005b77be3108966ea984bd8857ff6303e99cf9b009a07e4c4ab41d5e688",
+            "insn_count": 48,
+            "mnemonics": "sha256:397a85ca46c307471312ffd6e6225a5883a9fc5309ac766bdbff6d0fa8011ec3",
+            "size": 1533
+          },
+          "nargs": 3,
+          "rva": "0x53af10",
+          "size": 1533
+        }
+      },
+      "doc": "docs/functions/SoundBase_StartTrack.md"
     },
     "SoundCommand_ProcessQueue": {
       "area": "app-startup",
@@ -53403,7 +53745,7 @@
       "doc": "docs/functions/sub_1401D2E9C.md"
     },
     "sub_1401D80A8": {
-      "area": "ui-framework",
+      "area": "event-system",
       "builds": {
         "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
           "fingerprint": {

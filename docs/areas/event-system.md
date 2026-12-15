@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 329, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flows: 8, Observed behaviours: 41, Tables: 29.
+Functions: 348, Structures: 39, Globals: 10, Registries: 6, File formats: 3, Flows: 8, Observed behaviours: 44, Tables: 29.
 
-## Functions (329)
+## Functions (348)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -157,6 +157,16 @@ Functions: 329, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flo
 | [EventWork_RunCommand](../functions/EventWork_RunCommand.md) | `0x14024F5A0` | A command switch over per-slot work records of the event system: save, restore, select, read and commit commands, chosen by a command number. |
 | [GameData_ReadSectors](../functions/GameData_ReadSectors.md) | `0x1402F40C4` | The game's general data read entry point, expressed in the original disc layout: it reads a run of 2048-byte sectors of one kind of game file, and sends event scripts (kind 17) to EventScript_LoadFile. |
 | [GameData_StartTrackedRead](../functions/GameData_StartTrackedRead.md) | `0x1403434D0` | Waits for any earlier tracked read, records the new request in a status block and starts the sector read. |
+| [GameSoundManager_ClearChannel](../functions/GameSoundManager_ClearChannel.md) | `0x1401D7760` | Stops and marks for release every resource on a logical channel across all five layers; for channel 8 also clears the jingle player list. |
+| [GameSoundManager_Construct](../functions/GameSoundManager_Construct.md) | `0x1401D61B0` | Constructs the game sound manager: installs its vtables, initialises its embedded lists, transition queue, jingle player and the 5 x 23 channel resource table. |
+| [GameSoundManager_FadeChannel](../functions/GameSoundManager_FadeChannel.md) | `0x1401D6F2C` | Applies a volume/fade pair to every resource on all five layers of a logical channel and pushes the values to the SEAD runtime voices. |
+| [GameSoundManager_InitBanks](../functions/GameSoundManager_InitBanks.md) | `0x1401D6600` | Loads the two permanent common banks, sets the initial event/battle sound states and makes the manager the owner of the jingle player. |
+| [GameSoundManager_IsChannelBusy](../functions/GameSoundManager_IsChannelBusy.md) | `0x1401D7808` | Reports whether any of the five layer slots of a logical channel currently holds a loading or playing resource. |
+| [GameSoundManager_IsCuePlaying](../functions/GameSoundManager_IsCuePlaying.md) | `0x1401D6DB0` | Checks whether the layer-0 resource on a channel is active and is playing a given common-bank sound id. |
+| [GameSoundManager_SetVolumeSlider](../functions/GameSoundManager_SetVolumeSlider.md) | `0x1401D6E48` | Stores one of the five user volume slider values and applies it to the matching SEAD categories on the SUserConfig layer. |
+| [GameSoundManager_StopCue](../functions/GameSoundManager_StopCue.md) | `0x1401D80EC` | Stops a channel's resource and clears its recorded sound id, either unconditionally (sound_id 0) or when the channel currently holds that id. |
+| [GameSoundResource_OpenBank](../functions/GameSoundResource_OpenBank.md) | `0x1401D5EB0` | Initialises a 56-byte GameSoundResource: stores channel and sound id, opens the named SAB bank resource and runs the first resource step. |
+| [GameSoundResource_StartCue](../functions/GameSoundResource_StartCue.md) | `0x1401D736C` | Replaces the layer-0 resource on a channel with a new common-bank cue and links it into the manager's active resource list. |
 | [GameSoundResource_Step](../functions/GameSoundResource_Step.md) | `0x1401D5FA4` | Per-frame step of a game sound resource: waits for its bank, starts its cue and releases it when it ends. |
 | [IdRemap_Lookup](../functions/IdRemap_Lookup.md) | `0x1402BA9C8` | Remaps an id above 0xA7 through the 406-row table `g_IdRemapPairs` (7 pairs of two dwords per row, 56 bytes); returns the replacement, or the id itself when it is not in the table. |
 | [Jingle_Play](../functions/Jingle_Play.md) | `0x1401D964C` | Plays a jingle: records its sound id in the playing list and starts the sound entry. |
@@ -232,6 +242,10 @@ Functions: 329, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flo
 | [SceneVar_ResolveSlot](../functions/SceneVar_ResolveSlot.md) | `0x140242984` | Maps an event variable index to the address of its dword in the second task group's variable store. |
 | [SceneVar_Write](../functions/SceneVar_Write.md) | `0x140233368` | Writes one event variable by index through the second task group's copy of the variable system. |
 | [ScreenTaskSet_Run](../functions/ScreenTaskSet_Run.md) | `0x1402E9FBC` | Keeps the window tasks of one legacy screen set running; never returns. |
+| [SeadCategory_ApplyVolume](../functions/SeadCategory_ApplyVolume.md) | `0x14052D160` | Sets the volume and fade of one category layer, mapping config layer ids and the two built-in layers to the category's 48-byte layer slots. |
+| [SeadCategory_LoadOne](../functions/SeadCategory_LoadOne.md) | `0x14052C570` | Initialises one runtime category from a config ctgr record: id, parent, voice limit, name, and allocates its per-layer state stacks. |
+| [SeadConfig_LoadCategories](../functions/SeadConfig_LoadCategories.md) | `0x1404F9E50` | Reads the ctgr chunk of sead.config into an array of 268-byte runtime categories with id, name, parent id and hierarchy depth. |
+| [SeadConfig_LoadCategoryLayers](../functions/SeadConfig_LoadCategoryLayers.md) | `0x1404FA270` | Reads the ctgl chunk of sead.config into 260-byte runtime category-layer records (id and name). |
 | [SettlementAction_CloseRoad](../functions/SettlementAction_CloseRoad.md) | `0x140344600` | Settlement condition opcode 33: the action 'close a road between two towns'. |
 | [SettlementAction_MoveCursor](../functions/SettlementAction_MoveCursor.md) | `0x140344688` | Settlement condition opcode 36: the action 'move the map cursor to a town'. |
 | [SettlementAction_Op30](../functions/SettlementAction_Op30.md) | `0x140344538` | Settlement condition opcode 30: the action 'start a battle from a town menu row' (three arguments). |
@@ -267,7 +281,12 @@ Functions: 329, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flo
 | [SettlementCond_VarNotEqual](../functions/SettlementCond_VarNotEqual.md) | `0x140344068` | Settlement condition opcode 1: the entry fails unless an event variable has a value. |
 | [SettlementEvent_EvaluateConditions](../functions/SettlementEvent_EvaluateConditions.md) | `0x140343AF8` | Evaluates the condition lists of one row of the settlement event data table (table 199) and reports whether the settlement's event may start. |
 | [SituationCaption_Step](../functions/SituationCaption_Step.md) | `0x14013B7C4` | Counts a situation caption's showing time and hides the caption when it is over. |
+| [SoundBank_ReadSoundPreset](../functions/SoundBank_ReadSoundPreset.md) | `0x1404FD7E0` | Copies one SabFile::Sound header into the driver sound preset used to start playback. |
+| [SoundBase_AddSequence](../functions/SoundBase_AddSequence.md) | `0x140504640` | Creates the runtime sequence object for one SabFile::Sequence and refreshes the SoundBase's sequence/track state. |
+| [SoundBase_LoadSequences](../functions/SoundBase_LoadSequences.md) | `0x14053EC60` | Loads every Sequence referenced by a sound's SoundSequenceInfo table into the sound's runtime sequence list. |
+| [SoundBase_StartTrack](../functions/SoundBase_StartTrack.md) | `0x14053AF10` | Starts a material track for one sequence track entry: resolves the Track from the trk chunk, builds its material track and applies track float commands. |
 | [SoundCue_Play](../functions/SoundCue_Play.md) | `0x1402BAA30` | Plays a sound cue on the first free sound channel of 13..19: remaps the cue with IdRemap_Lookup, drops it when the result is above 0x2B1, and returns the channel used or -1. |
+| [sub_1401D80A8](../functions/sub_1401D80A8.md) | `0x1401D80A8` | GameSoundManager_PlayCue: plays one common-bank sound id on a game channel by creating its GameSoundResource and recording the id in the per-channel array. |
 | [sub_1401D9174](../functions/sub_1401D9174.md) | `0x1401D9174` | Starts a background music transition: looks the transition up in the BGMTransition table and binds the music id of the sound entry it names to slot 1. |
 | [sub_1401DEC14](../functions/sub_1401DEC14.md) | `0x1401DEC14` | Walks the inline text of an event instruction: it steps byte by byte, handles the three control codes it knows, measures each text run and advances to the next instruction. |
 | [sub_1401DF120](../functions/sub_1401DF120.md) | `0x1401DF120` | Answers whether a text needs two or more lines at a given width: it decodes the text, measures it and divides the measurement by the width. |
@@ -408,12 +427,13 @@ Functions: 329, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flo
 | [SeDefineLinkTypes](../registries/SeDefineLinkTypes.md) | The link type words of a SeDefine row (the user-interface sound table) and what the play and stop routines do with the linked id. |
 | [SettlementConditionOpcodes](../registries/SettlementConditionOpcodes.md) | The 44 opcodes of the settlement condition words (the EnhancedWorldEvent condition column): each is a test (it can fail the entry), an action (it sets result bits that the caller asking for them acts on), or a skip... |
 
-## File formats (2)
+## File formats (3)
 
 | Name | Extension | Summary |
 |---|---|---|
 | [EvtchrBlock](../formats/EvtchrBlock.md) |  | One event character sprite: a pose library of one character (or a prop set) for story scenes, with its own sequences, frame records, 16 palettes and a 4-bit picture. |
-| [SoundBankSab](../formats/SoundBankSab.md) |  | sound/common/sound.sab (0006.pac, 78 MB, stored uncompressed): a SEAD sound bank ('sabf' version 2) whose 690 sounds are the ids SoundCue_Play accepts (0..0x2B1); the audio is CRI HCA, not encrypted. |
+| [SeadConfigFile](../formats/SeadConfigFile.md) | `.config` | Driver configuration for the SEAD sound engine (sound/driverconfig/sead.config, 8,912 bytes): a 'scnf' container with 13 chunks for the category tree, mixer buses, category layers, events, effect presets, curves and... |
+| [SoundBankSab](../formats/SoundBankSab.md) | `.sab` | SEAD sound bank ('sabf' version 2): four chunks (snd, seq, trk, mtrl) holding Sound headers, SoundSequenceInfo/Sequence records, Track records and Material headers followed by CRI HCA streams. |
 
 ## Flows (8)
 
@@ -428,7 +448,7 @@ Functions: 329, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flo
 | [WorldMapStoryEventFlow](../flows/WorldMapStoryEventFlow.md) | How the world map starts a story event and what its scene plays. |
 | [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md) | How the figure walks a road: a stretch is loaded, the step counter runs to its length, the next stretch is loaded, the last one ends the walk. |
 
-## Observed behaviours (41)
+## Observed behaviours (44)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -445,6 +465,7 @@ Functions: 329, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flo
 | [EventSpritesInStockScripts](../behaviors/EventSpritesInStockScripts.md) | engine (event scripts) | How the stock enhanced event scripts use event character sprites: always opcode 0x58 (load) followed by 0x59 (show), often 0x7F (palette); 33 of the events are story battle scenes. |
 | [EventVariableWriteLock](../behaviors/EventVariableWriteLock.md) | event variables | The rule that decides whether a store into the event variable space is kept. |
 | [EventViewerReplayBattle](../behaviors/EventViewerReplayBattle.md) | event viewer replays of story events set on a battle map | A replay from the event viewer of a story event that plays on a battle map builds the battle scene: the battle controller exists and the battle unit table holds the scene's units, so code that reads battle units... |
+| [GameSoundChannels](../behaviors/GameSoundChannels.md) | ffto::Game::Sound::GameSoundManager (global g_SoundManager) | The game sound manager owns a 5-layer by 23-channel table of sound resources. |
 | [MusicCommandWordHasEighteenOperandsAndSixOfThemOnlyWriteZeroOrTestNonzero](../behaviors/MusicCommandWordHasEighteenOperandsAndSixOfThemOnlyWriteZeroOrTestNonzero.md) | engine (event command state) | The 16-bit word at 0x14186246A (the music id and slot of the command state) is addressed by eighteen instructions in seven functions; six of them only clear it or test it for nonzero, twelve read the id or the slot... |
 | [MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath](../behaviors/MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath.md) | engine (music requests) | The music sound id (1-based; the file is `sound/music/music_%05u.sab` of id minus one) reaches the music player by four routes with different widths: a command byte, a 16-bit state word shared with the slot number, a... |
 | [MusicParameterOfTheAudioQueueIsASmallConstantOrTheCommandWord](../behaviors/MusicParameterOfTheAudioQueueIsASmallConstantOrTheCommandWord.md) | engine (audio command queue, kind 1) | Every stock producer of a kind 1 (play music) entry of the audio command queue passes either a small constant or the 16-bit command word of the command state; no stock parameter has a bit above 0x2FF set, so bits 12... |
@@ -458,6 +479,8 @@ Functions: 329, Structures: 39, Globals: 10, Registries: 6, File formats: 2, Flo
 | [SceneScriptsNameStoryCharactersByCharacterByte](../behaviors/SceneScriptsNameStoryCharactersByCharacterByte.md) | engine (event unit references) | An event instruction's unit reference is first looked up as an event unit number; when none matches and the reference is 1 to 73, 162 or 163, EventRef_ResolveSlot takes the unit whose character byte it is... |
 | [SceneSkipState](../behaviors/SceneSkipState.md) | every skippable story scene: event scripts (world map, town, battle) and movies | Whether the scene on screen can be skipped with the pause overlay + hold, and which kind of scene it is, read from memory without any input. |
 | [ScreenMusicComesFromBGMTransitionRows](../behaviors/ScreenMusicComesFromBGMTransitionRows.md) | engine (music) | Screens such as the title's play-mode page, the save and load list and the tavern start their music through sub_1401D9174 with a BGMTransition row number: the row names a SoundEnhanced row, whose Unknown10 is the... |
+| [SeadConfigMixer](../behaviors/SeadConfigMixer.md) | SEAD driver configuration (sead.config) | The SEAD mixer organises voices into seven hierarchical categories with voice limits, five named category layers plus two built-in layers, and ten routed buses with analysis sends. |
+| [SoundBankPlaybackLayers](../behaviors/SoundBankPlaybackLayers.md) | sound/common, sound/music and sound/movie SAB banks | A SAB bank is a layered graph: each sound names one or more sequences, each sequence carries a time window and a track command, each track names a material, and each material is one HCA stream. |
 | [SoundCuesAreRemappedBeforeTheyPlay](../behaviors/SoundCuesAreRemappedBeforeTheyPlay.md) | engine | Every sound cue goes through SoundCue_Play, which first remaps it with IdRemap_Lookup (table g_IdRemapPairs, 406 rows of 7 from/to pairs) and drops any result above 0x2B1. |
 | [StockTown22Entry11WritesVariable0](../behaviors/StockTown22Entry11WritesVariable0.md) | engine (EnhancedWorldEvent, stock data) | The stock entry 11 of town 22 (opcode 31 with values [0]) makes the callers that act on mask 64 write event variable 0 = 0 whenever it is reached. |
 | [StoryChoiceBalloon](../behaviors/StoryChoiceBalloon.md) | story scenes: a dialogue balloon with several selectable lines | A choice balloon is an ordinary dialogue line whose text holds the tags <cursor> and <cursorend>: the lines from the one of <cursor> to the one of <cursorend> are the options (EventText_ParseChoice). |

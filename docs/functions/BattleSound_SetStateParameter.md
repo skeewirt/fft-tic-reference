@@ -21,6 +21,10 @@ Sets the sound system's battle state parameter from a SeadStateParameter key (tw
 
 - Calls: [NxdRegistry_Find](NxdRegistry_Find.md)
 
+## Referenced by
+
+- Called by: [GameSoundManager_InitBanks](GameSoundManager_InitBanks.md)
+
 ## Open questions
 
 None recorded.

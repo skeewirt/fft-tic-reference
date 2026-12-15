@@ -24,6 +24,9 @@ Starts background music track number `track` on channel `channel` of the global 
 - V: appends a 24-byte node at the tail of the entry list whose sentinel is `obj + 280` (count at `obj + 288`; the node is allocated through the vtable of the allocator at `obj + 272`). The node's +16 is the new resource. It then stores the resource in the channel slot `obj + 8 * channel + 480`.
 - V: returns 0 on every path. A null allocation or a null constructor result leaves the object unchanged.
 - I: the new resource is meant to carry the music track. The file name built by Str_Format is not passed to any visible loader, so the file load itself is not proven by this routine (see open_q).
+- V (2026-12-15): the formatted stack path is passed to sub_1401D5E2C in rdx (its decompiler prototype omits the hidden register arguments); r8d = channel and r9d = 0 (the bank's single sound id). sub_1401D5EB0 stores the channel at +24 and sound id at +28, opens the .sab with Resource_FindOrOpen and runs GameSoundResource_Step.
+- V: the channel slot is the second of five 23-pointer channel layers at obj + 296 + 184*k: layer 1 is obj+480, so channel 8 is obj+544 and channel 9 is obj+552. sub_1401D7760 clears all five layers for that channel before the new resource is stored.
+- V: the hash table tested before loading is the track-to-jingle map built by JingleMap_Build; a hit calls Jingle_Play(obj+1384, node+20) instead of loading a music file.
 
 ## State touched
 
@@ -32,7 +35,8 @@ Starts background music track number `track` on channel `channel` of the global 
 ## Referenced by
 
 - Called by: [sub_1402BAB78](sub_1402BAB78.md)
-- Observed behaviours: [MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath](../behaviors/MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath.md), [MusicTrackFilesAreOpenedByNameThroughTheFileManager](../behaviors/MusicTrackFilesAreOpenedByNameThroughTheFileManager.md)
+- Observed behaviours: [GameSoundChannels](../behaviors/GameSoundChannels.md), [MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath](../behaviors/MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath.md), [MusicTrackFilesAreOpenedByNameThroughTheFileManager](../behaviors/MusicTrackFilesAreOpenedByNameThroughTheFileManager.md), [SoundBankPlaybackLayers](../behaviors/SoundBankPlaybackLayers.md)
+- Reads file formats: [SoundBankSab](../formats/SoundBankSab.md)
 
 ## Notes
 

@@ -15,6 +15,7 @@ Plays a jingle: records its sound id in the playing list and starts the sound en
 ## Behavior
 
 - V: Jingle (table 319) row of the id; records the SoundEnhanced id in the jingle list (player +88..+104) and calls EventSoundEntry_Append for it.
+- V (2026-12-15): the player object is embedded at g_SoundManager+1384; its +0 field is the owner manager pointer (set by GameSoundManager_InitBanks), +8 the track-to-Jingle hash map, +88 the list allocator, +96 the list sentinel and +104 the list count. Each list node is 24 bytes with the SoundEnhanced id at +16.
 
 ## State touched
 

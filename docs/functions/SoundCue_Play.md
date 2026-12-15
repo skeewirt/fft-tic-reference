@@ -18,6 +18,7 @@ Plays a sound cue on the first free sound channel of 13..19: remaps the cue with
 - V: it then tests channels 13 to 19 in order with sub_1401D7808 on the sound manager qword_143CD9DD8 and stops at the first channel where that test returns 0 (free); all seven busy returns -1.
 - V: on a free channel it calls sub_1401D736C(manager, channel, remapped cue), stores the remapped cue in dword_14375F8C4[channel - 13] and returns the channel number.
 - V (live 2026-11-12): a battle effect's sound event reaches it from EffectScript_OpRunTimeline with cue = the effect track value + dword_14114B124 - 1 (0x730000 for a stock Potion); IdRemap_Lookup turns 0x730000 into 0x137, which plays (the Potion chime). A cue the remap table does not list is returned unchanged and, being above 0x2B1, is dropped silently.
+- V (2026-12-15): sub_1401D736C allocates the 56-byte GameSoundResource with path sound/common/sound.sab, channel c and the remapped sound id, links it into the active list at manager+280 and stores it at manager + 296 + 8*c (layer 0). sub_1401D7808 tests all five layers, so channels 13..19 are shared with the novel-SE layer.
 
 ## State touched
 
@@ -26,7 +27,7 @@ Plays a sound cue on the first free sound channel of 13..19: remaps the cue with
 ## Referenced by
 
 - Called by: [EffectScript_OpRunTimeline](EffectScript_OpRunTimeline.md), [EffectScript_RunTargetSoundTrack](EffectScript_RunTargetSoundTrack.md), [EffectSequence_SpawnGroup10WithCue](EffectSequence_SpawnGroup10WithCue.md), [EffectSequence_SpawnGroup14Ring](EffectSequence_SpawnGroup14Ring.md), [EffectSequence_SpawnGroup8WithCue](EffectSequence_SpawnGroup8WithCue.md), [EquipSprite_BuildPieces](EquipSprite_BuildPieces.md), [EventChannel_BindStepTask](EventChannel_BindStepTask.md), [EventCmd_AllocSlot](EventCmd_AllocSlot.md), [JobScreen_ShowPopup](JobScreen_ShowPopup.md), [LegacyWorldMenu_FrameStep](LegacyWorldMenu_FrameStep.md), [MoveProgram_RiseWithSound](MoveProgram_RiseWithSound.md), [SceneUnit_PlayWeaponSound](SceneUnit_PlayWeaponSound.md), [SceneUnit_StepSequence](SceneUnit_StepSequence.md), [sub_1400F4BCC](sub_1400F4BCC.md)
-- Observed behaviours: [SoundCuesAreRemappedBeforeTheyPlay](../behaviors/SoundCuesAreRemappedBeforeTheyPlay.md)
+- Observed behaviours: [GameSoundChannels](../behaviors/GameSoundChannels.md), [SoundBankPlaybackLayers](../behaviors/SoundBankPlaybackLayers.md), [SoundCuesAreRemappedBeforeTheyPlay](../behaviors/SoundCuesAreRemappedBeforeTheyPlay.md)
 - Reads file formats: [EffectSoundTracks](../formats/EffectSoundTracks.md), [SoundBankSab](../formats/SoundBankSab.md)
 
 ## Notes

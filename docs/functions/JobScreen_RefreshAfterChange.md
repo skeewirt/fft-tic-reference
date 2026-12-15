@@ -29,6 +29,9 @@ the 0x141876E90 panel block and the 0x141876C80 tail record, then rebuilds the j
 - V: It does not strip or mask any equipment word; the only masks are in the callees that read ids.
 - I: This is the writer that makes the panel block's hand words a copy of the live party record, not of the save.
 - V: it copies the selected party unit's block from +112 (unlock mask, learned bits, levels, the first JP words) into the preview record at 0x141876C10, which never receives +44; the header and preview panels are built from it.
+- V (seen live 2026-12-15, the call of JobTree_FillJobRecords at 0x1402BD619 traced): LB / RB switching the unit on
+  the Change Job grid runs this refresh once per press, so the job list is rebuilt for the newly selected unit through
+  the same call as after a job change.
 
 ## State touched
 

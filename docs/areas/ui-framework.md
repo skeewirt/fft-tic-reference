@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1087, Structures: 175, Globals: 9, Registries: 35, File formats: 10, Flows: 9, Observed behaviours: 70, Tables: 233.
+Functions: 1086, Structures: 175, Globals: 9, Registries: 35, File formats: 10, Flows: 9, Observed behaviours: 70, Tables: 233.
 
-## Functions (1087)
+## Functions (1086)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -741,7 +741,6 @@ Functions: 1087, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [sub_1401D1EAC](../functions/sub_1401D1EAC.md) | `0x1401D1EAC` | Deactivates the addon's root widget (a+24) through sub_1403F93F8. |
 | [sub_1401D2344](../functions/sub_1401D2344.md) | `0x1401D2344` | Default addon handler (used by about 130 addon vtables): walks the root widget's child list and advances each child's three-stage readiness byte (+573), registering the addon id in the child's owner list. |
 | [sub_1401D2E9C](../functions/sub_1401D2E9C.md) | `0x1401D2E9C` | Slot 6 of the UIAgentCursor vtable: reacts to an event addressed to the cursor's target node. |
-| [sub_1401D80A8](../functions/sub_1401D80A8.md) | `0x1401D80A8` | Sets one UI slot's cue id and dispatches it: the slot number selects the subsystem (sound, text dispatch, and others) and the id selects what that subsystem plays or shows. |
 | [sub_1401F3858](../functions/sub_1401F3858.md) | `0x1401F3858` | Refreshes a party/unit panel: it looks up the unit's sprite shape and shows or hides the lock and starting-team icons. |
 | [sub_1402083B4](../functions/sub_1402083B4.md) | `0x1402083B4` | The ending-save add-on: it shows its panel, records the cleared game through the options writer and offers the resume path. |
 | [sub_14022AFEC](../functions/sub_14022AFEC.md) | `0x14022AFEC` | Builds an item list screen: it initialises the screen-state record selected by a global screen index and fills the list cells with icons and text ids. |

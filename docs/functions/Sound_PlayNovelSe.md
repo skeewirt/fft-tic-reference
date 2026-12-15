@@ -18,11 +18,10 @@ Plays one of the common novel sound effects by id: it finds a free channel, load
 - V: it probes seven channels with sub_1401D7808 and takes the first free one.
 - V: an occupied channel is released through sub_1401D5F34 before it is reused.
 - V: the sound bank path is the string sound/common/novel.sab at 0x1407132F8.
-- V: Mem_Alloc obtains the 0x38-byte sound object and sub_1401D5E2C loads the bank entry into it.
-- V: sub_1401D7760 starts the sound with a zero volume ramp; a failed load returns without playing.
-- V: the string list too long at 0x1406FA1C8 is the error path when no channel is free.
-- I: the seven channels are the shared sound-effect slots, because the same probe loop appears in the other sound helpers.
-- ?: the volume and pan values; only the zero ramp is passed here.
+- V: Mem_Alloc obtains the 0x38-byte sound object and sub_1401D5E2C loads the bank entry into it (rdx = sound/common/novel.sab, r8d = channel 13..19, r9d = the sound id); sub_1401D5EB0 stores channel at +24 and id at +28, opens the bank through Resource_FindOrOpen and runs GameSoundResource_Step.
+- V: sub_1401D7760 clears/stops all five layer slots of that channel (for channel 13..19 its layer-2 slot is manager + 664 + 8*channel); the new resource is then stored in that layer-2 slot.
+- I: the seven channels are the shared channel numbers 13..19: layer 0 holds effect cues (SoundCue_Play) and layer 2 holds novel SE, so both probe/sub_1401D7808 across all layers.
+- ?: the volume and pan values; the two floats are left at -1.0 (unset) after construction.
 
 ## State touched
 
@@ -31,6 +30,8 @@ Plays one of the common novel sound effects by id: it finds a free channel, load
 ## Referenced by
 
 - Called by: [EventSoundGroup_Play](EventSoundGroup_Play.md)
+- Observed behaviours: [GameSoundChannels](../behaviors/GameSoundChannels.md), [SoundBankPlaybackLayers](../behaviors/SoundBankPlaybackLayers.md)
+- Reads file formats: [SoundBankSab](../formats/SoundBankSab.md)
 
 ## Notes
 
