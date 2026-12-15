@@ -22,6 +22,10 @@ Initialises the post-effect renderer block (g_CharaRenderer + 148512): loads the
 
 - Calls: [PostEffectDepthLut_Load](PostEffectDepthLut_Load.md), [EventCharaSprite_SetTable256Entry](EventCharaSprite_SetTable256Entry.md), [PostEffectLut_Load](PostEffectLut_Load.md), [PostEffectDof_Apply](PostEffectDof_Apply.md), [TextureObj_Commit](TextureObj_Commit.md)
 
+## Referenced by
+
+- Observed behaviours: [NamedTgaTextures](../behaviors/NamedTgaTextures.md)
+
 ## Open questions
 
 None recorded.

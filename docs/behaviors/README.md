@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-470 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+471 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -271,6 +271,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [MusicTransitionRowsAreTwoSecondsCountdowns](MusicTransitionRowsAreTwoSecondsCountdowns.md) | engine (background music transitions) | A BGMTransition row gives two durations in seconds: how long the queued transition holds before music slot 1 is replaced by sound id 127, and how long a temporary music insert plays before the earlier music is restored. |
 | [NamedCharactersKeepTheirOwnLookWhateverTheirJob](NamedCharactersKeepTheirOwnLookWhateverTheirJob.md) | engine (unit look by character byte) | A named character (character byte +0 of the save, party or battle record below 0x80, e.g. |
 | [NamedCharactersShowNoJobCard](NamedCharactersShowNoJobCard.md) | engine (Status panel, job change screen) | The Status panel draws a job card only for a unit whose own job is Squire 74 (a generic unit): the panel's fill asks JobRecord_FillIconAndGenericFlag in mode 0 with the unit's own job, which sets the 'not a generic... |
+| [NamedTgaTextures](NamedTgaTextures.md) | engine (TGA files under char/, ui/ and vfx/post_process/) | The loose TGA pictures named by code: seven character/UI textures loaded by CharaRenderer_Init, and the two post-process screen filters named by PostEffect table rows 0 and 1. |
 | [NameNumberReaders](NameNumberReaders.md) | engine (every reader of the name number) | The name number (save record +0x230, battle unit +508, the row of the CharaName table) chooses the name shown, the voice, the unit's help line and some story tests; it is kept apart from the name text (save record... |
 | [NewGameCadetsJoinFromEntryKey392](NewGameCadetsJoinFromEntryKey392.md) | engine (New Game party, chapter 1 opening) | The six level-1 units of a New Game party besides Ramza are not made by the party reset: they are entries 2..7 of entry key 392 (the unit list of events 7 and 8, map 24), each with bit 0x10 of entry +1, and the event... |
 | [NewUnitsGetStartingJpInEveryJob](NewUnitsGetStartingJpInEveryJob.md) | engine (starting JP of a new unit) | A new unit (a spawn: battle entries, the New Game party, recruits built by Unit_BuildFromRecord) gets starting JP in every job by the game's own rule for stock jobs (Unit_InitJobJp: the curve's value at the level... |

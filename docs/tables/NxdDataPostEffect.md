@@ -18,6 +18,10 @@ Two post effect definitions with an effect file path. Verdict: engine-data.
 
 - V: 2 rows, one key id (0..1); measured over every row of the stock file.
 
+## Referenced by
+
+- Observed behaviours: [NamedTgaTextures](../behaviors/NamedTgaTextures.md)
+
 ## Notes
 
 Column names are our own: a column is named only where its role was read in the code or measured over every stock row; the others are numbered by their offset. The file format is described by the NXD format records.

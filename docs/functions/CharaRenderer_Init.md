@@ -25,7 +25,7 @@ Builds the unit renderer: allocates its sub-objects, loads the textures it needs
 
 ## Referenced by
 
-- Observed behaviours: [TwentyOneUnitsNeedSixPerSlotStoresWidened](../behaviors/TwentyOneUnitsNeedSixPerSlotStoresWidened.md)
+- Observed behaviours: [NamedTgaTextures](../behaviors/NamedTgaTextures.md), [TwentyOneUnitsNeedSixPerSlotStoresWidened](../behaviors/TwentyOneUnitsNeedSixPerSlotStoresWidened.md)
 
 ## Notes
 
