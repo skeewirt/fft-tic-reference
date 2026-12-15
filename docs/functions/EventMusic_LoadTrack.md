@@ -27,6 +27,7 @@ Starts background music track number `track` on channel `channel` of the global 
 - V (2026-12-15): the formatted stack path is passed to sub_1401D5E2C in rdx (its decompiler prototype omits the hidden register arguments); r8d = channel and r9d = 0 (the bank's single sound id). sub_1401D5EB0 stores the channel at +24 and sound id at +28, opens the .sab with Resource_FindOrOpen and runs GameSoundResource_Step.
 - V: the channel slot is the second of five 23-pointer channel layers at obj + 296 + 184*k: layer 1 is obj+480, so channel 8 is obj+544 and channel 9 is obj+552. sub_1401D7760 clears all five layers for that channel before the new resource is stored.
 - V: the hash table tested before loading is the track-to-jingle map built by JingleMap_Build; a hit calls Jingle_Play(obj+1384, node+20) instead of loading a music file.
+- V (2026-12-15, C5.6): the `track` argument is the 0-based file index (path sound/music/music_%05d.sab); the JingleMap lookup key is track+1 = the 1-based music id in SoundEnhanced Unknown10. Event opcode 0x84 calls this with channel 9 and operand_byte+44; the only stock use is event093.e operand 2 -> track 46 = music_00046.sab.
 
 ## State touched
 
@@ -35,7 +36,7 @@ Starts background music track number `track` on channel `channel` of the global 
 ## Referenced by
 
 - Called by: [sub_1402BAB78](sub_1402BAB78.md)
-- Observed behaviours: [GameSoundChannels](../behaviors/GameSoundChannels.md), [MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath](../behaviors/MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath.md), [MusicTrackFilesAreOpenedByNameThroughTheFileManager](../behaviors/MusicTrackFilesAreOpenedByNameThroughTheFileManager.md), [SoundBankPlaybackLayers](../behaviors/SoundBankPlaybackLayers.md)
+- Observed behaviours: [GameSoundChannels](../behaviors/GameSoundChannels.md), [MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath](../behaviors/MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath.md), [MusicTrackFilesAreOpenedByNameThroughTheFileManager](../behaviors/MusicTrackFilesAreOpenedByNameThroughTheFileManager.md), [MusicTrackIndex](../behaviors/MusicTrackIndex.md), [SoundBankPlaybackLayers](../behaviors/SoundBankPlaybackLayers.md)
 - Reads file formats: [SoundBankSab](../formats/SoundBankSab.md)
 
 ## Notes

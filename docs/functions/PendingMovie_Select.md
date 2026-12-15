@@ -24,7 +24,7 @@ Looks up a movie key in the PSPMovieFile table and remembers the movie that goes
 
 ## Referenced by
 
-- Observed behaviours: [PendingMovieHandoff](../behaviors/PendingMovieHandoff.md)
+- Observed behaviours: [MovieSoundBanks](../behaviors/MovieSoundBanks.md), [PendingMovieHandoff](../behaviors/PendingMovieHandoff.md)
 
 ## Notes
 

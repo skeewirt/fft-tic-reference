@@ -20,6 +20,7 @@ Starts the playback of a movie from its MovieData row: picks the file, the sound
 - V: the link at +0x10 (table id as a 16-bit value, key at +0x14): 192 opens the classic subtitles window (UIClassicSubtitles key), 209 the subtitles window with a half-size flag.
 - V: sets the controller flags: 0x20 from pausable (+0x24), 0x10 from skippable (+0x25), 0x08 from skip_on_press (+0x26).
 - V: the listeners called at the end get the listener and the movie id only.
+- V (2026-12-15, C5.6): nxd.MovieData has 22 rows: rows 1..15 (Enhanced) hold sound_bank (+28) 0/20/30/10/40/50/30/-1/60/70/80/90/100/110/120 (rows 2 and 7 share 30, row 8 has none); rows 16..22 (Classic) hold -1 and a classic_path. Folder movie0130 (type 5013) is named by no row. The 9 nxd/text/movie PZD files are subtitle text only; their voice paths name no files and the audio is the movie's continuous voice bank on channel 21.
 
 ## State touched
 
@@ -29,7 +30,7 @@ Starts the playback of a movie from its MovieData row: picks the file, the sound
 
 - Appears in flows: [MovieStart](../flows/MovieStart.md)
 - Called by: [Boot_UpdateVideo](Boot_UpdateVideo.md)
-- Observed behaviours: [MovieSkipKinds](../behaviors/MovieSkipKinds.md)
+- Observed behaviours: [MovieSkipKinds](../behaviors/MovieSkipKinds.md), [MovieSoundBanks](../behaviors/MovieSoundBanks.md)
 
 ## Notes
 

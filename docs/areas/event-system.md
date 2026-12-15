@@ -2,7 +2,7 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 348, Structures: 39, Globals: 10, Registries: 6, File formats: 3, Flows: 8, Observed behaviours: 44, Tables: 29.
+Functions: 348, Structures: 39, Globals: 10, Registries: 6, File formats: 3, Flows: 8, Observed behaviours: 47, Tables: 29.
 
 ## Functions (348)
 
@@ -448,7 +448,7 @@ Functions: 348, Structures: 39, Globals: 10, Registries: 6, File formats: 3, Flo
 | [WorldMapStoryEventFlow](../flows/WorldMapStoryEventFlow.md) | How the world map starts a story event and what its scene plays. |
 | [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md) | How the figure walks a road: a stretch is loaded, the step counter runs to its length, the next stretch is loaded, the last one ends the walk. |
 
-## Observed behaviours (44)
+## Observed behaviours (47)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -466,10 +466,12 @@ Functions: 348, Structures: 39, Globals: 10, Registries: 6, File formats: 3, Flo
 | [EventVariableWriteLock](../behaviors/EventVariableWriteLock.md) | event variables | The rule that decides whether a store into the event variable space is kept. |
 | [EventViewerReplayBattle](../behaviors/EventViewerReplayBattle.md) | event viewer replays of story events set on a battle map | A replay from the event viewer of a story event that plays on a battle map builds the battle scene: the battle controller exists and the battle unit table holds the scene's units, so code that reads battle units... |
 | [GameSoundChannels](../behaviors/GameSoundChannels.md) | ffto::Game::Sound::GameSoundManager (global g_SoundManager) | The game sound manager owns a 5-layer by 23-channel table of sound resources. |
+| [MovieSoundBanks](../behaviors/MovieSoundBanks.md) | sound/movie/*.sab and nxd.MovieData | The 86 movie sound files are 14 real folders (movie0000..movie0130) of six single-stream banks (bgm/voice/se x en/ja) plus two stray type-4005 test banks in movie0140; each real bank is one stereo 48 kHz HCA stream... |
 | [MusicCommandWordHasEighteenOperandsAndSixOfThemOnlyWriteZeroOrTestNonzero](../behaviors/MusicCommandWordHasEighteenOperandsAndSixOfThemOnlyWriteZeroOrTestNonzero.md) | engine (event command state) | The 16-bit word at 0x14186246A (the music id and slot of the command state) is addressed by eighteen instructions in seven functions; six of them only clear it or test it for nonzero, twelve read the id or the slot... |
 | [MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath](../behaviors/MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath.md) | engine (music requests) | The music sound id (1-based; the file is `sound/music/music_%05u.sab` of id minus one) reaches the music player by four routes with different widths: a command byte, a 16-bit state word shared with the slot number, a... |
 | [MusicParameterOfTheAudioQueueIsASmallConstantOrTheCommandWord](../behaviors/MusicParameterOfTheAudioQueueIsASmallConstantOrTheCommandWord.md) | engine (audio command queue, kind 1) | Every stock producer of a kind 1 (play music) entry of the audio command queue passes either a small constant or the 16-bit command word of the command state; no stock parameter has a bit above 0x2FF set, so bits 12... |
 | [MusicTrackFilesAreOpenedByNameThroughTheFileManager](../behaviors/MusicTrackFilesAreOpenedByNameThroughTheFileManager.md) | engine (music) | A music change queued on the audio command queue ends in EventMusic_LoadTrack, which builds the file name sound/music/music_NNNNN.sab from the track number (the music id minus 1) and opens it through the game's file... |
+| [MusicTrackIndex](../behaviors/MusicTrackIndex.md) | sound/music/*.sab and the music tables | Every one of the 100 music banks maps a file index 0..99 to music id 1..100 (SoundEnhanced rows 150..249, resource 10..109), BGM mode rows/titles, BGMTransition and Jingle rows, and ScenarioSetup scene usage; 64... |
 | [MusicTransitionRowsAreTwoSecondsCountdowns](../behaviors/MusicTransitionRowsAreTwoSecondsCountdowns.md) | engine (background music transitions) | A BGMTransition row gives two durations in seconds: how long the queued transition holds before music slot 1 is replaced by sound id 127, and how long a temporary music insert plays before the earlier music is restored. |
 | [PendingMovieHandoff](../behaviors/PendingMovieHandoff.md) | engine (movie playback) | A movie chosen from the PSPMovieFile table waits in a one-byte slot until the movie-start state takes it. |
 | [RumourNewFlagsAreIndexedByTheLowByteOfTheId](../behaviors/RumourNewFlagsAreIndexedByTheLowByteOfTheId.md) | engine (tavern rumours) | Every reader and the writer of the rumour new flags guards the index with a test of the LOW BYTE of the id (taken as a signed byte, it must be 0..63, and that byte is the index), so an id whose low byte is 0..63... |
@@ -495,6 +497,7 @@ Functions: 348, Structures: 39, Globals: 10, Registries: 6, File formats: 3, Flo
 | [TrackedDateCountersAreCountedByTwoFunctionsAndShownByTheLevelListPage](../behaviors/TrackedDateCountersAreCountedByTwoFunctionsAndShownByTheLevelListPage.md) | engine (calendar counters, second tavern list) | Each of 64 tracked date slots owns one counter byte (cap 99) in a 64-byte block; the daily calendar tick and the jump by N days count a slot when its date is reached; the page of the second tavern list prints the... |
 | [TrackedDateLoopsVisitEverySlotBelowTheirBoundAndTheJumpAddsTheYearsToEachOne](../behaviors/TrackedDateLoopsVisitEverySlotBelowTheirBoundAndTheJumpAddsTheYearsToEachOne.md) | engine (calendar counters) | The daily tick and the jump by N days walk the slots from 1 (the tick) or 0 (the jump) up to a bound of 64 and treat every slot they visit alike: the tick counts a slot whose pair equals today, the jump adds the... |
 | [UserSituationRowHasThreeCheckSlots](../behaviors/UserSituationRowHasThreeCheckSlots.md) | engine (conditions) | A UserSituation entry holds exactly three check slots; each slot has a check type, a subject, a second subject, two values and a blocking result. |
+| [VoiceBankIndex](../behaviors/VoiceBankIndex.md) | sound/voice/*.sab, nxd.VoicePattern, nxd.UnitVoice, nxd.BattleVoice, nxd.FacilityVoicePattern, nxd.BattleVoiceGroupRate and the text tables | The 14,355 voice banks are 171 multi-cue unlines banks (sparse cue slots with 1..10 takes) and 14,051 per-line banks (one sound each); 14,208 PZD voiced lines map to them, including 6,783... |
 | [WeatherBySeasonIndexing](../behaviors/WeatherBySeasonIndexing.md) | engine (weather table, 56 bytes) | How WorldWeather_Update indexes its table: boundaries at +48, season picks, adjustments in a 4 x 10 block. |
 
 ## Tables (29)

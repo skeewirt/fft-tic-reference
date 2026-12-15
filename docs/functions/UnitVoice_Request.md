@@ -19,6 +19,7 @@ Asks for a unit voice line (a menu or deployment cue) of a voice pattern: rolls 
 - V: the cue is UnitVoice +0xC; when the pattern row's byte +0x14 is non-zero and UnitVoice +0x8 is non-zero, the cue is that of the UnitVoice row named by +0x8.
 - V: the delay is 0.0 when noDelay != 0, else the float at UnitVoice +0x18.
 - V: looks in the list (a1 +8) for a node whose object carries the same pattern (object +24); none -> UnitVoiceEntry_Create builds one and links it; found -> UnitVoiceEntry_Play(object, cue, delay).
+- V (2026-12-15, C5.6): the pattern's unit_path names a multi-cue unlines unit bank (66 banks: 48 localized character banks, 18 plain monster banks). UnitVoice rows 1..9 use cue slots 1/10/20/30/40/50/60/70/80 = unit_soft_reset; unit_chara_select; unit_job_change; unit_sortie_decision; unit_sortie_select; unit_join_member; unit_refused_member; unit_join_guest; unit_treachery_gaffgarion. Chance is 100 on every row and delays are 0 / 0.3 / 0 / 1.0 / 0 / 0.7 / 0.4 / 0.5 / 1.5 s. The 48 character banks' takes map 1:1 to the 495 PZD unitvoice lines; monster banks have no PZD text.
 
 ## State touched
 
@@ -29,6 +30,7 @@ Asks for a unit voice line (a menu or deployment cue) of a voice pattern: rolls 
 ## Referenced by
 
 - Called by: [UnitVoice_PlayForUnit](UnitVoice_PlayForUnit.md)
+- Observed behaviours: [VoiceBankIndex](../behaviors/VoiceBankIndex.md)
 
 ## Notes
 

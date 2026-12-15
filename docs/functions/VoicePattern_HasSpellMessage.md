@@ -25,7 +25,7 @@ Tells whether the voice pattern of a unit speaks a line when the unit starts an 
 ## Referenced by
 
 - Called by: [BattleMsg_AnnounceAction](BattleMsg_AnnounceAction.md)
-- Observed behaviours: [NameNumberReaders](../behaviors/NameNumberReaders.md), [SpellLineByVoicePattern](../behaviors/SpellLineByVoicePattern.md)
+- Observed behaviours: [NameNumberReaders](../behaviors/NameNumberReaders.md), [SpellLineByVoicePattern](../behaviors/SpellLineByVoicePattern.md), [VoiceBankIndex](../behaviors/VoiceBankIndex.md)
 
 ## Notes
 

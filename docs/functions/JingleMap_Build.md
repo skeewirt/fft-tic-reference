@@ -21,6 +21,10 @@ Builds the map from music track numbers to Jingle ids, so that a track that is a
 - Calls: [NxdRegistry_Find](NxdRegistry_Find.md), [NxdTable_GetRowById](NxdTable_GetRowById.md), [NxdEntry_GetRow](NxdEntry_GetRow.md)
 - Reads: [g_JingleTable](../globals/g_JingleTable.md), [g_SoundEnhancedTable](../globals/g_SoundEnhancedTable.md)
 
+## Referenced by
+
+- Observed behaviours: [MusicTrackIndex](../behaviors/MusicTrackIndex.md)
+
 ## Notes
 
 EventMusic_LoadTrack looks (track + 1) up in this map before it loads a music file.

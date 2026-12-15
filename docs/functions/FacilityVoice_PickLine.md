@@ -14,9 +14,10 @@ Rolls a facility voice line from a FacilityVoicePattern row: each entry of the r
 
 ## Behavior
 
-- V: the key is the third argument, table FacilityVoicePattern (nxd 203). The row string at +8 (column path) is only tested for being non-empty.
-- V: the list at +0xC (column lines; address = row + the dword at +0xC) has 16-byte entries chosen by the second argument. Entry +8 is a weight clamped to 100; a global xorshift roll of 0..99 below it succeeds and the entry's dword +4 is passed to sub_1401D9C20 as the new voice entry's dword +4. The entries' two strings (+0 and +12) are not read.
-- I: entry +8 is a percent chance (0..100) and entry +4 a voice or line id; what sub_1401D9C20 does with it was not followed.
+- V: the key is the third argument, table FacilityVoicePattern (nxd 203). The row string at +8 (column path) is only tested for being non-empty here and is also passed to sub_1401D9C20.
+- V: the list at +0xC (column lines; address = row + the dword at +0xC) has 16-byte entries chosen by the second argument. Entry +8 is a weight clamped to 100; a global xorshift roll of 0..99 below it succeeds and the entry's dword +4 (the cue slot in the pattern's unlines bank) is passed to sub_1401D9C20. The entries' two strings (+0 and +12) are not read.
+- V (2026-12-15): sub_1401D9C20 allocates a 72-byte ffto::Game::Sound::FacilityVoice entry (vtable +16): Resource_FindOrOpen opens the row's path bank and stores the handle at +24; when the bank opens the picked entry value is stored at +40 as the cue slot; the pattern key is at +36; +32 is the lifetime 30.0 float; +56 is a 24-byte list sentinel. In the six stock banks the FacilityVoicePattern entry values equal the cue slots (1,10,20,30,40 or 1,2) and the PZD facilityvoice entries map to the same slots.
+- V (2026-12-15, C5.6): the FacilityVoicePattern rows 1..6 name sound/voice/unlines/faNNN/vo_faNNN_facility.sab; entry +4 is the cue slot (fa001 1,10,20,30,40; fa002 1,20,30,40,50; fa003 1,20,30,40; fa004 1,10,20,30; fa005 1; fa006 1,2) and +8 is a percent weight clamped to 100 (fa006 cue 2 = 30). sub_1401D9C20 creates the 72-byte facility entry: bank handle +24, pattern key +36, cue +40 when the bank opens, lifetime +32 = 30.0. All 84 facilityvoice PZD lines (6 files) map 1:1 by code/take to the six banks.
 
 ## State touched
 
@@ -24,7 +25,7 @@ Rolls a facility voice line from a FacilityVoicePattern row: each entry of the r
 
 ## Referenced by
 
-- Observed behaviours: [FacilityVoiceLineChance](../behaviors/FacilityVoiceLineChance.md)
+- Observed behaviours: [FacilityVoiceLineChance](../behaviors/FacilityVoiceLineChance.md), [VoiceBankIndex](../behaviors/VoiceBankIndex.md)
 
 ## Notes
 

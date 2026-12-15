@@ -15,6 +15,7 @@ Starts the voice of one line of a Panzer text, unless that line's voice already 
 ## Behavior
 
 - V: when the line's voice string (line +0x10) is non-empty and no voice for that line is playing, creates a ffto::Game::Message::PanzerVoice (voice bank opened with Resource_FindOrOpen) and starts it.
+- V (2026-12-15, C5.6): PZD voice strings for scenario/battlelines/facilitylines/unitlines name the per-line bank with the locale token omitted for localized en/ja files (plain for monster/unlocalized files). 4,091 of 4,102 scenario strings exist (11 placeholder strings, all listed in docs/reference/audio.md); battlelines 1,181, facilitylines 876 and unitlines 992 all exist. The battlevoice/unitvoice/facilityvoice groups are not in ScionFiles and their paths name no files (they index unlines takes); the movie group's paths also name no files and the audio is the movie voice stream.
 
 ## State touched
 
@@ -24,7 +25,8 @@ Starts the voice of one line of a Panzer text, unless that line's voice already 
 
 - Appears in flows: [MovieSubtitleStepPerFrame](../flows/MovieSubtitleStepPerFrame.md)
 - Called by: [BarProfitMessage_Queue](BarProfitMessage_Queue.md), [BattleMessage_TickVoiceDelay](BattleMessage_TickVoiceDelay.md), [BraveStoryVoice_SetVoiceDelay](BraveStoryVoice_SetVoiceDelay.md), [MovieSubtitles_Step](MovieSubtitles_Step.md), [UnitMessage_Queue](UnitMessage_Queue.md)
-- Reads file formats: [PanzerTextFile](../formats/PanzerTextFile.md)
+- Observed behaviours: [VoiceBankIndex](../behaviors/VoiceBankIndex.md)
+- Reads file formats: [PanzerTextFile](../formats/PanzerTextFile.md), [SoundBankSab](../formats/SoundBankSab.md)
 
 ## Open questions
 

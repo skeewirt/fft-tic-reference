@@ -19,6 +19,7 @@ Loads one sound bank of a movie.
 - V: the formatted path is passed to sub_1401D5E2C in rdx with r8d = slot and r9d = 0; sub_1401D5EB0 stores the channel and id, opens the movie .sab bank with Resource_FindOrOpen and runs GameSoundResource_Step.
 - V: the resource slot is the 5 x 23 channel table: slot 20 is stored at obj+1008 (layer 3, channel 20), slot 21 at obj+1200 and slot 22 at obj+1208 (layer 4, channels 21 and 22). sub_1401D7760 first clears all five layers of that channel.
 - V: Movie_Start loads slots 20, 21 and 22 from the MovieData row's sound_bank field (+28) in that order; sub_140116598 stops channels 20..22.
+- V (2026-12-15, C5.6): the 14 real movie folders movie0000..movie0130 each hold six files: movieNNNN_bgm, _voice and _se in en and ja (types 5000..5013, one 48 kHz stereo stream each, Sound +32 = 1/2/3 for bgm/se/voice). movie0140 has two stray type-4005 test banks only.
 
 ## State touched
 
@@ -27,7 +28,7 @@ Loads one sound bank of a movie.
 ## Referenced by
 
 - Appears in flows: [MovieStart](../flows/MovieStart.md)
-- Observed behaviours: [GameSoundChannels](../behaviors/GameSoundChannels.md), [SoundBankPlaybackLayers](../behaviors/SoundBankPlaybackLayers.md)
+- Observed behaviours: [GameSoundChannels](../behaviors/GameSoundChannels.md), [MovieSoundBanks](../behaviors/MovieSoundBanks.md), [SoundBankPlaybackLayers](../behaviors/SoundBankPlaybackLayers.md)
 - Reads file formats: [SoundBankSab](../formats/SoundBankSab.md)
 
 ## Notes

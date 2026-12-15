@@ -27,6 +27,7 @@ Reads one entry of the movie subtitle table into the player's record.
 
 - Appears in flows: [MovieSubtitleStepPerFrame](../flows/MovieSubtitleStepPerFrame.md)
 - Called by: [MovieSubtitles_Step](MovieSubtitles_Step.md)
+- Observed behaviours: [MovieSoundBanks](../behaviors/MovieSoundBanks.md)
 
 ## Notes
 

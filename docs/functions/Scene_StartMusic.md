@@ -21,6 +21,7 @@ At a scene start, keeps the running music when the scene's track is the one alre
 - V: otherwise it calls Music_StartSceneTracks(track1, track2).
 - V: afterwards the previous pair is set to the new pair, sub_14024A528(99, ...) runs, and sub_140226C2C runs unless dword_143807790 is 3.
 - I: EventId +0x1C (column skip_fixup) is 2 for this fix-up and 1 for the staging sequence of EventScript_Run; the values are those two on the stock rows.
+- V (2026-12-15, C5.6): ScenarioSetup_ApplyRecord stores bytes +5/+6 (music and music_2, 1-based music ids) sign-extended in the scene words 0x140D407C4/C8; Scene_StartMusic passes them to Music_StartSceneTracks. 665 ScenarioSetup rows have music, 221 have music_2; 64 distinct tracks are used by scenes (60 in slot 1, 25 in slot 2).
 
 ## State touched
 
@@ -28,7 +29,7 @@ At a scene start, keeps the running music when the scene's track is the one alre
 
 ## Referenced by
 
-- Observed behaviours: [EventIdFlagColumns](../behaviors/EventIdFlagColumns.md)
+- Observed behaviours: [EventIdFlagColumns](../behaviors/EventIdFlagColumns.md), [MusicTrackIndex](../behaviors/MusicTrackIndex.md)
 
 ## Open questions
 

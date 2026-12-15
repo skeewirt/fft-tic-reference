@@ -24,6 +24,8 @@ Builds a unit voice entry for a pattern and links it into the unit voice list.
 ## Referenced by
 
 - Called by: [UnitVoice_Request](UnitVoice_Request.md)
+- Observed behaviours: [VoiceBankIndex](../behaviors/VoiceBankIndex.md)
+- Reads file formats: [SoundBankSab](../formats/SoundBankSab.md)
 
 ## Notes
 

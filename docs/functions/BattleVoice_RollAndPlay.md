@@ -27,7 +27,7 @@ Rolls the play chance of a voice line and plays it at once or queues it with its
 ## Referenced by
 
 - Appears in flows: [BattleVoiceLine](../flows/BattleVoiceLine.md)
-- Observed behaviours: [BattleVoiceChance](../behaviors/BattleVoiceChance.md)
+- Observed behaviours: [BattleVoiceChance](../behaviors/BattleVoiceChance.md), [VoiceBankIndex](../behaviors/VoiceBankIndex.md)
 
 ## Notes
 
