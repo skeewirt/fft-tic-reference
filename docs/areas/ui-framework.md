@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1078, Structures: 175, Globals: 9, Registries: 35, File formats: 7, Flows: 9, Observed behaviours: 69, Tables: 233.
+Functions: 1081, Structures: 175, Globals: 9, Registries: 35, File formats: 9, Flows: 9, Observed behaviours: 69, Tables: 233.
 
-## Functions (1078)
+## Functions (1081)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -30,6 +30,9 @@ Functions: 1078, Structures: 175, Globals: 9, Registries: 35, File formats: 7, F
 | [AchievementOther_CounterMatch](../functions/AchievementOther_CounterMatch.md) | `0x1400DE08C` | Counter test of the deep-dungeon-clear and side-story achievement classes. |
 | [AchievementOtherJournal_Match](../functions/AchievementOtherJournal_Match.md) | `0x1400DDFD4` | Match function of the Chronicle-event achievement class (vtable 0x1407031E8). |
 | [AchievementOtherNovel_Match](../functions/AchievementOtherNovel_Match.md) | `0x1400DDF1C` | Match function of the book-read achievement class (vtable 0x1407032A8). |
+| [AdditionalKerning_AllocSections](../functions/AdditionalKerning_AllocSections.md) | `0x1403BA1BC` | Allocates the two section buffers of a .ker file from the copied header: section1_size bytes at object +152 and section2_size bytes at object +160. |
+| [AdditionalKerning_Build](../functions/AdditionalKerning_Build.md) | `0x1403BA3A4` | Builds the .ker kerning std::map from the 24-byte records of section 2: each record's two UTF-8 characters become glyph ids through the owning font's code-point table, keyed by (leftGid << 16) \| rightGid, with the... |
+| [AdditionalKerning_Load](../functions/AdditionalKerning_Load.md) | `0x1403BA03C` | Resource state machine of a .ker extra-kerning file: copies the 40-byte KEIF header, allocates and reads its two sections, points the record table at section 2 and frees section 1. |
 | [AdditionalKerning_Lookup](../functions/AdditionalKerning_Lookup.md) | `0x1403BA2D4` | Looks up the (left, right) glyph pair in the .ker table's std::map and returns its extra (x, y) kerning (0 when missing); builds the map first when it is dirty. |
 | [Angle_ToDirection8](../functions/Angle_ToDirection8.md) | `0x1400FD150` | Turns an angle in degrees into one of eight directions, 0 to 7, in 45-degree sectors. |
 | [Announce_Raise](../functions/Announce_Raise.md) | `0x14015255C` | Raises an announcement from a UIAnnounce row: shows the banner and plays the row's sound. |
@@ -1321,13 +1324,15 @@ Functions: 1078, Structures: 175, Globals: 9, Registries: 35, File formats: 7, F
 | [WorldMapAgentStates](../registries/WorldMapAgentStates.md) | States of the world map UI agent (agent 20, state dword +228) set by WorldMapAgent_SetState: which of its addons each state shows and the footer guide it sets. |
 | [WorldMapFooterGuideKeys](../registries/WorldMapFooterGuideKeys.md) | The UIButtonGuide keys WorldMap_GuideKeyForCursor returns for the world-map footer, by what is under the cursor. |
 
-## File formats (7)
+## File formats (9)
 
 | Name | Extension | Summary |
 |---|---|---|
+| [AdditionalKerningFile](../formats/AdditionalKerningFile.md) | `.ker` | The extra-kerning resource named by a .fnt descriptor: a 40-byte KEIF header with two section sizes and a record count, followed by the two sections. |
 | [ConfigCategoryTable](../formats/ConfigCategoryTable.md) | `.nxd` | `configcategory.nxd` (nxd 249): the tabs of the settings screens; `config_items` are the rows of a tab and `name_text` its title. |
 | [ConfigItemTable](../formats/ConfigItemTable.md) | `.nxd` | `configitem.nxd` (nxd 250): one row per setting of the settings screens. |
 | [ConfigScreenLayout](../formats/ConfigScreenLayout.md) | `.uib` | `ffto_config_enhanced_ver02.uib` and `ffto_config_parts.uib` (pack 0008): the layout of the settings screen and its row, switch, select and slider parts. |
+| [FontDescriptorFile](../formats/FontDescriptorFile.md) | `.fnt` | SDF UI font descriptor (system/graphics/font2/<name>.fnt in 0007.pac): a 0x40-byte metrics header, the atlas and kerning-resource paths, then one flat 65536-entry BMP code-point-to-glyph table, 32-byte glyph records... |
 | [ItemIconPath](../formats/ItemIconPath.md) | `.utexpt with .tex` | The two per-item picture paths: a detail picture (Icon table row 12) and a list picture (row 13), both formatted from the item id and both texture-parts URIs. |
 | [TexturePartFile](../formats/TexturePartFile.md) | `.utexpt` | The part file that names the texture a UI atlas part shows and gives each part's rectangle (ui/ffto/<screen>/textureparts/<name>.utexpt). |
 | [TitleMenuLayout](../formats/TitleMenuLayout.md) | `.uib` | `ui/ffto/title/ffto_title_enhanced.uib` (pack 0008), the layout of the Enhanced title menu: nine components, of which `Menu` carries the row layouts the add-on plays by name. |

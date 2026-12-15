@@ -2,10 +2,11 @@
 
 Layouts of the game's file formats (described, never copied): headers, records, string pools.
 
-31 records. Format of a record: [kinds/format.json](../../kinds/format.json). Data: [data/formats.jsonl](../../data/formats.jsonl).
+33 records. Format of a record: [kinds/format.json](../../kinds/format.json). Data: [data/formats.jsonl](../../data/formats.jsonl).
 
 | Name | Extension | Summary |
 |---|---|---|
+| [AdditionalKerningFile](AdditionalKerningFile.md) | `.ker` | The extra-kerning resource named by a .fnt descriptor: a 40-byte KEIF header with two section sizes and a record count, followed by the two sections. |
 | [BattleResumeImage](BattleResumeImage.md) | `.sav` | The payload of a resume entry of `autoenhanced.png`. |
 | [BattleWepFile](BattleWepFile.md) |  | fftpack/unit/battle_wep_spr.bin (85,504 bytes): the held-weapon picture and the attack-effect pictures of battle, each with its own palettes. |
 | [ClassicTextList](ClassicTextList.md) | `.mes` | `fftpack/text_sys/9999_sys_*.<lang>.mes` (English in pack `0002.en.pac`): the Classic mode's name lists, one entry per id, each entry ended by the byte 0xFE, in the Classic character code (not UTF-8). |
@@ -19,6 +20,7 @@ Layouts of the game's file formats (described, never copied): headers, records, 
 | [EffectSoundTracks](EffectSoundTracks.md) |  | An effect file names its sounds in three places: three sound tracks in section 7 say when, a slot list in section 6 says which value, and section 8 gives the cue base. |
 | [EffectTimeline](EffectTimeline.md) |  | Section 7 of a battle effect file: 6,280 bytes in every game effect, read through g_EffectCameraBlock (and g_EffectTimelineTracks = + 8). |
 | [EvtchrBlock](EvtchrBlock.md) |  | One event character sprite: a pose library of one character (or a prop set) for story scenes, with its own sequences, frame records, 16 palettes and a 4-bit picture. |
+| [FontDescriptorFile](FontDescriptorFile.md) | `.fnt` | SDF UI font descriptor (system/graphics/font2/<name>.fnt in 0007.pac): a 0x40-byte metrics header, the atlas and kerning-resource paths, then one flat 65536-entry BMP code-point-to-glyph table, 32-byte glyph records... |
 | [HeldItemFrameFile](HeldItemFrameFile.md) |  | fftpack/unit/battle_wep1_shp.bin and battle_wep2_shp.bin: the frames a held item (weapon, shield) is drawn with, per animation type. |
 | [HeldItemSequenceFile](HeldItemSequenceFile.md) |  | fftpack/unit/battle_wep1_seq.bin and battle_wep2_seq.bin: the sequences the held-item sprite layer plays (a body sequence starts one with 0xFF 0xF2 01 n). |
 | [ItemHelpToken](ItemHelpToken.md) |  | The 0x6800-tagged text id that asks for an item's help string: kind 13, index = item id. |

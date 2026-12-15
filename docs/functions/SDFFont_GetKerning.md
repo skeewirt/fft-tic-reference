@@ -22,6 +22,10 @@ Kerning pair lookup: returns (x, y) kerning for a left / right code point pair o
 
 - Calls: [AdditionalKerning_Lookup](AdditionalKerning_Lookup.md)
 
+## Referenced by
+
+- Reads file formats: [AdditionalKerningFile](../formats/AdditionalKerningFile.md), [FontDescriptorFile](../formats/FontDescriptorFile.md)
+
 ## Notes
 
 Name proposed (IDB: sub_1403A9114); matches docs/reference/fonts.md 'Kerning tables'. The row order note (u16 +0 is the last gid, +2 the first, per live check) is in fonts.md.

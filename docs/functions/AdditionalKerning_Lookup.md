@@ -20,6 +20,7 @@ Looks up the (left, right) glyph pair in the .ker table's std::map and returns i
 ## Referenced by
 
 - Called by: [SDFFont_GetKerning](SDFFont_GetKerning.md)
+- Reads file formats: [AdditionalKerningFile](../formats/AdditionalKerningFile.md)
 
 ## Notes
 

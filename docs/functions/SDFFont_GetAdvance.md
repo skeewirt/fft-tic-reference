@@ -25,6 +25,10 @@ Returns the scaled advance (x, y) of one character: per-axis renderer scale time
 
 - Calls: [SDFFontRenderer_GlyphIndex](SDFFontRenderer_GlyphIndex.md)
 
+## Referenced by
+
+- Reads file formats: [FontDescriptorFile](../formats/FontDescriptorFile.md)
+
 ## Notes
 
 Pairs with the layout code that steps the pen by this advance. Scale +9500/+9504 are the same fields the EmitGlyph sheet calls separate x and y scales.

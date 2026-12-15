@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3283 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3286 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -40,6 +40,9 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Action_PickTargetEquipment](Action_PickTargetEquipment.md) | `0x1403065C4` | [Battle](../areas/battle.md) | Chooses which equipment slot a steal or break action aims at, from the target unit's hand and body slots, and reports the chosen slot and item to the action builder. |
 | [Action_SetWeaponItem](Action_SetWeaponItem.md) | `0x1403098CC` | [Battle](../areas/battle.md) | Fills the weapon item id of a battle action from the acting unit's equipped weapon, with 255 standing for empty hands and zero written for an empty or out-of-range id. |
 | [ActiveUnit_OverheadMark](ActiveUnit_OverheadMark.md) | `0x140265284` | [Battle](../areas/battle.md) | Places the overhead mark of the active unit. |
+| [AdditionalKerning_AllocSections](AdditionalKerning_AllocSections.md) | `0x1403BA1BC` | [UI framework](../areas/ui-framework.md) | Allocates the two section buffers of a .ker file from the copied header: section1_size bytes at object +152 and section2_size bytes at object +160. |
+| [AdditionalKerning_Build](AdditionalKerning_Build.md) | `0x1403BA3A4` | [UI framework](../areas/ui-framework.md) | Builds the .ker kerning std::map from the 24-byte records of section 2: each record's two UTF-8 characters become glyph ids through the owning font's code-point table, keyed by (leftGid << 16) \| rightGid, with the... |
+| [AdditionalKerning_Load](AdditionalKerning_Load.md) | `0x1403BA03C` | [UI framework](../areas/ui-framework.md) | Resource state machine of a .ker extra-kerning file: copies the 40-byte KEIF header, allocates and reads its two sections, points the record table at section 2 and frees section 1. |
 | [AdditionalKerning_Lookup](AdditionalKerning_Lookup.md) | `0x1403BA2D4` | [UI framework](../areas/ui-framework.md) | Looks up the (left, right) glyph pair in the .ker table's std::map and returns its extra (x, y) kerning (0 when missing); builds the map first when it is dirty. |
 | [AfterBattle_ListBraveFaithWarnings](AfterBattle_ListBraveFaithWarnings.md) | `0x1402C59C4` | [Battle](../areas/battle.md) | At the end of a battle moves every party unit's Brave and Faith a quarter of the way toward their battle values and lists the units whose new Brave or Faith is near a limit, with the message each one says. |
 | [AfterBattle_ListLeavingUnits](AfterBattle_ListLeavingUnits.md) | `0x1402C5D68` | [Battle](../areas/battle.md) | At the end of a battle lists the party units whose Brave fell below 6 or whose Faith rose above 94, with the message each one says, and marks a story character's state variable as gone. |

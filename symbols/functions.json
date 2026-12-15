@@ -612,6 +612,60 @@
       },
       "doc": "docs/functions/ActiveUnit_OverheadMark.md"
     },
+    "AdditionalKerning_AllocSections": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:3c140fb0e500476af0ad0a48a6d3eddd47c65f0d895819b6f07a936329842b0f",
+            "insn_count": 47,
+            "mnemonics": "sha256:bd5e65203095d5ec5dc223e32d1e64ca8e2eb5e89b397d79c5f0080496dc1da6",
+            "size": 185
+          },
+          "nargs": 1,
+          "rva": "0x3ba1bc",
+          "size": 185
+        }
+      },
+      "doc": "docs/functions/AdditionalKerning_AllocSections.md"
+    },
+    "AdditionalKerning_Build": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:c473c661e30faca9c2a5247d2dab281a69b2f2624ebb837865819c1499a9fe0f",
+            "insn_count": 48,
+            "mnemonics": "sha256:1e1e6a09e796417be895ae21e9441e5aa2a65b5e964e94a30c8b4553870e8a46",
+            "size": 526
+          },
+          "nargs": 1,
+          "rva": "0x3ba3a4",
+          "size": 526
+        }
+      },
+      "doc": "docs/functions/AdditionalKerning_Build.md"
+    },
+    "AdditionalKerning_Load": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:19581417f2d71d3561d418b31492dc60a9f545434bd1d030f48fcf24c03a0bde",
+            "insn_count": 48,
+            "mnemonics": "sha256:e8c67c848a1e7b4f293841940b7fb701e375259b9300b5eda598f08f0d2e0adc",
+            "size": 368
+          },
+          "nargs": 1,
+          "rva": "0x3ba03c",
+          "size": 368
+        }
+      },
+      "doc": "docs/functions/AdditionalKerning_Load.md"
+    },
     "AdditionalKerning_Lookup": {
       "area": "ui-framework",
       "builds": {

@@ -26,6 +26,10 @@ Places one character of the string into the node's glyph vector: looks up its ad
 
 - Reads: [g_LanguageInfo](../globals/g_LanguageInfo.md), [g_Renderer](../globals/g_Renderer.md)
 
+## Referenced by
+
+- Reads file formats: [FontDescriptorFile](../formats/FontDescriptorFile.md)
+
 ## Notes
 
 The name is ours (the IDB has sub_1403DD780). Hex-Rays lost the register for the st+56 and size locals in places; they were taken from the disassembly (movss xmm5 = [st+38h], xmm3 = int16 node+130h). The earlier text 'rec.width = advance * size/64' is consistent: R+9500 is size / 64 (GUITextNode_SetRenderScale).
