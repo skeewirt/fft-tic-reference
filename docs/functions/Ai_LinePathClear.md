@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Ai_LinePathClear(void *path)`
 - **Callers:** Ai_TryTargetTile, sub_140312ED0
-- **Callees:** sub_1403125D0
+- **Callees:** ProjectilePath_HitTest
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -14,8 +14,12 @@ Walks the straight segment from the user to the target and tells whether no obst
 
 ## Behavior
 
-- V: steps along the segment and tests each point against the obstacle list with sub_1403125D0; returns 1 when clear.
+- V: steps along the segment and tests each point against the obstacle list with ProjectilePath_HitTest; returns 1 when clear.
 - I: the exact step geometry.
+
+## State touched
+
+- Calls: [ProjectilePath_HitTest](ProjectilePath_HitTest.md)
 
 ## Referenced by
 

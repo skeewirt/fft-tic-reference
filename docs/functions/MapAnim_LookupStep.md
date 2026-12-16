@@ -21,6 +21,10 @@ Looks up the animation entry for an animation id among the entries the map's Ref
 
 - Reads: [MapAnimSetEntry.kind](../structs/MapAnimSetEntry.md#kind), [MapAnimSetEntry.anim_id](../structs/MapAnimSetEntry.md#anim_id)
 
+## Referenced by
+
+- Reads file formats: [MapAnimFile](../formats/MapAnimFile.md)
+
 ## Open questions
 
 None recorded.

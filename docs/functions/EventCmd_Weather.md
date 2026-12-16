@@ -3,7 +3,7 @@
 - **Address:** `0x14024C068`
 - **Area:** [Event commands](../areas/event-commands.md)
 - **Prototype:** `void EventCmd_Weather(int code)`
-- **Callers:** sub_14023A0B4, sub_14024BD34, sub_14024C7F8, sub_1402516BC (the map load, with 0x8B)
+- **Callers:** sub_14023A0B4, sub_14024BD34, sub_14024C7F8, MapBlock_LoadTask (the map load, with 0x8B)
 - **Callees:** EventId_TestByte27, EventCmd_UiDispatch, sub_140254A70, sub_14024C310
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.

@@ -3,7 +3,7 @@
 - **Address:** `0x140348038`
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `long MapMesh_ApplyCornerPatches(void)`
-- **Callers:** sub_1402516BC (map loader)
+- **Callers:** MapBlock_LoadTask (map loader)
 - **Callees:** sub_140347FE8 (MapMesh_CopyCornerPatch)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.

@@ -3,8 +3,8 @@
 - **Address:** `0x1402509E8`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `char MapBlock_RunCommand(unsigned char opcode, unsigned char *record)`
-- **Callers:** sub_1402514E0, sub_1402516BC (the map load task, which first reads the block with Map_LoadBattleData)
-- **Callees:** MapBlock_ApplyLayerCommand, sub_140248E08, sub_140249F58, sub_14024A068, NxdTable_GetRowById
+- **Callers:** MapBlock_StepCommand, MapBlock_LoadTask (the map load task, which first reads the block with Map_LoadBattleData)
+- **Callees:** MapBlock_ApplyLayerCommand, BattleMap_LoadTiles, sub_140249F58, sub_14024A068, NxdTable_GetRowById
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -25,13 +25,15 @@ Runs one command record of the loaded map block (layers, camera, palettes, light
 
 ## State touched
 
-- Calls: [MapBlock_ApplyLayerCommand](MapBlock_ApplyLayerCommand.md), [sub_140248E08](sub_140248E08.md), [NxdTable_GetRowById](NxdTable_GetRowById.md)
+- Calls: [MapBlock_ApplyLayerCommand](MapBlock_ApplyLayerCommand.md), [BattleMap_LoadTiles](BattleMap_LoadTiles.md), [NxdTable_GetRowById](NxdTable_GetRowById.md)
 - Writes: [g_BattleTileTable](../globals/g_BattleTileTable.md), [g_SceneTaskSlots](../globals/g_SceneTaskSlots.md)
 
 ## Referenced by
 
 - Appears in flows: [MapRendererBuildPath](../flows/MapRendererBuildPath.md)
+- Called by: [MapBlock_LoadTask](MapBlock_LoadTask.md), [MapBlock_StepCommand](MapBlock_StepCommand.md)
 - Observed behaviours: [MapBackgroundColourPairOverride](../behaviors/MapBackgroundColourPairOverride.md)
+- Reads file formats: [MapResourceFile](../formats/MapResourceFile.md)
 
 ## Open questions
 

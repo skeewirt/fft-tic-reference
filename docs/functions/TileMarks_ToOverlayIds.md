@@ -20,6 +20,10 @@ Maps the marks of a tile to overlay ids 1..17 (kind 13 gives 17).
 
 - Calls: [TileOverlay_TileHasMark](TileOverlay_TileHasMark.md)
 
+## Referenced by
+
+- Called by: [TileOverlay_RefreshMarks](TileOverlay_RefreshMarks.md)
+
 ## Open questions
 
 None recorded.

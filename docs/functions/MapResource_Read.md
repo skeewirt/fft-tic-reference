@@ -3,7 +3,7 @@
 - **Address:** `0x140251640`
 - **Area:** [Resource](../areas/resource.md)
 - **Prototype:** `void MapResource_Read(const void *request, void *dest)`
-- **Callers:** sub_1402516BC, sub_140252214
+- **Callers:** MapBlock_LoadTask, MapBlock_LoadStateFile
 - **Callees:** GameData_ReadSectors
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -26,6 +26,7 @@ Reads one resource file of the current battle map, using the per-map file list w
 
 ## Referenced by
 
+- Called by: [MapBlock_LoadStateFile](MapBlock_LoadStateFile.md), [MapBlock_LoadTask](MapBlock_LoadTask.md)
 - Observed behaviours: [MapResourceFilesAreFileNumberAndSizePairsPerMap](../behaviors/MapResourceFilesAreFileNumberAndSizePairsPerMap.md)
 - Reads tables: [MapResourceFilesDefault](../tables/MapResourceFilesDefault.md), [MapResourceFilesLanguage0](../tables/MapResourceFilesLanguage0.md)
 

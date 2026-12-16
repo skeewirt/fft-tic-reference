@@ -21,7 +21,7 @@ One of the 32 node slots of a loaded map mesh set (36 bytes each, starting at me
 ## Behavior
 
 - V: MapMesh_InitNodeFlags fills the slots: slot k takes the k-th row of the map's RefinedBgMeshNode rows (by position).
-- V: MapMesh_NodeIsInvisible (0x1400C9244) is the only reader of the thresholds; HdLayer_BuildPrimRecord reads bit 0 (0x140417A8C) and sub_140346728 reads bit 1.
+- V: MapMesh_NodeIsInvisible (0x1400C9244) is the only reader of the thresholds; HdLayer_BuildPrimRecord reads bit 0 (0x140417A8C) and MapMesh_DrawTexturedTriangles reads bit 1.
 
 ## Referenced by
 

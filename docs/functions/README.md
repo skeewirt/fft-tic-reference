@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3325 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3344 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -174,6 +174,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleAnim_StartMotion](BattleAnim_StartMotion.md) | `0x140268E04` | [Battle](../areas/battle.md) | Starts a motion on a battle unit's scene object: stores the animation number and the facing value the unit's animation will use. |
 | [BattleCamera_CursorMarginStep](BattleCamera_CursorMarginStep.md) | `0x140202100` | [Battle](../areas/battle.md) | Moves the battle camera when the cursor tile's screen position leaves the central region, taking the height of the unit standing on the tile into account. |
 | [BattleCamera_FollowStep](BattleCamera_FollowStep.md) | `0x140201AF0` | [Battle](../areas/battle.md) | Moves the battle camera toward the cursor, with a dead zone on the screen when the battle state's row asks for it. |
+| [BattleCamera_SnapForCursorTile](BattleCamera_SnapForCursorTile.md) | `0x140202360` | [Battle](../areas/battle.md) | The same choice for the cursor's tile, written into the camera at once. |
+| [BattleCamera_TurnForTile](BattleCamera_TurnForTile.md) | `0x140202208` | [Battle](../areas/battle.md) | Turns the battle camera when the tile of a unit (or of the cursor) cannot be seen from where the camera is. |
 | [BattleCapture_CopyFaceValues](BattleCapture_CopyFaceValues.md) | `0x140304BEC` | [Save data](../areas/save-data.md) | Copies the 10 battle face values of the look pool and the globals after them to (mode 0) or from (mode 1) the battle capture. |
 | [BattleCommand_BuildMenu](BattleCommand_BuildMenu.md) | `0x1402EAD14` | [Battle](../areas/battle.md) | The battle command task: it reads the cell text of the command menu, starts the list and screen tasks, and runs the menu until the unit action is chosen. |
 | [BattleCommand_BuildScreen](BattleCommand_BuildScreen.md) | `0x1402E600C` | [Battle](../areas/battle.md) | Builds the battle command/ability screen: the unit panels, the job record, the ability list entries and the equip detail panel the player navigates during a turn. |
@@ -196,7 +198,9 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleLoad_ClearPartyReserve](BattleLoad_ClearPartyReserve.md) | `0x14033D7E4` | [Battle](../areas/battle.md) | Battle load step (state 1) that sets three script data pointers and writes scene variable 57 = 0. |
 | [BattleLoad_StepFresh](BattleLoad_StepFresh.md) | `0x1403044EC` | [Graphics](../areas/graphics.md) | State machine of one battle scene load: prepares, builds the roster queue, loads every queued look through CharaPalette_ReloadForShape and starts the battle turn engine. |
 | [BattleMain_SetPanelJobRecord](BattleMain_SetPanelJobRecord.md) | `0x14010141C` | [Battle](../areas/battle.md) | Stores a job record (the first 92 bytes) into one of the battle main screen's two unit panel blocks. |
+| [BattleMap_GetTileField](BattleMap_GetTileField.md) | `0x140249088` | [Battle](../areas/battle.md) | Reads one field of a battle tile by number. |
 | [BattleMap_GetTileRecord](BattleMap_GetTileRecord.md) | `0x140249000` | [Battle](../areas/battle.md) | Returns the address of the 8-byte tile record for a map position, clamping every coordinate into the map. |
+| [BattleMap_LoadTiles](BattleMap_LoadTiles.md) | `0x140248E08` | [Battle](../areas/battle.md) | Copies a map's tile grid from its resource file into g_BattleTileTable. |
 | [BattleMenu_BuildAbilityCommands](BattleMenu_BuildAbilityCommands.md) | `0x1402371F8` | [Battle](../areas/battle.md) | Builds the Abilities menu of the acting unit: the command list, the menu rows and the entries of the Enhanced command screen. |
 | [BattleMenu_BuildCommandList](BattleMenu_BuildCommandList.md) | `0x14023678C` | [UI framework](../areas/ui-framework.md) | Builds the list a battle command opens (a set's abilities, the Items, Throw, Iaido or Aim list, the Arithmeticks queries and spells) into the battle menu list object, with each entry's numbers and greying, and lays... |
 | [BattleMenu_ClearCommandList](BattleMenu_ClearCommandList.md) | `0x1402366C0` | [UI framework](../areas/ui-framework.md) | Clears the battle menu list object g_ListAlias names, and its flag words, before a command menu is built. |
@@ -1699,23 +1703,36 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MainTab_BindNodes](MainTab_BindNodes.md) | `0x1402AC048` | [UI framework](../areas/ui-framework.md) | Finds the header (MainTab/Tab) nodes of a screen and keeps them in the controller: the tab, the TextMask mask node, the title text node and the other tab title boards. |
 | [MainTab_SelectTab](MainTab_SelectTab.md) | `0x1402AC2E8` | [UI framework](../areas/ui-framework.md) | Plays the header state that belongs to tab `index` and stops the other three. |
 | [Map_LoadBattleData](Map_LoadBattleData.md) | `0x140251584` | [Battle](../areas/battle.md) | Loads the per-map data of a battle map: its Move-Find row, its draw-index lists and its 4096-byte map block. |
+| [MapAnim_BuildBlends](MapAnim_BuildBlends.md) | `0x1400C7B88` | [Battle](../areas/battle.md) | Works out, for the blended animation kinds, which picture each step fades to and how far. |
+| [MapAnim_Free](MapAnim_Free.md) | `0x1400C78FC` | [Battle](../areas/battle.md) | Frees the map's anim file and clears its 32 entries. |
 | [MapAnim_Load](MapAnim_Load.md) | `0x1400C6D64` | [Battle](../areas/battle.md) | Reads the map's anim file when the RefinedBgAnim rows ask for one. |
 | [MapAnim_LookupStep](MapAnim_LookupStep.md) | `0x1400C7734` | [Graphics](../areas/graphics.md) | Looks up the animation entry for an animation id among the entries the map's RefinedBgAnim rows produced and returns the two step values and their masks. |
 | [MapAnim_ReadRows](MapAnim_ReadRows.md) | `0x1400C795C` | [Battle](../areas/battle.md) | Copies the RefinedBgAnim rows of a map into the anim set's per-entry table; returns 0 when any row's kind is 0. |
+| [MapAnim_StartAll](MapAnim_StartAll.md) | `0x1400C7B24` | [Battle](../areas/battle.md) | Puts every animation entry of the loaded map back to its start. |
+| [MapAnim_Step](MapAnim_Step.md) | `0x1400C7664` | [Battle](../areas/battle.md) | Advances every running picture animation of the battle map by one frame. |
 | [MapBlock_ApplyLayerCommand](MapBlock_ApplyLayerCommand.md) | `0x1402523B0` | [Battle](../areas/battle.md) | Applies one layer's records of the loaded map block to the draw tables and, for layer 0 in the enhanced graphics mode, starts the map mesh, texture and anim loads. |
+| [MapBlock_LoadStateFile](MapBlock_LoadStateFile.md) | `0x140252214` | [Battle](../areas/battle.md) | Loads the resource file of the map for the scene's present state while the map is already up (a gate that opens, rain that starts). |
+| [MapBlock_LoadTask](MapBlock_LoadTask.md) | `0x1402516BC` | [Battle](../areas/battle.md) | The map load task: reads a map's block, picks the files its requests name for the current state of the scene, loads them and runs the block's commands. |
 | [MapBlock_RunCommand](MapBlock_RunCommand.md) | `0x1402509E8` | [Battle](../areas/battle.md) | Runs one command record of the loaded map block (layers, camera, palettes, lights) and dispatches the layer commands to MapBlock_ApplyLayerCommand. |
+| [MapBlock_StepCommand](MapBlock_StepCommand.md) | `0x1402514E0` | [Battle](../areas/battle.md) | Runs one command record of the map block when its condition holds, and moves on to the next. |
+| [MapBlock_TestCondition](MapBlock_TestCondition.md) | `0x1402509A8` | [Battle](../areas/battle.md) | Compares the scene's state word with the one a map block record names. |
 | [MapDrawLists_Load](MapDrawLists_Load.md) | `0x140249CB8` | [Battle](../areas/battle.md) | Fills the two map draw-index bitsets from the per-map index lists of the current battle map. |
 | [MapMesh_ApplyCornerPatches](MapMesh_ApplyCornerPatches.md) | `0x140348038` | [UI framework](../areas/ui-framework.md) | Applies the loaded battle map's corner weld list: each record welds a corner of a map quad to a vertex of a map triangle and hides that triangle. |
 | [MapMesh_ApplyPolygonRows](MapMesh_ApplyPolygonRows.md) | `0x1400C9DCC` | [Battle](../areas/battle.md) | Rebuilds the per-polygon override arrays from the RefinedBgMeshPolygon rows of the loaded map whenever the battle state value or the loaded map changed. |
 | [MapMesh_CopyCornerPatch](MapMesh_CopyCornerPatch.md) | `0x140347FE8` | [Battle](../areas/battle.md) | Writes one copied texture coordinate pair into the corner of a map quad record. |
+| [MapMesh_DrawTexturedQuads](MapMesh_DrawTexturedQuads.md) | `0x140346E7C` | [Battle](../areas/battle.md) | Writes the visible textured quads of the battle map into the frame's draw data. |
+| [MapMesh_DrawTexturedTriangles](MapMesh_DrawTexturedTriangles.md) | `0x140346728` | [Battle](../areas/battle.md) | Writes the visible textured triangles of the battle map into the frame's draw data. |
 | [MapMesh_FindNodeRows](MapMesh_FindNodeRows.md) | `0x1400D5934` | [Battle](../areas/battle.md) | Finds the RefinedBgMeshNode rows of one map and variation: a pointer to the first row and the row count (0, 0 when there are none). |
 | [MapMesh_InitNodeFlags](MapMesh_InitNodeFlags.md) | `0x1400C89F0` | [Battle](../areas/battle.md) | Sets the 32 node slots of the mesh set to their start flags from the node rows, marks the nodes the mesh references, and applies the per-map stock offsets. |
 | [MapMesh_Load](MapMesh_Load.md) | `0x1400C7F54` | [Battle](../areas/battle.md) | Reads the map's mesh file into the mesh set and sets up its node rows; 0 = built, 1 = nothing built. |
 | [MapMesh_NodeFlag16](MapMesh_NodeFlag16.md) | `0x1400C92C8` | [Graphics](../areas/graphics.md) | Returns the byte +0x16 of a mesh node's RefinedBgMeshNode row (0 when there is no row): whether the node takes part in overlays and mouse picking. |
 | [MapMesh_NodeIsInvisible](MapMesh_NodeIsInvisible.md) | `0x1400C9244` | [Graphics](../areas/graphics.md) | Tests a mesh node's two invisibility thresholds against a value and says whether its primitive is skipped. |
 | [MapMesh_NodeMode](MapMesh_NodeMode.md) | `0x1400C9324` | [Graphics](../areas/graphics.md) | Returns the fade mode of a mesh node: the RefinedBgMeshNode row's dword +8, or 0 when the node has no row. |
+| [MapMesh_PickLevel](MapMesh_PickLevel.md) | `0x1400D9F08` | [Battle](../areas/battle.md) | Tells which level of a tile a point of the map belongs to, for a face that names no tile. |
 | [MapMesh_Reset](MapMesh_Reset.md) | `0x1400CA258` | [Battle](../areas/battle.md) | Clears the mesh set: node arrays, layer data and counts. |
 | [MapMesh_StockNodeOffset](MapMesh_StockNodeOffset.md) | `0x1400C8D94` | [Battle](../areas/battle.md) | A hard-coded list of position offsets for single nodes of nine stock maps; 0 for every other map and node. |
+| [MapMesh_TileOfQuad](MapMesh_TileOfQuad.md) | `0x1400DA198` | [Battle](../areas/battle.md) | The tile (x, y, level) a quad of the map mesh belongs to. |
+| [MapMesh_TileOfTriangle](MapMesh_TileOfTriangle.md) | `0x1400D9F88` | [Battle](../areas/battle.md) | The tile (x, y, level) a triangle of the map mesh belongs to. |
 | [MapRenderer_ApplyMapRow](MapRenderer_ApplyMapRow.md) | `0x1400D5374` | [Battle](../areas/battle.md) | Tears down a mesh set that belongs to another map or variation, then applies the chosen variation of the map's Map row to the renderer's post-effect settings. |
 | [MapRenderer_ApplyVariationEffects](MapRenderer_ApplyVariationEffects.md) | `0x1400CF2A8` | [Battle](../areas/battle.md) | Loads the four post-effect rows that a Map variation element names (glare, colour lookup, depth lookup, depth of field) into the renderer sub-object. |
 | [MapRenderer_ReuseLoadedMesh](MapRenderer_ReuseLoadedMesh.md) | `0x1400D55C4` | [Battle](../areas/battle.md) | Re-runs the node setup of an already loaded mesh set (a second battle on the same map). |
@@ -1971,6 +1988,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Prim_QueueKind6Record](Prim_QueueKind6Record.md) | `0x14031E0E8` | [Graphics](../areas/graphics.md) | Appends a kind-6 record (command byte 0xF3, constant 576) built from a rectangle to a draw list bucket. |
 | [Prim_QueueLine](Prim_QueueLine.md) | `0x14031D960` | [Graphics](../areas/graphics.md) | Appends a coloured line primitive to a draw list bucket. |
 | [ProfitResultPanel_Fill](ProfitResultPanel_Fill.md) | `0x1401A5398` | [UI framework](../areas/ui-framework.md) | Fills the result panel of a profit / bonus line: the bonus item's name or the obtained book / collection title, and the gil amount. |
+| [ProjectilePath_HitTest](ProjectilePath_HitTest.md) | `0x1403125D0` | [Battle](../areas/battle.md) | Tells whether a point of a projectile's path lies inside a tile of the map or inside a unit. |
+| [ProjectilePath_Solve](ProjectilePath_Solve.md) | `0x1403129E0` | [Battle](../areas/battle.md) | Finds which of the two arcs of a shot reaches a unit or a tile, and what stops it. |
 | [RadialBlur_Ctor](RadialBlur_Ctor.md) | `0x1403C55E4` | [Graphics](../areas/graphics.md) | Constructor of the RadialBlur post-process object: installs its vtable, loads its shader technique and lookup texture, creates its 64-byte constant buffer and resolves the cConstant0, t0 and tLUT slots. |
 | [RandomSound_SelectTakes](RandomSound_SelectTakes.md) | `0x14053EDF0` | [Event system](../areas/event-system.md) | Start function of a Sound of kind 2: chooses which of its takes will play. |
 | [RangeOverlay_BuildRowMasks](RangeOverlay_BuildRowMasks.md) | `0x140389B50` | [UI framework](../areas/ui-framework.md) | Builds the 18 row words of the range overlay diamond for a given distance. |
@@ -2559,7 +2578,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_140245B7C](sub_140245B7C.md) | `0x140245B7C` | [Save data](../areas/save-data.md) | Maps classic list slot 0 to the auto slot record and moves the 0x9CE4 bytes between them. |
 | [sub_140245C84](sub_140245C84.md) | `0x140245C84` | [Save data](../areas/save-data.md) | The save-cache clear as a three-step poll: the first call requests the flush, clears the slot cache and reports busy; the next call reports busy again; a later call reports ready. |
 | [sub_140246014](sub_140246014.md) | `0x140246014` | [Save data](../areas/save-data.md) | Moves the 0x9CE4-byte slot record between the work copy and the checkpoint copy: a non-zero second argument copies the checkpoint back into the work copy; zero builds the work copy from the party and stores it in the... |
-| [sub_140248E08](sub_140248E08.md) | `0x140248E08` | [Battle](../areas/battle.md) | Converts a packed map record into the runtime battle tile table. |
 | [sub_140257074](sub_140257074.md) | `0x140257074` | [Save data](../areas/save-data.md) | Builds the capture handler object and installs the autosave writer stub in it. |
 | [sub_140257354](sub_140257354.md) | `0x140257354` | [Save data](../areas/save-data.md) | The single resume entry point: it reads the part selector, imports the header and hands over to the materialiser. |
 | [sub_14025FC38](sub_14025FC38.md) | `0x14025FC38` | [Save data](../areas/save-data.md) | Copies rows into the 16-bit image page stored in the battle payload. |
@@ -2905,6 +2923,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TileCursor_Draw](TileCursor_Draw.md) | `0x140264658` | [Battle](../areas/battle.md) | Draws the tile cursor marker over the unit at the cursor tile. |
 | [TileMarks_ToOverlayIds](TileMarks_ToOverlayIds.md) | `0x140255AB0` | [Battle](../areas/battle.md) | Maps the marks of a tile to overlay ids 1..17 (kind 13 gives 17). |
 | [TileOverlay_Rebuild](TileOverlay_Rebuild.md) | `0x1400D9054` | [Battle](../areas/battle.md) | Rebuilds the tile mark records of the battle map and the set of battle states that hide the marks. |
+| [TileOverlay_RefreshMarks](TileOverlay_RefreshMarks.md) | `0x140255884` | [Battle](../areas/battle.md) | Gives the faces of the map's interactive parts the mark of their tile when the marks have changed. |
 | [TileOverlay_TileHasMark](TileOverlay_TileHasMark.md) | `0x1400D9CF0` | [Battle](../areas/battle.md) | Tells whether a tile carries a mark of a given kind. |
 | [TileOverlay_Update](TileOverlay_Update.md) | `0x1400D94F8` | [Battle](../areas/battle.md) | Per-frame update of the tile overlay: redraw on a battle state change, cursor tile marks. |
 | [Time_GetTimestamp](Time_GetTimestamp.md) | `0x14006A9B4` | [Application and startup](../areas/app-startup.md) | Returns a monotonic timestamp in 1/300000-second units. |

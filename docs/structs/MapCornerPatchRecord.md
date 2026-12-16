@@ -21,7 +21,7 @@ One 16-byte record of a map's corner weld list: it welds the corner of a map qua
 
 ## Behavior
 
-- V: per record both 184-byte records' corner gets the triangle vertex's u / v; word_141183740[4q + c] = the low word of qword_14116B740[3t + v]; word_140D8ECC6[4q + c] = word +6 of unk_140DC6CC0[3t + v]; then the triangle's flag word (word_14116B74E + 24 x t, +14 of its 24-byte group) is set to -1, which the per-triangle passes (sub_140249D8C, SceneColourPair_WriteVertexColours, sub_14024BD34, sub_140255884, ...) treat as skip (they test >= 0).
+- V: per record both 184-byte records' corner gets the triangle vertex's u / v; word_141183740[4q + c] = the low word of qword_14116B740[3t + v]; word_140D8ECC6[4q + c] = word +6 of unk_140DC6CC0[3t + v]; then the triangle's flag word (word_14116B74E + 24 x t, +14 of its 24-byte group) is set to -1, which the per-triangle passes (sub_140249D8C, SceneColourPair_WriteVertexColours, sub_14024BD34, TileOverlay_RefreshMarks, ...) treat as skip (they test >= 0).
 - I: the 3-entry groups are the map mesh's triangle vertices and the 4-entry groups its quad vertices (sub_140254F48 walks them by the per-block counts qword_14114B1D8 and qword_14114B1E8); so a record welds quad corner (q, c) to triangle vertex (t, v) and hides triangle t. That the 144-byte and 184-byte records are textured triangle and quad polygons is also inferred.
 - M: stock lists (quad, corner, triangle, vertex): map 22: (19,1,30,1), (19,1,31,1); map 27: (226,1,85,1), (226,1,86,1); map 30: (5,2,31,2), (5,3,30,1), (5,3,29,1); map 47: (8,3,41,1), (8,3,40,1); map 50: (113,2,59,2), (114,0,20,0), (115,3,58,1), (115,3,19,2), (117,2,21,1), (117,2,16,2).
 

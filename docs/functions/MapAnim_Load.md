@@ -27,6 +27,7 @@ Reads the map's anim file when the RefinedBgAnim rows ask for one.
 - Appears in flows: [MapRendererBuildPath](../flows/MapRendererBuildPath.md)
 - Called by: [MapBlock_ApplyLayerCommand](MapBlock_ApplyLayerCommand.md)
 - Observed behaviours: [AFailedMeshLoadSkipsEveryLaterRendererStep](../behaviors/AFailedMeshLoadSkipsEveryLaterRendererStep.md), [MapMeshAndAnimFilesCarryTheirOwnMapId](../behaviors/MapMeshAndAnimFilesCarryTheirOwnMapId.md)
+- Reads file formats: [MapAnimFile](../formats/MapAnimFile.md)
 
 ## Open questions
 

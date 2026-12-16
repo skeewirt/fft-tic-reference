@@ -4,7 +4,7 @@
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `int16_t EventMoveTargets_Rewrite(uint8_t *operands, char flag)`
 - **Callers:** EventScript_Run (opcode 0x1F case, after EventAngle_Quantize) and EventStateTrack_RunTask (EventStateTrack_RunTask).
-- **Callees:** EventScript_InstructionLength, EventRef_ResolveSlot, sub_1402269C0, sub_140272D28, sub_140249088
+- **Callees:** EventScript_InstructionLength, EventRef_ResolveSlot, sub_1402269C0, sub_140272D28, BattleMap_GetTileField
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -23,7 +23,7 @@ Rewrites the operands of the next opcode 0x19 from the vectors of two units and,
 - V: the x and z sums use the raw unit values with no adjustment.
 - V: mode byte 0 only: the code also writes an angle target at the 0x19 operand bytes 8-9 (the word after the 6 target bytes). Other mode values write only the three position targets.
 - V: in mode 0 the current angle is the 12-bit value (dword at +120, masked with 0xFFF) of the record at the global pointer off_1407830D8; the 16-bit word at +120 of that record is the base of the angle target.
-- V: for each unit, the three bytes at unit node +136, +137 and +138 form an index: byte 136 plus byte 137 times the byte at byte_140C6AD6A plus 256 times byte 138. That index selects an 8-byte entry of byte_140D8DCB0; the low four bits of byte +7 of the entry (mode 11 of sub_140249088) form a mask. The two units' masks are OR-ed.
+- V: for each unit, the three bytes at unit node +136, +137 and +138 form an index: byte 136 plus byte 137 times the byte at byte_140C6AD6A plus 256 times byte 138. That index selects an 8-byte entry of byte_140D8DCB0; the low four bits of byte +7 of the entry (mode 11 of BattleMap_GetTileField) form a mask. The two units' masks are OR-ed.
 - V: the table has four 16-bit angles at unk_140672100 to 140672107. Entry j is skipped when bit j of the OR-ed mask is set.
 - V: for each remaining entry it computes the signed difference from the current angle and the shorter circular distance in 4096 units; the entry with the smallest distance wins, with ties going to the lower index. The distance starts at 32768 and the direction at +1; when every entry is skipped the target is the base plus 32768.
 - V: the angle target is the base word plus the direction times the distance, written as a 16-bit value. The direction is +1 or -1, and the function returns it in mode 0.
@@ -32,7 +32,7 @@ Rewrites the operands of the next opcode 0x19 from the vectors of two units and,
 
 ## State touched
 
-- Calls: [EventScript_InstructionLength](EventScript_InstructionLength.md), [EventRef_ResolveSlot](EventRef_ResolveSlot.md)
+- Calls: [EventScript_InstructionLength](EventScript_InstructionLength.md), [EventRef_ResolveSlot](EventRef_ResolveSlot.md), [BattleMap_GetTileField](BattleMap_GetTileField.md)
 
 ## Referenced by
 

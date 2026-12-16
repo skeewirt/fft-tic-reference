@@ -4,7 +4,7 @@
 - **Area:** [Unit rendering](../areas/unit-rendering.md)
 - **Prototype:** `char CharaRenderer_Update(CharaRenderer *r, float dt)`
 - **Callers:** sub_1402574E0 (frame update)
-- **Callees:** CharaAnim_Step, CharaRender_DrawFrame, sub_1400C946C, sub_1400C9DCC, sub_1400C7664, sub_1400CB870, sub_1403CB40C, sub_1403CB4E0
+- **Callees:** CharaAnim_Step, CharaRender_DrawFrame, sub_1400C946C, sub_1400C9DCC, MapAnim_Step, sub_1400CB870, sub_1403CB40C, sub_1403CB4E0
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -21,7 +21,7 @@ Per-frame update of the unit renderer: retires finished job records, ticks the s
 
 ## State touched
 
-- Calls: [CharaAnim_Step](CharaAnim_Step.md), [CharaRender_DrawFrame](CharaRender_DrawFrame.md)
+- Calls: [CharaAnim_Step](CharaAnim_Step.md), [CharaRender_DrawFrame](CharaRender_DrawFrame.md), [MapAnim_Step](MapAnim_Step.md)
 - Reads: [g_CharaRenderer](../globals/g_CharaRenderer.md)
 
 ## Referenced by

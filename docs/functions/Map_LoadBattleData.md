@@ -3,7 +3,7 @@
 - **Address:** `0x140251584`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void *Map_LoadBattleData(unsigned short mapId)`
-- **Callers:** sub_1402516BC
+- **Callers:** MapBlock_LoadTask
 - **Callees:** MapDrawLists_Load, GameData_ReadSectors, memset
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -25,7 +25,9 @@ Loads the per-map data of a battle map: its Move-Find row, its draw-index lists 
 ## Referenced by
 
 - Appears in flows: [MapRendererBuildPath](../flows/MapRendererBuildPath.md)
+- Called by: [MapBlock_LoadTask](MapBlock_LoadTask.md)
 - Observed behaviours: [EnhancedBattleMapFilesAreNamedByMapId](../behaviors/EnhancedBattleMapFilesAreNamedByMapId.md), [MapDrawListRowsAreSearchedLinearlyToABoundOfFifty](../behaviors/MapDrawListRowsAreSearchedLinearlyToABoundOfFifty.md), [MapLoaderIndexesThreeTablesByASixteenBitMapId](../behaviors/MapLoaderIndexesThreeTablesByASixteenBitMapId.md)
+- Reads file formats: [MapBlock](../formats/MapBlock.md)
 - Reads tables: [MapBlockSectorsLanguage0](../tables/MapBlockSectorsLanguage0.md), [MapBlockSectorsOtherLanguages](../tables/MapBlockSectorsOtherLanguages.md), [MoveFindItems](../tables/MoveFindItems.md)
 
 ## Open questions

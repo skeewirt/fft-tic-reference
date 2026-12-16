@@ -19,7 +19,7 @@ Per battle map, two lists of map draw-record indices that the two map draw passe
 
 - V: 50 records x 24 bytes = 0x4B0 to the next symbol; search bound 0x32 in sub_140249CB8
 - V: sub_140249CB8: called by the map loader sub_140251584 with the map id; clears both bitsets and sets the listed bits
-- V: sub_140346E7C / sub_140346728 (two map draw passes) test the bits for each map draw record that passes their mask test
+- V: MapMesh_DrawTexturedQuads / MapMesh_DrawTexturedTriangles (two map draw passes) test the bits for each map draw record that passes their mask test
 
 ## Notes
 

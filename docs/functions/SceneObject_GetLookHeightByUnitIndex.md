@@ -3,7 +3,7 @@
 - **Address:** `0x1402736D0`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `unsigned int SceneObject_GetLookHeightByUnitIndex(__int16 unitIndex)`
-- **Callers:** Ai_CollectObstacleUnits, Ai_TryTargetTile, SceneUnit_MeasureRange, sub_1403129E0, sub_140312ED0
+- **Callers:** Ai_CollectObstacleUnits, Ai_TryTargetTile, SceneUnit_MeasureRange, ProjectilePath_Solve, sub_140312ED0
 - **Callees:** SceneObject_FindByUnitIndex
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -19,6 +19,10 @@ The same accessor as SceneObject_GetLookHeightBySlot, finding the scene object b
 ## State touched
 
 - Calls: [SceneObject_FindByUnitIndex](SceneObject_FindByUnitIndex.md)
+
+## Referenced by
+
+- Called by: [ProjectilePath_Solve](ProjectilePath_Solve.md)
 
 ## Open questions
 

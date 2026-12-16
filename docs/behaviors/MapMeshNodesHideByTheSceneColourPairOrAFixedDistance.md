@@ -16,7 +16,7 @@ A map mesh node can hide itself by two thresholds of its RefinedBgMeshNodeInvisT
 - V: scene_color_cutoff (row +8, a signed 16-bit value) is tested when it is not negative: for each of the two scene colours (qword_14114A4E8: colour 1 in bytes 0..2, colour 2 in bytes 4..6, pad bytes 3 and 7) the group (green, blue, pad) is compared with the value, and the node is hidden when all three bytes of one colour are at or below it.
 - V: the pad bytes are 255 in the static image, so on untouched data the first test hides the node only at a value of 255 or more.
 - V: render_distance_cutoff (row +0x0A) is tested when it is not negative: its value as a float is compared with the renderer float at +147516, which is a fixed 4096.0 written once by the initialiser (its only reader is MapMesh_NodeIsInvisible); at or above it the node is hidden.
-- V: the callers (sub_140346728 at 0x140346A9B and sub_140346E7C at 0x140347207) skip the node's primitive when the answer is 1.
+- V: the callers (MapMesh_DrawTexturedTriangles at 0x140346A9B and MapMesh_DrawTexturedQuads at 0x140347207) skip the node's primitive when the answer is 1.
 
 ## Open questions
 

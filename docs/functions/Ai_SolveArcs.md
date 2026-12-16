@@ -3,7 +3,7 @@
 - **Address:** `0x1403122E4`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Ai_SolveArcs(void *path, int *out_high, int *out_low)`
-- **Callers:** Ai_TryTargetTile, sub_1403129E0
+- **Callers:** Ai_TryTargetTile, ProjectilePath_Solve
 - **Callees:** BattleMap_GetTileRecord, SceneObject_FindByUnitIndex, Fixed_Sqrt
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -22,7 +22,7 @@ Computes the two launch angles of an arcing action between two points, kept unde
 
 ## Referenced by
 
-- Called by: [Ai_TryTargetTile](Ai_TryTargetTile.md)
+- Called by: [Ai_TryTargetTile](Ai_TryTargetTile.md), [ProjectilePath_Solve](ProjectilePath_Solve.md)
 
 ## Notes
 
