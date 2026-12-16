@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-481 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+483 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -248,8 +248,10 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [MapBackgroundColourPairOverride](MapBackgroundColourPairOverride.md) | engine (map block light command 50, Map variation element +0x38..+0x42) | A variation element can replace the two background colours that the map block's light command sets; the pair is then written into the colours of four vertices as a two-colour gradient. |
 | [MapCornerPatchLists](MapCornerPatchLists.md) | engine (battle map loader) | The table battle.scripted_actor_presets is not a unit preset list: it is the corner weld list of battle map 50, and the map loader applies the list of the loaded map (maps 22, 27, 30, 47 and 50 have one). |
 | [MapDrawListRowsAreSearchedLinearlyToABoundOfFifty](MapDrawListRowsAreSearchedLinearlyToABoundOfFifty.md) | engine (battle map draw lists) | MapDrawLists_Load clears two 513-byte bitsets, then searches the 50 rows of the draw-list table for the row whose 16-bit map id equals the loaded map and sets, for each 0xFFFF-terminated list the row points at, the... |
+| [MapFacesAreNamedByPlace](MapFacesAreNamedByPlace.md) | engine (battle map drawing) | Tables and code name a face of the map's model by its number among the faces of its kind, so the order of the faces in the mesh file has a meaning. |
 | [MapFacesHideByTheCamerasEighth](MapFacesHideByTheCamerasEighth.md) | engine (battle map drawing) | A face of the map is drawn from its front only, and can besides be hidden from any of eight camera views, each an eighth of a turn. |
 | [MapHighlightsAreFacesOfTheModel](MapHighlightsAreFacesOfTheModel.md) | engine (battle map highlights) | The blue, yellow and red squares of a battle are faces of the map's model: thin squares over the tiles, in a part whose RefinedBgMeshNode row is interactive. |
+| [MapLightFormula](MapLightFormula.md) | engine (battle map and unit shaders, map variation) | How the light of a battle map comes to the screen: the lighting picture, the scene's ambient and directional light on the map, the unit light pictures, and the colour settings of the map's variation over everything. |
 | [MapLoaderIndexesThreeTablesByASixteenBitMapId](MapLoaderIndexesThreeTablesByASixteenBitMapId.md) | engine (battle map load) | Map_LoadBattleData takes the battle map id as a 16-bit value and uses it, with no bound, as the row of three tables: the Move-Find rows (24 bytes), the map-block file numbers of the two text-language copies (4... |
 | [MapMeshAndAnimFilesCarryTheirOwnMapId](MapMeshAndAnimFilesCarryTheirOwnMapId.md) | engine (map mesh and anim files) | The mesh file and the anim file of a battle map hold the map id in their header, and the loaders refuse a file whose id is not the one requested. |
 | [MapMeshNodesHideByTheSceneColourPairOrAFixedDistance](MapMeshNodesHideByTheSceneColourPairOrAFixedDistance.md) | engine (map mesh nodes) | A map mesh node can hide itself by two thresholds of its RefinedBgMeshNodeInvisType row: one is tested against the live two-colour scene background, the other against the fixed value 4096. |

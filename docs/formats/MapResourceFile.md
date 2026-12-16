@@ -33,6 +33,10 @@ One resource file of a battle map: 49 offsets and the data behind those that are
 - V (data): the offsets set in the stock files, by how many files set them: 16 (562), 17 (1920), 25 (2339), 26 (732), 27 (379), 28 (303), 31 (340), 35 (128), 36 to 43 (72 down to 1), 44 (622); no other is used.
 - V (data): 732 tile grids, 174,388 tiles. Width x depth is at most 256.
 
+## Referenced by
+
+- Observed behaviours: [MapLightFormula](../behaviors/MapLightFormula.md)
+
 ## Open questions
 
 ? what offsets 27, 28 and 31 do on screen.

@@ -28,15 +28,17 @@ The HD model of a battle map (bg/meshes/map_NNN_mesh.bin): faces with their corn
 ## Behavior
 
 - V: the first corner's low word is the face's tile: x << 8 | y << 1 | level, 0xFFFE for none.
-- V: the last corner's low word is the visibility: bits 2..9 = hidden from view 1..8 (behaviour MapFacesHideByTheCamerasEighth). V (data): bit 0 is set on 63,349 stock faces, bits 10 to 13 on about 2,000, bit 15 on 77,806.
+- V: the last corner's low word is the visibility: bits 2..9 = hidden from view 1..8 (behaviour MapFacesHideByTheCamerasEighth). V: bit 0 = the face takes the scene's light after its normals (MapMesh_DrawTexturedTriangles); set on 63,349 stock faces. V (data): bits 10 to 13 are set on about 2,000 faces, bit 15 on 77,806; the drawing code tests one of the bits 2..9 only. Plain faces carry the word too.
+- V (data): the second corner's high word is a number below the count of original polygons or 0xFFFF; the third corner of most textured quads carries 0xBBBB. ? who reads them.
+- V: a face is named by its group, its kind and its number among the faces of that kind: in the RefinedBgMeshPolygon rows (MapFacesAreNamedByPlace), the two draw lists of a map and the corner welds.
 - V: room in memory: 4096 corners of each of the four kinds in a group, 8192 texture points, 9 groups, 32 parts; 21 texture slots have pictures.
 - V (data): all 108 stock meshes follow this layout to the last byte.
 - V (tested live 2026-12-15): the loader and the renderer take any faces in this layout; units stand by the tile grid alone, whatever the model draws.
 
 ## Referenced by
 
-- Observed behaviours: [MapFacesHideByTheCamerasEighth](../behaviors/MapFacesHideByTheCamerasEighth.md), [MapHighlightsAreFacesOfTheModel](../behaviors/MapHighlightsAreFacesOfTheModel.md)
+- Observed behaviours: [MapFacesAreNamedByPlace](../behaviors/MapFacesAreNamedByPlace.md), [MapFacesHideByTheCamerasEighth](../behaviors/MapFacesHideByTheCamerasEighth.md), [MapHighlightsAreFacesOfTheModel](../behaviors/MapHighlightsAreFacesOfTheModel.md)
 
 ## Open questions
 
-? what bits 0, 10 to 13 and 15 of the visibility word select.
+? what bits 10 to 13 and 15 of the visibility word select.

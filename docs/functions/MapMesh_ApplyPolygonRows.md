@@ -28,7 +28,7 @@ Rebuilds the per-polygon override arrays from the RefinedBgMeshPolygon rows of t
 ## Referenced by
 
 - Appears in flows: [MapRendererBuildPath](../flows/MapRendererBuildPath.md)
-- Observed behaviours: [MapRendererTableRowFallbacks](../behaviors/MapRendererTableRowFallbacks.md)
+- Observed behaviours: [MapFacesAreNamedByPlace](../behaviors/MapFacesAreNamedByPlace.md), [MapRendererTableRowFallbacks](../behaviors/MapRendererTableRowFallbacks.md)
 
 ## Open questions
 

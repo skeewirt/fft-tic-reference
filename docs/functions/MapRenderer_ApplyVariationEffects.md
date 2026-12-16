@@ -29,7 +29,7 @@ Loads the four post-effect rows that a Map variation element names (glare, colou
 ## Referenced by
 
 - Called by: [MapRenderer_ApplyMapRow](MapRenderer_ApplyMapRow.md)
-- Observed behaviours: [MapVariationChosenBySceneVariables](../behaviors/MapVariationChosenBySceneVariables.md)
+- Observed behaviours: [MapLightFormula](../behaviors/MapLightFormula.md), [MapVariationChosenBySceneVariables](../behaviors/MapVariationChosenBySceneVariables.md)
 
 ## Notes
 

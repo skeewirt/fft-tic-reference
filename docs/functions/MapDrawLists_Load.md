@@ -20,7 +20,7 @@ Fills the two map draw-index bitsets from the per-map index lists of the current
 ## Referenced by
 
 - Called by: [Map_LoadBattleData](Map_LoadBattleData.md)
-- Observed behaviours: [MapDrawListRowsAreSearchedLinearlyToABoundOfFifty](../behaviors/MapDrawListRowsAreSearchedLinearlyToABoundOfFifty.md), [MapLoaderIndexesThreeTablesByASixteenBitMapId](../behaviors/MapLoaderIndexesThreeTablesByASixteenBitMapId.md)
+- Observed behaviours: [MapDrawListRowsAreSearchedLinearlyToABoundOfFifty](../behaviors/MapDrawListRowsAreSearchedLinearlyToABoundOfFifty.md), [MapFacesAreNamedByPlace](../behaviors/MapFacesAreNamedByPlace.md), [MapLoaderIndexesThreeTablesByASixteenBitMapId](../behaviors/MapLoaderIndexesThreeTablesByASixteenBitMapId.md)
 - Reads tables: [MapDrawIndexLists](../tables/MapDrawIndexLists.md)
 
 ## Open questions
