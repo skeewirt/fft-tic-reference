@@ -25,6 +25,10 @@ Fills the next 152-byte draw record from one primitive of the game's display lis
 
 - Calls: [HdLayer_ResolveQuadTexture](HdLayer_ResolveQuadTexture.md), [HdLayer_BindSheetTexture](HdLayer_BindSheetTexture.md)
 
+## Referenced by
+
+- Called by: [HdQuad_CopyFromDrawQuad](HdQuad_CopyFromDrawQuad.md)
+
 ## Notes
 
 Name is ours (was sub_140417690).

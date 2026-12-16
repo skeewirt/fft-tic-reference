@@ -35370,6 +35370,24 @@
       },
       "doc": "docs/functions/RadialBlur_Ctor.md"
     },
+    "RandomSound_SelectTakes": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 15,
+            "calls": "sha256:6873bc5f87c909b2df5a42fa7a656f55ba02e26bea11c1914d70544716ffbd1f",
+            "insn_count": 48,
+            "mnemonics": "sha256:2e244a366a983b4fa911d1b2a69061d8fcdf0dbc584bb5cf06072c7fa153a731",
+            "size": 1575
+          },
+          "nargs": 2,
+          "rva": "0x53edf0",
+          "size": 1575
+        }
+      },
+      "doc": "docs/functions/RandomSound_SelectTakes.md"
+    },
     "RangeOverlay_BuildRowMasks": {
       "area": "ui-framework",
       "builds": {
@@ -41238,6 +41256,42 @@
       },
       "doc": "docs/functions/SoundCue_Play.md"
     },
+    "SoundMacro_RunCommands": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:835be40f88eb7f6beeaf114576713309c3c601a7393b9c17dfb98a8d5bcb391d",
+            "insn_count": 48,
+            "mnemonics": "sha256:aaff4ac2b6896c752b34f4449905d465abadcf03d9d25b7716a4f12f623e4a32",
+            "size": 12588
+          },
+          "nargs": 4,
+          "rva": "0x530a00",
+          "size": 12588
+        }
+      },
+      "doc": "docs/functions/SoundMacro_RunCommands.md"
+    },
+    "SoundMacro_RunForSlot": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 9,
+            "calls": "sha256:09aa8c47074049276104a378d84000fcc34bc210de2bb9251dc8fcf8061da8a6",
+            "insn_count": 48,
+            "mnemonics": "sha256:e27eb46a89e2b393da65a6a64ffbf810dc01fd3f14ad0198f21eb8977330c1a4",
+            "size": 557
+          },
+          "nargs": 2,
+          "rva": "0x533e10",
+          "size": 557
+        }
+      },
+      "doc": "docs/functions/SoundMacro_RunForSlot.md"
+    },
     "SoundManager_StartOrCancelTransition": {
       "area": "ui-framework",
       "builds": {
@@ -41273,6 +41327,78 @@
         }
       },
       "doc": "docs/functions/SoundManager_Update.md"
+    },
+    "SoundSequence_RunCommands": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 9,
+            "calls": "sha256:7509aed405e3aad6a1b39f75b31a78d6d525beb22a187316d29f57c908b7c810",
+            "insn_count": 48,
+            "mnemonics": "sha256:f83b514c072ce296b67ec59196f34ecfee65010ed7c7d4c3273d6d5a79de52a6",
+            "size": 1245
+          },
+          "nargs": 3,
+          "rva": "0x53b7f0",
+          "size": 1245
+        }
+      },
+      "doc": "docs/functions/SoundSequence_RunCommands.md"
+    },
+    "SoundTrack_RunCommands": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:438801a61e52935e889a1f43018fe87d2a75e400b14b351abd3a7692769ca2b3",
+            "insn_count": 48,
+            "mnemonics": "sha256:9229b8653431c5dd2fd0c8d64450a298a40893598512e3d4abea1bf7eec908e7",
+            "size": 3785
+          },
+          "nargs": 3,
+          "rva": "0x58c570",
+          "size": 3785
+        }
+      },
+      "doc": "docs/functions/SoundTrack_RunCommands.md"
+    },
+    "Sound_CreateFromBank": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 16,
+            "calls": "sha256:e4ded039f21da77e7aab00ef56676e7d70ce361903d62786fc6452d3003ec4cc",
+            "insn_count": 48,
+            "mnemonics": "sha256:9744bcefcbdc6dd33f087b3bdef8a972c172353a67752dc08653414c77bac1a7",
+            "size": 797
+          },
+          "nargs": 10,
+          "rva": "0x50a470",
+          "size": 797
+        }
+      },
+      "doc": "docs/functions/Sound_CreateFromBank.md"
+    },
+    "Sound_GetOutputBuses": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 10,
+            "calls": "sha256:88c900b7cb694bbfce488bad1a8a47f496e4d01be9f7443244b2f98954a993a4",
+            "insn_count": 48,
+            "mnemonics": "sha256:b295a66833502ec2eda1734b01ec369463cbed0e857adaf7c73890e36637df4f",
+            "size": 646
+          },
+          "nargs": 3,
+          "rva": "0x541d10",
+          "size": 646
+        }
+      },
+      "doc": "docs/functions/Sound_GetOutputBuses.md"
     },
     "Sound_PlayNovelSe": {
       "area": "resource",

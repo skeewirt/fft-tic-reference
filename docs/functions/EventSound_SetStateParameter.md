@@ -24,7 +24,7 @@ Sets the event sound state parameter from a SeadStateParameter key.
 ## Referenced by
 
 - Called by: [GameSoundManager_InitBanks](GameSoundManager_InitBanks.md), [SoundManager_Update](SoundManager_Update.md)
-- Observed behaviours: [EventIdFlagColumns](../behaviors/EventIdFlagColumns.md)
+- Observed behaviours: [EventIdFlagColumns](../behaviors/EventIdFlagColumns.md), [SoundTakeSelection](../behaviors/SoundTakeSelection.md)
 
 ## Notes
 

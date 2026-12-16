@@ -24,6 +24,7 @@ Sets the sound system's battle state parameter from a SeadStateParameter key (tw
 ## Referenced by
 
 - Called by: [GameSoundManager_InitBanks](GameSoundManager_InitBanks.md)
+- Observed behaviours: [SoundTakeSelection](../behaviors/SoundTakeSelection.md)
 
 ## Open questions
 

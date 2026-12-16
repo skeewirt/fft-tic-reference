@@ -16,7 +16,7 @@ Loads a music track number into an event music slot when that slot is free.
 
 - V: returns 0 and changes nothing when qword_1418623F8[slot] is already set.
 - V: otherwise dword_142E7FB08[slot] = track, qword_1418623F8[slot] = the address of the shared record unk_14185A2E0, qword_1418623C0[slot] = 0, and it returns the slot.
-- V (2026-12-15, C5.6): the stored track is a 1-based music id (ScenarioSetup +5/+6 are 1..98; SoundEnhanced Unknown10 is 1..100). Track index 0..99 into sound/music/music_%05d.sab is the id minus 1.
+- V: the stored track is a 1-based music id (ScenarioSetup +5/+6 are 1..98; SoundEnhanced Unknown10 is 1..100). Track index 0..99 into sound/music/music_%05d.sab is the id minus 1.
 
 ## Referenced by
 

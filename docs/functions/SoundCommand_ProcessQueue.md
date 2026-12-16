@@ -20,7 +20,7 @@ Sound driver step that pops queued commands and runs them; one command selects a
 - V: it then calls sub_14052D160 on the object looked up by the id at entry+8 with that layer.
 - V: commands 0, 1 and 2 look up the object by the id at +8 and call sub_14052D1D0, sub_14052D350 and sub_14052CCD0.
 - ?: the remaining commands were not read (head only).
-- V (2026-12-15): the config category layers are default 0, debug 1, mode 2, pause 3 and jingle 4 (ctgl); the built-ins are SDebug -2 and SUserConfig -3. SeadCategory_ApplyVolume maps a non-negative layer id to runtime slot layer+4, SDebug to slot 0 and SUserConfig to slot 1.
+- V: the config category layers are default 0, debug 1, mode 2, pause 3 and jingle 4 (ctgl); the built-ins are SDebug -2 and SUserConfig -3. SeadCategory_ApplyVolume maps a non-negative layer id to runtime slot layer+4, SDebug to slot 0 and SUserConfig to slot 1.
 
 ## Referenced by
 

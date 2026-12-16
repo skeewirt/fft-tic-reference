@@ -3,7 +3,7 @@
 - **Kind:** file format
 - **Extension:** `.config`
 - **Area:** [Event system](../areas/event-system.md)
-- **Read by:** [SeadConfig_LoadCategories](../functions/SeadConfig_LoadCategories.md), [SeadConfig_LoadCategoryLayers](../functions/SeadConfig_LoadCategoryLayers.md), [SeadConfig_LoadBuses](../functions/SeadConfig_LoadBuses.md), [SeadCategory_LoadOne](../functions/SeadCategory_LoadOne.md), [SeadCategory_ApplyVolume](../functions/SeadCategory_ApplyVolume.md), [SoundCommand_ProcessQueue](../functions/SoundCommand_ProcessQueue.md)
+- **Read by:** [SoundMacro_RunForSlot](../functions/SoundMacro_RunForSlot.md), [SeadConfig_LoadCategories](../functions/SeadConfig_LoadCategories.md), [SeadConfig_LoadCategoryLayers](../functions/SeadConfig_LoadCategoryLayers.md), [SeadConfig_LoadBuses](../functions/SeadConfig_LoadBuses.md), [SeadCategory_LoadOne](../functions/SeadCategory_LoadOne.md), [SeadCategory_ApplyVolume](../functions/SeadCategory_ApplyVolume.md), [SoundCommand_ProcessQueue](../functions/SoundCommand_ProcessQueue.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -29,7 +29,7 @@ Driver configuration for the SEAD sound engine (sound/driverconfig/sead.config, 
 | <a id="bus name and effects"></a>bus + 0x30 | bus name and effects | `char[16] + effect[]` | V | The bus name at +0x30. With effect count 1, 32 bytes follow at +0x40 (stock: each analysis bus, SpeedChange_SE, VOICE_Reverb and SpeedChange_VOICE); effect bytes: 16-byte parameter block then a 16-byte effect descriptor (02 09 10 00 ...); the effect parameter meaning is not decoded. |
 | <a id="ctgl category layers"></a>ctgl + 0x10 | ctgl category layers | `offset table + 0x20 records` | V | Five 0x20-byte layer records: default(id 0), debug(1), mode(2), pause(3), jingle(4). Header: +0 u8 0, +1 u8 layer id, +2 u16 0x10, +4 u16 (7,5,4,5,6 in stock; not copied by the runtime loader), +6..15 zero; +16 name char[16]. |
 | <a id="evt events"></a>evt + 0x10 | evt events | `offset table + variable records` | V | Sixteen event records id 0..15: names Play1xSpeed..Play5xSpeed, ClassicMode, EnhancedMode, pause_event, pause_battle, pause_guide, init, pause_env_se, jingle_ducking, pause_controller_unconnect, pause_controller_unconnect_ON, pause_controller_unconnect_OFF. Each starts +0 u8 version 2, +1 u8 id, +2 u16 0x10, +4 u16 length/data value, +16 name; the remaining payload holds on/off sub-event blocks used by the sound engine's event switch. |
-| <a id="mcr/epsp/eps/curv/expr/hcam/spka/pext/zeon"></a>other chunks | mcr/epsp/eps/curv/expr/hcam/spka/pext/zeon | `chunks` | V | mcr: 6 macro records (magic/variables); epsp/eps: 6 effect preset packs and 22 effect descriptors; curv: 1 curve; expr: 2 external parameters; hcam: header u32 44100; spka: 80 bytes of speaker-angle floats; pext: empty platform-extra list; zeon: empty zero-one list. Their record layouts were not decoded in this pass. |
+| <a id="mcr/epsp/eps/curv/expr/hcam/spka/pext/zeon"></a>other chunks | mcr/epsp/eps/curv/expr/hcam/spka/pext/zeon | `chunks` | V | mcr: 6 macros, each a list of commands with 4-byte headers (type, 4, id, payload size); macro 0 is empty, and a Sound names a macro by its number (format SoundBankSab); epsp/eps: 6 effect preset packs and 22 effect descriptors; curv: 1 curve; expr: 2 external parameters; hcam: header u32 44100; spka: 80 bytes of speaker-angle floats; pext: empty platform-extra list; zeon: empty zero-one list. Their record layouts were not decoded in this pass. |
 
 ## Behavior
 

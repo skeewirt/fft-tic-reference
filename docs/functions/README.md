@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3316 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3323 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1972,6 +1972,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Prim_QueueLine](Prim_QueueLine.md) | `0x14031D960` | [Graphics](../areas/graphics.md) | Appends a coloured line primitive to a draw list bucket. |
 | [ProfitResultPanel_Fill](ProfitResultPanel_Fill.md) | `0x1401A5398` | [UI framework](../areas/ui-framework.md) | Fills the result panel of a profit / bonus line: the bonus item's name or the obtained book / collection title, and the gil amount. |
 | [RadialBlur_Ctor](RadialBlur_Ctor.md) | `0x1403C55E4` | [Graphics](../areas/graphics.md) | Constructor of the RadialBlur post-process object: installs its vtable, loads its shader technique and lookup texture, creates its 64-byte constant buffer and resolves the cConstant0, t0 and tLUT slots. |
+| [RandomSound_SelectTakes](RandomSound_SelectTakes.md) | `0x14053EDF0` | [Event system](../areas/event-system.md) | Start function of a Sound of kind 2: chooses which of its takes will play. |
 | [RangeOverlay_BuildRowMasks](RangeOverlay_BuildRowMasks.md) | `0x140389B50` | [UI framework](../areas/ui-framework.md) | Builds the 18 row words of the range overlay diamond for a given distance. |
 | [Reaction_PickOnHit](Reaction_PickOnHit.md) | `0x14030BBA8` | [Battle formulas](../areas/formulas.md) | Picks the one reaction the target (g_BattleActingUnit) rolls for when a result is applied, from its reaction bits. |
 | [Reaction_PreviewOnHit](Reaction_PreviewOnHit.md) | `0x14030B4F0` | [Battle](../areas/battle.md) | Works out, for the battle status panel, whether the target (g_BattleActingUnit) would react to the previewed action and with what, on copies of the two units so nothing real changes. |
@@ -2292,15 +2293,21 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SortieScreen_SetArea1Face](SortieScreen_SetArea1Face.md) | `0x1401480D4` | [Battle](../areas/battle.md) | Shows one portrait box of the deployment screen's second area with a unit's face, or hides it (face -1); SortieScreen_SetArea0Face without the lock icon. |
 | [SortieScreen_ShowAreaBoxes](SortieScreen_ShowAreaBoxes.md) | `0x140147C24` | [Battle](../areas/battle.md) | Shows as many portrait boxes in each area of the deployment screen as the area's count, by playing the Team component's states. |
 | [SortMenu_SetLines](SortMenu_SetLines.md) | `0x1402AA524` | [UI framework](../areas/ui-framework.md) | Sets the title lines (up to five) of the sort menu from a UIMenuSortList set. |
+| [Sound_CreateFromBank](Sound_CreateFromBank.md) | `0x14050A470` | [Event system](../areas/event-system.md) | Builds the driver's Sound object for one sound of a loaded bank and starts it. |
+| [Sound_GetOutputBuses](Sound_GetOutputBuses.md) | `0x140541D10` | [Event system](../areas/event-system.md) | Lists the mixer buses one voice plays into, each with its volume. |
 | [Sound_PlayNovelSe](Sound_PlayNovelSe.md) | `0x1402BA7C4` | [Resource](../areas/resource.md) | Plays one of the common novel sound effects by id: it finds a free channel, loads the sound from the shared novel sound bank and starts it. |
 | [SoundBank_ReadSoundPreset](SoundBank_ReadSoundPreset.md) | `0x1404FD7E0` | [Event system](../areas/event-system.md) | Copies one SabFile::Sound header into the driver sound preset used to start playback. |
 | [SoundBase_AddSequence](SoundBase_AddSequence.md) | `0x140504640` | [Event system](../areas/event-system.md) | Creates the runtime sequence object for one SabFile::Sequence and refreshes the SoundBase's sequence/track state. |
-| [SoundBase_LoadSequences](SoundBase_LoadSequences.md) | `0x14053EC60` | [Event system](../areas/event-system.md) | Loads every Sequence referenced by a sound's SoundSequenceInfo table into the sound's runtime sequence list. |
-| [SoundBase_StartTrack](SoundBase_StartTrack.md) | `0x14053AF10` | [Event system](../areas/event-system.md) | Starts a material track for one sequence track entry: resolves the Track from the trk chunk, builds its material track and applies track float commands. |
+| [SoundBase_LoadSequences](SoundBase_LoadSequences.md) | `0x14053EC60` | [Event system](../areas/event-system.md) | Loads the SoundSequenceInfo entries listed in the sound's selected-index array (sound+1560..1688) into the runtime sequence list. |
+| [SoundBase_StartTrack](SoundBase_StartTrack.md) | `0x14053AF10` | [Event system](../areas/event-system.md) | Starts a material track for one sequence track entry: resolves the Track from the trk chunk, builds its material track and applies the SoundBase's ZeroOne parameters. |
 | [SoundCommand_ProcessQueue](SoundCommand_ProcessQueue.md) | `0x140501F50` | [Application and startup](../areas/app-startup.md) | Sound driver step that pops queued commands and runs them; one command selects a config category layer by name. |
 | [SoundCue_Play](SoundCue_Play.md) | `0x1402BAA30` | [Event system](../areas/event-system.md) | Plays a sound cue on the first free sound channel of 13..19: remaps the cue with IdRemap_Lookup, drops it when the result is above 0x2B1, and returns the channel used or -1. |
+| [SoundMacro_RunCommands](SoundMacro_RunCommands.md) | `0x140530A00` | [Event system](../areas/event-system.md) | Interpreter of the driver's macro commands: tests on other playing sounds and changes of volume, pitch and category settings. |
+| [SoundMacro_RunForSlot](SoundMacro_RunForSlot.md) | `0x140533E10` | [Event system](../areas/event-system.md) | Runs the driver macro a Sound names for one moment of its life. |
 | [SoundManager_StartOrCancelTransition](SoundManager_StartOrCancelTransition.md) | `0x1401D7DDC` | [UI framework](../areas/ui-framework.md) | Takes the oldest queued music transition off the sound manager's transition list when it is the one named, and either starts its temporary music (mode 1) or just drops it (mode 2). |
 | [SoundManager_Update](SoundManager_Update.md) | `0x1401D6988` | [UI framework](../areas/ui-framework.md) | The sound manager's per-frame update: advances the voice list and the two music transition countdowns. |
+| [SoundSequence_RunCommands](SoundSequence_RunCommands.md) | `0x14053B7F0` | [Event system](../areas/event-system.md) | Runs the commands of one playing Sequence: starts and stops its Track, waits, repeats and waits for values. |
+| [SoundTrack_RunCommands](SoundTrack_RunCommands.md) | `0x14058C570` | [Event system](../areas/event-system.md) | Runs the commands of one playing Track: the moves of its volume, pitch and panning. |
 | [SpellMessage_Find](SpellMessage_Find.md) | `0x1400F89C0` | [Battle](../areas/battle.md) | Finds the SpellMessage row of a voice pattern for an ability. |
 | [Splash_CreateWindow](Splash_CreateWindow.md) | `0x14002EDC8` | [Application and startup](../areas/app-startup.md) | Creates the splash window: loads a bitmap resource, registers a window class and shows a centred window of the bitmap's size. |
 | [SpriteAnim_Step](SpriteAnim_Step.md) | `0x14038EDD4` | [UI framework](../areas/ui-framework.md) | Advances one opening / title sprite animation by a tick and queues the cells of its current frame. |
@@ -2554,7 +2561,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_140257074](sub_140257074.md) | `0x140257074` | [Save data](../areas/save-data.md) | Builds the capture handler object and installs the autosave writer stub in it. |
 | [sub_140257354](sub_140257354.md) | `0x140257354` | [Save data](../areas/save-data.md) | The single resume entry point: it reads the part selector, imports the header and hands over to the materialiser. |
 | [sub_14025FC38](sub_14025FC38.md) | `0x14025FC38` | [Save data](../areas/save-data.md) | Copies rows into the 16-bit image page stored in the battle payload. |
-| [sub_140260CF0](sub_140260CF0.md) | `0x140260CF0` | [Unit rendering](../areas/unit-rendering.md) | Updates one unit render slot's transform: rotation, scale and placement from the unit's facing. |
+| [sub_140260CF0](sub_140260CF0.md) | `0x140260CF0` | [Unit rendering](../areas/unit-rendering.md) | Writes a 136-byte draw record for each piece of one piece list of a scene unit (its body, held item or attack effect): corners, texture place, colours, material and HD draw id. |
 | [sub_140266890](sub_140266890.md) | `0x140266890` | [Unit rendering](../areas/unit-rendering.md) | Copies a classic item-icon tile state into the unit's icon sprite record, so the unit's item overlay uses that tile. |
 | [sub_140269BBC](sub_140269BBC.md) | `0x140269BBC` | [Battle](../areas/battle.md) | Applies the action's look word to the acting unit's scene object. |
 | [sub_14026A508](sub_14026A508.md) | `0x14026A508` | [Battle](../areas/battle.md) | Decides whether an action's effect word means no ability, treating both 0 and 512 as empty. |

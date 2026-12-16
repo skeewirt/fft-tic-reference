@@ -18,6 +18,10 @@ Sound state parameters (41). Verdict: engine-data.
 
 - V: 41 rows, one key id (0..40); measured over every row of the stock file.
 
+## Referenced by
+
+- Observed behaviours: [SoundTakeSelection](../behaviors/SoundTakeSelection.md)
+
 ## Notes
 
 Column names are our own: a column is named only where its role was read in the code or measured over every stock row; the others are numbered by their offset. The file format is described by the NXD format records.

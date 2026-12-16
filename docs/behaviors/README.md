@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-478 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+479 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -371,9 +371,10 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [SlotIndexCarriersAreBytesAndFiveBits](SlotIndexCarriersAreBytesAndFiveBits.md) | engine (battle unit slot index) | The slot index of a battle unit is carried in bytes, in five bits of the turn-order entry and in parallel 21-wide arrays, and about 300 compares near the table bound a value by 20 or 21, so the table size is not one... |
 | [SortieConfirmButtonListUsesRowZeroOnly](SortieConfirmButtonListUsesRowZeroOnly.md) | engine (sortie confirm window) | The sortie confirm window looks its row up again by key 0, so the button caption list of every other SortieConfirm row is never used. |
 | [SortOrderColumnsOfJobAndAbilityTables](SortOrderColumnsOfJobAndAbilityTables.md) | engine (job and ability lists) | The sort_order columns of the Job and Ability tables and the order keys the lists use. |
-| [SoundBankPlaybackLayers](SoundBankPlaybackLayers.md) | sound/common, sound/music and sound/movie SAB banks | A SAB bank is a layered graph: each sound names one or more sequences, each sequence carries a time window and a track command, each track names a material, and each material is one HCA stream. |
+| [SoundBankPlaybackLayers](SoundBankPlaybackLayers.md) | every SEAD sound bank (.sab) the game plays | Playing a bank's sound walks a chain: Sound, Sequence, Track, Material. |
 | [SoundConfigDebugLayerNames](SoundConfigDebugLayerNames.md) | engine (sound driver) | The sound driver resolves a config category name to a layer number; two names that no config file needs to define have built-in numbers: 'SDebug' is layer -2 and 'SUserConfig' is layer -3. |
 | [SoundCuesAreRemappedBeforeTheyPlay](SoundCuesAreRemappedBeforeTheyPlay.md) | engine | Every sound cue goes through SoundCue_Play, which first remaps it with IdRemap_Lookup (table g_IdRemapPairs, 406 rows of 7 from/to pairs) and drops any result above 0x2B1. |
+| [SoundTakeSelection](SoundTakeSelection.md) | the six Sound classes of the SEAD driver and the takes of one Sound | A Sound can hold several takes. |
 | [SpawnedUnitsCarryAOneByteJob](SpawnedUnitsCarryAOneByteJob.md) | engine (spawn records, scripted battle entries) | A spawned unit's job is one byte of its spawn record (+10), copied into the work record's job byte; the scripted-battle table OverrideEntryData has a 32-bit job column, but the copy keeps only its low byte. |
 | [SpawnRecordPassiveWords](SpawnRecordPassiveWords.md) | engine | A battle spawn record's reaction / support / movement word below 0x1FE names an ability and 0x1FE or above asks for a random one of the unit's skillset slots 16..21. |
 | [SpawnRecordRollsBraveFaithExp](SpawnRecordRollsBraveFaithExp.md) | engine (battle units built from a spawn record) | A spawn record whose Brave or Faith is above 100 rolls it 45..74; one whose EXP is above 99 rolls EXP 0..99. |

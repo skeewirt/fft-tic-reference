@@ -3,7 +3,7 @@
 - **Address:** `0x140504640`
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `__int64 __fastcall SoundBase_AddSequence(SoundBase *sound, SabFile::Sequence *sequence)`
-- **Callers:** sub_14053EC60, sub_14053F630, sub_14053FC60, sub_1405401D0, sub_140540730
+- **Callers:** SoundBase_LoadSequences, sub_14053F630, sub_14053FC60, sub_1405401D0, sub_140540730, sub_1405047B0
 - **Callees:** sub_14052E060, sub_14052E1C0, sub_1404FDDF0, sub_1404FD520, sub_140509490, sub_140508FE0, sub_140508F30, sub_140509520, sub_140508CE0, sub_140508D80, sub_14053C370
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -20,12 +20,12 @@ Creates the runtime sequence object for one SabFile::Sequence and refreshes the 
 
 ## Referenced by
 
-- Observed behaviours: [SoundBankPlaybackLayers](../behaviors/SoundBankPlaybackLayers.md)
+- Observed behaviours: [SoundBankPlaybackLayers](../behaviors/SoundBankPlaybackLayers.md), [SoundTakeSelection](../behaviors/SoundTakeSelection.md)
 - Reads file formats: [SoundBankSab](../formats/SoundBankSab.md)
 
 ## Notes
 
-The default-key match is how the SoundBase chooses its main sequence when a sound has several SoundSequenceInfo entries.
+V: the default-key match does not choose takes in stock data: Sound +120 is 0xFFFF and version-4 Sequence keys are not 0xFFFF, so sound+1504 stays null; take choice belongs to the Sound subclass selector (behavior SoundTakeSelection).
 
 ## Open questions
 

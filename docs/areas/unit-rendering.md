@@ -37,7 +37,7 @@ Functions: 39, Structures: 18, Observed behaviours: 1, Tables: 20.
 | [SpriteRecord_SetPaletteBits](../functions/SpriteRecord_SetPaletteBits.md) | `0x1400FB328` | Sets frame/palette flag bits at record+12 and the selected palette index at +24 from small tables (word_140672CF8/D7A/D98). |
 | [sub_140214134](../functions/sub_140214134.md) | `0x140214134` | Turns a unit id into a sprite shape and returns the shape's bit class through the out parameter. |
 | [sub_140221798](../functions/sub_140221798.md) | `0x140221798` | Resolves the sprite shape of a battle unit from the live unit table. |
-| [sub_140260CF0](../functions/sub_140260CF0.md) | `0x140260CF0` | Updates one unit render slot's transform: rotation, scale and placement from the unit's facing. |
+| [sub_140260CF0](../functions/sub_140260CF0.md) | `0x140260CF0` | Writes a 136-byte draw record for each piece of one piece list of a scene unit (its body, held item or attack effect): corners, texture place, colours, material and HD draw id. |
 | [sub_140266890](../functions/sub_140266890.md) | `0x140266890` | Copies a classic item-icon tile state into the unit's icon sprite record, so the unit's item overlay uses that tile. |
 | [sub_14026A7B8](../functions/sub_14026A7B8.md) | `0x14026A7B8` | Refreshes a unit's sprite palette for the item it holds, branching on the unit's current pose/shape. |
 | [sub_14026C2E8](../functions/sub_14026C2E8.md) | `0x14026C2E8` | Loads or refreshes the high-definition sprite entry for one render slot. |

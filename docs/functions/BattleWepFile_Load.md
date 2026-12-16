@@ -33,4 +33,4 @@ Our name. Format: BattleWepFile. sub_1401D4544 clears 0x140D35750 (0x400 bytes, 
 
 ## Open questions
 
-? which palette of 0x140D35950 or bank 11 an effect piece takes.
+? what reads the effect palettes at 0x140D35950 (an attack effect takes the item's second weapon palette, bank 6).

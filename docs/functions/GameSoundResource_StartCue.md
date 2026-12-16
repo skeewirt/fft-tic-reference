@@ -3,7 +3,7 @@
 - **Address:** `0x1401D736C`
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `__int64 __fastcall GameSoundResource_StartCue(GameSoundManager *manager, unsigned channel, int sound_id)`
-- **Callers:** GameSoundManager_PlayCue, SoundCue_Play
+- **Callers:** sub_1401D80A8, SoundCue_Play
 - **Callees:** sub_1401D5F34, Mem_Alloc, sub_1401D5E2C, sub_1401D7760, ?_Xlength_error@std@@YAXPEBD@Z
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.

@@ -31,7 +31,7 @@ At a scene start, applies the scenario setup record of the scene's event to the 
 - V: it returns 0 when the word list reaches 512 words. Row fields +0x0, +0x6, +0xA, +0xE, +0x12, +0x1E and +0x24 are never read.
 - V: a zero argument column is left out instead of being written as 0, so a chain loses its alignment with the argument-count table the scan steps by. Opcode 39 rows carry arguments the builder never copies, and the evaluator treats 39 as false.
 - V: a non-zero CharaControlId key without a row makes the builder read byte 8 of a null pointer.
-- V (2026-12-15, C5.6): bytes +5 (music) and +6 (music_2) are 1-based music ids stored in the scene words 0x140D407C4/C8 and consumed by Scene_StartMusic; 665 of the 887 rows carry music and 221 carry music_2. The 713 nonzero event ids (1..743) are unique; the 174 tail rows are zero.
+- V: bytes +5 (music) and +6 (music_2) are 1-based music ids stored in the scene words 0x140D407C4/C8 and consumed by Scene_StartMusic; 665 of the 887 rows carry music and 221 carry music_2. The 713 nonzero event ids (1..743) are unique; the 174 tail rows are zero.
 
 ## State touched
 

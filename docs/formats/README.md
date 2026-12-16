@@ -2,7 +2,7 @@
 
 Layouts of the game's file formats (described, never copied): headers, records, string pools.
 
-35 records. Format of a record: [kinds/format.json](../../kinds/format.json). Data: [data/formats.jsonl](../../data/formats.jsonl).
+36 records. Format of a record: [kinds/format.json](../../kinds/format.json). Data: [data/formats.jsonl](../../data/formats.jsonl).
 
 | Name | Extension | Summary |
 |---|---|---|
@@ -34,7 +34,8 @@ Layouts of the game's file formats (described, never copied): headers, records, 
 | [ResumeEntry](ResumeEntry.md) | `.sav` | One entry of `autoenhanced.png`: a 16-byte entry header, a 340-byte payload header, then a body that is either the 40,164-byte save work copy (kind 0, the world and main form) or a 668,112-byte battle snapshot... |
 | [SavePngContainer](SavePngContainer.md) | `.png` | A game save file: an ordinary PNG whose private `ffTo` chunk carries a `UMIF` container. |
 | [SeadConfigFile](SeadConfigFile.md) | `.config` | Driver configuration for the SEAD sound engine (sound/driverconfig/sead.config, 8,912 bytes): a 'scnf' container with 13 chunks for the category tree, mixer buses, category layers, events, effect presets, curves and... |
-| [SoundBankSab](SoundBankSab.md) | `.sab` | SEAD sound bank ('sabf' version 2): four chunks (snd, seq, trk, mtrl) holding Sound headers, SoundSequenceInfo/Sequence records, Track records and Material headers followed by CRI HCA streams. |
+| [SoundBankSab](SoundBankSab.md) | `.sab` | SEAD sound bank (tag sabf, version 2): every sound effect, music track, voice line and movie soundtrack of the game. |
+| [SoundCommandStreams](SoundCommandStreams.md) | `.sab` | The two small command lists inside a sound bank. |
 | [SpriteSheetEntries](SpriteSheetEntries.md) | `(g2d entries)` | The sprite data of a unit look: two HD sheet entries, the classic sprite file and its palette rows. |
 | [tec](tec.md) | `.tec` | Shader technique file (for example uirender.tec): a 0x70-byte header, then one payload holding the selector, program-state, program, shader-index, descriptor, binding and string tables, the DXBC bytecode blobs and... |
 | [TextId](TextId.md) |  | A 16-bit text id in two fields: the top 5 bits select one of 32 string pools, the low 11 bits index the strings inside that pool. |

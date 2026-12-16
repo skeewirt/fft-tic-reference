@@ -3,7 +3,7 @@
 - **Address:** `0x14052D160`
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `__int64 __fastcall SeadCategory_ApplyVolume(SeadCategory *cat, float volume, float fade, int layer)`
-- **Callers:** SoundCommand_ProcessQueue, sub_140530A00, sub_14058FE30
+- **Callers:** SoundCommand_ProcessQueue, SoundMacro_RunCommands, sub_14058FE30
 - **Callees:** sub_140506D00
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -19,6 +19,7 @@ Sets the volume and fade of one category layer, mapping config layer ids and the
 
 ## Referenced by
 
+- Called by: [SoundMacro_RunCommands](SoundMacro_RunCommands.md)
 - Observed behaviours: [SeadConfigMixer](../behaviors/SeadConfigMixer.md)
 - Reads file formats: [SeadConfigFile](../formats/SeadConfigFile.md)
 
