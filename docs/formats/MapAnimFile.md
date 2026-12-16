@@ -18,7 +18,7 @@ The picture animations of a battle map (bg/anims/map_NNN_anim.bin): up to 32 ani
 | <a id="tag"></a>+0 | tag | `char[8]` | V | FFTOANIM; +8 the map id. 32 bytes. |
 | <a id="names"></a>+32 | names | `char[32][32]` | V | One name per animation. |
 | <a id="count"></a>+1056 | count | `u32` | V | Animations in use. |
-| <a id="tracks"></a>+1072 | tracks | `32 x 9 x 3608` | V | Each track: 900 floats, the number of steps used, four more bytes. Track 0 = how far the picture moved over u, 1 = over v, 2 = the picture's number; the others are unused. |
+| <a id="tracks"></a>+1072 | tracks | `32 x 9 x 3608` | V | Each track: 900 floats, the number of steps used, four more bytes. Track 0 = how far the picture moved over u, 1 = over v, 2 = the picture's number. 3 to 8: ?. |
 
 ## Behavior
 

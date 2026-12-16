@@ -28,7 +28,7 @@ The HD model of a battle map (bg/meshes/map_NNN_mesh.bin): faces with their corn
 ## Behavior
 
 - V: the first corner's low word is the face's tile: x << 8 | y << 1 | level, 0xFFFE for none.
-- V: the last corner's low word is the visibility: bit 15 = textured, bits 2..9 = hidden from view 1..8 (behaviour MapFacesHideByTheCamerasEighth).
+- V: the last corner's low word is the visibility: bits 2..9 = hidden from view 1..8 (behaviour MapFacesHideByTheCamerasEighth). V (data): bit 0 is set on 63,349 stock faces, bits 10 to 13 on about 2,000, bit 15 on 77,806.
 - V: room in memory: 4096 corners of each of the four kinds in a group, 8192 texture points, 9 groups, 32 parts; 21 texture slots have pictures.
 - V (data): all 108 stock meshes follow this layout to the last byte.
 - V (tested live 2026-12-15): the loader and the renderer take any faces in this layout; units stand by the tile grid alone, whatever the model draws.
@@ -39,4 +39,4 @@ The HD model of a battle map (bg/meshes/map_NNN_mesh.bin): faces with their corn
 
 ## Open questions
 
-None recorded.
+? what bits 0, 10 to 13 and 15 of the visibility word select.

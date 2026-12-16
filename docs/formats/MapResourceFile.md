@@ -17,7 +17,7 @@ One resource file of a battle map: 49 offsets and the data behind those that are
 | <a id="offsets"></a>+0 | offsets | `u32[49]` | V | Byte offsets from the file's start, 0 = not here. The entries below are offset number n, at +4 n. |
 | <a id="base_polygons"></a>offset 16 | base_polygons | `data` | V | The map's own polygons in the original form: command 16 clears the polygon counts and hands it to MapBlock_ApplyLayerCommand as layer 0. |
 | <a id="palettes"></a>offset 17 | palettes | `u16[16][16]` | V | 512 bytes, copied by command 17. |
-| <a id="light"></a>offset 25 | light | `data` | V | 45 bytes: three light colours (3 x s16 each), three directions (3 x s16 each), the ambient colour (3 bytes), the two background colours (3 bytes each). See the behaviour below: the colours and the ambient are not used. |
+| <a id="light"></a>offset 25 | light | `data` | V | 45 bytes: three light colours (3 x s16 each), three directions (3 x s16 each), the ambient colour (3 bytes), the two background colours (3 bytes each). See the behaviour below. |
 | <a id="tiles"></a>offset 26 | tiles | `data` | V | Width, depth, then 2 x 256 tile records of 8 bytes (struct BattleTileRecord), index x + y * width, the ground level first (BattleMap_LoadTiles). |
 | <a id="page_changes"></a>offset 27 | page_changes | `20 bytes x 32` | V | 640 bytes: 32 records command 27 copies into 32 task records (six 16-bit numbers, a mode byte at +14 of each). Meaning ?. |
 | <a id="second_palettes"></a>offset 28 | second_palettes | `u16[256]` | V | 512 bytes, copied by command 28. Use ?. |
@@ -29,7 +29,7 @@ One resource file of a battle map: 49 offsets and the data behind those that are
 ## Behavior
 
 - V: commands 46, 47 and 48 of MapBlock_RunCommand run the file: offset number n (16 to 48) is run as command n with the data behind it.
-- V: command 25 copies the light record, then sets its three light colours to 0 and its ambient colour to 127, 127, 127 (0 on maps 105 to 114), whatever the file says. With a flag set, variable 112 picks another fixed ambient. Of the record only the two background colours reach the scene, and only where the Map row's own are above 255 (MapBackgroundColourPairOverride).
+- V: command 25 copies the light record, then sets its three light colours to 0 and its ambient colour to 127, 127, 127 (0 on maps 105 to 114) in that copy. With a flag set, variable 112 picks another ambient. ? which of the record's values the picture depends on.
 - V (data): the offsets set in the stock files, by how many files set them: 16 (562), 17 (1920), 25 (2339), 26 (732), 27 (379), 28 (303), 31 (340), 35 (128), 36 to 43 (72 down to 1), 44 (622); no other is used.
 - V (data): 732 tile grids, 174,388 tiles. Width x depth is at most 256.
 
