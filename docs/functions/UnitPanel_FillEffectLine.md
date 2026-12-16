@@ -15,6 +15,7 @@ Fills the effect line of the unit status panel (the panel beside the action prev
 ## Behavior
 
 - V: reads the result block at qword_142FF3CF8 (the current target); flag byte +39: bit 0x80 HP damage (+6), 0x40 HP recovery (+8), 0x20 MP damage (+10), 0x10 MP recovery (+12), then the word +14 and the byte +42 with bit 0x01.
+- V: the bits are tested in that order and the first one set gives the only amount of the line (0x80, 0x40, 0x20, 0x10): a result with HP and MP damage names the HP damage alone. Seen live 2026-12-15: a result with bits 0x80 and 0x20 showed '8 Damage' while the HP and the MP bar of the target both showed their loss; over the hit unit both numbers appeared, HP first, then MP; with bit 0x20 alone the line read '29 MP Damage'.
 - V: with bit 0x08 it picks the top status (Status_PickHighestPriority), builds the status list (StatusList_BuildFromResultBlock into a 40-byte stack buffer) and hands it to UnitPanel_SetSignalList.
 - V (traced live 2026-11-17): called while the action preview is up (a forecast pass) and on enemy turns (the target panel); not called when an action's result shows over the hit unit.
 - V: picks one of the four effect label rectangle tables by the text language (g_LanguageInfo +8) and reads rows of four bytes {x, y, width, height}: the row's bytes +0 and +1 are copied as two separate words (they are not one packed value), +2 and +3 as two more.
