@@ -22,7 +22,8 @@ Resolves a reaction or secondary action: it copies the action, rebuilds the prev
 - V: the reaction bookkeeping function 0x14030A410 runs after the resolver and the battle context word is restored.
 - V: it has no direct call site in the image; the reaction dispatch reaches it through a stored pointer or a computed target.
 - I: this is the reaction path of the action resolver, because it is the second of the three Battle_ResolveAction call sites.
-- ?: how the reaction pointer is installed; no data reference to this address was found.
+- V: the action forecast runs through it: BattleTask_ActorForecastPanel installs it in the text command slot, and MessageWindow_OpenMode1 calls it for the preview window.
+- V (code; seen live 2026-12-16): it calls Battle_ResolveAction once (0x140283CF2), and the strike index is 0 as BattlePreview_BuildAction left it, so the forecast of an attack of two weapons holds the first weapon's strike only; the action itself resolves once per strike. Ramza with weapons 19 and 22 and Dual Wield: the forecast said 39, the attack dealt 39 and 69.
 
 ## State touched
 
@@ -30,7 +31,7 @@ Resolves a reaction or secondary action: it copies the action, rebuilds the prev
 
 ## Notes
 
-Whole function read (545 bytes). The missing direct caller is a fact; the dispatch route is inferred from the list of Battle_ResolveAction call sites.
+Whole function read (545 bytes). The missing direct caller is a fact; the two forecast callers reach it through a pointer.
 
 ## Open questions
 
