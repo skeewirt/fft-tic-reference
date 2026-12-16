@@ -25,7 +25,7 @@ Writes the title text of a map into the window's map-title label from the map id
 
 ## Referenced by
 
-- Observed behaviours: [MapRowPlaceNameKeys](../behaviors/MapRowPlaceNameKeys.md)
+- Observed behaviours: [BattleTitleCardIsCutFromABar](../behaviors/BattleTitleCardIsCutFromABar.md), [MapRowPlaceNameKeys](../behaviors/MapRowPlaceNameKeys.md)
 
 ## Open questions
 

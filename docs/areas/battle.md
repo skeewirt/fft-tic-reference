@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 685, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 138, Tables: 94.
+Functions: 685, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 140, Tables: 94.
 
 ## Functions (685)
 
@@ -436,7 +436,7 @@ Functions: 685, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [MapMesh_ResetFaceLight](../functions/MapMesh_ResetFaceLight.md) | `0x14024B968` | Puts the light of the map's faces back to what the map says. |
 | [MapMesh_SetFaceLight](../functions/MapMesh_SetFaceLight.md) | `0x140249D8C` | Switches the faces of the battle map between the scene's light and their own colour, or paints the ones with their own colour. |
 | [MapMesh_SetFaceWords](../functions/MapMesh_SetFaceWords.md) | `0x1402555A0` | Command 44 of a map's resource file: gives the faces of the original polygons their flag words and the unlit ones their neutral colour. |
-| [MapMesh_StockNodeOffset](../functions/MapMesh_StockNodeOffset.md) | `0x1400C8D94` | A hard-coded list of position offsets for single nodes of nine stock maps; 0 for every other map and node. |
+| [MapMesh_StockNodeOffset](../functions/MapMesh_StockNodeOffset.md) | `0x1400C8D94` | A hard-coded list of the moving parts of ten stock maps: the layer each belongs to and its pivot; 0 for every other map and node. |
 | [MapMesh_TileOfQuad](../functions/MapMesh_TileOfQuad.md) | `0x1400DA198` | The tile (x, y, level) a quad of the map mesh belongs to. |
 | [MapMesh_TileOfTriangle](../functions/MapMesh_TileOfTriangle.md) | `0x1400D9F88` | The tile (x, y, level) a triangle of the map mesh belongs to. |
 | [MapRenderer_ApplyMapRow](../functions/MapRenderer_ApplyMapRow.md) | `0x1400D5374` | Tears down a mesh set that belongs to another map or variation, then applies the chosen variation of the map's Map row to the renderer's post-effect settings. |
@@ -898,7 +898,7 @@ Functions: 685, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (138)
+## Observed behaviours (140)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -932,6 +932,7 @@ Functions: 685, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [BattlePanelJobLineShowsDashesAtLevelZero](../behaviors/BattlePanelJobLineShowsDashesAtLevelZero.md) | engine | The job line of a battle unit panel shows 'Lv. |
 | [BattleRefusalBanner](../behaviors/BattleRefusalBanner.md) | engine (battle messages) | Battle refusal messages (C_Mes_Id keys 2001..2037, 18000, 18001) are shown as the timed red banner, not as a message box. |
 | [BattleStatChangeAndCtGainSteps](../behaviors/BattleStatChangeAndCtGainSteps.md) | engine | Unit_ChangeBattleStat changes PA / MA / Speed at the base +0x38..+0x3A with the totals +0x3E..+0x40; Move / Jump are at +0x42 / +0x43; the Haste / Slow CT step is in phase 0 of Battle_TurnEngine; Protect and Shell... |
+| [BattleTitleCardIsCutFromABar](../behaviors/BattleTitleCardIsCutFromABar.md) | engine (the place name shown while a battle loads) | The letters of the place name at the start of a battle are cut from a gold bar: a map whose name is empty shows the whole bar. |
 | [BattleUnitOnFieldByte](../behaviors/BattleUnitOnFieldByte.md) | battle unit +0x1B5 | Battle unit byte +0x1B5 (437): 1 placed on the field, 0 not placed (benched), 0xFF an empty slot. |
 | [BattleUnitsAreFixedAtLoadAndRevealedLater](../behaviors/BattleUnitsAreFixedAtLoadAndRevealedLater.md) | engine (battle unit records over a battle) | A battle's unit records are set at load (the 16 entries) and at deployment (the party); afterwards event scripts only reveal records that are off the field and take units off, so the most units a battle can show is... |
 | [BattleUnitTableIsSixteenEntriesPlusFiveJoiners](../behaviors/BattleUnitTableIsSixteenEntriesPlusFiveJoiners.md) | engine (battle unit table) | The 21 records of the live battle unit table are two groups: records 0..15 are the 16 entries of a battle (enemies, guests and other scripted units), records 16..20 take the party units placed at deployment, units... |
@@ -979,6 +980,7 @@ Functions: 685, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [MapLightFormula](../behaviors/MapLightFormula.md) | engine (battle map and unit shaders, map variation) | How the light of a battle map comes to the screen: the lighting picture, the scene's ambient and directional light on the map, the unit light pictures, and the colour settings of the map's variation over everything. |
 | [MapLoaderIndexesThreeTablesByASixteenBitMapId](../behaviors/MapLoaderIndexesThreeTablesByASixteenBitMapId.md) | engine (battle map load) | Map_LoadBattleData takes the battle map id as a 16-bit value and uses it, with no bound, as the row of three tables: the Move-Find rows (24 bytes), the map-block file numbers of the two text-language copies (4... |
 | [MapMeshAndAnimFilesCarryTheirOwnMapId](../behaviors/MapMeshAndAnimFilesCarryTheirOwnMapId.md) | engine (map mesh and anim files) | The mesh file and the anim file of a battle map hold the map id in their header, and the loaders refuse a file whose id is not the one requested. |
+| [MapPartsAreDrawnByTheirKind](../behaviors/MapPartsAreDrawnByTheirKind.md) | engine (RefinedBgMeshNode rows of the stock maps) | How a part of a map's model is drawn goes by its kind: the outer side of the map and the painted shadow each have one setting of their own on nearly every map. |
 | [MapRendererTableRowFallbacks](../behaviors/MapRendererTableRowFallbacks.md) | engine (map renderer tables) | What each renderer table gives the build when a map has no row: nodes get default flags (visible), polygon overrides do nothing, system textures use the stock default file, map textures are an empty set, the anim... |
 | [MapResourceFilesAreFileNumberAndSizePairsPerMap](../behaviors/MapResourceFilesAreFileNumberAndSizePairsPerMap.md) | engine (battle map resources) | MapResource_Read reads one resource file of the current map: a request record either carries a file number and a size itself, or carries the marker value 0xFEEDBACC (as a 32-bit number) and a pair number, which... |
 | [MapRowPlaceNameKeys](../behaviors/MapRowPlaceNameKeys.md) | engine (Map row, PlaceName table 85) | A Map row holds three keys of the PlaceName table: the full place name of the map, a shorter area name and a part name; the title uses the first, the save list prefers the second and adds the third. |

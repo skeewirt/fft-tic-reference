@@ -25,6 +25,7 @@ One row of the nxd.map table (data table). The key is not stored in the row: it 
 ## Referenced by
 
 - Described by tables: [NxdDataMap](../tables/NxdDataMap.md)
+- Observed behaviours: [BattleTitleCardIsCutFromABar](../behaviors/BattleTitleCardIsCutFromABar.md)
 
 ## Notes
 

@@ -20,6 +20,7 @@ Returns the fade mode of a mesh node: the RefinedBgMeshNode row's dword +8, or 0
 ## Referenced by
 
 - Called by: [MapMesh_DrawTexturedTriangles](MapMesh_DrawTexturedTriangles.md)
+- Observed behaviours: [MapPartsAreDrawnByTheirKind](../behaviors/MapPartsAreDrawnByTheirKind.md)
 - Resolves registries: [MapMeshNodeFadeModes](../registries/MapMeshNodeFadeModes.md)
 
 ## Open questions

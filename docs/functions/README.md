@@ -1738,7 +1738,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MapMesh_ResetFaceLight](MapMesh_ResetFaceLight.md) | `0x14024B968` | [Battle](../areas/battle.md) | Puts the light of the map's faces back to what the map says. |
 | [MapMesh_SetFaceLight](MapMesh_SetFaceLight.md) | `0x140249D8C` | [Battle](../areas/battle.md) | Switches the faces of the battle map between the scene's light and their own colour, or paints the ones with their own colour. |
 | [MapMesh_SetFaceWords](MapMesh_SetFaceWords.md) | `0x1402555A0` | [Battle](../areas/battle.md) | Command 44 of a map's resource file: gives the faces of the original polygons their flag words and the unlit ones their neutral colour. |
-| [MapMesh_StockNodeOffset](MapMesh_StockNodeOffset.md) | `0x1400C8D94` | [Battle](../areas/battle.md) | A hard-coded list of position offsets for single nodes of nine stock maps; 0 for every other map and node. |
+| [MapMesh_StockNodeOffset](MapMesh_StockNodeOffset.md) | `0x1400C8D94` | [Battle](../areas/battle.md) | A hard-coded list of the moving parts of ten stock maps: the layer each belongs to and its pivot; 0 for every other map and node. |
 | [MapMesh_TileOfQuad](MapMesh_TileOfQuad.md) | `0x1400DA198` | [Battle](../areas/battle.md) | The tile (x, y, level) a quad of the map mesh belongs to. |
 | [MapMesh_TileOfTriangle](MapMesh_TileOfTriangle.md) | `0x1400D9F88` | [Battle](../areas/battle.md) | The tile (x, y, level) a triangle of the map mesh belongs to. |
 | [MapRenderer_ApplyMapRow](MapRenderer_ApplyMapRow.md) | `0x1400D5374` | [Battle](../areas/battle.md) | Tears down a mesh set that belongs to another map or variation, then applies the chosen variation of the map's Map row to the renderer's post-effect settings. |

@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-486 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+488 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -69,6 +69,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [BattleRosterCopiesCarryTheBattleSlotAt44](BattleRosterCopiesCarryTheBattleSlotAt44.md) | engine (battle party records) | In battle the party records are copies of battle unit records: PartyUnit_FillFromWorkRecord fills the battle roster records from the battle unit table, writing the unit's battle slot at +44 and its save slot at... |
 | [BattleStatChangeAndCtGainSteps](BattleStatChangeAndCtGainSteps.md) | engine | Unit_ChangeBattleStat changes PA / MA / Speed at the base +0x38..+0x3A with the totals +0x3E..+0x40; Move / Jump are at +0x42 / +0x43; the Haste / Slow CT step is in phase 0 of Battle_TurnEngine; Protect and Shell... |
 | [BattleTextOverlaysAndPreview](BattleTextOverlaysAndPreview.md) | battle: event dialogue, notice banner, attack / item preview, deployment placement | Where the battle's dialogue, notices and action preview are drawn, how placement works, and what the preview numbers meant in play, as seen live. |
+| [BattleTitleCardIsCutFromABar](BattleTitleCardIsCutFromABar.md) | engine (the place name shown while a battle loads) | The letters of the place name at the start of a battle are cut from a gold bar: a map whose name is empty shows the whole bar. |
 | [BattleUnitOnFieldByte](BattleUnitOnFieldByte.md) | battle unit +0x1B5 | Battle unit byte +0x1B5 (437): 1 placed on the field, 0 not placed (benched), 0xFF an empty slot. |
 | [BattleUnitsAreFixedAtLoadAndRevealedLater](BattleUnitsAreFixedAtLoadAndRevealedLater.md) | engine (battle unit records over a battle) | A battle's unit records are set at load (the 16 entries) and at deployment (the party); afterwards event scripts only reveal records that are off the field and take units off, so the most units a battle can show is... |
 | [BattleUnitTableIsSixteenEntriesPlusFiveJoiners](BattleUnitTableIsSixteenEntriesPlusFiveJoiners.md) | engine (battle unit table) | The 21 records of the live battle unit table are two groups: records 0..15 are the 16 entries of a battle (enemies, guests and other scripted units), records 16..20 take the party units placed at deployment, units... |
@@ -256,6 +257,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [MapLoaderIndexesThreeTablesByASixteenBitMapId](MapLoaderIndexesThreeTablesByASixteenBitMapId.md) | engine (battle map load) | Map_LoadBattleData takes the battle map id as a 16-bit value and uses it, with no bound, as the row of three tables: the Move-Find rows (24 bytes), the map-block file numbers of the two text-language copies (4... |
 | [MapMeshAndAnimFilesCarryTheirOwnMapId](MapMeshAndAnimFilesCarryTheirOwnMapId.md) | engine (map mesh and anim files) | The mesh file and the anim file of a battle map hold the map id in their header, and the loaders refuse a file whose id is not the one requested. |
 | [MapMeshNodesHideByTheSceneColourPairOrAFixedDistance](MapMeshNodesHideByTheSceneColourPairOrAFixedDistance.md) | engine (map mesh nodes) | A map mesh node can hide itself by two thresholds of its RefinedBgMeshNodeInvisType row: one is tested against the live two-colour scene background, the other against the fixed value 4096. |
+| [MapPartsAreDrawnByTheirKind](MapPartsAreDrawnByTheirKind.md) | engine (RefinedBgMeshNode rows of the stock maps) | How a part of a map's model is drawn goes by its kind: the outer side of the map and the painted shadow each have one setting of their own on nearly every map. |
 | [MapRendererTableRowFallbacks](MapRendererTableRowFallbacks.md) | engine (map renderer tables) | What each renderer table gives the build when a map has no row: nodes get default flags (visible), polygon overrides do nothing, system textures use the stock default file, map textures are an empty set, the anim... |
 | [MapResourceFilesAreFileNumberAndSizePairsPerMap](MapResourceFilesAreFileNumberAndSizePairsPerMap.md) | engine (battle map resources) | MapResource_Read reads one resource file of the current map: a request record either carries a file number and a size itself, or carries the marker value 0xFEEDBACC (as a 32-bit number) and a pair number, which... |
 | [MapRowPlaceNameKeys](MapRowPlaceNameKeys.md) | engine (Map row, PlaceName table 85) | A Map row holds three keys of the PlaceName table: the full place name of the map, a shorter area name and a part name; the title uses the first, the save list prefers the second and adds the third. |
