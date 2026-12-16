@@ -20,6 +20,7 @@ Windmills, gates, bells and gears of a battle map are layers 1 to 8 of its model
 - V: motion 0 runs from the load on, and its first pose is where the layer starts. A layer whose motion 0 has no step is not drawn. Event instruction 0x54 (layer, motion) copies a motion over motion 0 and starts it, 0x56 waits for its end.
 - V (seen live 2026-12-16): times count sixtieths of a second (a full turn of 240 took 4 s), also while a menu waits. Motions 1 and 2 of a layer, started one after the other, opened and closed a gate.
 - V: a layer is built when the file's offset 35 + its number is set; with the HD model its faces come from the mesh file's group of that number and the counts in the file's own data are not used.
+- V: the polygons of all layers share one set of buffers, each layer behind the one before it: room for 4,096 textured quads, 4,096 textured triangles and as many of each without a picture, all layers together. The mesh file holds 1,024 quads and 1,365 triangles of a kind per group. V (seen live 2026-12-16): a map of more than 3,700 textured faces in four groups drew whole.
 - V (data): 14 different motion blocks. With an HD model: gates on map 6, bells on 36, windmills on 38, 40 and 103, gears on 41 and 73, cloths on 47, propellers on 53 and 55.
 
 ## Open questions
