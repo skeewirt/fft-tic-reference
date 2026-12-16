@@ -25,6 +25,7 @@ Copies a map's tile grid from its resource file into g_BattleTileTable.
 ## Referenced by
 
 - Called by: [MapBlock_RunCommand](MapBlock_RunCommand.md)
+- Observed behaviours: [MapCasesByNumberWithoutEffectInHd](../behaviors/MapCasesByNumberWithoutEffectInHd.md)
 - Reads file formats: [MapResourceFile](../formats/MapResourceFile.md)
 
 ## Open questions

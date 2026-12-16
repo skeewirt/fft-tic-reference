@@ -24,7 +24,7 @@ Applies the loaded battle map's corner weld list: each record welds a corner of 
 
 ## Referenced by
 
-- Observed behaviours: [MapCornerPatchLists](../behaviors/MapCornerPatchLists.md), [MapFacesAreNamedByPlace](../behaviors/MapFacesAreNamedByPlace.md)
+- Observed behaviours: [MapCasesByNumberWithoutEffectInHd](../behaviors/MapCasesByNumberWithoutEffectInHd.md), [MapCornerPatchLists](../behaviors/MapCornerPatchLists.md), [MapFacesAreNamedByPlace](../behaviors/MapFacesAreNamedByPlace.md)
 - Reads tables: [ScriptedActorPresets](../tables/ScriptedActorPresets.md)
 
 ## Notes

@@ -14,7 +14,7 @@ Command 44 of a map's resource file: gives the faces of the original polygons th
 
 ## Behavior
 
-- V: with the original polygons the words come from the file (the low two bits cleared; single faces of maps 14, 16, 37 and 39 are changed by number). With the HD model the words stay those of the model's file.
+- V: in the classic mode the words come from the file (the low two bits cleared; single faces of maps 14, 16, 39 and 82 are changed by number). In the Enhanced mode the words stay those of the model's file.
 - V: in both cases a textured face whose bit 15 is clear gets the corner colour 128, 128, 128.
 - V: ends with command 70 of MapMesh_SetFaceLight, so bit 0 of every textured face follows bit 15.
 - V (seen live 2026-12-16): in a battle every textured face held both bits or neither.
@@ -22,6 +22,10 @@ Command 44 of a map's resource file: gives the faces of the original polygons th
 ## State touched
 
 - Calls: [MapMesh_SetFaceLight](MapMesh_SetFaceLight.md)
+
+## Referenced by
+
+- Observed behaviours: [MapCasesByNumberWithoutEffectInHd](../behaviors/MapCasesByNumberWithoutEffectInHd.md)
 
 ## Open questions
 

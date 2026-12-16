@@ -24,7 +24,7 @@ Writes the visible textured triangles of the battle map into the frame's draw da
 
 ## Referenced by
 
-- Observed behaviours: [MapFacesAreNamedByPlace](../behaviors/MapFacesAreNamedByPlace.md), [MapFacesHideByTheCamerasEighth](../behaviors/MapFacesHideByTheCamerasEighth.md)
+- Observed behaviours: [MapCasesByNumberWithoutEffectInHd](../behaviors/MapCasesByNumberWithoutEffectInHd.md), [MapFacesAreNamedByPlace](../behaviors/MapFacesAreNamedByPlace.md), [MapFacesHideByTheCamerasEighth](../behaviors/MapFacesHideByTheCamerasEighth.md)
 - Reads file formats: [MapMeshFile](../formats/MapMeshFile.md)
 
 ## Notes

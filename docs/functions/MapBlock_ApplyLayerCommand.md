@@ -33,7 +33,7 @@ Applies one layer's records of the loaded map block to the draw tables and, for 
 ## Referenced by
 
 - Called by: [MapBlock_RunCommand](MapBlock_RunCommand.md)
-- Observed behaviours: [AFailedMeshLoadSkipsEveryLaterRendererStep](../behaviors/AFailedMeshLoadSkipsEveryLaterRendererStep.md), [MapVariationChosenBySceneVariables](../behaviors/MapVariationChosenBySceneVariables.md), [TableValuesStoredButNeverRead](../behaviors/TableValuesStoredButNeverRead.md)
+- Observed behaviours: [AFailedMeshLoadSkipsEveryLaterRendererStep](../behaviors/AFailedMeshLoadSkipsEveryLaterRendererStep.md), [MapCasesByNumberWithoutEffectInHd](../behaviors/MapCasesByNumberWithoutEffectInHd.md), [MapVariationChosenBySceneVariables](../behaviors/MapVariationChosenBySceneVariables.md), [TableValuesStoredButNeverRead](../behaviors/TableValuesStoredButNeverRead.md)
 
 ## Open questions
 

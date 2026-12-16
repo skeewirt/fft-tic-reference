@@ -28,7 +28,7 @@ One row of the nxd.refined_bg_mesh_node table (data table). The key is not store
 ## Referenced by
 
 - Described by tables: [NxdDataRefinedBgMeshNode](../tables/NxdDataRefinedBgMeshNode.md)
-- Observed behaviours: [MapHighlightsAreFacesOfTheModel](../behaviors/MapHighlightsAreFacesOfTheModel.md), [MapPartsAreDrawnByTheirKind](../behaviors/MapPartsAreDrawnByTheirKind.md)
+- Observed behaviours: [HdDoorsOpenByEventNumber](../behaviors/HdDoorsOpenByEventNumber.md), [MapHighlightsAreFacesOfTheModel](../behaviors/MapHighlightsAreFacesOfTheModel.md), [MapPartsAreDrawnByTheirKind](../behaviors/MapPartsAreDrawnByTheirKind.md)
 
 ## Notes
 

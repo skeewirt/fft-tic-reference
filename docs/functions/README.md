@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3354 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3363 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1706,6 +1706,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MainTab_SelectTab](MainTab_SelectTab.md) | `0x1402AC2E8` | [UI framework](../areas/ui-framework.md) | Plays the header state that belongs to tab `index` and stops the other three. |
 | [Map_LoadBattleData](Map_LoadBattleData.md) | `0x140251584` | [Battle](../areas/battle.md) | Loads the per-map data of a battle map: its Move-Find row, its draw-index lists and its 4096-byte map block. |
 | [MapAnim_BuildBlends](MapAnim_BuildBlends.md) | `0x1400C7B88` | [Battle](../areas/battle.md) | Works out, for the blended animation kinds, which picture each step fades to and how far. |
+| [MapAnim_EventStartsAnims](MapAnim_EventStartsAnims.md) | `0x1400C729C` | [Battle](../areas/battle.md) | Starts the HD map's picture animations that play once when an event starts an animation record of the map. |
 | [MapAnim_Free](MapAnim_Free.md) | `0x1400C78FC` | [Battle](../areas/battle.md) | Frees the map's anim file and clears its 32 entries. |
 | [MapAnim_Load](MapAnim_Load.md) | `0x1400C6D64` | [Battle](../areas/battle.md) | Reads the map's anim file when the RefinedBgAnim rows ask for one. |
 | [MapAnim_LookupStep](MapAnim_LookupStep.md) | `0x1400C7734` | [Graphics](../areas/graphics.md) | Looks up the animation entry for an animation id among the entries the map's RefinedBgAnim rows produced and returns the two step values and their masks. |
@@ -1715,18 +1716,22 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MapBlock_ApplyLayerCommand](MapBlock_ApplyLayerCommand.md) | `0x1402523B0` | [Battle](../areas/battle.md) | Applies one layer's records of the loaded map block to the draw tables and, for layer 0 in the enhanced graphics mode, starts the map mesh, texture and anim loads. |
 | [MapBlock_LoadStateFile](MapBlock_LoadStateFile.md) | `0x140252214` | [Battle](../areas/battle.md) | Loads the resource file of the map for the scene's present state while the map is already up (a gate that opens, rain that starts). |
 | [MapBlock_LoadTask](MapBlock_LoadTask.md) | `0x1402516BC` | [Battle](../areas/battle.md) | The map load task: reads a map's block, picks the files its requests name for the current state of the scene, loads them and runs the block's commands. |
+| [MapBlock_NudgeCorners](MapBlock_NudgeCorners.md) | `0x1403481F0` | [Battle](../areas/battle.md) | Moves single corners of the original polygons of maps 47, 50, 83, 85 and 115 by a unit or two, to close gaps. |
 | [MapBlock_ReadMotions](MapBlock_ReadMotions.md) | `0x14025080C` | [Battle](../areas/battle.md) | Copies one block of a map's motion data into the scene: the poses, the steps or what the layers hang on. |
 | [MapBlock_ResetScene](MapBlock_ResetScene.md) | `0x14024BD34` | [Battle](../areas/battle.md) | Clears the scene of the last battle map before a new one is loaded. |
 | [MapBlock_RunCommand](MapBlock_RunCommand.md) | `0x1402509E8` | [Battle](../areas/battle.md) | Runs one command record of the loaded map block (layers, camera, palettes, lights) and dispatches the layer commands to MapBlock_ApplyLayerCommand. |
 | [MapBlock_StepCommand](MapBlock_StepCommand.md) | `0x1402514E0` | [Battle](../areas/battle.md) | Runs one command record of the map block when its condition holds, and moves on to the next. |
 | [MapBlock_TestCondition](MapBlock_TestCondition.md) | `0x1402509A8` | [Battle](../areas/battle.md) | Compares the scene's state word with the one a map block record names. |
 | [MapDrawLists_Load](MapDrawLists_Load.md) | `0x140249CB8` | [Battle](../areas/battle.md) | Fills the two map draw-index bitsets from the per-map index lists of the current battle map. |
+| [MapLayer_GetModel](MapLayer_GetModel.md) | `0x14027A46C` | [Battle](../areas/battle.md) | Answers the model record of one of the battle map's layers, 0 when it has none. |
+| [MapLayer_PlaceCorners](MapLayer_PlaceCorners.md) | `0x14027A7CC` | [Battle](../areas/battle.md) | Works out where the corners of one of the battle map's layers are, on the screen and, with an HD model, in the world. |
 | [MapLayer_StepSequences](MapLayer_StepSequences.md) | `0x14024E88C` | [Battle](../areas/battle.md) | Moves the battle map's layers 1 to 8 (windmills, gates, bells) one step on in the motion each one runs. |
 | [MapMesh_ApplyCornerPatches](MapMesh_ApplyCornerPatches.md) | `0x140348038` | [UI framework](../areas/ui-framework.md) | Applies the loaded battle map's corner weld list: each record welds a corner of a map quad to a vertex of a map triangle and hides that triangle. |
 | [MapMesh_ApplyPolygonRows](MapMesh_ApplyPolygonRows.md) | `0x1400C9DCC` | [Battle](../areas/battle.md) | Rebuilds the per-polygon override arrays from the RefinedBgMeshPolygon rows of the loaded map whenever the battle state value or the loaded map changed. |
 | [MapMesh_CopyCornerPatch](MapMesh_CopyCornerPatch.md) | `0x140347FE8` | [Battle](../areas/battle.md) | Writes one copied texture coordinate pair into the corner of a map quad record. |
 | [MapMesh_DrawTexturedQuads](MapMesh_DrawTexturedQuads.md) | `0x140346E7C` | [Battle](../areas/battle.md) | Writes the visible textured quads of the battle map into the frame's draw data. |
 | [MapMesh_DrawTexturedTriangles](MapMesh_DrawTexturedTriangles.md) | `0x140346728` | [Battle](../areas/battle.md) | Writes the visible textured triangles of the battle map into the frame's draw data. |
+| [MapMesh_EventSwitchesParts](MapMesh_EventSwitchesParts.md) | `0x1400C9538` | [Battle](../areas/battle.md) | Shows one part of the HD map and hides another when an event starts an animation record of the map: the doors that open in story scenes. |
 | [MapMesh_FindNodeRows](MapMesh_FindNodeRows.md) | `0x1400D5934` | [Battle](../areas/battle.md) | Finds the RefinedBgMeshNode rows of one map and variation: a pointer to the first row and the row count (0, 0 when there are none). |
 | [MapMesh_InitNodeFlags](MapMesh_InitNodeFlags.md) | `0x1400C89F0` | [Battle](../areas/battle.md) | Sets the 32 node slots of the mesh set to their start flags from the node rows, marks the nodes the mesh references, and applies the per-map stock offsets. |
 | [MapMesh_Load](MapMesh_Load.md) | `0x1400C7F54` | [Battle](../areas/battle.md) | Reads the map's mesh file into the mesh set and sets up its node rows; 0 = built, 1 = nothing built. |
@@ -1741,6 +1746,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MapMesh_StockNodeOffset](MapMesh_StockNodeOffset.md) | `0x1400C8D94` | [Battle](../areas/battle.md) | A hard-coded list of the moving parts of ten stock maps: the layer each belongs to and its pivot; 0 for every other map and node. |
 | [MapMesh_TileOfQuad](MapMesh_TileOfQuad.md) | `0x1400DA198` | [Battle](../areas/battle.md) | The tile (x, y, level) a quad of the map mesh belongs to. |
 | [MapMesh_TileOfTriangle](MapMesh_TileOfTriangle.md) | `0x1400D9F88` | [Battle](../areas/battle.md) | The tile (x, y, level) a triangle of the map mesh belongs to. |
+| [MapMesh_WritePictureCorners](MapMesh_WritePictureCorners.md) | `0x140254218` | [Battle](../areas/battle.md) | Gives the faces of a map or of one of its layers their places on the pictures: from the HD model where there is one, else from the original polygons. |
 | [MapRenderer_ApplyMapRow](MapRenderer_ApplyMapRow.md) | `0x1400D5374` | [Battle](../areas/battle.md) | Tears down a mesh set that belongs to another map or variation, then applies the chosen variation of the map's Map row to the renderer's post-effect settings. |
 | [MapRenderer_ApplyVariationEffects](MapRenderer_ApplyVariationEffects.md) | `0x1400CF2A8` | [Battle](../areas/battle.md) | Loads the four post-effect rows that a Map variation element names (glare, colour lookup, depth lookup, depth of field) into the renderer sub-object. |
 | [MapRenderer_ReuseLoadedMesh](MapRenderer_ReuseLoadedMesh.md) | `0x1400D55C4` | [Battle](../areas/battle.md) | Re-runs the node setup of an already loaded mesh set (a second battle on the same map). |
@@ -1765,6 +1771,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Matrix2x3_Invert](Matrix2x3_Invert.md) | `0x1403D8208` | [Math](../areas/math.md) | Inverts a 2x3 affine matrix (1/det with det = m0*m3 - m1*m2). |
 | [Matrix2x3_Multiply](Matrix2x3_Multiply.md) | `0x1403D82F0` | [Math](../areas/math.md) | Concatenates two 2x3 affine matrices (a applied first, then b); the UI's node and layer transforms use this layout [m0 m1 m2 m3 tx ty]. |
 | [Matrix2x3_Rotate](Matrix2x3_Rotate.md) | `0x1403D83FC` | [Math](../areas/math.md) | Rotates a 2x3 matrix by angle radians (single-precision sinf / cosf), applied AFTER m. |
+| [Matrix_FromFixed](Matrix_FromFixed.md) | `0x1400D425C` | [Battle](../areas/battle.md) | Turns a matrix of nine 16-bit numbers and a place of three dwords at +20 into floats. |
+| [Matrix_PlacePoint](Matrix_PlacePoint.md) | `0x1400D4170` | [Battle](../areas/battle.md) | Moves a point by a matrix of Matrix_FromFixed. |
 | [Mem_Alloc](Mem_Alloc.md) | `0x140011750` | [Resource](../areas/resource.md) | The engine's allocation entry: asks the heap object for `size` bytes with at least 8-byte alignment. |
 | [Mem_CopyChecked](Mem_CopyChecked.md) | `0x14002630C` | [Application and startup](../areas/app-startup.md) | The game's checked copy: copies the smaller of the destination size and the count, and reports a destination too small or a null pointer; every copy of the 20-byte action block (unit +0x1A0) and of the formula... |
 | [Mem_Free](Mem_Free.md) | `0x140011804` | [Resource](../areas/resource.md) | The engine's free entry: finds the heap that owns a pointer (or uses the one given) and returns the block to it. |
@@ -1917,6 +1925,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [PagedText_WaitAndClose](PagedText_WaitAndClose.md) | `0x14036D870` | [UI framework](../areas/ui-framework.md) | Step of a screen that only runs the paged text widget until it finishes (table index 2). |
 | [PairList_SortBySecond](PairList_SortBySecond.md) | `0x1401CCCAC` | [Math](../areas/math.md) | Sorts 8-byte pairs {u32 a, u32 b} ascending by the second dword (an introsort). |
 | [Palette_ConvertToRgba](Palette_ConvertToRgba.md) | `0x14025EB10` | [Graphics](../areas/graphics.md) | Converts a 16- or 256-colour palette of 15-bit words into 32-bit colours with alpha. |
+| [PaletteAnim_StepRecords](PaletteAnim_StepRecords.md) | `0x14024FBD8` | [Battle](../areas/battle.md) | Steps the 32 animation records of a map (offset 27 of its resource file) each frame: pieces of the original picture that are copied over each other, and palette rows that go round. |
 | [PanelScreen_InitVram](PanelScreen_InitVram.md) | `0x14033D88C` | [UI framework](../areas/ui-framework.md) | Uploads the palette and strips of the second panel screen to VRAM. |
 | [PanzerLabel_Open](PanzerLabel_Open.md) | `0x1401EC278` | [Battle](../areas/battle.md) | Opens the text file of a ScionLabels label and returns the line, waiting until the file is loaded. |
 | [PanzerText_Open](PanzerText_Open.md) | `0x1401DA7A4` | [Event system](../areas/event-system.md) | Reuses or creates a 72-byte text resource and opens the file named by a ScionFiles row. |

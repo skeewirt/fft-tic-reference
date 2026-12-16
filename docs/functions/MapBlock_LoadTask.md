@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `unsigned int MapBlock_LoadTask(int mapId, int a2)`
 - **Callers:** BattleLoad_StepFresh, EventScene_ServiceRequests, sub_140202930, sub_14020D730, sub_14030476C
-- **Callees:** Map_LoadBattleData, MapBlock_TestCondition, MapBlock_StepCommand, MapBlock_RunCommand, MapResource_Read, sub_140254218
+- **Callees:** Map_LoadBattleData, MapBlock_TestCondition, MapBlock_StepCommand, MapBlock_RunCommand, MapResource_Read, MapMesh_WritePictureCorners
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -22,7 +22,7 @@ The map load task: reads a map's block, picks the files its requests name for th
 
 ## State touched
 
-- Calls: [Map_LoadBattleData](Map_LoadBattleData.md), [MapBlock_TestCondition](MapBlock_TestCondition.md), [MapBlock_StepCommand](MapBlock_StepCommand.md), [MapBlock_RunCommand](MapBlock_RunCommand.md), [MapResource_Read](MapResource_Read.md)
+- Calls: [Map_LoadBattleData](Map_LoadBattleData.md), [MapBlock_TestCondition](MapBlock_TestCondition.md), [MapBlock_StepCommand](MapBlock_StepCommand.md), [MapBlock_RunCommand](MapBlock_RunCommand.md), [MapResource_Read](MapResource_Read.md), [MapMesh_WritePictureCorners](MapMesh_WritePictureCorners.md)
 
 ## Referenced by
 

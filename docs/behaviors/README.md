@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-488 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+490 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -186,6 +186,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [GuideListsAndAutoShowRule](GuideListsAndAutoShowRule.md) | engine (tutorials and lessons) | A guide's window type, category and bit number decide where it is listed, where its seen or unlocked bit lives and when it opens by itself. |
 | [GUITextNodeStringSource](GUITextNodeStringSource.md) | where a text node's string comes from: the UI table or the code | A text node shows the string of its UI table text id while that id is not 0; with text id 0 it keeps a string set in code. |
 | [HalfOfMpHalvesInSixPlaces](HalfOfMpHalvesInSixPlaces.md) | engine (support Half of MP, unit +0x99 bit 0x80) | Half of MP halves an action's MP cost (rounded down). |
+| [HdDoorsOpenByEventNumber](HdDoorsOpenByEventNumber.md) | engine (story scenes on HD maps) | In a story scene a door or gate of an HD map opens through a list in the code: which parts change places and which picture animations start is chosen by the event's number. |
 | [HdLayerUnitSheetsAreTenFixedGroups](HdLayerUnitSheetsAreTenFixedGroups.md) | engine (Enhanced battle HD sprites) | The battle HD layer draws unit sheets through fixed sheet groups, one per look pool record 0..9, each owning 16 of the HD layer's 379 texture slots; every group, slot range and slot table is in use or packed against... |
 | [HdSheetAndClassicPaletteLoading](HdSheetAndClassicPaletteLoading.md) | engine (sprite sheets and palettes) | How a sprite number becomes a sheet and a palette: a g2d entry pair through the HD table and the pack's unchecked index table, and a palette from the classic file named in the classic table. |
 | [HdSheetFromSlotColoursFromRecord](HdSheetFromSlotColoursFromRecord.md) | engine (Enhanced battle sprite) | In Enhanced a pool's HD sheet comes from its sheet slot (the g2d entry) while its colours come from the pool record's palette. |
@@ -247,6 +248,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [LookSumSeesTheBaseJob](LookSumSeesTheBaseJob.md) | engine (portrait look index) | Five functions compute a save unit's portrait look index from its job byte (2 * job - 52, + 1 for marker 0x81), each against its own copy of the portrait code words. |
 | [MagicGunPicksOneOfThreeSpells](MagicGunPicksOneOfThreeSpells.md) | engine (formula 4, magic guns) | A magic gun rolls 0..99: below 10 it casts the strongest of its element's three spells, below 40 the middle one, else the weakest. |
 | [MapBackgroundColourPairOverride](MapBackgroundColourPairOverride.md) | engine (map block light command 50, Map variation element +0x38..+0x42) | A variation element can replace the two background colours that the map block's light command sets; the pair is then written into the colours of four vertices as a two-colour gradient. |
+| [MapCasesByNumberWithoutEffectInHd](MapCasesByNumberWithoutEffectInHd.md) | engine (battle maps) | Most of what the code does for single maps by number is for the original polygons or the classic mode and never runs on an HD map. |
 | [MapCornerPatchLists](MapCornerPatchLists.md) | engine (battle map loader) | The table battle.scripted_actor_presets is not a unit preset list: it is the corner weld list of battle map 50, and the map loader applies the list of the loaded map (maps 22, 27, 30, 47 and 50 have one). |
 | [MapDrawListRowsAreSearchedLinearlyToABoundOfFifty](MapDrawListRowsAreSearchedLinearlyToABoundOfFifty.md) | engine (battle map draw lists) | MapDrawLists_Load clears two 513-byte bitsets, then searches the 50 rows of the draw-list table for the row whose 16-bit map id equals the loaded map and sets, for each 0xFFFF-terminated list the row points at, the... |
 | [MapFacesAreNamedByPlace](MapFacesAreNamedByPlace.md) | engine (battle map drawing) | Tables and code name a face of the map's model by its number among the faces of its kind, so the order of the faces in the mesh file has a meaning. |

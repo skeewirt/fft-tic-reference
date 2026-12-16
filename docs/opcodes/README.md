@@ -45,7 +45,7 @@ The event script language: one flat data record per opcode (format: docs/guides/
 | `0x24` | NoOp24 | 0 | V | Does nothing: the interpreter skips over it (it shares an empty case with 0x23). |
 | `0x25` |  | 4 | V | Stores its two 16-bit operands into two 16-bit globals. |
 | `0x26` |  | 2 | V | For each of the task slots 1 to 16 that is in use, has task kind 2 and whose first parameter equals the operand, changes its task kind to 1. |
-| `0x27` | WaitUntilFlagCleared | 0 | V | Sets a global word to 1 and waits frame by frame until that word reads zero, then continues. |
+| `0x27` | ReloadMap | 0 | V | Loads the battle map again for the present state of the scene and waits until that is done: the files and tiles of the arrangement in variable 48 (112 on the floors of the Deep Dungeon), the weather (35) and the... |
 | `0x28` | StartUnitWalkPath | 8 | V | Immediately, SceneCallback_Dispatch mode 1 runs EventBlock_ApplyOperands: when the unit resolves, a route search over the battle map's tiles (map size and tile table checks, movement costs) is run from the unit's... |
 | `0x29` | WaitForUnitIdle | 2 | V | Calls a helper routine with its 16-bit operand and the value 1, then continues. |
 | `0x2A` | StartParallelBlockB | 0 | V | Starts a scene task with the operand block as its data, then continues at the next 0x2B instruction, skipping the instructions between. |
@@ -69,8 +69,8 @@ The event script language: one flat data record per opcode (format: docs/guides/
 | `0x3C` | SetWeather | 2 | V | Stores its operand in a global and waits two frames, then waits until a pending flag clears; the scene's per-frame service reads the global as the weather: the low nibble selects the weather, a value without the... |
 | `0x3D` | RemoveUnit | 2 | V | Looks up the unit named by its operand; if found, it waits while the unit's activity byte (record offset 168) is nonzero, then unlinks the unit's record from the unit list and, when the unit occupies a preview slot... |
 | `0x3E` | RampColorPath | 9 | I | Starts a task that moves three values in a straight line from the start triple to the end triple, two frames per step, passing them with the first operand to a helper at every step; continues without waiting. |
-| `0x3F` |  | 4 | V | Sets the low four bits of a byte in an 8-byte-stride per-tile table; the entry is picked from the three signed operand bytes and a width byte. |
-| `0x40` | OverrideMapTile | 5 | I | Picks an entry of the per-tile table from three signed index bytes, stores operand 4 in one of its byte fields, copies the low bit of operand 3 into a flag bit, and sets the low six bits of its first byte to 0x15... |
+| `0x3F` | SetTileTurn | 4 | V | Changes the low four bits of byte 7 of one tile of the battle map: the camera corners (low camera) from which the tile cannot be seen, so that the camera turns away from them. |
+| `0x40` | OverrideMapTile | 5 | V | Changes one tile of the battle map at once: its height, whether one can stand there, and the cursor may go there. |
 | `0x41` | StartCounterTask | 4 | V | Starts a task that never returns by itself: it adds operand 1 to a shared 16-bit counter every operand-2 frames and adds operand 3 once every operand-4 frames; the instruction continues without waiting. |
 | `0x42` | StopKind13Task | 0 | V | Waits one frame, then, if a running task of kind 13 other than this one exists, clears its entry pointer and a status word for it; when no such task exists and a global dword is zero, it calls the same helper with no... |
 | `0x43` | RunSceneSetupStep | 1 | V | After a four-frame wait it runs the set-up branch chosen by the mode byte; modes 1 and 6 are skipped while scene variable 508 is nonzero, mode 6 hands its mode on to the mode 15 branch and mode 14 hands on the last... |
@@ -206,12 +206,12 @@ The event script language: one flat data record per opcode (format: docs/guides/
 | `0xC5` | CharaRenderLoadRecordTimed | 8 | V | When the first operand is nonzero, loads the table-227 record for it into the renderer block and stores the second operand as a float time value in that block. |
 | `0xC6` | CharaRenderSetSlotTimed | 8 | V | Stores the resolver's result as a 16-bit slot value in the renderer block, sets a changed flag when it differs from the previous slot, sets a flag byte to 1, stores the second operand as a float time value, and... |
 | `0xC7` |  | 16 | V | Writes its four operand values into the character renderer's state block (three floats and a duration in seconds) and sets a fixed flag dword there. |
-| `0xC8` | StartMapNodeTextureBlend | 8 | I | Starts a timed record for one of the map mesh's 32 nodes (12-byte records after the node fade records): state 1 with the frame count in operand 2. |
+| `0xC8` | FadeMapPartLight | 8 | V | Fades the light pictures of one part of the HD map from the first to the second: from layer 1 of its RefinedBgTexture rows to layer 2, over the frames of operand 2, and leaves it there. |
 | `0xC9` | SetUiByte185 | 1 | V | Stores the operand in the byte at offset 185 of a global UI object. |
 | `0xCA` | SetUiFlagOnLanguageMatch | 1 | V | When the enhanced-edition flag is 1 and the mask matches the current language, sets byte 184 of a UI object to 1. |
 | `0xCB` | SetPostEffectGlare | 8 | V | When operand 1 is nonzero, loads that key's PostEffectGlare row (table 256: the glare setting of the picture) into the renderer's post-effect state with EventCharaSprite_SetTable256Entry, and sets the change time to... |
-| `0xCC` | StartMapNodeFrameAnimation | 12 | I | For one of the map mesh's 32 nodes: when operand 2 is zero sets the node's 20-byte record to state 1 (stopped); otherwise sets bit 0 of the node's 36-byte flag entry and starts the record (state 2) with operand 2 as... |
-| `0xCD` | SetMapAnimationState | 8 | I | Rewrites one of the map renderer's 32 animation-track records (97,244 bytes each): copies the track's key from the companion table, sets its state to 1 when operand 2 is 1 and to 2 otherwise, and clears its two... |
+| `0xCC` | FadeMapPart | 12 | V | Makes one part of the HD map fade in or fade out over the frames of operand 2. |
+| `0xCD` | SetMapAnimationState | 8 | V | Starts one of the HD map's picture animations from its first step, or puts it back there and stops it. |
 | `0xCE` | SetUiFlag45 | 1 | V | Sets the byte at offset 45 of a global object to 1 when the operand is nonzero, otherwise to 0. |
 | `0xCF` | ReleasePendingPair | 0 | V | Passes each nonzero value of a global pending pair to a routine that removes that id from its tables, then zeroes both values and a further pending dword. |
 | `0xD0` | JumpForwardIfVar0Zero | 1 | V | Conditional jump: when variable 0 is zero, scans forward from the next instruction for the first 0xD2 or 0xD4 instruction whose key byte equals the operand and continues after it; otherwise does nothing. |

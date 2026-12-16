@@ -21,6 +21,7 @@ One row of the nxd.refined_bg_anim table (data table). The key is not stored in 
 ## Referenced by
 
 - Described by tables: [NxdDataRefinedBgAnim](../tables/NxdDataRefinedBgAnim.md)
+- Observed behaviours: [HdDoorsOpenByEventNumber](../behaviors/HdDoorsOpenByEventNumber.md)
 
 ## Notes
 
