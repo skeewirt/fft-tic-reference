@@ -22,7 +22,7 @@ Playing a bank's sound walks a chain: Sound, Sequence, Track, Material. The Soun
 - V (code): a Track of class 2 (SoundTrack) plays another Sound instead of a Material: +4 is then that Sound's index (sub_14058F760). Every stock Track is class 1.
 - V (code): a stop with a fade ends the running Tracks over the fade time. With Sound flag 0x80 of +0x19 the stop lets the active repeats finish instead. With flag 1 of +0x51 a stop without a fade time uses the header's own fade time (+0x58).
 - V (code): up to four macros of the driver configuration can be attached to a Sound: at its start, at its stop, at every update and at its end (Sound header +0x0A, +0x0B, +0x52, +0x4F).
-- V (data): in every stock bank read, a take plays at most one Track, with one exception: the third take of sound 616 of sound.sab plays Track 766 for 5.0 s and then Track 768 for 1.288 s.
+- V (data): in every stock bank read, a take plays at most one Track, with one exception: the second take of sound 616 of sound.sab plays Track 766 for 5.0 s and then Track 768 for 1.288 s.
 
 ## Notes
 

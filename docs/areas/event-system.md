@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 355, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 48, Tables: 29.
+Functions: 357, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 48, Tables: 29.
 
-## Functions (355)
+## Functions (357)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -293,6 +293,8 @@ Functions: 355, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [SoundMacro_RunForSlot](../functions/SoundMacro_RunForSlot.md) | `0x140533E10` | Runs the driver macro a Sound names for one moment of its life. |
 | [SoundSequence_RunCommands](../functions/SoundSequence_RunCommands.md) | `0x14053B7F0` | Runs the commands of one playing Sequence: starts and stops its Track, waits, repeats and waits for values. |
 | [SoundTrack_RunCommands](../functions/SoundTrack_RunCommands.md) | `0x14058C570` | Runs the commands of one playing Track: the moves of its volume, pitch and panning. |
+| [SoundVoice_FillBuffers](../functions/SoundVoice_FillBuffers.md) | `0x1405421F0` | Keeps a playing voice supplied: hands the mixer the next piece of the Material's audio until two pieces wait. |
+| [SoundVoice_Start](../functions/SoundVoice_Start.md) | `0x140542CE0` | Prepares one voice to play a Material: opens its stream by codec, jumps to the start time, and creates the mixer's source voice with the buses. |
 | [sub_1401D80A8](../functions/sub_1401D80A8.md) | `0x1401D80A8` | GameSoundManager_PlayCue: plays one common-bank sound id on a game channel by creating its GameSoundResource and recording the id in the per-channel array. |
 | [sub_1401D9174](../functions/sub_1401D9174.md) | `0x1401D9174` | Starts a background music transition: looks the transition up in the BGMTransition table and binds the music id of the sound entry it names to slot 1. |
 | [sub_1401DEC14](../functions/sub_1401DEC14.md) | `0x1401DEC14` | Walks the inline text of an event instruction: it steps byte by byte, handles the three control codes it knows, measures each text run and advances to the next instruction. |

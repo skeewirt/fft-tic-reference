@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3323 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3325 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -2308,6 +2308,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SoundManager_Update](SoundManager_Update.md) | `0x1401D6988` | [UI framework](../areas/ui-framework.md) | The sound manager's per-frame update: advances the voice list and the two music transition countdowns. |
 | [SoundSequence_RunCommands](SoundSequence_RunCommands.md) | `0x14053B7F0` | [Event system](../areas/event-system.md) | Runs the commands of one playing Sequence: starts and stops its Track, waits, repeats and waits for values. |
 | [SoundTrack_RunCommands](SoundTrack_RunCommands.md) | `0x14058C570` | [Event system](../areas/event-system.md) | Runs the commands of one playing Track: the moves of its volume, pitch and panning. |
+| [SoundVoice_FillBuffers](SoundVoice_FillBuffers.md) | `0x1405421F0` | [Event system](../areas/event-system.md) | Keeps a playing voice supplied: hands the mixer the next piece of the Material's audio until two pieces wait. |
+| [SoundVoice_Start](SoundVoice_Start.md) | `0x140542CE0` | [Event system](../areas/event-system.md) | Prepares one voice to play a Material: opens its stream by codec, jumps to the start time, and creates the mixer's source voice with the buses. |
 | [SpellMessage_Find](SpellMessage_Find.md) | `0x1400F89C0` | [Battle](../areas/battle.md) | Finds the SpellMessage row of a voice pattern for an ability. |
 | [Splash_CreateWindow](Splash_CreateWindow.md) | `0x14002EDC8` | [Application and startup](../areas/app-startup.md) | Creates the splash window: loads a bitmap resource, registers a window class and shows a centred window of the bitmap's size. |
 | [SpriteAnim_Step](SpriteAnim_Step.md) | `0x14038EDD4` | [UI framework](../areas/ui-framework.md) | Advances one opening / title sprite animation by a tick and queues the cells of its current frame. |

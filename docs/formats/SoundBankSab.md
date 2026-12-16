@@ -39,11 +39,11 @@ SEAD sound bank (tag sabf, version 2): every sound effect, music track, voice li
 | <a id="sound: volume"></a>sound + 0x0C | sound: volume | `f32` | V | Base volume, multiplied with every other volume. 0.8 for most common sounds, 0.5 to 0.72 for most music, 1.0 for movies. |
 | <a id="sound: cycle time min, max"></a>sound + 0x10 | sound: cycle time min, max | `u32 x 2` | V | Milliseconds; kind 4 only. 0 in stock. |
 | <a id="sound: cycle group limit"></a>sound + 0x18 | sound: cycle group limit | `u8` | V | Kind 4 only: the most weighted groups that play at once. 0 in stock. |
-| <a id="sound: flags"></a>sound + 0x19 | sound: flags | `u8` | V | 1 or 8: ignore requests to change the pan angle; 4: the sound loops (set on exactly the stock sounds whose stream has a loop); 8: play on the centre speaker; 0x20: kind 2 may repeat its last take; 0x80: a stop lets the active repeats finish. Bits 2, 0x10 and 0x40 are read too; their effect is not known. |
+| <a id="sound: flags"></a>sound + 0x19 | sound: flags | `u8` | V | 1 or 8: ignore requests to change the pan angle; 4: set on exactly the stock sounds whose stream has a loop (copied to the start preset; looping itself does not need it); 8: play on the centre speaker; 0x20: kind 2 may repeat its last take; 0x80: a stop lets the active repeats finish. Bits 2, 0x10 and 0x40 are read too; their effect is not known. |
 | <a id="sound: take table offset"></a>sound + 0x1A | sound: take table offset | `u16` | V | Offset of the SoundSequenceInfo table, from the start of the Sound. |
 | <a id="sound: preset float"></a>sound + 0x1C | sound: preset float | `f32` | ? | 30.0 in every stock Sound; copied to the start preset. |
 | <a id="sound: bus"></a>sound + 0x20 | sound: bus | `u8` | V | Output bus id of the driver configuration: 4 SpeedChange_SE (common sounds, jingles), 5 SpeedChange_VOICE (voices), 6 BGM (music), 1/2/3 the analysis buses (movie bgm/se/voice), 8 NormalSpeed_SE (two UI sounds), 9 NormalSpeed_VOICE (four voice sounds). An id with no bus falls back to bus 0. |
-| <a id="sound: output mask"></a>sound + 0x22 | sound: output mask | `u8` | V | Which outputs the sound plays on: 1 or 2 its bus and sends; 4, 8 and 16 three outputs the driver creates itself. 1 in every stock Sound. |
+| <a id="sound: output mask"></a>sound + 0x22 | sound: output mask | `u8` | V | Which outputs the sound plays on, as bits: 1 its bus and sends, 2 and 8 two outputs the driver creates itself. 1 in every stock Sound. |
 | <a id="sound: name length"></a>sound + 0x23 | sound: name length | `u8` | V | Length of the Sound's name without its final zero. |
 | <a id="sound: duration"></a>sound + 0x24 | sound: duration | `f32` | V | Seconds: the longest take. |
 | <a id="sound: send bus ids"></a>sound + 0x30 | sound: send bus ids | `u8[4]` | V | Extra buses the sound is also sent to. |
@@ -81,15 +81,15 @@ SEAD sound bank (tag sabf, version 2): every sound effect, music track, voice li
 | <a id="material: version"></a>material + 0x00 | material: version | `u8` | V | 1. |
 | <a id="material: header size"></a>material + 0x02 | material: header size | `u16` | V | 0x20. |
 | <a id="material: channels"></a>material + 0x04 | material: channels | `u8` | V | 2 stereo, 1 mono, 0 empty. |
-| <a id="material: codec"></a>material + 0x05 | material: codec | `u8` | V | 7 HCA, 0 empty. An empty Material is the 32-byte header alone. |
+| <a id="material: codec"></a>material + 0x05 | material: codec | `u8` | V | 7 HCA (every stock stream), 1 PCM (signed 16-bit, interleaved), 2 ADPCM (the Microsoft form), 0 empty. An empty Material is the 32-byte header alone. |
 | <a id="material: id"></a>material + 0x06 | material: id | `u16` | V | The material index; 0 when empty. |
 | <a id="material: sample rate"></a>material + 0x08 | material: sample rate | `u16` | V | 48000, 44100 or 22050. |
-| <a id="material: loop start, end"></a>material + 0x0C | material: loop start, end | `u32 x 2` | V | Samples, 0 without a loop. With D the encoder delay and P the padding of the HCA header: start = start block x 1024 - D + 128; end = (end block + 1) x 1024 - D - P - 1. |
-| <a id="material: frame data offset"></a>material + 0x14 | material: frame data offset | `u32` | V | From +0x20: 16 plus the HCA header size. |
-| <a id="material: frame data size"></a>material + 0x18 | material: frame data size | `u32` | V | Bytes of HCA frames, without the HCA header. |
+| <a id="material: loop start, end"></a>material + 0x0C | material: loop start, end | `u32 x 2` | V | First and last sample of the loop, 0 without one. For an HCA stream, with D the encoder delay and P the padding of the HCA header: start = start block x 1024 - D + 128; end = (end block + 1) x 1024 - D - P - 1. |
+| <a id="material: audio data offset"></a>material + 0x14 | material: audio data offset | `u32` | V | From +0x20 to the first audio byte. HCA: 16 plus the HCA header size. PCM: 0 when the samples follow the header. |
+| <a id="material: audio data size"></a>material + 0x18 | material: audio data size | `u32` | V | Bytes of samples or frames, without the HCA header. |
 | <a id="material: number"></a>material + 0x1C | material: number | `u32` | V | Data: the material index in the multi-sound banks, the line number in single voice lines, a number of its own in music banks. |
-| <a id="material: stream info"></a>material + 0x20 | material: stream info | `u16[8]` | V | 0x1001, HCA header size, HCA frame size, loop start block, loop end block, encoder delay, 0, 0. |
-| <a id="material: hca stream"></a>material + 0x30 | material: HCA stream | `HCA` | V | A whole CRI HCA file, version 2.0, not encrypted in any stock bank read. |
+| <a id="material: hca info"></a>material + 0x20 | material: HCA info | `struct[16]` | V | Codec 7: +0 u8 1, +1 u8 its size 16, +2 u16 HCA header size, +4 u16 HCA frame size, +6 u16 loop start block, +8 u16 loop end block, +10 u16 encoder delay, +12 u8 1: decoded by the HCA mixer, +13 u8 1: the frames are scrambled (each byte combined by XOR with a 256-byte table, starting at the frame's offset plus the material number). The last two are 0 in every stock bank read. |
+| <a id="material: hca stream"></a>material + 0x30 | material: HCA stream | `HCA` | V | Codec 7: a whole CRI HCA file, version 2.0, not encrypted in any stock bank read. |
 
 ## Behavior
 
@@ -98,6 +98,8 @@ SEAD sound bank (tag sabf, version 2): every sound effect, music track, voice li
 - V (data): the other families are 100 music banks, 86 movie banks and 14,355 voice banks; 171 of the voice banks (304 files with both languages) hold many cues, every other one holds a single sound.
 - V (data): a Material can be shared: in sound.sab 98 Tracks use Material 683, in novel.sab 44 use Material 80. No Sequence and no Track id is shared inside a bank.
 - V (data): 26 Sequences of sound.sab hold only the end command: such a take plays nothing.
+- V (code, seen live 2026-12-15): the driver plays a PCM stream as well as an HCA one. An effect in mono at 44100 Hz played once and ended; a song in PCM looped, its next pass asked for every 3.000 s, the length of its loop. A loop needs only the Material's loop points: a Track always starts its voice with looping allowed (sub_14058F020).
+- V (code): an ADPCM stream has its own info at +0x20: +4 u16 block size, +8 u32 and +12 u32 first and last sample of the loop; a block holds 2 x size / channels - 12 samples.
 
 ## Referenced by
 
