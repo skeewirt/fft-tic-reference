@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3344 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3354 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -539,6 +539,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [CustomResourceHandle_Ctor](CustomResourceHandle_Ctor.md) | `0x1403BA5B4` | [Graphics](../areas/graphics.md) | Constructor of the base 'custom' resource handle: runs the base ResourceHandle constructor, sets the CustomResourceHandle vtable and clears its extra fields. |
 | [DateBits_Store9](DateBits_Store9.md) | `0x1402CD274` | [Errands](../areas/errands.md) | Stores a date (month, day) as 9 bits at position 9 * index of a bit array: the errand finish dates and the treasure find dates. |
 | [Debug_DetectCaptureTools](Debug_DetectCaptureTools.md) | `0x140082894` | [Application and startup](../areas/app-startup.md) | Returns 1 when a known graphics-capture/injection layer is loaded, or when a GPU/COM query on `hostObject+3504` succeeds. |
+| [DeepDungeon_FinishLightChange](DeepDungeon_FinishLightChange.md) | `0x14020D730` | [Battle](../areas/battle.md) | Waits for the map's light to be loaded again, then gives the units their status colours back. |
+| [DeepDungeon_StartLightChange](DeepDungeon_StartLightChange.md) | `0x140202930` | [Battle](../areas/battle.md) | Makes a floor of the Deep Dungeon lighter or darker when the number of crystals on it has changed. |
 | [DeepDungeonDetail_Fill](DeepDungeonDetail_Fill.md) | `0x140161C70` | [UI framework](../areas/ui-framework.md) | Fills the deep-dungeon detail panel: name and description. |
 | [DeepDungeonList_DrawRow](DeepDungeonList_DrawRow.md) | `0x140161704` | [UI framework](../areas/ui-framework.md) | Draws one row of the deep-dungeon list: the row's name in the 'Title' part. |
 | [Deflate_Init2](Deflate_Init2.md) | `0x14040E9B0` | [Data access](../areas/data.md) | Initialises a deflate compression stream (the embedded zlib-style compressor): validates the arguments, allocates the 5920-byte state and its buffers, then resets the stream. |
@@ -1713,10 +1715,13 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MapBlock_ApplyLayerCommand](MapBlock_ApplyLayerCommand.md) | `0x1402523B0` | [Battle](../areas/battle.md) | Applies one layer's records of the loaded map block to the draw tables and, for layer 0 in the enhanced graphics mode, starts the map mesh, texture and anim loads. |
 | [MapBlock_LoadStateFile](MapBlock_LoadStateFile.md) | `0x140252214` | [Battle](../areas/battle.md) | Loads the resource file of the map for the scene's present state while the map is already up (a gate that opens, rain that starts). |
 | [MapBlock_LoadTask](MapBlock_LoadTask.md) | `0x1402516BC` | [Battle](../areas/battle.md) | The map load task: reads a map's block, picks the files its requests name for the current state of the scene, loads them and runs the block's commands. |
+| [MapBlock_ReadMotions](MapBlock_ReadMotions.md) | `0x14025080C` | [Battle](../areas/battle.md) | Copies one block of a map's motion data into the scene: the poses, the steps or what the layers hang on. |
+| [MapBlock_ResetScene](MapBlock_ResetScene.md) | `0x14024BD34` | [Battle](../areas/battle.md) | Clears the scene of the last battle map before a new one is loaded. |
 | [MapBlock_RunCommand](MapBlock_RunCommand.md) | `0x1402509E8` | [Battle](../areas/battle.md) | Runs one command record of the loaded map block (layers, camera, palettes, lights) and dispatches the layer commands to MapBlock_ApplyLayerCommand. |
 | [MapBlock_StepCommand](MapBlock_StepCommand.md) | `0x1402514E0` | [Battle](../areas/battle.md) | Runs one command record of the map block when its condition holds, and moves on to the next. |
 | [MapBlock_TestCondition](MapBlock_TestCondition.md) | `0x1402509A8` | [Battle](../areas/battle.md) | Compares the scene's state word with the one a map block record names. |
 | [MapDrawLists_Load](MapDrawLists_Load.md) | `0x140249CB8` | [Battle](../areas/battle.md) | Fills the two map draw-index bitsets from the per-map index lists of the current battle map. |
+| [MapLayer_StepSequences](MapLayer_StepSequences.md) | `0x14024E88C` | [Battle](../areas/battle.md) | Moves the battle map's layers 1 to 8 (windmills, gates, bells) one step on in the motion each one runs. |
 | [MapMesh_ApplyCornerPatches](MapMesh_ApplyCornerPatches.md) | `0x140348038` | [UI framework](../areas/ui-framework.md) | Applies the loaded battle map's corner weld list: each record welds a corner of a map quad to a vertex of a map triangle and hides that triangle. |
 | [MapMesh_ApplyPolygonRows](MapMesh_ApplyPolygonRows.md) | `0x1400C9DCC` | [Battle](../areas/battle.md) | Rebuilds the per-polygon override arrays from the RefinedBgMeshPolygon rows of the loaded map whenever the battle state value or the loaded map changed. |
 | [MapMesh_CopyCornerPatch](MapMesh_CopyCornerPatch.md) | `0x140347FE8` | [Battle](../areas/battle.md) | Writes one copied texture coordinate pair into the corner of a map quad record. |
@@ -1730,6 +1735,9 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MapMesh_NodeMode](MapMesh_NodeMode.md) | `0x1400C9324` | [Graphics](../areas/graphics.md) | Returns the fade mode of a mesh node: the RefinedBgMeshNode row's dword +8, or 0 when the node has no row. |
 | [MapMesh_PickLevel](MapMesh_PickLevel.md) | `0x1400D9F08` | [Battle](../areas/battle.md) | Tells which level of a tile a point of the map belongs to, for a face that names no tile. |
 | [MapMesh_Reset](MapMesh_Reset.md) | `0x1400CA258` | [Battle](../areas/battle.md) | Clears the mesh set: node arrays, layer data and counts. |
+| [MapMesh_ResetFaceLight](MapMesh_ResetFaceLight.md) | `0x14024B968` | [Battle](../areas/battle.md) | Puts the light of the map's faces back to what the map says. |
+| [MapMesh_SetFaceLight](MapMesh_SetFaceLight.md) | `0x140249D8C` | [Battle](../areas/battle.md) | Switches the faces of the battle map between the scene's light and their own colour, or paints the ones with their own colour. |
+| [MapMesh_SetFaceWords](MapMesh_SetFaceWords.md) | `0x1402555A0` | [Battle](../areas/battle.md) | Command 44 of a map's resource file: gives the faces of the original polygons their flag words and the unlit ones their neutral colour. |
 | [MapMesh_StockNodeOffset](MapMesh_StockNodeOffset.md) | `0x1400C8D94` | [Battle](../areas/battle.md) | A hard-coded list of position offsets for single nodes of nine stock maps; 0 for every other map and node. |
 | [MapMesh_TileOfQuad](MapMesh_TileOfQuad.md) | `0x1400DA198` | [Battle](../areas/battle.md) | The tile (x, y, level) a quad of the map mesh belongs to. |
 | [MapMesh_TileOfTriangle](MapMesh_TileOfTriangle.md) | `0x1400D9F88` | [Battle](../areas/battle.md) | The tile (x, y, level) a triangle of the map mesh belongs to. |
@@ -2137,6 +2145,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneColourPair_WriteVertexColours](SceneColourPair_WriteVertexColours.md) | `0x14024A6E8` | [Battle](../areas/battle.md) | Writes the scene's two-colour pair (qword_14114A4E8) into the colour entries of four vertices of a render block, a two-colour vertical gradient. |
 | [SceneGroup_ResolveId](SceneGroup_ResolveId.md) | `0x140240888` | [Event system](../areas/event-system.md) | Reads an operand id and decides whether it names one unit or a group: ids 1 to 255 are resolved to a unit id, and ids 0 and 256 and up select a group mode for SceneUnit_TestGroupMember. |
 | [SceneGroup_SetFlag04](SceneGroup_SetFlag04.md) | `0x140241F54` | [Event system](../areas/event-system.md) | The shared body of opcodes 0x6C and 0x6D: sets or clears bit 0x04 of byte +143 of each unit selected by the operand. |
+| [SceneLight_SetAmbient](SceneLight_SetAmbient.md) | `0x14024A068` | [Battle](../areas/battle.md) | Sets the running ambient colour of the scene. |
+| [SceneLight_SetLights](SceneLight_SetLights.md) | `0x140249F58` | [Battle](../areas/battle.md) | Sets the three running lights of the scene. |
 | [SceneLoop_Run](SceneLoop_Run.md) | `0x140331C14` | [Application and startup](../areas/app-startup.md) | The normal scene loop: it seeds the scene from the mode argument, dispatches one scene task per frame until scene flag bit 0 clears, then returns the hand-over code the task left in `dword_141876F94`. |
 | [SceneLoop_RunAlt](SceneLoop_RunAlt.md) | `0x14039DCE8` | [Application and startup](../areas/app-startup.md) | The alternate scene bootstrap: it performs the scene reset inline (without `Scene_Init`), loads the 0x8800-byte run of data kind 877 starting at sector 101 into the scene buffer, pushes scene task 9, and runs the... |
 | [SceneMsgTask_Run](SceneMsgTask_Run.md) | `0x140231D7C` | [Event system](../areas/event-system.md) | Scene task that reads the current scene's message word and dispatches a message descriptor built from it. |

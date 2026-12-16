@@ -9627,6 +9627,42 @@
       },
       "doc": "docs/functions/DeepDungeonList_DrawRow.md"
     },
+    "DeepDungeon_FinishLightChange": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:e5bd1f21e252dd101df5f653ff507ff2ddcb55a666ddca796ca52f229fbeea2a",
+            "insn_count": 31,
+            "mnemonics": "sha256:df66cf519b50fa92fb571869de78be36628bfdfc1dd7612067bb3679758f41c1",
+            "size": 117
+          },
+          "nargs": 0,
+          "rva": "0x20d730",
+          "size": 117
+        }
+      },
+      "doc": "docs/functions/DeepDungeon_FinishLightChange.md"
+    },
+    "DeepDungeon_StartLightChange": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:7819871d6ea7a7ed27ac61f6bfd74e4c08184b5408e85c5eb83c359fc29c1785",
+            "insn_count": 47,
+            "mnemonics": "sha256:0deb57d4917b2756c6a4b0e4030596b6732cbf8b25bbdeffc63fb8b9bb1e5db3",
+            "size": 169
+          },
+          "nargs": 0,
+          "rva": "0x202930",
+          "size": 169
+        }
+      },
+      "doc": "docs/functions/DeepDungeon_StartLightChange.md"
+    },
     "Deflate_Init2": {
       "area": "data",
       "builds": {
@@ -30693,6 +30729,42 @@
       },
       "doc": "docs/functions/MapBlock_LoadTask.md"
     },
+    "MapBlock_ReadMotions": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:9b2bc0f426a8f06c8c159fa771d4d33b497b3fdf985477cc5bae90b4392bc2b5",
+            "size": 410
+          },
+          "nargs": 1,
+          "rva": "0x25080c",
+          "size": 410
+        }
+      },
+      "doc": "docs/functions/MapBlock_ReadMotions.md"
+    },
+    "MapBlock_ResetScene": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:6225f09ab4e7e51c68759009bec41f7987f5da17d165e4e0aae54b9cdc5eff4c",
+            "insn_count": 48,
+            "mnemonics": "sha256:46d85ea5d8fbc7ffe69476cae50ee7086abe6aa1584b1ce5b84d68686cfdedba",
+            "size": 818
+          },
+          "nargs": 0,
+          "rva": "0x24bd34",
+          "size": 818
+        }
+      },
+      "doc": "docs/functions/MapBlock_ResetScene.md"
+    },
     "MapBlock_RunCommand": {
       "area": "battle",
       "builds": {
@@ -30764,6 +30836,24 @@
         }
       },
       "doc": "docs/functions/MapDrawLists_Load.md"
+    },
+    "MapLayer_StepSequences": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:5dbce47e392f240a5d28df3e218760d6cb1e16d69070437618f700d76d67cd88",
+            "size": 3347
+          },
+          "nargs": 0,
+          "rva": "0x24e88c",
+          "size": 3347
+        }
+      },
+      "doc": "docs/functions/MapLayer_StepSequences.md"
     },
     "MapMesh_ApplyCornerPatches": {
       "area": "ui-framework",
@@ -30998,6 +31088,60 @@
         }
       },
       "doc": "docs/functions/MapMesh_Reset.md"
+    },
+    "MapMesh_ResetFaceLight": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:c971a13bde4d3c2623cdfcbff1b3b190569d5f9123fc5512e822dd7b37440088",
+            "insn_count": 41,
+            "mnemonics": "sha256:ac167b6125e76ce8692f6c0bf562f8e6f4a2838c08045ffa51ffabf335541702",
+            "size": 187
+          },
+          "nargs": 1,
+          "rva": "0x24b968",
+          "size": 187
+        }
+      },
+      "doc": "docs/functions/MapMesh_ResetFaceLight.md"
+    },
+    "MapMesh_SetFaceLight": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:4de5f7ea0fdbacf4936c2d8fc8397cc3d14aa40ea2541ffc930f8a6dda4a8da8",
+            "size": 457
+          },
+          "nargs": 1,
+          "rva": "0x249d8c",
+          "size": 457
+        }
+      },
+      "doc": "docs/functions/MapMesh_SetFaceLight.md"
+    },
+    "MapMesh_SetFaceWords": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:eb05a80d169952f46654d058266471b26dbe646843361550122b172058c88e46",
+            "size": 589
+          },
+          "nargs": 1,
+          "rva": "0x2555a0",
+          "size": 589
+        }
+      },
+      "doc": "docs/functions/MapMesh_SetFaceWords.md"
     },
     "MapMesh_StockNodeOffset": {
       "area": "battle",
@@ -38555,6 +38699,42 @@
         }
       },
       "doc": "docs/functions/SceneGroup_SetFlag04.md"
+    },
+    "SceneLight_SetAmbient": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 15,
+            "mnemonics": "sha256:f26a5331c1b063f7ef04bdaf55d6c9adf3e2a3b64886bbeb4843ab1d39b92575",
+            "size": 71
+          },
+          "nargs": 4,
+          "rva": "0x24a068",
+          "size": 71
+        }
+      },
+      "doc": "docs/functions/SceneLight_SetAmbient.md"
+    },
+    "SceneLight_SetLights": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:375f263ada74324e3ac46b9d153ac4c660ae0dabbe2a9d527fce0e85d14d9694",
+            "size": 270
+          },
+          "nargs": 2,
+          "rva": "0x249f58",
+          "size": 270
+        }
+      },
+      "doc": "docs/functions/SceneLight_SetLights.md"
     },
     "SceneLoop_Run": {
       "area": "app-startup",

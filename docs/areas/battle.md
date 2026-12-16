@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 675, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 135, Tables: 94.
+Functions: 685, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 138, Tables: 94.
 
-## Functions (675)
+## Functions (685)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -240,6 +240,8 @@ Functions: 675, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [ContinuousConfirm_UpdateMarker](../functions/ContinuousConfirm_UpdateMarker.md) | `0x14015095C` | Keeps the party marker's walking sprite pointing the right way while it moves along the route. |
 | [CursorTile_ProjectToScreen](../functions/CursorTile_ProjectToScreen.md) | `0x14026FEC8` | Projects the cursor tile's centre to the screen and stores it for the camera dead-zone test. |
 | [CursorUnit_TopPoint](../functions/CursorUnit_TopPoint.md) | `0x1402643F8` | Projects the point above the unit at the cursor tile: the unit's base plus its shape height along the renderer's direction vector. |
+| [DeepDungeon_FinishLightChange](../functions/DeepDungeon_FinishLightChange.md) | `0x14020D730` | Waits for the map's light to be loaded again, then gives the units their status colours back. |
+| [DeepDungeon_StartLightChange](../functions/DeepDungeon_StartLightChange.md) | `0x140202930` | Makes a floor of the Deep Dungeon lighter or darker when the number of crystals on it has changed. |
 | [DeployCell_CompareRank](../functions/DeployCell_CompareRank.md) | `0x1401F5208` | qsort comparator over deployment cell indices: orders them by the rank byte of the cell. |
 | [Deployment_AreaOfPlacedUnit](../functions/Deployment_AreaOfPlacedUnit.md) | `0x1401EE734` | Returns the deployment area (0 or 1) that placed party entry n stands in, or -1. |
 | [Deployment_CompactPlaced](../functions/Deployment_CompactPlaced.md) | `0x1401EE6DC` | Moves the placed party indices of the deployment state to the front of their array. |
@@ -415,10 +417,13 @@ Functions: 675, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [MapBlock_ApplyLayerCommand](../functions/MapBlock_ApplyLayerCommand.md) | `0x1402523B0` | Applies one layer's records of the loaded map block to the draw tables and, for layer 0 in the enhanced graphics mode, starts the map mesh, texture and anim loads. |
 | [MapBlock_LoadStateFile](../functions/MapBlock_LoadStateFile.md) | `0x140252214` | Loads the resource file of the map for the scene's present state while the map is already up (a gate that opens, rain that starts). |
 | [MapBlock_LoadTask](../functions/MapBlock_LoadTask.md) | `0x1402516BC` | The map load task: reads a map's block, picks the files its requests name for the current state of the scene, loads them and runs the block's commands. |
+| [MapBlock_ReadMotions](../functions/MapBlock_ReadMotions.md) | `0x14025080C` | Copies one block of a map's motion data into the scene: the poses, the steps or what the layers hang on. |
+| [MapBlock_ResetScene](../functions/MapBlock_ResetScene.md) | `0x14024BD34` | Clears the scene of the last battle map before a new one is loaded. |
 | [MapBlock_RunCommand](../functions/MapBlock_RunCommand.md) | `0x1402509E8` | Runs one command record of the loaded map block (layers, camera, palettes, lights) and dispatches the layer commands to MapBlock_ApplyLayerCommand. |
 | [MapBlock_StepCommand](../functions/MapBlock_StepCommand.md) | `0x1402514E0` | Runs one command record of the map block when its condition holds, and moves on to the next. |
 | [MapBlock_TestCondition](../functions/MapBlock_TestCondition.md) | `0x1402509A8` | Compares the scene's state word with the one a map block record names. |
 | [MapDrawLists_Load](../functions/MapDrawLists_Load.md) | `0x140249CB8` | Fills the two map draw-index bitsets from the per-map index lists of the current battle map. |
+| [MapLayer_StepSequences](../functions/MapLayer_StepSequences.md) | `0x14024E88C` | Moves the battle map's layers 1 to 8 (windmills, gates, bells) one step on in the motion each one runs. |
 | [MapMesh_ApplyPolygonRows](../functions/MapMesh_ApplyPolygonRows.md) | `0x1400C9DCC` | Rebuilds the per-polygon override arrays from the RefinedBgMeshPolygon rows of the loaded map whenever the battle state value or the loaded map changed. |
 | [MapMesh_CopyCornerPatch](../functions/MapMesh_CopyCornerPatch.md) | `0x140347FE8` | Writes one copied texture coordinate pair into the corner of a map quad record. |
 | [MapMesh_DrawTexturedQuads](../functions/MapMesh_DrawTexturedQuads.md) | `0x140346E7C` | Writes the visible textured quads of the battle map into the frame's draw data. |
@@ -428,6 +433,9 @@ Functions: 675, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [MapMesh_Load](../functions/MapMesh_Load.md) | `0x1400C7F54` | Reads the map's mesh file into the mesh set and sets up its node rows; 0 = built, 1 = nothing built. |
 | [MapMesh_PickLevel](../functions/MapMesh_PickLevel.md) | `0x1400D9F08` | Tells which level of a tile a point of the map belongs to, for a face that names no tile. |
 | [MapMesh_Reset](../functions/MapMesh_Reset.md) | `0x1400CA258` | Clears the mesh set: node arrays, layer data and counts. |
+| [MapMesh_ResetFaceLight](../functions/MapMesh_ResetFaceLight.md) | `0x14024B968` | Puts the light of the map's faces back to what the map says. |
+| [MapMesh_SetFaceLight](../functions/MapMesh_SetFaceLight.md) | `0x140249D8C` | Switches the faces of the battle map between the scene's light and their own colour, or paints the ones with their own colour. |
+| [MapMesh_SetFaceWords](../functions/MapMesh_SetFaceWords.md) | `0x1402555A0` | Command 44 of a map's resource file: gives the faces of the original polygons their flag words and the unlit ones their neutral colour. |
 | [MapMesh_StockNodeOffset](../functions/MapMesh_StockNodeOffset.md) | `0x1400C8D94` | A hard-coded list of position offsets for single nodes of nine stock maps; 0 for every other map and node. |
 | [MapMesh_TileOfQuad](../functions/MapMesh_TileOfQuad.md) | `0x1400DA198` | The tile (x, y, level) a quad of the map mesh belongs to. |
 | [MapMesh_TileOfTriangle](../functions/MapMesh_TileOfTriangle.md) | `0x1400D9F88` | The tile (x, y, level) a triangle of the map mesh belongs to. |
@@ -476,6 +484,8 @@ Functions: 675, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [ResultLabel_ShowNext](../functions/ResultLabel_ShowNext.md) | `0x140266A68` | Shows the next pending label over a unit: a number (HP / MP / stat change), a fixed text, or the next queued status label. |
 | [Scenario_CheckBattleRecord](../functions/Scenario_CheckBattleRecord.md) | `0x14020DFA8` | Finds the scenario setup record of the current event and lets the battle set-up continue only for a battle record. |
 | [SceneColourPair_WriteVertexColours](../functions/SceneColourPair_WriteVertexColours.md) | `0x14024A6E8` | Writes the scene's two-colour pair (qword_14114A4E8) into the colour entries of four vertices of a render block, a two-colour vertical gradient. |
+| [SceneLight_SetAmbient](../functions/SceneLight_SetAmbient.md) | `0x14024A068` | Sets the running ambient colour of the scene. |
+| [SceneLight_SetLights](../functions/SceneLight_SetLights.md) | `0x140249F58` | Sets the three running lights of the scene. |
 | [SceneObject_GetLookHeightBySlot](../functions/SceneObject_GetLookHeightBySlot.md) | `0x140273698` | Returns the sprite height byte of the look of the scene object in a slot, or 0 when the object is missing or hidden. |
 | [SceneObject_GetLookHeightByUnitIndex](../functions/SceneObject_GetLookHeightByUnitIndex.md) | `0x1402736D0` | The same accessor as SceneObject_GetLookHeightBySlot, finding the scene object by unit index. |
 | [SceneObjects_DrawAll](../functions/SceneObjects_DrawAll.md) | `0x14026DEF8` | Each frame, draws every battle unit of the scene object list. |
@@ -888,7 +898,7 @@ Functions: 675, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (135)
+## Observed behaviours (138)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -965,6 +975,7 @@ Functions: 675, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [MapFacesAreNamedByPlace](../behaviors/MapFacesAreNamedByPlace.md) | engine (battle map drawing) | Tables and code name a face of the map's model by its number among the faces of its kind, so the order of the faces in the mesh file has a meaning. |
 | [MapFacesHideByTheCamerasEighth](../behaviors/MapFacesHideByTheCamerasEighth.md) | engine (battle map drawing) | A face of the map is drawn from its front only, and can besides be hidden from any of eight camera views, each an eighth of a turn. |
 | [MapHighlightsAreFacesOfTheModel](../behaviors/MapHighlightsAreFacesOfTheModel.md) | engine (battle map highlights) | The blue, yellow and red squares of a battle are faces of the map's model: thin squares over the tiles, in a part whose RefinedBgMeshNode row is interactive. |
+| [MapLayerMotions](../behaviors/MapLayerMotions.md) | engine (moving pieces of a battle map) | Windmills, gates, bells and gears of a battle map are layers 1 to 8 of its model, each moved by a list of steps in the map's main resource file. |
 | [MapLightFormula](../behaviors/MapLightFormula.md) | engine (battle map and unit shaders, map variation) | How the light of a battle map comes to the screen: the lighting picture, the scene's ambient and directional light on the map, the unit light pictures, and the colour settings of the map's variation over everything. |
 | [MapLoaderIndexesThreeTablesByASixteenBitMapId](../behaviors/MapLoaderIndexesThreeTablesByASixteenBitMapId.md) | engine (battle map load) | Map_LoadBattleData takes the battle map id as a 16-bit value and uses it, with no bound, as the row of three tables: the Move-Find rows (24 bytes), the map-block file numbers of the two text-language copies (4... |
 | [MapMeshAndAnimFilesCarryTheirOwnMapId](../behaviors/MapMeshAndAnimFilesCarryTheirOwnMapId.md) | engine (map mesh and anim files) | The mesh file and the anim file of a battle map hold the map id in their header, and the loaders refuse a file whose id is not the one requested. |
@@ -974,6 +985,7 @@ Functions: 675, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [MapTextureRowsAreReadOnlyForMapIdsUpToOneTwentySeven](../behaviors/MapTextureRowsAreReadOnlyForMapIdsUpToOneTwentySeven.md) | engine (map texture set) | The loader of the map's colour and lighting textures reads the RefinedBgTexture rows only when the map id is 127 or less; for a larger id it requests no map texture at all. |
 | [MapTextureRowsPairEveryNameWithAFrameCount](../behaviors/MapTextureRowsPairEveryNameWithAFrameCount.md) | engine (map texture rows) | A RefinedBgTexture row has two name lists and, beside each, a list of frame counts stored as plain signed 32-bit integers. |
 | [MapVariationChosenBySceneVariables](../behaviors/MapVariationChosenBySceneVariables.md) | engine (Map row variation elements, scene variables 35, 36, 39 and 48) | Which variation element of a map's Map row is drawn is decided once per map load from four scene variables in a story battle, and from the weather and night alone in a random battle. |
+| [MapWeatherKind](../behaviors/MapWeatherKind.md) | engine (battle map block, weather) | Whether a battle map has weather at all and whether it rains or snows there is said by commands of the map's block. |
 | [MountsAreTheChocoboJobRange](../behaviors/MountsAreTheChocoboJobRange.md) | engine | A unit may be ridden when its job is 94, 95 or 96 (the Chocobos) and it has no status of group 10. |
 | [MoveFindTakenBitsAreFourPerMapInA128ByteArray](../behaviors/MoveFindTakenBitsAreFourPerMapInA128ByteArray.md) | engine (Move-Find state) | Which hidden tiles of a map have been taken is kept as four bits per map, two maps per byte, in a 128-byte array indexed by scene variable 51 (the current map id): map ids 0..255 fit, and the bytes after the array... |
 | [MoveRangeRules](../behaviors/MoveRangeRules.md) | battle: the tiles lit when the Move command opens (and the same builder for the AI and for another unit's range) | Which tiles a unit can stop on: a budget of Move + 1 spreads from its tile by steps and straight jumps under height, headroom, terrain-cost and occupancy rules; a final pass keeps the tiles it may stop on. |
@@ -1020,6 +1032,7 @@ Functions: 675, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [TurnOrderEntryKeepsNineBitsOfTheAbility](../behaviors/TurnOrderEntryKeepsNineBitsOfTheAbility.md) | engine | A turn-order entry keeps 9 bits of the pending ability (byte 1 plus bit 7 of byte 0 for 256), so the combat timeline names an ability of 512 or more by the stock ability 256 + its low byte (512 = Vengeance). |
 | [TwentyOneUnitsNeedSixPerSlotStoresWidened](../behaviors/TwentyOneUnitsNeedSixPerSlotStoresWidened.md) | engine (battle units, drawing, AI, Enhanced HD) | A battle can hold all 21 battle unit records on the field with 21 distinct looks once six stores sized for 16 drawing slots, 15 looks or 16 AI numbers are widened: the scene units, the look pool (and its face... |
 | [TwoDeploymentAreasShareOneCapacity](../behaviors/TwoDeploymentAreasShareOneCapacity.md) | engine (battle deployment, two squads) | A battle with two deployment areas adds the two areas' counts into one capacity, which the commence check still holds to 1..5; stock scenario rows whose two counts add up to 6 or 7 exist but cannot pass that check. |
+| [UnitLightPictures](../behaviors/UnitLightPictures.md) | engine (unit drawing on battle maps) | Units are not lit by the scene's lights: their light is in eight pictures of the map, four numbers for each tile and each quarter the camera can stand in. |
 | [UnitPanelBlocksAreRewritten](../behaviors/UnitPanelBlocksAreRewritten.md) | engine (unit status panels) | The rect blocks of the unit status panels live in the writable data section and the panel code rewrites parts of them at each fill, so some stock values are never drawn. |
 | [UnitPlayerControlBit](../behaviors/UnitPlayerControlBit.md) | engine (battle unit byte +5) | Bit 3 (0x08) of a battle unit's byte +5 marks a unit the player controls; the battle UI tests it through the unit's scene object copy (+340), which SceneUnit_SyncControlFlag makes. |
 | [UnitThatBlocksItsAlliesInMoveRanges](../behaviors/UnitThatBlocksItsAlliesInMoveRanges.md) | engine (job table row +25 bit 7) | A job whose table row has bit 7 of byte +25 set makes its units block the tiles they stand on for their own side's movement, unless the moving unit has the bit too. |

@@ -26,6 +26,7 @@ The map load task: reads a map's block, picks the files its requests name for th
 
 ## Referenced by
 
+- Called by: [DeepDungeon_FinishLightChange](DeepDungeon_FinishLightChange.md), [DeepDungeon_StartLightChange](DeepDungeon_StartLightChange.md)
 - Reads file formats: [MapBlock](../formats/MapBlock.md)
 
 ## Open questions

@@ -28,8 +28,9 @@ The HD model of a battle map (bg/meshes/map_NNN_mesh.bin): faces with their corn
 ## Behavior
 
 - V: the first corner's low word is the face's tile: x << 8 | y << 1 | level, 0xFFFE for none.
-- V: the last corner's low word is the visibility: bits 2..9 = hidden from view 1..8 (behaviour MapFacesHideByTheCamerasEighth). V: bit 0 = the face takes the scene's light after its normals (MapMesh_DrawTexturedTriangles); set on 63,349 stock faces. V (data): bits 10 to 13 are set on about 2,000 faces, bit 15 on 77,806; the drawing code tests one of the bits 2..9 only. Plain faces carry the word too.
-- V (data): the second corner's high word is a number below the count of original polygons or 0xFFFF; the third corner of most textured quads carries 0xBBBB. ? who reads them.
+- V: the last corner's low word is the face's flags. Bits 2..9 = hidden from view 1..8 (behaviour MapFacesHideByTheCamerasEighth). Bit 15 = the face is lit by the scene's light after its normals. Bit 0 is a working copy of bit 15 that every load makes anew (MapMesh_SetFaceWords). Bits 10 to 13 are set on about 2,000 faces and tested by nothing. Bits 1 and 14 are always 0.
+- V: a textured face without bit 15 counts as fully lit, with the ambient on top: it is drawn about twice as bright and no light changes it (tested live 2026-12-16). V (data): 44 stock faces are such, on maps 104 (36), 57, 10, 68 and 18: the pool of light before an open door, a candle.
+- V: the second corner's low word becomes the face's highlight word, which the tile marks write in play; it is 0 in every file. The third corner's low word (0xBBBB on most textured quads) is copied and read by nothing. The high words are not copied to the faces in play: the second corner's is a number below the count of original polygons or 0xFFFF, the others 0 or 0xFFFF. I: left over from making the files.
 - V: a face is named by its group, its kind and its number among the faces of that kind: in the RefinedBgMeshPolygon rows (MapFacesAreNamedByPlace), the two draw lists of a map and the corner welds.
 - V: room in memory: 4096 corners of each of the four kinds in a group, 8192 texture points, 9 groups, 32 parts; 21 texture slots have pictures.
 - V (data): all 108 stock meshes follow this layout to the last byte.
@@ -37,8 +38,8 @@ The HD model of a battle map (bg/meshes/map_NNN_mesh.bin): faces with their corn
 
 ## Referenced by
 
-- Observed behaviours: [MapFacesAreNamedByPlace](../behaviors/MapFacesAreNamedByPlace.md), [MapFacesHideByTheCamerasEighth](../behaviors/MapFacesHideByTheCamerasEighth.md), [MapHighlightsAreFacesOfTheModel](../behaviors/MapHighlightsAreFacesOfTheModel.md)
+- Observed behaviours: [MapFacesAreNamedByPlace](../behaviors/MapFacesAreNamedByPlace.md), [MapFacesHideByTheCamerasEighth](../behaviors/MapFacesHideByTheCamerasEighth.md), [MapHighlightsAreFacesOfTheModel](../behaviors/MapHighlightsAreFacesOfTheModel.md), [MapLayerMotions](../behaviors/MapLayerMotions.md)
 
 ## Open questions
 
-? what bits 10 to 13 and 15 of the visibility word select.
+None recorded.

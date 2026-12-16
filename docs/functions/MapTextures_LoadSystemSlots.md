@@ -23,7 +23,7 @@ Requests the 8 system textures of the map: names from RefinedBgSystemTexture, de
 
 - Appears in flows: [MapRendererBuildPath](../flows/MapRendererBuildPath.md)
 - Called by: [MapBlock_ApplyLayerCommand](MapBlock_ApplyLayerCommand.md)
-- Observed behaviours: [MapRendererTableRowFallbacks](../behaviors/MapRendererTableRowFallbacks.md), [MapTextureRowsAreReadOnlyForMapIdsUpToOneTwentySeven](../behaviors/MapTextureRowsAreReadOnlyForMapIdsUpToOneTwentySeven.md), [RandomBattleModeSelectsTheLightingVariantOfAMapsTextures](../behaviors/RandomBattleModeSelectsTheLightingVariantOfAMapsTextures.md)
+- Observed behaviours: [MapRendererTableRowFallbacks](../behaviors/MapRendererTableRowFallbacks.md), [MapTextureRowsAreReadOnlyForMapIdsUpToOneTwentySeven](../behaviors/MapTextureRowsAreReadOnlyForMapIdsUpToOneTwentySeven.md), [RandomBattleModeSelectsTheLightingVariantOfAMapsTextures](../behaviors/RandomBattleModeSelectsTheLightingVariantOfAMapsTextures.md), [UnitLightPictures](../behaviors/UnitLightPictures.md)
 
 ## Open questions
 

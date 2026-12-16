@@ -24,7 +24,8 @@ Runs the weather commands of an event script.
 
 ## Referenced by
 
-- Observed behaviours: [EventIdFlagColumns](../behaviors/EventIdFlagColumns.md)
+- Called by: [MapBlock_ResetScene](MapBlock_ResetScene.md)
+- Observed behaviours: [EventIdFlagColumns](../behaviors/EventIdFlagColumns.md), [MapWeatherKind](../behaviors/MapWeatherKind.md)
 
 ## Notes
 

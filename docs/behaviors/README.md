@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-483 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+486 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -251,6 +251,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [MapFacesAreNamedByPlace](MapFacesAreNamedByPlace.md) | engine (battle map drawing) | Tables and code name a face of the map's model by its number among the faces of its kind, so the order of the faces in the mesh file has a meaning. |
 | [MapFacesHideByTheCamerasEighth](MapFacesHideByTheCamerasEighth.md) | engine (battle map drawing) | A face of the map is drawn from its front only, and can besides be hidden from any of eight camera views, each an eighth of a turn. |
 | [MapHighlightsAreFacesOfTheModel](MapHighlightsAreFacesOfTheModel.md) | engine (battle map highlights) | The blue, yellow and red squares of a battle are faces of the map's model: thin squares over the tiles, in a part whose RefinedBgMeshNode row is interactive. |
+| [MapLayerMotions](MapLayerMotions.md) | engine (moving pieces of a battle map) | Windmills, gates, bells and gears of a battle map are layers 1 to 8 of its model, each moved by a list of steps in the map's main resource file. |
 | [MapLightFormula](MapLightFormula.md) | engine (battle map and unit shaders, map variation) | How the light of a battle map comes to the screen: the lighting picture, the scene's ambient and directional light on the map, the unit light pictures, and the colour settings of the map's variation over everything. |
 | [MapLoaderIndexesThreeTablesByASixteenBitMapId](MapLoaderIndexesThreeTablesByASixteenBitMapId.md) | engine (battle map load) | Map_LoadBattleData takes the battle map id as a 16-bit value and uses it, with no bound, as the row of three tables: the Move-Find rows (24 bytes), the map-block file numbers of the two text-language copies (4... |
 | [MapMeshAndAnimFilesCarryTheirOwnMapId](MapMeshAndAnimFilesCarryTheirOwnMapId.md) | engine (map mesh and anim files) | The mesh file and the anim file of a battle map hold the map id in their header, and the loaders refuse a file whose id is not the one requested. |
@@ -263,6 +264,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [MapTextureRowsPairEveryNameWithAFrameCount](MapTextureRowsPairEveryNameWithAFrameCount.md) | engine (map texture rows) | A RefinedBgTexture row has two name lists and, beside each, a list of frame counts stored as plain signed 32-bit integers. |
 | [MapUiTextureSheetsAreCutByTheFirstSlotsGrid](MapUiTextureSheetsAreCutByTheFirstSlotsGrid.md) | engine (map UI textures) | The two RefinedBgUITexture bytes after the frame counts are a sheet's column and row counts: both set means the slot is a static sheet, and the grid stored for slot 1 cuts every slot's frame index into texture... |
 | [MapVariationChosenBySceneVariables](MapVariationChosenBySceneVariables.md) | engine (Map row variation elements, scene variables 35, 36, 39 and 48) | Which variation element of a map's Map row is drawn is decided once per map load from four scene variables in a story battle, and from the weather and night alone in a random battle. |
+| [MapWeatherKind](MapWeatherKind.md) | engine (battle map block, weather) | Whether a battle map has weather at all and whether it rains or snows there is said by commands of the map's block. |
 | [MenuListFlagFlow](MenuListFlagFlow.md) | g_MenuList and the three list kinds that reuse it (shop, equip, ability), plus the job list | The two high bits of the 16-bit list words are per-list-kind state, not part of the id: bit 14 is cannot-equip / cannot-learn / current, bit 15 is not written to g_MenuList at all but marks the equip-candidate buffers. |
 | [MidBattleJoinLoadsLooks](MidBattleJoinLoadsLooks.md) | engine (battle join) | A unit that joins mid-battle is queued by Battle_AddJoinedUnit and loaded by running the look loader once per frame until it returns 0; the loader's file reads are synchronous. |
 | [MountsAreTheChocoboJobRange](MountsAreTheChocoboJobRange.md) | engine | A unit may be ridden when its job is 94, 95 or 96 (the Chocobos) and it has no status of group 10. |
@@ -461,6 +463,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [UnitFaceFromSpriteNumber](UnitFaceFromSpriteNumber.md) | engine (small unit portraits) | The small unit face is chosen from the sprite number through three portrait-code tables, then a face number, and the face number is capped at 0xCD; the status card's large job picture follows a different path through... |
 | [UnitFaceIndexReadsTheTableAfterTheHdTable](UnitFaceIndexReadsTheTableAfterTheHdTable.md) | engine (party faces) | Unit_GetFaceIndex reads the face index of a monster job from the table right after the HD sheet entry table, through a virtual base that falls inside the HD table, so an address-range census counts it as an HD reader... |
 | [UnitFigureRenderSlotNumbers](UnitFigureRenderSlotNumbers.md) | engine (menu unit figures) | Every unit figure a menu draws is registered under a render slot number 0..255; the Change Job list, the Job Tree and the Status header each use fixed numbers, so two figures registered under one number draw as one. |
+| [UnitLightPictures](UnitLightPictures.md) | engine (unit drawing on battle maps) | Units are not lit by the scene's lights: their light is in eight pictures of the map, four numbers for each tile and each quarter the camera can stand in. |
 | [UnitListSortDirection](UnitListSortDirection.md) | engine (unit list screen) | The CharacterSortInfo row of the sort kind says whether the unit list sorts in the plain or the reversed order. |
 | [UnitMovementAnimationTables](UnitMovementAnimationTables.md) | engine (unit sprite animation) | Eight data tables, one per sprite class, hold the unit's movement animations only (standing, walking, floating, turning, jumping, a few single-frame poses): a row per step, keyed by animation id and step number... |
 | [UnitNegativeLightFlag](UnitNegativeLightFlag.md) | engine (unit lighting) | A CharaPartsDrawParam row can make a unit's light negative: the flag travels from the table to the HD light factor. |

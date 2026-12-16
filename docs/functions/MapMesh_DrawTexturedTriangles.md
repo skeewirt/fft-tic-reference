@@ -16,6 +16,7 @@ Writes the visible textured triangles of the battle map into the frame's draw da
 
 - V: a face is left out when its visibility word has the bit 4 << (((yaw - 1) >> 9) & 7): one bit for each eighth of a turn of the camera.
 - V: a face whose part is invisible (MapMesh_NodeIsInvisible) is left out too.
+- V: a face with bit 0 of its flag word is drawn with its normals, so the shader lights it; one without is drawn with its own corner colours.
 
 ## State touched
 

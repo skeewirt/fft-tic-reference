@@ -34,4 +34,4 @@ Name is ours; the variable meanings (weather) are inferred.
 
 ## Open questions
 
-?: what scene variables 35 and 36 do on screen.
+None. Variable 35 is the weather level and 36 the night flag of a battle: see the behaviours MapWeatherKind and UnitLightPictures.

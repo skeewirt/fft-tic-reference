@@ -22,6 +22,7 @@ One row of the nxd.refined_bg_system_texture table (data table). The key is not 
 ## Referenced by
 
 - Described by tables: [NxdDataRefinedBgSystemTexture](../tables/NxdDataRefinedBgSystemTexture.md)
+- Observed behaviours: [UnitLightPictures](../behaviors/UnitLightPictures.md)
 
 ## Notes
 

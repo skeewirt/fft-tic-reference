@@ -24,7 +24,7 @@ Builds the 24-byte light request of a scene unit and hands it to CharaRender_Uni
 
 ## Referenced by
 
-- Observed behaviours: [UnitNegativeLightFlag](../behaviors/UnitNegativeLightFlag.md)
+- Observed behaviours: [UnitLightPictures](../behaviors/UnitLightPictures.md), [UnitNegativeLightFlag](../behaviors/UnitNegativeLightFlag.md)
 
 ## Notes
 

@@ -17,25 +17,26 @@ One resource file of a battle map: 49 offsets and the data behind those that are
 | <a id="offsets"></a>+0 | offsets | `u32[49]` | V | Byte offsets from the file's start, 0 = not here. The entries below are offset number n, at +4 n. |
 | <a id="base_polygons"></a>offset 16 | base_polygons | `data` | V | The map's own polygons in the original form: command 16 clears the polygon counts and hands it to MapBlock_ApplyLayerCommand as layer 0. |
 | <a id="palettes"></a>offset 17 | palettes | `u16[16][16]` | V | 512 bytes, copied by command 17. |
-| <a id="light"></a>offset 25 | light | `data` | V | 45 bytes: three light colours (3 x s16 each), three directions (3 x s16 each), the ambient colour (3 bytes), the two background colours (3 bytes each). See the behaviour below. |
+| <a id="light"></a>offset 25 | light | `data` | V | 45 bytes: the colours of three lights by channel (red of lights 1, 2, 3, then green, then blue; s16, 4096 = 1), their directions by light (x, y, z; s16), the ambient colour (3 bytes), the two background colours (3 bytes each). See the behaviour below. |
 | <a id="tiles"></a>offset 26 | tiles | `data` | V | Width, depth, then 2 x 256 tile records of 8 bytes (struct BattleTileRecord), index x + y * width, the ground level first (BattleMap_LoadTiles). |
 | <a id="page_changes"></a>offset 27 | page_changes | `20 bytes x 32` | V | 640 bytes: 32 records command 27 copies into 32 task records (six 16-bit numbers, a mode byte at +14 of each). Meaning ?. |
 | <a id="second_palettes"></a>offset 28 | second_palettes | `u16[256]` | V | 512 bytes, copied by command 28. Use ?. |
 | <a id="colour_rows"></a>offset 31 | colour_rows | `data` | V | 512 bytes, handed to ClutBank_CopyRow by command 31. |
-| <a id="motions"></a>offset 35 | motions | `data` | V | Blocks with a type: 1 = key frames of 80 bytes, 2 = the 8 x 8 sequences of 16 dwords that play them, 3 = the starting state of each layer; a type of 0 ends them (sub_14025080C). |
+| <a id="motions"></a>offset 35 | motions | `data` | V | How layers 1 to 8 move (behaviour MapLayerMotions): blocks that begin with a kind and a count, up to a kind of 0 (MapBlock_ReadMotions). 1 = 128 poses of 80 bytes, 2 = the steps (8 motions x 8 layers x 16 steps of 4 bytes), 3 = 4 bytes a layer, the first the layer it hangs on. |
 | <a id="layer_polygons"></a>offset 36..43 | layer_polygons | `data` | V | The polygons of layers 1 to 8, the pieces the motions move: commands 36 to 43 hand them to MapBlock_ApplyLayerCommand. |
 | <a id="visibility"></a>offset 44 | visibility | `data` | V | 4096 bytes. From +896 on, one word for each of 360 textured triangles and 512 textured quads of the base polygons: the hidden views, in the bits MapMesh_DrawTexturedTriangles tests (sub_1402555A0). |
 
 ## Behavior
 
 - V: commands 46, 47 and 48 of MapBlock_RunCommand run the file: offset number n (16 to 48) is run as command n with the data behind it.
-- V: command 25 copies the light record, then sets its three light colours to 0 and its ambient colour to 127, 127, 127 (0 on maps 105 to 114) in that copy. With a flag set, variable 112 picks another ambient. ? which of the record's values the picture depends on.
+- V: command 25 copies the light record, then sets its three light colours to 0 and its ambient colour to 127, 127, 127 (0 on maps 105 to 114) in that copy. Command 50 then sets the running light from the copy at the end of the load (SceneLight_SetLights, SceneLight_SetAmbient), with no light colour above 0x2000 and an ambient of its own on maps 26 and 127; the background is the variation's, where it has one.
+- V: maps 105 to 114, the floors of the Deep Dungeon, get lighter with the crystals on them: 0, 1, 2, 3 or 4 and more give an ambient of 0, 16, 32, 64 or 127 (DeepDungeon_StartLightChange).
 - V (data): the offsets set in the stock files, by how many files set them: 16 (562), 17 (1920), 25 (2339), 26 (732), 27 (379), 28 (303), 31 (340), 35 (128), 36 to 43 (72 down to 1), 44 (622); no other is used.
 - V (data): 732 tile grids, 174,388 tiles. Width x depth is at most 256.
 
 ## Referenced by
 
-- Observed behaviours: [MapLightFormula](../behaviors/MapLightFormula.md)
+- Observed behaviours: [MapLayerMotions](../behaviors/MapLayerMotions.md), [MapLightFormula](../behaviors/MapLightFormula.md)
 
 ## Open questions
 

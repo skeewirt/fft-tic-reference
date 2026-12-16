@@ -21,7 +21,7 @@ Writes the scene's two-colour pair (qword_14114A4E8) into the colour entries of 
 
 ## Referenced by
 
-- Observed behaviours: [MapBackgroundColourPairOverride](../behaviors/MapBackgroundColourPairOverride.md)
+- Observed behaviours: [MapBackgroundColourPairOverride](../behaviors/MapBackgroundColourPairOverride.md), [MapLayerMotions](../behaviors/MapLayerMotions.md)
 
 ## Notes
 

@@ -32,7 +32,7 @@ Runs one command record of the loaded map block (layers, camera, palettes, light
 
 - Appears in flows: [MapRendererBuildPath](../flows/MapRendererBuildPath.md)
 - Called by: [MapBlock_LoadTask](MapBlock_LoadTask.md), [MapBlock_StepCommand](MapBlock_StepCommand.md)
-- Observed behaviours: [MapBackgroundColourPairOverride](../behaviors/MapBackgroundColourPairOverride.md), [MapLightFormula](../behaviors/MapLightFormula.md)
+- Observed behaviours: [MapBackgroundColourPairOverride](../behaviors/MapBackgroundColourPairOverride.md), [MapLayerMotions](../behaviors/MapLayerMotions.md), [MapLightFormula](../behaviors/MapLightFormula.md), [MapWeatherKind](../behaviors/MapWeatherKind.md)
 - Reads file formats: [MapResourceFile](../formats/MapResourceFile.md)
 
 ## Open questions

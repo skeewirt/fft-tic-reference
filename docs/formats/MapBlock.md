@@ -27,6 +27,10 @@ A battle map's directory, 4096 bytes in the numbered files: 20-byte records that
 - V (data): 35 maps keep more than one version of their tile grid, one per state (a gate open or shut).
 - V (data): the Japanese numbered pack holds the same files, one fewer: from 899 on a file's number is one lower. The map resource files are identical in both; the blocks of maps 120 to 124 differ.
 
+## Referenced by
+
+- Observed behaviours: [MapWeatherKind](../behaviors/MapWeatherKind.md)
+
 ## Open questions
 
 ? the last four bytes of a record; ? the commands' operands beyond the ones named in MapBlock_RunCommand.

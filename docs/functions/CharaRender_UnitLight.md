@@ -21,7 +21,7 @@ Updates a drawing slot's 40-byte light record in the HD character renderer's per
 ## Referenced by
 
 - Called by: [SceneUnit_BuildLightRequest](SceneUnit_BuildLightRequest.md)
-- Observed behaviours: [TwentyOneUnitsNeedSixPerSlotStoresWidened](../behaviors/TwentyOneUnitsNeedSixPerSlotStoresWidened.md), [UnitNegativeLightFlag](../behaviors/UnitNegativeLightFlag.md)
+- Observed behaviours: [TwentyOneUnitsNeedSixPerSlotStoresWidened](../behaviors/TwentyOneUnitsNeedSixPerSlotStoresWidened.md), [UnitLightPictures](../behaviors/UnitLightPictures.md), [UnitNegativeLightFlag](../behaviors/UnitNegativeLightFlag.md)
 
 ## Open questions
 
