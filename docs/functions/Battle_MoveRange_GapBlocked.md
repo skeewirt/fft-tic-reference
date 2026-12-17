@@ -3,7 +3,7 @@
 - **Address:** `0x14027C3DC`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `bool Battle_MoveRange_GapBlocked(int columnIndex, uint8 shiftA, uint8 shiftB, uint8 height)`
-- **Callers:** Battle_MoveRange_ExpandJump, sub_14027D97C
+- **Callers:** Battle_MoveRange_ExpandJump, Battle_MovePath_JumpBack
 - **Callees:** none
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -27,7 +27,7 @@ Whether a column stops a horizontal jump that passes over it at a given height: 
 
 ## Referenced by
 
-- Called by: [Battle_MoveRange_ExpandJump](Battle_MoveRange_ExpandJump.md)
+- Called by: [Battle_MovePath_JumpBack](Battle_MovePath_JumpBack.md), [Battle_MoveRange_ExpandJump](Battle_MoveRange_ExpandJump.md)
 - Observed behaviours: [MoveRangeRules](../behaviors/MoveRangeRules.md)
 
 ## Notes

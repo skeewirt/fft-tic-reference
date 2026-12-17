@@ -23,7 +23,7 @@ The lowest underside, over both map layers of one column, that lies above a give
 
 ## Referenced by
 
-- Called by: [Battle_MoveRange_CheckSource](Battle_MoveRange_CheckSource.md), [Battle_MoveRange_CheckStep](Battle_MoveRange_CheckStep.md)
+- Called by: [Battle_MovePath_CheckFrom](Battle_MovePath_CheckFrom.md), [Battle_MovePath_LeaveTarget](Battle_MovePath_LeaveTarget.md), [Battle_MoveRange_CheckSource](Battle_MoveRange_CheckSource.md), [Battle_MoveRange_CheckStep](Battle_MoveRange_CheckStep.md)
 - Observed behaviours: [MoveRangeRules](../behaviors/MoveRangeRules.md)
 
 ## Open questions

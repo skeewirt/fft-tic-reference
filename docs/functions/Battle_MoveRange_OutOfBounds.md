@@ -3,7 +3,7 @@
 - **Address:** `0x14027BA88`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `bool Battle_MoveRange_OutOfBounds(void)`
-- **Callers:** Battle_MoveRange_Expand, Battle_MoveRange_ExpandJump, sub_14027D794, sub_14027D97C
+- **Callers:** Battle_MoveRange_Expand, Battle_MoveRange_ExpandJump, Battle_MovePath_StepBack, Battle_MovePath_JumpBack
 - **Callees:** none
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -22,7 +22,7 @@ True when the target coordinates in the scratch (two signed words) are outside t
 
 ## Referenced by
 
-- Called by: [Battle_MoveRange_Expand](Battle_MoveRange_Expand.md), [Battle_MoveRange_ExpandJump](Battle_MoveRange_ExpandJump.md)
+- Called by: [Battle_MovePath_JumpBack](Battle_MovePath_JumpBack.md), [Battle_MovePath_StepBack](Battle_MovePath_StepBack.md), [Battle_MoveRange_Expand](Battle_MoveRange_Expand.md), [Battle_MoveRange_ExpandJump](Battle_MoveRange_ExpandJump.md)
 
 ## Open questions
 

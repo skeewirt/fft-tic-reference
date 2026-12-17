@@ -3,7 +3,7 @@
 - **Address:** `0x14027ADB8`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void Battle_MoveRangeSetup(int unit_slot)`
-- **Callers:** Battle_MoveRange_Build, sub_14027C7B4, sub_14027E5D4
+- **Callers:** Battle_MoveRange_Build, Battle_MovePath_Build, sub_14027E5D4
 - **Callees:** Battle_MoveRange_WeatherCost, Unit_HasStatusGroup
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -35,7 +35,7 @@ Prepares the globals the move-range expansion reads: it copies the acting unit m
 
 ## Referenced by
 
-- Called by: [Battle_MoveRange_Build](Battle_MoveRange_Build.md)
+- Called by: [Battle_MovePath_Build](Battle_MovePath_Build.md), [Battle_MoveRange_Build](Battle_MoveRange_Build.md)
 - Observed behaviours: [MountsAreTheChocoboJobRange](../behaviors/MountsAreTheChocoboJobRange.md), [MoveRangeRules](../behaviors/MoveRangeRules.md), [UnitThatBlocksItsAlliesInMoveRanges](../behaviors/UnitThatBlocksItsAlliesInMoveRanges.md)
 
 ## Notes

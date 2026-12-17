@@ -3,7 +3,7 @@
 - **Address:** `0x14027B530`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void Battle_MoveRange_InitTiles(int mode)`
-- **Callers:** Battle_MoveRange_Build (mode 1), sub_14027C7B4, sub_14027DDB8, sub_14027E5D4
+- **Callers:** Battle_MoveRange_Build (mode 1), Battle_MovePath_Build (mode 2), sub_14027DDB8, sub_14027E5D4
 - **Callees:** none
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -30,7 +30,7 @@ Clears the range marks, gives every tile its movement flag byte (slope, standabl
 
 ## Referenced by
 
-- Called by: [Battle_MoveRange_Build](Battle_MoveRange_Build.md)
+- Called by: [Battle_MovePath_Build](Battle_MovePath_Build.md), [Battle_MoveRange_Build](Battle_MoveRange_Build.md)
 - Observed behaviours: [MoveRangeRules](../behaviors/MoveRangeRules.md), [UnitThatBlocksItsAlliesInMoveRanges](../behaviors/UnitThatBlocksItsAlliesInMoveRanges.md)
 
 ## Notes

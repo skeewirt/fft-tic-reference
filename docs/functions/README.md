@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3368 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3376 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -113,6 +113,14 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_MenuOpen](Battle_MenuOpen.md) | `0x140210184` | [Battle](../areas/battle.md) | Opens the command menu for the acting unit. |
 | [Battle_MenuPageOfCommand](Battle_MenuPageOfCommand.md) | `0x140154248` | [Battle](../areas/battle.md) | Maps a battle command/menu id to one of the six `BattleMenu` page numbers. |
 | [Battle_MenuShowPage](Battle_MenuShowPage.md) | `0x140154624` | [Battle](../areas/battle.md) | Shows one of the six command-menu pages and binds its radio buttons, icon and title. |
+| [Battle_MovePath_Build](Battle_MovePath_Build.md) | `0x14027C7B4` | [Battle](../areas/battle.md) | Finds the way a unit takes to the tile the player chose, from that tile back to the unit, and returns the list of its steps; null when the tile is refused. |
+| [Battle_MovePath_CheckFrom](Battle_MovePath_CheckFrom.md) | `0x14027D2F8` | [Battle](../areas/battle.md) | Prepares a tile the unit may have come from: its edge, the underside over it and its budget record. |
+| [Battle_MovePath_JumpBack](Battle_MovePath_JumpBack.md) | `0x14027D97C` | [Battle](../areas/battle.md) | The same for jumps across tiles: the best tile two or more away in a straight line the unit can have jumped from. |
+| [Battle_MovePath_KeepBest](Battle_MovePath_KeepBest.md) | `0x14027DBF0` | [Battle](../areas/battle.md) | Keeps the best of the tiles the unit can have come from. |
+| [Battle_MovePath_LeaveTarget](Battle_MovePath_LeaveTarget.md) | `0x14027D0FC` | [Battle](../areas/battle.md) | Prepares the tile the way back stands on: the height of its edge, the lowest underside over it, and the height the unit is at there. |
+| [Battle_MovePath_StepBack](Battle_MovePath_StepBack.md) | `0x14027D794` | [Battle](../areas/battle.md) | One step of the way back: of the tiles next to the current one, the best the unit can have come from. |
+| [Battle_MovePath_TestStep](Battle_MovePath_TestStep.md) | `0x14027D5E8` | [Battle](../areas/battle.md) | Tests the step between the two prepared tiles the way round it was taken: headroom on both, the climb, and whether the budgets fit. |
+| [Battle_MovePath_Write](Battle_MovePath_Write.md) | `0x14027CC58` | [Battle](../areas/battle.md) | Writes the way found as one byte a step. |
 | [Battle_MoveRange_Build](Battle_MoveRange_Build.md) | `0x14027B2F0` | [Battle](../areas/battle.md) | Builds the move range of one unit: sets up the scratch block, seeds the unit's tile with its Move budget, spreads the budget tile by tile and jump by jump, then commits the tiles the unit can stop on. |
 | [Battle_MoveRange_CeilingAbove](Battle_MoveRange_CeilingAbove.md) | `0x14027C348` | [Battle](../areas/battle.md) | The lowest underside, over both map layers of one column, that lies above a given height on one edge; 127 when there is none. |
 | [Battle_MoveRange_CheckMount](Battle_MoveRange_CheckMount.md) | `0x14027C218` | [Battle](../areas/battle.md) | For a target tile holding a mountable ally: records in the tile's mark byte 3 the budget with which the unit could get onto the mount. |
