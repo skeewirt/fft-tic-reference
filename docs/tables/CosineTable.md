@@ -17,7 +17,7 @@ Shared cosine lookup: 4097 signed 32-bit samples (the last repeats the first so 
 ## Behavior
 
 - V: seen: entry 0 = 4096, entry 1024 = 0, entry 2048 = -4096, entry 4096 = 4096; 27 functions read it
-- V: sub_140380FB8 (unit sprite quad builder) and the battle camera functions sub_1401F8A7C / sub_1401F8D90: index = angle & 0xFFF, product shifted right by 12
+- V: sub_140380FB8 (unit sprite quad builder) and the battle camera functions BattleView_MoveOnGround / BattleView_MoveFree: index = angle & 0xFFF, product shifted right by 12
 - V: about 25 more functions (legacy menu 3D layout, map transforms) read it the same way
 
 ## Notes

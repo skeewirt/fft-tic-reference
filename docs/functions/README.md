@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3366 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3368 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -264,6 +264,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleUnitEditor_EventTask](BattleUnitEditor_EventTask.md) | `0x1402E9DE0` | [Battle](../areas/battle.md) | Event task wrapper of the battle unit editor: node 44 of the event menu node table tbl_EventMenuNodesLanguage0. |
 | [BattleUnitEditor_Run](BattleUnitEditor_Run.md) | `0x14033BE88` | [Battle](../areas/battle.md) | The battle unit editor: a field grid over one battle unit whose values are stepped with the direction keys between per-field limits; actions 45 / 46 switch units. |
 | [BattleUnitEditor_SceneTask](BattleUnitEditor_SceneTask.md) | `0x140233DA0` | [Battle](../areas/battle.md) | Scene task wrapper of the battle unit editor: node 44 of the scene menu node table tbl_UiMenuNodesLang0. |
+| [BattleView_MoveFree](BattleView_MoveFree.md) | `0x1401F8D90` | [Battle](../areas/battle.md) | Moves the battle camera by hand, up and down as well as sideways, and keeps it within the map's limits. |
+| [BattleView_MoveOnGround](BattleView_MoveOnGround.md) | `0x1401F8A7C` | [Battle](../areas/battle.md) | Moves the battle camera by hand along the ground at the height it has. |
 | [BattleVoice_AssignPatterns](BattleVoice_AssignPatterns.md) | `0x1401EDB88` | [Battle](../areas/battle.md) | Gives a battle unit's voice controller its pattern, from the unit's job and name key. |
 | [BattleVoice_AssignSharedPattern](BattleVoice_AssignSharedPattern.md) | `0x1401ED240` | [Battle](../areas/battle.md) | Sets the pattern of one shared voice controller. |
 | [BattleVoice_IsSuppressed](BattleVoice_IsSuppressed.md) | `0x1401ED4E0` | [Battle](../areas/battle.md) | Decides by sides whether a battle voice line is spoken: 0 speak, or a reason 1..5 to suppress (CharacterBattleVoiceController virtual, slot 5). |

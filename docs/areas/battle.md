@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 697, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 145, Tables: 94.
+Functions: 699, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 145, Tables: 94.
 
-## Functions (697)
+## Functions (699)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -179,6 +179,8 @@ Functions: 697, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [BattleUnitEditor_EventTask](../functions/BattleUnitEditor_EventTask.md) | `0x1402E9DE0` | Event task wrapper of the battle unit editor: node 44 of the event menu node table tbl_EventMenuNodesLanguage0. |
 | [BattleUnitEditor_Run](../functions/BattleUnitEditor_Run.md) | `0x14033BE88` | The battle unit editor: a field grid over one battle unit whose values are stepped with the direction keys between per-field limits; actions 45 / 46 switch units. |
 | [BattleUnitEditor_SceneTask](../functions/BattleUnitEditor_SceneTask.md) | `0x140233DA0` | Scene task wrapper of the battle unit editor: node 44 of the scene menu node table tbl_UiMenuNodesLang0. |
+| [BattleView_MoveFree](../functions/BattleView_MoveFree.md) | `0x1401F8D90` | Moves the battle camera by hand, up and down as well as sideways, and keeps it within the map's limits. |
+| [BattleView_MoveOnGround](../functions/BattleView_MoveOnGround.md) | `0x1401F8A7C` | Moves the battle camera by hand along the ground at the height it has. |
 | [BattleVoice_AssignPatterns](../functions/BattleVoice_AssignPatterns.md) | `0x1401EDB88` | Gives a battle unit's voice controller its pattern, from the unit's job and name key. |
 | [BattleVoice_AssignSharedPattern](../functions/BattleVoice_AssignSharedPattern.md) | `0x1401ED240` | Sets the pattern of one shared voice controller. |
 | [BattleVoice_IsSuppressed](../functions/BattleVoice_IsSuppressed.md) | `0x1401ED4E0` | Decides by sides whether a battle voice line is spoken: 0 speak, or a reason 1..5 to suppress (CharacterBattleVoiceController virtual, slot 5). |

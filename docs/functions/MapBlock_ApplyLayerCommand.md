@@ -19,11 +19,11 @@ Applies one layer's records of the loaded map block to the draw tables and, for 
 - V: reads scene variables 39 (the story event number), 48 (map state), 36 (night) and 35 (weather level) and calls MapRow_SelectVariation with the map id on every call (any layer); the chosen index and kind code are stored in the global work record at +116 and +120 (MapBlock_RunCommand reads the index from there).
 - V: for layer 0 with the graphics-mode flag non-zero: MapRenderer_ApplyMapRow, a second read of the Map row's chosen variation element, then MapMesh_Load (given scene variables 48 and 34, the index and the kind) when the mesh set's loaded-id field is -1, else MapRenderer_ReuseLoadedMesh.
 - V: from the chosen element, its floats at +0x30 and +0x34 are stored into the battle control block at +689068 and +689072, and (value * 12 - 36) * 4096 as integers at +689084 and +689088.
-- ?: no code reading those four battle control fields was found (the constructor clears them; BattleControl_FrameUpdate works near +689100 only).
+- V: +689084 and +689088 are read by BattleView_MoveFree, the limits for moving the view by hand; +689068 and +689072 (the same floats as they are) have no reader found.
 - V: a mesh load that returns 0 is followed by MapTextures_Reset, the id fields of the texture set, MapTextures_LoadSystemSlots, MapTextures_LoadMapSlots and MapAnim_Load; any other result skips all of them (the result is tested right after the call).
 - V: ids 15 and 33 skip the texture steps as well; id 53 sets one extra node bit; ids 6, 62 and 92 adjust single stock tile records.
-- V: the constructor of the battle control block (sub_1401E9B1C) sets +689064 = 1, +689072 = 0, +689076 = 2.0 and +689084 = 0, and a scan of every function finds no reader of +689068, +689072, +689084 or +689088 (the block's address is passed to two callees that ignore it): the Map variation columns unknown30 and unknown34 therefore end in dead stores.
-- V: seen live: a watch on the four stored values (+689068, +689072, +689084, +689088) over two battle loads, the deployment and several turns logged only writes (the block clear, the constructor sub_1401E9B1C at 0x1401E9B80 and this function's four stores); no instruction read them, so the Map variation floats +0x30 and +0x34 have no effect.
+- V: the constructor of the battle control block (sub_1401E9B1C) sets +689064 = 1, +689072 = 0, +689076 = 2.0 and +689084 = 0. The block's address +689064 goes to BattleView_MoveFree and BattleView_MoveOnGround; the first keeps the camera's height between the two numbers at +689084 and +689088, so the Map variation columns view_lowest and view_highest say how low and how high the player can move the view.
+- V: corrected 2026-12-16: this sheet said the two columns end in dead stores. A watch over two battle loads and several turns had logged only writes, for nobody moved the view by hand, and the two callees were taken to ignore the address.
 
 ## State touched
 
@@ -37,4 +37,4 @@ Applies one layer's records of the loaded map block to the draw tables and, for 
 
 ## Open questions
 
-?: the meaning of the block's record fields beyond the ones copied; who reads the four battle control fields written from the element's +0x30 and +0x34.
+?: the meaning of the block's record fields beyond the ones copied.

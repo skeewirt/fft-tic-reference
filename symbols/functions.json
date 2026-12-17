@@ -3798,6 +3798,42 @@
       },
       "doc": "docs/functions/BattleUnit_SetStatusVisual.md"
     },
+    "BattleView_MoveFree": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:08dc7a179f82729b7df36164787a87dcf5fa9956d9c37cfba8f8b2cc2b21834f",
+            "insn_count": 48,
+            "mnemonics": "sha256:05748c87b2afd054e2b0529d506a2daa6496df34c46f8263fd7c2e872344062b",
+            "size": 1224
+          },
+          "nargs": 0,
+          "rva": "0x1f8d90",
+          "size": 1224
+        }
+      },
+      "doc": "docs/functions/BattleView_MoveFree.md"
+    },
+    "BattleView_MoveOnGround": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:90c44cc3c8cfc999285a2254365b7f6e509a1b178b513fa1f01c03ffb1fba059",
+            "insn_count": 48,
+            "mnemonics": "sha256:1f017b214e2c2d0f7d9a5ffc27a6a444166bb33bd0302092ce1e914a87396763",
+            "size": 786
+          },
+          "nargs": 2,
+          "rva": "0x1f8a7c",
+          "size": 786
+        }
+      },
+      "doc": "docs/functions/BattleView_MoveOnGround.md"
+    },
     "BattleVoiceGroupRate_Chance": {
       "area": "battle",
       "builds": {
