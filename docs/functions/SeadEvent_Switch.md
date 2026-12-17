@@ -3,7 +3,7 @@
 - **Address:** `0x1401D6F9C`
 - **Area:** [Data access](../areas/data.md)
 - **Prototype:** `void SeadEvent_Switch(int key, int a2, int on)`
-- **Callers:** PauseManager_ApplyOn (0x1400B4A2C, on = 1), PauseManager_ApplyOff (0x1400B487E, on = 0), Movie_Start, EventControl_Reset, SceneState_Reset, Game_MainLoop, sub_1401D6988, sub_1401EE9B4, Deployment_Finish
+- **Callers:** PauseManager_ApplyOn (0x1400B4A2C, on = 1), PauseManager_ApplyOff (0x1400B487E, on = 0), Movie_Start, EventControl_Reset, SceneState_Reset, Game_MainLoop, sub_1401D6988, Deployment_Start, Deployment_Finish
 - **Callees:** NxdRegistry_Find, sub_1404FC230, sub_1404F9C30, sub_1404FC970, sub_1404FC8C0, sub_1404FC820, sub_1404FC9E0, sub_1404F9A00
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -26,7 +26,7 @@ Switches a SEAD sound event on or off by a SeadEvent row key: starts the row's o
 
 ## Referenced by
 
-- Called by: [SoundManager_Update](SoundManager_Update.md)
+- Called by: [Deployment_Start](Deployment_Start.md), [SoundManager_Update](SoundManager_Update.md)
 - Observed behaviours: [NxdFetchByCacheCookie](../behaviors/NxdFetchByCacheCookie.md), [RenderPresentationTablesNeverHoldTheirKey](../behaviors/RenderPresentationTablesNeverHoldTheirKey.md), [SeadConfigMixer](../behaviors/SeadConfigMixer.md)
 
 ## Open questions

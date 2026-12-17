@@ -20,6 +20,7 @@ Builds the 18 row words of the range overlay diamond for a given distance.
 ## Referenced by
 
 - Called by: [Ai_BuildTargetTileMasks](Ai_BuildTargetTileMasks.md), [Ai_PlanUnitOrTileTargets](Ai_PlanUnitOrTileTargets.md)
+- Observed behaviours: [AiSeesSixteenColumnsAndEighteenRows](../behaviors/AiSeesSixteenColumnsAndEighteenRows.md)
 - Reads tables: [RangeRowMasks](../tables/RangeRowMasks.md)
 
 ## Notes

@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3376 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3380 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -51,6 +51,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [AfterBattle_StoreUnits](AfterBattle_StoreUnits.md) | `0x1402C60E4` | [Unit data](../areas/unit-data.md) | After a won battle, writes the battle's units back to the save records: party and guest units to their records (a unit that fell returns its equipment to the inventory and leaves), new guests to free guest records... |
 | [Ai_ActionWorthOnUnit](Ai_ActionWorthOnUnit.md) | `0x14038B34C` | [Battle](../areas/battle.md) | Tells the AI whether the action in g_AiCurrentAction is worth trying on unit `slot`: 0 no, 1 yes, 2 the harmful case (I: helping an enemy or hurting an ally). |
 | [Ai_ArcPathClear](Ai_ArcPathClear.md) | `0x14031278C` | [Battle](../areas/battle.md) | Walks an arc from the user to the target and tells whether no obstacle unit is hit. |
+| [Ai_BuildReachRows](Ai_BuildReachRows.md) | `0x14031F92C` | [Battle](../areas/battle.md) | Finds the tiles the acting unit could stand on this turn and keeps them for the AI as one bit a tile. |
 | [Ai_BuildTargetTileMasks](Ai_BuildTargetTileMasks.md) | `0x140389554` | [Battle](../areas/battle.md) | Builds the AI's per-row bit masks of tiles an action could be aimed at, one 16-bit word per map row and height layer, and for the terrain command keeps only tiles whose terrain gives the chosen ability. |
 | [Ai_BuildUnitProfile](Ai_BuildUnitProfile.md) | `0x1403167E4` | [Battle](../areas/battle.md) | Builds one unit's AI profile (16 bytes in g_AiUnitProfiles): its standing order from the battle entry and three counts over its candidate actions. |
 | [Ai_CanRemoveStatus](Ai_CanRemoveStatus.md) | `0x14038D1EC` | [Battle](../areas/battle.md) | Tells the AI whether the acting unit has a usable action that removes `status` from `unit` (resumable: it returns -1 while target planning is still running). |
@@ -182,6 +183,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleAnim_StartMotion](BattleAnim_StartMotion.md) | `0x140268E04` | [Battle](../areas/battle.md) | Starts a motion on a battle unit's scene object: stores the animation number and the facing value the unit's animation will use. |
 | [BattleCamera_CursorMarginStep](BattleCamera_CursorMarginStep.md) | `0x140202100` | [Battle](../areas/battle.md) | Moves the battle camera when the cursor tile's screen position leaves the central region, taking the height of the unit standing on the tile into account. |
 | [BattleCamera_FollowStep](BattleCamera_FollowStep.md) | `0x140201AF0` | [Battle](../areas/battle.md) | Moves the battle camera toward the cursor, with a dead zone on the screen when the battle state's row asks for it. |
+| [BattleCamera_Reset](BattleCamera_Reset.md) | `0x140304094` | [Battle](../areas/battle.md) | Gives the battle camera its start values while a battle loads. |
+| [BattleCamera_SetPointAndAngles](BattleCamera_SetPointAndAngles.md) | `0x140303F18` | [Battle](../areas/battle.md) | Sets the point the battle camera looks at and its three angles at once, and puts the tile cursor on the tile there. |
 | [BattleCamera_SnapForCursorTile](BattleCamera_SnapForCursorTile.md) | `0x140202360` | [Battle](../areas/battle.md) | The same choice for the cursor's tile, written into the camera at once. |
 | [BattleCamera_TurnForTile](BattleCamera_TurnForTile.md) | `0x140202208` | [Battle](../areas/battle.md) | Turns the battle camera when the tile of a unit (or of the cursor) cannot be seen from where the camera is. |
 | [BattleCapture_CopyFaceValues](BattleCapture_CopyFaceValues.md) | `0x140304BEC` | [Save data](../areas/save-data.md) | Copies the 10 battle face values of the look pool and the globals after them to (mode 0) or from (mode 1) the battle capture. |
@@ -570,6 +573,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Deployment_ResetState](Deployment_ResetState.md) | `0x1401EE518` | [Battle](../areas/battle.md) | Resets the deployment state: capacity 0, no placed unit, no candidate. |
 | [Deployment_SelectArea](Deployment_SelectArea.md) | `0x140303380` | [Battle](../areas/battle.md) | Makes the deployment area of the scene (index 0 or 1) the current one and returns a count byte of its placement record. |
 | [Deployment_SelectTile](Deployment_SelectTile.md) | `0x1401F474C` | [Battle](../areas/battle.md) | Runs when A is pressed on the deployment tile cursor: selects the placed unit on the tile, or opens the carousel for an empty cell of an area that has room. |
+| [Deployment_Start](Deployment_Start.md) | `0x1401EE9B4` | [Battle](../areas/battle.md) | Begins the deployment state (battle state 83): keeps the scene's variables and the view, lists the units to be dimmed, and puts the camera over the first free cell of the deployment area. |
 | [DeploymentGrid_CommenceCheck](DeploymentGrid_CommenceCheck.md) | `0x1401EE890` | [Battle](../areas/battle.md) | Decides whether the deployment screen may start the battle with the units placed: returns a result code, 1 meaning go. |
 | [DepthStencilDesc_FromWord](DepthStencilDesc_FromWord.md) | `0x140051438` | [Graphics](../areas/graphics.md) | Unpacks the packed depth-stencil word of a pipeline state into the Direct3D 12 depth-stencil description. |
 | [DirectStorage_ConfigureManager](DirectStorage_ConfigureManager.md) | `0x14006FA94` | [Application and startup](../areas/app-startup.md) | Applies the DirectStorage switches to the DirectStorage library's configuration block, creates the factory and sets up the manager's queue and request records. |
@@ -973,6 +977,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EventVarEditor_ListInput](EventVarEditor_ListInput.md) | `0x14036DD60` | [UI framework](../areas/ui-framework.md) | Input step of the event variable editor list (table index 11): moves through the variables and opens the value editor. |
 | [EventVarEditor_Open](EventVarEditor_Open.md) | `0x14036DB30` | [UI framework](../areas/ui-framework.md) | Opens the event variable editor: creates its window and pushes kind 11. |
 | [EventVarEditor_ValueInput](EventVarEditor_ValueInput.md) | `0x14036E064` | [UI framework](../areas/ui-framework.md) | Input step of the number entry above the event variable list (table index 48): confirm writes the entered value to the variable. |
+| [EventView_ReadCamera](EventView_ReadCamera.md) | `0x14023A7AC` | [Battle](../areas/battle.md) | Copies where the battle camera is into the event view state (event variables 26 to 32), so that an event's camera moves start from there. |
 | [EventViewer_BuildList](EventViewer_BuildList.md) | `0x1402D1FD8` | [Event system](../areas/event-system.md) | Builds the list of replayable story events: for each of 78 positions, one event variable decides whether the entry is listed. |
 | [EventViewer_EntryPage](EventViewer_EntryPage.md) | `0x1402D2578` | [Event system](../areas/event-system.md) | The page of one replayable story event (page kind 30): shows the entry's text and, on the confirm, replays the event; on cancel it rebuilds the list. |
 | [EventViewer_IsHidden](EventViewer_IsHidden.md) | `0x1402D1F90` | [Event system](../areas/event-system.md) | Says whether an unlock variable of the story event list is hidden: such entries are never listed. |
@@ -2548,7 +2553,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_1401EA910](sub_1401EA910.md) | `0x1401EA910` | [Unit data](../areas/unit-data.md) | Adds an OverrideEntryData row's HP and Speed growth bonuses to a unit work record, by the play mode (the configuration byte +196). |
 | [sub_1401EC01C](sub_1401EC01C.md) | `0x1401EC01C` | [Battle](../areas/battle.md) | Walks the forty battle message entries and resolves each one through the shared resolver. |
 | [sub_1401ECBBC](sub_1401ECBBC.md) | `0x1401ECBBC` | [Battle](../areas/battle.md) | Routes one battle voice event to its handler by the event kind. |
-| [sub_1401EE9B4](sub_1401EE9B4.md) | `0x1401EE9B4` | [Battle](../areas/battle.md) | Sets up a battle window object. |
 | [sub_1401EF0D8](sub_1401EF0D8.md) | `0x1401EF0D8` | [Battle](../areas/battle.md) | Per-frame routine of the deployment screen; at its first step it sets the capacity from the deployment areas. |
 | [sub_1401F3858](sub_1401F3858.md) | `0x1401F3858` | [UI framework](../areas/ui-framework.md) | Refreshes a party/unit panel: it looks up the unit's sprite shape and shows or hides the lock and starting-team icons. |
 | [sub_1401F5AFC](sub_1401F5AFC.md) | `0x1401F5AFC` | [Battle](../areas/battle.md) | Tests whether the unit the cursor refers to counts as valid: its slot byte +1 is 0xFF or its flag dword +504 has bit 1. |

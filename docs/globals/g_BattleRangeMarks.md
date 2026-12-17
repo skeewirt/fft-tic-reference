@@ -13,6 +13,7 @@ Range-mark array: 512 records of 5 bytes, index x + y * width + 256 * layer (lay
 ## Referenced by
 
 - Described by tables: [BattleRangeMarks](../tables/BattleRangeMarks.md)
+- Observed behaviours: [BattleMapHoldsTwoLevelsOf256Tiles](../behaviors/BattleMapHoldsTwoLevelsOf256Tiles.md)
 - Read by: [Battle_MoveRange_Commit](../functions/Battle_MoveRange_Commit.md)
 - Written by: [BattleRange_MarkAttack](../functions/BattleRange_MarkAttack.md), [Battle_MoveRange_Build](../functions/Battle_MoveRange_Build.md), [Battle_MoveRange_CheckMount](../functions/Battle_MoveRange_CheckMount.md), [Battle_MoveRange_CheckStep](../functions/Battle_MoveRange_CheckStep.md), [Battle_MoveRange_InitTiles](../functions/Battle_MoveRange_InitTiles.md)
 

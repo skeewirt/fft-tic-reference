@@ -3,7 +3,7 @@
 - **Address:** `0x140202360`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int BattleCamera_SnapForCursorTile(void)`
-- **Callers:** sub_1401EE9B4, sub_1401EF0D8
+- **Callers:** Deployment_Start, sub_1401EF0D8
 - **Callees:** BattleMap_GetTileRecord, sub_1402022FC
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -19,6 +19,10 @@ The same choice for the cursor's tile, written into the camera at once.
 ## State touched
 
 - Calls: [BattleMap_GetTileRecord](BattleMap_GetTileRecord.md)
+
+## Referenced by
+
+- Called by: [Deployment_Start](Deployment_Start.md)
 
 ## Open questions
 

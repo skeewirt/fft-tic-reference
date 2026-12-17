@@ -171,6 +171,33 @@
       },
       "doc": "docs/globals/g_AiLookAheadSave8.md"
     },
+    "g_AiMapSize": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x18724e2"
+        }
+      },
+      "doc": "docs/globals/g_AiMapSize.md"
+    },
+    "g_AiOverlayRows": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x18721ec"
+        }
+      },
+      "doc": "docs/globals/g_AiOverlayRows.md"
+    },
+    "g_AiReachRows": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x1872114"
+        }
+      },
+      "doc": "docs/globals/g_AiReachRows.md"
+    },
     "g_AiRemovableStatuses": {
       "area": "battle",
       "builds": {
@@ -206,6 +233,15 @@
         }
       },
       "doc": "docs/globals/g_AiTargetMode.md"
+    },
+    "g_AiTargetRows": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x1872234"
+        }
+      },
+      "doc": "docs/globals/g_AiTargetRows.md"
     },
     "g_AiTargetTile": {
       "area": "battle",
@@ -251,6 +287,15 @@
         }
       },
       "doc": "docs/globals/g_AiUnitTraits.md"
+    },
+    "g_AiWorkRows": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x187227c"
+        }
+      },
+      "doc": "docs/globals/g_AiWorkRows.md"
     },
     "g_Application": {
       "area": "",

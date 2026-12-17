@@ -27,6 +27,7 @@ Tests whether the current AI action can be aimed at a tile, including the path r
 ## Referenced by
 
 - Called by: [Ai_PlanUnitOrTileTargets](Ai_PlanUnitOrTileTargets.md), [Ai_SearchTargetTiles](Ai_SearchTargetTiles.md)
+- Observed behaviours: [AiSeesSixteenColumnsAndEighteenRows](../behaviors/AiSeesSixteenColumnsAndEighteenRows.md)
 
 ## Notes
 

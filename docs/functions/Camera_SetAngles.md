@@ -19,6 +19,7 @@ Sets the camera angle vector from three words.
 ## Referenced by
 
 - Called by: [EffectScript_OpSetCameraAngles](EffectScript_OpSetCameraAngles.md)
+- Observed behaviours: [BattleCameraGoesThroughTheEventsView](../behaviors/BattleCameraGoesThroughTheEventsView.md)
 
 ## Notes
 

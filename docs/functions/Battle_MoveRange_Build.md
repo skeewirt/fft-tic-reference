@@ -29,6 +29,7 @@ Builds the move range of one unit: sets up the scratch block, seeds the unit's t
 
 ## Referenced by
 
+- Called by: [Ai_BuildReachRows](Ai_BuildReachRows.md)
 - Observed behaviours: [MoveRangeRules](../behaviors/MoveRangeRules.md)
 
 ## Notes

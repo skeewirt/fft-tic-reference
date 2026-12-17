@@ -3,7 +3,7 @@
 - **Address:** `0x1401F5238`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `char Deployment_FindFreeCell(DeploymentState *state, uint8_t *cells, uint8_t *x, uint8_t *y, uint8_t *layer)`
-- **Callers:** Deployment_MoveCursorToFreeCell, sub_1401EE9B4, Battle_JoinUnitAndLoad, two calls at 0x1401F344A / 0x1401F34D4
+- **Callers:** Deployment_MoveCursorToFreeCell, Deployment_Start, Battle_JoinUnitAndLoad, two calls at 0x1401F344A / 0x1401F34D4
 - **Callees:** sub_1402607E4, qsort
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -25,7 +25,7 @@ Finds a free placeable cell in one area's grid (25 cell records of Deployment_Lo
 
 ## Referenced by
 
-- Called by: [Deployment_MoveCursorToFreeCell](Deployment_MoveCursorToFreeCell.md)
+- Called by: [Deployment_MoveCursorToFreeCell](Deployment_MoveCursorToFreeCell.md), [Deployment_Start](Deployment_Start.md)
 - Observed behaviours: [DeploymentCellsAreNotCheckedAgainstTheMapAndCountByTile](../behaviors/DeploymentCellsAreNotCheckedAgainstTheMapAndCountByTile.md)
 
 ## Notes

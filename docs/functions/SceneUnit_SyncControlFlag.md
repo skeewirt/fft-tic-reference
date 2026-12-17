@@ -3,7 +3,7 @@
 - **Address:** `0x140202800`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void SceneUnit_SyncControlFlag(SceneObject *obj)`
-- **Callers:** Battle_CommandTask, sub_1401EE9B4, sub_140202864, sub_1402028D8, sub_14020A7F0
+- **Callers:** Battle_CommandTask, Deployment_Start, sub_140202864, sub_1402028D8, sub_14020A7F0
 - **Callees:** SceneObject_FindBySlot
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -24,6 +24,7 @@ Copies a battle unit's control byte (+5: team and player control) into its scene
 
 ## Referenced by
 
+- Called by: [Deployment_Start](Deployment_Start.md)
 - Observed behaviours: [UnitPlayerControlBit](../behaviors/UnitPlayerControlBit.md)
 
 ## Notes

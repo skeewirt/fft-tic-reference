@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-388 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+393 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -25,15 +25,20 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_AiLookAheadBuffer](g_AiLookAheadBuffer.md) | `0x1417FFCE0` | `battle ai` | 2048 bytes of scratch (next referenced data at 0x1418004E0) shared with the move-range code (sub_14027E5D4 copies its first 1024 bytes); the AI points qword_141873070 at it (sub_1403166C0) and keeps 70 bytes per AI... |
 | [g_AiLookAheadSave20](g_AiLookAheadSave20.md) | `0x141872374` | `battle ai` | 20 bytes per AI number (room for 16, next data at 0x1418724B4): unit bytes saved by sub_14038AED4 and put back by sub_14038B104 around the AI's look-ahead in Battle_AITurnRun (16 bytes + a dword). |
 | [g_AiLookAheadSave8](g_AiLookAheadSave8.md) | `0x1418724F8` | `battle ai` | 8 bytes per AI number (room for 16, next data at 0x141872578): the short save of sub_14038AED4 / sub_14038B104 (their mode 1). |
+| [g_AiMapSize](g_AiMapSize.md) | `0x1418724E2` | `battle ai` | uint8[2]: the AI's copy of g_BattleMapSize (width, depth in tiles), taken by sub_1403166C0. |
+| [g_AiOverlayRows](g_AiOverlayRows.md) | `0x1418721EC` | `battle ai` | uint16[2][18]: the tiles in an action's range around one tile, as RangeOverlay_BuildRowMasks made them last. |
+| [g_AiReachRows](g_AiReachRows.md) | `0x141872114` | `battle ai` | uint16[3][2][18]: tiles as the AI counts them, a bit 0x8000 >> x in a word for each row y (18) and level (2). |
 | [g_AiRemovableStatuses](g_AiRemovableStatuses.md) | `0x1418724EC` | `battle ai` | 5 bytes: the statuses the acting unit can remove (OR of the status sets of its flags4 bit 5 actions); written by Ai_SurveyTargets, read by Ai_UnitHasRemovableStatus |
 | [g_AiSelfWorth](g_AiSelfWorth.md) | `0x1418724F4` | `battle ai` | byte: what Ai_ActionWorthOnUnit said of the current action on its own user (1 / 2); Ai_SimulateActionOnTargets requires the user among the results for 1 |
 | [g_AiSelfWorthFits](g_AiSelfWorthFits.md) | `0x1418724F6` | `battle ai` | byte: set by Ai_SimulateActionOnTargets when the simulated result fits the self worth 2 case (the user absent from the results) |
 | [g_AiTargetMode](g_AiTargetMode.md) | `0x1418716C6` | `battle ai` | byte: target mode of the action being planned, 5 = a tile, 6 = a unit (the aim follows it); next to g_AiCurrentAction |
+| [g_AiTargetRows](g_AiTargetRows.md) | `0x141872234` | `battle ai` | uint16[2][18]: the tiles the action could be aimed at from somewhere the unit can stand (Ai_BuildTargetTileMasks). |
 | [g_AiTargetTile](g_AiTargetTile.md) | `0x1418716B8` | `battle ai` | dword: the target tile (x, layer, y) of the action being planned |
 | [g_AiTargetUnit](g_AiTargetUnit.md) | `0x1418716C7` | `battle ai` | byte: target unit slot in mode 6 |
 | [g_AiUnitNumber](g_AiUnitNumber.md) | `0x141873038` | `battle ai` | byte[21], one per battle unit record: the AI's running number of the unit (0, 1, 2... over the records whose +0x01 is not 0xFF; 0xFF = not present), written by sub_1403166C0; the index of the AI's per-number tables... |
 | [g_AiUnitProfiles](g_AiUnitProfiles.md) | `0x141872ED8` | `battle` | 21 x 16 bytes, one per battle unit index: the AI profile Ai_BuildUnitProfile builds (+0..+2 a tile from the battle entry, +4..+8 the entry's order bytes, +9 / +10 highest and lowest of an action byte, +11..+13 three... |
 | [g_AiUnitTraits](g_AiUnitTraits.md) | `0x141872E20` | `battle ai` | 8 bytes per AI number (room for 16; the AI unit pointer follows at 0x141872EA0): flags built by sub_140316B04 from the unit's two equipped items (+4 the item id read by sub_140316D24); read by Action_BuildCurrentAction. |
+| [g_AiWorkRows](g_AiWorkRows.md) | `0x14187227C` | `battle ai` | uint16[2][18]: the working words of Ai_BuildTargetTileMasks, the ranges of all candidates laid together. |
 | [g_Application](g_Application.md) | `0x140C6AD30` | `object *` | Application object passed to App_RunFrame, Game_Main and the application vfuncs. |
 | [g_BattleActingUnit](g_BattleActingUnit.md) | `0x14186AF68` | `ptr` | Pointer to the unit record the current battle action is worked out on: the TARGET of the action (the unit hit), although the name says acting; its byte at +0x97 carries the reaction flags and its byte at +0x61 the... |
 | [g_BattleActionBlock](g_BattleActionBlock.md) | `0x14186AF70` | `ActionResult *` | Pointer to the result block of the current action on its target: unit +0x1BE of the target's slot (the formula handlers' R). |
@@ -116,7 +121,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_DefaultSamplerWord](g_DefaultSamplerWord.md) | `0x141D8BC7C` | `uint32` | Default sampler word every render context is reset to (masked with 0x7FFFFFFF). |
 | [g_DeploymentCells](g_DeploymentCells.md) | `0x1437A01F0` | `battle ui` | 25 eight-byte cell records of the loaded deployment area, rebuilt by Deployment_LoadAreaPlacement (record DeploymentCellRecord) |
 | [g_DeploymentDimmedUnitCount](g_DeploymentDimmedUnitCount.md) | `0x1437A019C` | `battle ui` | dword: how many ids g_DeploymentDimmedUnitIds holds |
-| [g_DeploymentDimmedUnitIds](g_DeploymentDimmedUnitIds.md) | `0x1437A02D0` | `battle ui` | 21 dwords: the event unit ids (unit +401) of the battle units whose flag dword +504 has bit 1 (OverrideEntryData deployment_dimmed), filled by sub_1401EE9B4 (-1 = none), faded dark at deployment start and back at its end |
+| [g_DeploymentDimmedUnitIds](g_DeploymentDimmedUnitIds.md) | `0x1437A02D0` | `battle ui` | 21 dwords: the event unit ids (unit +401) of the battle units whose flag dword +504 has bit 1 (OverrideEntryData deployment_dimmed), filled by Deployment_Start (-1 = none), faded dark at deployment start and back at... |
 | [g_DialogueFaceSlot0](g_DialogueFaceSlot0.md) | `0x142FF9EDC` | `int32[3]` | Dialogue face slot values 0..2 (0x142FF9EDC, EE0, EE4): unmapped portrait codes; Unit_GetSpriteSetId writes slot 0 with the save-record branch's code; read by the event and dialogue face windows. |
 | [g_EffectAnimations](g_EffectAnimations.md) | `0x1411A3858` | `battle effects` | pointer: section 1 of the loaded effect file + 4, the sprite animations' offsets (format EffectAnimations; EffectEmitter_Spawn) |
 | [g_EffectCameraBlock](g_EffectCameraBlock.md) | `0x1411A3860` | `void *` | Pointer to section 7 of the loaded effect file, the timeline (format EffectTimeline: header words, the main timeline, the lead-in and closing tracks and the camera keys); g_EffectTimelineTracks is the same + 8. |

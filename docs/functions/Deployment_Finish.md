@@ -14,7 +14,7 @@ Ends the deployment state (battle state 84): restores what the deployment setup 
 
 ## Behavior
 
-- V: when there is no SortieConfirm row for event variable 50 kind 3, restores what sub_1401EE9B4 saved in its 21 entries of 24 bytes at manager +2440: scene object word +14 and word +504 (the scene object's own fields, not the unit flag word) and the battle unit's slot byte +1 (scene object +328 -> unit); re-queues the looks (sub_140272874).
+- V: when there is no SortieConfirm row for event variable 50 kind 3, restores what Deployment_Start saved in its 21 entries of 24 bytes at manager +2440: scene object word +14 and word +504 (the scene object's own fields, not the unit flag word) and the battle unit's slot byte +1 (scene object +328 -> unit); re-queues the looks (sub_140272874).
 - V: for each id listed in dword_1437A02D0 (count dword_1437A019C) calls EventFade_ApplyToUnitGroup with mode 4 and change 0 (at 0x1401F05E6); resets the fades (sub_1402F7A90, ClutFade_UnitSlot(4, 0, 16, ...)); restarts the scene music (Music_StartSceneTracks).
 
 ## State touched
@@ -24,7 +24,7 @@ Ends the deployment state (battle state 84): restores what the deployment setup 
 
 ## Referenced by
 
-- Observed behaviours: [DeploymentDimmedUnitsAreSkippedByTheCursor](../behaviors/DeploymentDimmedUnitsAreSkippedByTheCursor.md)
+- Observed behaviours: [BattleCameraGoesThroughTheEventsView](../behaviors/BattleCameraGoesThroughTheEventsView.md), [DeploymentDimmedUnitsAreSkippedByTheCursor](../behaviors/DeploymentDimmedUnitsAreSkippedByTheCursor.md)
 
 ## Notes
 

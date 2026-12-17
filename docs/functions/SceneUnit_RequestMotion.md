@@ -3,7 +3,7 @@
 - **Address:** `0x140272A04`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void SceneUnit_RequestMotion(int16_t slot, int value)`
-- **Callers:** sub_1401EE9B4, sub_14021F414, EffectScript_StartTimelinePhase, EffectScript_StartTargetPhase
+- **Callers:** Deployment_Start, sub_14021F414, EffectScript_StartTimelinePhase, EffectScript_StartTargetPhase
 - **Callees:** SceneObject_FindBySlot, EventSprite_ApplyPalette, sub_14026947C
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -28,6 +28,7 @@ Asks a unit's sprite to start a motion: stores value + 1 in the scene object's r
 
 ## Referenced by
 
+- Called by: [Deployment_Start](Deployment_Start.md)
 - Observed behaviours: [EventSpritesDrawOnAnyUnit](../behaviors/EventSpritesDrawOnAnyUnit.md), [GenericSheetsHaveFewUnusedPoses](../behaviors/GenericSheetsHaveFewUnusedPoses.md)
 
 ## Notes

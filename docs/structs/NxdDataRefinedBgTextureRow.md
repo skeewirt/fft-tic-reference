@@ -24,6 +24,7 @@ One row of the nxd.refined_bg_texture table (data table). The key is not stored 
 ## Referenced by
 
 - Described by tables: [NxdDataRefinedBgTexture](../tables/NxdDataRefinedBgTexture.md)
+- Observed behaviours: [MapLightingPicturesLieOverTheirSlotOnce](../behaviors/MapLightingPicturesLieOverTheirSlotOnce.md)
 
 ## Notes
 

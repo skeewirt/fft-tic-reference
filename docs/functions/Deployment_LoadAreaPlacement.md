@@ -3,7 +3,7 @@
 - **Address:** `0x140303408`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void *Deployment_LoadAreaPlacement(int index)`
-- **Callers:** Battle_JoinUnitAndLoad, Deployment_AreaOfPlacedUnit, Deployment_CountUnitsInArea, sub_1401EE9B4, sub_1401EF0D8, sub_1401F3060, sub_1401F49EC, sub_1401F5808
+- **Callers:** Battle_JoinUnitAndLoad, Deployment_AreaOfPlacedUnit, Deployment_CountUnitsInArea, Deployment_Start, sub_1401EF0D8, sub_1401F3060, sub_1401F49EC, sub_1401F5808
 - **Callees:** SceneVar_Read, NxdRegistry_Find, NxdTable_GetRowById, NxdTable_GetEntryCount, NxdTable_GetEntryByKeys2, NxdEntry_GetRow, sub_1402FF440
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -31,7 +31,7 @@ Loads the deployment area index (scene variable 53 + index): selects its placeme
 
 ## Referenced by
 
-- Called by: [Deployment_AreaOfPlacedUnit](Deployment_AreaOfPlacedUnit.md), [Deployment_CountUnitsInArea](Deployment_CountUnitsInArea.md), [Deployment_MoveCursorToFreeCell](Deployment_MoveCursorToFreeCell.md)
+- Called by: [Deployment_AreaOfPlacedUnit](Deployment_AreaOfPlacedUnit.md), [Deployment_CountUnitsInArea](Deployment_CountUnitsInArea.md), [Deployment_MoveCursorToFreeCell](Deployment_MoveCursorToFreeCell.md), [Deployment_Start](Deployment_Start.md)
 - Observed behaviours: [DeploymentAcceptsOneToFivePlacedUnits](../behaviors/DeploymentAcceptsOneToFivePlacedUnits.md), [DeploymentCellsAreNotCheckedAgainstTheMapAndCountByTile](../behaviors/DeploymentCellsAreNotCheckedAgainstTheMapAndCountByTile.md)
 - Reads tables: [DeploymentAreaPlacements](../tables/DeploymentAreaPlacements.md)
 

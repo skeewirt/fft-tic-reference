@@ -14,6 +14,7 @@ Per-tile flag byte of the move-range builder: 0x01 frontier, 0x02 one-axis slope
 ## Referenced by
 
 - Described by tables: [MoveTileFlags](../tables/MoveTileFlags.md)
+- Observed behaviours: [BattleMapHoldsTwoLevelsOf256Tiles](../behaviors/BattleMapHoldsTwoLevelsOf256Tiles.md)
 - Read by: [Battle_MoveRange_Build](../functions/Battle_MoveRange_Build.md), [Battle_MoveRange_CheckSource](../functions/Battle_MoveRange_CheckSource.md), [Battle_MoveRange_CheckStep](../functions/Battle_MoveRange_CheckStep.md), [Battle_MoveRange_Commit](../functions/Battle_MoveRange_Commit.md), [Battle_MoveRange_GapBlocked](../functions/Battle_MoveRange_GapBlocked.md)
 - Written by: [Battle_MoveRange_Build](../functions/Battle_MoveRange_Build.md), [Battle_MoveRange_CheckStep](../functions/Battle_MoveRange_CheckStep.md), [Battle_MoveRange_InitTiles](../functions/Battle_MoveRange_InitTiles.md)
 

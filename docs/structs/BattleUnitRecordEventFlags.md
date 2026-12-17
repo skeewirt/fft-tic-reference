@@ -19,7 +19,7 @@ Two fields of the 512-byte battle unit record (g_PreviewUnitTable / g_BattleUnit
 
 ## Behavior
 
-- V: sub_1401EE9B4 collects the +401 of every unit with +504 bit 1; EventPreview_RunJobChangeScreen picks the units with bits 8 and 9.
+- V: Deployment_Start collects the +401 of every unit with +504 bit 1; EventPreview_RunJobChangeScreen picks the units with bits 8 and 9.
 
 ## Notes
 

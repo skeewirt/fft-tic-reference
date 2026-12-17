@@ -13,7 +13,7 @@ dword: how many ids g_DeploymentDimmedUnitIds holds
 ## Referenced by
 
 - Read by: [Deployment_Finish](../functions/Deployment_Finish.md)
-- Written by: [sub_1401EE9B4](../functions/sub_1401EE9B4.md)
+- Written by: [Deployment_Start](../functions/Deployment_Start.md)
 
 ## Open questions
 

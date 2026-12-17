@@ -33,6 +33,7 @@ The task started by event opcode 0x19: moves up to seven state-block values towa
 
 ## Referenced by
 
+- Observed behaviours: [BattleCameraGoesThroughTheEventsView](../behaviors/BattleCameraGoesThroughTheEventsView.md)
 - Started by event opcodes: [0x19](../opcodes/README.md)
 
 ## Notes

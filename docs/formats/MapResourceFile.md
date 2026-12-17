@@ -39,7 +39,7 @@ One resource file of a battle map: 49 offsets and the data behind those that are
 
 ## Referenced by
 
-- Observed behaviours: [MapLayerMotions](../behaviors/MapLayerMotions.md), [MapLightFormula](../behaviors/MapLightFormula.md), [MapPiecesHavePointsForEffects](../behaviors/MapPiecesHavePointsForEffects.md)
+- Observed behaviours: [BattleMapHoldsTwoLevelsOf256Tiles](../behaviors/BattleMapHoldsTwoLevelsOf256Tiles.md), [MapLayerMotions](../behaviors/MapLayerMotions.md), [MapLightFormula](../behaviors/MapLightFormula.md), [MapPiecesHavePointsForEffects](../behaviors/MapPiecesHavePointsForEffects.md)
 
 ## Open questions
 

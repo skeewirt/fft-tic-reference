@@ -14,7 +14,7 @@ The bits of the unit flag word at battle unit +504, which the battle build store
 | Id | Name | Value | Conf | Meaning |
 |---|---|---|---|---|
 | <a id="special"></a>0 | `special` | `0x1` | V | Column special (+0x8E): the unit shows the 'Special' presentation (yellow panel background, 'ShowSpecial'); sub_14036099C reports side category 3 for it; its tile marker is kind 4 instead of 2. |
-| <a id="flag_1"></a>1 | `flag_1` | `0x2` | V | Column flag_1 (+0x8F): the unit's byte +401 is added to the list dword_1437A02D0 (sub_1401EE9B4) and sub_1401F5AFC treats the unit as valid. The reason is not known. |
+| <a id="flag_1"></a>1 | `flag_1` | `0x2` | V | Column flag_1 (+0x8F): the unit's byte +401 is added to the list dword_1437A02D0 (Deployment_Start) and sub_1401F5AFC treats the unit as valid. The reason is not known. |
 | <a id="target_rescue"></a>2 | `target_rescue` | `0x4` | V | Column target_rescue (+0x90): the unit is an objective target while the active BattleObjective row has show_targets (BattleObjective_ShowsTarget): marker 'TargetRescue', panel state 'ShowRescue', and a stop of the objective camera tour. |
 | <a id="target_attack"></a>3 | `target_attack` | `0x8` | V | Column target_attack (+0x91): marker 'TargetAttack' on the formation board, a stop of the objective camera tour (sub_1401EA2F0), and the turn panel's tag state 4. |
 | <a id="target_boss"></a>4 | `target_boss` | `0x10` | V | Column target_boss (+0x92): marker 'TargetBoss', a stop of the objective camera tour, tag state 4. |
