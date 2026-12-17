@@ -14,6 +14,7 @@ Whether a battle map has weather at all and whether it rains or snows there is s
 ## Behavior
 
 - V: command 133 sets bit 1 of dword_140D3A830 (no weather here), 134 clears it; 137 sets bit 0 (snow), 136 clears it (rain). Each state of a map has one of each pair; command 138 ends the block.
+- V: the drawing does not ask bit 1: EventCmd_Weather, started with 139 at the end of a map's load, starts the rain or snow that scene variable 35 names on every map. V (seen live 2026-12-16): rain with bit 1 set. The halls are dry because the battles there have the weather 0.
 - V (data): 133 is on 45 maps, the halls, caves and the floors of the Deep Dungeon; 137 on maps 27, 28, 29, 30 and 49.
 - V: the weather level is scene variable 35, 0 to 4. With bit 0 the levels 2 to 4 count as 5 to 7. Levels 3 and 4: lightning damage x 5/4, fire x 3/4. Levels 5 to 7: ice x 5/4. With bit 1 neither.
 - V: the cost of a step on marsh, swamp, poisonous fen, salt flat and reeds (the zeros of g_MoveTerrainCostSets) is 1, at level 3 or 6 it is 2, at 4 or 7 it is 3; with bit 1 always 1.

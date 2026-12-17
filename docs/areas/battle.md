@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 694, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 142, Tables: 94.
+Functions: 697, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 145, Tables: 94.
 
-## Functions (694)
+## Functions (697)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -272,8 +272,8 @@ Functions: 694, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [EffectCamera_SetFocusTarget](../functions/EffectCamera_SetFocusTarget.md) | `0x140381F50` | Sets the effect camera's target focus point from a camera key, by the mode in bits 5..8 of the key's mask. |
 | [EffectCamera_SetVector](../functions/EffectCamera_SetVector.md) | `0x1403823F0` | Selects the effect view's target vector by a mode in bits 5..8 of the first argument and stores it, with a value and the upper mode bits, in the effect view globals. |
 | [EffectCb_ClearFlagAndWait](../functions/EffectCb_ClearFlagAndWait.md) | `0x14035E2D4` | Effect callback (entry 143 of the effect callback table): on start it clears `byte_140D4003F`; while running it advances the word `word_142FEC530` from 1 to 2. |
-| [EffectCb_EventPointEmitters](../functions/EffectCb_EventPointEmitters.md) | `0x14035DDAC` | Reads a 512-byte table of 3D positions that scripted event commands write into, and every step spawns child effect emitters at positions picked from it according to each emitter record's type number (types 1-12 one... |
-| [EffectCb_EventPointEmitters3](../functions/EffectCb_EventPointEmitters3.md) | `0x14035E3A8` | Same event-fed 512-byte position table as EffectCb_EventPointEmitters, but spawns a child emitter at one table cell for each of the first three emitter types. |
+| [EffectCb_EventPointEmitters](../functions/EffectCb_EventPointEmitters.md) | `0x14035DDAC` | Starts motion 1 of a battle map's moving pieces 1 to 6 and every step of the effect spawns child effect emitters at points of the map's moving pieces, picked by each emitter record's type number (types 1-12 one point... |
+| [EffectCb_EventPointEmitters3](../functions/EffectCb_EventPointEmitters3.md) | `0x14035E3A8` | As EffectCb_EventPointEmitters, an effect that shoots from the points of the moving pieces of a battle map, with a point for each of the first three emitter types only. |
 | [EffectCb_ParticleEmitterSpawner](../functions/EffectCb_ParticleEmitterSpawner.md) | `0x1403569A8` | Runs the same random particle bursts as the ribbon-trail callback but draws nothing itself; it only moves up to four invisible particles and starts child effect emitters at them each step and when they end. |
 | [EffectCb_ProfiledTubeMesh](../functions/EffectCb_ProfiledTubeMesh.md) | `0x140350DE4` | Draws a spinning column-like 3D mesh whose radius along its height follows a fixed profile table, mirrored above and below the middle, with scrolling texture and eased colour. |
 | [EffectCb_RibbonBurst4x16](../functions/EffectCb_RibbonBurst4x16.md) | `0x1403523D4` | Same as the 8-particle ribbon-trail burst but with four particles that leave longer 16-segment ribbons. |
@@ -425,6 +425,7 @@ Functions: 694, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [MapBlock_StepCommand](../functions/MapBlock_StepCommand.md) | `0x1402514E0` | Runs one command record of the map block when its condition holds, and moves on to the next. |
 | [MapBlock_TestCondition](../functions/MapBlock_TestCondition.md) | `0x1402509A8` | Compares the scene's state word with the one a map block record names. |
 | [MapDrawLists_Load](../functions/MapDrawLists_Load.md) | `0x140249CB8` | Fills the two map draw-index bitsets from the per-map index lists of the current battle map. |
+| [MapFace_DepthStep](../functions/MapFace_DepthStep.md) | `0x1400C9BD0` | Gives a face of the battle map its place in the draw order: the step worked out from its corners, moved for a lit highlight square and by the map's polygon rows. |
 | [MapLayer_GetModel](../functions/MapLayer_GetModel.md) | `0x14027A46C` | Answers the model record of one of the battle map's layers, 0 when it has none. |
 | [MapLayer_PlaceCorners](../functions/MapLayer_PlaceCorners.md) | `0x14027A7CC` | Works out where the corners of one of the battle map's layers are, on the screen and, with an HD model, in the world. |
 | [MapLayer_StepSequences](../functions/MapLayer_StepSequences.md) | `0x14024E88C` | Moves the battle map's layers 1 to 8 (windmills, gates, bells) one step on in the motion each one runs. |
@@ -642,6 +643,8 @@ Functions: 694, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [sub_14038D65C](../functions/sub_14038D65C.md) | `0x14038D65C` | AI action evaluation: it builds the action, evaluates its target set and stores the chosen target. |
 | [sub_14039651C](../functions/sub_14039651C.md) | `0x14039651C` | Copies the unit's hands into a preview record so the equip preview shows the same items the unit carries. |
 | [sub_140399A64](../functions/sub_140399A64.md) | `0x140399A64` | The battle-side flag-aware equip panel. |
+| [Tile_NearCornerPoint](../functions/Tile_NearCornerPoint.md) | `0x140261E28` | Gives the point of a tile that is nearest to the camera, some units inside its corner: the point a unit or a cursor on the tile is sorted by. |
+| [Tile_NearSidePoint](../functions/Tile_NearSidePoint.md) | `0x140261D9C` | As Tile_NearCornerPoint, from where a unit is and not from its tile's corner: 14 units towards the camera on both axes, less `inside`. |
 | [TileCursor_Draw](../functions/TileCursor_Draw.md) | `0x140264658` | Draws the tile cursor marker over the unit at the cursor tile. |
 | [TileMarks_ToOverlayIds](../functions/TileMarks_ToOverlayIds.md) | `0x140255AB0` | Maps the marks of a tile to overlay ids 1..17 (kind 13 gives 17). |
 | [TileOverlay_Rebuild](../functions/TileOverlay_Rebuild.md) | `0x1400D9054` | Rebuilds the tile mark records of the battle map and the set of battle states that hide the marks. |
@@ -907,7 +910,7 @@ Functions: 694, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (142)
+## Observed behaviours (145)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -985,13 +988,16 @@ Functions: 694, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [MapCasesByNumberWithoutEffectInHd](../behaviors/MapCasesByNumberWithoutEffectInHd.md) | engine (battle maps) | Most of what the code does for single maps by number is for the original polygons or the classic mode and never runs on an HD map. |
 | [MapDrawListRowsAreSearchedLinearlyToABoundOfFifty](../behaviors/MapDrawListRowsAreSearchedLinearlyToABoundOfFifty.md) | engine (battle map draw lists) | MapDrawLists_Load clears two 513-byte bitsets, then searches the 50 rows of the draw-list table for the row whose 16-bit map id equals the loaded map and sets, for each 0xFFFF-terminated list the row points at, the... |
 | [MapFacesAreNamedByPlace](../behaviors/MapFacesAreNamedByPlace.md) | engine (battle map drawing) | Tables and code name a face of the map's model by its number among the faces of its kind, so the order of the faces in the mesh file has a meaning. |
+| [MapFacesAreSortedIntoDepthSteps](../behaviors/MapFacesAreSortedIntoDepthSteps.md) | engine (battle map drawing) | The faces of a battle map, the units and the cursor share one order from far to near. |
 | [MapFacesHideByTheCamerasEighth](../behaviors/MapFacesHideByTheCamerasEighth.md) | engine (battle map drawing) | A face of the map is drawn from its front only, and can besides be hidden from any of eight camera views, each an eighth of a turn. |
 | [MapHighlightsAreFacesOfTheModel](../behaviors/MapHighlightsAreFacesOfTheModel.md) | engine (battle map highlights) | The blue, yellow and red squares of a battle are faces of the map's model: thin squares over the tiles, in a part whose RefinedBgMeshNode row is interactive. |
+| [MapIconsShowInTheViewFromAbove](../behaviors/MapIconsShowInTheViewFromAbove.md) | engine (battle maps, the tactical view) | Trees, fires and other tall things of a battle map have an icon, a part of its own that is drawn only in the tactical view, straight from above; the thing itself is not drawn there. |
 | [MapLayerMotions](../behaviors/MapLayerMotions.md) | engine (moving pieces of a battle map) | Windmills, gates, bells and gears of a battle map are layers 1 to 8 of its model, each moved by a list of steps in the map's main resource file. |
 | [MapLightFormula](../behaviors/MapLightFormula.md) | engine (battle map and unit shaders, map variation) | How the light of a battle map comes to the screen: the lighting picture, the scene's ambient and directional light on the map, the unit light pictures, and the colour settings of the map's variation over everything. |
 | [MapLoaderIndexesThreeTablesByASixteenBitMapId](../behaviors/MapLoaderIndexesThreeTablesByASixteenBitMapId.md) | engine (battle map load) | Map_LoadBattleData takes the battle map id as a 16-bit value and uses it, with no bound, as the row of three tables: the Move-Find rows (24 bytes), the map-block file numbers of the two text-language copies (4... |
 | [MapMeshAndAnimFilesCarryTheirOwnMapId](../behaviors/MapMeshAndAnimFilesCarryTheirOwnMapId.md) | engine (map mesh and anim files) | The mesh file and the anim file of a battle map hold the map id in their header, and the loaders refuse a file whose id is not the one requested. |
 | [MapPartsAreDrawnByTheirKind](../behaviors/MapPartsAreDrawnByTheirKind.md) | engine (RefinedBgMeshNode rows of the stock maps) | How a part of a map's model is drawn goes by its kind: the outer side of the map and the painted shadow each have one setting of their own on nearly every map. |
+| [MapPiecesHavePointsForEffects](../behaviors/MapPiecesHavePointsForEffects.md) | engine (battle maps with moving pieces) | A moving piece of a battle map can have four points that turn and move with it; two effects shoot their particles from them. |
 | [MapRendererTableRowFallbacks](../behaviors/MapRendererTableRowFallbacks.md) | engine (map renderer tables) | What each renderer table gives the build when a map has no row: nodes get default flags (visible), polygon overrides do nothing, system textures use the stock default file, map textures are an empty set, the anim... |
 | [MapResourceFilesAreFileNumberAndSizePairsPerMap](../behaviors/MapResourceFilesAreFileNumberAndSizePairsPerMap.md) | engine (battle map resources) | MapResource_Read reads one resource file of the current map: a request record either carries a file number and a size itself, or carries the marker value 0xFEEDBACC (as a 32-bit number) and a pair number, which... |
 | [MapRowPlaceNameKeys](../behaviors/MapRowPlaceNameKeys.md) | engine (Map row, PlaceName table 85) | A Map row holds three keys of the PlaceName table: the full place name of the map, a shorter area name and a part name; the title uses the first, the save list prefers the second and adds the third. |

@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3363 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3366 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -595,8 +595,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EffectCamera_SetFocusTarget](EffectCamera_SetFocusTarget.md) | `0x140381F50` | [Battle](../areas/battle.md) | Sets the effect camera's target focus point from a camera key, by the mode in bits 5..8 of the key's mask. |
 | [EffectCamera_SetVector](EffectCamera_SetVector.md) | `0x1403823F0` | [Battle](../areas/battle.md) | Selects the effect view's target vector by a mode in bits 5..8 of the first argument and stores it, with a value and the upper mode bits, in the effect view globals. |
 | [EffectCb_ClearFlagAndWait](EffectCb_ClearFlagAndWait.md) | `0x14035E2D4` | [Battle](../areas/battle.md) | Effect callback (entry 143 of the effect callback table): on start it clears `byte_140D4003F`; while running it advances the word `word_142FEC530` from 1 to 2. |
-| [EffectCb_EventPointEmitters](EffectCb_EventPointEmitters.md) | `0x14035DDAC` | [Battle](../areas/battle.md) | Reads a 512-byte table of 3D positions that scripted event commands write into, and every step spawns child effect emitters at positions picked from it according to each emitter record's type number (types 1-12 one... |
-| [EffectCb_EventPointEmitters3](EffectCb_EventPointEmitters3.md) | `0x14035E3A8` | [Battle](../areas/battle.md) | Same event-fed 512-byte position table as EffectCb_EventPointEmitters, but spawns a child emitter at one table cell for each of the first three emitter types. |
+| [EffectCb_EventPointEmitters](EffectCb_EventPointEmitters.md) | `0x14035DDAC` | [Battle](../areas/battle.md) | Starts motion 1 of a battle map's moving pieces 1 to 6 and every step of the effect spawns child effect emitters at points of the map's moving pieces, picked by each emitter record's type number (types 1-12 one point... |
+| [EffectCb_EventPointEmitters3](EffectCb_EventPointEmitters3.md) | `0x14035E3A8` | [Battle](../areas/battle.md) | As EffectCb_EventPointEmitters, an effect that shoots from the points of the moving pieces of a battle map, with a point for each of the first three emitter types only. |
 | [EffectCb_ParticleEmitterSpawner](EffectCb_ParticleEmitterSpawner.md) | `0x1403569A8` | [Battle](../areas/battle.md) | Runs the same random particle bursts as the ribbon-trail callback but draws nothing itself; it only moves up to four invisible particles and starts child effect emitters at them each step and when they end. |
 | [EffectCb_ProfiledTubeMesh](EffectCb_ProfiledTubeMesh.md) | `0x140350DE4` | [Battle](../areas/battle.md) | Draws a spinning column-like 3D mesh whose radius along its height follows a fixed profile table, mirrored above and below the middle, with scrolling texture and eased colour. |
 | [EffectCb_RibbonBurst4x16](EffectCb_RibbonBurst4x16.md) | `0x1403523D4` | [Battle](../areas/battle.md) | Same as the 8-particle ribbon-trail burst but with four particles that leave longer 16-segment ribbons. |
@@ -1723,6 +1723,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MapBlock_StepCommand](MapBlock_StepCommand.md) | `0x1402514E0` | [Battle](../areas/battle.md) | Runs one command record of the map block when its condition holds, and moves on to the next. |
 | [MapBlock_TestCondition](MapBlock_TestCondition.md) | `0x1402509A8` | [Battle](../areas/battle.md) | Compares the scene's state word with the one a map block record names. |
 | [MapDrawLists_Load](MapDrawLists_Load.md) | `0x140249CB8` | [Battle](../areas/battle.md) | Fills the two map draw-index bitsets from the per-map index lists of the current battle map. |
+| [MapFace_DepthStep](MapFace_DepthStep.md) | `0x1400C9BD0` | [Battle](../areas/battle.md) | Gives a face of the battle map its place in the draw order: the step worked out from its corners, moved for a lit highlight square and by the map's polygon rows. |
 | [MapLayer_GetModel](MapLayer_GetModel.md) | `0x14027A46C` | [Battle](../areas/battle.md) | Answers the model record of one of the battle map's layers, 0 when it has none. |
 | [MapLayer_PlaceCorners](MapLayer_PlaceCorners.md) | `0x14027A7CC` | [Battle](../areas/battle.md) | Works out where the corners of one of the battle map's layers are, on the screen and, with an HD model, in the world. |
 | [MapLayer_StepSequences](MapLayer_StepSequences.md) | `0x14024E88C` | [Battle](../areas/battle.md) | Moves the battle map's layers 1 to 8 (windmills, gates, bells) one step on in the motion each one runs. |
@@ -2939,6 +2940,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TextureResourceHandle_StreamStep](TextureResourceHandle_StreamStep.md) | `0x1403BB25C` | [Graphics](../areas/graphics.md) | Slot 17 of TextureResourceHandle: the incremental TEX file loader. |
 | [TextureResourceHandle_Unload](TextureResourceHandle_Unload.md) | `0x1403BB9CC` | [Graphics](../areas/graphics.md) | Slot 19 of TextureResourceHandle: releases the GPU images of the handle (count in the upper 13 bits of h+120) and their ids, then clears the count. |
 | [TextureTable_Create32](TextureTable_Create32.md) | `0x1403D1528` | [Graphics](../areas/graphics.md) | Creates a w x h 32-bit texture, copies the pixel rows into it and registers it in the global texture table; returns the table index (1..0x7FF) or 0. |
+| [Tile_NearCornerPoint](Tile_NearCornerPoint.md) | `0x140261E28` | [Battle](../areas/battle.md) | Gives the point of a tile that is nearest to the camera, some units inside its corner: the point a unit or a cursor on the tile is sorted by. |
+| [Tile_NearSidePoint](Tile_NearSidePoint.md) | `0x140261D9C` | [Battle](../areas/battle.md) | As Tile_NearCornerPoint, from where a unit is and not from its tile's corner: 14 units towards the camera on both axes, less `inside`. |
 | [TileCursor_Draw](TileCursor_Draw.md) | `0x140264658` | [Battle](../areas/battle.md) | Draws the tile cursor marker over the unit at the cursor tile. |
 | [TileMarks_ToOverlayIds](TileMarks_ToOverlayIds.md) | `0x140255AB0` | [Battle](../areas/battle.md) | Maps the marks of a tile to overlay ids 1..17 (kind 13 gives 17). |
 | [TileOverlay_Rebuild](TileOverlay_Rebuild.md) | `0x1400D9054` | [Battle](../areas/battle.md) | Rebuilds the tile mark records of the battle map and the set of battle states that hide the marks. |

@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `__int64 SceneUnit_BuildStatusIconPieces(uint8_t *sceneUnit)`
 - **Callers:** SceneObjects_DrawAll
-- **Callees:** SceneUnit_DrawList, sub_1400D3150, sub_140261E28, sub_140261F60, sub_140274D20
+- **Callees:** SceneUnit_DrawList, sub_1400D3150, Tile_NearCornerPoint, sub_140261F60, sub_140274D20
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -23,7 +23,7 @@ Fills the piece-list object of a scene unit's overhead status icon (the two laye
 
 ## State touched
 
-- Calls: [SceneUnit_DrawList](SceneUnit_DrawList.md)
+- Calls: [SceneUnit_DrawList](SceneUnit_DrawList.md), [Tile_NearCornerPoint](Tile_NearCornerPoint.md)
 - Writes: [SceneUnitPieceList.layer_byte_a](../structs/SceneUnitPieceList.md#layer_byte_a), [SceneUnitPieceList.layer_byte_b](../structs/SceneUnitPieceList.md#layer_byte_b)
 
 ## Referenced by

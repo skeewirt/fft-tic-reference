@@ -10,7 +10,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Same event-fed 512-byte position table as EffectCb_EventPointEmitters, but spawns a child emitter at one table cell for each of the first three emitter types.
+As EffectCb_EventPointEmitters, an effect that shoots from the points of the moving pieces of a battle map, with a point for each of the first three emitter types only.
 
 ## Behavior
 
@@ -24,10 +24,14 @@ Same event-fed 512-byte position table as EffectCb_EventPointEmitters, but spawn
 
 - Calls: [EffectHeap_Free](EffectHeap_Free.md), [EffectEmitter_Spawn](EffectEmitter_Spawn.md), [EventWork_RunCommand](EventWork_RunCommand.md)
 
+## Referenced by
+
+- Observed behaviours: [MapPiecesHavePointsForEffects](../behaviors/MapPiecesHavePointsForEffects.md)
+
 ## Notes
 
-Read at purpose level (buffer sizes and record counts checked against the code). Name is ours (was sub_14035E3A8). Callback ids: 161. Shorter copy of EffectCb_EventPointEmitters (3 types instead of 14).
+Read at purpose level (buffer sizes and record counts checked against the code). Name is ours (was sub_14035E3A8). Callback ids: 161; V (data): only effect 380 uses it. Shorter copy of EffectCb_EventPointEmitters (3 types instead of 14).
 
 ## Open questions
 
-? As for EffectCb_EventPointEmitters; the contents written by the event commands were not inspected.
+? what effect 380 shows on screen.

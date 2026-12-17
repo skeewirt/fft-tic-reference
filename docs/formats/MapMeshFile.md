@@ -27,7 +27,8 @@ The HD model of a battle map (bg/meshes/map_NNN_mesh.bin): faces with their corn
 
 ## Behavior
 
-- V: the first corner's low word is the face's tile: x << 8 | y << 1 | level, 0xFFFE for none.
+- V: the first corner's low word is the face's tile: x << 8 | y << 1 | level, 0xFFFE for none. With an HD model only the faces of interactive parts, the highlight squares, are asked for it (TileOverlay_Rebuild, TileOverlay_RefreshMarks, Unit_MouseHitTest, and MapFace_DepthStep for a lit one).
+- V (data): other faces that look up and lie on a tile's top carry that tile all the same (12,410 of about 13,900); walls and the rest carry none.
 - V: the last corner's low word is the face's flags. Bits 2..9 = hidden from view 1..8 (behaviour MapFacesHideByTheCamerasEighth). Bit 15 = the face is lit by the scene's light after its normals. Bit 0 is a working copy of bit 15 that every load makes anew (MapMesh_SetFaceWords). Bits 10 to 13 are set on about 2,000 faces and tested by nothing. Bits 1 and 14 are always 0.
 - V: a textured face without bit 15 counts as fully lit, with the ambient on top: it is drawn about twice as bright and no light changes it (tested live 2026-12-16). V (data): 44 stock faces are such, on maps 104 (36), 57, 10, 68 and 18: the pool of light before an open door, a candle.
 - V: the second corner's low word becomes the face's highlight word, which the tile marks write in play; it is 0 in every file. The third corner's low word (0xBBBB on most textured quads) is copied and read by nothing. The high words are not copied to the faces in play: the second corner's is a number below the count of original polygons or 0xFFFF, the others 0 or 0xFFFF. I: left over from making the files.

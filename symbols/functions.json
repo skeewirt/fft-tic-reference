@@ -30873,6 +30873,24 @@
       },
       "doc": "docs/functions/MapDrawLists_Load.md"
     },
+    "MapFace_DepthStep": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:97e5dcf0f99181fa2eedc2153166dcbd519f90121f5f930c3abb54656668e4ff",
+            "insn_count": 48,
+            "mnemonics": "sha256:051a7db8e4095e7f82d74c79ba4e4c63ab5ff3012c5cea93e641fdc45966e271",
+            "size": 505
+          },
+          "nargs": 7,
+          "rva": "0xc9bd0",
+          "size": 505
+        }
+      },
+      "doc": "docs/functions/MapFace_DepthStep.md"
+    },
     "MapLayer_GetModel": {
       "area": "battle",
       "builds": {
@@ -44873,6 +44891,42 @@
         }
       },
       "doc": "docs/functions/TileOverlay_Update.md"
+    },
+    "Tile_NearCornerPoint": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:67a00748e3f186a006be999882ca7568154f72cab048ef2a47d44ccf7aaa79bd",
+            "size": 312
+          },
+          "nargs": 3,
+          "rva": "0x261e28",
+          "size": 312
+        }
+      },
+      "doc": "docs/functions/Tile_NearCornerPoint.md"
+    },
+    "Tile_NearSidePoint": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 37,
+            "mnemonics": "sha256:be89ee15139e2ea647336c8c78d1fd7966e7784e5190fabd7e8874729a90fe26",
+            "size": 139
+          },
+          "nargs": 3,
+          "rva": "0x261d9c",
+          "size": 139
+        }
+      },
+      "doc": "docs/functions/Tile_NearSidePoint.md"
     },
     "TimImage_Parse": {
       "area": "resource",

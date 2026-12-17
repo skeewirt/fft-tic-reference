@@ -22,6 +22,10 @@ The values of the RefinedBgMeshNode fade_mode column (row +8) as the mesh steppi
 
 - V: 0 (and a missing row) means no fade.
 
+## Referenced by
+
+- Observed behaviours: [MapIconsShowInTheViewFromAbove](../behaviors/MapIconsShowInTheViewFromAbove.md)
+
 ## Notes
 
 The names of the three values are ours; what the states do on screen was not seen.

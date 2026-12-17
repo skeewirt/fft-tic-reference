@@ -22,7 +22,7 @@ One resource file of a battle map: 49 offsets and the data behind those that are
 | <a id="page_changes"></a>offset 27 | page_changes | `20 bytes x 32` | V | 640 bytes: 32 records command 27 copies into 32 task records (six 16-bit numbers, a mode byte at +14 of each). 20 bytes: places and sizes in the original picture, the type at +14, pictures at +15, frames a picture at +17 (PaletteAnim_StepRecords). Event instruction 0x55 starts one by its number. |
 | <a id="second_palettes"></a>offset 28 | second_palettes | `u16[256]` | V | 512 bytes, copied by command 28: the rows palette animations take. |
 | <a id="colour_rows"></a>offset 31 | colour_rows | `data` | V | 512 bytes, handed to ClutBank_CopyRow by command 31. |
-| <a id="motions"></a>offset 35 | motions | `data` | V | How layers 1 to 8 move (behaviour MapLayerMotions): blocks that begin with a kind and a count, up to a kind of 0 (MapBlock_ReadMotions). 1 = 128 poses of 80 bytes, 2 = the steps (8 motions x 8 layers x 16 steps of 4 bytes), 3 = 4 bytes a layer, the first the layer it hangs on. |
+| <a id="motions"></a>offset 35 | motions | `data` | V | How layers 1 to 8 move (behaviour MapLayerMotions): blocks that begin with a kind and a count, up to a kind of 0 (MapBlock_ReadMotions). 1 = 128 poses of 80 bytes (the places of the last 32 are points for effects: MapPiecesHavePointsForEffects), 2 = the steps (8 motions x 8 layers x 16 steps of 4 bytes), 3 = 4 bytes a layer, the first the layer it hangs on. |
 | <a id="layer_polygons"></a>offset 36..43 | layer_polygons | `data` | V | The polygons of layers 1 to 8, the pieces the motions move: commands 36 to 43 hand them to MapBlock_ApplyLayerCommand. |
 | <a id="visibility"></a>offset 44 | visibility | `data` | V | 4096 bytes. From +896 on, one word for each of 360 textured triangles and 512 textured quads of the base polygons: the hidden views, in the bits MapMesh_DrawTexturedTriangles tests (sub_1402555A0). |
 
@@ -33,11 +33,11 @@ One resource file of a battle map: 49 offsets and the data behind those that are
 - V: maps 105 to 114, the floors of the Deep Dungeon, get lighter with the crystals on them: 0, 1, 2, 3 or 4 and more give an ambient of 0, 16, 32, 64 or 127 (DeepDungeon_StartLightChange).
 - V (data): the offsets set in the stock files, by how many files set them: 16 (562), 17 (1920), 25 (2339), 26 (732), 27 (379), 28 (303), 31 (340), 35 (128), 36 to 43 (72 down to 1), 44 (622); no other is used.
 - V: with an HD model the offsets 16, 17, 28, 31, 36 to 43 (but for being set) and 44 change nothing: the model gives the faces, their pictures and views. V (seen live 2026-12-16): map 38 with these and its texture pages blanked looks the same from four sides.
-- V (data): 732 tile grids, 174,388 tiles. Width x depth is at most 256.
+- V (data): 732 tile grids, 174,388 tiles. Width x depth is at most 256. The grids of a map for its arrangements may differ in size: map 11 is 7 x 13 tiles, and 7 x 8 in its arrangements 1 and 3.
 
 ## Referenced by
 
-- Observed behaviours: [MapLayerMotions](../behaviors/MapLayerMotions.md), [MapLightFormula](../behaviors/MapLightFormula.md)
+- Observed behaviours: [MapLayerMotions](../behaviors/MapLayerMotions.md), [MapLightFormula](../behaviors/MapLightFormula.md), [MapPiecesHavePointsForEffects](../behaviors/MapPiecesHavePointsForEffects.md)
 
 ## Open questions
 

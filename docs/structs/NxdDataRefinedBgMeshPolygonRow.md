@@ -24,7 +24,7 @@ One row of the nxd.refined_bg_mesh_polygon table (data table). The key is not st
 ## Referenced by
 
 - Described by tables: [NxdDataRefinedBgMeshPolygon](../tables/NxdDataRefinedBgMeshPolygon.md)
-- Observed behaviours: [MapFacesAreNamedByPlace](../behaviors/MapFacesAreNamedByPlace.md)
+- Observed behaviours: [MapFacesAreNamedByPlace](../behaviors/MapFacesAreNamedByPlace.md), [MapFacesAreSortedIntoDepthSteps](../behaviors/MapFacesAreSortedIntoDepthSteps.md)
 
 ## Notes
 
