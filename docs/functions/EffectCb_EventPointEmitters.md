@@ -31,8 +31,8 @@ Starts motion 1 of a battle map's moving pieces 1 to 6 and every step of the eff
 
 ## Notes
 
-Read at purpose level (buffer sizes and record counts checked against the code). Name is ours (was sub_14035DDAC). Callback ids: 135; V (data): only effect 370 uses it. 0x14035E3A8 is the shorter sibling with the same state 1 and 3 and a smaller state 2.
+Read at purpose level (buffer sizes and record counts checked against the code). Name is ours (was sub_14035DDAC). Callback ids: 135; V (data): only effect 454 uses it (event effect 537, the story event 309). Seen live 2026-12-16 on a map with five moving pieces, one of them with points away from its middle: after a white flash, bursts and flying debris at the pieces, small sparks that follow them. 0x14035E3A8 is the shorter sibling with the same state 1 and 3 and a smaller state 2.
 
 ## Open questions
 
-? what effect 370 shows on screen.
+None recorded.

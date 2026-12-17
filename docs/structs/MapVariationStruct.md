@@ -43,6 +43,7 @@ One 72-byte variation element of a Map row (nxd 60, the array named by the row's
 
 - V: MapRow_SelectVariation compares the selectors with the scene variables passed in (night, weather, map state, event) and accepts the first element from the end whose fixed field +16 is 0 and whose event and situation tests pass.
 - V (seen live 2026-12-16, map 85: view_lowest 0, view_highest 27): with the preview of an attack open, holding S stopped the camera's height at 147456 = -(0 * 12 - 36) * 4096, holding W at -1179648 = -(27 * 12 - 36) * 4096.
+- V (seen live 2026-12-16, one fight on a copy of map 85, MapRenderer_ApplyVariationEffects called with one number changed at a time): post_effect_glare 4 makes every bright place glow widely, 3 not at all; post_effect_lut 24 colours map, units and background blue; post_effect_depth_lut 10 makes the near side cool and the far side warm; post_effect_dof 3 blurs everything but a band around the place looked at. The picture came back each time with the old numbers.
 - V: the readers of the other members are MapRenderer_ApplyMapRow and MapRenderer_ApplyVariationEffects (+0x14 .. +0x2C, +0x45 .. +0x47), MapBlock_ApplyLayerCommand (+0x30, +0x34, for BattleView_MoveFree) and MapBlock_RunCommand (+0x38 .. +0x42); nothing reads +0x44.
 
 ## Referenced by

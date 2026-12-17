@@ -30,8 +30,8 @@ As EffectCb_EventPointEmitters, an effect that shoots from the points of the mov
 
 ## Notes
 
-Read at purpose level (buffer sizes and record counts checked against the code). Name is ours (was sub_14035E3A8). Callback ids: 161; V (data): only effect 380 uses it. Shorter copy of EffectCb_EventPointEmitters (3 types instead of 14).
+Read at purpose level (buffer sizes and record counts checked against the code). Name is ours (was sub_14035E3A8). Callback ids: 161; V (data): only effect 464 uses it (event effect 538, the story event 323). Shorter copy of EffectCb_EventPointEmitters (3 types instead of 14).
 
 ## Open questions
 
-? what effect 380 shows on screen.
+? what effect 464 shows on screen.

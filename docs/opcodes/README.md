@@ -30,7 +30,7 @@ The event script language: one flat data record per opcode (format: docs/guides/
 | `0x15` |  | 0 | V | No handler: the interpreter steps over the instruction by its length and then ends the script run. |
 | `0x16` | WaitForSkipOrButton | 0 | V | Waits frame by frame until the current task's kind value becomes 3, or the skip flag is set, or one of three button groups is active; it skips the wait for one particular event when two state flags are clear. |
 | `0x17` | NoOp17 | 5 | V | Does nothing; the interpreter goes straight to the next instruction. |
-| `0x18` | StartEventEffect | 6 | V | Stores the effect number, the resolved unit slot and three parameter bytes in globals, sets event variable 31 to 0 and waits two frames; the scene's per-frame service then starts the effect (EventEffect_Start). |
+| `0x18` | StartEventEffect | 6 | V | Stores the effect number, the resolved unit slot and three parameter bytes in globals, sets event variable 31 to 0 and waits two frames; the scene's per-frame service then asks for the effect (EventEffect_Start). |
 | `0x19` | StartStateMove | 16 | V | On its first run (while a global flag is zero) it saves seven state-block values and four globals, then starts a task that moves those seven values toward the operand targets over the step count, shaped by the curve... |
 | `0x1A` | ChangeScreenColor | 5 | V | Starts a task that applies a screen colour change and waits for the duration the last operand selects. |
 | `0x1B` | MoveCamera | 14 | V | Starts a task that moves the camera from its current state to the target values over the given number of frames. |
@@ -145,7 +145,7 @@ The event script language: one flat data record per opcode (format: docs/guides/
 | `0x88` | RestoreSavedTableBytes | 0 | V | Restores the first byte of each of 32 twenty-byte records in a global table from a 32-byte backup array. |
 | `0x89` | SaveAndClearTableBytes | 0 | V | Copies the first byte of each of 32 twenty-byte records in a global table into a 32-byte backup array, then zeroes those table bytes. |
 | `0x8A` | WaitForDataLoad | 0 | V | Repeats a frame wait followed by a mode 1 callback dispatch, which calls MultiStr_Includes, and stops when MultiStr_Includes returns zero; MultiStr_Includes returns EventDataLoad_Poll's busy result. |
-| `0x8B` | StartFlagWaitTask | 0 | V | Sets a global flag to 1 and starts a task that waits frame by frame until another global becomes zero and then ends; continues without waiting. |
+| `0x8B` | StartFlagWaitTask | 0 | V | Lets the effect StartEventEffect (0x18) asked for run, and starts a task that waits frame by frame until it has ended (WaitForTaskKey 65 waits for that task); the script goes on without waiting. |
 | `0x8C` | SetUnitFacingMotion | 6 | V | Resolves operand 1 and, unless the result is negative as a 16-bit value, updates bit 0x01 of the found object's byte +143, writes the 7-byte row for slots 0 to 20 with operand 3 as byte 0 and zero in bytes 4 and 6... |
 | `0x8D` |  | 0 | V | No handler: the interpreter steps over the instruction by its length and then ends the script run. |
 | `0x8E` | WaitForTaskTag61Result | 0 | V | Waits two frames, then waits one frame at a time while a scene task tagged 61 exists and its result field is still zero. |
