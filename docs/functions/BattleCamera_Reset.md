@@ -21,6 +21,10 @@ Gives the battle camera its start values while a battle loads.
 
 - Observed behaviours: [BattleCameraGoesThroughTheEventsView](../behaviors/BattleCameraGoesThroughTheEventsView.md)
 
+## Notes
+
+The two angles are one dword in the code, 234881326 (0x0E00 and 302), and once more the number 3584.
+
 ## Open questions
 
 None recorded.
