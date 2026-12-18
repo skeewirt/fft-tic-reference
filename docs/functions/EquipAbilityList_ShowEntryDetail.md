@@ -20,6 +20,8 @@ Shows the ability card of the ability list's entry under the list cursor.
 - V: the entry is the list's cursor: its one call site (0x14033624F in sub_1403358FC) passes sub_1400ED474's answer right after EquipAbilityList_Build has built the list, or the entry the card's cursor step reported. Nothing on the way tests it for a negative value.
 - V (seen live 2026-12-17): opening the Reaction list of a unit that has learned no reaction ability (the list says 'No abilities learned.') calls it with entry -1 and row 7. The read at 0x1403356AC is then the word 6 bytes before g_JobAbilityPairList (entry -1 of an 8-byte row, word +2: inside qword_142E93E38, the global in front of the list), masked to 10 bits; the list's count is 0, so no card is built from it.
 - I: the Support and Movement lists (rows 8 and 9) of a unit with nothing learned in them do the same; from the shared code path, and the empty Movement list was opened live without a card.
+- V: sub_140336444, called last on the card branch, copies the unit's five ability words (+94..+102), puts the id of the list entry under the cursor (its own read through sub_1400ED474, the same word and mask) in the place of the card's row, and rebuilds the equipment preview from the copy (sub_140287118); the unit's record is not written.
+- I: with an empty list that id is the same word in front of the list, so the preview is built with whatever it holds as the slot's ability; from the code, the cursor value inside sub_140336444 was not read live.
 
 ## State touched
 
@@ -31,4 +33,4 @@ Read whole 2026-12-17 (first read 2026-12-11).
 
 ## Open questions
 
-? what sub_140336444 does with the id of entry -1 (it reads the same list through sub_1400ED474).
+None recorded.
