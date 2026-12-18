@@ -2808,6 +2808,24 @@
       },
       "doc": "docs/functions/BattleInput_Ctor.md"
     },
+    "BattleLabel_ShowNumber": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 8,
+            "calls": "sha256:5d4b427fd2f24c06da3912bf82cf90e693bd4acc292eaa6c9814939df52370dd",
+            "insn_count": 48,
+            "mnemonics": "sha256:fa099784d857fe2260537fd46c7c4749a4a2d3819df9d64ae35f0d9383e4db97",
+            "size": 961
+          },
+          "nargs": 9,
+          "rva": "0x14b4b8",
+          "size": 961
+        }
+      },
+      "doc": "docs/functions/BattleLabel_ShowNumber.md"
+    },
     "BattleLabel_ShowReactionSignal": {
       "area": "battle",
       "builds": {

@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 726, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 157, Tables: 94.
+Functions: 727, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 157, Tables: 94.
 
-## Functions (726)
+## Functions (727)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -151,6 +151,7 @@ Functions: 726, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [BattleControl_FrameUpdate](../functions/BattleControl_FrameUpdate.md) | `0x1401EA110` | Per-frame update of the battle control object; its first part sets the fast-forward level in battle straight from the held buttons. |
 | [BattleEntry_LoadFile](../functions/BattleEntry_LoadFile.md) | `0x140284098` | Loads the battle entry file that holds the current battle's unit entries: one of five files of the game data pack, chosen by the battle key. |
 | [BattleInput_Ctor](../functions/BattleInput_Ctor.md) | `0x1401F6C6C` | Initialises the battle input object and builds its list of mouse-collision widgets from the UIMouseCollision table. |
+| [BattleLabel_ShowNumber](../functions/BattleLabel_ShowNumber.md) | `0x14014B4B8` | Draws the number label over a unit (damage or recovery of HP or MP) and plays the label state that styles it: HPDamage, MPDamage, HPHeal or MPHeal. |
 | [BattleLabel_ShowReactionSignal](../functions/BattleLabel_ShowReactionSignal.md) | `0x14014BFFC` | Draws a plain text label (a BattleSignal title) over a unit, in the TextReaction node. |
 | [BattleLabel_ShowStatusSignal](../functions/BattleLabel_ShowStatusSignal.md) | `0x14014B87C` | Draws a styled status label over a unit: the BattleSignal row's title with the icon of the status that names the row. |
 | [BattleLoad_ClearPartyReserve](../functions/BattleLoad_ClearPartyReserve.md) | `0x14033D7E4` | Battle load step (state 1) that sets three script data pointers and writes scene variable 57 = 0. |

@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `__int64 ResultLabel_ShowNext(__int64 task)`
 - **Callers:** ResultLabel_QueueFromUnit, sub_140268880
-- **Callees:** BattleLabel_ShowStatusSignal, BattleLabel_ShowReactionSignal, sub_14014C224
+- **Callees:** BattleLabel_ShowStatusSignal, BattleLabel_ShowReactionSignal, BattleLabel_ShowNumber, sub_14014C224
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -24,7 +24,7 @@ Shows the next pending label over a unit: a number (HP / MP / stat change), a fi
 
 ## State touched
 
-- Calls: [BattleLabel_ShowStatusSignal](BattleLabel_ShowStatusSignal.md), [BattleLabel_ShowReactionSignal](BattleLabel_ShowReactionSignal.md)
+- Calls: [BattleLabel_ShowStatusSignal](BattleLabel_ShowStatusSignal.md), [BattleLabel_ShowReactionSignal](BattleLabel_ShowReactionSignal.md), [BattleLabel_ShowNumber](BattleLabel_ShowNumber.md)
 - Writes: [ResultLabelDrawNode.rect_x](../structs/ResultLabelDrawNode.md#rect_x), [ResultLabelDrawNode.rect_y](../structs/ResultLabelDrawNode.md#rect_y), [ResultLabelDrawNode.rect_width](../structs/ResultLabelDrawNode.md#rect_width), [ResultLabelDrawNode.rect_height](../structs/ResultLabelDrawNode.md#rect_height)
 
 ## Referenced by

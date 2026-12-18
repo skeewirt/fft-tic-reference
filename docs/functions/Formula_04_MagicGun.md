@@ -21,6 +21,7 @@ Magic gun: picks one of three spells of the weapon's element by a random roll an
 - V: B = the copied record's Y (the byte at 0x1407B079E, block +0x2E); A = the weapon power byte 0x1407B07AC plus the weapon bonus (the low byte of the word at 0x1407B0787, block +0x17).
 - V: then Formula_ElemBoostWeapon, Formula_CasterMagMods, Formula_TargetPassiveMag, Formula_TargetStatusMag, Formula_Zodiac, Formula_DamageAB, Formula_SceneVarElemMod and Formula_EarthFloatAndAffinity; when the hit flag still stands, Formula_FaithScale and Formula_FinalizeAbsorb.
 - I: abilities 16..18, 20..22 and 24..26 are the three-tier fire, lightning and ice spells; the stock users are three guns, one per element.
+- V (2026-12-18): the shot is shown as the chosen spell: BattleAct_BuildResult takes the formula block's word +8 (the spell id) as the result's effect word (+0x14) with +0x17 = 1 when the word +0x0A is 0 (0x14028215A..0x14028218E), and copies the same word to +0x1A; BattleAct_Step sends an effect word that equals +0x1A to BattleAct_SetupEffect, so Effect_SelectForAbility starts the spell's own effect, as for a cast. The damage is not the spell's formula: it is this handler's number. A formula 2 follow-up sets +0x0A to 1, so its hit keeps the attack's own effect word.
 
 ## Calculation
 

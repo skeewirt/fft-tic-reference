@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3396 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3397 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -217,6 +217,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleEventCond_FindUnit](BattleEventCond_FindUnit.md) | `0x140239144` | [Event system](../areas/event-system.md) | Finds the battle unit record a battle condition names: by event unit number first, by character number second. |
 | [BattleFormation_DrawUnits](BattleFormation_DrawUnits.md) | `0x140216EB4` | [Graphics](../areas/graphics.md) | The battle formation draw (called from sub_140213F14): per unit index 0..20 it reads the CharShape row of the scene object's sprite byte for the draw height. |
 | [BattleInput_Ctor](BattleInput_Ctor.md) | `0x1401F6C6C` | [Battle](../areas/battle.md) | Initialises the battle input object and builds its list of mouse-collision widgets from the UIMouseCollision table. |
+| [BattleLabel_ShowNumber](BattleLabel_ShowNumber.md) | `0x14014B4B8` | [Battle](../areas/battle.md) | Draws the number label over a unit (damage or recovery of HP or MP) and plays the label state that styles it: HPDamage, MPDamage, HPHeal or MPHeal. |
 | [BattleLabel_ShowReactionSignal](BattleLabel_ShowReactionSignal.md) | `0x14014BFFC` | [Battle](../areas/battle.md) | Draws a plain text label (a BattleSignal title) over a unit, in the TextReaction node. |
 | [BattleLabel_ShowStatusSignal](BattleLabel_ShowStatusSignal.md) | `0x14014B87C` | [Battle](../areas/battle.md) | Draws a styled status label over a unit: the BattleSignal row's title with the icon of the status that names the row. |
 | [BattleLoad_ClearPartyReserve](BattleLoad_ClearPartyReserve.md) | `0x14033D7E4` | [Battle](../areas/battle.md) | Battle load step (state 1) that sets three script data pointers and writes scene variable 57 = 0. |

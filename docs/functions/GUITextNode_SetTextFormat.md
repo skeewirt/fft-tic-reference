@@ -25,7 +25,7 @@ printf-style setter: formats into a 2048-byte stack buffer and sets the node str
 
 ## Referenced by
 
-- Called by: [SaveLoadList_FillItem](SaveLoadList_FillItem.md)
+- Called by: [BattleLabel_ShowNumber](BattleLabel_ShowNumber.md), [SaveLoadList_FillItem](SaveLoadList_FillItem.md)
 
 ## Notes
 
