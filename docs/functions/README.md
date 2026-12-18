@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3380 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3393 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -55,22 +55,35 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Ai_BuildTargetTileMasks](Ai_BuildTargetTileMasks.md) | `0x140389554` | [Battle](../areas/battle.md) | Builds the AI's per-row bit masks of tiles an action could be aimed at, one 16-bit word per map row and height layer, and for the terrain command keeps only tiles whose terrain gives the chosen ability. |
 | [Ai_BuildUnitProfile](Ai_BuildUnitProfile.md) | `0x1403167E4` | [Battle](../areas/battle.md) | Builds one unit's AI profile (16 bytes in g_AiUnitProfiles): its standing order from the battle entry and three counts over its candidate actions. |
 | [Ai_CanRemoveStatus](Ai_CanRemoveStatus.md) | `0x14038D1EC` | [Battle](../areas/battle.md) | Tells the AI whether the acting unit has a usable action that removes `status` from `unit` (resumable: it returns -1 while target planning is still running). |
+| [Ai_ChooseReachTile](Ai_ChooseReachTile.md) | `0x140321394` | [Battle](../areas/battle.md) | Chooses the best tile of the step's reach set within a distance of the target, and writes it as the step's tile. |
 | [Ai_CollectObstacleUnits](Ai_CollectObstacleUnits.md) | `0x1403124E8` | [Battle](../areas/battle.md) | Lists the units that can block a line or arc between units a and b. |
 | [Ai_DropUnneededStatusAction](Ai_DropUnneededStatusAction.md) | `0x140320490` | [Battle](../areas/battle.md) | Marks an AI command entry unusable when its action only adds one status and that status is `status`. |
+| [Ai_FillDistances](Ai_FillDistances.md) | `0x14038DE94` | [Battle](../areas/battle.md) | Fills the AI's distance per tile (0x141871A54) from a tile: steps, or the difference of the range marks spread from it. |
 | [Ai_LinePathClear](Ai_LinePathClear.md) | `0x140312D4C` | [Battle](../areas/battle.md) | Walks the straight segment from the user to the target and tells whether no obstacle unit is hit. |
 | [Ai_ListUnitCommands](Ai_ListUnitCommands.md) | `0x140316D24` | [Battle](../areas/battle.md) | Fills a unit's AI command table row with the usable abilities of one of its command sets; returns the new entry count. |
 | [Ai_PickMoveTileKeepingRange](Ai_PickMoveTileKeepingRange.md) | `0x140321344` | [Battle](../areas/battle.md) | Raises the distance the AI keeps from its target to at least 3 when it has a line or arc action. |
 | [Ai_PlanActionTargets](Ai_PlanActionTargets.md) | `0x1403883C0` | [Battle](../areas/battle.md) | Resumable step of the AI's target planning for the current command entry: decides which kinds of targets (self, unit, tile) are tried. |
+| [Ai_PlanApproach](Ai_PlanApproach.md) | `0x140320F2C` | [Battle](../areas/battle.md) | The step toward the target record: the distance of each tile from it, whether the unit can reach it this turn, the tiles it may stand on, their worth, the best one. |
+| [Ai_PlanByMode](Ai_PlanByMode.md) | `0x14038C95C` | [Battle](../areas/battle.md) | Picks the plan step by the AI mode of the acting unit. |
+| [Ai_PlanKeepRange](Ai_PlanKeepRange.md) | `0x14038CCF8` | [Battle](../areas/battle.md) | The step that keeps the action's range: the distances from the target record, the step-0 tile within the range, reach set 1 within the range, reach set 2 a copy of set 0, the tile that keeps the range. |
+| [Ai_PlanStart](Ai_PlanStart.md) | `0x140320920` | [Battle](../areas/battle.md) | Starts the plan of the acting unit: resets the plan records, picks the units the plan weighs, scores how close each reachable tile is to them, then plans by the unit's state or by its mode. |
 | [Ai_PlanUnitOrTileTargets](Ai_PlanUnitOrTileTargets.md) | `0x140388754` | [Battle](../areas/battle.md) | Tries an action first as aimed at the acting unit (unit mode), then over the tiles of its range (tile mode). |
+| [Ai_PlanUnitPairs](Ai_PlanUnitPairs.md) | `0x140388ABC` | [Battle](../areas/battle.md) | For an action that moves its target: tries the tile on the far side of each unit from each other candidate, where the acting unit can stand. |
+| [Ai_ReachChosenOnly](Ai_ReachChosenOnly.md) | `0x14038DB1C` | [Battle](../areas/battle.md) | Makes the step's reach set its chosen tile and the unit's own tile only. |
+| [Ai_ReachWithinDistance](Ai_ReachWithinDistance.md) | `0x140321540` | [Battle](../areas/battle.md) | Makes the step's reach set the tiles of reach set 0 within a distance of the target; with none, a copy of set 0. |
 | [Ai_SearchTargetTiles](Ai_SearchTargetTiles.md) | `0x140389160` | [Battle](../areas/battle.md) | Resumable search of the tiles an AI action may be aimed at: either every candidate tile or a scored shortlist. |
 | [Ai_SimulateActionOnTargets](Ai_SimulateActionOnTargets.md) | `0x14038ABA4` | [Battle](../areas/battle.md) | Simulates the current AI action on the units it would hit and scores the result by side. |
 | [Ai_SolveArcs](Ai_SolveArcs.md) | `0x1403122E4` | [Battle](../areas/battle.md) | Computes the two launch angles of an arcing action between two points, kept under the tile ceiling. |
 | [Ai_StatusLastsTurns](Ai_StatusLastsTurns.md) | `0x14038BAB4` | [Battle](../areas/battle.md) | Tells the battle AI whether a unit has a status and will still have it after the given number of its turns. |
 | [Ai_SurveyTargets](Ai_SurveyTargets.md) | `0x14031FD40` | [Battle](../areas/battle.md) | Before planning, goes over every unit and every action in the acting unit's action list and notes what those actions could do to each unit (hurt it, help it), then marks which of its own actions are worth planning with. |
+| [Ai_TakeLowestTargetTile](Ai_TakeLowestTargetTile.md) | `0x1403893E4` | [Battle](../areas/battle.md) | Takes the target tile of the lowest worth out of the target set and makes it g_AiTargetTile. |
 | [Ai_TileAllowsChosenAction](Ai_TileAllowsChosenAction.md) | `0x1403888D8` | [Battle](../areas/battle.md) | Answers whether a candidate tile suits the action the AI is evaluating: for the terrain command the tile's terrain must give the chosen ability, for any other action a nearby-unit test applies when the action's flag... |
 | [Ai_TryTargetTile](Ai_TryTargetTile.md) | `0x140389D84` | [Battle](../areas/battle.md) | Tests whether the current AI action can be aimed at a tile, including the path rules of line and arc actions. |
 | [Ai_UnitHasRemovableStatus](Ai_UnitHasRemovableStatus.md) | `0x14038D614` | [Battle](../areas/battle.md) | Tells whether `unit` has `status`, not innate, and the acting unit's side can remove it. |
 | [Ai_UnitTurnStep](Ai_UnitTurnStep.md) | `0x14031F130` | [Battle](../areas/battle.md) | Runs one step of an AI-controlled unit's decision (several frames per turn) and, when it is done, writes the chosen move and action. |
+| [Ai_WeighReachTiles](Ai_WeighReachTiles.md) | `0x14038E120` | [Battle](../areas/battle.md) | Weighs every tile of the step's reach set: puts the plan there and runs the turn engine on it. |
+| [AiTiles_Count](AiTiles_Count.md) | `0x14038C7B8` | [Battle](../areas/battle.md) | Counts the tiles of an AI tile set on the map. |
+| [AiTiles_TakeRandom](AiTiles_TakeRandom.md) | `0x14038C688` | [Battle](../areas/battle.md) | Takes one tile of a set at random: the count-th draw of the generator decides which. |
 | [Angle_ToDirection8](Angle_ToDirection8.md) | `0x1400FD150` | [UI framework](../areas/ui-framework.md) | Turns an angle in degrees into one of eight directions, 0 to 7, in 45-degree sectors. |
 | [Announce_Raise](Announce_Raise.md) | `0x14015255C` | [UI framework](../areas/ui-framework.md) | Raises an announcement from a UIAnnounce row: shows the banner and plays the row's sound. |
 | [AnnounceBanner_Show](AnnounceBanner_Show.md) | `0x1401527C0` | [UI framework](../areas/ui-framework.md) | Fills and shows the announcement banner for one UIAnnounce row. |

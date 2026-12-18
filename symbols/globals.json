@@ -180,6 +180,15 @@
       },
       "doc": "docs/globals/g_AiMapSize.md"
     },
+    "g_AiNearScore": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x1871814"
+        }
+      },
+      "doc": "docs/globals/g_AiNearScore.md"
+    },
     "g_AiOverlayRows": {
       "area": "",
       "builds": {
@@ -261,6 +270,24 @@
       },
       "doc": "docs/globals/g_AiTargetUnit.md"
     },
+    "g_AiTileDistance": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x1871a54"
+        }
+      },
+      "doc": "docs/globals/g_AiTileDistance.md"
+    },
+    "g_AiTileWorth": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x1871c94"
+        }
+      },
+      "doc": "docs/globals/g_AiTileWorth.md"
+    },
     "g_AiUnitNumber": {
       "area": "",
       "builds": {
@@ -287,6 +314,15 @@
         }
       },
       "doc": "docs/globals/g_AiUnitTraits.md"
+    },
+    "g_AiWalkableRows": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x18722c4"
+        }
+      },
+      "doc": "docs/globals/g_AiWalkableRows.md"
     },
     "g_AiWorkRows": {
       "area": "",

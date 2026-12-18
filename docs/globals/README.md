@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-393 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+397 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -26,6 +26,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_AiLookAheadSave20](g_AiLookAheadSave20.md) | `0x141872374` | `battle ai` | 20 bytes per AI number (room for 16, next data at 0x1418724B4): unit bytes saved by sub_14038AED4 and put back by sub_14038B104 around the AI's look-ahead in Battle_AITurnRun (16 bytes + a dword). |
 | [g_AiLookAheadSave8](g_AiLookAheadSave8.md) | `0x1418724F8` | `battle ai` | 8 bytes per AI number (room for 16, next data at 0x141872578): the short save of sub_14038AED4 / sub_14038B104 (their mode 1). |
 | [g_AiMapSize](g_AiMapSize.md) | `0x1418724E2` | `battle ai` | uint8[2]: the AI's copy of g_BattleMapSize (width, depth in tiles), taken by sub_1403166C0. |
+| [g_AiNearScore](g_AiNearScore.md) | `0x141871814` | `battle ai` | uint8[2][18][16]: per tile (x + 16 y + 288 level) how close it is to the units the plan weighs: the sum of 10 less each one's distance, for those 10 steps away or closer (Ai_PlanStart). |
 | [g_AiOverlayRows](g_AiOverlayRows.md) | `0x1418721EC` | `battle ai` | uint16[2][18]: the tiles in an action's range around one tile, as RangeOverlay_BuildRowMasks made them last. |
 | [g_AiReachRows](g_AiReachRows.md) | `0x141872114` | `battle ai` | uint16[3][2][18]: tiles as the AI counts them, a bit 0x8000 >> x in a word for each row y (18) and level (2). |
 | [g_AiRemovableStatuses](g_AiRemovableStatuses.md) | `0x1418724EC` | `battle ai` | 5 bytes: the statuses the acting unit can remove (OR of the status sets of its flags4 bit 5 actions); written by Ai_SurveyTargets, read by Ai_UnitHasRemovableStatus |
@@ -35,9 +36,12 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_AiTargetRows](g_AiTargetRows.md) | `0x141872234` | `battle ai` | uint16[2][18]: the tiles the action could be aimed at from somewhere the unit can stand (Ai_BuildTargetTileMasks). |
 | [g_AiTargetTile](g_AiTargetTile.md) | `0x1418716B8` | `battle ai` | dword: the target tile (x, layer, y) of the action being planned |
 | [g_AiTargetUnit](g_AiTargetUnit.md) | `0x1418716C7` | `battle ai` | byte: target unit slot in mode 6 |
+| [g_AiTileDistance](g_AiTileDistance.md) | `0x141871A54` | `battle ai` | uint8[2][18][16]: per tile the distance from the plan's target (Ai_FillDistances): steps, or a difference of range marks. |
+| [g_AiTileWorth](g_AiTileWorth.md) | `0x141871C94` | `battle ai` | int16[2][18][16]: per tile minus the score the turn engine gave the plan with the unit there (Ai_WeighReachTiles). |
 | [g_AiUnitNumber](g_AiUnitNumber.md) | `0x141873038` | `battle ai` | byte[21], one per battle unit record: the AI's running number of the unit (0, 1, 2... over the records whose +0x01 is not 0xFF; 0xFF = not present), written by sub_1403166C0; the index of the AI's per-number tables... |
 | [g_AiUnitProfiles](g_AiUnitProfiles.md) | `0x141872ED8` | `battle` | 21 x 16 bytes, one per battle unit index: the AI profile Ai_BuildUnitProfile builds (+0..+2 a tile from the battle entry, +4..+8 the entry's order bytes, +9 / +10 highest and lowest of an action byte, +11..+13 three... |
 | [g_AiUnitTraits](g_AiUnitTraits.md) | `0x141872E20` | `battle ai` | 8 bytes per AI number (room for 16; the AI unit pointer follows at 0x141872EA0): flags built by sub_140316B04 from the unit's two equipped items (+4 the item id read by sub_140316D24); read by Action_BuildCurrentAction. |
+| [g_AiWalkableRows](g_AiWalkableRows.md) | `0x1418722C4` | `battle ai` | uint16[2][18]: the tiles not closed and with a surface (Ai_BuildReachRows). |
 | [g_AiWorkRows](g_AiWorkRows.md) | `0x14187227C` | `battle ai` | uint16[2][18]: the working words of Ai_BuildTargetTileMasks, the ranges of all candidates laid together. |
 | [g_Application](g_Application.md) | `0x140C6AD30` | `object *` | Application object passed to App_RunFrame, Game_Main and the application vfuncs. |
 | [g_BattleActingUnit](g_BattleActingUnit.md) | `0x14186AF68` | `ptr` | Pointer to the unit record the current battle action is worked out on: the TARGET of the action (the unit hit), although the name says acting; its byte at +0x97 carries the reaction flags and its byte at +0x61 the... |

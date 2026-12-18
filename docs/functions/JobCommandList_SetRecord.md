@@ -26,7 +26,7 @@ Hands a command preview to the Status screen's job command window (View Abilitie
 
 ## Referenced by
 
-- Called by: [StatusPanel_ShowSlotDetail](StatusPanel_ShowSlotDetail.md)
+- Called by: [EquipAbilityList_ShowEntryDetail](EquipAbilityList_ShowEntryDetail.md), [StatusPanel_ShowSlotDetail](StatusPanel_ShowSlotDetail.md)
 
 ## Notes
 

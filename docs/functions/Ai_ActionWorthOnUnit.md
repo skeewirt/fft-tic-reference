@@ -3,7 +3,7 @@
 - **Address:** `0x14038B34C`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Ai_ActionWorthOnUnit(int slot, int self)`
-- **Callers:** Ai_SurveyTargets, sub_1403883C0, sub_140388ABC, sub_14038B2F8
+- **Callers:** Ai_SurveyTargets, sub_1403883C0, Ai_PlanUnitPairs, sub_14038B2F8
 - **Callees:** Ai_StatusLastsTurns, AbilityAction_GetRecord, sub_14038E2AC
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -34,7 +34,7 @@ Tells the AI whether the action in g_AiCurrentAction is worth trying on unit `sl
 
 ## Referenced by
 
-- Called by: [Ai_PlanActionTargets](Ai_PlanActionTargets.md), [Ai_SurveyTargets](Ai_SurveyTargets.md)
+- Called by: [Ai_PlanActionTargets](Ai_PlanActionTargets.md), [Ai_PlanUnitPairs](Ai_PlanUnitPairs.md), [Ai_SurveyTargets](Ai_SurveyTargets.md)
 - Observed behaviours: [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md)
 - Resolves registries: [AbilityAuxFlags4Bits](../registries/AbilityAuxFlags4Bits.md)
 

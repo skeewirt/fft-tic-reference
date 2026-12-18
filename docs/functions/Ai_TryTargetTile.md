@@ -3,7 +3,7 @@
 - **Address:** `0x140389D84`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Ai_TryTargetTile(int x, int y, int layer)`
-- **Callers:** Ai_SearchTargetTiles, Ai_PlanUnitOrTileTargets, sub_140388ABC
+- **Callers:** Ai_SearchTargetTiles, Ai_PlanUnitOrTileTargets, Ai_PlanUnitPairs
 - **Callees:** Ai_CollectObstacleUnits, Ai_LinePathClear, Ai_SolveArcs, Ai_ArcPathClear, BattleRange_MarkRing, SceneUnit_BuildPoint, Unit_GetActionGateState, Fixed_Sqrt, sub_14038A410
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -26,7 +26,7 @@ Tests whether the current AI action can be aimed at a tile, including the path r
 
 ## Referenced by
 
-- Called by: [Ai_PlanUnitOrTileTargets](Ai_PlanUnitOrTileTargets.md), [Ai_SearchTargetTiles](Ai_SearchTargetTiles.md)
+- Called by: [Ai_PlanUnitOrTileTargets](Ai_PlanUnitOrTileTargets.md), [Ai_PlanUnitPairs](Ai_PlanUnitPairs.md), [Ai_SearchTargetTiles](Ai_SearchTargetTiles.md)
 - Observed behaviours: [AiSeesSixteenColumnsAndEighteenRows](../behaviors/AiSeesSixteenColumnsAndEighteenRows.md)
 
 ## Notes

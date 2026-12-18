@@ -774,6 +774,42 @@
       },
       "doc": "docs/functions/AfterBattle_StoreUnits.md"
     },
+    "AiTiles_Count": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 42,
+            "mnemonics": "sha256:eb390e40c4633c3338d55bb53452770f56ca82f3fd01d1fb28ce5f615a586462",
+            "size": 136
+          },
+          "nargs": 1,
+          "rva": "0x38c7b8",
+          "size": 136
+        }
+      },
+      "doc": "docs/functions/AiTiles_Count.md"
+    },
+    "AiTiles_TakeRandom": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:6726dae42874c378c082e017663f22afd0059ede107f78ddfec03d4d785e7a03",
+            "size": 302
+          },
+          "nargs": 3,
+          "rva": "0x38c688",
+          "size": 302
+        }
+      },
+      "doc": "docs/functions/AiTiles_TakeRandom.md"
+    },
     "Ai_ActionWorthOnUnit": {
       "area": "battle",
       "builds": {
@@ -882,6 +918,24 @@
       },
       "doc": "docs/functions/Ai_CanRemoveStatus.md"
     },
+    "Ai_ChooseReachTile": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:3f2ea59c736a12c1e998cd2cc0f57e3e6792968a7e79fbd974b7ccc8af9fce7a",
+            "size": 425
+          },
+          "nargs": 2,
+          "rva": "0x321394",
+          "size": 425
+        }
+      },
+      "doc": "docs/functions/Ai_ChooseReachTile.md"
+    },
     "Ai_CollectObstacleUnits": {
       "area": "battle",
       "builds": {
@@ -917,6 +971,24 @@
         }
       },
       "doc": "docs/functions/Ai_DropUnneededStatusAction.md"
+    },
+    "Ai_FillDistances": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:5a96c50dc28a810f5392b81203fc1a4f5a2dcb03194e9db787e2c8b2d0807cbb",
+            "insn_count": 48,
+            "mnemonics": "sha256:20f2949a12bebe290a4bc922a4dd82f58ecec15e1a91456ad05b6c8dcc1af0c7",
+            "size": 485
+          },
+          "nargs": 1,
+          "rva": "0x38de94",
+          "size": 485
+        }
+      },
+      "doc": "docs/functions/Ai_FillDistances.md"
     },
     "Ai_LinePathClear": {
       "area": "battle",
@@ -990,6 +1062,78 @@
       },
       "doc": "docs/functions/Ai_PlanActionTargets.md"
     },
+    "Ai_PlanApproach": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 8,
+            "calls": "sha256:42a2f0300ddabf6e0bab6f799a6e875881400cedc8bbe29150d5c9eb26d16f09",
+            "insn_count": 48,
+            "mnemonics": "sha256:edd88d4177c5ffcff9394b8f8d73229e7a6363901f026a6271b7cef3eefe7e71",
+            "size": 1045
+          },
+          "nargs": 0,
+          "rva": "0x320f2c",
+          "size": 1045
+        }
+      },
+      "doc": "docs/functions/Ai_PlanApproach.md"
+    },
+    "Ai_PlanByMode": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:3c298bd42a20fc80aa2bc9c85c90341016c2c7dea7d1565c1a68d7b8868d8693",
+            "insn_count": 48,
+            "mnemonics": "sha256:e7c7675729e3cb0a33a4bda2082581f3159d029554b0eae45c754660f11f5c1e",
+            "size": 202
+          },
+          "nargs": 0,
+          "rva": "0x38c95c",
+          "size": 202
+        }
+      },
+      "doc": "docs/functions/Ai_PlanByMode.md"
+    },
+    "Ai_PlanKeepRange": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 6,
+            "calls": "sha256:a82713474537c46ce252b886e81f1238d06f32103594cc82743777de20e77484",
+            "insn_count": 48,
+            "mnemonics": "sha256:9e329924fdbea9557a749e8fca8c49f9008b84a810d0a4d6b29641ac8ac2037d",
+            "size": 458
+          },
+          "nargs": 0,
+          "rva": "0x38ccf8",
+          "size": 458
+        }
+      },
+      "doc": "docs/functions/Ai_PlanKeepRange.md"
+    },
+    "Ai_PlanStart": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 6,
+            "calls": "sha256:a6cbe656c876cfe0f958ca3e81d621f14bda8a666b3a98cb55226234a2c187a2",
+            "insn_count": 48,
+            "mnemonics": "sha256:56d9890b7a79c35b278ddf4ff606b7c35eaa3fd86d07ff47066274e69f7e4658",
+            "size": 811
+          },
+          "nargs": 4,
+          "rva": "0x320920",
+          "size": 811
+        }
+      },
+      "doc": "docs/functions/Ai_PlanStart.md"
+    },
     "Ai_PlanUnitOrTileTargets": {
       "area": "battle",
       "builds": {
@@ -1007,6 +1151,60 @@
         }
       },
       "doc": "docs/functions/Ai_PlanUnitOrTileTargets.md"
+    },
+    "Ai_PlanUnitPairs": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 8,
+            "calls": "sha256:d800d73898a25e067bdcd40193ebd475f462876ebffd4227fef6013a97106bef",
+            "insn_count": 48,
+            "mnemonics": "sha256:980592897def1bc21222010c03f7152b7c7a8fac65213da7e4e1bd236afe3f7f",
+            "size": 920
+          },
+          "nargs": 2,
+          "rva": "0x388abc",
+          "size": 920
+        }
+      },
+      "doc": "docs/functions/Ai_PlanUnitPairs.md"
+    },
+    "Ai_ReachChosenOnly": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 35,
+            "mnemonics": "sha256:138912182385e42db9b5b87901dfa79eef3d14c03f6f40b4c7eeff4616a1f41b",
+            "size": 189
+          },
+          "nargs": 0,
+          "rva": "0x38db1c",
+          "size": 189
+        }
+      },
+      "doc": "docs/functions/Ai_ReachChosenOnly.md"
+    },
+    "Ai_ReachWithinDistance": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:a5ab6519c87290ddeaf73146a16dc8ff5860b4ac7c2e0223313ba9263e6c4c0e",
+            "size": 452
+          },
+          "nargs": 1,
+          "rva": "0x321540",
+          "size": 452
+        }
+      },
+      "doc": "docs/functions/Ai_ReachWithinDistance.md"
     },
     "Ai_SearchTargetTiles": {
       "area": "battle",
@@ -1098,6 +1296,24 @@
       },
       "doc": "docs/functions/Ai_SurveyTargets.md"
     },
+    "Ai_TakeLowestTargetTile": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:cae2c646b83aff490628b19b86599957d0aae3ac23511ef07bd7ba84ccd98280",
+            "size": 367
+          },
+          "nargs": 0,
+          "rva": "0x3893e4",
+          "size": 367
+        }
+      },
+      "doc": "docs/functions/Ai_TakeLowestTargetTile.md"
+    },
     "Ai_TileAllowsChosenAction": {
       "area": "battle",
       "builds": {
@@ -1169,6 +1385,24 @@
         }
       },
       "doc": "docs/functions/Ai_UnitTurnStep.md"
+    },
+    "Ai_WeighReachTiles": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:f919d1613320ecf18aa406779db1940157f861e9d58f75e43e05ce1553b417ba",
+            "insn_count": 48,
+            "mnemonics": "sha256:f6846dc20df25fd256d594dd7031f475d9d937d024cff9367dd0b04a2ffec2e7",
+            "size": 395
+          },
+          "nargs": 0,
+          "rva": "0x38e120",
+          "size": 395
+        }
+      },
+      "doc": "docs/functions/Ai_WeighReachTiles.md"
     },
     "Angle_ToDirection8": {
       "area": "ui-framework",

@@ -3,7 +3,7 @@
 - **Address:** `0x1403888D8`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `bool Ai_TileAllowsChosenAction(const uint8_t *tile)`
-- **Callers:** Ai_PlanUnitOrTileTargets, sub_140388ABC, sub_140388EB4, sub_14038BF34, sub_140321838
+- **Callers:** Ai_PlanUnitOrTileTargets, Ai_PlanUnitPairs, sub_140388EB4, sub_14038BF34, sub_140321838
 - **Callees:** Unit_HasStatusGroup
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -28,6 +28,7 @@ Answers whether a candidate tile suits the action the AI is evaluating: for the 
 ## Referenced by
 
 - Appears in flows: [GeomancyCommandFromMenuToResolution](../flows/GeomancyCommandFromMenuToResolution.md)
+- Called by: [Ai_PlanUnitPairs](Ai_PlanUnitPairs.md)
 - Observed behaviours: [GeomancyAbilityFollowsTheTerrainUnderTheUnit](../behaviors/GeomancyAbilityFollowsTheTerrainUnderTheUnit.md)
 - Reads tables: [TerrainProperties](../tables/TerrainProperties.md)
 

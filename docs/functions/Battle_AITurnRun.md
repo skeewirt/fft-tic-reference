@@ -3,7 +3,7 @@
 - **Address:** `0x14038A468`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `__int64 __fastcall Battle_AITurnRun()`
-- **Callers:** `Battle_AITurnPrepare` (`0x14031F534`), `sub_140320C4C`, `sub_14038A410`, `sub_14038E120`
+- **Callers:** `Battle_AITurnPrepare` (`0x14031F534`), `sub_140320C4C`, `sub_14038A410`, `Ai_WeighReachTiles`
 - **Callees:** `sub_14038B104`, `sub_14038AED4`, `sub_140281434`, `sub_14038AB28`, `sub_14038AA68`, `sub_140279370`, `BTurn_FinishUnit`, `Battle_TurnEngine`, `sub_14030A488`, `sub_14038BB68`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -37,8 +37,8 @@ steps), scores the outcome and restores the engine state.
 
 ## Referenced by
 
-- Called by: [Battle_AITurnPrepare](Battle_AITurnPrepare.md)
-- Observed behaviours: [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md), [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md)
+- Called by: [Ai_WeighReachTiles](Ai_WeighReachTiles.md), [Battle_AITurnPrepare](Battle_AITurnPrepare.md)
+- Observed behaviours: [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md), [AiPlanningRunsToItsEnd](../behaviors/AiPlanningRunsToItsEnd.md), [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md)
 
 ## Notes
 

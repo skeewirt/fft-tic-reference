@@ -22,6 +22,10 @@ Fills an ability's 88-byte display row for its detail card (the help card beside
 
 - Calls: [AbilityRow_FillFromKey](AbilityRow_FillFromKey.md), [Ability_GetAuxRecord](Ability_GetAuxRecord.md)
 
+## Referenced by
+
+- Called by: [EquipAbilityList_ShowEntryDetail](EquipAbilityList_ShowEntryDetail.md)
+
 ## Notes
 
 Named 2026-12-11 (before: sub_1400FBA58; the name is ours).

@@ -24,7 +24,7 @@ Builds the Status screen's command preview of one ability slot: the command's ow
 
 ## Referenced by
 
-- Called by: [StatusPanel_ShowSlotDetail](StatusPanel_ShowSlotDetail.md)
+- Called by: [EquipAbilityList_ShowEntryDetail](EquipAbilityList_ShowEntryDetail.md), [StatusPanel_ShowSlotDetail](StatusPanel_ShowSlotDetail.md)
 
 ## Notes
 

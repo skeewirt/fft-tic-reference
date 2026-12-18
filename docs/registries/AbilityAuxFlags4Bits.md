@@ -28,7 +28,7 @@ The bits of the 32-bit flag field (flags4) of an ability's auxiliary record, num
 | <a id="chancegated"></a>11 | `ChanceGated` |  | V | Considered only when the user's share of such actions (x 128, g_AiChanceGatedShare) is at least a random 0..127 (0x14038844F / 0x140388497). |
 | <a id="unitortile"></a>12 | `UnitOrTile` |  | V | Can be aimed at a unit (target mode 6, the aim follows it) as well as at a tile (mode 5) (0x1403885E0, Ai_PlanUnitOrTileTargets, sub_140389554, sub_14038BF34). |
 | <a id="undeadreverses"></a>13 | `UndeadReverses` |  | V | The target's Undead status swaps the help and hurt outcomes (0x14038B5C0 / 0x14038B6FD). |
-| <a id="reflectable"></a>14 | `Reflectable` |  | V | Few such enemy actions make the survey drop the AI's pure Reflect actions; not used on its own user while it has Reflect; innate Reflect skip in Ai_CanRemoveStatus; routes the plan through sub_140388ABC. |
+| <a id="reflectable"></a>14 | `Reflectable` |  | V | Few such enemy actions make the survey drop the AI's pure Reflect actions; not used on its own user while it has Reflect; innate Reflect skip in Ai_CanRemoveStatus; routes the plan through Ai_PlanUnitPairs. |
 | <a id="notargetchoice"></a>15 | `NoTargetChoice` |  | V | Evaluated at the user's own position; the simulation skips its target filters (0x14038AC87); forced for command kind 3. |
 | <a id="physical"></a>16 | `Physical` |  | V | Few such enemy actions make the survey drop the AI's pure Protect actions (0x1403202E8). |
 | <a id="magical"></a>17 | `Magical` |  | V | The same for Shell (0x1403202DA). |

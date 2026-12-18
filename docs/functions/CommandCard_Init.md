@@ -17,6 +17,10 @@ Clears a command help card before it is filled: sixteen 88-byte display rows, th
 - V: clears 16 rows of 88 bytes from card + 0 (each with its word +80 set to 1), the 72-byte name part at +1408 and the job part at +1488.
 - V: sets the dwords +1556, +1568 and +1572 to -1 and +1552, +1560 and the byte +1580 to 0; returns the card.
 
+## Referenced by
+
+- Called by: [EquipAbilityList_ShowEntryDetail](EquipAbilityList_ShowEntryDetail.md)
+
 ## Notes
 
 Name is ours (was sub_140127960).

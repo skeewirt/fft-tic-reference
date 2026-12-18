@@ -29,7 +29,7 @@ Finds the tiles the acting unit could stand on this turn and keeps them for the 
 
 ## Notes
 
-I: the second and third set of g_AiReachRows are the tiles left over after sub_140320F2C has weighed the first.
+I: the second and third set of g_AiReachRows are the tiles left over after Ai_PlanApproach has weighed the first.
 
 ## Open questions
 

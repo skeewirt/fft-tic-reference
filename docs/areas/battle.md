@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 711, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 149, Tables: 94.
+Functions: 724, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 155, Tables: 94.
 
-## Functions (711)
+## Functions (724)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -22,22 +22,35 @@ Functions: 711, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [Ai_BuildTargetTileMasks](../functions/Ai_BuildTargetTileMasks.md) | `0x140389554` | Builds the AI's per-row bit masks of tiles an action could be aimed at, one 16-bit word per map row and height layer, and for the terrain command keeps only tiles whose terrain gives the chosen ability. |
 | [Ai_BuildUnitProfile](../functions/Ai_BuildUnitProfile.md) | `0x1403167E4` | Builds one unit's AI profile (16 bytes in g_AiUnitProfiles): its standing order from the battle entry and three counts over its candidate actions. |
 | [Ai_CanRemoveStatus](../functions/Ai_CanRemoveStatus.md) | `0x14038D1EC` | Tells the AI whether the acting unit has a usable action that removes `status` from `unit` (resumable: it returns -1 while target planning is still running). |
+| [Ai_ChooseReachTile](../functions/Ai_ChooseReachTile.md) | `0x140321394` | Chooses the best tile of the step's reach set within a distance of the target, and writes it as the step's tile. |
 | [Ai_CollectObstacleUnits](../functions/Ai_CollectObstacleUnits.md) | `0x1403124E8` | Lists the units that can block a line or arc between units a and b. |
 | [Ai_DropUnneededStatusAction](../functions/Ai_DropUnneededStatusAction.md) | `0x140320490` | Marks an AI command entry unusable when its action only adds one status and that status is `status`. |
+| [Ai_FillDistances](../functions/Ai_FillDistances.md) | `0x14038DE94` | Fills the AI's distance per tile (0x141871A54) from a tile: steps, or the difference of the range marks spread from it. |
 | [Ai_LinePathClear](../functions/Ai_LinePathClear.md) | `0x140312D4C` | Walks the straight segment from the user to the target and tells whether no obstacle unit is hit. |
 | [Ai_ListUnitCommands](../functions/Ai_ListUnitCommands.md) | `0x140316D24` | Fills a unit's AI command table row with the usable abilities of one of its command sets; returns the new entry count. |
 | [Ai_PickMoveTileKeepingRange](../functions/Ai_PickMoveTileKeepingRange.md) | `0x140321344` | Raises the distance the AI keeps from its target to at least 3 when it has a line or arc action. |
 | [Ai_PlanActionTargets](../functions/Ai_PlanActionTargets.md) | `0x1403883C0` | Resumable step of the AI's target planning for the current command entry: decides which kinds of targets (self, unit, tile) are tried. |
+| [Ai_PlanApproach](../functions/Ai_PlanApproach.md) | `0x140320F2C` | The step toward the target record: the distance of each tile from it, whether the unit can reach it this turn, the tiles it may stand on, their worth, the best one. |
+| [Ai_PlanByMode](../functions/Ai_PlanByMode.md) | `0x14038C95C` | Picks the plan step by the AI mode of the acting unit. |
+| [Ai_PlanKeepRange](../functions/Ai_PlanKeepRange.md) | `0x14038CCF8` | The step that keeps the action's range: the distances from the target record, the step-0 tile within the range, reach set 1 within the range, reach set 2 a copy of set 0, the tile that keeps the range. |
+| [Ai_PlanStart](../functions/Ai_PlanStart.md) | `0x140320920` | Starts the plan of the acting unit: resets the plan records, picks the units the plan weighs, scores how close each reachable tile is to them, then plans by the unit's state or by its mode. |
 | [Ai_PlanUnitOrTileTargets](../functions/Ai_PlanUnitOrTileTargets.md) | `0x140388754` | Tries an action first as aimed at the acting unit (unit mode), then over the tiles of its range (tile mode). |
+| [Ai_PlanUnitPairs](../functions/Ai_PlanUnitPairs.md) | `0x140388ABC` | For an action that moves its target: tries the tile on the far side of each unit from each other candidate, where the acting unit can stand. |
+| [Ai_ReachChosenOnly](../functions/Ai_ReachChosenOnly.md) | `0x14038DB1C` | Makes the step's reach set its chosen tile and the unit's own tile only. |
+| [Ai_ReachWithinDistance](../functions/Ai_ReachWithinDistance.md) | `0x140321540` | Makes the step's reach set the tiles of reach set 0 within a distance of the target; with none, a copy of set 0. |
 | [Ai_SearchTargetTiles](../functions/Ai_SearchTargetTiles.md) | `0x140389160` | Resumable search of the tiles an AI action may be aimed at: either every candidate tile or a scored shortlist. |
 | [Ai_SimulateActionOnTargets](../functions/Ai_SimulateActionOnTargets.md) | `0x14038ABA4` | Simulates the current AI action on the units it would hit and scores the result by side. |
 | [Ai_SolveArcs](../functions/Ai_SolveArcs.md) | `0x1403122E4` | Computes the two launch angles of an arcing action between two points, kept under the tile ceiling. |
 | [Ai_StatusLastsTurns](../functions/Ai_StatusLastsTurns.md) | `0x14038BAB4` | Tells the battle AI whether a unit has a status and will still have it after the given number of its turns. |
 | [Ai_SurveyTargets](../functions/Ai_SurveyTargets.md) | `0x14031FD40` | Before planning, goes over every unit and every action in the acting unit's action list and notes what those actions could do to each unit (hurt it, help it), then marks which of its own actions are worth planning with. |
+| [Ai_TakeLowestTargetTile](../functions/Ai_TakeLowestTargetTile.md) | `0x1403893E4` | Takes the target tile of the lowest worth out of the target set and makes it g_AiTargetTile. |
 | [Ai_TileAllowsChosenAction](../functions/Ai_TileAllowsChosenAction.md) | `0x1403888D8` | Answers whether a candidate tile suits the action the AI is evaluating: for the terrain command the tile's terrain must give the chosen ability, for any other action a nearby-unit test applies when the action's flag... |
 | [Ai_TryTargetTile](../functions/Ai_TryTargetTile.md) | `0x140389D84` | Tests whether the current AI action can be aimed at a tile, including the path rules of line and arc actions. |
 | [Ai_UnitHasRemovableStatus](../functions/Ai_UnitHasRemovableStatus.md) | `0x14038D614` | Tells whether `unit` has `status`, not innate, and the acting unit's side can remove it. |
 | [Ai_UnitTurnStep](../functions/Ai_UnitTurnStep.md) | `0x14031F130` | Runs one step of an AI-controlled unit's decision (several frames per turn) and, when it is done, writes the chosen move and action. |
+| [Ai_WeighReachTiles](../functions/Ai_WeighReachTiles.md) | `0x14038E120` | Weighs every tile of the step's reach set: puts the plan there and runs the turn engine on it. |
+| [AiTiles_Count](../functions/AiTiles_Count.md) | `0x14038C7B8` | Counts the tiles of an AI tile set on the map. |
+| [AiTiles_TakeRandom](../functions/AiTiles_TakeRandom.md) | `0x14038C688` | Takes one tile of a set at random: the count-th draw of the generator decides which. |
 | [BannerWord_Draw](../functions/BannerWord_Draw.md) | `0x140227AD8` | Builds the gradient quads of one banner word image from its run of sprite cells. |
 | [Battle_ActorResultLevels](../functions/Battle_ActorResultLevels.md) | `0x14030C704` | Applies the acting unit's action result and returns, in four bytes, what the level-up banners need: two result bytes, the new unit level and the new job level. |
 | [Battle_AddJoinedUnit](../functions/Battle_AddJoinedUnit.md) | `0x140270FBC` | Builds a battle unit record for a party unit that enters the battle (a deployment placement or a mid-battle join) in the first free record of 16..20. |
@@ -924,7 +937,7 @@ Functions: 711, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (149)
+## Observed behaviours (155)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -940,15 +953,20 @@ Functions: 711, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [AiDefensiveBuffNeed](../behaviors/AiDefensiveBuffNeed.md) | engine (enemy AI, one acting unit's turn) | The AI drops its pure Protect, Shell, Reflect and Float actions for the turn when the other side has few actions those statuses would stop. |
 | [AiEvasiveStanceReadsTheSupportWord](../behaviors/AiEvasiveStanceReadsTheSupportWord.md) | engine (battle AI) | The AI planner decides whether a unit may end its turn in Evasive Stance from the unit's equipped support word (+0x16 equal to 479), not from the passive bit the battle menu uses. |
 | [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md) | engine | An AI-controlled unit weighs statuses in two places, both limited to the 40 statuses of the five status bytes: the test of whether an action is worth trying on a unit compares the action's status bytes (from its... |
+| [AiPlanningRunsToItsEnd](../behaviors/AiPlanningRunsToItsEnd.md) | engine (battle AI) | The AI's planning is written to stop for a frame and go on later (return -1, byte_141873063), but in this version nothing in it ever stops: each plan runs to its end within one call. |
 | [AiSeesSixteenColumnsAndEighteenRows](../behaviors/AiSeesSixteenColumnsAndEighteenRows.md) | engine (battle AI) | The battle AI counts tiles as bits, 16 a row and 18 rows a level. |
 | [AiStaleFaithGate](../behaviors/AiStaleFaithGate.md) | engine (enemy AI, command list build) | When the AI lists a unit's usable abilities, its Atheist test reads the faith-based bit of whatever action was built last, not of the ability being listed. |
+| [AiStatusesPlanTheirOwnWay](../behaviors/AiStatusesPlanTheirOwnWay.md) | engine (battle AI) | Some statuses replace the AI's plan: Confusion tries the unit's commands at random, Berserk and Vampire go for the nearest unit, Chicken only weighs where to stand. |
+| [AiTileStorageIsSixteenBySixteen](../behaviors/AiTileStorageIsSixteenBySixteen.md) | engine (battle AI) | Besides its row words the battle AI keeps three arrays of a value per tile, 16 columns by 18 rows a level; 25 functions read or write the AI's tiles. |
 | [AKnockedOutUnitBecomesACrystalAChestOrGetsUp](../behaviors/AKnockedOutUnitBecomesACrystalAChestOrGetsUp.md) | engine | A KO'd unit counts its countdown (+0x07) down at each of its turn starts; at the turn start after it reaches 0 an Undead unit gets up half of the time, and any other becomes a Crystal or a Chest: a Crystal 75 % of... |
 | [AnAbilityKeepsTheWeaponOnlyWithItsFlagBits](../behaviors/AnAbilityKeepsTheWeaponOnlyWithItsFlagBits.md) | engine | For an ability (id below 368, command kinds 0 / 3 / 6), Battle_ResolveAction sets the formula frame's weapon word (g_FormulaBlock +0xA) to the user's weapon and then clears it to 0 unless byte 3 of the ability's... |
 | [AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget](../behaviors/AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget.md) | engine | The acting unit's EXP for an action is set while each target's result is applied: Battle_ApplyActionResult passes 'did this target change' to BattleResult_RaiseActionExp, which keeps the largest EXP amount in a... |
 | [AStealOnTheCastersOwnSideDoesNothing](../behaviors/AStealOnTheCastersOwnSideDoesNothing.md) | engine | A steal aimed at a unit of the caster's own side forecasts '??%' and takes nothing: Formula_38_StealEquipment never runs for that target, neither in the forecast nor when the action is carried out. |
 | [AttackWeaponReach](../behaviors/AttackWeaponReach.md) | battle: the tiles the Attack command can target, from the equipped weapon or bare hands | Which tiles a unit's basic Attack can target: one weapon is chosen, its flag byte picks one of four shapes (strike, lunge, direct, arc), heights are compared in half-steps, the unit's own tile and some flagged tiles... |
+| [AutoBattleOrdersAreAiModes](../behaviors/AutoBattleOrdersAreAiModes.md) | engine (battle AI) | A party unit on Auto-battle is planned by the same AI as the enemies; its order is a mode in its battle record (+492) that picks the plan step: Attack Enemy 12, Protect Ally 14, Heal Allies 16, Get to Safety 17. |
 | [BattleAbilityListBuffersHold20Words](../behaviors/BattleAbilityListBuffersHold20Words.md) | engine (battle ability list callers) | Two callers of the battle ability list give it a word buffer of 40 bytes (19 entries and the 0xFFFF terminator), followed by another local, and byte side-arrays of 24; the list itself writes at most 16 entries and... |
 | [BattleAbilityListsReadOnlySlots0To15](../behaviors/BattleAbilityListsReadOnlySlots0To15.md) | engine (battle ability list, enemy AI) | The battle's list of a command's usable abilities, its twin, and the enemy AI's action choice read only slots 0..15 of a skillset; the battle list also appends any id it does not treat as an action, so a passive id... |
+| [BattleAndAiShareOneGenerator](../behaviors/BattleAndAiShareOneGenerator.md) | engine (random numbers) | Battle rolls and the AI's random choices draw from one generator, and other code draws from it at moments that depend on frame timing: writing its state does not replay a fight. |
 | [BattleCameraGoesThroughTheEventsView](../behaviors/BattleCameraGoesThroughTheEventsView.md) | engine (the camera at the start of a battle) | The camera of a battle's start belongs to its event: the event's view state is handed to the camera each frame, and read back from it while no event runs. |
 | [BattleCommandMenuCarriesSetsAsBytes](../behaviors/BattleCommandMenuCarriesSetsAsBytes.md) | engine | The battle command menu works with skillset ids as single bytes at every step: the unit's two set bytes, the byte lists the menu builders write, the kind array, the AI's command table and the command byte of the... |
 | [BattleEffectsAreOneFilePerNumber](../behaviors/BattleEffectsAreOneFilePerNumber.md) | engine | A battle effect is one self-contained file per effect number (0..511): EffectFile_GetTrackRow gives its pack file and size, the loader reads it into one shared buffer and the effect runs from offsets inside the file. |
@@ -1039,6 +1057,7 @@ Functions: 711, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [PseudoEffectWordIsASixteenBitEventOperand](../behaviors/PseudoEffectWordIsASixteenBitEventOperand.md) | engine (effect selection) | An effect word of 512 or more selects a row of the 37-word pseudo effect table (row = word - 512, row 0 when 37 or more) and the effect number is masked to 9 bits; event command class 0x18 sets the word, which the... |
 | [RandomBattleModeSelectsTheLightingVariantOfAMapsTextures](../behaviors/RandomBattleModeSelectsTheLightingVariantOfAMapsTextures.md) | engine (map variation, map textures) | A battle started from a random encounter runs MapRow_SelectVariation in its 'random battle' branch, which always yields a kind code from 1 to 6, and the name builder then reads the second name array of each texture... |
 | [RandomEncounterRowByte22IsTheBattleMapId](../behaviors/RandomEncounterRowByte22IsTheBattleMapId.md) | engine (random battle start) | A random battle at a battleground takes its battle map from byte 22 of the encounter row, not from a scenario setup record: the row's byte 22 becomes variable 51 when the world-map screen ends, the chosen formation... |
+| [RangeOverlayHasNoMiddleFromEightToFifteen](../behaviors/RangeOverlayHasNoMiddleFromEightToFifteen.md) | engine (battle AI) | The AI's range overlay for a range of 8 to 15 is a ring: the rows near its centre are empty, because the table of row masks holds only half-widths 0 to 7. |
 | [ReraiseHpIsATenth](../behaviors/ReraiseHpIsATenth.md) | engine (status 18, Reraise) | A KO'd unit with Reraise gets up with max HP / 10, at least 1. |
 | [ScenarioMapStateIsOnlyAMapVariationSelector](../behaviors/ScenarioMapStateIsOnlyAMapVariationSelector.md) | engine (scene variable 48) | The map state (0..15) of a scenario setup record, scene variable 48, has two readers only: the Map row variation selector and the mesh set that remembers it. |
 | [ScenarioRamzaRequiredRule](../behaviors/ScenarioRamzaRequiredRule.md) | engine (deployment screen, scene variable 511) | A scenario setup record with a deployment area and the Ramza flag set makes the deployment screen place party member 0 first and refuse to start the battle without that member. |

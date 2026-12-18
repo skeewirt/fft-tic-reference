@@ -22,7 +22,7 @@ Draws a battle random number and tells whether it reaches a threshold on a given
 ## Referenced by
 
 - Called by: [Battle_MovePath_Build](Battle_MovePath_Build.md), [Formula_99_SpeedTimesWeaponPower](Formula_99_SpeedTimesWeaponPower.md), [Formula_BardDancerGate](Formula_BardDancerGate.md), [Formula_ChanceRoll](Formula_ChanceRoll.md), [Formula_DrawOutGate](Formula_DrawOutGate.md), [Formula_EvadeByteRoll](Formula_EvadeByteRoll.md), [Formula_StatusChance19](Formula_StatusChance19.md), [MoveFind_TakeItem](MoveFind_TakeItem.md), [Reaction_RollAtCritical](Reaction_RollAtCritical.md), [Reaction_RollOnFormulaValue](Reaction_RollOnFormulaValue.md), [Reaction_RollOnHpDamage](Reaction_RollOnHpDamage.md), [Reaction_RollOnMpCost](Reaction_RollOnMpCost.md), [Reaction_RollResultReactions](Reaction_RollResultReactions.md), [Unit_RollAbilityLearning](Unit_RollAbilityLearning.md), [Unit_TryLearnAbility](Unit_TryLearnAbility.md), [sub_14030CD08](sub_14030CD08.md)
-- Observed behaviours: [ReactionsFireAtBravePercent](../behaviors/ReactionsFireAtBravePercent.md)
+- Observed behaviours: [BattleAndAiShareOneGenerator](../behaviors/BattleAndAiShareOneGenerator.md), [ReactionsFireAtBravePercent](../behaviors/ReactionsFireAtBravePercent.md)
 
 ## Notes
 
