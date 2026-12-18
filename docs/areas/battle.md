@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 727, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 157, Tables: 94.
+Functions: 727, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 159, Tables: 94.
 
 ## Functions (727)
 
@@ -940,7 +940,7 @@ Functions: 727, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (157)
+## Observed behaviours (159)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -971,6 +971,7 @@ Functions: 727, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [BattleAbilityListsReadOnlySlots0To15](../behaviors/BattleAbilityListsReadOnlySlots0To15.md) | engine (battle ability list, enemy AI) | The battle's list of a command's usable abilities, its twin, and the enemy AI's action choice read only slots 0..15 of a skillset; the battle list also appends any id it does not treat as an action, so a passive id... |
 | [BattleAndAiShareOneGenerator](../behaviors/BattleAndAiShareOneGenerator.md) | engine (random numbers) | Battle rolls and the AI's random choices draw from one generator, and other code draws from it at moments that depend on frame timing: writing its state does not replay a fight. |
 | [BattleCameraGoesThroughTheEventsView](../behaviors/BattleCameraGoesThroughTheEventsView.md) | engine (the camera at the start of a battle) | The camera of a battle's start belongs to its event: the event's view state is handed to the camera each frame, and read back from it while no event runs. |
+| [BattleCaptureKeepsTheFirst512Tiles](../behaviors/BattleCaptureKeepsTheFirst512Tiles.md) | engine (battle map size) | The battle's capture (a mid-battle autosave, a Retry) keeps 0x1000 bytes of the tile table (the 512 records of both levels) and the mark object's 512 flags, and nothing else of the map's tiles. |
 | [BattleCommandMenuCarriesSetsAsBytes](../behaviors/BattleCommandMenuCarriesSetsAsBytes.md) | engine | The battle command menu works with skillset ids as single bytes at every step: the unit's two set bytes, the byte lists the menu builders write, the kind array, the AI's command table and the command byte of the... |
 | [BattleEffectsAreOneFilePerNumber](../behaviors/BattleEffectsAreOneFilePerNumber.md) | engine | A battle effect is one self-contained file per effect number (0..511): EffectFile_GetTrackRow gives its pack file and size, the loader reads it into one shared buffer and the effect runs from offsets inside the file. |
 | [BattleEntryDataIsFiveFilesByKey](../behaviors/BattleEntryDataIsFiveFilesByKey.md) | engine (battle unit entries) | The entry key (variable 50) selects 16 entries of 40 bytes: keys 1..127 read from file 224, 128..255 from 225, 256..383 from 226, 384..511 from 227 (81,920 bytes each, 128 keys), and keys 512..591 from file 892... |
@@ -1088,6 +1089,7 @@ Functions: 727, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [TerrainTableOnlyTheHarmfulBitIsRead](../behaviors/TerrainTableOnlyTheHarmfulBitIsRead.md) | engine (terrain properties table, 128 bytes) | The terrain properties table has two halves of 64 bytes indexed by the tile's terrain type (tile byte & 0x3F): an ability id per type and a flag byte per type. |
 | [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md) | engine (battle AI) | The battle AI numbers the units on the field 0, 1, 2... and works only when every number is below 16: with a 17th unit on the field (any team) no AI-controlled unit acts at all, and the first player move-range build... |
 | [TheBattleCaptureCopiesFixedCounts](../behaviors/TheBattleCaptureCopiesFixedCounts.md) | engine (battle capture, mid-battle resume) | The battle capture (Battle_SaveCapture / Battle_RestoreCapture, the data a mid-battle save writes) copies fixed counts: 16 scene units, 15 look pool records, 10 face values and the AI block's first 0x19D0 bytes... |
+| [TileListsOnTheStack](../behaviors/TileListsOnTheStack.md) | engine (battle map size) | Four functions keep a list with one entry a tile (512) in their own stack frame: sub_14027DDB8 and sub_14027E5D4 a byte, TileOverlay_Rebuild a float, Unit_MouseHitTest 16 bytes. |
 | [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md) | engine (battle map size) | Outside the range and move builders and the AI, the level of a tile enters its number or address in three ways: a shift by 8, the upper half named in a displacement (+0x800 bytes), or a test against 0x100. |
 | [TrapKindFourTakesTheMissingHp](../behaviors/TrapKindFourTakesTheMissingHp.md) | engine (Move-Find trap kind 4) | Trap kind 4 deals the unit's missing HP x (95..105) / 100, then at least 1 and at most 999. |
 | [TurnOrderEntryKeepsNineBitsOfTheAbility](../behaviors/TurnOrderEntryKeepsNineBitsOfTheAbility.md) | engine | A turn-order entry keeps 9 bits of the pending ability (byte 1 plus bit 7 of byte 0 for 256), so the combat timeline names an ability of 512 or more by the stock ability 256 + its low byte (512 = Vengeance). |

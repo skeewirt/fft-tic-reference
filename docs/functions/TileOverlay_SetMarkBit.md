@@ -3,7 +3,7 @@
 - **Address:** `0x1400D9C44`
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `void TileOverlay_SetMarkBit(void *overlay, int bit, char on, unsigned tile)`
-- **Callers:** TileOverlay_Update, sub_1400D9CA8, sub_1400D9E80, sub_1401EF0D8
+- **Callers:** TileOverlay_Update, TileOverlay_MarkFlaggedTiles, TileOverlay_ClearKind, TileOverlay_ClearAll, sub_1401EF0D8, sub_140203B80, sub_1402071F4, Battle_MoveRange_Commit, sub_14027DDB8
 - **Callees:** not recorded
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -20,7 +20,8 @@ Sets or clears one bit of a tile's mark in the tile overlay, and notes whether a
 
 ## Referenced by
 
-- Observed behaviours: [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md)
+- Called by: [TileOverlay_ClearAll](TileOverlay_ClearAll.md), [TileOverlay_ClearKind](TileOverlay_ClearKind.md), [TileOverlay_MarkFlaggedTiles](TileOverlay_MarkFlaggedTiles.md)
+- Observed behaviours: [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md), [UiManagerTilePanel](../behaviors/UiManagerTilePanel.md)
 
 ## Open questions
 

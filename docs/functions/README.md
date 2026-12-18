@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3397 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3403 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1203,6 +1203,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [GameTasks_RunFrameSteps](GameTasks_RunFrameSteps.md) | `0x1402574E0` | [Application and startup](../areas/app-startup.md) | Runs the game's task threads for one displayed frame: the whole per-frame step is repeated GlobalWork_GetSpeedMultiplier times, which is how fast-forward speeds the game up. |
 | [GameTelemetryManager_Construct](GameTelemetryManager_Construct.md) | `0x1400B2738` | [UI framework](../areas/ui-framework.md) | Builds the telemetry manager singleton and stores it in qword_143CD9E78. |
 | [GameTelemetryManager_LinkDatabase](GameTelemetryManager_LinkDatabase.md) | `0x1400DF830` | [UI framework](../areas/ui-framework.md) | The telemetry manager's readiness step: hands the manager's data accessor to the engine's telemetry database. |
+| [GameUIManager_Construct](GameUIManager_Construct.md) | `0x1400D623C` | [UI framework](../areas/ui-framework.md) | Builds the game's UI manager (g_GameUIManager, class GameUIManager, 0x1E70 bytes allocated and zeroed by GameTelemetryManager_Construct) and the controllers it holds inside it. |
+| [GameUIManager_Destroy](GameUIManager_Destroy.md) | `0x1400D6984` | [UI framework](../areas/ui-framework.md) | Takes the UI manager's controllers down in the reverse order of GameUIManager_Construct (the vtables put back to their base classes, the manager's list emptied). |
 | [GameWindow_FillCreateParams](GameWindow_FillCreateParams.md) | `0x140010750` | [Application and startup](../areas/app-startup.md) | Listener step that fills the window creation record: class and title text, icon, position, size and style, from the saved settings and the startup switches. |
 | [GaussianKernel_Build](GaussianKernel_Build.md) | `0x1403ABD50` | [Graphics](../areas/graphics.md) | Builds the normalised one-sided 64-entry Gaussian weight table for the UI blur and returns the tap count. |
 | [GfxPacket_QueueRect](GfxPacket_QueueRect.md) | `0x140395698` | [Graphics](../areas/graphics.md) | Takes the next 32-byte packet from the draw packet pool, fills it with a rectangle and a value and links it at the head of an ordering list. |
@@ -2973,7 +2975,11 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Tile_NearCornerPoint](Tile_NearCornerPoint.md) | `0x140261E28` | [Battle](../areas/battle.md) | Gives the point of a tile that is nearest to the camera, some units inside its corner: the point a unit or a cursor on the tile is sorted by. |
 | [Tile_NearSidePoint](Tile_NearSidePoint.md) | `0x140261D9C` | [Battle](../areas/battle.md) | As Tile_NearCornerPoint, from where a unit is and not from its tile's corner: 14 units towards the camera on both axes, less `inside`. |
 | [TileCursor_Draw](TileCursor_Draw.md) | `0x140264658` | [Battle](../areas/battle.md) | Draws the tile cursor marker over the unit at the cursor tile. |
+| [TileMarkObject_Reset](TileMarkObject_Reset.md) | `0x1401EBB48` | [UI framework](../areas/ui-framework.md) | Puts the tile mark object (g_TileMarkObject, class EnhancedMarkingUtility, 0x300 bytes) back to its start: no marked places, every tile's flag at its own number. |
 | [TileMarks_ToOverlayIds](TileMarks_ToOverlayIds.md) | `0x140255AB0` | [Battle](../areas/battle.md) | Maps the marks of a tile to overlay ids 1..17 (kind 13 gives 17). |
+| [TileOverlay_ClearAll](TileOverlay_ClearAll.md) | `0x1400D9EB8` | [UI framework](../areas/ui-framework.md) | Clears the first mark dword of every tile of the tile overlay and forgets the cursor's tile. |
+| [TileOverlay_ClearKind](TileOverlay_ClearKind.md) | `0x1400D9E80` | [UI framework](../areas/ui-framework.md) | Clears one kind of mark (one bit) on every tile of the tile overlay. |
+| [TileOverlay_MarkFlaggedTiles](TileOverlay_MarkFlaggedTiles.md) | `0x1400D9CA8` | [UI framework](../areas/ui-framework.md) | Gives the tile overlay's kind 10 mark to exactly the tiles whose record has bit 7 of byte 5 (the tiles an action's area covers). |
 | [TileOverlay_Rebuild](TileOverlay_Rebuild.md) | `0x1400D9054` | [Battle](../areas/battle.md) | Rebuilds the tile mark records of the battle map and the set of battle states that hide the marks. |
 | [TileOverlay_RefreshMarks](TileOverlay_RefreshMarks.md) | `0x140255884` | [Battle](../areas/battle.md) | Gives the faces of the map's interactive parts the mark of their tile when the marks have changed. |
 | [TileOverlay_SetMarkBit](TileOverlay_SetMarkBit.md) | `0x1400D9C44` | [UI framework](../areas/ui-framework.md) | Sets or clears one bit of a tile's mark in the tile overlay, and notes whether anything changed. |

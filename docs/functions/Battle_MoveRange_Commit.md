@@ -30,7 +30,7 @@ Turns the budgets into the lit set: decides for each of the 512 tiles whether th
 ## Referenced by
 
 - Called by: [Battle_MoveRange_Build](Battle_MoveRange_Build.md)
-- Observed behaviours: [MoveRangeRules](../behaviors/MoveRangeRules.md)
+- Observed behaviours: [MoveRangeRules](../behaviors/MoveRangeRules.md), [UiManagerTilePanel](../behaviors/UiManagerTilePanel.md)
 
 ## Notes
 

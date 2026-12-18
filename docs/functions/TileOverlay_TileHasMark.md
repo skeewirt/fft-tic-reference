@@ -24,7 +24,7 @@ Tells whether a tile carries a mark of a given kind.
 ## Referenced by
 
 - Called by: [TileMarks_ToOverlayIds](TileMarks_ToOverlayIds.md)
-- Observed behaviours: [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md)
+- Observed behaviours: [TileMarkObjectLayout](../behaviors/TileMarkObjectLayout.md), [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md), [UiManagerTilePanel](../behaviors/UiManagerTilePanel.md)
 
 ## Open questions
 

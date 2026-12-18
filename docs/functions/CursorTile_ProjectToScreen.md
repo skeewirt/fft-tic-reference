@@ -23,7 +23,7 @@ Projects the cursor tile's centre to the screen and stores it for the camera dea
 
 ## Referenced by
 
-- Observed behaviours: [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md)
+- Observed behaviours: [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md), [UiManagerTilePanel](../behaviors/UiManagerTilePanel.md)
 
 ## Open questions
 

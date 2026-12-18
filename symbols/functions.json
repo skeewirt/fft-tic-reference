@@ -25591,6 +25591,42 @@
       },
       "doc": "docs/functions/GameTelemetryManager_LinkDatabase.md"
     },
+    "GameUIManager_Construct": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:52d39c51428cad78eff59f884155a53edd3773d5a91f00c76bff5eab0a044337",
+            "insn_count": 48,
+            "mnemonics": "sha256:ff803696f32e5fb4aa86e80212919a010c000aaefa8f7d211345dcf8e68d25be",
+            "size": 1271
+          },
+          "nargs": 1,
+          "rva": "0xd623c",
+          "size": 1271
+        }
+      },
+      "doc": "docs/functions/GameUIManager_Construct.md"
+    },
+    "GameUIManager_Destroy": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:c7644fa2989ae1cd63f3d8fa7c71679e216d6ddbf6016b972ee47ce5983ffd2d",
+            "insn_count": 48,
+            "mnemonics": "sha256:bf3b31b01001efd7b8ccb89b1fbbccf5cceefff901133738e590bf9de1d9df54",
+            "size": 363
+          },
+          "nargs": 1,
+          "rva": "0xd6984",
+          "size": 363
+        }
+      },
+      "doc": "docs/functions/GameUIManager_Destroy.md"
+    },
     "GameWindow_FillCreateParams": {
       "area": "app-startup",
       "builds": {
@@ -45360,6 +45396,24 @@
       },
       "doc": "docs/functions/TileCursor_Draw.md"
     },
+    "TileMarkObject_Reset": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 29,
+            "mnemonics": "sha256:319a812fd65d1e8856fb69885fdaaf181d46bfc9291b0b7811932f7d67394242",
+            "size": 92
+          },
+          "nargs": 1,
+          "rva": "0x1ebb48",
+          "size": 92
+        }
+      },
+      "doc": "docs/functions/TileMarkObject_Reset.md"
+    },
     "TileMarks_ToOverlayIds": {
       "area": "battle",
       "builds": {
@@ -45377,6 +45431,60 @@
         }
       },
       "doc": "docs/functions/TileMarks_ToOverlayIds.md"
+    },
+    "TileOverlay_ClearAll": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:975fb0b5ef8dc9262e03fe9a1db7cc2e57dcaee6f501845362aeab7dbaf18a6e",
+            "insn_count": 23,
+            "mnemonics": "sha256:79bcb052ddb19e7443315a167383e2ff50599e49366665724509365a8df0fbee",
+            "size": 80
+          },
+          "nargs": 1,
+          "rva": "0xd9eb8",
+          "size": 80
+        }
+      },
+      "doc": "docs/functions/TileOverlay_ClearAll.md"
+    },
+    "TileOverlay_ClearKind": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:975fb0b5ef8dc9262e03fe9a1db7cc2e57dcaee6f501845362aeab7dbaf18a6e",
+            "insn_count": 17,
+            "mnemonics": "sha256:7f4997920eba075bfa475d9bc3f51bd33070ef5eaa9572655af2a770894e99a8",
+            "size": 54
+          },
+          "nargs": 2,
+          "rva": "0xd9e80",
+          "size": 54
+        }
+      },
+      "doc": "docs/functions/TileOverlay_ClearKind.md"
+    },
+    "TileOverlay_MarkFlaggedTiles": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:975fb0b5ef8dc9262e03fe9a1db7cc2e57dcaee6f501845362aeab7dbaf18a6e",
+            "insn_count": 19,
+            "mnemonics": "sha256:7636de9c7f6ce2ead416c3bba25ea5dfcd924f56ee0f90ea928570e66b6cde03",
+            "size": 70
+          },
+          "nargs": 1,
+          "rva": "0xd9ca8",
+          "size": 70
+        }
+      },
+      "doc": "docs/functions/TileOverlay_MarkFlaggedTiles.md"
     },
     "TileOverlay_Rebuild": {
       "area": "battle",

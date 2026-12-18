@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1087, Structures: 175, Globals: 9, Registries: 35, File formats: 10, Flows: 9, Observed behaviours: 71, Tables: 233.
+Functions: 1093, Structures: 175, Globals: 9, Registries: 35, File formats: 10, Flows: 9, Observed behaviours: 73, Tables: 233.
 
-## Functions (1087)
+## Functions (1093)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -244,6 +244,8 @@ Functions: 1087, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [FreeCursor_StepFromSticks](../functions/FreeCursor_StepFromSticks.md) | `0x14016D440` | Moves a screen-space pointer (the finger cursor) from the left stick or from four direction actions and hit-tests what is under it. |
 | [GameTelemetryManager_Construct](../functions/GameTelemetryManager_Construct.md) | `0x1400B2738` | Builds the telemetry manager singleton and stores it in qword_143CD9E78. |
 | [GameTelemetryManager_LinkDatabase](../functions/GameTelemetryManager_LinkDatabase.md) | `0x1400DF830` | The telemetry manager's readiness step: hands the manager's data accessor to the engine's telemetry database. |
+| [GameUIManager_Construct](../functions/GameUIManager_Construct.md) | `0x1400D623C` | Builds the game's UI manager (g_GameUIManager, class GameUIManager, 0x1E70 bytes allocated and zeroed by GameTelemetryManager_Construct) and the controllers it holds inside it. |
+| [GameUIManager_Destroy](../functions/GameUIManager_Destroy.md) | `0x1400D6984` | Takes the UI manager's controllers down in the reverse order of GameUIManager_Construct (the vtables put back to their base classes, the manager's list emptied). |
 | [GlareChain_Rebuild](../functions/GlareChain_Rebuild.md) | `0x1400D1CB8` | Rebuilds the sixteen levels of the glare blur chain: four-float position records per level, spaced by the glare spread value. |
 | [Glossary_OnSortInput](../functions/Glossary_OnSortInput.md) | `0x140173AC4` | Handles the glossary's sort command. |
 | [GlossaryCharacterPage_Fill](../functions/GlossaryCharacterPage_Fill.md) | `0x140177004` | Fills the glossary's character page, whose entry comes through a pair of table 283. |
@@ -852,6 +854,10 @@ Functions: 1087, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [TelemetrySteam_PushStats](../functions/TelemetrySteam_PushStats.md) | `0x14009F988` | Sends changed telemetry stats to Steam by name. |
 | [TextManager_Construct](../functions/TextManager_Construct.md) | `0x14007CA38` | Constructs the text manager and registers the 65 text tag names with their ids. |
 | [TextSlot_Apply](../functions/TextSlot_Apply.md) | `0x14028F754` | Draws a text slot on its text node: by text id, else by its own string, else (when asked) an empty string. |
+| [TileMarkObject_Reset](../functions/TileMarkObject_Reset.md) | `0x1401EBB48` | Puts the tile mark object (g_TileMarkObject, class EnhancedMarkingUtility, 0x300 bytes) back to its start: no marked places, every tile's flag at its own number. |
+| [TileOverlay_ClearAll](../functions/TileOverlay_ClearAll.md) | `0x1400D9EB8` | Clears the first mark dword of every tile of the tile overlay and forgets the cursor's tile. |
+| [TileOverlay_ClearKind](../functions/TileOverlay_ClearKind.md) | `0x1400D9E80` | Clears one kind of mark (one bit) on every tile of the tile overlay. |
+| [TileOverlay_MarkFlaggedTiles](../functions/TileOverlay_MarkFlaggedTiles.md) | `0x1400D9CA8` | Gives the tile overlay's kind 10 mark to exactly the tiles whose record has bit 7 of byte 5 (the tiles an action's area covers). |
 | [TileOverlay_SetMarkBit](../functions/TileOverlay_SetMarkBit.md) | `0x1400D9C44` | Sets or clears one bit of a tile's mark in the tile overlay, and notes whether anything changed. |
 | [TitleMenu_AddEntry](../functions/TitleMenu_AddEntry.md) | `0x1401C43B4` | Appends one row to the title menu: sets the row's label by kind and stores the kind. |
 | [TitleMenu_Build](../functions/TitleMenu_Build.md) | `0x1401C34B4` | Fills the title menu's rows according to the save state and the cleared flag, plays the matching layout state and shows the menu with the cursor on the row the agent asks for. |
@@ -1359,7 +1365,7 @@ Functions: 1087, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [TitleMenuAction](../flows/TitleMenuAction.md) | From a press on a title menu row to the action: the button event reaches the agent, which dispatches on the row's kind. |
 | [UIAgentLifecycle](../flows/UIAgentLifecycle.md) | From the manager's construction to its teardown: the 184-byte manager is built once, fills a 54-slot agent vector, attaches addons to agents, ticks them each frame, changes their states, and finally deletes every... |
 
-## Observed behaviours (71)
+## Observed behaviours (73)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1411,6 +1417,7 @@ Functions: 1087, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [TelemetryAccessorsFeedTheEngineTelemetryDatabase](../behaviors/TelemetryAccessorsFeedTheEngineTelemetryDatabase.md) | engine (platform telemetry) | The telemetry manager's data accessor is handed to the engine's own telemetry database, which reads every telemetry table through it at start-up and builds its object, property, event-definition, stat and... |
 | [TelemetryTablesAreListedByAccessors](../behaviors/TelemetryTablesAreListedByAccessors.md) | engine (telemetry) | The telemetry tables are read only through the telemetry manager's two accessors: list functions that skip reserved keys and incomplete rows, and descriptor functions that copy a row's columns out. |
 | [TextNodeDrawGate](../behaviors/TextNodeDrawGate.md) | UI text nodes (GUITextNode_Draw) | GUITextNode_Draw returns before drawing unless a byte at node +0xCC is non-zero, a byte at +0x91 is zero, the string size at +0xE8 is non-zero and a font-table / font-set lookup returns true. |
+| [TileMarkObjectLayout](../behaviors/TileMarkObjectLayout.md) | engine (battle map size) | The tile mark object (g_TileMarkObject, EnhancedMarkingUtility) is 0x300 bytes: ten 24-byte place records from +8, one flag byte a tile for 512 tiles from +0xF8, and a 'changed' byte at +0x2F8. |
 | [TitleAndSaveListScreens](../behaviors/TitleAndSaveListScreens.md) | title screens, Continue / Load Game save list | The screens between launch and a loaded game, the keys they take, and how the save list is built, as seen live. |
 | [TitleBackdropAndInputFlag](../behaviors/TitleBackdropAndInputFlag.md) | the title screen behind another screen | Hiding the title add-on hides its backdrop; input reaches an add-on only when its byte +47 is clear. |
 | [TitleMenuRows](../behaviors/TitleMenuRows.md) | which rows the Enhanced title menu shows and how they are laid out | The Enhanced title menu shows 3 to 6 rows chosen by the save state and the cleared flag; the layout file has a state for each count. |
@@ -1424,6 +1431,7 @@ Functions: 1087, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [UIEquipAbilitySlotFeedsIconAndSubTabs](../behaviors/UIEquipAbilitySlotFeedsIconAndSubTabs.md) | engine (equipment screens) | The UIEquipAbilitySlot table (62) gives each equipment or ability slot its symbol part number and the two UISubTab keys that build the slot list's tabs. |
 | [UIFontTypeColumnsInUse](../behaviors/UIFontTypeColumnsInUse.md) | engine (UIFontType table 27) | Which UIFontType columns the text code reads and what for. |
 | [UIItemCategoryNamesTheTownPanelIconAndTheDetailHeader](../behaviors/UIItemCategoryNamesTheTownPanelIconAndTheDetailHeader.md) | engine (item categories) | The UIItemCategory table (38) has two readers: the town information panel binds each category's symbol node from town_icon_node, and the equipment detail panel takes the category name for its header. |
+| [UiManagerTilePanel](../behaviors/UiManagerTilePanel.md) | engine (battle map size) | The tile overlay (the blue and yellow squares, the cursor's mark) is the BattleMapPanelController inside the UI manager at +0x170: 0x18 bytes of head, one 12-byte entry a tile for 512 tiles, then its own fields up to... |
 | [UIStateClock](../behaviors/UIStateClock.md) | every UIB state (timeline) | How the clock of a UI state runs: real elapsed time per UI frame (never less than 1/60 s), summed in single precision, frame = time * 60.0 as a float; the end or a loop resets frame and time and drops the overshoot. |
 | [UiTableColumnsNeverRead](../behaviors/UiTableColumnsNeverRead.md) | engine (table readers) | No code reads the first dword of UIKeyAssign, UIPadDefine, Icon, SystemBonusEntitlement, UIButtonGuide, BattleVoiceGroupRate and the other UI rows read here; the tables DebugMap (78) and DebugFIdSound (89) are never... |
 | [UnitListSortDirection](../behaviors/UnitListSortDirection.md) | engine (unit list screen) | The CharacterSortInfo row of the sort kind says whether the unit list sorts in the plain or the reversed order. |
