@@ -16,7 +16,6 @@ The range and move builders count a level as 256 tiles the same three ways as th
 - V: the level's 256 enters as a shift by 8 (25 places in 17 of the builders; one shift right reads it back in Battle_MovePath_Write), as a multiplier 0x100 held in a register (imul, often in 16 bits: Battle_MoveRange_Build, Battle_MoveRange_CheckStep, Battle_MovePath_Build, Battle_MovePath_Write, Battle_MovePath_CheckFrom), as + 0x800 / + 0x500 on a pointer into the tile table / range marks, and as a displacement off a register holding the table's address in either direction (+0x500, -0x7FD).
 - V: tile numbers are added and sign-extended in 16-bit registers (add dx, cx; movsx r15, dx) in Battle_MoveRange_Build, Battle_MoveRange_CheckStep, Battle_MovePath_Build, Battle_MovePath_Write, Battle_MovePath_CheckFrom and sub_14027E5D4; sub_140280850 reads one from a 16-bit stack word.
 - V: the units' own range marks follow the tiles' as entries 0x200 + unit (Battle_MoveRange_CheckSource, Battle_MovePath_Build, Battle_MovePath_CheckFrom; byte + 0xA03 off the marks' address); Battle_MoveRange_InitTiles walks all 0x210 entries.
-- V: the path code marks 'no tile' as 0x200 (word_1418827DC), one past the last tile.
 - V: sub_14027EA18 walks the upper level with a byte offset from 0x800 to 0x1000 and reads the lower level as offset - 0x7FA; sub_14027F974 starts a row 31 tiles to the left of a tile of the upper level (range marks + 0x466) and reaches the lower level with - 0x501 / - 0x500.
 - V: BattleRange_MarkArea marks a tile of the lower level (below 0x100) again at tile + 0x100.
 
