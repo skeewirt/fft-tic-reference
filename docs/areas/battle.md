@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 727, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 159, Tables: 94.
+Functions: 727, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 160, Tables: 94.
 
 ## Functions (727)
 
@@ -940,7 +940,7 @@ Functions: 727, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (159)
+## Observed behaviours (160)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1020,6 +1020,7 @@ Functions: 727, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [HalfOfMpHalvesInSixPlaces](../behaviors/HalfOfMpHalvesInSixPlaces.md) | engine (support Half of MP, unit +0x99 bit 0x80) | Half of MP halves an action's MP cost (rounded down). |
 | [HdDoorsOpenByEventNumber](../behaviors/HdDoorsOpenByEventNumber.md) | engine (story scenes on HD maps) | In a story scene a door or gate of an HD map opens through a list in the code: which parts change places and which picture animations start is chosen by the event's number. |
 | [HeldWeaponsDrawFromOneSheetPageByAByteRow](../behaviors/HeldWeaponsDrawFromOneSheetPageByAByteRow.md) | engine (battle sprites, the weapon a unit holds) | The weapon a unit holds is drawn from one sheet: g2d entry 161, 512 x 512 pixels at 4 bits a pixel in the HD renderer (the classic sheet's 256 x 256 drawn twice the size), in HD sheet group 2. |
+| [HiddenTileRowFollowsTheLoadedMap](../behaviors/HiddenTileRowFollowsTheLoadedMap.md) | engine (hidden items and traps) | The hidden tiles of a battle (Move-Find items and traps) are the 24 bytes Map_LoadBattleData copies from the map's row of tbl_MapMoveFind into g_MoveFindWorkingRow; that copy rides the battle's capture, and... |
 | [HitLabelsAndThePanelEffectLineAreSeparateLists](../behaviors/HitLabelsAndThePanelEffectLineAreSeparateLists.md) | engine | The status label over a unit hit by an action and the effect line of the unit status panel are two different lists. |
 | [KoLeavesSomeStatusesOnTheUnit](../behaviors/KoLeavesSomeStatusesOnTheUnit.md) | engine | KO does not end every status: its property row (status 2) cancels the action states 4..7, Confusion, Vampire, Float, Invisibility, Berserk, Critical and every status 23..39, and leaves Undead, Stone, Traitor... |
 | [MagicGunPicksOneOfThreeSpells](../behaviors/MagicGunPicksOneOfThreeSpells.md) | engine (formula 4, magic guns) | A magic gun rolls 0..99: below 10 it casts the strongest of its element's three spells, below 40 the middle one, else the weakest. |

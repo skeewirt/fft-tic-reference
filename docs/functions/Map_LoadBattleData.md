@@ -26,7 +26,7 @@ Loads the per-map data of a battle map: its Move-Find row, its draw-index lists 
 
 - Appears in flows: [MapRendererBuildPath](../flows/MapRendererBuildPath.md)
 - Called by: [MapBlock_LoadTask](MapBlock_LoadTask.md)
-- Observed behaviours: [EnhancedBattleMapFilesAreNamedByMapId](../behaviors/EnhancedBattleMapFilesAreNamedByMapId.md), [MapDrawListRowsAreSearchedLinearlyToABoundOfFifty](../behaviors/MapDrawListRowsAreSearchedLinearlyToABoundOfFifty.md), [MapLoaderIndexesThreeTablesByASixteenBitMapId](../behaviors/MapLoaderIndexesThreeTablesByASixteenBitMapId.md)
+- Observed behaviours: [EnhancedBattleMapFilesAreNamedByMapId](../behaviors/EnhancedBattleMapFilesAreNamedByMapId.md), [HiddenTileRowFollowsTheLoadedMap](../behaviors/HiddenTileRowFollowsTheLoadedMap.md), [MapDrawListRowsAreSearchedLinearlyToABoundOfFifty](../behaviors/MapDrawListRowsAreSearchedLinearlyToABoundOfFifty.md), [MapLoaderIndexesThreeTablesByASixteenBitMapId](../behaviors/MapLoaderIndexesThreeTablesByASixteenBitMapId.md)
 - Reads file formats: [MapBlock](../formats/MapBlock.md)
 - Reads tables: [MapBlockSectorsLanguage0](../tables/MapBlockSectorsLanguage0.md), [MapBlockSectorsOtherLanguages](../tables/MapBlockSectorsOtherLanguages.md), [MoveFindItems](../tables/MoveFindItems.md)
 

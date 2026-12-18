@@ -27,7 +27,7 @@ Reports what a battle tile hides: another unit, a Move-Find item not yet taken a
 ## Referenced by
 
 - Called by: [MoveFind_ApplyTrap](MoveFind_ApplyTrap.md), [MoveFind_TakeItem](MoveFind_TakeItem.md)
-- Observed behaviours: [MoveFindTakenBitsAreFourPerMapInA128ByteArray](../behaviors/MoveFindTakenBitsAreFourPerMapInA128ByteArray.md)
+- Observed behaviours: [HiddenTileRowFollowsTheLoadedMap](../behaviors/HiddenTileRowFollowsTheLoadedMap.md), [MoveFindTakenBitsAreFourPerMapInA128ByteArray](../behaviors/MoveFindTakenBitsAreFourPerMapInA128ByteArray.md)
 - Reads tables: [MoveFindItems](../tables/MoveFindItems.md)
 
 ## Open questions
