@@ -3690,6 +3690,24 @@
       },
       "doc": "docs/functions/BattleRange_MarkWeaponReach.md"
     },
+    "BattleRange_PickRandomTile": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:c90626fda6c5543dd032c3f38e63457c59987988e9d201b808874951a0de6221",
+            "insn_count": 44,
+            "mnemonics": "sha256:3714550c64a50bc883fe3259d49c83b971f3b6189a1ecb498f8e80f64a1e514d",
+            "size": 161
+          },
+          "nargs": 0,
+          "rva": "0x2826b0",
+          "size": 161
+        }
+      },
+      "doc": "docs/functions/BattleRange_PickRandomTile.md"
+    },
     "BattleRange_SpreadDiamond": {
       "area": "battle",
       "builds": {
@@ -36558,6 +36576,24 @@
       },
       "doc": "docs/functions/RandomSound_SelectTakes.md"
     },
+    "RangeMarks_PickRandomHighest": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:add29144d9e4b734a7c042b2b5a7c1056707f63681ef97424b4b2fa02597f2e8",
+            "size": 518
+          },
+          "nargs": 1,
+          "rva": "0x2824a8",
+          "size": 518
+        }
+      },
+      "doc": "docs/functions/RangeMarks_PickRandomHighest.md"
+    },
     "RangeOverlay_BuildRowMasks": {
       "area": "ui-framework",
       "builds": {
@@ -45359,6 +45395,24 @@
         }
       },
       "doc": "docs/functions/TileOverlay_RefreshMarks.md"
+    },
+    "TileOverlay_SetMarkBit": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 31,
+            "mnemonics": "sha256:2947308b7c8fe1f4eef9f7e46b6f6341717d7ca6582ea29df57769b187ee534e",
+            "size": 98
+          },
+          "nargs": 4,
+          "rva": "0xd9c44",
+          "size": 98
+        }
+      },
+      "doc": "docs/functions/TileOverlay_SetMarkBit.md"
     },
     "TileOverlay_TileHasMark": {
       "area": "battle",

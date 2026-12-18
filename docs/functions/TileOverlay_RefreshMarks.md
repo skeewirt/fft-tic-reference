@@ -24,7 +24,7 @@ Gives the faces of the map's interactive parts the mark of their tile when the m
 
 ## Referenced by
 
-- Observed behaviours: [MapHighlightsAreFacesOfTheModel](../behaviors/MapHighlightsAreFacesOfTheModel.md)
+- Observed behaviours: [MapHighlightsAreFacesOfTheModel](../behaviors/MapHighlightsAreFacesOfTheModel.md), [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md)
 
 ## Open questions
 

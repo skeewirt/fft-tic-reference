@@ -20,6 +20,7 @@ The checkpoint writer packs the party into the work copy, copies the work copy t
 - V: sub_140246014 with restore = 0 would pack and store without the live-record copy, but its only direct caller passes restore = 1.
 - V: consequence: a change to job bytes or spare bytes in the work copy's unit area (after SaveWork_PackFromLive / SaveWork_PackFromParty) reaches slot saves written from the work copy, but not the checkpoint copy built by sub_1402CEEE8; data that must survive through the checkpoint must be in the live records (g_UnitSaveData).
 - I: sub_1402CEEE8 is called by sub_1402B8690, which has thirteen callers in the event and scene code; the checkpoint is captured from scene paths, not from a save-menu action (the trigger of each caller was not read).
+- V (seen live 2026-12-17, a random battle at the Siedge Weald): sub_1402CEEE8 ran three times on the world map before the battle (the last at the Fight choice), with the same bytes each time; Return to World Map from the battle System Menu ran sub_1402CF768, so the unit records and the inventory went back to that world-map checkpoint: equipment changed on the deployment screen was undone with them, and a new checkpoint was written right after.
 
 ## Notes
 

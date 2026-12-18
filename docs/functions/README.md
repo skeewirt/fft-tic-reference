@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3393 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3396 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -266,6 +266,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleRange_MarkStrikeOrLunge](BattleRange_MarkStrikeOrLunge.md) | `0x14027F0D0` | [Battle](../areas/battle.md) | The melee shapes: the four adjacent tiles (flag 0x80), or two tiles in the four straight lines (flag 0x40 alone), each kept only inside a height band around the unit's reach height. |
 | [BattleRange_MarkTileInBand](BattleRange_MarkTileInBand.md) | `0x14027F1D4` | [Battle](../areas/battle.md) | Sets mark byte 0 = 1 for a map tile, separately in each layer, when that layer's target height is inside [max(lo, 0), hi]. |
 | [BattleRange_MarkWeaponReach](BattleRange_MarkWeaponReach.md) | `0x14027EFC0` | [Battle](../areas/battle.md) | Marks in the range-mark array the tiles one unit's weapon reaches from its tile: picks the weapon, seeds the unit's tile and runs one of three shape routines chosen by the weapon's flag byte. |
+| [BattleRange_PickRandomTile](BattleRange_PickRandomTile.md) | `0x1402826B0` | [Battle](../areas/battle.md) | For an ability that lands on a random tile of its area, chooses that tile and makes it the only one with bit 0x80 of byte 5. |
 | [BattleRange_SpreadDiamond](BattleRange_SpreadDiamond.md) | `0x14027EBF8` | [Battle](../areas/battle.md) | Spreads the seeded marks outward one tile per pass for range passes, so every tile within Manhattan distance range of a seed gets a non-zero mark byte 0; heights are not looked at. |
 | [BattleResult_RaiseActionExp](BattleResult_RaiseActionExp.md) | `0x14030C110` | [Battle](../areas/battle.md) | Sets the EXP the acting unit earns for the action in play, from one target: the level difference plus a base, kept only when it is larger than what an earlier target gave. |
 | [BattleSound_SetStateParameter](BattleSound_SetStateParameter.md) | `0x1401D72C4` | [Data access](../areas/data.md) | Sets the sound system's battle state parameter from a SeadStateParameter key (twin of EventSound_SetStateParameter). |
@@ -2038,6 +2039,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [ProjectilePath_Solve](ProjectilePath_Solve.md) | `0x1403129E0` | [Battle](../areas/battle.md) | Finds which of the two arcs of a shot reaches a unit or a tile, and what stops it. |
 | [RadialBlur_Ctor](RadialBlur_Ctor.md) | `0x1403C55E4` | [Graphics](../areas/graphics.md) | Constructor of the RadialBlur post-process object: installs its vtable, loads its shader technique and lookup texture, creates its 64-byte constant buffer and resolves the cConstant0, t0 and tLUT slots. |
 | [RandomSound_SelectTakes](RandomSound_SelectTakes.md) | `0x14053EDF0` | [Event system](../areas/event-system.md) | Start function of a Sound of kind 2: chooses which of its takes will play. |
+| [RangeMarks_PickRandomHighest](RangeMarks_PickRandomHighest.md) | `0x1402824A8` | [Battle](../areas/battle.md) | Picks one tile at random among those with the highest mark in g_BattleRangeMarks (byte 0 of each entry) and returns its number, or -1 when no tile is marked. |
 | [RangeOverlay_BuildRowMasks](RangeOverlay_BuildRowMasks.md) | `0x140389B50` | [UI framework](../areas/ui-framework.md) | Builds the 18 row words of the range overlay diamond for a given distance. |
 | [Reaction_PickOnHit](Reaction_PickOnHit.md) | `0x14030BBA8` | [Battle formulas](../areas/formulas.md) | Picks the one reaction the target (g_BattleActingUnit) rolls for when a result is applied, from its reaction bits. |
 | [Reaction_PreviewOnHit](Reaction_PreviewOnHit.md) | `0x14030B4F0` | [Battle](../areas/battle.md) | Works out, for the battle status panel, whether the target (g_BattleActingUnit) would react to the previewed action and with what, on copies of the two units so nothing real changes. |
@@ -2973,6 +2975,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TileMarks_ToOverlayIds](TileMarks_ToOverlayIds.md) | `0x140255AB0` | [Battle](../areas/battle.md) | Maps the marks of a tile to overlay ids 1..17 (kind 13 gives 17). |
 | [TileOverlay_Rebuild](TileOverlay_Rebuild.md) | `0x1400D9054` | [Battle](../areas/battle.md) | Rebuilds the tile mark records of the battle map and the set of battle states that hide the marks. |
 | [TileOverlay_RefreshMarks](TileOverlay_RefreshMarks.md) | `0x140255884` | [Battle](../areas/battle.md) | Gives the faces of the map's interactive parts the mark of their tile when the marks have changed. |
+| [TileOverlay_SetMarkBit](TileOverlay_SetMarkBit.md) | `0x1400D9C44` | [UI framework](../areas/ui-framework.md) | Sets or clears one bit of a tile's mark in the tile overlay, and notes whether anything changed. |
 | [TileOverlay_TileHasMark](TileOverlay_TileHasMark.md) | `0x1400D9CF0` | [Battle](../areas/battle.md) | Tells whether a tile carries a mark of a given kind. |
 | [TileOverlay_Update](TileOverlay_Update.md) | `0x1400D94F8` | [Battle](../areas/battle.md) | Per-frame update of the tile overlay: redraw on a battle state change, cursor tile marks. |
 | [Time_GetTimestamp](Time_GetTimestamp.md) | `0x14006A9B4` | [Application and startup](../areas/app-startup.md) | Returns a monotonic timestamp in 1/300000-second units. |

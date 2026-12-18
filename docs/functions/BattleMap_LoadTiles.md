@@ -25,7 +25,7 @@ Copies a map's tile grid from its resource file into g_BattleTileTable.
 ## Referenced by
 
 - Called by: [MapBlock_RunCommand](MapBlock_RunCommand.md)
-- Observed behaviours: [BattleMapHoldsTwoLevelsOf256Tiles](../behaviors/BattleMapHoldsTwoLevelsOf256Tiles.md), [MapCasesByNumberWithoutEffectInHd](../behaviors/MapCasesByNumberWithoutEffectInHd.md)
+- Observed behaviours: [BattleMapHoldsTwoLevelsOf256Tiles](../behaviors/BattleMapHoldsTwoLevelsOf256Tiles.md), [MapCasesByNumberWithoutEffectInHd](../behaviors/MapCasesByNumberWithoutEffectInHd.md), [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md)
 - Reads file formats: [MapResourceFile](../formats/MapResourceFile.md)
 
 ## Open questions

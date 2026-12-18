@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 724, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 155, Tables: 94.
+Functions: 726, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 156, Tables: 94.
 
-## Functions (724)
+## Functions (726)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -186,6 +186,7 @@ Functions: 724, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [BattleRange_MarkStrikeOrLunge](../functions/BattleRange_MarkStrikeOrLunge.md) | `0x14027F0D0` | The melee shapes: the four adjacent tiles (flag 0x80), or two tiles in the four straight lines (flag 0x40 alone), each kept only inside a height band around the unit's reach height. |
 | [BattleRange_MarkTileInBand](../functions/BattleRange_MarkTileInBand.md) | `0x14027F1D4` | Sets mark byte 0 = 1 for a map tile, separately in each layer, when that layer's target height is inside [max(lo, 0), hi]. |
 | [BattleRange_MarkWeaponReach](../functions/BattleRange_MarkWeaponReach.md) | `0x14027EFC0` | Marks in the range-mark array the tiles one unit's weapon reaches from its tile: picks the weapon, seeds the unit's tile and runs one of three shape routines chosen by the weapon's flag byte. |
+| [BattleRange_PickRandomTile](../functions/BattleRange_PickRandomTile.md) | `0x1402826B0` | For an ability that lands on a random tile of its area, chooses that tile and makes it the only one with bit 0x80 of byte 5. |
 | [BattleRange_SpreadDiamond](../functions/BattleRange_SpreadDiamond.md) | `0x14027EBF8` | Spreads the seeded marks outward one tile per pass for range passes, so every tile within Manhattan distance range of a seed gets a non-zero mark byte 0; heights are not looked at. |
 | [BattleResult_RaiseActionExp](../functions/BattleResult_RaiseActionExp.md) | `0x14030C110` | Sets the EXP the acting unit earns for the action in play, from one target: the level difference plus a base, kept only when it is larger than what an earlier target gave. |
 | [BattleSpoils_Collect](../functions/BattleSpoils_Collect.md) | `0x1402726CC` | Adds up what the units of a battle give when it is won: the item list and the gil of each unit, and the level gil of the battle. |
@@ -513,6 +514,7 @@ Functions: 724, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [PreviewUnit_CommandCardKind](../functions/PreviewUnit_CommandCardKind.md) | `0x1400FBB0C` | Which help card a command row of the battle menu gets: 5 when the set is the unit's job command, 6 when it is its second command, 0 otherwise (-1 for a slot past 20). |
 | [ProjectilePath_HitTest](../functions/ProjectilePath_HitTest.md) | `0x1403125D0` | Tells whether a point of a projectile's path lies inside a tile of the map or inside a unit. |
 | [ProjectilePath_Solve](../functions/ProjectilePath_Solve.md) | `0x1403129E0` | Finds which of the two arcs of a shot reaches a unit or a tile, and what stops it. |
+| [RangeMarks_PickRandomHighest](../functions/RangeMarks_PickRandomHighest.md) | `0x1402824A8` | Picks one tile at random among those with the highest mark in g_BattleRangeMarks (byte 0 of each entry) and returns its number, or -1 when no tile is marked. |
 | [Reaction_PreviewOnHit](../functions/Reaction_PreviewOnHit.md) | `0x14030B4F0` | Works out, for the battle status panel, whether the target (g_BattleActingUnit) would react to the previewed action and with what, on copies of the two units so nothing real changes. |
 | [Reaction_RollAtCritical](../functions/Reaction_RollAtCritical.md) | `0x14030BE68` | The second reaction helper: the same Brave roll as Reaction_RollOnHpDamage, only for a unit with status bit 0x01 at +0x63, and it stores the reaction id without copying the HP result. |
 | [Reaction_RollOnHpDamage](../functions/Reaction_RollOnHpDamage.md) | `0x14030BE18` | The Brave roll that decides whether a reaction fires; on success it stores the reaction id and the amount the reaction acts on in the action block. |
@@ -937,7 +939,7 @@ Functions: 724, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (155)
+## Observed behaviours (156)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1084,6 +1086,7 @@ Functions: 724, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [TerrainTableOnlyTheHarmfulBitIsRead](../behaviors/TerrainTableOnlyTheHarmfulBitIsRead.md) | engine (terrain properties table, 128 bytes) | The terrain properties table has two halves of 64 bytes indexed by the tile's terrain type (tile byte & 0x3F): an ability id per type and a flag byte per type. |
 | [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md) | engine (battle AI) | The battle AI numbers the units on the field 0, 1, 2... and works only when every number is below 16: with a 17th unit on the field (any team) no AI-controlled unit acts at all, and the first player move-range build... |
 | [TheBattleCaptureCopiesFixedCounts](../behaviors/TheBattleCaptureCopiesFixedCounts.md) | engine (battle capture, mid-battle resume) | The battle capture (Battle_SaveCapture / Battle_RestoreCapture, the data a mid-battle save writes) copies fixed counts: 16 scene units, 15 look pool records, 10 face values and the AI block's first 0x19D0 bytes... |
+| [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md) | engine (battle map size) | Outside the range and move builders and the AI, the level of a tile enters its number or address in three ways: a shift by 8, the upper half named in a displacement (+0x800 bytes), or a test against 0x100. |
 | [TrapKindFourTakesTheMissingHp](../behaviors/TrapKindFourTakesTheMissingHp.md) | engine (Move-Find trap kind 4) | Trap kind 4 deals the unit's missing HP x (95..105) / 100, then at least 1 and at most 999. |
 | [TurnOrderEntryKeepsNineBitsOfTheAbility](../behaviors/TurnOrderEntryKeepsNineBitsOfTheAbility.md) | engine | A turn-order entry keeps 9 bits of the pending ability (byte 1 plus bit 7 of byte 0 for 256), so the combat timeline names an ability of 512 or more by the stock ability 256 + its low byte (512 = Vengeance). |
 | [TwentyOneUnitsNeedSixPerSlotStoresWidened](../behaviors/TwentyOneUnitsNeedSixPerSlotStoresWidened.md) | engine (battle units, drawing, AI, Enhanced HD) | A battle can hold all 21 battle unit records on the field with 21 distinct looks once six stores sized for 16 drawing slots, 15 looks or 16 AI numbers are widened: the scene units, the look pool (and its face... |

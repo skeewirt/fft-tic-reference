@@ -29,6 +29,7 @@ For a knockback: picks the height layer of the tile a target is pushed onto, and
 ## Referenced by
 
 - Called by: [Formula_KnockbackCalc](Formula_KnockbackCalc.md)
+- Observed behaviours: [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md)
 
 ## Notes
 

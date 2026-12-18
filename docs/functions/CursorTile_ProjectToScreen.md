@@ -21,6 +21,10 @@ Projects the cursor tile's centre to the screen and stores it for the camera dea
 
 - Writes: [g_CursorTileScreenX](../globals/g_CursorTileScreenX.md), [g_CursorTileScreenY](../globals/g_CursorTileScreenY.md)
 
+## Referenced by
+
+- Observed behaviours: [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md)
+
 ## Open questions
 
 None recorded.

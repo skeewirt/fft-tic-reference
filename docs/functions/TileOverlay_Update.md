@@ -20,6 +20,10 @@ Per-frame update of the tile overlay: redraw on a battle state change, cursor ti
 
 - Calls: [BattleState_AllowsMouseSelect](BattleState_AllowsMouseSelect.md)
 
+## Referenced by
+
+- Observed behaviours: [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md)
+
 ## Open questions
 
 ? the rest of the function (read in part).

@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1086, Structures: 175, Globals: 9, Registries: 35, File formats: 10, Flows: 9, Observed behaviours: 70, Tables: 233.
+Functions: 1087, Structures: 175, Globals: 9, Registries: 35, File formats: 10, Flows: 9, Observed behaviours: 71, Tables: 233.
 
-## Functions (1086)
+## Functions (1087)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -852,6 +852,7 @@ Functions: 1086, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [TelemetrySteam_PushStats](../functions/TelemetrySteam_PushStats.md) | `0x14009F988` | Sends changed telemetry stats to Steam by name. |
 | [TextManager_Construct](../functions/TextManager_Construct.md) | `0x14007CA38` | Constructs the text manager and registers the 65 text tag names with their ids. |
 | [TextSlot_Apply](../functions/TextSlot_Apply.md) | `0x14028F754` | Draws a text slot on its text node: by text id, else by its own string, else (when asked) an empty string. |
+| [TileOverlay_SetMarkBit](../functions/TileOverlay_SetMarkBit.md) | `0x1400D9C44` | Sets or clears one bit of a tile's mark in the tile overlay, and notes whether anything changed. |
 | [TitleMenu_AddEntry](../functions/TitleMenu_AddEntry.md) | `0x1401C43B4` | Appends one row to the title menu: sets the row's label by kind and stores the kind. |
 | [TitleMenu_Build](../functions/TitleMenu_Build.md) | `0x1401C34B4` | Fills the title menu's rows according to the save state and the cleared flag, plays the matching layout state and shows the menu with the cursor on the row the agent asks for. |
 | [TitleMenu_FocusCurrent](../functions/TitleMenu_FocusCurrent.md) | `0x1401C4318` | Focuses the current row; with none, the first row of kind 2 (Continue) when a save exists, else of kind 0 (New Game). |
@@ -1358,7 +1359,7 @@ Functions: 1086, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [TitleMenuAction](../flows/TitleMenuAction.md) | From a press on a title menu row to the action: the button event reaches the agent, which dispatches on the row's kind. |
 | [UIAgentLifecycle](../flows/UIAgentLifecycle.md) | From the manager's construction to its teardown: the 184-byte manager is built once, fills a 54-slot agent vector, attaches addons to agents, ticks them each frame, changes their states, and finally deletes every... |
 
-## Observed behaviours (70)
+## Observed behaviours (71)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1377,6 +1378,7 @@ Functions: 1086, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [CursorGloveBob](../behaviors/CursorGloveBob.md) | finger cursor (the glove on the Job Tree) | The glove's idle bob: a 40-frame, looping, position track on the IconHand node of the Hand component, played on the UI frame time, sampled as an integer, and added to the glove's glide only in the node matrices. |
 | [EnhancedScreensSkipOldWindowTables](../behaviors/EnhancedScreensSkipOldWindowTables.md) | engine | The executable still holds the cell lists, number field records and menu nodes of the old window code (equipment, stats and battle unit panels, unit status numbers, the old menu tree). |
 | [EquipCardRowIsTheSlotIndex](../behaviors/EquipCardRowIsTheSlotIndex.md) | engine (Status screen, Equip & Abilities) | On the Equip & Abilities card the cursor row is used directly as the slot: rows 0..4 are the item words +84 + 2 * row of the selected party unit's menu record, rows 5..9 its ability words (the same word array: +84 +... |
+| [EquipCardSlotSymbolsAreSheetParts](../behaviors/EquipCardSlotSymbolsAreSheetParts.md) | engine (Status screen, Equip & Abilities) | A card row's slot symbol is one part of the parts sheet ui_common_icon_ability_equip_uitx: the row's symbol node (the card's IconAbilityEquip component) draws the part whose number is written at its +0xF8, taken from... |
 | [EquipDetailCategoryFilter](../behaviors/EquipDetailCategoryFilter.md) | engine (UIStatusEffectCategory, UIElementAttribute) | How the help page builders filter the status and element lines by category group. |
 | [EquipDetailParameterLists](../behaviors/EquipDetailParameterLists.md) | engine (UIUnitStatusNumParam, UIEquipDetailNumParam) | How the equipment detail parameter rows (table 198) reach the two status parameter tables (197) and the screen. |
 | [EventAndTextTagStringsAreShared](../behaviors/EventAndTextTagStringsAreShared.md) | engine (event window words and text tags) | The event window command words and the text manager's tag names point at the same merged string literals, so a word and a tag with one spelling are one string in the executable. |
