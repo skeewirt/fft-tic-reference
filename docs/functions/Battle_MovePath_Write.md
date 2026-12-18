@@ -21,6 +21,7 @@ Writes the way found as one byte a step.
 ## Referenced by
 
 - Called by: [Battle_MovePath_Build](Battle_MovePath_Build.md)
+- Observed behaviours: [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md)
 
 ## Open questions
 

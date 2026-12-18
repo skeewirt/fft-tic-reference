@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 726, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 156, Tables: 94.
+Functions: 726, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 157, Tables: 94.
 
 ## Functions (726)
 
@@ -939,7 +939,7 @@ Functions: 726, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (156)
+## Observed behaviours (157)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1044,6 +1044,7 @@ Functions: 726, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [MapVariationChosenBySceneVariables](../behaviors/MapVariationChosenBySceneVariables.md) | engine (Map row variation elements, scene variables 35, 36, 39 and 48) | Which variation element of a map's Map row is drawn is decided once per map load from four scene variables in a story battle, and from the weather and night alone in a random battle. |
 | [MapWeatherKind](../behaviors/MapWeatherKind.md) | engine (battle map block, weather) | Whether a battle map has weather at all and whether it rains or snows there is said by commands of the map's block. |
 | [MountsAreTheChocoboJobRange](../behaviors/MountsAreTheChocoboJobRange.md) | engine | A unit may be ridden when its job is 94, 95 or 96 (the Chocobos) and it has no status of group 10. |
+| [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md) | engine (battle map size) | The range and move builders count a level as 256 tiles the same three ways as the rest of the game, and the move range and path code keeps its tile numbers in signed 16-bit values: two levels can hold at most 32,767... |
 | [MoveFindTakenBitsAreFourPerMapInA128ByteArray](../behaviors/MoveFindTakenBitsAreFourPerMapInA128ByteArray.md) | engine (Move-Find state) | Which hidden tiles of a map have been taken is kept as four bits per map, two maps per byte, in a 128-byte array indexed by scene variable 51 (the current map id): map ids 0..255 fit, and the bytes after the array... |
 | [MoveRangeRules](../behaviors/MoveRangeRules.md) | battle: the tiles lit when the Move command opens (and the same builder for the AI and for another unit's range) | Which tiles a unit can stop on: a budget of Move + 1 spreads from its tile by steps and straight jumps under height, headroom, terrain-cost and occupancy rules; a final pass keeps the tiles it may stop on. |
 | [NewGameCadetsJoinFromEntryKey392](../behaviors/NewGameCadetsJoinFromEntryKey392.md) | engine (New Game party, chapter 1 opening) | The six level-1 units of a New Game party besides Ramza are not made by the party reset: they are entries 2..7 of entry key 392 (the unit list of events 7 and 8, map 24), each with bit 0x10 of entry +1, and the event... |

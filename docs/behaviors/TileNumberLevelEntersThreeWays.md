@@ -13,7 +13,7 @@ Outside the range and move builders and the AI, the level of a tile enters its n
 
 ## Behavior
 
-- V: a shift left by 8 of the level (from bit 7 of a unit's +0x51, or a level byte) in 36 places of 29 functions, among them BattleMap_GetTileRecord, BattleMap_GetTileField, Unit_SetTile, Battle_IsTileOccupied, Formula_KnockbackCalc, EventScript_Run (instructions on a tile) and sub_1401EF0D8 (a tile number handed to TileOverlay_SetMarkBit).
+- V: a shift left by 8 of the level (from bit 7 of a unit's +0x51, or a level byte) in 35 places of 28 functions, among them BattleMap_GetTileRecord, BattleMap_GetTileField, Unit_SetTile, Battle_IsTileOccupied, Formula_KnockbackCalc, EventScript_Run (instructions on a tile) and sub_1401EF0D8 (a tile number handed to TileOverlay_SetMarkBit); one shift right reads the level back (BattleRange_PickRandomTile, tile / 256).
 - V: the upper half named in a displacement off a register holding the table's address: Knockback_PickLandingLayer (+0x802 .. +0x806) and sub_14030D3F0 (+0x806); BattleMap_LoadTiles writes map 52's fixed tiles of the upper level at fixed addresses.
 - V: walks over the whole table: TileOverlay_Update, Deployment_Start, Deployment_Finish, Battle_TimelineFocusCamera, sub_1400D9CA8, sub_1402071F4 (bound 0x200 tiles or 0x1000 bytes), RangeMarks_PickRandomHighest and BattleRange_PickRandomTile (up to the table's end address, and to entry 512 of the range marks).
 - V: a tile number with its level is kept in 16 bits by the tile cursor (sub_140264150, CursorTile_ProjectToScreen) and the overlay (TileOverlay_Rebuild, TileOverlay_RefreshMarks); TileOverlay_TileHasMark and BattleRange_PickRandomTile take x and y from its low byte.

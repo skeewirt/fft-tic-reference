@@ -24,6 +24,10 @@ Finds the way a unit takes to the tile the player chose, from that tile back to 
 
 - Calls: [Battle_MoveRangeSetup](Battle_MoveRangeSetup.md), [Battle_MoveRange_InitTiles](Battle_MoveRange_InitTiles.md), [Battle_MovePath_StepBack](Battle_MovePath_StepBack.md), [Battle_MovePath_JumpBack](Battle_MovePath_JumpBack.md), [Battle_MovePath_Write](Battle_MovePath_Write.md), [Rng_Percent](Rng_Percent.md)
 
+## Referenced by
+
+- Observed behaviours: [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md)
+
 ## Notes
 
 The result stands at 0x1437414B0: the number of steps, then one byte a step.

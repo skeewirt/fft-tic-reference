@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-505 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+506 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -285,6 +285,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [MenuListFlagFlow](MenuListFlagFlow.md) | g_MenuList and the three list kinds that reuse it (shop, equip, ability), plus the job list | The two high bits of the 16-bit list words are per-list-kind state, not part of the id: bit 14 is cannot-equip / cannot-learn / current, bit 15 is not written to g_MenuList at all but marks the equip-candidate buffers. |
 | [MidBattleJoinLoadsLooks](MidBattleJoinLoadsLooks.md) | engine (battle join) | A unit that joins mid-battle is queued by Battle_AddJoinedUnit and loaded by running the look loader once per frame until it returns 0; the loader's file reads are synchronous. |
 | [MountsAreTheChocoboJobRange](MountsAreTheChocoboJobRange.md) | engine | A unit may be ridden when its job is 94, 95 or 96 (the Chocobos) and it has no status of group 10. |
+| [MoveCodeKeepsTileNumbersInSixteenBits](MoveCodeKeepsTileNumbersInSixteenBits.md) | engine (battle map size) | The range and move builders count a level as 256 tiles the same three ways as the rest of the game, and the move range and path code keeps its tile numbers in signed 16-bit values: two levels can hold at most 32,767... |
 | [MoveFindTakenBitsAreFourPerMapInA128ByteArray](MoveFindTakenBitsAreFourPerMapInA128ByteArray.md) | engine (Move-Find state) | Which hidden tiles of a map have been taken is kept as four bits per map, two maps per byte, in a 128-byte array indexed by scene variable 51 (the current map id): map ids 0..255 fit, and the bytes after the array... |
 | [MoveRangeRules](MoveRangeRules.md) | battle: the tiles lit when the Move command opens (and the same builder for the AI and for another unit's range) | Which tiles a unit can stop on: a budget of Move + 1 spreads from its tile by steps and straight jumps under height, headroom, terrain-cost and occupancy rules; a final pass keeps the tiles it may stop on. |
 | [MovieSkipKinds](MovieSkipKinds.md) | engine (movies) | Classic movies and the first four movies end on one press; the enhanced story movies open the pause window, from which they can be skipped. |

@@ -26,6 +26,7 @@ Prepares a tile the unit may have come from: its edge, the underside over it and
 ## Referenced by
 
 - Called by: [Battle_MovePath_JumpBack](Battle_MovePath_JumpBack.md), [Battle_MovePath_StepBack](Battle_MovePath_StepBack.md)
+- Observed behaviours: [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md)
 
 ## Open questions
 

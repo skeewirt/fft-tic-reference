@@ -36,7 +36,7 @@ Marks every tile of an action effect area: it reads the ability action record, b
 ## Referenced by
 
 - Called by: [BattleRange_ApplyShape](BattleRange_ApplyShape.md)
-- Observed behaviours: [AbilityActionRecordBytesAndTheirReaders](../behaviors/AbilityActionRecordBytesAndTheirReaders.md)
+- Observed behaviours: [AbilityActionRecordBytesAndTheirReaders](../behaviors/AbilityActionRecordBytesAndTheirReaders.md), [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md)
 
 ## Notes
 

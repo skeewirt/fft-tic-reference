@@ -31,7 +31,7 @@ Clears the range marks, gives every tile its movement flag byte (slope, standabl
 ## Referenced by
 
 - Called by: [Battle_MovePath_Build](Battle_MovePath_Build.md), [Battle_MoveRange_Build](Battle_MoveRange_Build.md)
-- Observed behaviours: [MoveRangeRules](../behaviors/MoveRangeRules.md), [UnitThatBlocksItsAlliesInMoveRanges](../behaviors/UnitThatBlocksItsAlliesInMoveRanges.md)
+- Observed behaviours: [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md), [MoveRangeRules](../behaviors/MoveRangeRules.md), [UnitThatBlocksItsAlliesInMoveRanges](../behaviors/UnitThatBlocksItsAlliesInMoveRanges.md)
 
 ## Notes
 

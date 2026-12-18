@@ -29,7 +29,7 @@ Prepares leaving the current tile in one direction: the height of the edge being
 ## Referenced by
 
 - Called by: [Battle_MoveRange_Expand](Battle_MoveRange_Expand.md), [Battle_MoveRange_ExpandJump](Battle_MoveRange_ExpandJump.md)
-- Observed behaviours: [MoveRangeRules](../behaviors/MoveRangeRules.md)
+- Observed behaviours: [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md), [MoveRangeRules](../behaviors/MoveRangeRules.md)
 
 ## Notes
 

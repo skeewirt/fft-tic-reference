@@ -32,7 +32,7 @@ Tests one target of a step or jump (variant bit 0 = map layer, variant >= 2 = on
 ## Referenced by
 
 - Called by: [Battle_MoveRange_Expand](Battle_MoveRange_Expand.md), [Battle_MoveRange_ExpandJump](Battle_MoveRange_ExpandJump.md)
-- Observed behaviours: [MoveRangeRules](../behaviors/MoveRangeRules.md)
+- Observed behaviours: [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md), [MoveRangeRules](../behaviors/MoveRangeRules.md)
 
 ## Notes
 
