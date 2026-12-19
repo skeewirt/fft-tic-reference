@@ -24,4 +24,4 @@ The highlight squares of a battle map (the faces of the parts that take part in 
 
 ## Open questions
 
-None recorded.
+Whether a field dimming (MapMesh_SetFaceLight, MapMesh_ResetFaceLight) leaves the faces of groups 1 to 8 with another light than group 0's: not yet seen (a summon cast on its own caster only chants, so it did not dim).
