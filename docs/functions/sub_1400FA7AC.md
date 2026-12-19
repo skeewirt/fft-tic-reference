@@ -17,6 +17,7 @@ Adds an equipped item's attribute record and added-effect statuses to a unit's s
 - V: the item's attribute index (record +7) selects a 26-byte attribute record when below 0x55, else none.
 - V: weapon slots (slot below 5) take the weapon sub-record's added-effect index (+7); slot 5 and above take the chemist sub-record's (+2); the 6-byte added-effect record's flag byte 0x80 ORs its 5 status bytes into state +9.., 0x10 into state +14...
 - V: it also ORs the weapon element (+6) and the attribute record's bytes into the state.
+- V: with an attribute index of 0x55 or more the attribute pointer is null and the function still ORs its bytes +5..+24 into the state, so an item pointing past the stock 85 records faults here.
 
 ## State touched
 
