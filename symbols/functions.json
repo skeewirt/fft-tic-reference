@@ -33158,6 +33158,42 @@
       },
       "doc": "docs/functions/MenuEntry_UpdateCompleteMark.md"
     },
+    "Menu_StepRow": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:65a780a09854263e3a6f09e34324a63c14f657bad29eacb41b26b8d392b15595",
+            "insn_count": 48,
+            "mnemonics": "sha256:c0a1ac23872932e16e2cbf48775b35e830972866cb151bd912555aa4b91a4df1",
+            "size": 165
+          },
+          "nargs": 5,
+          "rva": "0xe5e0c",
+          "size": 165
+        }
+      },
+      "doc": "docs/functions/Menu_StepRow.md"
+    },
+    "Menu_StepRowFromInput": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:6b070e477d46bb677963bc88c30abb28a8fa8ec6fecbe8104bbab24132b91d51",
+            "insn_count": 48,
+            "mnemonics": "sha256:46785df13dbe9f37bc8031417c16fc389c8fcb57c0d42f4b3983221f52e906b8",
+            "size": 224
+          },
+          "nargs": 2,
+          "rva": "0x22bc78",
+          "size": 224
+        }
+      },
+      "doc": "docs/functions/Menu_StepRowFromInput.md"
+    },
     "MessageGlyph_DrawDigits": {
       "area": "ui-framework",
       "builds": {

@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 736, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 162, Tables: 94.
+Functions: 738, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 162, Tables: 94.
 
-## Functions (736)
+## Functions (738)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -497,6 +497,8 @@ Functions: 736, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [MapTitle_SetFromMapId](../functions/MapTitle_SetFromMapId.md) | `0x140148D24` | Writes the title text of a map into the window's map-title label from the map id's Map row. |
 | [Matrix_FromFixed](../functions/Matrix_FromFixed.md) | `0x1400D425C` | Turns a matrix of nine 16-bit numbers and a place of three dwords at +20 into floats. |
 | [Matrix_PlacePoint](../functions/Matrix_PlacePoint.md) | `0x1400D4170` | Moves a point by a matrix of Matrix_FromFixed. |
+| [Menu_StepRow](../functions/Menu_StepRow.md) | `0x1400E5E0C` | Moves a battle menu's cursor row by delta and tells the Enhanced screen: the new row comes back. |
+| [Menu_StepRowFromInput](../functions/Menu_StepRowFromInput.md) | `0x14022BC78` | One frame of a battle menu's up / down: reads the two directions and steps the row through Menu_StepRow. |
 | [MessageWindow_OpenMode0](../functions/MessageWindow_OpenMode0.md) | `0x1402E092C` | Opens the legacy unit info message window for the acting unit with level and experience (mode 0). |
 | [MessageWindow_OpenMode1](../functions/MessageWindow_OpenMode1.md) | `0x1402E09DC` | Opens the legacy unit info message window for the acting unit with the hit chance, after a preview of the action (mode 1). |
 | [MessageWindow_OpenMode2](../functions/MessageWindow_OpenMode2.md) | `0x1402E0C2C` | Opens the legacy unit info message window for the target unit with the hit chance (mode 2). |

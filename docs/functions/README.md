@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3411 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3413 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1821,6 +1821,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MemFile_Read](MemFile_Read.md) | `0x1403D2358` | [Resource](../areas/resource.md) | Copies len bytes at offset from an in-memory file buffer (clamped to its size); returns 0 on success, 1 when the file has no buffer. |
 | [Memory_GetAvailableBytes](Memory_GetAvailableBytes.md) | `0x140018A2C` | [Application and startup](../areas/app-startup.md) | Reports how much memory the game may still use: the operating system's available physical memory, or the /memory_limit figure minus what the allocators hold. |
 | [Memory_InitAllocators](Memory_InitAllocators.md) | `0x1400112F4` | [Application and startup](../areas/app-startup.md) | Brings the allocators up (reference counted) and records the memory limit given by /memory_limit. |
+| [Menu_StepRow](Menu_StepRow.md) | `0x1400E5E0C` | [Battle](../areas/battle.md) | Moves a battle menu's cursor row by delta and tells the Enhanced screen: the new row comes back. |
+| [Menu_StepRowFromInput](Menu_StepRowFromInput.md) | `0x14022BC78` | [Battle](../areas/battle.md) | One frame of a battle menu's up / down: reads the two directions and steps the row through Menu_StepRow. |
 | [MenuButtonLeft_BindNodes](MenuButtonLeft_BindNodes.md) | `0x1402AB7E8` | [UI framework](../areas/ui-framework.md) | Binds the left menu button gadget to its GUI nodes and fills it from a UIMenuButtonLeft row. |
 | [MenuButtonLeft_Ctor](MenuButtonLeft_Ctor.md) | `0x1402AB6F4` | [UI framework](../areas/ui-framework.md) | Constructor of the left menu button gadget (UIGadgetFFTOMenuButtonLeft). |
 | [MenuButtonLeft_OnInput](MenuButtonLeft_OnInput.md) | `0x1402ABED0` | [UI framework](../areas/ui-framework.md) | Input of the left menu buttons: confirm answers the cursor, back answers 100, other input moves the cursor. |
