@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3403 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3407 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -594,6 +594,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [DirectStorage_ConfigureManager](DirectStorage_ConfigureManager.md) | `0x14006FA94` | [Application and startup](../areas/app-startup.md) | Applies the DirectStorage switches to the DirectStorage library's configuration block, creates the factory and sets up the manager's queue and request records. |
 | [DirectStorage_InitDevice](DirectStorage_InitDevice.md) | `0x14006B578` | [Application and startup](../areas/app-startup.md) | Gets the graphics device for the file system manager, starts DirectStorage when it is enabled and supported, and decides the 'direct destination' flag from the switches. |
 | [DrawCmd_PrintNumber](DrawCmd_PrintNumber.md) | `0x14039C200` | [Graphics](../areas/graphics.md) | Draw-script command (entry 14 of the 16-entry handler table at 0x1406932E8): prints a number, right-aligned in a field, using a value function chosen by the command, and returns the next command. |
+| [DrawFrame_Flip](DrawFrame_Flip.md) | `0x140274D54` | [Battle](../areas/battle.md) | Switches the frame's draw data to the other of its two frames and empties that frame's ordering table. |
+| [DrawFrames_Init](DrawFrames_Init.md) | `0x14024BA24` | [Battle](../areas/battle.md) | Sets up the two draw frames of the battle scene: the frame pointer, each frame's ordering table pointer and the fixed records in them. |
 | [DrawList_AppendPair](DrawList_AppendPair.md) | `0x1403CA7D0` | [UI framework](../areas/ui-framework.md) | Appends one (data offset, length) pair to the draw builder's pair array and advances the running data offset. |
 | [DrawList_ApplyStateRecord](DrawList_ApplyStateRecord.md) | `0x1403CEB3C` | [UI framework](../areas/ui-framework.md) | Applies one state-change record of the draw list (kinds 5 to 14) to the renderer: the sampler settings of the four texture slots and a device callback. |
 | [DrawList_BindTextures](DrawList_BindTextures.md) | `0x1403CE890` | [Graphics](../areas/graphics.md) | Binds a draw record's textures (one, or four) and sets each one's sampler setting. |
@@ -1755,6 +1757,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MapBlock_StepCommand](MapBlock_StepCommand.md) | `0x1402514E0` | [Battle](../areas/battle.md) | Runs one command record of the map block when its condition holds, and moves on to the next. |
 | [MapBlock_TestCondition](MapBlock_TestCondition.md) | `0x1402509A8` | [Battle](../areas/battle.md) | Compares the scene's state word with the one a map block record names. |
 | [MapDrawLists_Load](MapDrawLists_Load.md) | `0x140249CB8` | [Battle](../areas/battle.md) | Fills the two map draw-index bitsets from the per-map index lists of the current battle map. |
+| [MapFace_BucketFromDepth](MapFace_BucketFromDepth.md) | `0x1400CB55C` | [Battle](../areas/battle.md) | Turns a map face's depth into its draw-order bucket, from 12 to 380. |
 | [MapFace_DepthStep](MapFace_DepthStep.md) | `0x1400C9BD0` | [Battle](../areas/battle.md) | Gives a face of the battle map its place in the draw order: the step worked out from its corners, moved for a lit highlight square and by the map's polygon rows. |
 | [MapLayer_GetModel](MapLayer_GetModel.md) | `0x14027A46C` | [Battle](../areas/battle.md) | Answers the model record of one of the battle map's layers, 0 when it has none. |
 | [MapLayer_PlaceCorners](MapLayer_PlaceCorners.md) | `0x14027A7CC` | [Battle](../areas/battle.md) | Works out where the corners of one of the battle map's layers are, on the screen and, with an HD model, in the world. |
@@ -1772,6 +1775,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MapMesh_NodeIsInvisible](MapMesh_NodeIsInvisible.md) | `0x1400C9244` | [Graphics](../areas/graphics.md) | Tests a mesh node's two invisibility thresholds against a value and says whether its primitive is skipped. |
 | [MapMesh_NodeMode](MapMesh_NodeMode.md) | `0x1400C9324` | [Graphics](../areas/graphics.md) | Returns the fade mode of a mesh node: the RefinedBgMeshNode row's dword +8, or 0 when the node has no row. |
 | [MapMesh_PickLevel](MapMesh_PickLevel.md) | `0x1400D9F08` | [Battle](../areas/battle.md) | Tells which level of a tile a point of the map belongs to, for a face that names no tile. |
+| [MapMesh_QueueDrawnFace](MapMesh_QueueDrawnFace.md) | `0x1400C9B90` | [Battle](../areas/battle.md) | Adds a drawn map face to the mesh set's list for this frame (24 bytes: the bucket, a3, the part, the draw record); 0 when the frame has no list. |
 | [MapMesh_Reset](MapMesh_Reset.md) | `0x1400CA258` | [Battle](../areas/battle.md) | Clears the mesh set: node arrays, layer data and counts. |
 | [MapMesh_ResetFaceLight](MapMesh_ResetFaceLight.md) | `0x14024B968` | [Battle](../areas/battle.md) | Puts the light of the map's faces back to what the map says. |
 | [MapMesh_SetFaceLight](MapMesh_SetFaceLight.md) | `0x140249D8C` | [Battle](../areas/battle.md) | Switches the faces of the battle map between the scene's light and their own colour, or paints the ones with their own colour. |

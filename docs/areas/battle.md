@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 727, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 160, Tables: 94.
+Functions: 731, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 161, Tables: 94.
 
-## Functions (727)
+## Functions (731)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -288,6 +288,8 @@ Functions: 727, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [Deployment_SelectTile](../functions/Deployment_SelectTile.md) | `0x1401F474C` | Runs when A is pressed on the deployment tile cursor: selects the placed unit on the tile, or opens the carousel for an empty cell of an area that has room. |
 | [Deployment_Start](../functions/Deployment_Start.md) | `0x1401EE9B4` | Begins the deployment state (battle state 83): keeps the scene's variables and the view, lists the units to be dimmed, and puts the camera over the first free cell of the deployment area. |
 | [DeploymentGrid_CommenceCheck](../functions/DeploymentGrid_CommenceCheck.md) | `0x1401EE890` | Decides whether the deployment screen may start the battle with the units placed: returns a result code, 1 meaning go. |
+| [DrawFrame_Flip](../functions/DrawFrame_Flip.md) | `0x140274D54` | Switches the frame's draw data to the other of its two frames and empties that frame's ordering table. |
+| [DrawFrames_Init](../functions/DrawFrames_Init.md) | `0x14024BA24` | Sets up the two draw frames of the battle scene: the frame pointer, each frame's ordering table pointer and the fixed records in them. |
 | [Effect_AbilityHasNoEffect](../functions/Effect_AbilityHasNoEffect.md) | `0x140319D74` | True when an effect word has no effect file (g_AbilityEffectNumber < 0), except 146 and 405..413. |
 | [Effect_ClearCurrent](../functions/Effect_ClearCurrent.md) | `0x14031A7E0` | Clears the running effect: resets its bookkeeping and sets the current effect number to -1. |
 | [Effect_PatchPolygonSeams](../functions/Effect_PatchPolygonSeams.md) | `0x140381834` | Nudges the texture coordinates of a few primitives of five stock effects by one or two units, keyed by the effect number. |
@@ -455,6 +457,7 @@ Functions: 727, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [MapBlock_StepCommand](../functions/MapBlock_StepCommand.md) | `0x1402514E0` | Runs one command record of the map block when its condition holds, and moves on to the next. |
 | [MapBlock_TestCondition](../functions/MapBlock_TestCondition.md) | `0x1402509A8` | Compares the scene's state word with the one a map block record names. |
 | [MapDrawLists_Load](../functions/MapDrawLists_Load.md) | `0x140249CB8` | Fills the two map draw-index bitsets from the per-map index lists of the current battle map. |
+| [MapFace_BucketFromDepth](../functions/MapFace_BucketFromDepth.md) | `0x1400CB55C` | Turns a map face's depth into its draw-order bucket, from 12 to 380. |
 | [MapFace_DepthStep](../functions/MapFace_DepthStep.md) | `0x1400C9BD0` | Gives a face of the battle map its place in the draw order: the step worked out from its corners, moved for a lit highlight square and by the map's polygon rows. |
 | [MapLayer_GetModel](../functions/MapLayer_GetModel.md) | `0x14027A46C` | Answers the model record of one of the battle map's layers, 0 when it has none. |
 | [MapLayer_PlaceCorners](../functions/MapLayer_PlaceCorners.md) | `0x14027A7CC` | Works out where the corners of one of the battle map's layers are, on the screen and, with an HD model, in the world. |
@@ -468,6 +471,7 @@ Functions: 727, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [MapMesh_InitNodeFlags](../functions/MapMesh_InitNodeFlags.md) | `0x1400C89F0` | Sets the 32 node slots of the mesh set to their start flags from the node rows, marks the nodes the mesh references, and applies the per-map stock offsets. |
 | [MapMesh_Load](../functions/MapMesh_Load.md) | `0x1400C7F54` | Reads the map's mesh file into the mesh set and sets up its node rows; 0 = built, 1 = nothing built. |
 | [MapMesh_PickLevel](../functions/MapMesh_PickLevel.md) | `0x1400D9F08` | Tells which level of a tile a point of the map belongs to, for a face that names no tile. |
+| [MapMesh_QueueDrawnFace](../functions/MapMesh_QueueDrawnFace.md) | `0x1400C9B90` | Adds a drawn map face to the mesh set's list for this frame (24 bytes: the bucket, a3, the part, the draw record); 0 when the frame has no list. |
 | [MapMesh_Reset](../functions/MapMesh_Reset.md) | `0x1400CA258` | Clears the mesh set: node arrays, layer data and counts. |
 | [MapMesh_ResetFaceLight](../functions/MapMesh_ResetFaceLight.md) | `0x14024B968` | Puts the light of the map's faces back to what the map says. |
 | [MapMesh_SetFaceLight](../functions/MapMesh_SetFaceLight.md) | `0x140249D8C` | Switches the faces of the battle map between the scene's light and their own colour, or paints the ones with their own colour. |
@@ -940,7 +944,7 @@ Functions: 727, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (160)
+## Observed behaviours (161)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1037,6 +1041,7 @@ Functions: 727, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [MapLightingPicturesLieOverTheirSlotOnce](../behaviors/MapLightingPicturesLieOverTheirSlotOnce.md) | engine (how a map's faces are drawn) | The second picture of a map's texture slot, its lighting picture, has coordinates of its own: the first is repeated over the faces as the mesh file says, the second lies over the slot's coordinates once. |
 | [MapLoaderIndexesThreeTablesByASixteenBitMapId](../behaviors/MapLoaderIndexesThreeTablesByASixteenBitMapId.md) | engine (battle map load) | Map_LoadBattleData takes the battle map id as a 16-bit value and uses it, with no bound, as the row of three tables: the Move-Find rows (24 bytes), the map-block file numbers of the two text-language copies (4... |
 | [MapMeshAndAnimFilesCarryTheirOwnMapId](../behaviors/MapMeshAndAnimFilesCarryTheirOwnMapId.md) | engine (map mesh and anim files) | The mesh file and the anim file of a battle map hold the map id in their header, and the loaders refuse a file whose id is not the one requested. |
+| [MapModelStorageHoldsFourThousandFacesAKind](../behaviors/MapModelStorageHoldsFourThousandFacesAKind.md) | engine (battle map size) | Every store of the battle map's model in memory has room for 4,096 faces of each kind (textured quads, textured triangles, plain quads, plain triangles), the faces of all its layers together; a layer's group of the... |
 | [MapPartsAreDrawnByTheirKind](../behaviors/MapPartsAreDrawnByTheirKind.md) | engine (RefinedBgMeshNode rows of the stock maps) | How a part of a map's model is drawn goes by its kind: the outer side of the map and the painted shadow each have one setting of their own on nearly every map. |
 | [MapPiecesHavePointsForEffects](../behaviors/MapPiecesHavePointsForEffects.md) | engine (battle maps with moving pieces) | A moving piece of a battle map can have four points that turn and move with it; two effects shoot their particles from them. |
 | [MapRendererTableRowFallbacks](../behaviors/MapRendererTableRowFallbacks.md) | engine (map renderer tables) | What each renderer table gives the build when a map has no row: nodes get default flags (visible), polygon overrides do nothing, system textures use the stock default file, map textures are an empty set, the anim... |

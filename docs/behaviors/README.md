@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-511 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+512 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -273,6 +273,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [MapLoaderIndexesThreeTablesByASixteenBitMapId](MapLoaderIndexesThreeTablesByASixteenBitMapId.md) | engine (battle map load) | Map_LoadBattleData takes the battle map id as a 16-bit value and uses it, with no bound, as the row of three tables: the Move-Find rows (24 bytes), the map-block file numbers of the two text-language copies (4... |
 | [MapMeshAndAnimFilesCarryTheirOwnMapId](MapMeshAndAnimFilesCarryTheirOwnMapId.md) | engine (map mesh and anim files) | The mesh file and the anim file of a battle map hold the map id in their header, and the loaders refuse a file whose id is not the one requested. |
 | [MapMeshNodesHideByTheSceneColourPairOrAFixedDistance](MapMeshNodesHideByTheSceneColourPairOrAFixedDistance.md) | engine (map mesh nodes) | A map mesh node can hide itself by two thresholds of its RefinedBgMeshNodeInvisType row: one is tested against the live two-colour scene background, the other against the fixed value 4096. |
+| [MapModelStorageHoldsFourThousandFacesAKind](MapModelStorageHoldsFourThousandFacesAKind.md) | engine (battle map size) | Every store of the battle map's model in memory has room for 4,096 faces of each kind (textured quads, textured triangles, plain quads, plain triangles), the faces of all its layers together; a layer's group of the... |
 | [MapPartsAreDrawnByTheirKind](MapPartsAreDrawnByTheirKind.md) | engine (RefinedBgMeshNode rows of the stock maps) | How a part of a map's model is drawn goes by its kind: the outer side of the map and the painted shadow each have one setting of their own on nearly every map. |
 | [MapPiecesHavePointsForEffects](MapPiecesHavePointsForEffects.md) | engine (battle maps with moving pieces) | A moving piece of a battle map can have four points that turn and move with it; two effects shoot their particles from them. |
 | [MapRendererTableRowFallbacks](MapRendererTableRowFallbacks.md) | engine (map renderer tables) | What each renderer table gives the build when a map has no row: nodes get default flags (visible), polygon overrides do nothing, system textures use the stock default file, map textures are an empty set, the anim... |

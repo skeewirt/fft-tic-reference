@@ -20,7 +20,7 @@ Writes the visible textured quads of the battle map into the frame's draw data.
 
 ## Referenced by
 
-- Observed behaviours: [MapFacesHideByTheCamerasEighth](../behaviors/MapFacesHideByTheCamerasEighth.md), [MapLightingPicturesLieOverTheirSlotOnce](../behaviors/MapLightingPicturesLieOverTheirSlotOnce.md)
+- Observed behaviours: [MapFacesHideByTheCamerasEighth](../behaviors/MapFacesHideByTheCamerasEighth.md), [MapLightingPicturesLieOverTheirSlotOnce](../behaviors/MapLightingPicturesLieOverTheirSlotOnce.md), [MapModelStorageHoldsFourThousandFacesAKind](../behaviors/MapModelStorageHoldsFourThousandFacesAKind.md)
 - Reads file formats: [MapMeshFile](../formats/MapMeshFile.md)
 
 ## Open questions

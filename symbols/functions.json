@@ -10581,6 +10581,42 @@
       },
       "doc": "docs/functions/DrawCmd_PrintNumber.md"
     },
+    "DrawFrame_Flip": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 20,
+            "mnemonics": "sha256:4a27def80a0ab961ed027548bdceeb997aa4fa4f313e84e8c13c85a42fb6fe6e",
+            "size": 92
+          },
+          "nargs": 0,
+          "rva": "0x274d54",
+          "size": 92
+        }
+      },
+      "doc": "docs/functions/DrawFrame_Flip.md"
+    },
+    "DrawFrames_Init": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:bafb5fc4822993833e94849dc2abefa0d465280faad36355fe913a5b45522e7b",
+            "size": 782
+          },
+          "nargs": 0,
+          "rva": "0x24ba24",
+          "size": 782
+        }
+      },
+      "doc": "docs/functions/DrawFrames_Init.md"
+    },
     "DrawList_AppendPair": {
       "area": "ui-framework",
       "builds": {
@@ -31449,6 +31485,24 @@
       },
       "doc": "docs/functions/MapDrawLists_Load.md"
     },
+    "MapFace_BucketFromDepth": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 21,
+            "mnemonics": "sha256:d9512c8103519a58d453f0ddad5dddd811b4c5b45637011d2f9c5223d6415bd5",
+            "size": 86
+          },
+          "nargs": 1,
+          "rva": "0xcb55c",
+          "size": 86
+        }
+      },
+      "doc": "docs/functions/MapFace_BucketFromDepth.md"
+    },
     "MapFace_DepthStep": {
       "area": "battle",
       "builds": {
@@ -31754,6 +31808,24 @@
         }
       },
       "doc": "docs/functions/MapMesh_PickLevel.md"
+    },
+    "MapMesh_QueueDrawnFace": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 16,
+            "mnemonics": "sha256:3eeb7e80cc68894d4b990a5fb22f19e49a81f465141d2742ee809e76a66be92a",
+            "size": 61
+          },
+          "nargs": 5,
+          "rva": "0xc9b90",
+          "size": 61
+        }
+      },
+      "doc": "docs/functions/MapMesh_QueueDrawnFace.md"
     },
     "MapMesh_Reset": {
       "area": "battle",
