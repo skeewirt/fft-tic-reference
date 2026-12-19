@@ -23,6 +23,7 @@ A command switch over per-slot work records of the event system: save, restore, 
 - V: 152 does nothing while `g_ShopModeGate` is non-zero; otherwise it zeroes two word buffers, rebuilds eight 42-dword records (counts as ceil(n/8) of four globals) and calls `sub_140254F48` for each.
 - V: 154 clears `byte_140D4003F`; 157 (slot < 32) stores `arg` in a byte of the slot's record and clears one byte (the low byte of the next word).
 - I: the commands are event-script operations on per-unit or per-actor work slots; the meaning rests on the callers (EventScript_Run passes the constant 113; Effect_RunStateMachine passes values at offsets 0x70 and 0x72 (113 and 114 as a save-all / restore-all pair); sub_14023A0B4 passes 128 and a variable form 0x59 plus a register).
+- V: command 152 (outside shops) shares all the map's faces among groups 1 to 8: each group's counts become an eighth of the totals (rounded up), its starts its share, group 0's counts and starts 0, then MapGroup_MarkFaceCorners for each group.
 
 ## State touched
 
@@ -31,7 +32,7 @@ A command switch over per-slot work records of the event system: save, restore, 
 ## Referenced by
 
 - Called by: [EffectCb_EventPointEmitters](EffectCb_EventPointEmitters.md), [EffectCb_EventPointEmitters3](EffectCb_EventPointEmitters3.md), [EffectCb_SixRequests](EffectCb_SixRequests.md), [EffectCb_WorkCmd71](EffectCb_WorkCmd71.md), [EffectCb_WorkCmd72](EffectCb_WorkCmd72.md), [EffectCb_WorkCmd80Six](EffectCb_WorkCmd80Six.md), [EffectCb_WorkCmd98Cmd80Eight](EffectCb_WorkCmd98Cmd80Eight.md), [Effect_RunStateMachine](Effect_RunStateMachine.md)
-- Observed behaviours: [HdDoorsOpenByEventNumber](../behaviors/HdDoorsOpenByEventNumber.md)
+- Observed behaviours: [HdDoorsOpenByEventNumber](../behaviors/HdDoorsOpenByEventNumber.md), [MapSquaresAreLookedForInTheMapsOwnGroup](../behaviors/MapSquaresAreLookedForInTheMapsOwnGroup.md)
 
 ## Notes
 

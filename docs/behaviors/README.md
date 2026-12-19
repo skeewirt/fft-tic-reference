@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-512 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+513 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -279,6 +279,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [MapRendererTableRowFallbacks](MapRendererTableRowFallbacks.md) | engine (map renderer tables) | What each renderer table gives the build when a map has no row: nodes get default flags (visible), polygon overrides do nothing, system textures use the stock default file, map textures are an empty set, the anim... |
 | [MapResourceFilesAreFileNumberAndSizePairsPerMap](MapResourceFilesAreFileNumberAndSizePairsPerMap.md) | engine (battle map resources) | MapResource_Read reads one resource file of the current map: a request record either carries a file number and a size itself, or carries the marker value 0xFEEDBACC (as a 32-bit number) and a pair number, which... |
 | [MapRowPlaceNameKeys](MapRowPlaceNameKeys.md) | engine (Map row, PlaceName table 85) | A Map row holds three keys of the PlaceName table: the full place name of the map, a shorter area name and a part name; the title uses the first, the save list prefers the second and adds the third. |
+| [MapSquaresAreLookedForInTheMapsOwnGroup](MapSquaresAreLookedForInTheMapsOwnGroup.md) | engine (battle map size) | The highlight squares of a battle map (the faces of the parts that take part in overlays and mouse picking) are looked for in the map's own group of its model only, while the map is drawn group by group: a square in... |
 | [MapTablesBytesAndTablesNothingReads](MapTablesBytesAndTablesNothingReads.md) | engine (Map, MapVariationEvent, MapVariationRandomBattle) | Columns and a whole table of the battle map tables that no code reads, found by listing every fetch of each table and every use of the fetched rows, so the stored values decide nothing. |
 | [MapTextureRowsAreReadOnlyForMapIdsUpToOneTwentySeven](MapTextureRowsAreReadOnlyForMapIdsUpToOneTwentySeven.md) | engine (map texture set) | The loader of the map's colour and lighting textures reads the RefinedBgTexture rows only when the map id is 127 or less; for a larger id it requests no map texture at all. |
 | [MapTextureRowsPairEveryNameWithAFrameCount](MapTextureRowsPairEveryNameWithAFrameCount.md) | engine (map texture rows) | A RefinedBgTexture row has two name lists and, beside each, a list of frame counts stored as plain signed 32-bit integers. |

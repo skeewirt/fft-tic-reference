@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 731, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 161, Tables: 94.
+Functions: 735, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 162, Tables: 94.
 
-## Functions (731)
+## Functions (735)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -459,11 +459,13 @@ Functions: 731, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [MapDrawLists_Load](../functions/MapDrawLists_Load.md) | `0x140249CB8` | Fills the two map draw-index bitsets from the per-map index lists of the current battle map. |
 | [MapFace_BucketFromDepth](../functions/MapFace_BucketFromDepth.md) | `0x1400CB55C` | Turns a map face's depth into its draw-order bucket, from 12 to 380. |
 | [MapFace_DepthStep](../functions/MapFace_DepthStep.md) | `0x1400C9BD0` | Gives a face of the battle map its place in the draw order: the step worked out from its corners, moved for a lit highlight square and by the map's polygon rows. |
+| [MapGroup_MarkFaceCorners](../functions/MapGroup_MarkFaceCorners.md) | `0x140254F48` | Takes group's bit in the two corner lists and sets it on every corner the group's faces use. |
 | [MapLayer_GetModel](../functions/MapLayer_GetModel.md) | `0x14027A46C` | Answers the model record of one of the battle map's layers, 0 when it has none. |
 | [MapLayer_PlaceCorners](../functions/MapLayer_PlaceCorners.md) | `0x14027A7CC` | Works out where the corners of one of the battle map's layers are, on the screen and, with an HD model, in the world. |
 | [MapLayer_StepSequences](../functions/MapLayer_StepSequences.md) | `0x14024E88C` | Moves the battle map's layers 1 to 8 (windmills, gates, bells) one step on in the motion each one runs. |
 | [MapMesh_ApplyPolygonRows](../functions/MapMesh_ApplyPolygonRows.md) | `0x1400C9DCC` | Rebuilds the per-polygon override arrays from the RefinedBgMeshPolygon rows of the loaded map whenever the battle state value or the loaded map changed. |
 | [MapMesh_CopyCornerPatch](../functions/MapMesh_CopyCornerPatch.md) | `0x140347FE8` | Writes one copied texture coordinate pair into the corner of a map quad record. |
+| [MapMesh_CopyFaceLightToFrame](../functions/MapMesh_CopyFaceLightToFrame.md) | `0x14024B6D4` | Copies the light of the map's own group's faces from the draw frame MapMesh_ResetFaceLight wrote into the frame being drawn, for the copies still pending. |
 | [MapMesh_DrawTexturedQuads](../functions/MapMesh_DrawTexturedQuads.md) | `0x140346E7C` | Writes the visible textured quads of the battle map into the frame's draw data. |
 | [MapMesh_DrawTexturedTriangles](../functions/MapMesh_DrawTexturedTriangles.md) | `0x140346728` | Writes the visible textured triangles of the battle map into the frame's draw data. |
 | [MapMesh_EventSwitchesParts](../functions/MapMesh_EventSwitchesParts.md) | `0x1400C9538` | Shows one part of the HD map and hides another when an event starts an animation record of the map: the doors that open in story scenes. |
@@ -480,6 +482,8 @@ Functions: 731, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [MapMesh_TileOfQuad](../functions/MapMesh_TileOfQuad.md) | `0x1400DA198` | The tile (x, y, level) a quad of the map mesh belongs to. |
 | [MapMesh_TileOfTriangle](../functions/MapMesh_TileOfTriangle.md) | `0x1400D9F88` | The tile (x, y, level) a triangle of the map mesh belongs to. |
 | [MapMesh_WritePictureCorners](../functions/MapMesh_WritePictureCorners.md) | `0x140254218` | Gives the faces of a map or of one of its layers their places on the pictures: from the HD model where there is one, else from the original polygons. |
+| [MapModel_MarkCorners](../functions/MapModel_MarkCorners.md) | `0x140254F08` | Sets an entry's bit on the corners that count 8-byte corner slots name. |
+| [MapModel_TakeGroupBit](../functions/MapModel_TakeGroupBit.md) | `0x14027A494` | Gives the entry of group in a corner list, with its bit 1 << group cleared from every corner of the list; 0 when the list has fewer entries. |
 | [MapRenderer_ApplyMapRow](../functions/MapRenderer_ApplyMapRow.md) | `0x1400D5374` | Tears down a mesh set that belongs to another map or variation, then applies the chosen variation of the map's Map row to the renderer's post-effect settings. |
 | [MapRenderer_ApplyVariationEffects](../functions/MapRenderer_ApplyVariationEffects.md) | `0x1400CF2A8` | Loads the four post-effect rows that a Map variation element names (glare, colour lookup, depth lookup, depth of field) into the renderer sub-object. |
 | [MapRenderer_ReuseLoadedMesh](../functions/MapRenderer_ReuseLoadedMesh.md) | `0x1400D55C4` | Re-runs the node setup of an already loaded mesh set (a second battle on the same map). |
@@ -944,7 +948,7 @@ Functions: 731, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (161)
+## Observed behaviours (162)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1047,6 +1051,7 @@ Functions: 731, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [MapRendererTableRowFallbacks](../behaviors/MapRendererTableRowFallbacks.md) | engine (map renderer tables) | What each renderer table gives the build when a map has no row: nodes get default flags (visible), polygon overrides do nothing, system textures use the stock default file, map textures are an empty set, the anim... |
 | [MapResourceFilesAreFileNumberAndSizePairsPerMap](../behaviors/MapResourceFilesAreFileNumberAndSizePairsPerMap.md) | engine (battle map resources) | MapResource_Read reads one resource file of the current map: a request record either carries a file number and a size itself, or carries the marker value 0xFEEDBACC (as a 32-bit number) and a pair number, which... |
 | [MapRowPlaceNameKeys](../behaviors/MapRowPlaceNameKeys.md) | engine (Map row, PlaceName table 85) | A Map row holds three keys of the PlaceName table: the full place name of the map, a shorter area name and a part name; the title uses the first, the save list prefers the second and adds the third. |
+| [MapSquaresAreLookedForInTheMapsOwnGroup](../behaviors/MapSquaresAreLookedForInTheMapsOwnGroup.md) | engine (battle map size) | The highlight squares of a battle map (the faces of the parts that take part in overlays and mouse picking) are looked for in the map's own group of its model only, while the map is drawn group by group: a square in... |
 | [MapTextureRowsAreReadOnlyForMapIdsUpToOneTwentySeven](../behaviors/MapTextureRowsAreReadOnlyForMapIdsUpToOneTwentySeven.md) | engine (map texture set) | The loader of the map's colour and lighting textures reads the RefinedBgTexture rows only when the map id is 127 or less; for a larger id it requests no map texture at all. |
 | [MapTextureRowsPairEveryNameWithAFrameCount](../behaviors/MapTextureRowsPairEveryNameWithAFrameCount.md) | engine (map texture rows) | A RefinedBgTexture row has two name lists and, beside each, a list of frame counts stored as plain signed 32-bit integers. |
 | [MapVariationChosenBySceneVariables](../behaviors/MapVariationChosenBySceneVariables.md) | engine (Map row variation elements, scene variables 35, 36, 39 and 48) | Which variation element of a map's Map row is drawn is decided once per map load from four scene variables in a story battle, and from the weather and night alone in a random battle. |

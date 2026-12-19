@@ -17,6 +17,7 @@ Gives the faces of the map's interactive parts the mark of their tile when the m
 - V: runs only when the change flag at g_GameUIManager + 6556 is set, and clears it.
 - V: goes over the textured triangles and then the textured quads; a face is used when its part has the interactive flag (MapMesh_NodeFlag16).
 - V: the face's tile comes from MapMesh_TileOfTriangle / MapMesh_TileOfQuad, the mark from TileMarks_ToOverlayIds at x + y * width + 256 * level.
+- V: like TileOverlay_Rebuild it walks the squares of the map's own group only (0 to the first group record's counts, group 0's model and part table): a square in another group never gets its tile's marks.
 
 ## State touched
 
@@ -24,7 +25,7 @@ Gives the faces of the map's interactive parts the mark of their tile when the m
 
 ## Referenced by
 
-- Observed behaviours: [MapHighlightsAreFacesOfTheModel](../behaviors/MapHighlightsAreFacesOfTheModel.md), [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md), [UiManagerTilePanel](../behaviors/UiManagerTilePanel.md)
+- Observed behaviours: [MapHighlightsAreFacesOfTheModel](../behaviors/MapHighlightsAreFacesOfTheModel.md), [MapSquaresAreLookedForInTheMapsOwnGroup](../behaviors/MapSquaresAreLookedForInTheMapsOwnGroup.md), [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md), [UiManagerTilePanel](../behaviors/UiManagerTilePanel.md)
 
 ## Open questions
 

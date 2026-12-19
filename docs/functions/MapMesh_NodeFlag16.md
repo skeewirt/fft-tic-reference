@@ -21,7 +21,7 @@ Returns the byte +0x16 of a mesh node's RefinedBgMeshNode row (0 when there is n
 ## Referenced by
 
 - Called by: [TileOverlay_RefreshMarks](TileOverlay_RefreshMarks.md)
-- Observed behaviours: [MapPartsAreDrawnByTheirKind](../behaviors/MapPartsAreDrawnByTheirKind.md)
+- Observed behaviours: [MapPartsAreDrawnByTheirKind](../behaviors/MapPartsAreDrawnByTheirKind.md), [MapSquaresAreLookedForInTheMapsOwnGroup](../behaviors/MapSquaresAreLookedForInTheMapsOwnGroup.md)
 
 ## Open questions
 

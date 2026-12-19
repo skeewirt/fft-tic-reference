@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3407 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3411 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1759,12 +1759,14 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MapDrawLists_Load](MapDrawLists_Load.md) | `0x140249CB8` | [Battle](../areas/battle.md) | Fills the two map draw-index bitsets from the per-map index lists of the current battle map. |
 | [MapFace_BucketFromDepth](MapFace_BucketFromDepth.md) | `0x1400CB55C` | [Battle](../areas/battle.md) | Turns a map face's depth into its draw-order bucket, from 12 to 380. |
 | [MapFace_DepthStep](MapFace_DepthStep.md) | `0x1400C9BD0` | [Battle](../areas/battle.md) | Gives a face of the battle map its place in the draw order: the step worked out from its corners, moved for a lit highlight square and by the map's polygon rows. |
+| [MapGroup_MarkFaceCorners](MapGroup_MarkFaceCorners.md) | `0x140254F48` | [Battle](../areas/battle.md) | Takes group's bit in the two corner lists and sets it on every corner the group's faces use. |
 | [MapLayer_GetModel](MapLayer_GetModel.md) | `0x14027A46C` | [Battle](../areas/battle.md) | Answers the model record of one of the battle map's layers, 0 when it has none. |
 | [MapLayer_PlaceCorners](MapLayer_PlaceCorners.md) | `0x14027A7CC` | [Battle](../areas/battle.md) | Works out where the corners of one of the battle map's layers are, on the screen and, with an HD model, in the world. |
 | [MapLayer_StepSequences](MapLayer_StepSequences.md) | `0x14024E88C` | [Battle](../areas/battle.md) | Moves the battle map's layers 1 to 8 (windmills, gates, bells) one step on in the motion each one runs. |
 | [MapMesh_ApplyCornerPatches](MapMesh_ApplyCornerPatches.md) | `0x140348038` | [UI framework](../areas/ui-framework.md) | Applies the loaded battle map's corner weld list: each record welds a corner of a map quad to a vertex of a map triangle and hides that triangle. |
 | [MapMesh_ApplyPolygonRows](MapMesh_ApplyPolygonRows.md) | `0x1400C9DCC` | [Battle](../areas/battle.md) | Rebuilds the per-polygon override arrays from the RefinedBgMeshPolygon rows of the loaded map whenever the battle state value or the loaded map changed. |
 | [MapMesh_CopyCornerPatch](MapMesh_CopyCornerPatch.md) | `0x140347FE8` | [Battle](../areas/battle.md) | Writes one copied texture coordinate pair into the corner of a map quad record. |
+| [MapMesh_CopyFaceLightToFrame](MapMesh_CopyFaceLightToFrame.md) | `0x14024B6D4` | [Battle](../areas/battle.md) | Copies the light of the map's own group's faces from the draw frame MapMesh_ResetFaceLight wrote into the frame being drawn, for the copies still pending. |
 | [MapMesh_DrawTexturedQuads](MapMesh_DrawTexturedQuads.md) | `0x140346E7C` | [Battle](../areas/battle.md) | Writes the visible textured quads of the battle map into the frame's draw data. |
 | [MapMesh_DrawTexturedTriangles](MapMesh_DrawTexturedTriangles.md) | `0x140346728` | [Battle](../areas/battle.md) | Writes the visible textured triangles of the battle map into the frame's draw data. |
 | [MapMesh_EventSwitchesParts](MapMesh_EventSwitchesParts.md) | `0x1400C9538` | [Battle](../areas/battle.md) | Shows one part of the HD map and hides another when an event starts an animation record of the map: the doors that open in story scenes. |
@@ -1784,6 +1786,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MapMesh_TileOfQuad](MapMesh_TileOfQuad.md) | `0x1400DA198` | [Battle](../areas/battle.md) | The tile (x, y, level) a quad of the map mesh belongs to. |
 | [MapMesh_TileOfTriangle](MapMesh_TileOfTriangle.md) | `0x1400D9F88` | [Battle](../areas/battle.md) | The tile (x, y, level) a triangle of the map mesh belongs to. |
 | [MapMesh_WritePictureCorners](MapMesh_WritePictureCorners.md) | `0x140254218` | [Battle](../areas/battle.md) | Gives the faces of a map or of one of its layers their places on the pictures: from the HD model where there is one, else from the original polygons. |
+| [MapModel_MarkCorners](MapModel_MarkCorners.md) | `0x140254F08` | [Battle](../areas/battle.md) | Sets an entry's bit on the corners that count 8-byte corner slots name. |
+| [MapModel_TakeGroupBit](MapModel_TakeGroupBit.md) | `0x14027A494` | [Battle](../areas/battle.md) | Gives the entry of group in a corner list, with its bit 1 << group cleared from every corner of the list; 0 when the list has fewer entries. |
 | [MapRenderer_ApplyMapRow](MapRenderer_ApplyMapRow.md) | `0x1400D5374` | [Battle](../areas/battle.md) | Tears down a mesh set that belongs to another map or variation, then applies the chosen variation of the map's Map row to the renderer's post-effect settings. |
 | [MapRenderer_ApplyVariationEffects](MapRenderer_ApplyVariationEffects.md) | `0x1400CF2A8` | [Battle](../areas/battle.md) | Loads the four post-effect rows that a Map variation element names (glare, colour lookup, depth lookup, depth of field) into the renderer sub-object. |
 | [MapRenderer_ReuseLoadedMesh](MapRenderer_ReuseLoadedMesh.md) | `0x1400D55C4` | [Battle](../areas/battle.md) | Re-runs the node setup of an already loaded mesh set (a second battle on the same map). |

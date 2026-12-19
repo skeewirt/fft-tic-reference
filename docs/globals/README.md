@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-397 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+398 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -238,6 +238,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_LoreDictionaryTable](g_LoreDictionaryTable.md) | `0x143CDA6C0` | `UI system` | Cache of the LoreDictionary table (237); read by the LoreDictionary list, page-count, current-row and entry functions |
 | [g_LoreNameAliasTable](g_LoreNameAliasTable.md) | `0x143CDA6C8` | `UI system` | Cache of the LoreNameAlias table (240); read only by LoreDictionary_GetAliasName |
 | [g_MapEffectDepthScale](g_MapEffectDepthScale.md) | `0x1407DC6DC` | `graphics` | float: the map row's effect scale (Map row float +0x20) |
+| [g_MapGroupRecords](g_MapGroupRecords.md) | `0x14114B1B0` | `battle` | 9 records of 168 bytes, one per group of the battle map's model (0 the map, 1 to 8 its moving pieces): the group's matrix from +0, the first textured triangle and quad (u32 each) at +40 and +44, the first plain... |
 | [g_MenuList](g_MenuList.md) | `0x141811470` | `uint16[256]` | The display list shared by the shop and the equip screens: up to 256 packed words, 0xFFFF-terminated, rebuilt whenever a screen opens and never saved. |
 | [g_MessageArgBlock](g_MessageArgBlock.md) | `0x140783210` | `uint32[16]` | The current-message argument vector: 0x40 bytes, sixteen dwords. |
 | [g_MessageDescriptor](g_MessageDescriptor.md) | `0x140783210` | `uint8[?]` | The current battle message descriptor: the message word at +0, the item id at +4 and the text id at +8. |

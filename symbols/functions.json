@@ -31521,6 +31521,24 @@
       },
       "doc": "docs/functions/MapFace_DepthStep.md"
     },
+    "MapGroup_MarkFaceCorners": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:caee8040fb7eb580803e0775745367eb21314fc4c2d9aab9c93a948c4e744896",
+            "insn_count": 48,
+            "mnemonics": "sha256:14cc2f4a4610df38e3e2b7463b58929d9a6399a863d73a27a4781f9f82de455f",
+            "size": 436
+          },
+          "nargs": 1,
+          "rva": "0x254f48",
+          "size": 436
+        }
+      },
+      "doc": "docs/functions/MapGroup_MarkFaceCorners.md"
+    },
     "MapLayer_GetModel": {
       "area": "battle",
       "builds": {
@@ -31628,6 +31646,24 @@
         }
       },
       "doc": "docs/functions/MapMesh_CopyCornerPatch.md"
+    },
+    "MapMesh_CopyFaceLightToFrame": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:db404cdf035aab926e12c420aa2d952b6585bffb672d8705ba11928d781838a4",
+            "size": 657
+          },
+          "nargs": 0,
+          "rva": "0x24b6d4",
+          "size": 657
+        }
+      },
+      "doc": "docs/functions/MapMesh_CopyFaceLightToFrame.md"
     },
     "MapMesh_DrawTexturedQuads": {
       "area": "battle",
@@ -31970,6 +32006,42 @@
         }
       },
       "doc": "docs/functions/MapMesh_WritePictureCorners.md"
+    },
+    "MapModel_MarkCorners": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 22,
+            "mnemonics": "sha256:53cb83c4a47648c723a9deb803abae93483cfc649d93d872e1976e116dfc8102",
+            "size": 64
+          },
+          "nargs": 3,
+          "rva": "0x254f08",
+          "size": 64
+        }
+      },
+      "doc": "docs/functions/MapModel_MarkCorners.md"
+    },
+    "MapModel_TakeGroupBit": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 26,
+            "mnemonics": "sha256:ac0805e685302e4c2f6ef7b35f12cab5bc1e06331dd301bf23aadb34b38b81d9",
+            "size": 81
+          },
+          "nargs": 2,
+          "rva": "0x27a494",
+          "size": 81
+        }
+      },
+      "doc": "docs/functions/MapModel_TakeGroupBit.md"
     },
     "MapRenderer_ApplyMapRow": {
       "area": "battle",
