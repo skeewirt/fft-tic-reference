@@ -30,7 +30,7 @@ Works out, for the battle status panel, whether the target (g_BattleActingUnit) 
 ## Referenced by
 
 - Called by: [Battle_UnitStatusFillAlt](Battle_UnitStatusFillAlt.md)
-- Observed behaviours: [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md)
+- Observed behaviours: [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md), [WeaponFormulaByteSingleValueTests](../behaviors/WeaponFormulaByteSingleValueTests.md)
 - Reads tables: [CommandKind](../tables/CommandKind.md)
 
 ## Notes

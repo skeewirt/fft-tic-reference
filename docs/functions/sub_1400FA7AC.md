@@ -26,7 +26,7 @@ Adds an equipped item's attribute record and added-effect statuses to a unit's s
 ## Referenced by
 
 - Called by: [ItemHelp_BuildPageText](ItemHelp_BuildPageText.md), [UnitEquipPanel_Refresh](UnitEquipPanel_Refresh.md)
-- Observed behaviours: [OutfitterPreviewReadsRecordPastItemBlockWithSessionFlag](../behaviors/OutfitterPreviewReadsRecordPastItemBlockWithSessionFlag.md)
+- Observed behaviours: [OutfitterPreviewReadsRecordPastItemBlockWithSessionFlag](../behaviors/OutfitterPreviewReadsRecordPastItemBlockWithSessionFlag.md), [WeaponFormulaByteSingleValueTests](../behaviors/WeaponFormulaByteSingleValueTests.md)
 - Reads tables: [InflictRecords](../tables/InflictRecords.md), [ItemAttributes](../tables/ItemAttributes.md)
 
 ## Notes

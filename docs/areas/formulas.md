@@ -2,7 +2,7 @@
 
 The battle formula functions, dispatched by formula id.
 
-Functions: 161, Globals: 2, Observed behaviours: 5.
+Functions: 161, Globals: 2, Observed behaviours: 6.
 
 ## Functions (161)
 
@@ -177,7 +177,7 @@ Functions: 161, Globals: 2, Observed behaviours: 5.
 | [g_ZodiacClassByDistance](../globals/g_ZodiacClassByDistance.md) | `0x140682F20` | `uint8[12]` | The zodiac class of two signs by their distance 0..11: 0, 0, 0, 1, 2, 0, 3, 0, 2, 1, 0, 0 (0 neutral, 1 bad, 2 good, 3 opposite). |
 | [g_ZodiacClassPercent](../globals/g_ZodiacClassPercent.md) | `0x140723720` | `int32[4]` | The zodiac percent of classes 0..3: 100, 75, 125, 100 (classes 4 and 5 are the immediates 50 and 150 beside its two readers). |
 
-## Observed behaviours (5)
+## Observed behaviours (6)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -186,3 +186,4 @@ Functions: 161, Globals: 2, Observed behaviours: 5.
 | [OneOnHitReactionIsPickedByBitOrder](../behaviors/OneOnHitReactionIsPickedByBitOrder.md) | engine | Reaction_PickOnHit picks at most one on-hit reaction per result, by a fixed order of the target's reaction bits (unit +0x94..+0x96), behind the gate Formula_ReactionPrecheck; a reaction of the Counter kind then needs... |
 | [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md) | engine | Battle_ApplyActionResult chooses the on-hit reaction (Counter and the others of Reaction_PickOnHit) before it tests the result's hit byte, so a target an action missed can still have a reaction chosen (seen live... |
 | [ReactionsFireAtBravePercent](../behaviors/ReactionsFireAtBravePercent.md) | engine | Every reaction passive fires with a chance equal to the reacting unit's Brave: each one calls Rng_Percent(100, Brave), which fails when (15-bit random x 100) >> 15 reaches Brave. |
+| [WeaponFormulaByteSingleValueTests](../behaviors/WeaponFormulaByteSingleValueTests.md) | engine (battle formulas, AI) | Besides the action resolver, three readers look at a weapon record's formula byte (+2), each testing single values: formula 2 keeps the weapon's inflict row as its on-hit status, formula 4 turns a reaction preview's... |
