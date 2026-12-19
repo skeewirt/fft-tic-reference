@@ -25,6 +25,7 @@ One tile of the battle map in g_BattleTileTable: 256 records per layer, two laye
 ## Behavior
 
 - V (data): where a map has nothing on the upper level the stock record is 0 but for byte 6, which is 1: closed to the cursor.
+- V (seen live 2026-12-19, map 85): with the upper level's records written all 0 (byte 6 too), Battlefield View offers 'Height Toggle' on the ground tiles, which it does not with the stock records: an all-zero upper record reads as a tile at height 0.
 - V: the reach code reads it through g_BattleTileTable + 8 * (x + y * width + 256 * layer), width and height from g_BattleMapSize.
 
 ## Referenced by
