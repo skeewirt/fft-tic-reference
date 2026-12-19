@@ -12,7 +12,7 @@ int16[32], 26 used: the angle of a sprite frame by the angle index in its record
 
 ## Referenced by
 
-- Observed behaviours: [AFrameAngleTurnsTheWholeBody](../behaviors/AFrameAngleTurnsTheWholeBody.md), [ASpriteFrameIsPiecesOfOneSheetPage](../behaviors/ASpriteFrameIsPiecesOfOneSheetPage.md)
+- Observed behaviours: [AFrameAngleTurnsTheWholeBody](../behaviors/AFrameAngleTurnsTheWholeBody.md), [ASpriteFrameIsPiecesOfOneSheetPage](../behaviors/ASpriteFrameIsPiecesOfOneSheetPage.md), [EffectLayersPlayTheEffectFileSequences](../behaviors/EffectLayersPlayTheEffectFileSequences.md)
 
 ## Open questions
 

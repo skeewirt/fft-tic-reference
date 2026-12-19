@@ -2,9 +2,9 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 241, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 5, Flows: 7, Observed behaviours: 76, Tables: 47.
+Functions: 242, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 5, Flows: 7, Observed behaviours: 76, Tables: 47.
 
-## Functions (241)
+## Functions (242)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -83,6 +83,7 @@ Functions: 241, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [HdSheetGroups_ConstructAll](../functions/HdSheetGroups_ConstructAll.md) | `0x14000F094` | A static initializer: builds the 20 battle HD sheet groups (HdSheetGroup_Construct on each) and registers HdSheetGroups_DestroyAll to run at exit. |
 | [HdSheetGroups_DestroyAll](../functions/HdSheetGroups_DestroyAll.md) | `0x14060FDB8` | The exit-time destructor of the 20 battle HD sheet groups, last to first. |
 | [HeldItemFrames_Parse](../functions/HeldItemFrames_Parse.md) | `0x14026E65C` | Turns a held-item frame file (format HeldItemFrameFile) into the 6,208-byte table EquipSprite_BuildPieces reads: 32 type bases, then 512 frame pointers. |
+| [HeldItemSequences_Parse](../functions/HeldItemSequences_Parse.md) | `0x14026E3B8` | Turns a held-item or effect sequence file (format HeldItemSequenceFile) into the 256-pointer sequence table EquipSprite_BuildPieces reads. |
 | [LayerBinds_Push](../functions/LayerBinds_Push.md) | `0x1403A83B0` | Appends a (slot, resource) pair to the binder's per-layer (mode 1) or per-target (mode 2) vectors; the pairs are replayed into a render command by LayerBinds_Replay. |
 | [LayerBinds_RecordAllLayers](../functions/LayerBinds_RecordAllLayers.md) | `0x1403A82A8` | Walks every live render layer and records the per-layer shader-resource binds for those flagged as recordable. |
 | [LayerBinds_RecordLayer](../functions/LayerBinds_RecordLayer.md) | `0x1403A8354` | Records two bind entries for one layer: the per-group constant buffer and, if the layer has a render target, that target's buffer. |

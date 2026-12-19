@@ -20,6 +20,7 @@ Turns a held-item frame file (format HeldItemFrameFile) into the 6,208-byte tabl
 
 ## Referenced by
 
+- Observed behaviours: [EffectLayersPlayTheEffectFileSequences](../behaviors/EffectLayersPlayTheEffectFileSequences.md)
 - Reads file formats: [HeldItemFrameFile](../formats/HeldItemFrameFile.md)
 
 ## Notes

@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 738, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 162, Tables: 94.
+Functions: 738, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 163, Tables: 94.
 
 ## Functions (738)
 
@@ -951,7 +951,7 @@ Functions: 738, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (162)
+## Observed behaviours (163)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1013,6 +1013,7 @@ Functions: 738, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [DeploymentRowsOfEachBattle](../behaviors/DeploymentRowsOfEachBattle.md) | engine (battle deployment) | Where a battle's deployment rows come from: a story battle's scenario setup records name one or two rows, a random battle's encounter row names one per arrival road; a row's own map byte is not always the battle's... |
 | [DeploymentStateLayout](../behaviors/DeploymentStateLayout.md) | engine (battle deployment screen state) | The fields of the deployment screen's state object that hold the capacity, the placed party, the candidate list and the unit being placed. |
 | [DirectFireSkipsTheNearTiles](../behaviors/DirectFireSkipsTheNearTiles.md) | engine (attack range of guns, crossbows, harps and books) | A direct-fire weapon's range leaves out every tile within 2 of the attacker. |
+| [EffectLayersPlayTheEffectFileSequences](../behaviors/EffectLayersPlayTheEffectFileSequences.md) | engine (battle unit sprites, the effect layers 2 and 3) | Sprite layers 2 and 3 of every battle unit (scene unit +0x288 and +0x2D0) read the effect tables, g_EffectSpriteTables: the frames of fftpack/unit/battle_eff1_shp.bin and the 26 sequences of battle_eff1_seq.bin... |
 | [EffectPaletteSeedPacking](../behaviors/EffectPaletteSeedPacking.md) | engine (effect palette seeds, 6 x 3 bytes) | How EffectPalette_Step turns a seed colour (r, g, b bytes) into a 16-bit colour word: the bytes are not masked, so their upper bits spill into neighbouring channels. |
 | [EffectSpritesTakeElementPalettes](../behaviors/EffectSpritesTakeElementPalettes.md) | engine (battle effect sprites: hit sparks, bursts, rings) | The battle's small effect sprites are frames of the effect page (video memory x 512; the burst picture of fftpack/unit/battle_wep_spr.bin fills rows 112..255) drawn additively in a palette of bank 11 (the file's... |
 | [EnhancedBattleMapFilesAreNamedByMapId](../behaviors/EnhancedBattleMapFilesAreNamedByMapId.md) | engine (enhanced renderer map load) | The enhanced renderer loads the battle map's mesh and animation by file name built from the map id (three digits at least), and reads one row of the data table 'Map' (registry table 60, keys 0..128) by the map id for... |

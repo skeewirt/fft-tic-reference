@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3413 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3414 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1505,6 +1505,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [HdSheetGroups_ConstructAll](HdSheetGroups_ConstructAll.md) | `0x14000F094` | [Graphics](../areas/graphics.md) | A static initializer: builds the 20 battle HD sheet groups (HdSheetGroup_Construct on each) and registers HdSheetGroups_DestroyAll to run at exit. |
 | [HdSheetGroups_DestroyAll](HdSheetGroups_DestroyAll.md) | `0x14060FDB8` | [Graphics](../areas/graphics.md) | The exit-time destructor of the 20 battle HD sheet groups, last to first. |
 | [HeldItemFrames_Parse](HeldItemFrames_Parse.md) | `0x14026E65C` | [Graphics](../areas/graphics.md) | Turns a held-item frame file (format HeldItemFrameFile) into the 6,208-byte table EquipSprite_BuildPieces reads: 32 type bases, then 512 frame pointers. |
+| [HeldItemSequences_Parse](HeldItemSequences_Parse.md) | `0x14026E3B8` | [Graphics](../areas/graphics.md) | Turns a held-item or effect sequence file (format HeldItemSequenceFile) into the 256-pointer sequence table EquipSprite_BuildPieces reads. |
 | [HelpMessage_Open](HelpMessage_Open.md) | `0x14036D948` | [UI framework](../areas/ui-framework.md) | Opens the help message screen for a text id: starts the scripted message task and pushes kind 3. |
 | [HelpMessage_Wait](HelpMessage_Wait.md) | `0x14036DA40` | [UI framework](../areas/ui-framework.md) | Step of the help message screen (table index 3): waits until the message window has finished, then closes. |
 | [Icon_FormatPath](Icon_FormatPath.md) | `0x1400FC9A8` | [Job data](../areas/job-data.md) | Formats 'ui/ffto/icon/<path>' (or the same path with a texture-parts URI prefix) from Icon row iconKey (table 118, cache qword_143CDA328). |

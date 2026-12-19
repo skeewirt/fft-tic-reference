@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-398 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+399 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -146,6 +146,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_EffectSequenceEntries](g_EffectSequenceEntries.md) | `0x1437A5C40` | `battle effects` | the effect sequence entries, 96 bytes each (struct EffectSequenceEntry), linked by byte +0 (next) and byte +1 (previous); index 0 ends both lists (EffectSequence_AllocEntry, EffectSequence_Run) |
 | [g_EffectSequenceFreeHead](g_EffectSequenceFreeHead.md) | `0x1437A62A4` | `battle effects` | word: the first entry of the free list; EffectSequence_AllocEntry takes it, EffectSequence_Run appends a retired entry at the list's end |
 | [g_EffectSequenceWalkIndex](g_EffectSequenceWalkIndex.md) | `0x1437A62A8` | `battle effects` | dword: the index of the entry EffectSequence_Run is running; after a handler returns 0 it is read again to pick the entry to retire, then set to the next index |
+| [g_EffectSpriteTables](g_EffectSpriteTables.md) | `0x140D35B50` | `uint8[6208]` | The tables of the effect sprite layers (a battle unit's layers 2 and 3, the slash streak of a swing): a frame table (4160 bytes: 32 type-base words, then 512 frame pointers; HeldItemFrames_Parse from... |
 | [g_EffectTimelineTracks](g_EffectTimelineTracks.md) | `0x1411A3818` | `battle effects` | pointer: section 7 + 8 of the loaded effect file (set by Effect_RunStateMachine with g_EffectCameraBlock = section 7); +2 is the main timeline's length (section +10), the emitter tracks run from +4 (section +12)... |
 | [g_EquipCandidates](g_EquipCandidates.md) | `0x141876C64` | `uint16[5]` | The five candidate equipment words of the equip screen's preview; filled by the picker or zeroed, then read by the caller after the call. |
 | [g_EquipOrderGroup](g_EquipOrderGroup.md) | `0x140D407BA` | `uint8` | The equip screen's order-group byte; cleared when the player picks a row, so the list order follows the chosen row. |
