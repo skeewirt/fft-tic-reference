@@ -21,6 +21,7 @@ Turns a held-item or effect sequence file (format HeldItemSequenceFile) into the
 ## Referenced by
 
 - Observed behaviours: [EffectLayersPlayTheEffectFileSequences](../behaviors/EffectLayersPlayTheEffectFileSequences.md)
+- Reads file formats: [HeldItemSequenceFile](../formats/HeldItemSequenceFile.md)
 
 ## Notes
 
