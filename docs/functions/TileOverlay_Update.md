@@ -22,7 +22,7 @@ Per-frame update of the tile overlay: redraw on a battle state change, cursor ti
 
 ## Referenced by
 
-- Observed behaviours: [TileMarkObjectLayout](../behaviors/TileMarkObjectLayout.md), [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md), [UiManagerTilePanel](../behaviors/UiManagerTilePanel.md)
+- Observed behaviours: [AbilityAreaIsBuiltInOnePlace](../behaviors/AbilityAreaIsBuiltInOnePlace.md), [TileMarkObjectLayout](../behaviors/TileMarkObjectLayout.md), [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md), [UiManagerTilePanel](../behaviors/UiManagerTilePanel.md)
 
 ## Open questions
 

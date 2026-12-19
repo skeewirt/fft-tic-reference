@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-515 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+517 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -10,6 +10,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [AbilityAboveStockBoundaryHasNoMpCheckOrCost](AbilityAboveStockBoundaryHasNoMpCheckOrCost.md) | engine (action start and preview) | The MP check and payment (BattleAct_CheckUseAndPayMp) and its preview twin (sub_14030B1A0) only look at ids up to 0x16F (367): an ability id above that boundary pays no MP, has no MP check and shows no cost. |
 | [AbilityActionRecordBytesAndTheirReaders](AbilityActionRecordBytesAndTheirReaders.md) | engine (ability action table) | Which bytes of the 20-byte ability action record the game's code reads, and where: bytes +0 to +13 are read, +10 only through the current-action copy, and +14 to +19 are read by nothing. |
 | [AbilityAnimBytesAndTheirReaders](AbilityAnimBytesAndTheirReaders.md) | engine (ability presentation table) | Which code reads the three bytes of an ability's presentation row: the charge / effect type, the motion and the text selector. |
+| [AbilityAreaIsBuiltInOnePlace](AbilityAreaIsBuiltInOnePlace.md) | engine (ability areas) | Every area an ability covers is built by one function, BattleRange_MarkArea, from the ability's action record: the targeting preview, the hit list as the action resolves, the forecast, the AI's trial of each aim tile... |
 | [AbilityLearnedByBeingHit](AbilityLearnedByBeingHit.md) | engine (ability aux flags3 bit 0x20) | An ability whose AbilityAux flags3 has bit 0x20 can be learned by a unit it hits, when the unit's job skillset lists it. |
 | [AbilityListWordsCarryFlags](AbilityListWordsCarryFlags.md) | engine | An ability list word holds the ability id in bits 0..9 and flags above it (0x800 equipped or innate, 0x1000 learned, 0x4000 greyed); every consumer strips them with & 0x3FF before the id is stored or looked up. |
 | [AbilityRefusalBanners](AbilityRefusalBanners.md) | Battle command lists (abilities, items) | When a battle list entry may not be used now, the game names the reason with one of its message rows that carry the error_banner byte (2001..2037, 18000, 18001; 21 rows), shown as the timed red banner. |
@@ -23,6 +24,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [AfterDamageReactionChain](AfterDamageReactionChain.md) | engine (battle action result) | At the end of Battle_ApplyActionResult the unit held in g_BattleActingUnit is tested for passive reactions in a fixed order; the first one present goes to a Brave-roll helper, and the reaction executor then handles... |
 | [AfterMoveBonusGivesOneOfFour](AfterMoveBonusGivesOneOfFour.md) | engine (battle, after a move) | After a move, a unit gets at most one of the four after-move bonuses (Lifefont, Manafont, Accrue EXP, Accrue JP), the first in that order whose movement bit is set; the amounts are a tenth of max HP or MP, or a roll... |
 | [AiActionHintBitsAreAiOnly](AiActionHintBitsAreAiOnly.md) | engine (ability aux flags4) | Bytes 0..2 of an ability's flags4 are hints for the enemy AI: they change what the AI tries and how it scores it, not what the action does. |
+| [AiAimsAreasFromTheRadius](AiAimsAreasFromTheRadius.md) | engine (battle AI) | The battle AI picks the tiles to aim an area ability at from diamonds of the ability's range and area radius (record bytes 0 and 1) around the units it may hit, then plays each pick out through the ordinary resolve... |
 | [AiCommandTableHolds34EntriesAUnit](AiCommandTableHolds34EntriesAUnit.md) | engine (enemy AI) | The AI keeps one command table row of 34 four-byte entries per AI unit number: the unit's Attack, the usable actions of its primary and then its secondary command, and a closing entry; sub_140316B04 builds the row... |
 | [AiDefensiveBuffNeed](AiDefensiveBuffNeed.md) | engine (enemy AI, one acting unit's turn) | The AI drops its pure Protect, Shell, Reflect and Float actions for the turn when the other side has few actions those statuses would stop. |
 | [AiEvasiveStanceReadsTheSupportWord](AiEvasiveStanceReadsTheSupportWord.md) | engine (battle AI) | The AI planner decides whether a unit may end its turn in Evasive Stance from the unit's equipped support word (+0x16 equal to 479), not from the passive bit the battle menu uses. |

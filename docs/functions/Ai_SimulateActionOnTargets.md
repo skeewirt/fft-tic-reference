@@ -27,6 +27,10 @@ Simulates the current AI action on the units it would hit and scores the result 
 - Reads: [g_PreviewUnitTable](../globals/g_PreviewUnitTable.md), [g_AiCurrentAction](../globals/g_AiCurrentAction.md), [g_AiUnitProfiles](../globals/g_AiUnitProfiles.md), [g_AiSelfWorth](../globals/g_AiSelfWorth.md)
 - Writes: [g_AiSelfWorthFits](../globals/g_AiSelfWorthFits.md)
 
+## Referenced by
+
+- Observed behaviours: [AbilityAreaIsBuiltInOnePlace](../behaviors/AbilityAreaIsBuiltInOnePlace.md), [AiAimsAreasFromTheRadius](../behaviors/AiAimsAreasFromTheRadius.md)
+
 ## Notes
 
 Name is ours.

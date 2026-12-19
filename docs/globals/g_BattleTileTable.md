@@ -18,7 +18,7 @@ The battle map tile table: 512 records of 8 bytes (flags and movement cost), fil
 ## Referenced by
 
 - Described by tables: [BattleTiles](../tables/BattleTiles.md)
-- Observed behaviours: [BattleCaptureKeepsTheFirst512Tiles](../behaviors/BattleCaptureKeepsTheFirst512Tiles.md), [BattleMapHoldsTwoLevelsOf256Tiles](../behaviors/BattleMapHoldsTwoLevelsOf256Tiles.md), [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md), [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md)
+- Observed behaviours: [AbilityAreaIsBuiltInOnePlace](../behaviors/AbilityAreaIsBuiltInOnePlace.md), [BattleCaptureKeepsTheFirst512Tiles](../behaviors/BattleCaptureKeepsTheFirst512Tiles.md), [BattleMapHoldsTwoLevelsOf256Tiles](../behaviors/BattleMapHoldsTwoLevelsOf256Tiles.md), [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md), [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md)
 - Read by: [Battle_MoveRange_CeilingAbove](../functions/Battle_MoveRange_CeilingAbove.md), [Battle_MoveRange_GapBlocked](../functions/Battle_MoveRange_GapBlocked.md), [Battle_MoveRange_InitTiles](../functions/Battle_MoveRange_InitTiles.md), [Battle_TimelineFocusCamera](../functions/Battle_TimelineFocusCamera.md), [Unit_GetReachHeight](../functions/Unit_GetReachHeight.md)
 - Written by: [BattleMap_LoadTiles](../functions/BattleMap_LoadTiles.md), [Battle_TimelineFocusCamera](../functions/Battle_TimelineFocusCamera.md), [MapBlock_RunCommand](../functions/MapBlock_RunCommand.md)
 

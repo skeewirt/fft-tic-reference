@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 738, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 163, Tables: 94.
+Functions: 745, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 165, Tables: 94.
 
-## Functions (738)
+## Functions (745)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -180,15 +180,21 @@ Functions: 738, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [BattlePreview_BuildAction](../functions/BattlePreview_BuildAction.md) | `0x140282234` | Builds the battle preview block for the action a unit is about to take: the preview word, the ability or item id, the target and the flags the cursor and forecast read. |
 | [BattleRange_ApplyShape](../functions/BattleRange_ApplyShape.md) | `0x14027FFE8` | Applies the range shape and the effect area of an action to the cursor mask: it resolves the action record or the item path, marks the reachable tiles and then hands the effect area to the area marker. |
 | [BattleRange_ClearWithin2](../functions/BattleRange_ClearWithin2.md) | `0x14027EB40` | Clears mark byte 0 (both layers) of every tile within Manhattan distance 2 of (x, y): the minimum range of the 'direct' weapons. |
+| [BattleRange_FilterSides](../functions/BattleRange_FilterSides.md) | `0x140280ED0` | Takes the units of the side an area must not touch out of it, and flags the tiles it keeps. |
 | [BattleRange_FlagTargetTiles](../functions/BattleRange_FlagTargetTiles.md) | `0x14027FDD8` | Copies the range marks into the tile table: sets tile byte +5 bit 0x40 on every marked, targetable tile of both layers and returns how many it set. |
+| [BattleRange_KeepHeightBand](../functions/BattleRange_KeepHeightBand.md) | `0x14027EA18` | Keeps, on each map column, the level of the area nearest the centre's height, and drops it when it is further from it than the ability's vertical reach. |
 | [BattleRange_MarkArcReach](../functions/BattleRange_MarkArcReach.md) | `0x14027EE40` | The bow shape: tiles at Manhattan distance 3 or more whose distance, shortened by a quarter of the height the unit stands above them, is within the weapon range. |
-| [BattleRange_MarkArea](../functions/BattleRange_MarkArea.md) | `0x140280B40` | Marks every tile of an action effect area: it reads the ability action record, builds the area offsets for the shape, and sets them relative to the target tile. |
+| [BattleRange_MarkArea](../functions/BattleRange_MarkArea.md) | `0x140280B40` | Marks every tile of an ability's effect area: it reads the ability's action record, marks the area around its centre in the range marks (g_BattleRangeMarks) and flags the area's tiles (bit 0x80 of byte 5 of each tile... |
 | [BattleRange_MarkAttack](../functions/BattleRange_MarkAttack.md) | `0x14027FD2C` | Builds the target tiles of the Attack command (and of command kind 10): clears the range-mark array, marks the weapon's reach of the acting unit, removes the unit's own tile and flags the targetable tiles in the tile... |
+| [BattleRange_MarkConeAbility](../functions/BattleRange_MarkConeAbility.md) | `0x14027F874` | The area of ability 220: a cone from the acting unit toward the action's tile, as deep as the ability's range. |
+| [BattleRange_MarkLine](../functions/BattleRange_MarkLine.md) | `0x140281198` | Walks from a tile in one of the four map directions and flags every tile on the way that the area already marks. |
+| [BattleRange_MarkLinePasses](../functions/BattleRange_MarkLinePasses.md) | `0x140281014` | Cuts an area down to straight lines from the acting unit toward the action's tile: one line (lines 1) or three (lines 3). |
 | [BattleRange_MarkRing](../functions/BattleRange_MarkRing.md) | `0x14027FE20` | Marks the outer ring of tiles an action can reach, from the twenty-byte action block, and returns the range value the range display uses. |
 | [BattleRange_MarkStrikeOrLunge](../functions/BattleRange_MarkStrikeOrLunge.md) | `0x14027F0D0` | The melee shapes: the four adjacent tiles (flag 0x80), or two tiles in the four straight lines (flag 0x40 alone), each kept only inside a height band around the unit's reach height. |
 | [BattleRange_MarkTileInBand](../functions/BattleRange_MarkTileInBand.md) | `0x14027F1D4` | Sets mark byte 0 = 1 for a map tile, separately in each layer, when that layer's target height is inside [max(lo, 0), hi]. |
 | [BattleRange_MarkWeaponReach](../functions/BattleRange_MarkWeaponReach.md) | `0x14027EFC0` | Marks in the range-mark array the tiles one unit's weapon reaches from its tile: picks the weapon, seeds the unit's tile and runs one of three shape routines chosen by the weapon's flag byte. |
 | [BattleRange_PickRandomTile](../functions/BattleRange_PickRandomTile.md) | `0x1402826B0` | For an ability that lands on a random tile of its area, chooses that tile and makes it the only one with bit 0x80 of byte 5. |
+| [BattleRange_SpreadCone](../functions/BattleRange_SpreadCone.md) | `0x14027F684` | Marks a triangle that opens away from a tile: on step k ahead, k tiles to each side. |
 | [BattleRange_SpreadDiamond](../functions/BattleRange_SpreadDiamond.md) | `0x14027EBF8` | Spreads the seeded marks outward one tile per pass for range passes, so every tile within Manhattan distance range of a seed gets a non-zero mark byte 0; heights are not looked at. |
 | [BattleResult_RaiseActionExp](../functions/BattleResult_RaiseActionExp.md) | `0x14030C110` | Sets the EXP the acting unit earns for the action in play, from one target: the level difference plus a base, kept only when it is larger than what an earlier target gave. |
 | [BattleSpoils_Collect](../functions/BattleSpoils_Collect.md) | `0x1402726CC` | Adds up what the units of a battle give when it is won: the item list and the gil of each unit, and the level gil of the battle. |
@@ -201,6 +207,7 @@ Functions: 738, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [BattleTurn_BuildStartVoice](../functions/BattleTurn_BuildStartVoice.md) | `0x140205498` | Builds the voice request of a unit's turn start; returns 0 when there is to be no voice. |
 | [BattleUI_SetZodiacPercent](../functions/BattleUI_SetZodiacPercent.md) | `0x1400E52CC` | Puts the zodiac percent of a class (the figure beside the hit chance) into the battle panel text. |
 | [BattleUnit_BuildCursorRecord](../functions/BattleUnit_BuildCursorRecord.md) | `0x140281248` | Builds the seven-byte cursor record a unit contributes to the targeting display: slot and flags, level, terrain height and the tile the cursor should sit on. |
+| [BattleUnit_GetTargetTile](../functions/BattleUnit_GetTargetTile.md) | `0x140280FB4` | Gives a battle unit's tile number and whether an area should leave it out. |
 | [BattleUnit_RevealOnField](../functions/BattleUnit_RevealOnField.md) | `0x1402718CC` | Puts a battle unit record that is off the field onto it, without building anything: the record must already exist. |
 | [BattleUnit_SetStatusVisual](../functions/BattleUnit_SetStatusVisual.md) | `0x1401FB064` | Sets or clears a status's visual bits on the unit's scene object: the tint / pose word or the sprite-change word. |
 | [BattleUnitEditor_EventTask](../functions/BattleUnitEditor_EventTask.md) | `0x1402E9DE0` | Event task wrapper of the battle unit editor: node 44 of the event menu node table tbl_EventMenuNodesLanguage0. |
@@ -634,7 +641,7 @@ Functions: 738, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [sub_140279150](../functions/sub_140279150.md) | `0x140279150` | Returns a code for the highest-priority status present in two 5-byte status sets of a unit state. |
 | [sub_14027F270](../functions/sub_14027F270.md) | `0x14027F270` | Computes the reachable-tile highlight for a unit, extending the base movement/jump by the best Jump-command abilities in its skillset. |
 | [sub_14027F974](../functions/sub_14027F974.md) | `0x14027F974` | Marks the tiles of an action's area (the range marks) for a request; ability 220 gets four extra directional marks. |
-| [sub_140280170](../functions/sub_140280170.md) | `0x140280170` | Builds the weapon part of a battle action: which item is in the acting unit's hands, what damage it does, and which animation it uses. |
+| [sub_140280170](../functions/sub_140280170.md) | `0x140280170` | Flags the one tile a weapon-like action reaches (the path of BattleAction_GetRangeInfo for actions that hit a single unit with the weapon's reach instead of an area): the unit a shot, an arc or a strike of the acting... |
 | [sub_140280850](../functions/sub_140280850.md) | `0x140280850` | Marks the units that satisfy the two Arithmeticks mask abilities of an action; returns the number marked, -1 when invalid. |
 | [sub_140281488](../functions/sub_140281488.md) | `0x140281488` | Validates a candidate action per command type and, when a3 asks for it, consumes the item or MP; returns -1 invalid, else a small result code (0..3). |
 | [sub_140281A64](../functions/sub_140281A64.md) | `0x140281A64` | Collects target units for a preview action by action id (440, 444, 446 special-cased). |
@@ -951,18 +958,20 @@ Functions: 738, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (163)
+## Observed behaviours (165)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [AbilityAboveStockBoundaryHasNoMpCheckOrCost](../behaviors/AbilityAboveStockBoundaryHasNoMpCheckOrCost.md) | engine (action start and preview) | The MP check and payment (BattleAct_CheckUseAndPayMp) and its preview twin (sub_14030B1A0) only look at ids up to 0x16F (367): an ability id above that boundary pays no MP, has no MP check and shows no cost. |
 | [AbilityAnimBytesAndTheirReaders](../behaviors/AbilityAnimBytesAndTheirReaders.md) | engine (ability presentation table) | Which code reads the three bytes of an ability's presentation row: the charge / effect type, the motion and the text selector. |
+| [AbilityAreaIsBuiltInOnePlace](../behaviors/AbilityAreaIsBuiltInOnePlace.md) | engine (ability areas) | Every area an ability covers is built by one function, BattleRange_MarkArea, from the ability's action record: the targeting preview, the hit list as the action resolves, the forecast, the AI's trial of each aim tile... |
 | [AbilityLearnedByBeingHit](../behaviors/AbilityLearnedByBeingHit.md) | engine (ability aux flags3 bit 0x20) | An ability whose AbilityAux flags3 has bit 0x20 can be learned by a unit it hits, when the unit's job skillset lists it. |
 | [AbilityRefusalBanners](../behaviors/AbilityRefusalBanners.md) | Battle command lists (abilities, items) | When a battle list entry may not be used now, the game names the reason with one of its message rows that carry the error_banner byte (2001..2037, 18000, 18001; 21 rows), shown as the timed red banner. |
 | [AFailedMeshLoadSkipsEveryLaterRendererStep](../behaviors/AFailedMeshLoadSkipsEveryLaterRendererStep.md) | engine (map renderer) | When MapMesh_Load returns anything but 0 (missing file, oversize, wrong header, ids 15 and 33) the texture, system-texture and anim steps are not run and the mesh set's loaded-id field stays at none; the map block's... |
 | [AfterDamageReactionChain](../behaviors/AfterDamageReactionChain.md) | engine (battle action result) | At the end of Battle_ApplyActionResult the unit held in g_BattleActingUnit is tested for passive reactions in a fixed order; the first one present goes to a Brave-roll helper, and the reaction executor then handles... |
 | [AfterMoveBonusGivesOneOfFour](../behaviors/AfterMoveBonusGivesOneOfFour.md) | engine (battle, after a move) | After a move, a unit gets at most one of the four after-move bonuses (Lifefont, Manafont, Accrue EXP, Accrue JP), the first in that order whose movement bit is set; the amounts are a tenth of max HP or MP, or a roll... |
 | [AiActionHintBitsAreAiOnly](../behaviors/AiActionHintBitsAreAiOnly.md) | engine (ability aux flags4) | Bytes 0..2 of an ability's flags4 are hints for the enemy AI: they change what the AI tries and how it scores it, not what the action does. |
+| [AiAimsAreasFromTheRadius](../behaviors/AiAimsAreasFromTheRadius.md) | engine (battle AI) | The battle AI picks the tiles to aim an area ability at from diamonds of the ability's range and area radius (record bytes 0 and 1) around the units it may hit, then plays each pick out through the ordinary resolve... |
 | [AiCommandTableHolds34EntriesAUnit](../behaviors/AiCommandTableHolds34EntriesAUnit.md) | engine (enemy AI) | The AI keeps one command table row of 34 four-byte entries per AI unit number: the unit's Attack, the usable actions of its primary and then its secondary command, and a closing entry; sub_140316B04 builds the row... |
 | [AiDefensiveBuffNeed](../behaviors/AiDefensiveBuffNeed.md) | engine (enemy AI, one acting unit's turn) | The AI drops its pure Protect, Shell, Reflect and Float actions for the turn when the other side has few actions those statuses would stop. |
 | [AiEvasiveStanceReadsTheSupportWord](../behaviors/AiEvasiveStanceReadsTheSupportWord.md) | engine (battle AI) | The AI planner decides whether a unit may end its turn in Evasive Stance from the unit's equipped support word (+0x16 equal to 479), not from the passive bit the battle menu uses. |

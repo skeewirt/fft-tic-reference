@@ -25,6 +25,7 @@ For an ability that lands on a random tile of its area, chooses that tile and ma
 
 ## Referenced by
 
+- Called by: [BattleAction_GetRangeInfo](BattleAction_GetRangeInfo.md)
 - Observed behaviours: [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md)
 
 ## Open questions

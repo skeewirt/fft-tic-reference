@@ -26,8 +26,8 @@ Spreads the seeded marks outward one tile per pass for range passes, so every ti
 
 ## Referenced by
 
-- Called by: [BattleRange_MarkWeaponReach](BattleRange_MarkWeaponReach.md), [sub_14027F974](sub_14027F974.md)
-- Observed behaviours: [AttackWeaponReach](../behaviors/AttackWeaponReach.md), [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md)
+- Called by: [BattleRange_MarkArea](BattleRange_MarkArea.md), [BattleRange_MarkWeaponReach](BattleRange_MarkWeaponReach.md), [sub_14027F974](sub_14027F974.md)
+- Observed behaviours: [AbilityAreaIsBuiltInOnePlace](../behaviors/AbilityAreaIsBuiltInOnePlace.md), [AttackWeaponReach](../behaviors/AttackWeaponReach.md), [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md)
 
 ## Notes
 

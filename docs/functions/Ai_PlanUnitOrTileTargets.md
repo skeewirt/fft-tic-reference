@@ -25,6 +25,7 @@ Tries an action first as aimed at the acting unit (unit mode), then over the til
 ## Referenced by
 
 - Called by: [Ai_PlanActionTargets](Ai_PlanActionTargets.md)
+- Observed behaviours: [AiAimsAreasFromTheRadius](../behaviors/AiAimsAreasFromTheRadius.md)
 
 ## Notes
 
