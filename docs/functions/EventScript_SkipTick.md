@@ -32,7 +32,7 @@ The event fast-forward tick: while the skip action is held it raises the skip st
 
 ## Referenced by
 
-- Called by: [sub_140236468](sub_140236468.md)
+- Called by: [Battle_StateFrameCommon](Battle_StateFrameCommon.md)
 - Observed behaviours: [BattleCameraGoesThroughTheEventsView](../behaviors/BattleCameraGoesThroughTheEventsView.md), [ScenarioWordLinksRecordsByATenBitKeyAndLivesInTheBattleCapture](../behaviors/ScenarioWordLinksRecordsByATenBitKeyAndLivesInTheBattleCapture.md)
 
 ## Notes

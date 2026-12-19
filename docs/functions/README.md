@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3412 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3411 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -162,7 +162,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_ShowJobLevelUp](Battle_ShowJobLevelUp.md) | `0x1402041D8` | [Battle](../areas/battle.md) | Shows the job level-up banner over the acting unit when its action raised its job level. |
 | [Battle_ShowUnitLevelUp](Battle_ShowUnitLevelUp.md) | `0x14020401C` | [Battle](../areas/battle.md) | Shows the level-up banner over the acting unit when its action raised its unit level. |
 | [Battle_SnapshotLiveState](Battle_SnapshotLiveState.md) | `0x140279BF4` | [Save data](../areas/save-data.md) | Captures or restores the live save state the battle image carries: the item stores and the unit save records, copied between the live globals and a save work block in the direction the second argument selects. |
-| [Battle_StateFrameCommon](Battle_StateFrameCommon.md) | `0x140236468` | [Battle](../areas/battle.md) | The step many battle states run each frame: the cursor tile's height for the HUD, the event skip tick and the fade of a screen tint. |
+| [Battle_StateFrameCommon](Battle_StateFrameCommon.md) | `0x140236468` | [Battle](../areas/battle.md) | The step many battle states run each frame: the cursor tile's surface and depth for the HUD, the event skip tick and the fade of a screen tint. |
 | [Battle_StatusApply](Battle_StatusApply.md) | `0x14030CAA8` | [Battle](../areas/battle.md) | Converts the pending status sets of one unit's action result block into applied status bits, after filtering them against the unit's innate/immunity sets. |
 | [Battle_StatusRefresh](Battle_StatusRefresh.md) | `0x14030CA00` | [Battle](../areas/battle.md) | Applies the pending status clears of a unit and recomputes the effective 40-bit status set. |
 | [Battle_StatusResolve](Battle_StatusResolve.md) | `0x14030C87C` | [Battle](../areas/battle.md) | Applies the pending status adds and removes of one battle unit: filters them, clears, sets, then settles the effects that depend on the new set. |
@@ -2629,7 +2629,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_14022F868](sub_14022F868.md) | `0x14022F868` | [UI framework](../areas/ui-framework.md) | The action list menu: a scene task that lists a unit's actions and reads the chosen cell. |
 | [sub_140231C9C](sub_140231C9C.md) | `0x140231C9C` | [Data access](../areas/data.md) | Resolves one text id through the shared pool decoder and passes the result to the text helper. |
 | [sub_140233588](sub_140233588.md) | `0x140233588` | [Battle](../areas/battle.md) | A battle scene task, started by BattleMsg_Dispatch for message kind 5, that shows and voices the line a unit speaks when it starts an ability (the SpellMessage row of its voice pattern). |
-| [sub_140236468](sub_140236468.md) | `0x140236468` | [UI framework](../areas/ui-framework.md) | A scene task that publishes the shared list object and keeps the selection and skip state in step. |
 | [sub_140237FA4](sub_140237FA4.md) | `0x140237FA4` | [Battle](../areas/battle.md) | Commits the highlighted command-list cell into the selection message words. |
 | [sub_14024138C](sub_14024138C.md) | `0x14024138C` | [Event system](../areas/event-system.md) | Applies or clears a status on a preview unit from an event command, then refreshes the unit's status display. |
 | [sub_140242AFC](sub_140242AFC.md) | `0x140242AFC` | [UI framework](../areas/ui-framework.md) | Initialises one 0x20-byte UI element: screen position, texture coordinates, size, and a packed flag word, from a source record and a rectangle. |

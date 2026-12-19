@@ -26,4 +26,4 @@ Our names. Tags: V layout, ? meaning of ids.
 
 ## Open questions
 
-- ?: which in-game words the 64 ids are (the id comes from word_1407DCF86, set by sub_140236468 from tile data and an event value)
+- ?: which in-game words the 64 ids are (the id comes from word_1407DCF86, set by Battle_StateFrameCommon from tile data and an event value)

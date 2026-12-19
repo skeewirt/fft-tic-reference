@@ -17,7 +17,7 @@ Per surface type, two bytes that are 25 everywhere; their two destination words 
 ## Behavior
 
 - V: 0x7E bytes to the next symbol; all entries equal
-- V: sub_140236468 (battle cursor tile info): surface = tile byte 0 & 0x3F, copies the two bytes into two words
+- V: Battle_StateFrameCommon (battle cursor tile info): surface = tile byte 0 & 0x3F, copies the two bytes into two words
 
 ## Notes
 

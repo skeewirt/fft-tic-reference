@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void __fastcall Battle_TimelineFocusCamera()`
 - **Callers:** sub_140210AF0 (0x1402139E4), the battle frame update called by Game_MainLoop; data references at 0x143D37768 and 0x143D37774
-- **Callees:** sub_140207880, sub_1400F5828, GUIWidget_FindFirstKind1Component2, GUINode_FindState, sub_140208BE4, Battle_FindUnitNodeAt, BattleAction_StartScript, sub_140101CC8, sub_140255D8C, BattleAction_ConfirmCommand, Battle_TimelineRefresh, Input_PauseFor, SceneTask_WaitFrame, sub_1401FF6EC, sub_1400FC64C, sub_1400F4BCC, sub_140208D04, sub_1400D9EB8, sub_140236468, sub_1400E5D84, sub_1400E5B88, sub_1400E4B10, sub_14020119C, sub_14010F27C, SceneObject_FindByUnitIndex, sub_1401FA7D4, sub_1401FA82C, BattleRange_ApplyShape, sub_1400D9CA8, sub_1400E5A8C, sub_1400E57BC, sub_1400FB3B0, UIGuide_Set, UIGuide_Show
+- **Callees:** sub_140207880, sub_1400F5828, GUIWidget_FindFirstKind1Component2, GUINode_FindState, sub_140208BE4, Battle_FindUnitNodeAt, BattleAction_StartScript, sub_140101CC8, sub_140255D8C, BattleAction_ConfirmCommand, Battle_TimelineRefresh, Input_PauseFor, SceneTask_WaitFrame, sub_1401FF6EC, sub_1400FC64C, sub_1400F4BCC, sub_140208D04, sub_1400D9EB8, Battle_StateFrameCommon, sub_1400E5D84, sub_1400E5B88, sub_1400E4B10, sub_14020119C, sub_14010F27C, SceneObject_FindByUnitIndex, sub_1401FA7D4, sub_1401FA82C, BattleRange_ApplyShape, sub_1400D9CA8, sub_1400E5A8C, sub_1400E57BC, sub_1400FB3B0, UIGuide_Set, UIGuide_Show
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -15,7 +15,7 @@ One pass of the battle timeline's camera-focus step. It reads the shared battle 
 ## Behavior
 
 - V: the function is a switch on `dword_140D3A86C`: state 0 places the timeline on the acting unit, state 1 waits for the panel's first transition, state 2 follows action 0xDB and the cursor, and state 3 waits for the panel's second transition and dispatches the queued battle state. Any other value returns without doing anything.
-- V: the case bodies advance the scene-object states and unit-sprite depth order with `sub_140207880` and tick the event script and map-cursor alias with `sub_140236468`; state 2 does the same on both of its branches.
+- V: the case bodies advance the scene-object states and unit-sprite depth order with `sub_140207880` and tick the event script and map-cursor alias with `Battle_StateFrameCommon`; state 2 does the same on both of its branches.
 - V: state 0 calls the render manager's method dispatcher with index 145 (`sub_1400E5D84`) every pass and, on its first pass, calls `sub_1400E5B88` with 1. I: that call sets the button-guide flag at `g_CharaRenderMgr+13424` (the offset is written inside the callee, not in this body).
 - V: on its first pass state 0 sets the scroll pair (`g_CharaRenderMgr+13432` and `+13428`) to -1 and calls `sub_1400E5A8C` with -1 for the row (I: that setter writes `+13416`), reads the current pair, and resolves the unit under the three cursor tile coordinates (`dword_140C6AFB8`, `dword_140C6ADAC`, `dword_140C6AFBC`) with `Battle_FindUnitNodeAt`.
 - V: the unit's timeline index is the position of the first `g_TurnList` entry whose low five bits are not 31 and equal the unit record's byte +1; the scan covers 40 four-byte entries and stops at the dword after the list (`dword_140D40530`).
@@ -47,7 +47,7 @@ One pass of the battle timeline's camera-focus step. It reads the shared battle 
 
 ## State touched
 
-- Calls: [GUIWidget_FindFirstKind1Component2](GUIWidget_FindFirstKind1Component2.md), [GUINode_FindState](GUINode_FindState.md), [Battle_FindUnitNodeAt](Battle_FindUnitNodeAt.md), [BattleAction_StartScript](BattleAction_StartScript.md), [BattleAction_ConfirmCommand](BattleAction_ConfirmCommand.md), [Battle_TimelineRefresh](Battle_TimelineRefresh.md), [Input_PauseFor](Input_PauseFor.md), [SceneTask_WaitFrame](SceneTask_WaitFrame.md), [sub_1400F4BCC](sub_1400F4BCC.md), [sub_140236468](sub_140236468.md), [SceneObject_FindByUnitIndex](SceneObject_FindByUnitIndex.md), [BattleRange_ApplyShape](BattleRange_ApplyShape.md), [UIGuide_Set](UIGuide_Set.md), [UIGuide_Show](UIGuide_Show.md)
+- Calls: [GUIWidget_FindFirstKind1Component2](GUIWidget_FindFirstKind1Component2.md), [GUINode_FindState](GUINode_FindState.md), [Battle_FindUnitNodeAt](Battle_FindUnitNodeAt.md), [BattleAction_StartScript](BattleAction_StartScript.md), [BattleAction_ConfirmCommand](BattleAction_ConfirmCommand.md), [Battle_TimelineRefresh](Battle_TimelineRefresh.md), [Input_PauseFor](Input_PauseFor.md), [SceneTask_WaitFrame](SceneTask_WaitFrame.md), [sub_1400F4BCC](sub_1400F4BCC.md), [Battle_StateFrameCommon](Battle_StateFrameCommon.md), [SceneObject_FindByUnitIndex](SceneObject_FindByUnitIndex.md), [BattleRange_ApplyShape](BattleRange_ApplyShape.md), [UIGuide_Set](UIGuide_Set.md), [UIGuide_Show](UIGuide_Show.md)
 - Reads: [g_TurnList](../globals/g_TurnList.md), [g_CharaRenderMgr](../globals/g_CharaRenderMgr.md), [g_BattleState](../globals/g_BattleState.md), [g_BattleTileTable](../globals/g_BattleTileTable.md), [g_GameUIManager](../globals/g_GameUIManager.md), [g_InputModule](../globals/g_InputModule.md)
 - Writes: [g_CharaRenderMgr](../globals/g_CharaRenderMgr.md), [g_BattleTileTable](../globals/g_BattleTileTable.md)
 

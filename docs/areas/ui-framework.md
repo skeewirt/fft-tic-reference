@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1093, Structures: 175, Globals: 9, Registries: 35, File formats: 10, Flows: 9, Observed behaviours: 73, Tables: 233.
+Functions: 1092, Structures: 175, Globals: 9, Registries: 35, File formats: 10, Flows: 9, Observed behaviours: 73, Tables: 233.
 
-## Functions (1093)
+## Functions (1092)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -747,7 +747,6 @@ Functions: 1093, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [sub_1402083B4](../functions/sub_1402083B4.md) | `0x1402083B4` | The ending-save add-on: it shows its panel, records the cleared game through the options writer and offers the resume path. |
 | [sub_14022AFEC](../functions/sub_14022AFEC.md) | `0x14022AFEC` | Builds an item list screen: it initialises the screen-state record selected by a global screen index and fills the list cells with icons and text ids. |
 | [sub_14022F868](../functions/sub_14022F868.md) | `0x14022F868` | The action list menu: a scene task that lists a unit's actions and reads the chosen cell. |
-| [sub_140236468](../functions/sub_140236468.md) | `0x140236468` | A scene task that publishes the shared list object and keeps the selection and skip state in step. |
 | [sub_140242AFC](../functions/sub_140242AFC.md) | `0x140242AFC` | Initialises one 0x20-byte UI element: screen position, texture coordinates, size, and a packed flag word, from a source record and a rectangle. |
 | [sub_14029554C](../functions/sub_14029554C.md) | `0x14029554C` | Pure this-adjusting thunk: forwards (a1 + 16, a2, a3) to sub_1402AB5B0, the gadget event dispatcher. |
 | [sub_14029BCD4](../functions/sub_14029BCD4.md) | `0x14029BCD4` | Shows or hides one icon image slot and sets its icon by id: plays the node's Show / Hide state and, when the icon is shown, calls GuiImage_SetIconById. |

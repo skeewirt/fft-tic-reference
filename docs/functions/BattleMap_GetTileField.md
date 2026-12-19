@@ -3,7 +3,7 @@
 - **Address:** `0x140249088`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `char BattleMap_GetTileField(int field, int x, int y, int level)`
-- **Callers:** EventMoveTargets_Rewrite, sub_14021F414, sub_140236468
+- **Callers:** EventMoveTargets_Rewrite, sub_14021F414, Battle_StateFrameCommon
 - **Callees:** not recorded
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -18,7 +18,7 @@ Reads one field of a battle tile by number.
 
 ## Referenced by
 
-- Called by: [EventMoveTargets_Rewrite](EventMoveTargets_Rewrite.md), [sub_140236468](sub_140236468.md)
+- Called by: [EventMoveTargets_Rewrite](EventMoveTargets_Rewrite.md)
 
 ## Notes
 
