@@ -17,9 +17,11 @@ Every store of the battle map's model in memory has room for 4,096 faces of each
 - V: MapMesh_Load copies each group's counts and arrays from the file as they come: no count is compared with the room; the only test is the file's size, at most 7,534,452 bytes.
 - V: the per-face records of all layers lie in fixed arrays from 0x140D8ECC0 to 0x1411A3740: textured quads 32 bytes at 0x141183740 and 32 more at 0x140D8ECC0, textured triangles 24 bytes at 0x14116B740, plain quads 32 bytes at 0x14114B740; SceneColourPair_WriteVertexColours gives each draw the first face of the layer (32 x the layer's start).
 - V: the frame's draw records follow the same count: 144 bytes a textured triangle and 184 a textured quad, 4,096 of each, in two static frames (DrawFrames_Init, DrawFrame_Flip); the bucket each drawn face took is kept in word_143D12120 (triangles) and word_143D14120 (quads), 4,096 words each; the map's two draw lists are bit sets of 4,096 bits (0x142FF84A0, with 0x142FF86B0 and 0x142FF88C0 per frame).
-- V: a drawn face is also put on the mesh set's list for the frame, 16,384 entries, with no test of its room (MapMesh_QueueDrawnFace).
-- V: the draw order has 384 buckets; a face's bucket is its depth / 16 at most 380 (MapFace_BucketFromDepth).
+- V: a face drawn this frame (after the off-screen cull) is also put on the mesh set's list for the frame, 16,384 entries, with no test of its room (MapMesh_QueueDrawnFace).
+- V: the draw order has 384 buckets; a face's bucket comes from its depth measure (MapFace_BucketFromDepth: the measure / 4, between 12 and 380). Faces off screen are culled before they get one.
+- V (seen live 2026-12-18, a 28 x 28 map, both zooms): the faces drawn took buckets 145 to 229.
+- V: HdLayer_FrameUpdate walks the frame's ordering table into a per-frame stream of 0x200000 units (sub_14025B1C4), testing the room before each record.
 
 ## Open questions
 
-? what the graphics side keeps of a frame's faces, and in what room.
+None recorded.
