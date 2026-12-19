@@ -5524,6 +5524,24 @@
       },
       "doc": "docs/functions/Battle_SnapshotLiveState.md"
     },
+    "Battle_StateFrameCommon": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:b577de05e271029ff3f8875d2d0b96f0ba46f405c9fb019cfca76eadd1946301",
+            "insn_count": 48,
+            "mnemonics": "sha256:9d7c6c6926bc2c557983e3fa316a17587130b978e2d17079d3169c33b3751f01",
+            "size": 530
+          },
+          "nargs": 2,
+          "rva": "0x236468",
+          "size": 530
+        }
+      },
+      "doc": "docs/functions/Battle_StateFrameCommon.md"
+    },
     "Battle_StatusApply": {
       "area": "battle",
       "builds": {

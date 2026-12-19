@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3411 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3412 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -162,6 +162,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_ShowJobLevelUp](Battle_ShowJobLevelUp.md) | `0x1402041D8` | [Battle](../areas/battle.md) | Shows the job level-up banner over the acting unit when its action raised its job level. |
 | [Battle_ShowUnitLevelUp](Battle_ShowUnitLevelUp.md) | `0x14020401C` | [Battle](../areas/battle.md) | Shows the level-up banner over the acting unit when its action raised its unit level. |
 | [Battle_SnapshotLiveState](Battle_SnapshotLiveState.md) | `0x140279BF4` | [Save data](../areas/save-data.md) | Captures or restores the live save state the battle image carries: the item stores and the unit save records, copied between the live globals and a save work block in the direction the second argument selects. |
+| [Battle_StateFrameCommon](Battle_StateFrameCommon.md) | `0x140236468` | [Battle](../areas/battle.md) | The step many battle states run each frame: the cursor tile's height for the HUD, the event skip tick and the fade of a screen tint. |
 | [Battle_StatusApply](Battle_StatusApply.md) | `0x14030CAA8` | [Battle](../areas/battle.md) | Converts the pending status sets of one unit's action result block into applied status bits, after filtering them against the unit's innate/immunity sets. |
 | [Battle_StatusRefresh](Battle_StatusRefresh.md) | `0x14030CA00` | [Battle](../areas/battle.md) | Applies the pending status clears of a unit and recomputes the effective 40-bit status set. |
 | [Battle_StatusResolve](Battle_StatusResolve.md) | `0x14030C87C` | [Battle](../areas/battle.md) | Applies the pending status adds and removes of one battle unit: filters them, clears, sets, then settles the effects that depend on the new set. |

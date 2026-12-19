@@ -19,8 +19,9 @@ The highlight squares of a battle map (the faces of the parts that take part in 
 - V: a group holds 4,096 corners of each kind of face, so the map's own group holds at most 1,024 textured quads and 1,365 textured triangles: squares for about 1,000 tiles, both levels together.
 - V (checked over every battle map of the game with a model): every square is in the map's own group.
 - V: MapMesh_ResetFaceLight and MapMesh_CopyFaceLightToFrame set and copy the light word of group 0's faces only; the colours of every face are repainted (MapMesh_SetFaceLight 148).
+- V: seen live 2026-12-18 (a summon on an enemy, on a map whose ground lies in the map's own group and in other groups): the field dimmed the ground of every group alike and each came back to the same brightness after it (mean 152.2 / 154.6 / 151.7 before and after).
 - V: event command 152 shares all faces among groups 1 to 8 in eighths and empties group 0 (EventWork_RunCommand).
 
 ## Open questions
 
-Whether a field dimming (MapMesh_SetFaceLight, MapMesh_ResetFaceLight) leaves the faces of groups 1 to 8 with another light than group 0's: not yet seen (a summon cast on its own caster only chants, so it did not dim).
+None recorded.
