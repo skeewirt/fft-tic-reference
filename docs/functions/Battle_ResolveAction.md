@@ -31,6 +31,10 @@ the formula handler and leaves a 40-byte result record for the apply step. This 
 - V: calls the handler as `g_FormulaHandlers[formulaId]` at `0x140309F53`; formula 106 is the
   re-dispatch entry.
 - V: afterwards `sub_14030A11C` (`0x140309F78`) clamps damage/heal to 999 and clears result flags.
+- V (2026-12-19): between the handler and that clamp the formula number picks one more step: below 7 (the weapon
+  formulas) `sub_1403067D0` (`0x140309F61`); exactly 100 (`0x64`) the formula block's item word (`g_FormulaBlock +0x0A`,
+  `0x1407B077A`) is set to 0 (`0x140309F6E`, from r15, zeroed at `0x1403099FF`); any other formula goes straight on. The
+  number tested is the one the dispatch used (`dil`), not one a handler runs inside itself.
 - V: the result record is not applied here; `BattleAct_NoEffectStep` reads it later.
 - V (2026-11-10): the working pointers are set from the arguments: 0x14186AF78 = the record of the request's actor slot (request byte 0), g_BattleActingUnit (0x14186AF68) = the record of the target slot (the second argument); when the battle-state gate 0x14186AF9C is non-zero, sub_1403095E4 (the reaction executor) runs first and a non-zero answer ends the resolve through Action_SetWeaponItem.
 - V: the ability id is the request's word +2 (stored in the formula block's word +8 at 0x1407B0778; the two writes are at 0x140309B6A and 0x140309C42); the 20-byte action row is copied to 0x1407B0794 (the row of the id, or row 0 for an id above 0x16F, a compare with 0x170; the second copy for kinds 0, 3, 6 and 7 happens only for an id below 368, else the default formula 1 is used).
