@@ -25,7 +25,7 @@ Weapon attack that can cast a spell: the whole weapon attack, and on the 19 perc
 
 ```text
 Hit: physical evade (Formula_PhysicalEvadeGate)
-Damage: as formula 1 (weapon type A and B, + weapon bonus, modifiers, critical, A x B, element)
+Damage: as formula 1 (weapon type A and B, + Charge bonus, modifiers, critical, A x B, element)
 On the 19 % roll: follow-up ability = weapon record byte +7
 ```
 

@@ -14,7 +14,7 @@ The whole stock weapon attack as one unit (formulas 1 and 2): weapon stat, bonus
 
 ## Behavior
 
-- V: calls Formula_WeaponAB (sets A and B from the weapon type), then A += the byte at g_FormulaBlock +0x17 (weapon bonus).
+- V: calls Formula_WeaponAB (sets A and B from the weapon type), then A += the byte at g_FormulaBlock +0x17 (Charge bonus).
 - V: then Formula_ElemBoostWeapon, Formula_PhysMods, Formula_CritRoll, Formula_DamageAB and Formula_ElementAffinity with the weapon element (0x1407B07AE).
 - V: when R+0 is 0 it returns true; otherwise it calls Formula_FinalizeAbsorb and returns the result of Formula_StatusChance19.
 
@@ -28,7 +28,7 @@ The whole stock weapon attack as one unit (formulas 1 and 2): weapon stat, bonus
 
 ## Notes
 
-Source: block B45 (PhysAttackFull). 90 bytes, read whole. Callers: Formula_01_NormalAttack, sub_140307140 (formula 2). Crosscheck: the weapon bonus (block +0x17) is the byte at 0x1407B0787, a RIP-relative operand.
+Source: block B45 (PhysAttackFull). 90 bytes, read whole. Callers: Formula_01_NormalAttack, sub_140307140 (formula 2). Crosscheck: the Charge bonus (block +0x17) is the byte at 0x1407B0787, a RIP-relative operand.
 
 ## Open questions
 

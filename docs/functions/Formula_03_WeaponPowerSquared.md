@@ -11,11 +11,11 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Weapon power squared: A = WP + weapon bonus, B = WP, through the physical modifiers and the critical roll, with no hit roll of its own.
+Weapon power squared: A = WP + Charge bonus, B = WP, through the physical modifiers and the critical roll, with no hit roll of its own.
 
 ## Behavior
 
-- V: B (g_FormulaBlock +2) = the weapon power byte 0x1407B07AC; A (+0) = the same byte plus the weapon bonus byte (g_FormulaBlock +0x17, read as the low byte of the word at 0x1407B0787).
+- V: B (g_FormulaBlock +2) = the weapon power byte 0x1407B07AC; A (+0) = the same byte plus the Charge bonus byte (g_FormulaBlock +0x17, read as the low byte of the word at 0x1407B0787).
 - V: then Formula_PhysMods, Formula_CritRoll and Formula_DamageAB; no evade or hit call in the body.
 - V: Battle_ResolveAction copies inflict row 0 for formula 3 instead of the weapon's own row (FormulaBlock +0x0D).
 - I: the stock users are three guns, so a gun's damage does not depend on the wielder's PA.
@@ -23,7 +23,7 @@ Weapon power squared: A = WP + weapon bonus, B = WP, through the physical modifi
 ## Calculation
 
 ```text
-A = WP + weapon bonus (g_FormulaBlock +0x17)
+A = WP + Charge bonus (g_FormulaBlock +0x17)
 B = WP
 Damage = A x B after Formula_PhysMods and Formula_CritRoll
 (no evade roll in this handler; status from inflict row 0)

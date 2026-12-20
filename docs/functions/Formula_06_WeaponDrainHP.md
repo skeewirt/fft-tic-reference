@@ -16,7 +16,7 @@ Weapon attack that drains HP: the weapon-type damage, and the caster gains what 
 ## Behavior
 
 - V: Formula_PhysicalEvadeGate first; a miss ends the handler.
-- V: Formula_WeaponAB, A += the weapon bonus (the low byte of the word at 0x1407B0787, g_FormulaBlock +0x17), Formula_PhysMods, Formula_CritRoll, Formula_DamageAB, then Formula_DrainHP.
+- V: Formula_WeaponAB, A += the Charge bonus (the low byte of the word at 0x1407B0787, g_FormulaBlock +0x17), Formula_PhysMods, Formula_CritRoll, Formula_DamageAB, then Formula_DrainHP.
 - V: no element step and no status roll in this body.
 - I: the stock users are one sword and one harp.
 
@@ -24,7 +24,7 @@ Weapon attack that drains HP: the weapon-type damage, and the caster gains what 
 
 ```text
 Hit: physical evade (Formula_PhysicalEvadeGate)
-A, B from the weapon type, A += weapon bonus
+A, B from the weapon type, A += Charge bonus
 Damage = A x B after Formula_PhysMods and Formula_CritRoll
 The caster heals the same amount (Formula_DrainHP)
 ```
