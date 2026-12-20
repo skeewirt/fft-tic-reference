@@ -16,6 +16,9 @@ Resets the party-wide item state for a new game or a partial reset: the roster m
 
 - V: the function takes one integer mode. Mode 0 calls sub_14027528C with 2; mode 2 calls sub_1402841D0 with 254; every other mode skips both calls.
 - V: it writes a 0xFF byte into 54 records spaced 600 bytes apart starting at 0x1411A7D11 (the per-unit roster markers, byte +1 of each record).
+- V (seen live 2026-12-19): it also runs during Change Formation and Retry. A write watch on one badge pair caught the
+  0x0101 fill (`0x1402845C2`) at the Retry, followed by block copies that wrote the pair again (the battle's saved state
+  being put back).
 - V: one bound register holding 261 (0x105) drives three separate clears: the 261 inventory counts at 0x1411A7C00, the 261 Poachers' Den stock bytes at 0x1411A7700, and the 261 two-byte badge pairs at 0x1411A7810.
 - V: the badge pairs are filled with 0x0101, not zero, so a new game starts with both badge bytes set for every id.
 - V: 128 bytes (0x80) at 0x1411A7680 are zeroed after the inventory and den clears and before the badge fill.
