@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-518 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+520 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -367,6 +367,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [ResumedBattleRestoresUnitRecordsWithoutUnpack](ResumedBattleRestoresUnitRecordsWithoutUnpack.md) | resuming a battle from an autosave: where the live unit records come from | A battle resumed from an autosave gets its live unit records (g_UnitSaveData) from the battle snapshot region through Battle_RestoreSceneVars, and SaveWork_UnpackToLive does not run for it: the resume entry unpacks... |
 | [ResumeLoadsTheLookStateTwice](ResumeLoadsTheLookStateTwice.md) | engine (battle resume) | A battle resumed from a payload copies the payload twice around the scene-variable restore, builds no scene unit but restores the scene-unit records whole, and rebuilds existing scene units from the restored slot and... |
 | [RetryClearsTheItemStoresThenRestoresTheBattleSnapshot](RetryClearsTheItemStoresThenRestoresTheBattleSnapshot.md) | Change Formation and Retry in a battle: where the party's item counts come from | A Retry first clears the item stores with GameState_ResetParty and then writes them back from the battle snapshot taken when the battle began (Battle_SnapshotLiveState, direction 1). |
+| [ReviveAndTraitorInOneHit](ReviveAndTraitorInOneHit.md) | battle, a result that revives a KO'd enemy and makes it a Traitor in the same hit | A KO'd enemy that is revived and gets Traitor in one result gets up on the caster's side: it is listed as a guest, acts on its own, attacks its former side, and the game shows its Entice tutorial. |
 | [RumourNewFlagsAreIndexedByTheLowByteOfTheId](RumourNewFlagsAreIndexedByTheLowByteOfTheId.md) | engine (tavern rumours) | Every reader and the writer of the rumour new flags guards the index with a test of the LOW BYTE of the id (taken as a signed byte, it must be 0..63, and that byte is the index), so an id whose low byte is 0..63... |
 | [RumourReadWritesEventVariables](RumourReadWritesEventVariables.md) | engine (tavern) | Reading a rumour that has a counter raises the counter once and then writes the event variables listed in its row; the variable number 102 is a prefix, not a variable. |
 | [RuntimeJobListCanLiveInAnyBlockWithinReach](RuntimeJobListCanLiveInAnyBlockWithinReach.md) | engine (runtime job list) | Every reference to g_RuntimeJobList is a 32-bit displacement (four rip-relative `lea`, six reads through the image base plus a sign-extended index), the list is in the zero-filled tail of the data section and no data... |
@@ -474,6 +475,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [TransitionRowColumns](TransitionRowColumns.md) | engine (Transition table 100) | What the Transition row columns do in the screen fade. |
 | [TrapKindFourTakesTheMissingHp](TrapKindFourTakesTheMissingHp.md) | engine (Move-Find trap kind 4) | Trap kind 4 deals the unit's missing HP x (95..105) / 100, then at least 1 and at most 999. |
 | [TurnOrderEntryKeepsNineBitsOfTheAbility](TurnOrderEntryKeepsNineBitsOfTheAbility.md) | engine | A turn-order entry keeps 9 bits of the pending ability (byte 1 plus bit 7 of byte 0 for 256), so the combat timeline names an ability of 512 or more by the stock ability 256 + its low byte (512 = Vengeance). |
+| [TurnStartWaitsForTheUnitSprite](TurnStartWaitsForTheUnitSprite.md) | battle, the start of any unit's turn (player, guest or enemy) | Before a unit's turn goes on to its command menu or its AI, the battle sits in state 17 until the unit's scene object (its sprite) reports it is still; a sprite that never settles holds the battle there. |
 | [TwentyOneUnitsNeedSixPerSlotStoresWidened](TwentyOneUnitsNeedSixPerSlotStoresWidened.md) | engine (battle units, drawing, AI, Enhanced HD) | A battle can hold all 21 battle unit records on the field with 21 distinct looks once six stores sized for 16 drawing slots, 15 looks or 16 AI numbers are widened: the scene units, the look pool (and its face... |
 | [TwoDeploymentAreasShareOneCapacity](TwoDeploymentAreasShareOneCapacity.md) | engine (battle deployment, two squads) | A battle with two deployment areas adds the two areas' counts into one capacity, which the commence check still holds to 1..5; stock scenario rows whose two counts add up to 6 or 7 exist but cannot pass that check. |
 | [UIAbilityIconTableUnread](UIAbilityIconTableUnread.md) | engine (UIAbilityIcon table 31) | The UIAbilityIcon table has no reader in the executable. |

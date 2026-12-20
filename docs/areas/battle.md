@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 745, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 165, Tables: 94.
+Functions: 745, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 167, Tables: 94.
 
 ## Functions (745)
 
@@ -958,7 +958,7 @@ Functions: 745, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (165)
+## Observed behaviours (167)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1088,6 +1088,7 @@ Functions: 745, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [RandomEncounterRowByte22IsTheBattleMapId](../behaviors/RandomEncounterRowByte22IsTheBattleMapId.md) | engine (random battle start) | A random battle at a battleground takes its battle map from byte 22 of the encounter row, not from a scenario setup record: the row's byte 22 becomes variable 51 when the world-map screen ends, the chosen formation... |
 | [RangeOverlayHasNoMiddleFromEightToFifteen](../behaviors/RangeOverlayHasNoMiddleFromEightToFifteen.md) | engine (battle AI) | The AI's range overlay for a range of 8 to 15 is a ring: the rows near its centre are empty, because the table of row masks holds only half-widths 0 to 7. |
 | [ReraiseHpIsATenth](../behaviors/ReraiseHpIsATenth.md) | engine (status 18, Reraise) | A KO'd unit with Reraise gets up with max HP / 10, at least 1. |
+| [ReviveAndTraitorInOneHit](../behaviors/ReviveAndTraitorInOneHit.md) | battle, a result that revives a KO'd enemy and makes it a Traitor in the same hit | A KO'd enemy that is revived and gets Traitor in one result gets up on the caster's side: it is listed as a guest, acts on its own, attacks its former side, and the game shows its Entice tutorial. |
 | [ScenarioMapStateIsOnlyAMapVariationSelector](../behaviors/ScenarioMapStateIsOnlyAMapVariationSelector.md) | engine (scene variable 48) | The map state (0..15) of a scenario setup record, scene variable 48, has two readers only: the Map row variation selector and the mesh set that remembers it. |
 | [ScenarioRamzaRequiredRule](../behaviors/ScenarioRamzaRequiredRule.md) | engine (deployment screen, scene variable 511) | A scenario setup record with a deployment area and the Ramza flag set makes the deployment screen place party member 0 first and refuse to start the battle without that member. |
 | [ScenarioSetupRecordFeedsTheBattleSceneVariables](../behaviors/ScenarioSetupRecordFeedsTheBattleSceneVariables.md) | engine (scene entry of an event or battle) | When a scene starts, the routine that applies the scenario setup record finds the record of the current event number (scene variable 39) in the 24-byte table of 887 records and writes the scene variables the battle... |
@@ -1117,6 +1118,7 @@ Functions: 745, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md) | engine (battle map size) | Outside the range and move builders and the AI, the level of a tile enters its number or address in three ways: a shift by 8, the upper half named in a displacement (+0x800 bytes), or a test against 0x100. |
 | [TrapKindFourTakesTheMissingHp](../behaviors/TrapKindFourTakesTheMissingHp.md) | engine (Move-Find trap kind 4) | Trap kind 4 deals the unit's missing HP x (95..105) / 100, then at least 1 and at most 999. |
 | [TurnOrderEntryKeepsNineBitsOfTheAbility](../behaviors/TurnOrderEntryKeepsNineBitsOfTheAbility.md) | engine | A turn-order entry keeps 9 bits of the pending ability (byte 1 plus bit 7 of byte 0 for 256), so the combat timeline names an ability of 512 or more by the stock ability 256 + its low byte (512 = Vengeance). |
+| [TurnStartWaitsForTheUnitSprite](../behaviors/TurnStartWaitsForTheUnitSprite.md) | battle, the start of any unit's turn (player, guest or enemy) | Before a unit's turn goes on to its command menu or its AI, the battle sits in state 17 until the unit's scene object (its sprite) reports it is still; a sprite that never settles holds the battle there. |
 | [TwentyOneUnitsNeedSixPerSlotStoresWidened](../behaviors/TwentyOneUnitsNeedSixPerSlotStoresWidened.md) | engine (battle units, drawing, AI, Enhanced HD) | A battle can hold all 21 battle unit records on the field with 21 distinct looks once six stores sized for 16 drawing slots, 15 looks or 16 AI numbers are widened: the scene units, the look pool (and its face... |
 | [TwoDeploymentAreasShareOneCapacity](../behaviors/TwoDeploymentAreasShareOneCapacity.md) | engine (battle deployment, two squads) | A battle with two deployment areas adds the two areas' counts into one capacity, which the commence check still holds to 1..5; stock scenario rows whose two counts add up to 6 or 7 exist but cannot pass that check. |
 | [UnitLightPictures](../behaviors/UnitLightPictures.md) | engine (unit drawing on battle maps) | Units are not lit by the scene's lights: their light is in eight pictures of the map, four numbers for each tile and each quarter the camera can stand in. |
