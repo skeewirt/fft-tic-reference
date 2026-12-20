@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3421 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3422 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -2502,6 +2502,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_1400DC4C8](sub_1400DC4C8.md) | `0x1400DC4C8` | [Unit data](../areas/unit-data.md) | One of the battle targeting predicates: it decides whether a unit (or its target list) qualifies, and in this variant it accepts only a Mime and then walks the unit's stored target list through the caller's callback. |
 | [sub_1400DDC70](sub_1400DDC70.md) | `0x1400DDC70` | [Unit data](../areas/unit-data.md) | The complement of the Mime predicate: it accepts a battle unit that is not a Mime and carries a particular marker, then walks the target list looking for an entry that is flagged. |
 | [sub_1400E615C](sub_1400E615C.md) | `0x1400E615C` | [Battle](../areas/battle.md) | A guarded variant of the item-row text setter: it forwards an item id and four caller values to the item-row builder, but only when three UI subsystems are alive and the caller's kind is the one it serves. |
+| [sub_1400EAFD0](sub_1400EAFD0.md) | `0x1400EAFD0` | [UI framework](../areas/ui-framework.md) | Draws one award entry of a won battle on the victory page's spoils panel. |
 | [sub_1400ED328](sub_1400ED328.md) | `0x1400ED328` | [UI framework](../areas/ui-framework.md) | Publishes a built list to the UI: it checks that the UI list module is open and hands the list parameters to the module's list setter with a "publish" flag. |
 | [sub_1400ED3E8](sub_1400ED3E8.md) | `0x1400ED3E8` | [Items and shops](../areas/items.md) | Returns the equip screen's current slot selector: the byte at the UI object's `+0xF1C`, or 0 when the UI module is not up. |
 | [sub_1400ED4BC](sub_1400ED4BC.md) | `0x1400ED4BC` | [Items and shops](../areas/items.md) | Returns the item screen's current list mode: the dword at the UI object's `+0x12EC`, or 0 when the module is not up. |

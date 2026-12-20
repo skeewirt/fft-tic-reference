@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1092, Structures: 175, Globals: 9, Registries: 35, File formats: 10, Flows: 9, Observed behaviours: 73, Tables: 233.
+Functions: 1093, Structures: 175, Globals: 9, Registries: 35, File formats: 10, Flows: 9, Observed behaviours: 73, Tables: 233.
 
-## Functions (1092)
+## Functions (1093)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -711,6 +711,7 @@ Functions: 1092, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [Str_Format](../functions/Str_Format.md) | `0x1400261CC` | snprintf-style formatter (thin wrapper around sub_140026084). |
 | [StringHandle_Release](../functions/StringHandle_Release.md) | `0x140026D9C` | Frees a {allocator, pointer} string-like member. |
 | [sub_14002620C](../functions/sub_14002620C.md) | `0x14002620C` | A bounded string copy: it moves a source string into a caller buffer, stopping at either the destination capacity or an explicit source limit, and terminates the result. |
+| [sub_1400EAFD0](../functions/sub_1400EAFD0.md) | `0x1400EAFD0` | Draws one award entry of a won battle on the victory page's spoils panel. |
 | [sub_1400ED328](../functions/sub_1400ED328.md) | `0x1400ED328` | Publishes a built list to the UI: it checks that the UI list module is open and hands the list parameters to the module's list setter with a "publish" flag. |
 | [sub_1400EEC18](../functions/sub_1400EEC18.md) | `0x1400EEC18` | The handler for a scene message word: it resolves the 5-bit class and 11-bit index of the word and dispatches to the text setter of that class. |
 | [sub_1400F4BCC](../functions/sub_1400F4BCC.md) | `0x1400F4BCC` | Plays a UI sound cue: looks key soundKey up in UI table 0x45 and starts the sound the row names, dispatching on the row's type word. |

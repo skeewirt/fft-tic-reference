@@ -17,7 +17,8 @@ Gives the party the spoils of a won battle: the units' gil and items, through an
 - V: calls BattleSpoils_Collect on the block at 0x14376CEE0, then builds an award list (count dword_14376CD38; per entry a kind dword at 0x14376CF20, a value at 0x14376CF60 and a sale value at 0x14376CFA0): first the gil of spoils +44 (kind 1) when it is not 0, then each listed item (kind 0).
 - V: for each item: when Item_CountOwnedAndEquipped says 99 or more are held, a quarter of the item's price (Item_GetRecord word +8, shifted right by 2) is stored as the entry's sale value and added to the gil (scene variable 44); otherwise the item's count in g_InventoryCounts goes up by 1.
 - V: the gil entry adds its value to scene variable 44 (the gil).
-- I: the award list is what the victory page lists as the spoils.
+- V: the award list is what the victory page lists as the spoils: its one caller, the victory page task sub_1402C53F0 (call at 0x1402C54AA), calls it first and then passes each entry's kind and value to sub_1400EAFD0, which draws entries 0..3 only.
+- V: the kind, value and sale arrays are 0x40 bytes apart, so the list holds 16 entries; the page shows four of them.
 
 ## State touched
 
@@ -26,6 +27,7 @@ Gives the party the spoils of a won battle: the units' gil and items, through an
 
 ## Referenced by
 
+- Called by: [sub_1402C53F0](sub_1402C53F0.md)
 - Observed behaviours: [EntryUnitsCarryVictorySpoils](../behaviors/EntryUnitsCarryVictorySpoils.md), [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md)
 
 ## Notes
@@ -34,4 +36,4 @@ The level gil (spoils +48) is not paid here: the victory page task adds it to sc
 
 ## Open questions
 
-? the reader of the award list (the victory page's spoils lines).
+? whether a battle can list more than 16 entries (gil plus up to 21 collected items would be 22; no bound check was seen in the loop).

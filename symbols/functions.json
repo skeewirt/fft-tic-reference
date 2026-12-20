@@ -54356,6 +54356,24 @@
       },
       "doc": "docs/functions/sub_1400E615C.md"
     },
+    "sub_1400EAFD0": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:c566b3f4e1f858cb014ffce62f6634855e65db3024e52493af98620ddda48de7",
+            "insn_count": 33,
+            "mnemonics": "sha256:3880a8923f793147a29bc5cfc65ab302c0dcd8957153e9bdea1e66aa5c251ff7",
+            "size": 120
+          },
+          "nargs": 4,
+          "rva": "0xeafd0",
+          "size": 120
+        }
+      },
+      "doc": "docs/functions/sub_1400EAFD0.md"
+    },
     "sub_1400ED328": {
       "area": "ui-framework",
       "builds": {
