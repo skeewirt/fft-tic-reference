@@ -53,7 +53,7 @@ Functions: 161, Globals: 2, Observed behaviours: 6.
 | [Formula_38_StealEquipment](../functions/Formula_38_StealEquipment.md) | `0x140307FCC` | Steal equipment: an equipment-slot check then a Speed-based hit; success steals the item. |
 | [Formula_39_StealGil](../functions/Formula_39_StealGil.md) | `0x140308098` | Steal Gil: a physical evade check and a Speed-based hit, then a gil transfer. |
 | [Formula_40_StealEXP](../functions/Formula_40_StealEXP.md) | `0x1403080F8` | Steal EXP: a physical evade check and a Speed-based hit, then a CT/EXP modifier. |
-| [Formula_41_StealHeartCharm](../functions/Formula_41_StealHeartCharm.md) | `0x140308208` | Charm: a chance of MA + X (zodiac only, no Faith); on success, when caster and target are on different sides, the ability's status through Formula_56. |
+| [Formula_41_StealHeartCharm](../functions/Formula_41_StealHeartCharm.md) | `0x140308208` | Charm: a chance of MA + X (zodiac only, no Faith); on success, when caster and target differ in sex (male, female, monster), the ability's status through Formula_56. |
 | [Formula_42_Speechcraft](../functions/Formula_42_Speechcraft.md) | `0x140308284` | Talk: a target with the refusing reaction may refuse on a Brave roll; then a chance of MA + X (zodiac only, no Faith) and an effect chosen by the ability id. |
 | [Formula_43_RendStats](../functions/Formula_43_RendStats.md) | `0x1403083F4` | Stat lowering by force: the physical evade gate, then a chance of PA + Y with the physical modifiers; on success the stat the ability id selects drops by X. No damage. |
 | [Formula_44_RendMP](../functions/Formula_44_RendMP.md) | `0x140308448` | MP damage by force: the physical evade gate, a chance of PA + Y with the physical modifiers, then MP damage of Y percent of the target's max MP. |
@@ -78,7 +78,7 @@ Functions: 161, Globals: 2, Observed behaviours: 6.
 | [Formula_63_AimedShotSpeedBased](../functions/Formula_63_AimedShotSpeedBased.md) | `0x140308A70` | Aimed Shot: a Speed-based hit check that inflicts a status. |
 | [Formula_64_SealEvil](../functions/Formula_64_SealEvil.md) | `0x140308ABC` | Seal Evil: a Speed-based hit check that only affects undead targets. |
 | [Formula_65_CelestialStasis](../functions/Formula_65_CelestialStasis.md) | `0x140308B24` | Celestial Stasis: a magic hit check that fails when caster and target share a zodiac sign. |
-| [Formula_66_ConstructPhysical](../functions/Formula_66_ConstructPhysical.md) | `0x140308B7C` | Construct physical: a primary PA x Y hit plus a secondary PA x Y / X hit. |
+| [Formula_66_ConstructPhysical](../functions/Formula_66_ConstructPhysical.md) | `0x140308B7C` | Construct physical: the target takes PA x Y (after the zodiac step) and the user takes that amount / X. |
 | [Formula_67_MissingHPDamage](../functions/Formula_67_MissingHPDamage.md) | `0x1403060D8` | Missing HP damage: uses the caster's missing HP, with no hit check. |
 | [Formula_68_CurrentMPDamage](../functions/Formula_68_CurrentMPDamage.md) | `0x1403060F8` | Current MP damage: deals damage equal to the target's current MP, with no hit check. |
 | [Formula_69_MissingHPAlt](../functions/Formula_69_MissingHPAlt.md) | `0x140306114` | Missing HP (alternate): uses the target's missing HP, with no hit check. |
