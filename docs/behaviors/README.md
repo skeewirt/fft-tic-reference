@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-517 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+518 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -508,6 +508,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [UsableAbilityListLearnedBitGroup](UsableAbilityListLearnedBitGroup.md) | engine | The usable-ability list reads a unit's learned bits per job group. |
 | [UserSituationRowHasThreeCheckSlots](UserSituationRowHasThreeCheckSlots.md) | engine (conditions) | A UserSituation entry holds exactly three check slots; each slot has a check type, a subject, a second subject, two values and a blocking result. |
 | [VertexColourBytesTruncated](VertexColourBytesTruncated.md) | engine (UI node colours) | A UI node's vertex colour reaches the shader as bytes: each channel is the product of the node colour and its opacity, truncated to an integer. |
+| [VictoryPageSpoilsPanel](VictoryPageSpoilsPanel.md) | the SPOILS OF WAR panel of the victory page | How the victory page lays out and fills its spoils: a gil row and four award rows, found by name, filled by one drawer. |
 | [VoiceBankIndex](VoiceBankIndex.md) | sound/voice/*.sab, nxd.VoicePattern, nxd.UnitVoice, nxd.BattleVoice, nxd.FacilityVoicePattern, nxd.BattleVoiceGroupRate and the text tables | The 14,355 voice banks are 171 multi-cue unlines banks (sparse cue slots with 1..10 takes) and 14,051 per-line banks (one sound each); 14,208 PZD voiced lines map to them, including 6,783... |
 | [VoicePatternChoice](VoicePatternChoice.md) | engine (Job, CharaName, VoicePatternSituation, VoicePattern) | How the game chooses the voice pattern of a unit: the job's pattern first, else the character's, which is either direct or the first met row of a situation set. |
 | [WarriorsGuildCandidatesAreMadeEachVisit](WarriorsGuildCandidatesAreMadeEachVisit.md) | engine (Warriors' Guild recruit list) | The Warriors' Guild's recruit list is 15 candidate records of 564 bytes at 0x1408E6CB0 (the first 564 bytes of a save record's layout), made by Guild_MakeCandidates once per visit of the town (at the first Recruit... |

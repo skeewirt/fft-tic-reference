@@ -25,6 +25,7 @@ Draws one award entry of a won battle on the victory page's spoils panel.
 ## Referenced by
 
 - Called by: [sub_1402C53F0](sub_1402C53F0.md)
+- Observed behaviours: [VictoryPageSpoilsPanel](../behaviors/VictoryPageSpoilsPanel.md)
 
 ## Open questions
 

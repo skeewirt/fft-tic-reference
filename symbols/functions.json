@@ -55292,6 +55292,42 @@
       },
       "doc": "docs/functions/sub_14013F71C.md"
     },
+    "sub_140141694": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 10,
+            "calls": "sha256:daf5ebcb73cbc8e8da2f4edad64b748e677472dfd8e8ebc0f39cc8f21d1f44f8",
+            "insn_count": 48,
+            "mnemonics": "sha256:3079a055987102610015f36ece07dd0e785e4730faa59ae47dca406435f414eb",
+            "size": 1569
+          },
+          "nargs": 1,
+          "rva": "0x141694",
+          "size": 1569
+        }
+      },
+      "doc": "docs/functions/sub_140141694.md"
+    },
+    "sub_140141F34": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:8cd1279a96066cdbed7ba82d6192b81e008f6a58c528cfbac3eeba4e5ed5a078",
+            "insn_count": 48,
+            "mnemonics": "sha256:e41824acf59f759a0f22ecea08ff3646eb3deb6f3dbffd0b8f0956df31ce6825",
+            "size": 222
+          },
+          "nargs": 2,
+          "rva": "0x141f34",
+          "size": 222
+        }
+      },
+      "doc": "docs/functions/sub_140141F34.md"
+    },
     "sub_140142014": {
       "area": "ui-framework",
       "builds": {

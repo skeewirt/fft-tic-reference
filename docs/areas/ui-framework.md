@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1093, Structures: 175, Globals: 9, Registries: 35, File formats: 10, Flows: 9, Observed behaviours: 73, Tables: 233.
+Functions: 1095, Structures: 175, Globals: 9, Registries: 35, File formats: 10, Flows: 9, Observed behaviours: 74, Tables: 233.
 
-## Functions (1093)
+## Functions (1095)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -736,6 +736,8 @@ Functions: 1093, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [sub_140117684](../functions/sub_140117684.md) | `0x140117684` | Builds a three-line text list for one entry: a UI text, the place name of a location and a signed number. |
 | [sub_140134B54](../functions/sub_140134B54.md) | `0x140134B54` | Focus-change handler (slot 27) of the UnitStatusHoroscopeAffinity addon: activates / deactivates the addon when focus enters or leaves id 1111 / 1517. |
 | [sub_14013DD70](../functions/sub_14013DD70.md) | `0x14013DD70` | Fades a guide slot in or out: finds the slot of row `row`, sets its node visible byte and plays Gauge_on / Gauge_off. |
+| [sub_140141694](../functions/sub_140141694.md) | `0x140141694` | Binds the victory page: its root, the spoils panel's five text slots, the title text and the page's states. |
+| [sub_140141F34](../functions/sub_140141F34.md) | `0x140141F34` | Finds a row of the victory page's spoils panel by its number. |
 | [sub_140142014](../functions/sub_140142014.md) | `0x140142014` | Builds one row of an item list: its name text, the item's small picture path and the parts that draw them. |
 | [sub_14014D57C](../functions/sub_14014D57C.md) | `0x14014D57C` | Fills a selection panel from one item: clears its text, stores the id, updates a named node, and sets the small item picture and name on the panel's parts. |
 | [sub_140197BCC](../functions/sub_140197BCC.md) | `0x140197BCC` | The new-item flag handler for the item screens: it clears or focuses the per-item new-arrival flag that marks an item the player has not looked at yet. |
@@ -1365,7 +1367,7 @@ Functions: 1093, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [TitleMenuAction](../flows/TitleMenuAction.md) | From a press on a title menu row to the action: the button event reaches the agent, which dispatches on the row's kind. |
 | [UIAgentLifecycle](../flows/UIAgentLifecycle.md) | From the manager's construction to its teardown: the 184-byte manager is built once, fills a 54-slot agent vector, attaches addons to agents, ticks them each frame, changes their states, and finally deletes every... |
 
-## Observed behaviours (73)
+## Observed behaviours (74)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1435,6 +1437,7 @@ Functions: 1093, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [UIStateClock](../behaviors/UIStateClock.md) | every UIB state (timeline) | How the clock of a UI state runs: real elapsed time per UI frame (never less than 1/60 s), summed in single precision, frame = time * 60.0 as a float; the end or a loop resets frame and time and drops the overshoot. |
 | [UiTableColumnsNeverRead](../behaviors/UiTableColumnsNeverRead.md) | engine (table readers) | No code reads the first dword of UIKeyAssign, UIPadDefine, Icon, SystemBonusEntitlement, UIButtonGuide, BattleVoiceGroupRate and the other UI rows read here; the tables DebugMap (78) and DebugFIdSound (89) are never... |
 | [UnitListSortDirection](../behaviors/UnitListSortDirection.md) | engine (unit list screen) | The CharacterSortInfo row of the sort kind says whether the unit list sorts in the plain or the reversed order. |
+| [VictoryPageSpoilsPanel](../behaviors/VictoryPageSpoilsPanel.md) | the SPOILS OF WAR panel of the victory page | How the victory page lays out and fills its spoils: a gil row and four award rows, found by name, filled by one drawer. |
 | [WidgetRootsAreLayers](../behaviors/WidgetRootsAreLayers.md) | every UI widget (the Job Tree, the finger cursor, the footer guides) | Every widget's root component is drawn into its own layer record, whether or not it has an effect: the renderer's feature byte at r+606621 is 1 from the initialiser and the widget byte at +83 is 1 for all 51 widgets... |
 | [WorldMapFooterTravelHereOrEnterSettlement](../behaviors/WorldMapFooterTravelHereOrEnterSettlement.md) | World map, cursor on a settlement | With the map cursor on a settlement, the footer offers 'Travel Here' (and 'Center on Ramza') when Ramza stands elsewhere, and 'Enter Settlement' when he stands on it. |
 | [WorldMapLocationsAndBattleEntry](../behaviors/WorldMapLocationsAndBattleEntry.md) | world map free roam, Locations list, travel to a battleground, battle deployment | How a battle is entered from the world map, and which screens and memory fields show it, as seen live. |

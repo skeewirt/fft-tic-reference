@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3422 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3424 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -2554,6 +2554,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_140134DA8](sub_140134DA8.md) | `0x140134DA8` | [Items and shops](../areas/items.md) | Resolves one row of a small UI table from the key held on a screen object and a mode index, and returns the row's dword at `+0x0C`. |
 | [sub_14013DD70](sub_14013DD70.md) | `0x14013DD70` | [UI framework](../areas/ui-framework.md) | Fades a guide slot in or out: finds the slot of row `row`, sets its node visible byte and plays Gauge_on / Gauge_off. |
 | [sub_14013F71C](sub_14013F71C.md) | `0x14013F71C` | [Battle](../areas/battle.md) | Runs the guest-join announcement panel of a unit and clears its guest-join flag. |
+| [sub_140141694](sub_140141694.md) | `0x140141694` | [UI framework](../areas/ui-framework.md) | Binds the victory page: its root, the spoils panel's five text slots, the title text and the page's states. |
+| [sub_140141F34](sub_140141F34.md) | `0x140141F34` | [UI framework](../areas/ui-framework.md) | Finds a row of the victory page's spoils panel by its number. |
 | [sub_140142014](sub_140142014.md) | `0x140142014` | [UI framework](../areas/ui-framework.md) | Builds one row of an item list: its name text, the item's small picture path and the parts that draw them. |
 | [sub_14014D57C](sub_14014D57C.md) | `0x14014D57C` | [UI framework](../areas/ui-framework.md) | Fills a selection panel from one item: clears its text, stores the id, updates a named node, and sets the small item picture and name on the panel's parts. |
 | [sub_140153CA0](sub_140153CA0.md) | `0x140153CA0` | [Items and shops](../areas/items.md) | Binds one item or ability to a UI cell: it sets the cell's icon path and name from a 16-bit text id, reads the inventory count for an item, and records the cell state. |
