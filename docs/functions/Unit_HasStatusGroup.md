@@ -20,7 +20,21 @@ Tests whether a unit carries any status of one of the ten party-wide status grou
 - V: a group index outside 0..9 is not bounded by this body; the address arithmetic simply reads whatever follows the mask table.
 - V: the masks are built once by Status_BuildFlagMasks; this function only reads them.
 - I: group 3 is the Crystal/Stone/Chest/Stop/Sleep set used by the turn-start status check, and group 4 is the "can learn" test.
-- ?: the meaning of the remaining eight groups; the mask bytes are data and were not decoded here.
+- V (read live 2026-12-21, a battle): the masks, a status id n being bit 0x80 >> n % 8 of byte n / 8:
+  - group 0 (mask 0x60C5000000): Crystal, KO, Stone, Traitor, Vampire, Chest.
+  - group 1 (mask 0x4041000000): Crystal, Traitor, Chest.
+  - group 2 (mask 0x4001000000): Crystal, Chest.
+  - group 3 (mask 0x4081000210): Crystal, Stone, Chest, Stop, Sleep.
+  - group 4 (mask 0x64950E0214): Crystal, KO, Jumping, Stone, Confusion, Vampire, Chest, Berserk, Chicken, Toad, Stop,
+    Sleep, Disable. Readying is not in it.
+  - group 5 (mask 0x70D5060035): Crystal, KO, Undead, Stone, Traitor, Confusion, Vampire, Chest, Chicken, Toad, Charmed,
+    Sleep, Disable, Doom.
+  - group 6 (mask 0x70C5060021): Crystal, KO, Undead, Stone, Traitor, Vampire, Chest, Chicken, Toad, Charmed, Doom.
+  - group 7 (mask 0x00381E023C): Blindness, Confusion, Silence, Invisibility, Berserk, Chicken, Toad, Stop, Charmed, Sleep,
+    Immobilize, Disable.
+  - group 8 (mask 0x74C1010000): Crystal, KO, Undead, Jumping, Stone, Traitor, Chest, Critical.
+  - group 9 (mask 0x001008821D): Confusion, Berserk, Poison, Stop, Sleep, Immobilize, Disable, Doom.
+- ?: what each group is used for, beyond the uses named above (the groups were read, their callers not all studied).
 
 ## State touched
 

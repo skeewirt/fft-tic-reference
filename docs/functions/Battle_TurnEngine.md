@@ -30,6 +30,10 @@ It returns an action code `slot | 0x100/0x200/0x300/0x400` (or `0xFF00` on the l
   A unit with `+0x61 & 4` is skipped with CT forced to 99.
 - V: phase 9 (`0x14030F4C8`): highest CT above the bound in ebx (254, see below; an earlier reading said 'without the 100 threshold') (every unit starts a battle at CT 0: the start, argument 1, clears +0x41 of all 21 records at `0x14030F0C0` before deployment, and the party units placed
   at deployment are built with CT 0 by UnitWork_BuildFromSave; an earlier '1..99 from `Unit_ApplySpawnRecord`' was the level byte at work +41 decimal), then the same turn-start writes and `slot | 0x100`.
+- V: phase 2 (`0x14030F302`-`0x14030F344`): for every unit with `BTurn_StatusFlags & 0xF == 0` it lowers the pending-action
+  timer `+0x18D` by one only when `timer - 1` is at most `0xFD` (an unsigned compare at `0x14030F321`), so a timer of 0 or
+  `0xFF` is never changed: `0xFF` (no action pending) is held for good, then phase 3. A unit with the Readying bit set and
+  the timer at `0xFF` is never released (seen live 2026-12-21: such a unit kept its Readying pose and its turns came as usual).
 - V: phase 3 returns `slot | 0x200` when a unit's `+0x18D` pending-action timer is 0; phase 6 returns `slot | 0x300`
   for units in the finished table; phase 10 returns `slot | 0x100` while the active unit is not done and finishes it
   when `BTurn_IsUnitDone` is true (`0x14030F776`-`0x14030F7A9`).
