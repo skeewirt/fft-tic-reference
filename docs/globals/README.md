@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-404 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+407 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -63,6 +63,9 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_BattleCommandRequest](g_BattleCommandRequest.md) | `0x142FD35A0` | `uint8[20]` | The twenty-byte battle command request: the command byte at +1, the chosen 16-bit value at +2 and +8 (kept equal), and the ability word at +6. |
 | [g_BattleContextGate](g_BattleContextGate.md) | `0x14186AF80` | `uint32` | Battle context gate: while it is non-zero the reaction and secondary-action paths refuse to run, which is how those actions avoid refunding or repeating. |
 | [g_BattleControl](g_BattleControl.md) | `0x143CD9EF0` | `BattleControl *` | Singleton ffto::Game::Battle::BattleControl (vtable 0x140714058); BattleControl_FrameUpdate is its per-frame update; its destructor clears the fast-forward level and mode. |
+| [g_BattleCursorLayer](g_BattleCursorLayer.md) | `0x140C6AFBC` | `int` | The height layer of the battle tile cursor: 0 the ground, 1 the upper record of a tile (a bridge deck, a roof). |
+| [g_BattleCursorTileX](g_BattleCursorTileX.md) | `0x140C6AFB8` | `int` | The x of the battle tile cursor: the tile the player points at on the move, target and deployment screens, and the tile the timeline focus reads the unit from. |
+| [g_BattleCursorTileY](g_BattleCursorTileY.md) | `0x140C6ADAC` | `int` | The y of the battle tile cursor. |
 | [g_BattleEntrySource](g_BattleEntrySource.md) | `0x141856930` | `unit data` | 16 bytes: dword +0 the battle key (set from scene variable 50 by BattleLoad_StepFresh, read by Battle_GetEntryBlock and Battle_BuildEntryUnits as the OverrideEntryData key), qword +8 the base of the loaded entry data... |
 | [g_BattleLineAbility](g_BattleLineAbility.md) | `0x142FD3590` | `uint32` | The ability, cut to 9 bits, that the battle-line task turns into a text id (0xA800 OR the ability) when a unit speaks a line for an action. |
 | [g_BattleMapId](g_BattleMapId.md) | `0x140D3A838` | `int` | 32-bit battle map id: set from scene variable 51 or from the signed event words 0x140D40924 / 0x140D40928, passed to the map task (BattleLoad_StepFresh, the load task) and copied whole by the battle capture; the... |

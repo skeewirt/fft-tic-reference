@@ -26,6 +26,7 @@ Runs the five emitter tracks of the effect timeline: each track is a list of pha
 ## Referenced by
 
 - Called by: [EffectScript_OpRunTimeline](EffectScript_OpRunTimeline.md)
+- Observed behaviours: [EffectRibbonTrails](../behaviors/EffectRibbonTrails.md)
 - Reads file formats: [EffectTimeline](../formats/EffectTimeline.md)
 
 ## Notes

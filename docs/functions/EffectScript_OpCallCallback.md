@@ -19,6 +19,7 @@ Effect script opcode: runs one effect callback at once.
 
 ## Referenced by
 
+- Observed behaviours: [EffectRibbonTrails](../behaviors/EffectRibbonTrails.md)
 - Resolves registries: [EffectCallbacks](../registries/EffectCallbacks.md)
 
 ## Notes

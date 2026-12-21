@@ -24,6 +24,10 @@ Throws up to eight randomly aimed particles from a point and draws each one as a
 
 - Calls: [EffectHeap_Free](EffectHeap_Free.md), [Math_BuildRotationMatrix](Math_BuildRotationMatrix.md), [EffectAnchor_GetPoint](EffectAnchor_GetPoint.md), [BattleMap_GetTileRecord](BattleMap_GetTileRecord.md), [Math_RotateTranslateVector](Math_RotateTranslateVector.md), [EffectEmitter_Spawn](EffectEmitter_Spawn.md), [EffectNxd_SpriteKindA](EffectNxd_SpriteKindA.md)
 
+## Referenced by
+
+- Observed behaviours: [EffectRibbonTrails](../behaviors/EffectRibbonTrails.md)
+
 ## Notes
 
 Read at purpose level (buffer sizes and record counts checked against the code). The per-frame state of this long function was skimmed: its details are tagged I. Name is ours (was sub_140348924). Callback ids: 1, 72, 91, 93, 96, 98, 113, 118. Near-copy of EffectCb_RibbonBurst4x16 (same callees, same state structure). It has 8 particle records with an 8-segment ribbon each (buffer 24496 bytes, ease table tbl_EaseCurvesSetA, helper sub_14034B8E4); EffectCb_RibbonBurst4x16 has 4 records with 16-segment ribbons (24240 bytes, tbl_EaseCurvesSetF, helper sub_1403553B4). EffectCb_RibbonBurstWithHeads is a larger sibling (see there).

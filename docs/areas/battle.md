@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 747, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 167, Tables: 94.
+Functions: 747, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 170, Tables: 94.
 
 ## Functions (747)
 
@@ -696,7 +696,7 @@ Functions: 747, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [Tile_NearCornerPoint](../functions/Tile_NearCornerPoint.md) | `0x140261E28` | Gives the point of a tile that is nearest to the camera, some units inside its corner: the point a unit or a cursor on the tile is sorted by. |
 | [Tile_NearSidePoint](../functions/Tile_NearSidePoint.md) | `0x140261D9C` | As Tile_NearCornerPoint, from where a unit is and not from its tile's corner: 14 units towards the camera on both axes, less `inside`. |
 | [TileCursor_Draw](../functions/TileCursor_Draw.md) | `0x140264658` | Draws the tile cursor marker over the unit at the cursor tile. |
-| [TileMarks_ToOverlayIds](../functions/TileMarks_ToOverlayIds.md) | `0x140255AB0` | Maps the marks of a tile to overlay ids 1..17 (kind 13 gives 17). |
+| [TileMarks_ToOverlayIds](../functions/TileMarks_ToOverlayIds.md) | `0x140255AB0` | Maps the mark bits of one tile to the overlay looks drawn on it, in three groups: cursor, range, and kind 13. |
 | [TileOverlay_Rebuild](../functions/TileOverlay_Rebuild.md) | `0x1400D9054` | Rebuilds the tile mark records of the battle map and the set of battle states that hide the marks. |
 | [TileOverlay_RefreshMarks](../functions/TileOverlay_RefreshMarks.md) | `0x140255884` | Gives the faces of the map's interactive parts the mark of their tile when the marks have changed. |
 | [TileOverlay_TileHasMark](../functions/TileOverlay_TileHasMark.md) | `0x1400D9CF0` | Tells whether a tile carries a mark of a given kind. |
@@ -842,7 +842,7 @@ Functions: 747, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [UnitPanelLayoutTable](../structs/UnitPanelLayoutTable.md) | 64 | The eight slots of a language's unit status panel layout (exe.ui.status_panel_layouts and exe.ui.panel_cell_group_pointers, 8 pointers per language): rect lists of panel kinds 0..3 and the frame piece lists. |
 | [WeaponHitSoundCuesRow](../structs/WeaponHitSoundCuesRow.md) | 1 | One row of BattleWeaponHitSoundCues. |
 
-## Globals (64)
+## Globals (67)
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -869,6 +869,9 @@ Functions: 747, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [g_BattleCommandRequest](../globals/g_BattleCommandRequest.md) | `0x142FD35A0` | `uint8[20]` | The twenty-byte battle command request: the command byte at +1, the chosen 16-bit value at +2 and +8 (kept equal), and the ability word at +6. |
 | [g_BattleContextGate](../globals/g_BattleContextGate.md) | `0x14186AF80` | `uint32` | Battle context gate: while it is non-zero the reaction and secondary-action paths refuse to run, which is how those actions avoid refunding or repeating. |
 | [g_BattleControl](../globals/g_BattleControl.md) | `0x143CD9EF0` | `BattleControl *` | Singleton ffto::Game::Battle::BattleControl (vtable 0x140714058); BattleControl_FrameUpdate is its per-frame update; its destructor clears the fast-forward level and mode. |
+| [g_BattleCursorLayer](../globals/g_BattleCursorLayer.md) | `0x140C6AFBC` | `int` | The height layer of the battle tile cursor: 0 the ground, 1 the upper record of a tile (a bridge deck, a roof). |
+| [g_BattleCursorTileX](../globals/g_BattleCursorTileX.md) | `0x140C6AFB8` | `int` | The x of the battle tile cursor: the tile the player points at on the move, target and deployment screens, and the tile the timeline focus reads the unit from. |
+| [g_BattleCursorTileY](../globals/g_BattleCursorTileY.md) | `0x140C6ADAC` | `int` | The y of the battle tile cursor. |
 | [g_BattleLineAbility](../globals/g_BattleLineAbility.md) | `0x142FD3590` | `uint32` | The ability, cut to 9 bits, that the battle-line task turns into a text id (0xA800 OR the ability) when a unit speaks a line for an action. |
 | [g_BattleMapId](../globals/g_BattleMapId.md) | `0x140D3A838` | `int` | 32-bit battle map id: set from scene variable 51 or from the signed event words 0x140D40924 / 0x140D40928, passed to the map task (BattleLoad_StepFresh, the load task) and copied whole by the battle capture; the... |
 | [g_BattleMapWords](../globals/g_BattleMapWords.md) | `0x140D3F950` | `uint16[]` | The runtime per-EVENT word table (887 words): one word per story event number, built by ScenarioSetup_ApplyRecord from the scenario setup records at every scene start; the battle message, skip and event code read it... |
@@ -960,7 +963,7 @@ Functions: 747, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (167)
+## Observed behaviours (170)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -997,6 +1000,7 @@ Functions: 747, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [BattleCommandMenuCarriesSetsAsBytes](../behaviors/BattleCommandMenuCarriesSetsAsBytes.md) | engine | The battle command menu works with skillset ids as single bytes at every step: the unit's two set bytes, the byte lists the menu builders write, the kind array, the AI's command table and the command byte of the... |
 | [BattleEffectsAreOneFilePerNumber](../behaviors/BattleEffectsAreOneFilePerNumber.md) | engine | A battle effect is one self-contained file per effect number (0..511): EffectFile_GetTrackRow gives its pack file and size, the loader reads it into one shared buffer and the effect runs from offsets inside the file. |
 | [BattleEntryDataIsFiveFilesByKey](../behaviors/BattleEntryDataIsFiveFilesByKey.md) | engine (battle unit entries) | The entry key (variable 50) selects 16 entries of 40 bytes: keys 1..127 read from file 224, 128..255 from 225, 256..383 from 226, 384..511 from 227 (81,920 bytes each, 128 keys), and keys 512..591 from file 892... |
+| [BattleFacingPromptPreview](../behaviors/BattleFacingPromptPreview.md) |  | While the facing prompt is up (`g_BattleState` 19), the acting unit's scene object turns with each pad press: its facing word +0x7C holds the facing being chosen (0 toward -y, 1024 -x, 2048 +y, 3072 +x; (word >> 10)... |
 | [BattleForkDeterminism](../behaviors/BattleForkDeterminism.md) | a battle resumed from one autosave and driven by the same scripted input in two runs | A battle can be forked only at a save point: the autosave restores the world work copy and a battle image, but not the random stream, the frame counters, the input state or the thread/GPU state. |
 | [BattleKoCountsAndGreatestContribution](../behaviors/BattleKoCountsAndGreatestContribution.md) | engine (battle results) | The battle counts the KOs each battle record deals, and the victory page's 'Greatest Contribution' names the party unit in records 16..20 with the most. |
 | [BattleMapHoldsTwoLevelsOf256Tiles](../behaviors/BattleMapHoldsTwoLevelsOf256Tiles.md) | engine (battle map size) | A battle map has room for 256 tiles a level: the tile table, the tables beside it and the index all count so. |
@@ -1005,6 +1009,7 @@ Functions: 747, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [BattlePanelJobLineShowsDashesAtLevelZero](../behaviors/BattlePanelJobLineShowsDashesAtLevelZero.md) | engine | The job line of a battle unit panel shows 'Lv. |
 | [BattleRefusalBanner](../behaviors/BattleRefusalBanner.md) | engine (battle messages) | Battle refusal messages (C_Mes_Id keys 2001..2037, 18000, 18001) are shown as the timed red banner, not as a message box. |
 | [BattleStatChangeAndCtGainSteps](../behaviors/BattleStatChangeAndCtGainSteps.md) | engine | Unit_ChangeBattleStat changes PA / MA / Speed at the base +0x38..+0x3A with the totals +0x3E..+0x40; Move / Jump are at +0x42 / +0x43; the Haste / Slow CT step is in phase 0 of Battle_TurnEngine; Protect and Shell... |
+| [BattleTileMarkLooks](../behaviors/BattleTileMarkLooks.md) |  | How a tile's mark bits become the coloured panels drawn on the battlefield. |
 | [BattleTitleCardIsCutFromABar](../behaviors/BattleTitleCardIsCutFromABar.md) | engine (the place name shown while a battle loads) | The letters of the place name at the start of a battle are cut from a gold bar: a map whose name is empty shows the whole bar. |
 | [BattleUnitOnFieldByte](../behaviors/BattleUnitOnFieldByte.md) | battle unit +0x1B5 | Battle unit byte +0x1B5 (437): 1 placed on the field, 0 not placed (benched), 0xFF an empty slot. |
 | [BattleUnitsAreFixedAtLoadAndRevealedLater](../behaviors/BattleUnitsAreFixedAtLoadAndRevealedLater.md) | engine (battle unit records over a battle) | A battle's unit records are set at load (the 16 entries) and at deployment (the party); afterwards event scripts only reveal records that are off the field and take units off, so the most units a battle can show is... |
@@ -1026,6 +1031,7 @@ Functions: 747, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [DirectFireSkipsTheNearTiles](../behaviors/DirectFireSkipsTheNearTiles.md) | engine (attack range of guns, crossbows, harps and books) | A direct-fire weapon's range leaves out every tile within 2 of the attacker. |
 | [EffectLayersPlayTheEffectFileSequences](../behaviors/EffectLayersPlayTheEffectFileSequences.md) | engine (battle unit sprites, the effect layers 2 and 3) | Sprite layers 2 and 3 of every battle unit (scene unit +0x288 and +0x2D0) read the effect tables, g_EffectSpriteTables: the frames of fftpack/unit/battle_eff1_shp.bin and the 26 sequences of battle_eff1_seq.bin... |
 | [EffectPaletteSeedPacking](../behaviors/EffectPaletteSeedPacking.md) | engine (effect palette seeds, 6 x 3 bytes) | How EffectPalette_Step turns a seed colour (r, g, b bytes) into a 16-bit colour word: the bytes are not masked, so their upper bits spill into neighbouring channels. |
+| [EffectRibbonTrails](../behaviors/EffectRibbonTrails.md) | engine (effect callbacks 1, 23, 72, 91, 93, 96, 98, 101..103, 108, 112..114, 118, 120, 131, 150, 153, 156, 162, 165) | Three effect callbacks draw a trail along a ring of past points of a ballistic particle: EffectCb_RibbonBurst8x8 (8 particles, 9-point ring, 8 segments), EffectCb_RibbonBurst4x16 (4 particles, 17-point ring, 16... |
 | [EffectSpritesTakeElementPalettes](../behaviors/EffectSpritesTakeElementPalettes.md) | engine (battle effect sprites: hit sparks, bursts, rings) | The battle's small effect sprites are frames of the effect page (video memory x 512; the burst picture of fftpack/unit/battle_wep_spr.bin fills rows 112..255) drawn additively in a palette of bank 11 (the file's... |
 | [EnhancedBattleMapFilesAreNamedByMapId](../behaviors/EnhancedBattleMapFilesAreNamedByMapId.md) | engine (enhanced renderer map load) | The enhanced renderer loads the battle map's mesh and animation by file name built from the map id (three digits at least), and reads one row of the data table 'Map' (registry table 60, keys 0..128) by the map id for... |
 | [EntryUnitsCarryVictorySpoils](../behaviors/EntryUnitsCarryVictorySpoils.md) | engine (scripted battle entries) | Each unit of a scripted battle can carry one item and some gil that the party gets when the battle is won; the battle also pays gil for the levels of the units it placed on the enemy side. |

@@ -19,6 +19,7 @@ Effect script opcode: attaches one of the effect callbacks to a live callback sl
 
 ## Referenced by
 
+- Observed behaviours: [EffectRibbonTrails](../behaviors/EffectRibbonTrails.md)
 - Resolves registries: [EffectCallbacks](../registries/EffectCallbacks.md)
 
 ## Notes

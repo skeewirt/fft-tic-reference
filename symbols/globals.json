@@ -513,6 +513,33 @@
       },
       "doc": "docs/globals/g_BattleControl.md"
     },
+    "g_BattleCursorLayer": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xc6afbc"
+        }
+      },
+      "doc": "docs/globals/g_BattleCursorLayer.md"
+    },
+    "g_BattleCursorTileX": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xc6afb8"
+        }
+      },
+      "doc": "docs/globals/g_BattleCursorTileX.md"
+    },
+    "g_BattleCursorTileY": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xc6adac"
+        }
+      },
+      "doc": "docs/globals/g_BattleCursorTileY.md"
+    },
     "g_BattleEntrySource": {
       "area": "unit-data",
       "builds": {

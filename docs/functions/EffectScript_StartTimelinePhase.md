@@ -26,6 +26,7 @@ Carries out the phase word of an emitter phase of the main timeline as it starts
 ## Referenced by
 
 - Called by: [EffectScript_RunEmitterTracks](EffectScript_RunEmitterTracks.md)
+- Observed behaviours: [EffectRibbonTrails](../behaviors/EffectRibbonTrails.md)
 
 ## Notes
 

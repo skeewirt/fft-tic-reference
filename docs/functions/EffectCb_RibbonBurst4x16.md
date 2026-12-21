@@ -24,6 +24,10 @@ Same as the 8-particle ribbon-trail burst but with four particles that leave lon
 
 - Calls: [EffectHeap_Free](EffectHeap_Free.md), [Math_BuildRotationMatrix](Math_BuildRotationMatrix.md), [EffectAnchor_GetPoint](EffectAnchor_GetPoint.md), [BattleMap_GetTileRecord](BattleMap_GetTileRecord.md), [Math_RotateTranslateVector](Math_RotateTranslateVector.md), [EffectEmitter_Spawn](EffectEmitter_Spawn.md), [EffectNxd_SpriteKindA](EffectNxd_SpriteKindA.md)
 
+## Referenced by
+
+- Observed behaviours: [EffectRibbonTrails](../behaviors/EffectRibbonTrails.md)
+
 ## Notes
 
 Read at purpose level (buffer sizes and record counts checked against the code). The per-frame state of this long function was skimmed: its details are tagged I. Name is ours (was sub_1403523D4). Callback ids: 23, 114, 120, 150, 153, 156, 162, 165. Near-copy of EffectCb_RibbonBurst8x8. Differences (V): allocation 24240 vs 24496 bytes; 4 particle records of 16-quad ribbons vs 8 records of 8-quad ribbons; tbl_EaseCurvesSetF vs tbl_EaseCurvesSetA; sub_1403553B4 vs sub_14034B8E4; the remaining logic is the same.

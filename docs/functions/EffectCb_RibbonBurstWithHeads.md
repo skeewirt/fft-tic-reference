@@ -24,6 +24,10 @@ A larger variant of the ribbon-trail particle burst with eight particles, 16-seg
 
 - Calls: [EffectHeap_Free](EffectHeap_Free.md), [Math_BuildRotationMatrix](Math_BuildRotationMatrix.md), [EffectAnchor_GetPoint](EffectAnchor_GetPoint.md), [BattleMap_GetTileRecord](BattleMap_GetTileRecord.md), [Math_RotateTranslateVector](Math_RotateTranslateVector.md), [EffectEmitter_Spawn](EffectEmitter_Spawn.md), [EffectNxd_SpriteKindA](EffectNxd_SpriteKindA.md)
 
+## Referenced by
+
+- Observed behaviours: [EffectRibbonTrails](../behaviors/EffectRibbonTrails.md)
+
 ## Notes
 
 Read at purpose level (buffer sizes and record counts checked against the code). The per-frame state of this long function was skimmed: its details are tagged I. Name is ours (was sub_140358CCC). Callback ids: 101, 102, 103, 108, 112, 131. Larger sibling of EffectCb_RibbonBurst8x8 and EffectCb_RibbonBurst4x16 (same callees, same structure).
