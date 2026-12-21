@@ -4097,7 +4097,7 @@
             "mnemonics": "sha256:3d0cfba3a24560ba4bdee47512e4e746c84d33b394818dd60bc91b338137153d",
             "size": 63
           },
-          "nargs": 3,
+          "nargs": 0,
           "rva": "0x203fdc",
           "size": 63
         }
