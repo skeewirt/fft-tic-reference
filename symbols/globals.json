@@ -2196,6 +2196,15 @@
       },
       "doc": "docs/globals/g_MoveFindWorkingRow.md"
     },
+    "g_MovePathFound": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x18827f2"
+        }
+      },
+      "doc": "docs/globals/g_MovePathFound.md"
+    },
     "g_MoveRangeScratch": {
       "area": "battle",
       "builds": {
@@ -2213,6 +2222,15 @@
         }
       },
       "doc": "docs/globals/g_MoveRangeTileCount.md"
+    },
+    "g_MoveStepTarget": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x18827c8"
+        }
+      },
+      "doc": "docs/globals/g_MoveStepTarget.md"
     },
     "g_MoveTerrainCost": {
       "area": "battle",

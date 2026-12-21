@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-402 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+404 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -250,8 +250,10 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_MoveBlockers](g_MoveBlockers.md) | `0x141882680` | `uint8[112]` | Up to 16 entries of 7 bytes, one per other unit on the map (record MoveBlockerRecord); an unused entry has id 0xFF. |
 | [g_MoveFindTakenBits](g_MoveFindTakenBits.md) | `0x1411A7680` | `data` | uint8[128]: taken bits of the Move-Find hidden tiles, four per map, two maps per byte, byte = scene variable 51 / 2, bit 0x80 >> (tile slot + 4 x (id & 1)); saved and restored whole; directly followed by... |
 | [g_MoveFindWorkingRow](g_MoveFindWorkingRow.md) | `0x140D8DC90` | `data` | 24 bytes: the Move-Find row of the loaded map (four hidden tiles of 6 bytes), copied from the table by Map_LoadBattleData and saved with the battle capture |
+| [g_MovePathFound](g_MovePathFound.md) | `0x1418827F2` | `uint16` | The walk back's result word: Battle_MovePath_TestStep sets the low byte when the tile tested fits the budgets; Battle_MovePath_StepBack clears the word once per call and moves on (sub_14027D8EC) when the high byte is... |
 | [g_MoveRangeScratch](g_MoveRangeScratch.md) | `0x141882600` | `uint8[128]` | Scratch block of the move-range builder, filled by Battle_MoveRangeSetup: Jump, horizontal jump, Move, the unit's tile, movement mode and flags, body height (record MoveRangeScratch). |
 | [g_MoveRangeTileCount](g_MoveRangeTileCount.md) | `0x1418827B0` | `uint16` | Number of tiles the last move-range build lit (Battle_MoveRange_Commit). |
+| [g_MoveStepTarget](g_MoveStepTarget.md) | `0x1418827C8` | `int16[3]` | The tile being tested: x, y and layer as three words. |
 | [g_MoveTerrainCost](g_MoveTerrainCost.md) | `0x141882700` | `uint8[64]` | Movement cost per terrain type for the unit being built (0xFF = cannot enter), copied by Battle_MoveRangeSetup from one of the six sets of g_MoveTerrainCostSets and adjusted for weather and abilities. |
 | [g_MoveTerrainCostSets](g_MoveTerrainCostSets.md) | `0x14067F5B0` | `uint8[6][64]` | Six constant cost sets by terrain type: walking, open (Fly / Teleport), float, water (two modes), one more water mode, lava walking. |
 | [g_MoveTileFlags](g_MoveTileFlags.md) | `0x141882880` | `uint8[512]` | Per-tile flag byte of the move-range builder: 0x01 frontier, 0x02 one-axis slope, 0x04 occupied, 0x08 unit that can be stepped onto, 0x10 standable, 0x20 mountable ally, 0x40 steep, 0x80 blocked. |

@@ -16,6 +16,8 @@ One step of the way back: of the tiles next to the current one, the best the uni
 
 - V: for each direction (4, for a mount more): Battle_MovePath_LeaveTarget prepares the current tile, then for each variant of the neighbour (layer 0 or 1, 2 and 3 a unit to cross) Battle_MovePath_CheckFrom and Battle_MovePath_TestStep(0); one that passes goes to Battle_MovePath_KeepBest.
 - V: with one found, sub_14027D8EC makes it the current tile.
+- V: g_MovePathFound is cleared once per call, before the neighbours, not per neighbour: after the first neighbour whose budget fits, every later one that passes Battle_MovePath_CheckFrom and the headroom tests of Battle_MovePath_TestStep also reaches Battle_MovePath_KeepBest, which chooses among them.
+- V (seen live 2026-12-21, a random battle at Siedge Weald): a unit of Move 4 going from (7, 10) to (5, 9), with both three-step ways open, walked -x, -y, -x, through (6, 9) and not (5, 10); read from the steps Battle_MovePath_Build left at 0x1437414B0.
 
 ## State touched
 
