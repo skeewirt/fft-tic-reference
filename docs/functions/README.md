@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3425 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3426 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -289,6 +289,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleTask_TargetForecastPanel](BattleTask_TargetForecastPanel.md) | `0x14022A024` | [Battle](../areas/battle.md) | Scene task entry for the battle status panel's target variant B: waits for the acting-unit panel task, refreshes the target's layout, projects the target's HP/MP from the pending result and tail-calls... |
 | [BattleTurn_BuildStartVoice](BattleTurn_BuildStartVoice.md) | `0x140205498` | [Battle](../areas/battle.md) | Builds the voice request of a unit's turn start; returns 0 when there is to be no voice. |
 | [BattleTurn_EndEventCheck](BattleTurn_EndEventCheck.md) | `0x140204B78` | [Event system](../areas/event-system.md) | The battle's event check at the end of a unit's turn: probes the battle's end check and starts the event it parks, else lets the battle go on to the next turn. |
+| [BattleTurn_EnterNextStep](BattleTurn_EnterNextStep.md) | `0x140203FDC` | [Battle](../areas/battle.md) | Sets battle state 37, the step that decides what follows a unit's turn step (its command menu again, the AI's next step or the end of the turn), and refreshes the selected unit. |
 | [BattleTurn_EventCheck](BattleTurn_EventCheck.md) | `0x14020261C` | [Event system](../areas/event-system.md) | One of the battle's event checks during a unit's turn (the battle's end check, BattleMsg_Dispatch kind 8, for the unit of the turn object): at the turn's start and after each move or action; when the check starts an... |
 | [BattleUI_SetZodiacPercent](BattleUI_SetZodiacPercent.md) | `0x1400E52CC` | [Battle](../areas/battle.md) | Puts the zodiac percent of a class (the figure beside the hit chance) into the battle panel text. |
 | [BattleUnit_BuildCursorRecord](BattleUnit_BuildCursorRecord.md) | `0x140281248` | [Battle](../areas/battle.md) | Builds the seven-byte cursor record a unit contributes to the targeting display: slot and flags, level, terrain height and the tile the cursor should sit on. |

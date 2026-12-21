@@ -4086,6 +4086,24 @@
       },
       "doc": "docs/functions/BattleTurn_EndEventCheck.md"
     },
+    "BattleTurn_EnterNextStep": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:3de2b668cc4aff728b724430e3bb007e437a5bc1198162814a413cba79d88c6b",
+            "insn_count": 15,
+            "mnemonics": "sha256:3d0cfba3a24560ba4bdee47512e4e746c84d33b394818dd60bc91b338137153d",
+            "size": 63
+          },
+          "nargs": 3,
+          "rva": "0x203fdc",
+          "size": 63
+        }
+      },
+      "doc": "docs/functions/BattleTurn_EnterNextStep.md"
+    },
     "BattleTurn_EventCheck": {
       "area": "event-system",
       "builds": {

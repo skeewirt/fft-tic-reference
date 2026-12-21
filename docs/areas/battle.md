@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 746, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 167, Tables: 94.
+Functions: 747, Structures: 81, Globals: 64, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 167, Tables: 94.
 
-## Functions (746)
+## Functions (747)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -206,6 +206,7 @@ Functions: 746, Structures: 81, Globals: 64, Registries: 12, File formats: 10, F
 | [BattleTask_StatusPanelMode3](../functions/BattleTask_StatusPanelMode3.md) | `0x140229D84` | A battle display task: refreshes the scene and starts the alternate unit status panel in mode 3 (the second target-side panel). |
 | [BattleTask_TargetForecastPanel](../functions/BattleTask_TargetForecastPanel.md) | `0x14022A024` | Scene task entry for the battle status panel's target variant B: waits for the acting-unit panel task, refreshes the target's layout, projects the target's HP/MP from the pending result and tail-calls... |
 | [BattleTurn_BuildStartVoice](../functions/BattleTurn_BuildStartVoice.md) | `0x140205498` | Builds the voice request of a unit's turn start; returns 0 when there is to be no voice. |
+| [BattleTurn_EnterNextStep](../functions/BattleTurn_EnterNextStep.md) | `0x140203FDC` | Sets battle state 37, the step that decides what follows a unit's turn step (its command menu again, the AI's next step or the end of the turn), and refreshes the selected unit. |
 | [BattleUI_SetZodiacPercent](../functions/BattleUI_SetZodiacPercent.md) | `0x1400E52CC` | Puts the zodiac percent of a class (the figure beside the hit chance) into the battle panel text. |
 | [BattleUnit_BuildCursorRecord](../functions/BattleUnit_BuildCursorRecord.md) | `0x140281248` | Builds the seven-byte cursor record a unit contributes to the targeting display: slot and flags, level, terrain height and the tile the cursor should sit on. |
 | [BattleUnit_GetTargetTile](../functions/BattleUnit_GetTargetTile.md) | `0x140280FB4` | Gives a battle unit's tile number and whether an area should leave it out. |

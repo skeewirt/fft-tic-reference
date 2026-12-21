@@ -29,6 +29,7 @@ Gives the acting battle unit the EXP and JP of the action in play and every othe
 - V: seen live (2026-11-29, battle percent 130): base 10 -> 13 before the boost; base 16 -> 20; base 12 -> 15 with neither flag.
 - V: seen live (2026-11-29, a random battle at Zeklaus Desert, battle percent 130): a level-1 Chemist hitting an enemy got 13 JP and every other unit 2 JP in Chemist.
 - I: this is the battle's per-action award path: it runs from the battle result notifier and writes the per-job totals.
+- V: its one caller, sub_140206050 (the end of an action and of the reactions after it), passes the selected unit (sub_1402607C0: the scene unit whose slot is dword_140CF873C, the unit whose turn it is) and that scene unit's block +462: the action's EXP goes to the unit whose turn it is (read 2026-12-21).
 
 ## State touched
 
