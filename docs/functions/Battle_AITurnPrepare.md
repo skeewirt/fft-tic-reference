@@ -20,6 +20,17 @@ Fills the per-unit AI table (visibility, HP/MP ratios, flags) and then runs one 
   first.
 - V: sets `byte_141872357 |= 1`, `byte_1418716B4 = 1`, `byte_1418716BD = 0` and calls `Battle_AITurnRun`.
 - V: returns `-1` when the AI driver aborts (engine state restored), else 0, and clears `byte_141872357` bit 0.
+- V (2026-12-20): the per-unit record is 16 bytes from `0x141872EDE` (`v1` = record + 1, the flag byte); the unit
+  pointer `v2` is the unit record + 0x61 (its status bytes), so the HP tests read +0x30 / +0x32 and the MP tests +0x34 /
+  +0x36. A KO'd unit (+0x61 & 0x20) gets flag `0x20`, or `0x40` instead when it also has Reraise (+0x63 & 0x20).
+- V: `sub_140321704(slot)` is true for a unit whose flag byte has `0x10` or `0x20`, or whose +0x62 has bit 0x80 (Stone);
+  `Ai_SurveyTargets` skips such a unit before it builds any action against it (0x14031FDB9), as do `Ai_PlanStart`,
+  `sub_14031F68C`, `sub_14031F794`, `sub_14038BC00` and `sub_14038CA28`. So a KO'd unit without Reraise is never a target
+  in the survey, whatever the action's AI flags say.
+- V (seen live 2026-12-20): an enemy-controlled unit whose only spell revives a KO'd unit and makes it a Traitor (AI flags:
+  hurts the other side, adds statuses), with a KO'd unit of the other side beside it, never cast it over four rounds and
+  attacked a living unit instead; with the same spell allowed on living units it cast it on a living unit of the other
+  side. The per-unit flag byte of the KO'd unit read `0xA1`.
 
 ## State touched
 
@@ -35,4 +46,5 @@ The AI table byte layout (`v1[0..4]`) is a scoring input for `Battle_AITurnRun`;
 
 ## Open questions
 
-The meaning of the per-unit bytes `v1[1..4]` used by the scoring code.
+The meaning of the per-unit bytes `v1[1..4]` used by the scoring code. How the AI revives its own KO'd allies when the
+survey skips them (a separate path; `sub_14038CEC4` tests flags `0x10` and `0x40`).
