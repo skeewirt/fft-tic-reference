@@ -2,27 +2,29 @@
 
 - **Address:** `0x140283280`
 - **Area:** [Battle](../areas/battle.md)
-- **Prototype:** `int BattleAction_BuildUnitRequest(void *unit, uint8_t command, uint16_t action, int preview)`
-- **Callers:** Battle_PreviewUnitAction, BattleAction_ReleaseCharged
+- **Prototype:** `int BattleAction_BuildUnitRequest(void *unit, uint8_t command, uint16_t action, int reach_check)`
+- **Callers:** BattleAction_BuildReaction, BattleAction_ReleaseCharged
 - **Callees:** BattleRange_MarkRing, BattleAction_ApplyRequest
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Writes a command and action word into a unit action block, optionally marks the ring, and applies the request through the common wrapper.
+Builds a unit's action request aimed at the unit in g_BattleActorSlot (the turn's acting unit): the request a reaction's strike is built from, with an optional check that the target stands within the unit's reach.
 
 ## Behavior
 
-- V: the unit action block is at unit +0x1A0; the command byte goes to +1 and the action word to +2.
-- V: when the preview argument is non-zero it calls BattleRange_MarkRing on the block and rejects a result of -1.
-- V: a ring result of 0 or 1 is also rejected, and the function returns -2.
-- V: it then reads the acting unit slot from the global current-unit word, takes the unit level byte and checks the action record flags.
-- V: the block fields at +0xA, +0xB, +0xC and +0x10 are filled with 5, a global byte, the level-derived word and the action record value.
-- V: BattleAction_ApplyRequest is called on the block and its result is returned.
-- V: the two callers are the preview refresh and the second action path, both in battle.
-- I: the routine builds a request that has not been consumed yet; the consume step lives in the apply wrapper and its callee.
-- ?: the meaning of the -2 return; the callers treat it as a refusal but the reason is not named.
+- V: the unit's action request is at unit +0x1A0; the command byte goes to +1 and the action word to +2.
+- V: the request is aimed at the unit in g_BattleActorSlot: +0xA = 5 (a unit is the target), +0xB = that slot, +0xC / +0x10 /
+  +0xE = that unit's x, y and layer (its +0x4F, +0x50, +0x51 bit 7).
+- V: with the last argument non-zero it first calls BattleRange_MarkRing on the request and returns -1 when the ring answers
+  -1, 2 or 3; it returns -2 when the target unit's tile is not marked in the ring (tile byte +5 bit 0x40): the target is out
+  of the request's reach.
+- V: then BattleAction_ApplyRequest builds the action, with the unit's byte +0x18D kept round the call; an answer of -1, 2
+  or 3 returns -3, any other 0.
+- V: its callers are BattleAction_BuildReaction (0x140282DAF) and BattleAction_ReleaseCharged (0x140283014 and
+  0x140283143, the pending reaction's strike, with the reach check on): a reaction built here goes at the unit in
+  g_BattleActorSlot, the turn's acting unit, and only when that unit stands within the reacting unit's reach.
 
 ## State touched
 
@@ -36,7 +38,7 @@ Writes a command and action word into a unit action block, optionally marks the 
 
 ## Notes
 
-Whole function read (265 bytes). The field writes and the two calls are the commit step of the item flow.
+Whole function read (2026-12-21).
 
 ## Open questions
 
