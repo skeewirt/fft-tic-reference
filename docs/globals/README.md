@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-399 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+402 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -22,12 +22,15 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_AiCommandTable](g_AiCommandTable.md) | `0x141872598` | `AiCommandEntry[16][34]` | The AI's candidate action table: 16 rows (one per AI unit) of 34 four-byte entries; each entry is an ability word and the command (skillset) byte it came from. |
 | [g_AiCurrentAction](g_AiCurrentAction.md) | `0x1418716A0` | `battle ai` | 16 bytes (+0x10 / +0x20 more): the action the AI is looking at, filled by Action_BuildCurrentAction: +0 command, +1 its charge time (I: AbilityAction +12; added to turn counts), +2 ability id (word), +4 a byte (?... |
 | [g_AiHasMpRestorer](g_AiHasMpRestorer.md) | `0x14187235E` | `battle ai` | byte: the acting unit has an MP-restoring action (flags4 bit 6 without bit 1); written by Ai_SurveyTargets, read by Ai_CanRemoveStatus |
+| [g_AiKeptUnits](g_AiKeptUnits.md) | `0x141872318` | `battle ai` | byte[21], one per battle unit record: the units the AI's actions are aimed against for the plan in hand (1 = kept), built by Ai_BuildKeptUnits; Ai_PlanActionTargets copies it over g_AiPlanTargetUnits at the start of... |
 | [g_AiLookAheadBuffer](g_AiLookAheadBuffer.md) | `0x1417FFCE0` | `battle ai` | 2048 bytes of scratch (next referenced data at 0x1418004E0) shared with the move-range code (sub_14027E5D4 copies its first 1024 bytes); the AI points qword_141873070 at it (sub_1403166C0) and keeps 70 bytes per AI... |
 | [g_AiLookAheadSave20](g_AiLookAheadSave20.md) | `0x141872374` | `battle ai` | 20 bytes per AI number (room for 16, next data at 0x1418724B4): unit bytes saved by sub_14038AED4 and put back by sub_14038B104 around the AI's look-ahead in Battle_AITurnRun (16 bytes + a dword). |
 | [g_AiLookAheadSave8](g_AiLookAheadSave8.md) | `0x1418724F8` | `battle ai` | 8 bytes per AI number (room for 16, next data at 0x141872578): the short save of sub_14038AED4 / sub_14038B104 (their mode 1). |
 | [g_AiMapSize](g_AiMapSize.md) | `0x1418724E2` | `battle ai` | uint8[2]: the AI's copy of g_BattleMapSize (width, depth in tiles), taken by sub_1403166C0. |
 | [g_AiNearScore](g_AiNearScore.md) | `0x141871814` | `battle ai` | uint8[2][18][16]: per tile (x + 16 y + 288 level) how close it is to the units the plan weighs: the sum of 10 less each one's distance, for those 10 steps away or closer (Ai_PlanStart). |
 | [g_AiOverlayRows](g_AiOverlayRows.md) | `0x1418721EC` | `battle ai` | uint16[2][18]: the tiles in an action's range around one tile, as RangeOverlay_BuildRowMasks made them last. |
+| [g_AiPlanTargetUnits](g_AiPlanTargetUnits.md) | `0x14187232D` | `battle ai` | byte[21], one per battle unit record: the units the plan in hand weighs and aims at (1 = a target): Ai_PlanStart marks the units that are not out (sub_140321704) nor held (sub_14038E07C), Ai_PlanActionTargets... |
+| [g_AiPlanTargetUnitsSaved](g_AiPlanTargetUnitsSaved.md) | `0x141872342` | `battle ai` | byte[21], right after g_AiPlanTargetUnits: Ai_PlanActionTargets saves the target units there before its unit-mode pass narrows them, and its state 4 copies them back. |
 | [g_AiReachRows](g_AiReachRows.md) | `0x141872114` | `battle ai` | uint16[3][2][18]: tiles as the AI counts them, a bit 0x8000 >> x in a word for each row y (18) and level (2). |
 | [g_AiRemovableStatuses](g_AiRemovableStatuses.md) | `0x1418724EC` | `battle ai` | 5 bytes: the statuses the acting unit can remove (OR of the status sets of its flags4 bit 5 actions); written by Ai_SurveyTargets, read by Ai_UnitHasRemovableStatus |
 | [g_AiSelfWorth](g_AiSelfWorth.md) | `0x1418724F4` | `battle ai` | byte: what Ai_ActionWorthOnUnit said of the current action on its own user (1 / 2); Ai_SimulateActionOnTargets requires the user among the results for 1 |

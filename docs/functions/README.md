@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3424 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3425 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -51,6 +51,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [AfterBattle_StoreUnits](AfterBattle_StoreUnits.md) | `0x1402C60E4` | [Unit data](../areas/unit-data.md) | After a won battle, writes the battle's units back to the save records: party and guest units to their records (a unit that fell returns its equipment to the inventory and leaves), new guests to free guest records... |
 | [Ai_ActionWorthOnUnit](Ai_ActionWorthOnUnit.md) | `0x14038B34C` | [Battle](../areas/battle.md) | Tells the AI whether the action in g_AiCurrentAction is worth trying on unit `slot`: 0 no, 1 yes, 2 the harmful case (I: helping an enemy or hurting an ally). |
 | [Ai_ArcPathClear](Ai_ArcPathClear.md) | `0x14031278C` | [Battle](../areas/battle.md) | Walks an arc from the user to the target and tells whether no obstacle unit is hit. |
+| [Ai_BuildKeptUnits](Ai_BuildKeptUnits.md) | `0x14038C840` | [Battle](../areas/battle.md) | Builds the list of units the AI's actions are aimed against for the plan in hand (one byte a unit), by side or for one unit; Ai_PlanActionTargets starts every action from it. |
 | [Ai_BuildReachRows](Ai_BuildReachRows.md) | `0x14031F92C` | [Battle](../areas/battle.md) | Finds the tiles the acting unit could stand on this turn and keeps them for the AI as one bit a tile. |
 | [Ai_BuildTargetTileMasks](Ai_BuildTargetTileMasks.md) | `0x140389554` | [Battle](../areas/battle.md) | Builds the AI's per-row bit masks of tiles an action could be aimed at, one 16-bit word per map row and height layer, and for the terrain command keeps only tiles whose terrain gives the chosen ability. |
 | [Ai_BuildUnitProfile](Ai_BuildUnitProfile.md) | `0x1403167E4` | [Battle](../areas/battle.md) | Builds one unit's AI profile (16 bytes in g_AiUnitProfiles): its standing order from the battle entry and three counts over its candidate actions. |

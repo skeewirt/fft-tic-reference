@@ -31,6 +31,10 @@ Fills the per-unit AI table (visibility, HP/MP ratios, flags) and then runs one 
   hurts the other side, adds statuses), with a KO'd unit of the other side beside it, never cast it over four rounds and
   attacked a living unit instead; with the same spell allowed on living units it cast it on a living unit of the other
   side. The per-unit flag byte of the KO'd unit read `0xA1`.
+- V (2026-12-21): the units each AI action is aimed against are copied at the start of every action from the list
+  `Ai_BuildKeptUnits` builds (`Ai_PlanActionTargets`, 0x1403884B7). That list keeps only units whose byte at
+  `0x141872EDC` + 16 x slot has bit 0x80, which `Battle_AITurnRun`'s first pass never sets on a KO'd unit without
+  Reraise; so even a unit `Ai_PlanStart` marked is no target of any action while it is KO'd.
 
 ## State touched
 
