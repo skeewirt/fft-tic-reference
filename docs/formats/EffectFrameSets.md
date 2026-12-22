@@ -22,7 +22,7 @@ Section 0 of a battle effect file: the frame sets of its sprites. A frame is a l
 | <a id="pieces"></a>frame +4 | pieces | `24 bytes each` | V | The pieces, drawn in order (EffectSprite_EmitPieces). |
 | <a id="palette_word"></a>piece +0 | palette_word | `u16` | V | Bits 0..3 the palette row, bit 4 the second palette bank (palette id (w & 0xF) + 4 x ((w & 0x10) \| 0x1EC0)), bit 9 semi-transparent (byte +1 bit 0x02); the other bits are not read. |
 | <a id="texture_page"></a>piece +2 | texture_page | `u16` | V | Copied whole to the quad's texture page. 0xA6 in 17,113 of the 22,884 game pieces, 0xE6, 0x26, 0xC6, 0x86, 0x66, 0x46, 0x06 in the rest (all page x 6, the video page column of the effect's picture; I: the PlayStation layout, bits 5..6 the blend). |
-| <a id="rect"></a>piece +4 | rect | `u8[4]` | V | u, v, width, height of the rectangle in the effect's picture. |
+| <a id="rect"></a>piece +4 | rect | `u8[4]` | V | u, v, width, height of the rectangle in the effect's picture. The far edges are u + width and v + height added in one byte (add al at 0x140380C15 and 0x140380C29), so a sum past 255 wraps to a value before the start and the piece is drawn mirrored: u 71 with width 240 ends at 55, the 16 pixels 56..71 mirrored. A width or height of 128 or more is not mirrored by itself (v 8 with height 144 ends at 152). |
 | <a id="corners"></a>piece +8 | corners | `s16[8]` | V | x, y of the top-left, top-right, bottom-left and bottom-right corners around the sprite's position, turned by the camera. |
 
 ## Behavior
