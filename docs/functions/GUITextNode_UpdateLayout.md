@@ -26,7 +26,7 @@ Per-frame update of a text node: when its font is loaded (and its icons are, for
 
 ## Referenced by
 
-- Called by: [Launcher_FillControls](Launcher_FillControls.md)
+- Called by: [AbilityCard_ShowAbility](AbilityCard_ShowAbility.md), [AbilityCard_ShowCommand](AbilityCard_ShowCommand.md), [Launcher_FillControls](Launcher_FillControls.md)
 - Observed behaviours: [GUITextNodeStringSource](../behaviors/GUITextNodeStringSource.md)
 
 ## Notes

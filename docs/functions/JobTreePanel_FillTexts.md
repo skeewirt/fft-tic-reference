@@ -24,7 +24,7 @@ Fills the texts of one tree panel's name board from its job record: the job icon
 
 ## Referenced by
 
-- Called by: [JobTree_SetPanelRecord](JobTree_SetPanelRecord.md), [UIGadgetFFTOJobDetailWindow_SetJob](UIGadgetFFTOJobDetailWindow_SetJob.md)
+- Called by: [AbilityCard_ShowAbility](AbilityCard_ShowAbility.md), [AbilityCard_ShowCommand](AbilityCard_ShowCommand.md), [JobTree_SetPanelRecord](JobTree_SetPanelRecord.md), [UIGadgetFFTOJobDetailWindow_SetJob](UIGadgetFFTOJobDetailWindow_SetJob.md)
 - Observed behaviours: [JobLevelsStopAtEight](../behaviors/JobLevelsStopAtEight.md)
 
 ## Notes

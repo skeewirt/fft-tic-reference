@@ -19,6 +19,7 @@ Advances each turn panel entry's status icon every 60 ticks.
 
 ## Referenced by
 
+- Called by: [BattleMain_UpdateFrame](BattleMain_UpdateFrame.md)
 - Observed behaviours: [GameModeTypesRowsAreKeyedByBattleState](../behaviors/GameModeTypesRowsAreKeyedByBattleState.md)
 
 ## Open questions

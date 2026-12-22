@@ -33,6 +33,7 @@ Copies a UIB file node into its runtime GUINode (position, size, pivot, colours,
 ## Referenced by
 
 - Called by: [GUINode_LoadTree](GUINode_LoadTree.md)
+- Reads file formats: [UiLayoutFile](../formats/UiLayoutFile.md)
 
 ## Notes
 

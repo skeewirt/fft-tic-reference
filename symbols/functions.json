@@ -54,6 +54,42 @@
       },
       "doc": "docs/functions/AbilityCard_FillRow.md"
     },
+    "AbilityCard_ShowAbility": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 12,
+            "calls": "sha256:95951d9850929bbd789a998f7fd9c64791e48f59335fbe810f16c609ee30f1eb",
+            "insn_count": 48,
+            "mnemonics": "sha256:3b038e5de664a1dc081e576d544d859f49271c910ceb7f90d26f66f6148544b1",
+            "size": 732
+          },
+          "nargs": 2,
+          "rva": "0x2a102c",
+          "size": 732
+        }
+      },
+      "doc": "docs/functions/AbilityCard_ShowAbility.md"
+    },
+    "AbilityCard_ShowCommand": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 13,
+            "calls": "sha256:765231b3b7cf191b2ad09ad10afc95dd1ad2a36120c9a5984259ad0766b2aba1",
+            "insn_count": 48,
+            "mnemonics": "sha256:5922d53e221d6e4d5009fa3b80250f67a6edddd0eba911a76f9ad7b732618ed7",
+            "size": 475
+          },
+          "nargs": 2,
+          "rva": "0x2a1308",
+          "size": 475
+        }
+      },
+      "doc": "docs/functions/AbilityCard_ShowCommand.md"
+    },
     "AbilityHelp_SetCostSpeedElement": {
       "area": "ui-framework",
       "builds": {
@@ -3006,6 +3042,24 @@
       },
       "doc": "docs/functions/BattleLoad_StepFresh.md"
     },
+    "BattleMain_MarkPanelChanged": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:0efcaef8d1be85e706db80421e3ba2f08f8bdff3a5dd9b41fbbdc056582f15e0",
+            "insn_count": 48,
+            "mnemonics": "sha256:60bef95ac32371271e6163e880c62e7bc42bf770e70adca2bf525aec3878a035",
+            "size": 177
+          },
+          "nargs": 2,
+          "rva": "0x1014a8",
+          "size": 177
+        }
+      },
+      "doc": "docs/functions/BattleMain_MarkPanelChanged.md"
+    },
     "BattleMain_SetPanelJobRecord": {
       "area": "battle",
       "builds": {
@@ -3023,6 +3077,24 @@
         }
       },
       "doc": "docs/functions/BattleMain_SetPanelJobRecord.md"
+    },
+    "BattleMain_UpdateFrame": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 10,
+            "calls": "sha256:142886e3fcd88fb796f10d1611c10595a1d6c78d4d11fac624e7ddc76d6dda04",
+            "insn_count": 48,
+            "mnemonics": "sha256:0268c50f50d45071b7e1de9a8cfefd9d58146fc2d98599868933dd2865e87056",
+            "size": 670
+          },
+          "nargs": 1,
+          "rva": "0x1069b4",
+          "size": 670
+        }
+      },
+      "doc": "docs/functions/BattleMain_UpdateFrame.md"
     },
     "BattleMap_GetTileField": {
       "area": "battle",
@@ -5092,6 +5164,24 @@
         }
       },
       "doc": "docs/functions/Battle_MenuHidePage.md"
+    },
+    "Battle_MenuMoveCursor": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 8,
+            "calls": "sha256:0d5cd233fbe2003d898f6b841605f5b93a7af6ca9b83e13df2fb25a4024ce6cb",
+            "insn_count": 48,
+            "mnemonics": "sha256:2b9ca3bf9b4567781cbeae1c0b24c3806dae0f2e4ea96adb4610ebcc064fad88",
+            "size": 484
+          },
+          "nargs": 4,
+          "rva": "0x155e04",
+          "size": 484
+        }
+      },
+      "doc": "docs/functions/Battle_MenuMoveCursor.md"
     },
     "Battle_MenuOpen": {
       "area": "battle",
@@ -21524,6 +21614,24 @@
         }
       },
       "doc": "docs/functions/GUIComponentCustom_CursorEnter.md"
+    },
+    "GUIComponentGauge_SetValue": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:9465b7c9666541c63e00164702b5ff70b8b8a188e6ecfc60e0ab8caf156c3f8b",
+            "insn_count": 48,
+            "mnemonics": "sha256:bf06aae71b084d9223094287be05a9f9e31ae9f2b858dcf42e4c280b3f2c3fa7",
+            "size": 485
+          },
+          "nargs": 3,
+          "rva": "0x40dc90",
+          "size": 485
+        }
+      },
+      "doc": "docs/functions/GUIComponentGauge_SetValue.md"
     },
     "GUIComponentGauge_Step": {
       "area": "ui-framework",
@@ -50614,6 +50722,24 @@
         }
       },
       "doc": "docs/functions/UnitHelpMessage_PickLine.md"
+    },
+    "UnitInfoPanel_Fill": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 10,
+            "calls": "sha256:1b8def768f2e1b241ae8e824823267632d326e5dcf4ee24a14815e3b48cc9fd3",
+            "insn_count": 48,
+            "mnemonics": "sha256:02a05e0cfa31839c3033284d6f419e0946af1d8991bbbac9f12c02bf6dda201c",
+            "size": 8203
+          },
+          "nargs": 4,
+          "rva": "0x291490",
+          "size": 8203
+        }
+      },
+      "doc": "docs/functions/UnitInfoPanel_Fill.md"
     },
     "UnitInfo_FillFromBattleUnit": {
       "area": "battle",

@@ -19,6 +19,10 @@ Maps a battle command/menu id to one of the six `BattleMenu` page numbers.
 - V: `menuId == 46, 47, 48, 49` -> 6.
 - V: `menuId == 54` -> 1; every other value -> 0.
 
+## Referenced by
+
+- Called by: [Battle_MenuMoveCursor](Battle_MenuMoveCursor.md)
+
 ## Notes
 
 `sub_1401542AC` uses `page-1` to index addon `+96..+136` (the six `BattleMenu0N` nodes), so 0 means "no page". The special ids 46..49 come from `sub_14030DBAC` for units with a negative command-row byte.

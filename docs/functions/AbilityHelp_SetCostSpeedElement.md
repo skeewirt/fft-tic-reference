@@ -24,6 +24,10 @@ Shows or hides the MP cost, the speed and the element icon of the ability help p
 
 - Calls: [GUINode_StopState](GUINode_StopState.md), [GUINode_FindState](GUINode_FindState.md), [GUINode_PlayState](GUINode_PlayState.md), [Element_IconPart](Element_IconPart.md)
 
+## Referenced by
+
+- Called by: [AbilityCard_ShowAbility](AbilityCard_ShowAbility.md), [AbilityCard_ShowCommand](AbilityCard_ShowCommand.md)
+
 ## Open questions
 
 None recorded.

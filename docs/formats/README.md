@@ -2,7 +2,7 @@
 
 Layouts of the game's file formats (described, never copied): headers, records, string pools.
 
-40 records. Format of a record: [kinds/format.json](../../kinds/format.json). Data: [data/formats.jsonl](../../data/formats.jsonl).
+41 records. Format of a record: [kinds/format.json](../../kinds/format.json). Data: [data/formats.jsonl](../../data/formats.jsonl).
 
 | Name | Extension | Summary |
 |---|---|---|
@@ -46,3 +46,4 @@ Layouts of the game's file formats (described, never copied): headers, records, 
 | [TexturePartFile](TexturePartFile.md) | `.utexpt` | The part file that names the texture a UI atlas part shows and gives each part's rectangle (ui/ffto/<screen>/textureparts/<name>.utexpt). |
 | [TitleMenuLayout](TitleMenuLayout.md) | `.uib` | `ui/ffto/title/ffto_title_enhanced.uib` (pack 0008), the layout of the Enhanced title menu: nine components, of which `Menu` carries the row layouts the add-on plays by name. |
 | [TitleScreenLayout](TitleScreenLayout.md) | `.uib` | `ffto_title_enhanced.uib` (pack 0008): the title screen behind the menu: backdrop, logo, version, copyright and the `Menu` component with its six buttons. |
+| [UiLayoutFile](UiLayoutFile.md) | `.uib` | A layout of the Enhanced interface: the components of a screen (panels, buttons, lists) and in each its tree of nodes, with place, size, look and what each kind shows. |

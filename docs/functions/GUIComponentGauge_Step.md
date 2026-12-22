@@ -30,8 +30,8 @@ While the gauge value is animating (+688), eases three displayed fractions towar
 
 ## Notes
 
-The name is ours (IDB: sub_14040DEC4). Data flow read from the decompile; the fraction pairs are (+664 -> +668, bar track), (+672 -> +676, inc track), (+680 -> +684, dec track). Calling +676 / +684 the increase / decrease ghosts is I from the state names. Not Job Tree related.
+The name is ours (IDB: sub_14040DEC4). Data flow read from the decompile; the fraction pairs are (+664 -> +668, bar track), (+672 -> +676, inc track), (+680 -> +684, dec track). Calling +676 / +684 the increase / decrease ghosts is I from the state names. Not Job Tree related. GUIComponentGauge_SetValue writes +664 / +672 / +680 and sets +688.
 
 ## Open questions
 
-? what writes the base values +664 / +672 / +680 and sets +688 (the set-value function, not read). ? sub_14040E1B8's three float arguments.
+? sub_14040E1B8's three float arguments.

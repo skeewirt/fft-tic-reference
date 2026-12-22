@@ -27,7 +27,7 @@ Fills the job line of a unit panel from a 148-byte job record: the job icon, the
 
 ## Referenced by
 
-- Called by: [UnitEquipPanel_Refresh](UnitEquipPanel_Refresh.md)
+- Called by: [UnitEquipPanel_Refresh](UnitEquipPanel_Refresh.md), [UnitInfoPanel_Fill](UnitInfoPanel_Fill.md)
 - Observed behaviours: [BattlePanelJobLineShowsDashesAtLevelZero](../behaviors/BattlePanelJobLineShowsDashesAtLevelZero.md), [JobLevelsStopAtEight](../behaviors/JobLevelsStopAtEight.md)
 
 ## Notes

@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3431 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3438 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -11,6 +11,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [AbilityAction_BuildWorkingCopy](AbilityAction_BuildWorkingCopy.md) | `0x1402BAE24` | [Ability data](../areas/ability-data.md) | Creates the writable ability action table: copies the executable's built-in table of 368 records (20 bytes each) and then overwrites fields from the OverrideAbilityActionData nxd table (id 247). |
 | [AbilityAction_GetRecord](AbilityAction_GetRecord.md) | `0x1402BB060` | [Ability data](../areas/ability-data.md) | Returns a pointer to the 20-byte action record of an ability, building the working table on first use. |
 | [AbilityCard_FillRow](AbilityCard_FillRow.md) | `0x1400FBA58` | [Battle](../areas/battle.md) | Fills an ability's 88-byte display row for its detail card (the help card beside the battle list, the job screens): the name part from the key, then the MP cost and the charge figures from the ability's auxiliary record. |
+| [AbilityCard_ShowAbility](AbilityCard_ShowAbility.md) | `0x1402A102C` | [UI framework](../areas/ui-framework.md) | Fills the card that explains an ability: name, icon, text, MP cost, speed, elements, and how many pages it has. |
+| [AbilityCard_ShowCommand](AbilityCard_ShowCommand.md) | `0x1402A1308` | [UI framework](../areas/ui-framework.md) | Fills the same card for a job command instead of an ability. |
 | [AbilityHelp_SetCostSpeedElement](AbilityHelp_SetCostSpeedElement.md) | `0x1402A19BC` | [UI framework](../areas/ui-framework.md) | Shows or hides the MP cost, the speed and the element icon of the ability help panel. |
 | [AbilityIcon_FormatPath](AbilityIcon_FormatPath.md) | `0x1400FBFF8` | [UI framework](../areas/ui-framework.md) | Writes the path of ability icon `number`: the Icon row 11 template (ability/textureparts/a_%03d_uitx) formatted with the number. |
 | [AbilityRow_FillFixedOrTerrain](AbilityRow_FillFixedOrTerrain.md) | `0x1403351FC` | [Battle](../areas/battle.md) | Fills a battle ability row for one of three fixed cases (ability 479, ability 480, or the ability of the terrain the unit stands on) with the job that taught it. |
@@ -130,6 +132,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_JoinUnitAndLoad](Battle_JoinUnitAndLoad.md) | `0x1401F2E4C` | [Graphics](../areas/graphics.md) | The mid-battle join: runs Battle_AddJoinedUnit, then the look loader once per frame until it returns 0. |
 | [Battle_MenuClose](Battle_MenuClose.md) | `0x1402100F4` | [Battle](../areas/battle.md) | Closes the command menu for the acting unit. |
 | [Battle_MenuHidePage](Battle_MenuHidePage.md) | `0x140154308` | [Battle](../areas/battle.md) | Hides the page for a menu id (or all six pages when `menuId == -1`). |
+| [Battle_MenuMoveCursor](Battle_MenuMoveCursor.md) | `0x140155E04` | [UI framework](../areas/ui-framework.md) | Puts the glove on a row of one of the battle menu's command pages. |
 | [Battle_MenuOpen](Battle_MenuOpen.md) | `0x140210184` | [Battle](../areas/battle.md) | Opens the command menu for the acting unit. |
 | [Battle_MenuPageOfCommand](Battle_MenuPageOfCommand.md) | `0x140154248` | [Battle](../areas/battle.md) | Maps a battle command/menu id to one of the six `BattleMenu` page numbers. |
 | [Battle_MenuShowPage](Battle_MenuShowPage.md) | `0x140154624` | [Battle](../areas/battle.md) | Shows one of the six command-menu pages and binds its radio buttons, icon and title. |
@@ -229,7 +232,9 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleLabel_ShowStatusSignal](BattleLabel_ShowStatusSignal.md) | `0x14014B87C` | [Battle](../areas/battle.md) | Draws a styled status label over a unit: the BattleSignal row's title with the icon of the status that names the row. |
 | [BattleLoad_ClearPartyReserve](BattleLoad_ClearPartyReserve.md) | `0x14033D7E4` | [Battle](../areas/battle.md) | Battle load step (state 1) that sets three script data pointers and writes scene variable 57 = 0. |
 | [BattleLoad_StepFresh](BattleLoad_StepFresh.md) | `0x1403044EC` | [Graphics](../areas/graphics.md) | State machine of one battle scene load: prepares, builds the roster queue, loads every queued look through CharaPalette_ReloadForShape and starts the battle turn engine. |
+| [BattleMain_MarkPanelChanged](BattleMain_MarkPanelChanged.md) | `0x1401014A8` | [UI framework](../areas/ui-framework.md) | Marks a side's unit panel as changed, so that the next frame fills it. |
 | [BattleMain_SetPanelJobRecord](BattleMain_SetPanelJobRecord.md) | `0x14010141C` | [Battle](../areas/battle.md) | Stores a job record (the first 92 bytes) into one of the battle main screen's two unit panel blocks. |
+| [BattleMain_UpdateFrame](BattleMain_UpdateFrame.md) | `0x1401069B4` | [UI framework](../areas/ui-framework.md) | The battle screen's work of every frame: fills the unit panel of a side whose figures changed and refreshes the marks over the units and the turn bar. |
 | [BattleMap_GetTileField](BattleMap_GetTileField.md) | `0x140249088` | [Battle](../areas/battle.md) | Reads one field of a battle tile by number. |
 | [BattleMap_GetTileRecord](BattleMap_GetTileRecord.md) | `0x140249000` | [Battle](../areas/battle.md) | Returns the address of the 8-byte tile record for a map position, clamping every coordinate into the map. |
 | [BattleMap_LoadTiles](BattleMap_LoadTiles.md) | `0x140248E08` | [Battle](../areas/battle.md) | Copies a map's tile grid from its resource file into g_BattleTileTable. |
@@ -1267,6 +1272,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [GUIComponent_UpdateNodeTree](GUIComponent_UpdateNodeTree.md) | `0x1404092EC` | [UI framework](../areas/ui-framework.md) | Recursive layout / update walk over a component's node tree (started at comp+272 by sub_140409284): re-sorts layers by sort order, queues or runs the text relayout for dirty text nodes, and calls the update method of... |
 | [GUIComponentCustom_Create](GUIComponentCustom_Create.md) | `0x140406048` | [UI framework](../areas/ui-framework.md) | Allocates a 648-byte GUIComponentCustom from the UI pool (pages of 64), constructs it, links it into the owner's child list and registers it by id. |
 | [GUIComponentCustom_CursorEnter](GUIComponentCustom_CursorEnter.md) | `0x14040A20C` | [UI framework](../areas/ui-framework.md) | Cursor-enter handler of a custom component (vtable slot +40): plays the CursorOver state and tells the node's owners. |
+| [GUIComponentGauge_SetValue](GUIComponentGauge_SetValue.md) | `0x14040DC90` | [UI framework](../areas/ui-framework.md) | Gives a gauge its value, with the movement of a gain or a loss or at once. |
 | [GUIComponentGauge_Step](GUIComponentGauge_Step.md) | `0x14040DEC4` | [UI framework](../areas/ui-framework.md) | While the gauge value is animating (+688), eases three displayed fractions toward the target fraction using float tracks of the Increase / Decrease states, drives the GaugeBar / GaugeInc / GaugeDec states from them... |
 | [GUIComponentGauge_Update](GUIComponentGauge_Update.md) | `0x14040DE78` | [UI framework](../areas/ui-framework.md) | Gauge component per-frame update (vtable slot 4): advances the states, runs the value animation step, applies tracks, updates the tree. |
 | [GUIComponentList_FindSlotNode](GUIComponentList_FindSlotNode.md) | `0x14040C1DC` | [UI framework](../areas/ui-framework.md) | Finds the layer node of slot number `slot`: the part named 'ListItem' for slot 0 and 'ListItem#n' for slot n. |
@@ -3323,6 +3329,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [UnitHelpMessage_Find](UnitHelpMessage_Find.md) | `0x1400F8C0C` | [Battle](../areas/battle.md) | Finds the UnitHelpMessage row a voice pattern speaks: a general row whose situation is met, or a row made for the character. |
 | [UnitHelpMessage_PickLine](UnitHelpMessage_PickLine.md) | `0x1400F8D6C` | [Battle](../areas/battle.md) | Picks, at random, one help line of the unit's voice pattern and opens it as a Panzer label. |
 | [UnitInfo_FillFromBattleUnit](UnitInfo_FillFromBattleUnit.md) | `0x1402CBCA0` | [Battle](../areas/battle.md) | Fills the unit information record a battle panel draws (the deployment carousel's unit card, an event's unit preview) from a battle unit record: its job line, face, level, HP / MP / CT, Brave and Faith. |
+| [UnitInfoPanel_Fill](UnitInfoPanel_Fill.md) | `0x140291490` | [UI framework](../areas/ui-framework.md) | Writes one unit's figures into a unit panel: face, name and job line, level, EXP, HP, MP, CT, Brave, Faith, zodiac sign and the three gauges. |
 | [UnitList_Compare](UnitList_Compare.md) | `0x14028ADF8` | [Job data](../areas/job-data.md) | Compares two party units for the unit list sort by one key kind: the sign is negated for a row of table 44 whose byte +6 is 0. |
 | [UnitList_SortKey](UnitList_SortKey.md) | `0x14028AEFC` | [Job data](../areas/job-data.md) | Returns the value a party unit list is sorted by for one sort mode (key kind 0..18), read from the unit's save record. |
 | [UnitMessage_Queue](UnitMessage_Queue.md) | `0x1401E37D4` | [Battle](../areas/battle.md) | Opens a line spoken by a unit (a help line or a common line), queues its text and plays or hands back its voice. |

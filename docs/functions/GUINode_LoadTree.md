@@ -23,6 +23,10 @@ Builds one node from its file record and, for a Layer, its children; a Reference
 
 - Calls: [GUINode_BuildFromFile](GUINode_BuildFromFile.md)
 
+## Referenced by
+
+- Reads file formats: [UiLayoutFile](../formats/UiLayoutFile.md)
+
 ## Notes
 
 The name is ours. The lookup is a linear search over every record of the file; names must be unique, the first match wins.

@@ -2,12 +2,14 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1095, Structures: 175, Globals: 9, Registries: 35, File formats: 10, Flows: 9, Observed behaviours: 74, Tables: 233.
+Functions: 1102, Structures: 176, Globals: 9, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 74, Tables: 233.
 
-## Functions (1095)
+## Functions (1102)
 
 | Name | Address | Purpose |
 |---|---|---|
+| [AbilityCard_ShowAbility](../functions/AbilityCard_ShowAbility.md) | `0x1402A102C` | Fills the card that explains an ability: name, icon, text, MP cost, speed, elements, and how many pages it has. |
+| [AbilityCard_ShowCommand](../functions/AbilityCard_ShowCommand.md) | `0x1402A1308` | Fills the same card for a job command instead of an ability. |
 | [AbilityHelp_SetCostSpeedElement](../functions/AbilityHelp_SetCostSpeedElement.md) | `0x1402A19BC` | Shows or hides the MP cost, the speed and the element icon of the ability help panel. |
 | [AbilityIcon_FormatPath](../functions/AbilityIcon_FormatPath.md) | `0x1400FBFF8` | Writes the path of ability icon `number`: the Icon row 11 template (ability/textureparts/a_%03d_uitx) formatted with the number. |
 | [AbilityViewSlot_SetKind](../functions/AbilityViewSlot_SetKind.md) | `0x140132C58` | Gives a slot of the Job Abilities view its kind: 0 Ability, 1 Category (a header), 2 Blank. |
@@ -37,8 +39,11 @@ Functions: 1095, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [Angle_ToDirection8](../functions/Angle_ToDirection8.md) | `0x1400FD150` | Turns an angle in degrees into one of eight directions, 0 to 7, in 45-degree sectors. |
 | [Announce_Raise](../functions/Announce_Raise.md) | `0x14015255C` | Raises an announcement from a UIAnnounce row: shows the banner and plays the row's sound. |
 | [AnnounceBanner_Show](../functions/AnnounceBanner_Show.md) | `0x1401527C0` | Fills and shows the announcement banner for one UIAnnounce row. |
+| [Battle_MenuMoveCursor](../functions/Battle_MenuMoveCursor.md) | `0x140155E04` | Puts the glove on a row of one of the battle menu's command pages. |
 | [BattleDialog_SetDialog](../functions/BattleDialog_SetDialog.md) | `0x14014D4CC` | Loads a UIDialog row into the battle dialog's first confirm window and copies its message and option count. |
 | [BattleDialog_SetSecondDialog](../functions/BattleDialog_SetSecondDialog.md) | `0x14013FFFC` | Loads UIDialog row 100 into the battle dialog's second confirm window. |
+| [BattleMain_MarkPanelChanged](../functions/BattleMain_MarkPanelChanged.md) | `0x1401014A8` | Marks a side's unit panel as changed, so that the next frame fills it. |
+| [BattleMain_UpdateFrame](../functions/BattleMain_UpdateFrame.md) | `0x1401069B4` | The battle screen's work of every frame: fills the unit panel of a side whose figures changed and refreshes the marks over the units and the turn bar. |
 | [BattleMenu_BuildCommandList](../functions/BattleMenu_BuildCommandList.md) | `0x14023678C` | Builds the list a battle command opens (a set's abilities, the Items, Throw, Iaido or Aim list, the Arithmeticks queries and spells) into the battle menu list object, with each entry's numbers and greying, and lays... |
 | [BattleMenu_ClearCommandList](../functions/BattleMenu_ClearCommandList.md) | `0x1402366C0` | Clears the battle menu list object g_ListAlias names, and its flag words, before a command menu is built. |
 | [BattleMenuB_BuildCommandList](../functions/BattleMenuB_BuildCommandList.md) | `0x1402EA58C` | The twin of BattleMenu_BuildCommandList over the other family's globals. |
@@ -283,6 +288,7 @@ Functions: 1095, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [GUIComponent_UpdateNodeTree](../functions/GUIComponent_UpdateNodeTree.md) | `0x1404092EC` | Recursive layout / update walk over a component's node tree (started at comp+272 by sub_140409284): re-sorts layers by sort order, queues or runs the text relayout for dirty text nodes, and calls the update method of... |
 | [GUIComponentCustom_Create](../functions/GUIComponentCustom_Create.md) | `0x140406048` | Allocates a 648-byte GUIComponentCustom from the UI pool (pages of 64), constructs it, links it into the owner's child list and registers it by id. |
 | [GUIComponentCustom_CursorEnter](../functions/GUIComponentCustom_CursorEnter.md) | `0x14040A20C` | Cursor-enter handler of a custom component (vtable slot +40): plays the CursorOver state and tells the node's owners. |
+| [GUIComponentGauge_SetValue](../functions/GUIComponentGauge_SetValue.md) | `0x14040DC90` | Gives a gauge its value, with the movement of a gain or a loss or at once. |
 | [GUIComponentGauge_Step](../functions/GUIComponentGauge_Step.md) | `0x14040DEC4` | While the gauge value is animating (+688), eases three displayed fractions toward the target fraction using float tracks of the Increase / Decrease states, drives the GaugeBar / GaugeInc / GaugeDec states from them... |
 | [GUIComponentGauge_Update](../functions/GUIComponentGauge_Update.md) | `0x14040DE78` | Gauge component per-frame update (vtable slot 4): advances the states, runs the value animation step, applies tracks, updates the tree. |
 | [GUIComponentList_FindSlotNode](../functions/GUIComponentList_FindSlotNode.md) | `0x14040C1DC` | Finds the layer node of slot number `slot`: the part named 'ListItem' for slot 0 and 'ListItem#n' for slot n. |
@@ -1055,6 +1061,7 @@ Functions: 1095, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [UnitEquipPanel_Refresh](../functions/UnitEquipPanel_Refresh.md) | `0x140295558` | Refreshes a unit equipment panel from a request record: the combat set header, the job line, the five equipment rows and the equipment attribute text. |
 | [UnitEquipPanel_SetFocus](../functions/UnitEquipPanel_SetFocus.md) | `0x140296290` | Plays the card's FocusOn or FocusOff state and, when turning on, starts the highlight of the cursor row. |
 | [UnitEquipPanel_StepCursor](../functions/UnitEquipPanel_StepCursor.md) | `0x140295EE0` | Moves the Equip & Abilities card's cursor row one step for the pad, and to the row under the pointer; the only per-frame writer of the row. |
+| [UnitInfoPanel_Fill](../functions/UnitInfoPanel_Fill.md) | `0x140291490` | Writes one unit's figures into a unit panel: face, name and job line, level, EXP, HP, MP, CT, Brave, Faith, zodiac sign and the three gauges. |
 | [WindowPattern_Build](../functions/WindowPattern_Build.md) | `0x140332330` | Builds the pixel pattern of a legacy window frame row by row and, in mode 2, uploads it to VRAM. |
 | [WindowPattern_FillRow](../functions/WindowPattern_FillRow.md) | `0x1403324F8` | Fills one row of a window frame pattern from a six-word template. |
 | [WindowRect_AnimateCurve](../functions/WindowRect_AnimateCurve.md) | `0x1402DDFE8` | Opens or closes a window by moving two rectangles along one of the five animation step lists. |
@@ -1104,7 +1111,7 @@ Functions: 1095, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [ZodiacStone_FillTip](../functions/ZodiacStone_FillTip.md) | `0x14016D72C` | Fills the stone's tip (icon, name, summary). |
 | [ZodiacStoneBoard_Setup](../functions/ZodiacStoneBoard_Setup.md) | `0x14016C414` | Sets up the Zodiac Stone board: for each of the 13 stones picks the row to show, plays the stone's state and sets its name. |
 
-## Structures (175)
+## Structures (176)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
@@ -1272,6 +1279,7 @@ Functions: 1095, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [UnitEditorRange](../structs/UnitEditorRange.md) | 8 | One row of the UnitEditorRanges tables. |
 | [UnitEditorWidget](../structs/UnitEditorWidget.md) | 24 | One row of the UnitEditorWidgets tables. |
 | [UnitEquipPanel](../structs/UnitEquipPanel.md) | 2904 | The Equip & Abilities card of the Status screen (at the Status addon +968): 12 row records, the radio-button menu that reports the pointer, the copy of the request it shows, and the cursor row. |
+| [UnitInfoView](../structs/UnitInfoView.md) | 212 | What a unit panel shows, in one block: the battle screen holds two (one a side), the Status screen builds its own. |
 | [UnitSummaryRecord](../structs/UnitSummaryRecord.md) | 100 | The 100-byte unit summary built by sub_1402C1628 and kept by the status screen at +7264 (copied by StatusScreen_SetSummary). |
 | [WidgetFrameCell](../structs/WidgetFrameCell.md) | 8 | One 8-byte cell of a widget frame set. |
 | [WidgetFrameSet](../structs/WidgetFrameSet.md) |  | A widget animation frame set: a header and cell_count 8-byte cells (drawn last first). |
@@ -1338,7 +1346,7 @@ Functions: 1095, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [WorldMapAgentStates](../registries/WorldMapAgentStates.md) | States of the world map UI agent (agent 20, state dword +228) set by WorldMapAgent_SetState: which of its addons each state shows and the footer guide it sets. |
 | [WorldMapFooterGuideKeys](../registries/WorldMapFooterGuideKeys.md) | The UIButtonGuide keys WorldMap_GuideKeyForCursor returns for the world-map footer, by what is under the cursor. |
 
-## File formats (10)
+## File formats (11)
 
 | Name | Extension | Summary |
 |---|---|---|
@@ -1352,6 +1360,7 @@ Functions: 1095, Structures: 175, Globals: 9, Registries: 35, File formats: 10, 
 | [TexturePartFile](../formats/TexturePartFile.md) | `.utexpt` | The part file that names the texture a UI atlas part shows and gives each part's rectangle (ui/ffto/<screen>/textureparts/<name>.utexpt). |
 | [TitleMenuLayout](../formats/TitleMenuLayout.md) | `.uib` | `ui/ffto/title/ffto_title_enhanced.uib` (pack 0008), the layout of the Enhanced title menu: nine components, of which `Menu` carries the row layouts the add-on plays by name. |
 | [TitleScreenLayout](../formats/TitleScreenLayout.md) | `.uib` | `ffto_title_enhanced.uib` (pack 0008): the title screen behind the menu: backdrop, logo, version, copyright and the `Menu` component with its six buttons. |
+| [UiLayoutFile](../formats/UiLayoutFile.md) | `.uib` | A layout of the Enhanced interface: the components of a screen (panels, buttons, lists) and in each its tree of nodes, with place, size, look and what each kind shows. |
 
 ## Flows (9)
 
