@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `__int64 __fastcall Battle_AITurnRun()`
 - **Callers:** `Battle_AITurnPrepare` (`0x14031F534`), `sub_140320C4C`, `sub_14038A410`, `Ai_WeighReachTiles`
-- **Callees:** `sub_14038B104`, `sub_14038AED4`, `sub_140281434`, `sub_14038AB28`, `sub_14038AA68`, `sub_140279370`, `BTurn_FinishUnit`, `Battle_TurnEngine`, `sub_14030A488`, `sub_14038BB68`
+- **Callees:** `Ai_RestoreTrialUnits`, `Ai_SaveTrialUnits`, `sub_140281434`, `Ai_TrialApplyAction`, `Ai_TrialMoveUnit`, `sub_140279370`, `BTurn_FinishUnit`, `Battle_TurnEngine`, `sub_14030A488`, `sub_14038BB68`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -19,7 +19,7 @@ steps), scores the outcome and restores the engine state.
   (`LABEL_53`).
 - V: loops `Battle_TurnEngine(0)` up to 255 times (`word_141872594`).
 - V: code `0x300` -> `sub_14030A488(slot)` (end-of-turn effects).
-- V: code `0x200` -> `sub_14038AB28` validates the pending action; on success it clears `unit[0x61]` bits 1/3,
+- V: code `0x200` -> `Ai_TrialApplyAction` validates the pending action; on success it clears `unit[0x61]` bits 1/3,
   `unit[0x1EF]` bits 1/3 and `unit[0x18D] = -1` (the charge resolves); on failure it restores the engine state and
   returns 0.
 - V: code `0x100` -> `sub_14038BB68(0, slot)` scores the plan, sets the AI table byte `xmmword_1418724B8+slot = 1`,
@@ -29,11 +29,15 @@ steps), scores the outcome and restores the engine state.
   (Blindness and Silence scaled by a per-unit AI byte / 4; Confusion, Vampire and Charmed halved under some conditions;
   some statuses counted only under conditions), plus an MP term and 51 for each of 7 words of the unit (+0x1A..) that equals a word the AI stored at qword_141873070 (? their meaning); units of the
   acting side add, the others subtract; the total is kept in the high word of `dword_1418716D0`.
+- V: the plan's move (`Ai_TrialMoveUnit`) is played before the action, or after it when byte_1418716B4 is not 0. An action whose
+  `Ai_TrialApplyAction` answers 0 drops the whole trial (the units are restored, the answer is 0).
+- V: in a trial Battle_Rand15 answers a constant, so an outcome is the middle one; a hit is taken as landing whatever its chance,
+  and the chance is kept beside the plan (`Ai_ComparePlans`).
 - V: it uses `sub_140279370` (facing/pose) when the chosen action needs one.
 
 ## State touched
 
-- Calls: [BTurn_FinishUnit](BTurn_FinishUnit.md), [Battle_TurnEngine](Battle_TurnEngine.md)
+- Calls: [Ai_RestoreTrialUnits](Ai_RestoreTrialUnits.md), [Ai_SaveTrialUnits](Ai_SaveTrialUnits.md), [Ai_TrialApplyAction](Ai_TrialApplyAction.md), [Ai_TrialMoveUnit](Ai_TrialMoveUnit.md), [BTurn_FinishUnit](BTurn_FinishUnit.md), [Battle_TurnEngine](Battle_TurnEngine.md)
 
 ## Referenced by
 

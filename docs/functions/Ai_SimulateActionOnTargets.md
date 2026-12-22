@@ -20,6 +20,7 @@ Simulates the current AI action on the units it would hit and scores the result 
 - V: at the end the self test is checked: worth-on-self 1 (byte_1418724F4) requires the user among the results, worth 2 requires it absent; the outcome is kept in byte_1418724F6.
 - V: the ability id is the request's word 1. For each target of BattleAct_BuildResult with HP above 0 (skipping units whose word at +490 is not above the loop index) it applies Battle_ApplyActionResult to a preview copy and adds the score to the high half of dword_1418716D0; it also updates byte_14187235A and word_141872358.
 - V: at the top level (nested = 0) it releases the charged actions (BattleAction_ReleaseCharged) and calls itself with nested = 1 for each unit they return.
+- V (2026-12-21): it repeats BattleAct_BuildResult and the applying (then Battle_ApplyCasterResult) while the summary's byte +24 says another strike follows, so the AI counts every strike of an attack with two weapons.
 
 ## State touched
 
@@ -29,6 +30,7 @@ Simulates the current AI action on the units it would hit and scores the result 
 
 ## Referenced by
 
+- Called by: [Ai_TrialApplyAction](Ai_TrialApplyAction.md)
 - Observed behaviours: [AbilityAreaIsBuiltInOnePlace](../behaviors/AbilityAreaIsBuiltInOnePlace.md), [AiAimsAreasFromTheRadius](../behaviors/AiAimsAreasFromTheRadius.md)
 
 ## Notes

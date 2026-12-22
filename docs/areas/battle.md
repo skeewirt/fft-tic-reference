@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 747, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 170, Tables: 94.
+Functions: 752, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 170, Tables: 94.
 
-## Functions (747)
+## Functions (752)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -25,6 +25,7 @@ Functions: 747, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [Ai_CanRemoveStatus](../functions/Ai_CanRemoveStatus.md) | `0x14038D1EC` | Tells the AI whether the acting unit has a usable action that removes `status` from `unit` (resumable: it returns -1 while target planning is still running). |
 | [Ai_ChooseReachTile](../functions/Ai_ChooseReachTile.md) | `0x140321394` | Chooses the best tile of the step's reach set within a distance of the target, and writes it as the step's tile. |
 | [Ai_CollectObstacleUnits](../functions/Ai_CollectObstacleUnits.md) | `0x1403124E8` | Lists the units that can block a line or arc between units a and b. |
+| [Ai_ComparePlans](../functions/Ai_ComparePlans.md) | `0x1403217B4` | Says whether the first of two plans is the better one. |
 | [Ai_DropUnneededStatusAction](../functions/Ai_DropUnneededStatusAction.md) | `0x140320490` | Marks an AI command entry unusable when its action only adds one status and that status is `status`. |
 | [Ai_FillDistances](../functions/Ai_FillDistances.md) | `0x14038DE94` | Fills the AI's distance per tile (0x141871A54) from a tile: steps, or the difference of the range marks spread from it. |
 | [Ai_LinePathClear](../functions/Ai_LinePathClear.md) | `0x140312D4C` | Walks the straight segment from the user to the target and tells whether no obstacle unit is hit. |
@@ -39,6 +40,8 @@ Functions: 747, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [Ai_PlanUnitPairs](../functions/Ai_PlanUnitPairs.md) | `0x140388ABC` | For an action that moves its target: tries the tile on the far side of each unit from each other candidate, where the acting unit can stand. |
 | [Ai_ReachChosenOnly](../functions/Ai_ReachChosenOnly.md) | `0x14038DB1C` | Makes the step's reach set its chosen tile and the unit's own tile only. |
 | [Ai_ReachWithinDistance](../functions/Ai_ReachWithinDistance.md) | `0x140321540` | Makes the step's reach set the tiles of reach set 0 within a distance of the target; with none, a copy of set 0. |
+| [Ai_RestoreTrialUnits](../functions/Ai_RestoreTrialUnits.md) | `0x14038B104` | Puts back what Ai_SaveTrialUnits saved. |
+| [Ai_SaveTrialUnits](../functions/Ai_SaveTrialUnits.md) | `0x14038AED4` | Saves the parts of every battle unit that a trial run may change. |
 | [Ai_SearchTargetTiles](../functions/Ai_SearchTargetTiles.md) | `0x140389160` | Resumable search of the tiles an AI action may be aimed at: either every candidate tile or a scored shortlist. |
 | [Ai_SimulateActionOnTargets](../functions/Ai_SimulateActionOnTargets.md) | `0x14038ABA4` | Simulates the current AI action on the units it would hit and scores the result by side. |
 | [Ai_SolveArcs](../functions/Ai_SolveArcs.md) | `0x1403122E4` | Computes the two launch angles of an arcing action between two points, kept under the tile ceiling. |
@@ -46,6 +49,8 @@ Functions: 747, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [Ai_SurveyTargets](../functions/Ai_SurveyTargets.md) | `0x14031FD40` | Before planning, goes over every unit and every action in the acting unit's action list and notes what those actions could do to each unit (hurt it, help it), then marks which of its own actions are worth planning with. |
 | [Ai_TakeLowestTargetTile](../functions/Ai_TakeLowestTargetTile.md) | `0x1403893E4` | Takes the target tile of the lowest worth out of the target set and makes it g_AiTargetTile. |
 | [Ai_TileAllowsChosenAction](../functions/Ai_TileAllowsChosenAction.md) | `0x1403888D8` | Answers whether a candidate tile suits the action the AI is evaluating: for the terrain command the tile's terrain must give the chosen ability, for any other action a nearby-unit test applies when the action's flag... |
+| [Ai_TrialApplyAction](../functions/Ai_TrialApplyAction.md) | `0x14038AB28` | Resolves one action inside a trial run and says whether the trial may go on. |
+| [Ai_TrialMoveUnit](../functions/Ai_TrialMoveUnit.md) | `0x14038AA68` | Puts the AI's unit on the plan's tile inside a trial run. |
 | [Ai_TryTargetTile](../functions/Ai_TryTargetTile.md) | `0x140389D84` | Tests whether the current AI action can be aimed at a tile, including the path rules of line and arc actions. |
 | [Ai_UnitHasRemovableStatus](../functions/Ai_UnitHasRemovableStatus.md) | `0x14038D614` | Tells whether `unit` has `status`, not innate, and the acting unit's side can remove it. |
 | [Ai_UnitTurnStep](../functions/Ai_UnitTurnStep.md) | `0x14031F130` | Runs one step of an AI-controlled unit's decision (several frames per turn) and, when it is done, writes the chosen move and action. |
