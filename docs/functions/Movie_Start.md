@@ -30,7 +30,7 @@ Starts the playback of a movie from its MovieData row: picks the file, the sound
 
 - Appears in flows: [MovieStart](../flows/MovieStart.md)
 - Called by: [Boot_UpdateVideo](Boot_UpdateVideo.md)
-- Observed behaviours: [MovieSkipKinds](../behaviors/MovieSkipKinds.md), [MovieSoundBanks](../behaviors/MovieSoundBanks.md)
+- Observed behaviours: [MovieSkipKinds](../behaviors/MovieSkipKinds.md), [MovieSoundBanks](../behaviors/MovieSoundBanks.md), [MoviesAreKeptInTwoSizesUnderOnePath](../behaviors/MoviesAreKeptInTwoSizesUnderOnePath.md)
 
 ## Notes
 

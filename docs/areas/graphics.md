@@ -2,9 +2,9 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 242, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 5, Flows: 7, Observed behaviours: 76, Tables: 47.
+Functions: 245, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 5, Flows: 7, Observed behaviours: 80, Tables: 47.
 
-## Functions (242)
+## Functions (245)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -178,6 +178,9 @@ Functions: 242, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [ShaderReflection_Init](../functions/ShaderReflection_Init.md) | `0x14003D694` | Fills a ShaderReflection object from a 56-byte shader descriptor and its 4-byte binding records: copies the descriptor, copies the bindings and records the register span of each of the four binding groups. |
 | [ShaderSelector_Apply](../functions/ShaderSelector_Apply.md) | `0x14039EC9C` | Resolves the selector's current permutation index to a program table and applies the program with the given index (within that permutation) to the thread state. |
 | [ShaderSelector_SetDigit](../functions/ShaderSelector_SetDigit.md) | `0x1403C4AA8` | Sets one mixed-radix digit of the selector's state dword (the permutation index that ShaderSelector_Apply uses) and marks the state dirty. |
+| [SpriteFrameFile_Parse](../functions/SpriteFrameFile_Parse.md) | `0x14026E484` | Reads one file of unit sprite frames into a frame table: the header words, 208 record pointers and 208 more for a unit standing in water. |
+| [SpriteLook_LoadStep](../functions/SpriteLook_LoadStep.md) | `0x14026F698` | One step of loading the files every unit sprite of a battle is drawn from: frames, sequences, the held items' and the attack effects' frames and sequences, and the weapon picture. |
+| [SpriteSequenceFile_Parse](../functions/SpriteSequenceFile_Parse.md) | `0x14026E2C0` | Reads one file of unit sprite sequences into a sequence table: two header words and 256 script pointers. |
 | [SpriteShape_ToHdTexture](../functions/SpriteShape_ToHdTexture.md) | `0x14027411C` | Returns the HD texture id of a sprite shape number, or -1 when the shape has none. |
 | [StdSort_LayersByKey](../functions/StdSort_LayersByKey.md) | `0x1403C2B00` | The introsort loop of MSVC's std::sort for an array of layer pointers keyed by the unsigned dword at layer+84 (the draw-order key); the final sort of UIRender_PrepareLayers, whose result is the order in which... |
 | [StdSort_LayersByOrder](../functions/StdSort_LayersByOrder.md) | `0x1403C2930` | The introsort loop of MSVC's std::sort for an array of layer pointers, keyed by the unsigned dword at layer+12 (the layer's order); UIRender_PrepareLayers sorts the collected layer list with it before it computes the... |
@@ -411,7 +414,7 @@ Functions: 242, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [PartyMenuFaceChain](../flows/PartyMenuFaceChain.md) | How a party unit's face reaches a menu with enhanced graphics: the save record's marker and job give a look index, the index a portrait code, the code a byte and a colour, the byte a face number through the face... |
 | [UiLayerComposite](../flows/UiLayerComposite.md) | One frame of UI, layer by layer, in the order the game does it: how a widget becomes layers, which target a layer's draws go to, when that target is cleared, what runs on it, and how it is blended onto the frame. |
 
-## Observed behaviours (76)
+## Observed behaviours (80)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -436,10 +439,12 @@ Functions: 242, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [EffectPassesInheritDefaultSampler](../behaviors/EffectPassesInheritDefaultSampler.md) | engine | Layer effect passes read their textures through g_Sampler without setting it; because they are packed before the UI draws that set it, they always get the default word (point filter, wrap). |
 | [EngineTextureFiles](../behaviors/EngineTextureFiles.md) | engine (0007.pac system/graphics) | The 31 .tex files under system/graphics are three groups: 14 SDF font atlases in font2, 16 64 x 64 blue-noise textures in texture/noise, and one 16 x 16 radial-blur lookup texture. |
 | [EnhancedDrawsHdSheetsWithTheClassicFilePalette](../behaviors/EnhancedDrawsHdSheetsWithTheClassicFilePalette.md) | engine (unit sprites) | In the enhanced build a unit's HD sprite sheet is drawn with the palette taken from the classic sprite file named in the classic file table, so the colours follow that file, not the sheet. |
+| [EnhancedScreensDoNotDrawTheClassicPictureMemory](../behaviors/EnhancedScreensDoNotDrawTheClassicPictureMemory.md) | engine (Enhanced version, every screen seen) | The game still loads the original version's screen pictures (title, chapter cards, world map, menus) from its numbered file pack into the picture memory at g_SaveYoxPage, but the Enhanced version draws none of them... |
 | [EventSpritePaletteOutlastsThePose](../behaviors/EventSpritePaletteOutlastsThePose.md) | engine (battle unit sprites) | A palette given by opcode 0x7F replaces the unit's colour rows; it stays after the unit returns to its own frames. |
 | [EventSpritesDrawOnAnyUnit](../behaviors/EventSpritesDrawOnAnyUnit.md) | engine (battle unit sprites) | An event character sprite is not tied to the character it shows. |
 | [FaceLookupInlineCopiesDisagreeAboveCode159](../behaviors/FaceLookupInlineCopiesDisagreeAboveCode159.md) | engine (portrait face numbers) | The face-number lookup exists as SpriteId_ToShape and ten inline copies; for codes above 0x9F five of the copies answer differently from the function, so one table row cannot stand for all of them. |
 | [FaceNumberCapsClipRawCodesToo](../behaviors/FaceNumberCapsClipRawCodesToo.md) | engine (portrait face numbers) | Sixteen readers cap the face number at 0xCD (205): the twelve caps below and the four readers of the HD face table g_FaceG2dEntryByFace. |
+| [FilesNoCodeAsksForByName](../behaviors/FilesNoCodeAsksForByName.md) | engine (files of char, system/graphics and nxd) | Of the loose engine files, some have no reader: no string of the executable names them and no table lists them. |
 | [GenericSheetsHaveFewUnusedPoses](../behaviors/GenericSheetsHaveFewUnusedPoses.md) | engine (battle unit sprites, game data) | Which poses of the generic jobs' sheets no animation of the game shows: a handful on the standard human layout, 19 on the robed layout. |
 | [GenericUnitSpriteNumberFromJob](../behaviors/GenericUnitSpriteNumberFromJob.md) | engine (unit sprite selection) | A generic unit has no stored sprite number: the game derives it from the job and the sex, with the same sum in at least ten places, and every other job id falls back to a default. |
 | [GraphicsScaleGlobalsOfTheEffectRenderer](../behaviors/GraphicsScaleGlobalsOfTheEffectRenderer.md) | engine (effect and map depth scales) | The globals through which an effect's depth range scale and the map row's scale reach the projection. |
@@ -460,6 +465,7 @@ Functions: 242, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [MapMeshNodesHideByTheSceneColourPairOrAFixedDistance](../behaviors/MapMeshNodesHideByTheSceneColourPairOrAFixedDistance.md) | engine (map mesh nodes) | A map mesh node can hide itself by two thresholds of its RefinedBgMeshNodeInvisType row: one is tested against the live two-colour scene background, the other against the fixed value 4096. |
 | [MapUiTextureSheetsAreCutByTheFirstSlotsGrid](../behaviors/MapUiTextureSheetsAreCutByTheFirstSlotsGrid.md) | engine (map UI textures) | The two RefinedBgUITexture bytes after the frame counts are a sheet's column and row counts: both set means the slot is a static sheet, and the grid stored for slot 1 cuts every slot's frame index into texture... |
 | [MidBattleJoinLoadsLooks](../behaviors/MidBattleJoinLoadsLooks.md) | engine (battle join) | A unit that joins mid-battle is queued by Battle_AddJoinedUnit and loaded by running the look loader once per frame until it returns 0; the loader's file reads are synchronous. |
+| [MoviesAreKeptInTwoSizesUnderOnePath](../behaviors/MoviesAreKeptInTwoSizesUnderOnePath.md) | engine (movies) | A movie row names one path; the file is read from movie/half or movie/full, which hold the same movies in two sizes. |
 | [NamedCharactersKeepTheirOwnLookWhateverTheirJob](../behaviors/NamedCharactersKeepTheirOwnLookWhateverTheirJob.md) | engine (unit look by character byte) | A named character (character byte +0 of the save, party or battle record below 0x80, e.g. |
 | [NamedTgaTextures](../behaviors/NamedTgaTextures.md) | engine (TGA files under char/, ui/ and vfx/post_process/) | The loose TGA pictures named by code: seven character/UI textures loaded by CharaRenderer_Init, and the two post-process screen filters named by PostEffect table rows 0 and 1. |
 | [OnlyTenDistinctLooksDrawCorrectly](../behaviors/OnlyTenDistinctLooksDrawCorrectly.md) | engine (battle unit looks, Enhanced) | A battle can load up to 15 distinct looks (the look pool), but only the units whose look takes pool records 0..9 draw correctly; looks in records 10..14 draw as scrambled pieces, and a 16th distinct look crashes the... |
@@ -488,6 +494,7 @@ Functions: 242, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [UnitFigureRenderSlotNumbers](../behaviors/UnitFigureRenderSlotNumbers.md) | engine (menu unit figures) | Every unit figure a menu draws is registered under a render slot number 0..255; the Change Job list, the Job Tree and the Status header each use fixed numbers, so two figures registered under one number draw as one. |
 | [UnitMovementAnimationTables](../behaviors/UnitMovementAnimationTables.md) | engine (unit sprite animation) | Eight data tables, one per sprite class, hold the unit's movement animations only (standing, walking, floating, turning, jumping, a few single-frame poses): a row per step, keyed by animation id and step number... |
 | [UnitNegativeLightFlag](../behaviors/UnitNegativeLightFlag.md) | engine (unit lighting) | A CharaPartsDrawParam row can make a unit's light negative: the flag travels from the table to the HD light factor. |
+| [UnitSpritesTakeTheirTablesByTwoKindNumbers](../behaviors/UnitSpritesTakeTheirTablesByTwoKindNumbers.md) | engine (battle and menus) | Which frames and which sequences a unit sprite is drawn with come from two kind numbers of its look; the game's looks use eight pairs, and a battle keeps only one sequence table for all kinds from 5 up. |
 | [UnormStoreRoundsHalfDown](../behaviors/UnormStoreRoundsHalfDown.md) | GPU (the test machine's GPU and driver) | When a shader stores a float into an 8-bit UNORM target, an exact half rounds down: 16.5 stores 16, 9.5 stores 9. |
 | [VertexColourBytesTruncated](../behaviors/VertexColourBytesTruncated.md) | engine (UI node colours) | A UI node's vertex colour reaches the shader as bytes: each channel is the product of the node colour and its opacity, truncated to an integer. |
 | [WordSeventeensArithmeticReachesNewSheetGroups](../behaviors/WordSeventeensArithmeticReachesNewSheetGroups.md) | engine (battle unit looks, Enhanced HD) | Every look past the 10th draws correctly in HD, with its own portrait, once it has a sheet group of its own: the code of sheet word 17 computes slot and group from the draw id by arithmetic that continues past its... |

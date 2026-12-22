@@ -19,7 +19,8 @@ SDF UI font descriptor (system/graphics/font2/<name>.fnt in 0007.pac): a 0x40-by
 | <a id="version_word"></a>0x04 | version_word | `uint32` | V | 0x0014FF04 in all 15 stock files; the meaning of the value is not decoded. |
 | <a id="strings_area_size"></a>0x08 | strings_area_size | `uint32` | V | Bytes from 0x40 to the data start D (D - 0x40): the two path strings plus alignment padding. 96, 112, 128 or 144 in the stock files. |
 | <a id="data_size"></a>0x0C | data_size | `uint32` | V | File size minus D: bytes from the data start to the end of the file. |
-| <a id="format_flags"></a>0x10 | format_flags | `uint16` | V | 0x203D..0x2060 in the stock files (differs by font); meaning not decoded. |
+| <a id="square"></a>0x10 | square | `uint8` | V | Virtual atlas pixels per character square of 64 metric units: 96 in the Latin fonts, 80, 64 or 61 in the others. So a metric unit is square / 64 virtual pixels (half that in real ones), and the empty border's x0 on the space glyph is -(border / square) x 64 in every file. |
+| <a id="border"></a>0x11 | border | `uint8` | V | Virtual pixels of the empty border around every glyph's ink: 32 in all 15 stock files (16 real pixels). |
 | <a id="glyph_count"></a>0x12 | glyph_count | `uint16` | V | Number of 32-byte glyph records. |
 | <a id="kern_row_count"></a>0x14 | kern_row_count | `uint32` | V | Number of 12-byte kerning rows. |
 | <a id="line_height"></a>0x18 | line_height | `float32` | V | Line height in metric units (for example 79.0 for Bunyan Pro). |
@@ -45,7 +46,7 @@ SDF UI font descriptor (system/graphics/font2/<name>.fnt in 0007.pac): a 0x40-by
 - V (code): SDFFont_GetKerning reads the code-point table (font object +184), the left glyph's 32-byte record (+208 + 32*gid) and its kerning rows (+216 + 12*index): the left row count at +2 and first index at +4 select the rows binary-searched for the right glyph id; the hit supplies f32 x at +4 and f32 y at +8.
 - V (code): SDFFont_GetAdvance returns advance * scale from glyph +16 and the y term from glyph +20; GUITextNode_PlaceGlyph uses glyph +8 / +12 for the quad offsets, +16 for the pen advance, and adds the kerning row's x / y to the glyph placement.
 - V (data, all 15 stock files): magic and version_word are the same; strings_area_size = D - 0x40 and data_size = file size - D; glyph_count and kern_row_count fit before the trailing 0..12 zero bytes; virtual_width / virtual_height are twice the real atlas size in the six Latin fonts checked.
-- I: metric units are about 1 / 0.75 atlas pixels for the Latin fonts except FFTO BO-NOWStd-MB (0.5), fitted from the space glyph's x0 and the measured 16 px SDF padding; the two header floats at 0x24 / 0x28 are probably typographic ascender / descender.
+- V (all 15 stock files): a character square is 64 metric units; the square and border bytes at +0x10 give the space glyph's x0 exactly (Latin: 0.75 real atlas pixels a unit, FFTO BO-NOWStd-MB 0.5). I: the two header floats at 0x24 / 0x28 are probably typographic ascender / descender.
 - V: the .ker resource named by kerning_path is an additional kerning table and is added to, not substituted for, the .fnt rows (format AdditionalKerningFile).
 
 ## Referenced by
@@ -54,4 +55,4 @@ SDF UI font descriptor (system/graphics/font2/<name>.fnt in 0007.pac): a 0x40-by
 
 ## Open questions
 
-? the loader that copies the .fnt into memory (no FNT-magic immediate was found in the executable; the format was read from the files and the table readers); ? the meaning of version_word, format_flags (0x10) and the two floats at 0x24 / 0x28; ? whether code points above U+FFFF use a second table in the CJK fonts.
+? the loader that copies the .fnt into memory (no FNT-magic immediate was found in the executable; the format was read from the files and the table readers); ? the meaning of version_word and the two floats at 0x24 / 0x28; ? whether code points above U+FFFF use a second table in the CJK fonts.

@@ -17,6 +17,7 @@ The 1 MB 16-bit image page carried after a battle snapshot. It is compressed int
 
 ## Referenced by
 
+- Observed behaviours: [EnhancedScreensDoNotDrawTheClassicPictureMemory](../behaviors/EnhancedScreensDoNotDrawTheClassicPictureMemory.md)
 - Read by: [sub_140217EF8](../functions/sub_140217EF8.md), [sub_14025FC38](../functions/sub_14025FC38.md)
 - Written by: [sub_1402181EC](../functions/sub_1402181EC.md), [sub_14025FC38](../functions/sub_14025FC38.md)
 

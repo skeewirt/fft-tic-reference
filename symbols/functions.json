@@ -43380,6 +43380,24 @@
       },
       "doc": "docs/functions/SpriteAnim_Step.md"
     },
+    "SpriteFrameFile_Parse": {
+      "area": "graphics",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:9736b471b00d92deacac9d183b82c82421af20c0d1c359c7af2f3405177c44df",
+            "size": 471
+          },
+          "nargs": 2,
+          "rva": "0x26e484",
+          "size": 471
+        }
+      },
+      "doc": "docs/functions/SpriteFrameFile_Parse.md"
+    },
     "SpriteFrames_TableForSprite": {
       "area": "battle",
       "builds": {
@@ -43415,6 +43433,24 @@
         }
       },
       "doc": "docs/functions/SpriteId_ToShape.md"
+    },
+    "SpriteLook_LoadStep": {
+      "area": "graphics",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 8,
+            "calls": "sha256:b81ff7dc0211745f1a87560492fa7e5be6491df227aed5d14a77101c012e3cc1",
+            "insn_count": 48,
+            "mnemonics": "sha256:0e269931504094e1c7822ac49b0a9a5a8d0c4758cb205366cb8b4aff893f914f",
+            "size": 1165
+          },
+          "nargs": 0,
+          "rva": "0x26f698",
+          "size": 1165
+        }
+      },
+      "doc": "docs/functions/SpriteLook_LoadStep.md"
     },
     "SpriteRecord_Fill": {
       "area": "unit-rendering",
@@ -43469,6 +43505,24 @@
         }
       },
       "doc": "docs/functions/SpriteSeq_TableForSprite.md"
+    },
+    "SpriteSequenceFile_Parse": {
+      "area": "graphics",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:57b04b6ed3424c93aec659632bd5517d19fe6aed3f428ef3c5cef96173fc151a",
+            "size": 245
+          },
+          "nargs": 2,
+          "rva": "0x26e2c0",
+          "size": 245
+        }
+      },
+      "doc": "docs/functions/SpriteSequenceFile_Parse.md"
     },
     "SpriteShape_ToHdTexture": {
       "area": "graphics",

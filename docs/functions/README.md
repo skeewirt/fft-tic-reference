@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3439 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3442 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -2417,11 +2417,14 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SpellMessage_Find](SpellMessage_Find.md) | `0x1400F89C0` | [Battle](../areas/battle.md) | Finds the SpellMessage row of a voice pattern for an ability. |
 | [Splash_CreateWindow](Splash_CreateWindow.md) | `0x14002EDC8` | [Application and startup](../areas/app-startup.md) | Creates the splash window: loads a bitmap resource, registers a window class and shows a centred window of the bitmap's size. |
 | [SpriteAnim_Step](SpriteAnim_Step.md) | `0x14038EDD4` | [UI framework](../areas/ui-framework.md) | Advances one opening / title sprite animation by a tick and queues the cells of its current frame. |
+| [SpriteFrameFile_Parse](SpriteFrameFile_Parse.md) | `0x14026E484` | [Graphics](../areas/graphics.md) | Reads one file of unit sprite frames into a frame table: the header words, 208 record pointers and 208 more for a unit standing in water. |
 | [SpriteFrames_TableForSprite](SpriteFrames_TableForSprite.md) | `0x140268E80` | [Battle](../areas/battle.md) | Returns the body frame table of a sprite's frame group. |
 | [SpriteId_ToShape](SpriteId_ToShape.md) | `0x140274028` | [Unit rendering](../areas/unit-rendering.md) | Maps a scene sprite id (the value Unit_GetSpriteSetId hands to event and scene code) to a sprite shape number. |
+| [SpriteLook_LoadStep](SpriteLook_LoadStep.md) | `0x14026F698` | [Graphics](../areas/graphics.md) | One step of loading the files every unit sprite of a battle is drawn from: frames, sequences, the held items' and the attack effects' frames and sequences, and the weapon picture. |
 | [SpriteRecord_Fill](SpriteRecord_Fill.md) | `0x1400FB2A4` | [Unit rendering](../areas/unit-rendering.md) | Writes the sprite record fields and derives the pose id from the slot argument. |
 | [SpriteRecord_SetPaletteBits](SpriteRecord_SetPaletteBits.md) | `0x1400FB328` | [Unit rendering](../areas/unit-rendering.md) | Sets frame/palette flag bits at record+12 and the selected palette index at +24 from small tables (word_140672CF8/D7A/D98). |
 | [SpriteSeq_TableForSprite](SpriteSeq_TableForSprite.md) | `0x140268EB0` | [Battle](../areas/battle.md) | Returns the sequence table a battle sprite's body plays its sequences from, by the sprite's sequence group. |
+| [SpriteSequenceFile_Parse](SpriteSequenceFile_Parse.md) | `0x14026E2C0` | [Graphics](../areas/graphics.md) | Reads one file of unit sprite sequences into a sequence table: two header words and 256 script pointers. |
 | [SpriteShape_ToHdTexture](SpriteShape_ToHdTexture.md) | `0x14027411C` | [Graphics](../areas/graphics.md) | Returns the HD texture id of a sprite shape number, or -1 when the shape has none. |
 | [Startup_InstallExceptionHandling](Startup_InstallExceptionHandling.md) | `0x14002EC0C` | [Application and startup](../areas/app-startup.md) | Installs the top-level unhandled-exception filter and the startup diagnostic state: the self-debug call, the user name, the DebugDump path, the lock-file name and the invalid-parameter handler. |
 | [Startup_MatchLaunchSwitch](Startup_MatchLaunchSwitch.md) | `0x14002C634` | [Application and startup](../areas/app-startup.md) | Looks for an argument that is exactly the given switch name and reports whether it is present and at which index. |

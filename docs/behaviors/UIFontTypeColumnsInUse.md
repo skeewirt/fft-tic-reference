@@ -18,6 +18,8 @@ Which UIFontType columns the text code reads and what for.
 - V: glyph_scale (+0xC): the glyph scale of GUITextNode_Layout (0x1403DD149) and of the text tag 0xE100 in GUITextNode_HandleTag (0x1403DD72F); glyph_scale_2 (+0x10) the same when the font table's flag byte is set.
 - V: letter_spacing (+0x14): times the size, stored as the layout state's spacing (+56).
 - V: the column at +0x0 is not read.
+- V (data): the stock table has 19 rows; 3, 4, 8, 9 and 18 have no path. Row 18 lies past the 18 types the text code draws.
+- V (seen live 2026-12-22): a path given to an empty row (tried with one, row 3) loads and draws like a stock font once a UIFontSet row names it; every text of a UIFontSet row that names type 30 was blank.
 
 ## Open questions
 

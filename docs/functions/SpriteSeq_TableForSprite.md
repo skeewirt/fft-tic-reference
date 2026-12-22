@@ -19,7 +19,7 @@ Returns the sequence table a battle sprite's body plays its sequences from, by t
 
 ## Referenced by
 
-- Observed behaviours: [SequenceCommandsMoveTheSprite](../behaviors/SequenceCommandsMoveTheSprite.md)
+- Observed behaviours: [SequenceCommandsMoveTheSprite](../behaviors/SequenceCommandsMoveTheSprite.md), [UnitSpritesTakeTheirTablesByTwoKindNumbers](../behaviors/UnitSpritesTakeTheirTablesByTwoKindNumbers.md)
 
 ## Notes
 
