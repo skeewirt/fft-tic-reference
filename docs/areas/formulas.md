@@ -99,7 +99,7 @@ Functions: 161, Globals: 2, Observed behaviours: 6.
 | [Formula_85_PeckPhysicalHitPADrain](../functions/Formula_85_PeckPhysicalHitPADrain.md) | `0x140308FF8` | Peck: a magic hit that reduces the target's PA. |
 | [Formula_86_BeamPhysicalHitMADrain](../functions/Formula_86_BeamPhysicalHitMADrain.md) | `0x14030902C` | Beam: a magic hit that reduces the target's MA. |
 | [Formula_87_BequeathBaconSelfSacrifice](../functions/Formula_87_BequeathBaconSelfSacrifice.md) | `0x140309060` | Sacrifice: fills the target's HP and MP words with its own maximums, then, when the target is below level 99, turns the result into a stat change (flag word 0x80) and applies the ability's status to the caster. |
-| [Formula_88_MalboroSporesMagicHitRecruitment](../functions/Formula_88_MalboroSporesMagicHitRecruitment.md) | `0x1403090F4` | Malboro Spores: a magic hit check that validates the target and sets the recruit/charm flag. |
+| [Formula_88_MalboroSporesMagicHitRecruitment](../functions/Formula_88_MalboroSporesMagicHitRecruitment.md) | `0x1403090F4` | Malboro Spores: a chance from MA and X; a target that qualifies is turned into a malboro. |
 | [Formula_89_LevelDrainPhysicalHitLevelSteal](../functions/Formula_89_LevelDrainPhysicalHitLevelSteal.md) | `0x14030918C` | Level Drain: a magic hit that sets the level-drain flag. |
 | [Formula_90_DragonSCharmSpeciesGatedStatus](../functions/Formula_90_DragonSCharmSpeciesGatedStatus.md) | `0x1403091D8` | Dragon's Charm: a species-gated status with no hit check. |
 | [Formula_91_DragonSGiftSpeciesGatedHPMPGift](../functions/Formula_91_DragonSGiftSpeciesGatedHPMPGift.md) | `0x140309214` | Dragon's Gift: a species-gated self-damage plus target heal. |

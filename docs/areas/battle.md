@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 754, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 170, Tables: 94.
+Functions: 756, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 170, Tables: 94.
 
-## Functions (754)
+## Functions (756)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -102,6 +102,7 @@ Functions: 754, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [Battle_MoveRange_WeatherCost](../functions/Battle_MoveRange_WeatherCost.md) | `0x14027AD6C` | The movement cost of the weather-dependent terrains: 1, 2 or 3 from event variable 35 and two bits of dword_140D3A830. |
 | [Battle_MoveRangeSetup](../functions/Battle_MoveRangeSetup.md) | `0x14027ADB8` | Prepares the globals the move-range expansion reads: it copies the acting unit move, jump, stance and status data into the range scratch block and fills the sixteen-entry blocker table. |
 | [Battle_PreviewUnitAction](../functions/Battle_PreviewUnitAction.md) | `0x140282BDC` | Rebuilds the preview of the action a battle unit currently holds: it resets the per-unit target flags, resolves the action mode and range, and refills the preview block. |
+| [Battle_RebuildUnitInPlace](../functions/Battle_RebuildUnitInPlace.md) | `0x14030ADE4` | Turns a battle unit into a Malboro (job 130) where it stands: the end of Malboro Spores. |
 | [Battle_RebuildUnitTable](../functions/Battle_RebuildUnitTable.md) | `0x1401F0AFC` | Rebuilds the battle records of the placed party units from their roster records. |
 | [Battle_ResolveAction](../functions/Battle_ResolveAction.md) | `0x1403099B0` | Resolves one action request against one target: selects the formula from the action type / ability, runs the formula handler and leaves a 40-byte result record for the apply step. |
 | [Battle_ResolveReaction](../functions/Battle_ResolveReaction.md) | `0x140283C00` | Resolves a reaction or secondary action: it copies the action, rebuilds the preview and range, calls the action resolver and then the reaction bookkeeping. |
@@ -571,6 +572,7 @@ Functions: 754, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [SceneUnit_PlayWeaponSound](../functions/SceneUnit_PlayWeaponSound.md) | `0x140269554` | Plays the sound of the unit's weapon: its swing (which = 0) or the sound of the blow on each target (which = 1). |
 | [SceneUnit_Release](../functions/SceneUnit_Release.md) | `0x14026E0F4` | Frees a drawn unit's scene unit (drawing slot) and, when no other drawn unit uses the same look pool record, frees that record too. |
 | [SceneUnit_RequestMotion](../functions/SceneUnit_RequestMotion.md) | `0x140272A04` | Asks a unit's sprite to start a motion: stores value + 1 in the scene object's request word, which SceneUnit_UpdateMotion turns into a sequence on the next frame. |
+| [SceneUnit_RunRebuild](../functions/SceneUnit_RunRebuild.md) | `0x14026A048` | Carries out a waiting change of a unit on the field: the malboro transformation, or a queued reset motion. |
 | [SceneUnit_StartAfterimage](../functions/SceneUnit_StartAfterimage.md) | `0x140266728` | Turns on a unit's afterimage trail: six copies of its sprite that follow its moves. |
 | [SceneUnit_StepSequence](../functions/SceneUnit_StepSequence.md) | `0x14026B310` | Runs one step of a battle unit's body sequence: carries out every 0xFF command up to the next frame entry, then draws that frame and sets its wait. |
 | [SceneUnit_SwapPlaces](../functions/SceneUnit_SwapPlaces.md) | `0x1403038FC` | Swaps two units' places: their scene positions, their tiles and layers, and restarts both units' motion. |

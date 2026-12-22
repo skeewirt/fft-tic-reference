@@ -111,7 +111,7 @@ The working copy of a unit: the 21 battle units (g_BattleUnits) and temporary co
 ## Referenced by
 
 - Observed behaviours: [EntryUnitsCarryVictorySpoils](../behaviors/EntryUnitsCarryVictorySpoils.md), [UnitEventFlagWord](../behaviors/UnitEventFlagWord.md)
-- Read by: [Unit_GrowStats](../functions/Unit_GrowStats.md), [Unit_HasStatusGroup](../functions/Unit_HasStatusGroup.md)
+- Read by: [Battle_RebuildUnitInPlace](../functions/Battle_RebuildUnitInPlace.md), [Unit_GrowStats](../functions/Unit_GrowStats.md), [Unit_HasStatusGroup](../functions/Unit_HasStatusGroup.md)
 - Resolves registries: [ElementBits](../registries/ElementBits.md)
 - Written by: [BattleAction_ApplyRequest](../functions/BattleAction_ApplyRequest.md), [Unit_BuildInnateStatuses](../functions/Unit_BuildInnateStatuses.md), [Unit_ReinitStatusCountdowns](../functions/Unit_ReinitStatusCountdowns.md)
 

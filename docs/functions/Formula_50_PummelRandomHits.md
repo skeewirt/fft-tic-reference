@@ -18,6 +18,7 @@ Pummel: an additive PA + averaged-Y base multiplied by a random number of hits.
 - V: Current-build decompilation confirms the chain and arithmetic shown above.
 - V: Current-build symbol size is 159 bytes.
 - V: Typical abilities: Pummel.
+- V: the number of hits is also stored at 0x1407B078D; nothing in the game reads that byte (its one reference is this store).
 
 ## Calculation
 

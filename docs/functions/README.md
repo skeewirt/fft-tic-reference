@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3443 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3445 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -160,6 +160,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_PlaceEntryUnits](Battle_PlaceEntryUnits.md) | `0x14027128C` | [Unit data](../areas/unit-data.md) | Builds battle unit i (g_PreviewUnitTable + 512 x i) from entry i for the 16 entries of a battle, decides who is placed and queues each placed unit's look. |
 | [Battle_PreviewUnitAction](Battle_PreviewUnitAction.md) | `0x140282BDC` | [Battle](../areas/battle.md) | Rebuilds the preview of the action a battle unit currently holds: it resets the per-unit target flags, resolves the action mode and range, and refills the preview block. |
 | [Battle_Rand15](Battle_Rand15.md) | `0x14030D088` | [Battle formulas](../areas/formulas.md) | The battle's random number: a 15-bit value, fixed while a forecast runs. |
+| [Battle_RebuildUnitInPlace](Battle_RebuildUnitInPlace.md) | `0x14030ADE4` | [Battle](../areas/battle.md) | Turns a battle unit into a Malboro (job 130) where it stands: the end of Malboro Spores. |
 | [Battle_RebuildUnitTable](Battle_RebuildUnitTable.md) | `0x1401F0AFC` | [Battle](../areas/battle.md) | Rebuilds the battle records of the placed party units from their roster records. |
 | [Battle_ResolveAction](Battle_ResolveAction.md) | `0x1403099B0` | [Battle](../areas/battle.md) | Resolves one action request against one target: selects the formula from the action type / ability, runs the formula handler and leaves a 40-byte result record for the apply step. |
 | [Battle_ResolveReaction](Battle_ResolveReaction.md) | `0x140283C00` | [Battle](../areas/battle.md) | Resolves a reaction or secondary action: it copies the action, rebuilds the preview and range, calls the action resolver and then the reaction bookkeeping. |
@@ -1138,7 +1139,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Formula_85_PeckPhysicalHitPADrain](Formula_85_PeckPhysicalHitPADrain.md) | `0x140308FF8` | [Battle formulas](../areas/formulas.md) | Peck: a magic hit that reduces the target's PA. |
 | [Formula_86_BeamPhysicalHitMADrain](Formula_86_BeamPhysicalHitMADrain.md) | `0x14030902C` | [Battle formulas](../areas/formulas.md) | Beam: a magic hit that reduces the target's MA. |
 | [Formula_87_BequeathBaconSelfSacrifice](Formula_87_BequeathBaconSelfSacrifice.md) | `0x140309060` | [Battle formulas](../areas/formulas.md) | Sacrifice: fills the target's HP and MP words with its own maximums, then, when the target is below level 99, turns the result into a stat change (flag word 0x80) and applies the ability's status to the caster. |
-| [Formula_88_MalboroSporesMagicHitRecruitment](Formula_88_MalboroSporesMagicHitRecruitment.md) | `0x1403090F4` | [Battle formulas](../areas/formulas.md) | Malboro Spores: a magic hit check that validates the target and sets the recruit/charm flag. |
+| [Formula_88_MalboroSporesMagicHitRecruitment](Formula_88_MalboroSporesMagicHitRecruitment.md) | `0x1403090F4` | [Battle formulas](../areas/formulas.md) | Malboro Spores: a chance from MA and X; a target that qualifies is turned into a malboro. |
 | [Formula_89_LevelDrainPhysicalHitLevelSteal](Formula_89_LevelDrainPhysicalHitLevelSteal.md) | `0x14030918C` | [Battle formulas](../areas/formulas.md) | Level Drain: a magic hit that sets the level-drain flag. |
 | [Formula_90_DragonSCharmSpeciesGatedStatus](Formula_90_DragonSCharmSpeciesGatedStatus.md) | `0x1403091D8` | [Battle formulas](../areas/formulas.md) | Dragon's Charm: a species-gated status with no hit check. |
 | [Formula_91_DragonSGiftSpeciesGatedHPMPGift](Formula_91_DragonSGiftSpeciesGatedHPMPGift.md) | `0x140309214` | [Battle formulas](../areas/formulas.md) | Dragon's Gift: a species-gated self-damage plus target heal. |
@@ -2284,6 +2285,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_ResetAndQueue4](SceneUnit_ResetAndQueue4.md) | `0x140270864` | [Event system](../areas/event-system.md) | Resets a unit's state bytes and words and queues an action (code 4) with the given values through sub_1402F7C20. |
 | [SceneUnit_ResetFields](SceneUnit_ResetFields.md) | `0x140272E98` | [Event system](../areas/event-system.md) | Resets the state fields of one unit node and calls the partner release routine on it. |
 | [SceneUnit_RunPlacement](SceneUnit_RunPlacement.md) | `0x140269074` | [Event system](../areas/event-system.md) | Runs the placement setup for one scene object record, using the record's bytes 8 to 11 to choose a table entry and a position table. |
+| [SceneUnit_RunRebuild](SceneUnit_RunRebuild.md) | `0x14026A048` | [Battle](../areas/battle.md) | Carries out a waiting change of a unit on the field: the malboro transformation, or a queued reset motion. |
 | [SceneUnit_SetFlag12C](SceneUnit_SetFlag12C.md) | `0x14026CA00` | [Event system](../areas/event-system.md) | The body of opcode 0xA9: clears bit 0x40 of the unit's byte +0x12C (300) and sets it again to bit 0 of byte +8 of the table 305 row selected by the unit's byte +345, when that row exists. |
 | [SceneUnit_SetFlag156](SceneUnit_SetFlag156.md) | `0x14027322C` | [Event system](../areas/event-system.md) | Marks a unit's flag byte at +0x156 as set (0 during event 54) and clears two of its state words. |
 | [SceneUnit_StartAfterimage](SceneUnit_StartAfterimage.md) | `0x140266728` | [Battle](../areas/battle.md) | Turns on a unit's afterimage trail: six copies of its sprite that follow its moves. |

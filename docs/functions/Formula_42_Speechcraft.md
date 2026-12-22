@@ -19,8 +19,8 @@ Talk: a target with the refusing reaction may refuse on a Brave roll; then a cha
 - V: Current-build decompilation confirms the chain and arithmetic shown above.
 - V: Current-build symbol size is 366 bytes.
 - V: Typical abilities: Entice, Stall, Praise, Intimidate, Preach, Enlighten, Condemn, Insult, Mimic Darlavon.
-- V: The earlier sheet named ability 123 Nether Mantra; the current code routes it through the level/speed transfer helper.
-- V: the branches are chosen by the ability id at 0x1407B0778: the compares are for the ids 117, 118, 119, 120, 121 and 123; any other id (122 included) takes none of these branches, so the same row under any other ability number gets none of the id-specific effects.
+- V: ability 123 (Defraud) runs Formula_StealGilApply, as Steal Gil does: the gil goes to the user.
+- V: the branches are chosen by the ability id at 0x1407B0778: the compares are for the ids 117, 118, 119, 120, 121 and 123; any other id (116 and 122 included) runs Formula_56_StatusOnlyApplication, so the same row under any other ability number applies its status and gets none of the id-specific effects.
 
 ## Calculation
 
@@ -41,4 +41,4 @@ Address and size are current-build values from `symbols/functions.json`. The cal
 
 ## Open questions
 
-What ability 123 does; its helper is shared with Steal Gil.
+None recorded.

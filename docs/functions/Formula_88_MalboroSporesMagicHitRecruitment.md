@@ -11,7 +11,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Malboro Spores: a magic hit check that validates the target and sets the recruit/charm flag.
+Malboro Spores: a chance from MA and X; a target that qualifies is turned into a malboro.
 
 ## Behavior
 
@@ -19,13 +19,15 @@ Malboro Spores: a magic hit check that validates the target and sets the recruit
 - V: Current-build symbol size is 149 bytes.
 - V: Typical abilities: Malboro Spores.
 - V: The earlier sheet validated the caster; the current code validates the target.
+- V: the target must be a male, female or monster unit (+0x00 = 0x80..0x82), not of the malboro family (job +0x03 not 130..132), neither riding nor ridden (+0x1B4 = 0), and without the protected bit (+0x05 bit 0x04); any other gets no effect.
+- V: what flag 2 does: Battle_ApplyActionResult clears every status of the unit; when the hit is shown sub_14026A7B8 sets bit 0x100 in the scene object's dword +352, and SceneUnit_RunRebuild then turns the unit into job 130 (Malboro) in place (Battle_RebuildUnitInPlace).
 
 ## Calculation
 
 ```text
 Magic hit check (MA + X chain)
 Then validate the target (team, redirect, unit id/type)
-On valid: attack-type flags = 2 (recruit/charm)
+On valid: result flags (R+18) = 2: the target becomes a malboro
 ```
 
 ## Referenced by
@@ -38,4 +40,4 @@ Address and size are current-build values from `symbols/functions.json`. The cal
 
 ## Open questions
 
-The meaning of the target eligibility fields +436, +0 and +3 is unresolved (+5 bit 0x04 is the protected-story-unit bit from the battle entry: such a target is refused).
+None recorded.

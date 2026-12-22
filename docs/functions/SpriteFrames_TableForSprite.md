@@ -18,6 +18,7 @@ Returns the body frame table of a sprite's frame group.
 
 ## Referenced by
 
+- Called by: [SceneUnit_RunRebuild](SceneUnit_RunRebuild.md)
 - Observed behaviours: [ASpriteFrameIsPiecesOfOneSheetPage](../behaviors/ASpriteFrameIsPiecesOfOneSheetPage.md), [UnitSpritesTakeTheirTablesByTwoKindNumbers](../behaviors/UnitSpritesTakeTheirTablesByTwoKindNumbers.md)
 
 ## Notes

@@ -29,7 +29,7 @@ Resets a unit's state bytes and words and queues an action (code 4) with the giv
 
 ## Referenced by
 
-- Called by: [SceneUnit_Oscillate120](SceneUnit_Oscillate120.md), [sub_14020435C](sub_14020435C.md)
+- Called by: [SceneUnit_Oscillate120](SceneUnit_Oscillate120.md), [SceneUnit_RunRebuild](SceneUnit_RunRebuild.md), [sub_14020435C](sub_14020435C.md)
 - Called by event opcodes: [0x94](../opcodes/README.md)
 
 ## Notes
