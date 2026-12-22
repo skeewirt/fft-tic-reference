@@ -35,7 +35,7 @@ list, one team at a time. This is the function that places units on the two side
 
 ## State touched
 
-- Calls: [Unit_ResolvePreviewShape](Unit_ResolvePreviewShape.md)
+- Calls: [UnitWork_BuildFromSaveIndex](UnitWork_BuildFromSaveIndex.md), [Unit_ResolvePreviewShape](Unit_ResolvePreviewShape.md)
 
 ## Referenced by
 

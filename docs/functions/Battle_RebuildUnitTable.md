@@ -18,7 +18,7 @@ Rebuilds the battle records of the placed party units from their roster records.
 
 ## State touched
 
-- Calls: [Unit_CheckSpawnTile](Unit_CheckSpawnTile.md), [Unit_ResolvePreviewShape](Unit_ResolvePreviewShape.md), [Unit_InitBattleStatusState](Unit_InitBattleStatusState.md)
+- Calls: [UnitWork_BuildFromSaveIndex](UnitWork_BuildFromSaveIndex.md), [Unit_CheckSpawnTile](Unit_CheckSpawnTile.md), [Unit_ResolvePreviewShape](Unit_ResolvePreviewShape.md), [Unit_InitBattleStatusState](Unit_InitBattleStatusState.md)
 
 ## Referenced by
 

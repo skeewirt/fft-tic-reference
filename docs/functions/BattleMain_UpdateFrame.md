@@ -16,6 +16,7 @@ The battle screen's work of every frame: fills the unit panel of a side whose fi
 
 - V: method 14 of the class UIAddonFFTOBattleMain4 (its run-time type name is in the exe). It returns at once while the component pointers at +48 and after are not resolved.
 - V: for side 0 and 1: when the byte at +66673 + side is set, UnitInfoPanel_Fill is called with the panel at +60728 + 2368 * side and the view at +65464 + 212 * side, and the byte is cleared.
+- V (seen live 2026-12-21): the turn bar's node is shown (GUINode +144 = 1) through the whole fight, on enemy turns and while a facing is chosen too, and not while units are placed or the opening scene plays.
 - V: the component pointers (+48 map info, +56 attack preview, +64 the right unit panel, +72 the left one, +80 turn bar, +88 survey text) are looked up by name in the class's method 4 (the function at 0x14010559C, another method).
 
 ## State touched

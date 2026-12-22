@@ -22,7 +22,7 @@ Per-frame state machine of the job screen (states 1400..1412): reads the job-cha
 
 ## State touched
 
-- Calls: [JobListScreen_GetCursorIndex](JobListScreen_GetCursorIndex.md), [JobList_IsSelectedEntryUnflagged](JobList_IsSelectedEntryUnflagged.md), [JobScreen_OpenJobPage](JobScreen_OpenJobPage.md), [JobChange_RunPreviewAnim](JobChange_RunPreviewAnim.md), [JobScreen_RefreshAfterChange](JobScreen_RefreshAfterChange.md), [JobTree_FillJobRecords](JobTree_FillJobRecords.md), [Unit_SpendJp](Unit_SpendJp.md), [PartyUnit_WriteBackToSave](PartyUnit_WriteBackToSave.md), [Unit_BuildPreviewSpriteRecord](Unit_BuildPreviewSpriteRecord.md), [Unit_ResolvePreviewShape](Unit_ResolvePreviewShape.md), [sub_1402888E8](sub_1402888E8.md)
+- Calls: [JobListScreen_GetCursorIndex](JobListScreen_GetCursorIndex.md), [JobList_IsSelectedEntryUnflagged](JobList_IsSelectedEntryUnflagged.md), [JobScreen_OpenJobPage](JobScreen_OpenJobPage.md), [JobChange_RunPreviewAnim](JobChange_RunPreviewAnim.md), [JobScreen_RefreshAfterChange](JobScreen_RefreshAfterChange.md), [JobTree_FillJobRecords](JobTree_FillJobRecords.md), [Unit_SpendJp](Unit_SpendJp.md), [PartyUnit_WriteBackToSave](PartyUnit_WriteBackToSave.md), [UnitWork_BuildFromSaveIndex](UnitWork_BuildFromSaveIndex.md), [Unit_BuildPreviewSpriteRecord](Unit_BuildPreviewSpriteRecord.md), [Unit_ResolvePreviewShape](Unit_ResolvePreviewShape.md), [sub_1402888E8](sub_1402888E8.md)
 - Reads: [JobRecord.jobId](../structs/JobRecord.md#jobid), [g_CharaRenderMgr](../globals/g_CharaRenderMgr.md), [g_JobListSelectedEntry](../globals/g_JobListSelectedEntry.md), [g_PartyUnits](../globals/g_PartyUnits.md), [g_RuntimeJobList](../globals/g_RuntimeJobList.md)
 - Writes: [g_JobListSelectedEntry](../globals/g_JobListSelectedEntry.md)
 

@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 752, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 170, Tables: 94.
+Functions: 753, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 170, Tables: 94.
 
-## Functions (752)
+## Functions (753)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -756,6 +756,7 @@ Functions: 752, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [UnitPanel_SetSignalList](../functions/UnitPanel_SetSignalList.md) | `0x14010A284` | Turns a status list (ids, bit 0x80 = removed) into the panel's list of BattleSignal ids. |
 | [UnitPanel_SetStatusBytes](../functions/UnitPanel_SetStatusBytes.md) | `0x14010A42C` | Fills a battle unit panel's status byte list (the icons on the panel) from a five-byte status set. |
 | [UnitSprite_DepthSort](../functions/UnitSprite_DepthSort.md) | `0x14026D9C8` | Computes the depth value of a unit sprite for sorting. |
+| [UnitWork_BuildFromSaveIndex](../functions/UnitWork_BuildFromSaveIndex.md) | `0x140275C70` | Builds a unit's 512-byte battle record from a party save record, by the record's number. |
 | [VoicePattern_HasSpellMessage](../functions/VoicePattern_HasSpellMessage.md) | `0x1400F8930` | Tells whether the voice pattern of a unit speaks a line when the unit starts an ability: returns the pattern row's ability_speech byte. |
 | [VoicePatternSituation_Resolve](../functions/VoicePatternSituation_Resolve.md) | `0x1400F86F4` | Turns an id record (a kind word and an id) of a CharaName row into a voice pattern: directly, or by the first met row of a VoicePatternSituation set. |
 | [VramPage_CopyRect](../functions/VramPage_CopyRect.md) | `0x14025FA60` | Copies a rectangle of 16-bit pixels into the 1024 by 512 video page (g_SaveYoxPage) and marks that area for upload. |

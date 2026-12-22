@@ -19,6 +19,7 @@ Finds the save record a spawn entry names and builds the work record from it.
 
 ## State touched
 
+- Calls: [UnitWork_BuildFromSaveIndex](UnitWork_BuildFromSaveIndex.md)
 - Reads: [g_UnitSaveData](../globals/g_UnitSaveData.md)
 
 ## Referenced by

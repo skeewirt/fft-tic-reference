@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-407 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+408 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -91,6 +91,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_BattleTriggerChainStarts](g_BattleTriggerChainStarts.md) | `0x140D40040` | `event system` | 16 words: the byte offset of each chain's start in g_BattleTriggerWords (a zero start after chain 0 ends the walk) |
 | [g_BattleTriggerWords](g_BattleTriggerWords.md) | `0x140D3F550` | `event system` | 512 words: the battle trigger-condition list ScenarioSetup_ApplyRecord builds from the EnhancedBattleEvent rows; scanned by SceneTransition_CheckTables |
 | [g_BattleTurnResult](g_BattleTurnResult.md) | `0x140D3A868` | `u32` | The battle turn engine's result word for the unit whose turn it is. |
+| [g_BattleTurnSlot](g_BattleTurnSlot.md) | `0x1407B0708` | `battle` | int32: the slot of the unit whose turn it is, -1 before the first turn of a battle; written by Battle_TurnEngine when a turn begins. |
 | [g_BattleUnitTable](g_BattleUnitTable.md) | `0x141853CE0` | `uint8[10752]` | The live battle unit table: 21 records of 512 bytes. |
 | [g_BitReaderCursor](g_BitReaderCursor.md) | `0x140906AAC` | `int` | current bit index (7..0) |
 | [g_BitReaderPtr](g_BitReaderPtr.md) | `0x143C49BF8` | `ptr` | current byte pointer for BitStream_ReadBits |

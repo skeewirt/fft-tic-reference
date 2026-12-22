@@ -51119,6 +51119,24 @@
       },
       "doc": "docs/functions/UnitWork_BuildFromSave.md"
     },
+    "UnitWork_BuildFromSaveIndex": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 13,
+            "mnemonics": "sha256:4cf1d52d73b94756d11c1b55387c060a6ec20bf4a80bae0e63b857dfdcabef02",
+            "size": 49
+          },
+          "nargs": 3,
+          "rva": "0x275c70",
+          "size": 49
+        }
+      },
+      "doc": "docs/functions/UnitWork_BuildFromSaveIndex.md"
+    },
     "UnitWork_BuildPreview": {
       "area": "unit-data",
       "builds": {

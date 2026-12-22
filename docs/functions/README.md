@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3438 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3439 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -3350,6 +3350,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [UnitWork_BuildForSlot](UnitWork_BuildForSlot.md) | `0x140284F6C` | [Unit data](../areas/unit-data.md) | Builds a unit work record for a party slot from the save record, then applies the job row and the equipment so the caller can read derived stats without touching the live unit. |
 | [UnitWork_BuildFromGuestOrPartyRecord](UnitWork_BuildFromGuestOrPartyRecord.md) | `0x1402766C8` | [Unit data](../areas/unit-data.md) | Finds the save record a spawn entry names and builds the work record from it. |
 | [UnitWork_BuildFromSave](UnitWork_BuildFromSave.md) | `0x140275B84` | [Unit data](../areas/unit-data.md) | Builds the 512-byte unit work record C from a save unit record A. It first refreshes the unit's unlock mask inside the save record, then copies and completes the work record. |
+| [UnitWork_BuildFromSaveIndex](UnitWork_BuildFromSaveIndex.md) | `0x140275C70` | [Battle](../areas/battle.md) | Builds a unit's 512-byte battle record from a party save record, by the record's number. |
 | [UnitWork_BuildPreview](UnitWork_BuildPreview.md) | `0x140275EF4` | [Unit data](../areas/unit-data.md) | Builds a 512-byte unit work record from a party save record with a different job, equipment or ability words put in first: the what-if build the menus use to preview a change. |
 | [UnitWork_CopySaveFields](UnitWork_CopySaveFields.md) | `0x140276758` | [Unit data](../areas/unit-data.md) | Copies the fields of a save unit record A into the work record C. It defines the A -> C offset mapping. |
 | [UnitWork_FindJobBySkillset](UnitWork_FindJobBySkillset.md) | `0x14028AC50` | [Job data](../areas/job-data.md) | The first job of a work record's job list whose JobTable row holds `skillset`; the record's own job (+3) when none does. |

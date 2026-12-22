@@ -35,7 +35,7 @@ without a mask or flag test.
 
 ## State touched
 
-- Calls: [Item_GetRecord](Item_GetRecord.md), [PartyUnit_FillFromWork](PartyUnit_FillFromWork.md)
+- Calls: [Item_GetRecord](Item_GetRecord.md), [PartyUnit_FillFromWork](PartyUnit_FillFromWork.md), [UnitWork_BuildFromSaveIndex](UnitWork_BuildFromSaveIndex.md)
 - Reads: [g_PartyUnits](../globals/g_PartyUnits.md)
 - Writes: [g_UnitSaveData](../globals/g_UnitSaveData.md)
 

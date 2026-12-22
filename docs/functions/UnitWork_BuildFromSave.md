@@ -28,7 +28,7 @@ Builds the 512-byte unit work record C from a save unit record A. It first refre
 
 ## Referenced by
 
-- Called by: [SceneUnit_FillSpriteRecord](SceneUnit_FillSpriteRecord.md)
+- Called by: [SceneUnit_FillSpriteRecord](SceneUnit_FillSpriteRecord.md), [UnitWork_BuildFromSaveIndex](UnitWork_BuildFromSaveIndex.md)
 - Observed behaviours: [EveryUnitStartsABattleAtCtZero](../behaviors/EveryUnitStartsABattleAtCtZero.md), [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md), [WarriorsGuildCandidatesAreMadeEachVisit](../behaviors/WarriorsGuildCandidatesAreMadeEachVisit.md)
 - Reads tables: [UnitSaveSlots](../tables/UnitSaveSlots.md)
 

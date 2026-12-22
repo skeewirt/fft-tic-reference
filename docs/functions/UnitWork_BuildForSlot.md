@@ -32,7 +32,7 @@ Builds a unit work record for a party slot from the save record, then applies th
 
 ## State touched
 
-- Calls: [EventVar_Read](EventVar_Read.md), [PartyUnit_FillFromWork](PartyUnit_FillFromWork.md), [Job_IsHiddenFromTree](Job_IsHiddenFromTree.md), [Item_CanUnitEquip](Item_CanUnitEquip.md)
+- Calls: [EventVar_Read](EventVar_Read.md), [UnitWork_BuildFromSaveIndex](UnitWork_BuildFromSaveIndex.md), [PartyUnit_FillFromWork](PartyUnit_FillFromWork.md), [Job_IsHiddenFromTree](Job_IsHiddenFromTree.md), [Item_CanUnitEquip](Item_CanUnitEquip.md)
 - Reads: [g_UnitSaveData](../globals/g_UnitSaveData.md), [g_PartyUnits](../globals/g_PartyUnits.md), [g_JobTable](../globals/g_JobTable.md)
 
 ## Referenced by

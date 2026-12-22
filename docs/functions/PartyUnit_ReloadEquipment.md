@@ -36,7 +36,7 @@ the panel block raw.
 
 ## State touched
 
-- Calls: [Item_GetRecord](Item_GetRecord.md), [PartyUnit_FillFromWork](PartyUnit_FillFromWork.md), [sub_140287398](sub_140287398.md)
+- Calls: [Item_GetRecord](Item_GetRecord.md), [PartyUnit_FillFromWork](PartyUnit_FillFromWork.md), [UnitWork_BuildFromSaveIndex](UnitWork_BuildFromSaveIndex.md), [sub_140287398](sub_140287398.md)
 - Reads: [g_PartyUnits](../globals/g_PartyUnits.md), [g_UnitSaveData](../globals/g_UnitSaveData.md)
 - Writes: [xmmword_141876E90](../globals/xmmword_141876E90.md)
 
