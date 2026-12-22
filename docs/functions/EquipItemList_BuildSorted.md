@@ -37,4 +37,4 @@ Was sub_140336B88 (hand-written sheet replaced). Read in IDA (2026-12-11).
 
 ## Open questions
 
-? the sorts sub_140286228 offers.
+none (the sorts sub_140286228 offers: record OrderInsideItemGroup).
