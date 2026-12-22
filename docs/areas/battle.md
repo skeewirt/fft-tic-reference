@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 753, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 170, Tables: 94.
+Functions: 754, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 170, Tables: 94.
 
-## Functions (753)
+## Functions (754)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -725,6 +725,7 @@ Functions: 753, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [Unit_GetGeomancyAbility](../functions/Unit_GetGeomancyAbility.md) | `0x14030EB44` | The Geomancy ability a unit can use where it stands: the ability of its tile's terrain when the unit's usable Geomancy list holds it. |
 | [Unit_GetReachHeight](../functions/Unit_GetReachHeight.md) | `0x14027EDA4` | The height (in half-steps) the weapon reach rules measure from: the unit's own tile without its water depth, raised when the unit is mounted or floating, with the depth added back for some movement flags. |
 | [Unit_GetVoicePatternId](../functions/Unit_GetVoicePatternId.md) | `0x1401EDD50` | Returns the voice pattern id of a unit: from its job row, else by a rule over the CharaName rows. |
+| [Unit_GrowStats](../functions/Unit_GrowStats.md) | `0x140278C1C` | Moves a battle unit's five raw stats (HP, MP, Speed, PA, MA) by one level, up or down, and builds the unit's derived values again. |
 | [Unit_HasStatusGroup](../functions/Unit_HasStatusGroup.md) | `0x140278FA8` | Tests whether a unit carries any status of one of the ten party-wide status groups by ANDing its five status bytes against that group's five-byte mask. |
 | [Unit_InitBattleStatusState](../functions/Unit_InitBattleStatusState.md) | `0x140278E0C` | Sets up the status state of a unit that has just been built into the battle: the applied set, the countdowns and the KO counter. |
 | [Unit_IsSetAbilityLearned](../functions/Unit_IsSetAbilityLearned.md) | `0x1403170CC` | Answers whether a battle unit has learned slot `slot` of skillset `skillset`: 1 learned (or not tested), 0 not learned. |

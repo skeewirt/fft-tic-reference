@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int Battle_ApplyActionResult(int slot)`
 - **Callers:** `BattleAct_NoEffectStep` (`0x1402067DF`), `sub_1402029DC` (`0x140202A53`, `0x140202AA6`), `sub_14020435C`, `sub_14020BFD4`, `Battle_ApplyCasterResult`,
-- **Callees:** `Battle_StatusResolve`, `Status_FilterPendingSets`, `Battle_AwardActorJp`, `sub_140278C1C`,
+- **Callees:** `Battle_StatusResolve`, `Status_FilterPendingSets`, `Battle_AwardActorJp`, `Unit_GrowStats`,
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -26,8 +26,8 @@ changes, EXP/level changes, status sets/clears and the death check. This is the 
   +23 to `+0x39` MA (cap 99), +24 to `+0x2B` Brave (cap 100, sign in bit 7), +25 to `+0x2D` Faith (cap 100).
 - V: result +42 is applied to `+0x28` (EXP) as a signed byte (bit 7 = subtract); afterwards `Unit_LevelUpFromExp` is
   called: at 100 EXP the level byte `+0x29` goes up by one (cap 99) and EXP resets to 0.
-- V: result +43 != 0 calls `Battle_AwardActorJp`; result +18 bit 7 = level down, bit 8 = level up (handled
-  through `sub_140278C1C`).
+- V: result +43 != 0 calls `Battle_AwardActorJp`; result +18 bit 7 = level up (cap 99), bit 8 = level down (not below 1; corrected
+  2026-12-22): the new level is written, then `Unit_GrowStats(unit, 0 up / 1 down)`; neither while a forecast runs.
 - V: result +18 bit 1 = "clear all statuses": clears `+87..91`, `+92..96`, `+97..101`, the countdown area
   `+102..117`, `+495..499`.
 - V: `Battle_StatusResolve` + `Status_FilterPendingSets` handle `result+29..33` (sets) and `result+34..38`
@@ -50,7 +50,7 @@ changes, EXP/level changes, status sets/clears and the death check. This is the 
 
 ## State touched
 
-- Calls: [Battle_StatusResolve](Battle_StatusResolve.md), [Status_FilterPendingSets](Status_FilterPendingSets.md), [Battle_AwardActorJp](Battle_AwardActorJp.md)
+- Calls: [Battle_StatusResolve](Battle_StatusResolve.md), [Status_FilterPendingSets](Status_FilterPendingSets.md), [Battle_AwardActorJp](Battle_AwardActorJp.md), [Unit_GrowStats](Unit_GrowStats.md)
 
 ## Referenced by
 

@@ -16,7 +16,7 @@ Applies the trap of a unit's tile to the unit as an action result.
 
 - V: makes the unit the acting unit, resets its action result block (+446) and switches on the trap kind reported by MoveFind_ProbeTile.
 - V: kind 0 sets a result flag and a value of 256.
-- I: kind 0 is Degenerator (a level loss), by elimination.
+- V: kind 0 is Degenerator: the 256 is bit 8 of the result word +18, which Battle_ApplyActionResult reads as one level down (Unit_GrowStats takes the level's stats away).
 - V: kind 1 inflicts status 39 Doom; kind 2 inflicts status 35 Sleep; kind 3 deals damage equal to max HP / 5.
 - I: kinds 1, 2 and 3 are Death Trap, Sleeping Gas and Steel Needle (matched by effect).
 - V: kind 3's damage is the max HP word (+0x32) multiplied by CCCCCCCDh, high half shifted right by 2: max HP / 5 rounded down, stored at result +6 with no clamp (the window is at 0x14030C53B..0x14030C54D).

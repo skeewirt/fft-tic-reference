@@ -21,7 +21,7 @@ Move-Find Item and trap data: per map, up to four hidden tiles with a trap kind 
 - V: sub_140251584 (map loader): copies the 24-byte row of the map into 0x140D8DC90
 - V: sub_140271D80: finds the hidden tile under a unit (x, y, layer), reports item if its taken bit is clear and the trap kind 0..3 if 0x10 is clear
 - V: sub_140271CA8: rolls rare vs common item and sets the taken bit
-- V: sub_14030C39C: applies the trap: kind 0 sets an action-result flag with value 256 (I: Degenerator, level down), kind 1 inflicts status 39 Doom (Death Trap), kind 2 inflicts status 35 Sleep (Sleeping Gas), kind 3 deals max HP / 5 damage (Steel Needle)
+- V: sub_14030C39C: applies the trap: kind 0 sets an action-result flag with value 256 (Degenerator: result +18 bit 8, one level down), kind 1 inflicts status 39 Doom (Death Trap), kind 2 inflicts status 35 Sleep (Sleeping Gas), kind 3 deals max HP / 5 damage (Steel Needle)
 
 ## Notes
 
@@ -29,5 +29,4 @@ Our names. Tags: V.
 
 ## Open questions
 
-- ?: kind 0's effect field (+0x1D0 = 256) mapped to Degenerator by elimination only
 - ?: the support condition behind the +25 points

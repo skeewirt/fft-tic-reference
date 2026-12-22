@@ -51820,6 +51820,24 @@
       },
       "doc": "docs/functions/Unit_GetVoicePatternId.md"
     },
+    "Unit_GrowStats": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:3ab0a89df5a1b92b7a4dfacdf8454156c2f8f2b59edbbca276c88472d2464cff",
+            "insn_count": 48,
+            "mnemonics": "sha256:416193c90011b652db52782e71a9adc0c1109a226b3a7348cdf743164b1bdbfe",
+            "size": 211
+          },
+          "nargs": 2,
+          "rva": "0x278c1c",
+          "size": 211
+        }
+      },
+      "doc": "docs/functions/Unit_GrowStats.md"
+    },
     "Unit_HasStatusGroup": {
       "area": "battle",
       "builds": {

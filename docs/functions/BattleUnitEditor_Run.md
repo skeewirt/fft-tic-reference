@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `_QWORD *BattleUnitEditor_Run(void)`
 - **Callers:** BattleUnitEditor_SceneTask, BattleUnitEditor_EventTask
-- **Callees:** ScenePreview_FindEntry, sub_14033B420, SceneTask_Start, SceneTask_WaitFrame, Input_TestAction, sub_14033B7E8, sub_14021F7BC, sub_14033BD00, sub_140278C1C
+- **Callees:** ScenePreview_FindEntry, sub_14033B420, SceneTask_Start, SceneTask_WaitFrame, Input_TestAction, sub_14033B7E8, sub_14021F7BC, sub_14033BD00, Unit_GrowStats
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -22,12 +22,12 @@ The battle unit editor: a field grid over one battle unit whose values are stepp
 - V: starts three scene tasks: sub_140338A28 in slot 8, sub_14033AE90 in slot 12 and sub_14033A37C in slot 9, each with a 24-byte record at 0x143805538 / 0x143805550 / 0x143805568.
 - V: unit view: action 45 (mask 8) steps to the next editable unit (21 wraps to 0), action 46 (mask 4) to the previous one (-1 wraps to 20), each reloading the limits; cancel (27) leaves; confirm (26) opens the field grid.
 - V: field grid: Up / Down / Right / Left (actions 33, 34, 36, 35) move to the neighbour field; confirm toggles edit mode; in edit mode Up or Right add 1 and Down or Left subtract 1 (10 at a time while action 46 is held), clamped to the field's live limits, and on fields 9..13 action 30 (mask 16) sets the value to 0. Cancel in edit mode leaves edit mode only; cancel outside it leaves the grid for the unit view.
-- V: field 0 is applied through sub_140278C1C(preview unit, 0 or 1) around a refresh (sub_14033BD00) instead of a plain store.
+- V: field 0 (the level) is applied through Unit_GrowStats(preview unit, 0 or 1) around a refresh (sub_14033BD00) instead of a plain store: the raw stats grow or shrink by one level.
 - V: on exit it clears the three scene task slots' records and sets their close qwords.
 
 ## State touched
 
-- Calls: [ScenePreview_FindEntry](ScenePreview_FindEntry.md), [sub_14033B420](sub_14033B420.md), [SceneTask_Start](SceneTask_Start.md), [SceneTask_WaitFrame](SceneTask_WaitFrame.md), [Input_TestAction](Input_TestAction.md)
+- Calls: [ScenePreview_FindEntry](ScenePreview_FindEntry.md), [sub_14033B420](sub_14033B420.md), [SceneTask_Start](SceneTask_Start.md), [SceneTask_WaitFrame](SceneTask_WaitFrame.md), [Input_TestAction](Input_TestAction.md), [Unit_GrowStats](Unit_GrowStats.md)
 - Reads: [g_PreviewUnitTable](../globals/g_PreviewUnitTable.md)
 
 ## Referenced by
@@ -40,4 +40,4 @@ The value pointers are static (the widget tables are data); the refresh function
 
 ## Open questions
 
-? which unit field each block word mirrors (the ranges are the only lead: e.g. fields 11..13 and 16..18 span consecutive id ranges); ? what sub_140278C1C does with field 0.
+? which unit field each block word mirrors (the ranges are the only lead: e.g. fields 11..13 and 16..18 span consecutive id ranges).
