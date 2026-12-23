@@ -28,6 +28,7 @@ A new unit's starting JP in one job: the GeneralJob curve's value at the job's l
 
 ## Referenced by
 
+- Called by: [Unit_InitAbilitiesFromJob](Unit_InitAbilitiesFromJob.md)
 - Observed behaviours: [BardDancerRefusedBySex](../behaviors/BardDancerRefusedBySex.md), [JobLevelsStopAtEight](../behaviors/JobLevelsStopAtEight.md), [NewUnitsGetStartingJpInEveryJob](../behaviors/NewUnitsGetStartingJpInEveryJob.md)
 
 ## Notes

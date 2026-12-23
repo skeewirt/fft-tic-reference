@@ -28,6 +28,7 @@ Answers a reaction / support / movement request of a spawn record: a fixed id is
 
 ## Referenced by
 
+- Called by: [Unit_InitAbilitiesFromJob](Unit_InitAbilitiesFromJob.md)
 - Observed behaviours: [GeneratedUnitPassivesReadOnlySlots16To21](../behaviors/GeneratedUnitPassivesReadOnlySlots16To21.md), [SpawnRecordPassiveWords](../behaviors/SpawnRecordPassiveWords.md)
 
 ## Notes
