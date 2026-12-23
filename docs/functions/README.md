@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3461 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3462 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -3174,6 +3174,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [UIImage_ResolvePart](UIImage_ResolvePart.md) | `0x1403E95E0` | [UI framework](../areas/ui-framework.md) | Finds the texture slot and part rectangle for an Image node texture reference and part index. |
 | [UIImageNode_Draw](UIImageNode_Draw.md) | `0x1403E9C48` | [UI framework](../areas/ui-framework.md) | Draws one Image node: resolves its texture part, builds the node's colour, flips and draw state, then calls the draw routine its fill type selects. |
 | [UILauncher_OnMenuAction](UILauncher_OnMenuAction.md) | `0x1401B924C` | [UI framework](../areas/ui-framework.md) | The mode select screen's button handler. |
+| [UILauncher_Update](UILauncher_Update.md) | `0x1401B8E08` | [Application and startup](../areas/app-startup.md) | The mode select screen's per-frame step: shows a page once its fade is over, answers the confirm windows, and closes the screen after Start Game. |
 | [UILayer_Ctor](UILayer_Ctor.md) | `0x1403B0494` | [Graphics](../areas/graphics.md) | Initialises a 592-byte UI layer object (the offscreen-layer record) to its defaults. |
 | [UILayer_FillConstants](UILayer_FillConstants.md) | `0x1403B08AC` | [Graphics](../areas/graphics.md) | Fills the layer shader's constant buffer from the layer object (matrices, colour transform, effect values, texture size reciprocals). |
 | [UILayer_GetTarget](UILayer_GetTarget.md) | `0x1403B0838` | [Graphics](../areas/graphics.md) | Returns the render target object a layer draws into: its own (layer+584) or else the renderer's current target. |

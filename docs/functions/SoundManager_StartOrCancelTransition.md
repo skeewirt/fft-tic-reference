@@ -28,6 +28,7 @@ Takes the oldest queued music transition off the sound manager's transition list
 
 ## Referenced by
 
+- Called by: [UILauncher_Update](UILauncher_Update.md)
 - Observed behaviours: [MusicTransitionRowsAreTwoSecondsCountdowns](../behaviors/MusicTransitionRowsAreTwoSecondsCountdowns.md)
 
 ## Notes

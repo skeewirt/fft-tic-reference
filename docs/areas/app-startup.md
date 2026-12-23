@@ -2,9 +2,9 @@
 
 Entry, frame loop, message pump, clock, exception handling and the startup debug/capture gates.
 
-Functions: 71, Structures: 6, Globals: 2, Registries: 1, Flows: 9, Observed behaviours: 7, Tables: 3.
+Functions: 72, Structures: 6, Globals: 2, Registries: 1, Flows: 9, Observed behaviours: 7, Tables: 3.
 
-## Functions (71)
+## Functions (72)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -77,6 +77,7 @@ Functions: 71, Structures: 6, Globals: 2, Registries: 1, Flows: 9, Observed beha
 | [TitleScene_Task](../functions/TitleScene_Task.md) | `0x1402F0944` | Scene task id 14: it runs `TitleScene_Update` once per dispatch and turns the result into the next scene task id, or ends the scene for the outer loop. |
 | [TitleScene_Update](../functions/TitleScene_Update.md) | `0x1401DE744` | The title scene's state machine. |
 | [TopLevelExceptionFilter](../functions/TopLevelExceptionFilter.md) | `0x14002EAE0` | The unhandled-exception filter installed by Startup_InstallExceptionHandling. |
+| [UILauncher_Update](../functions/UILauncher_Update.md) | `0x1401B8E08` | The mode select screen's per-frame step: shows a page once its fade is over, answers the confirm windows, and closes the screen after Start Game. |
 | [WinMain](../functions/WinMain.md) | `0x140010E70` | The process entry the C runtime calls: it takes the Win32 startup arguments, fills in the system and game listener objects, and hands them to `Game_Main`. |
 | [WorldMap_UpdateFastForward](../functions/WorldMap_UpdateFastForward.md) | `0x14015C0DC` | On the world map (mode 3) sets the fast-forward level to 1 while action 89 is held, else 0. |
 

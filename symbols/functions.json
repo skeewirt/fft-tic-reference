@@ -48906,6 +48906,24 @@
       },
       "doc": "docs/functions/UILauncher_OnMenuAction.md"
     },
+    "UILauncher_Update": {
+      "area": "app-startup",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 14,
+            "calls": "sha256:e76d46687972c32ef53fbb4adb8f30bcf7f5ef7d292ad9cbafb78724910dc11c",
+            "insn_count": 48,
+            "mnemonics": "sha256:b6b7846e6baaca3d27fed47475acdd25900589166e190c382acf4aa5501891ff",
+            "size": 587
+          },
+          "nargs": 1,
+          "rva": "0x1b8e08",
+          "size": 587
+        }
+      },
+      "doc": "docs/functions/UILauncher_Update.md"
+    },
     "UILayer_Ctor": {
       "area": "graphics",
       "builds": {
