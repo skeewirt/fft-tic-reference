@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 758, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 170, Tables: 94.
+Functions: 761, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 173, Tables: 94.
 
-## Functions (758)
+## Functions (761)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -543,6 +543,7 @@ Functions: 758, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [PreviewUnit_CommandCardKind](../functions/PreviewUnit_CommandCardKind.md) | `0x1400FBB0C` | Which help card a command row of the battle menu gets: 5 when the set is the unit's job command, 6 when it is its second command, 0 otherwise (-1 for a slot past 20). |
 | [ProjectilePath_HitTest](../functions/ProjectilePath_HitTest.md) | `0x1403125D0` | Tells whether a point of a projectile's path lies inside a tile of the map or inside a unit. |
 | [ProjectilePath_Solve](../functions/ProjectilePath_Solve.md) | `0x1403129E0` | Finds which of the two arcs of a shot reaches a unit or a tile, and what stops it. |
+| [ProjectilePath_SolveStraight](../functions/ProjectilePath_SolveStraight.md) | `0x140312ED0` | Solves the path of a straight shot from a unit to a target unit or tile: stores its start, end, pitch and what it runs into. |
 | [RangeMarks_PickRandomHighest](../functions/RangeMarks_PickRandomHighest.md) | `0x1402824A8` | Picks one tile at random among those with the highest mark in g_BattleRangeMarks (byte 0 of each entry) and returns its number, or -1 when no tile is marked. |
 | [Reaction_PreviewOnHit](../functions/Reaction_PreviewOnHit.md) | `0x14030B4F0` | Works out, for the battle status panel, whether the target (g_BattleActingUnit) would react to the previewed action and with what, on copies of the two units so nothing real changes. |
 | [Reaction_RollAtCritical](../functions/Reaction_RollAtCritical.md) | `0x14030BE68` | The second reaction helper: the same Brave roll as Reaction_RollOnHpDamage, only for a unit with status bit 0x01 at +0x63, and it stores the reaction id without copying the HP result. |
@@ -561,6 +562,7 @@ Functions: 758, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [SceneObjects_StepStates](../functions/SceneObjects_StepStates.md) | `0x14026E194` | Per-update pass over the drawn units: runs three per-unit helpers and, for a unit whose two state bits read 'gone', takes it off the field and releases its drawing. |
 | [SceneUnit_BuildExtraPageList](../functions/SceneUnit_BuildExtraPageList.md) | `0x14026AB20` | Writes a frame's pieces into a piece list for one of the two extra sprite pages (the attack page of the unit that is acting). |
 | [SceneUnit_BuildStatusIconPieces](../functions/SceneUnit_BuildStatusIconPieces.md) | `0x1402664C8` | Fills the piece-list object of a scene unit's overhead status icon (the two layer bytes and the draw arguments) and submits it to SceneUnit_DrawList. |
+| [SceneUnit_BuildStrikeRecord](../functions/SceneUnit_BuildStrikeRecord.md) | `0x1401FAAC8` | Fills the 234-byte record a strike's or projectile's effect sequence entry is made from: who strikes, whom, with what result, with which item. |
 | [SceneUnit_ClampToGround](../functions/SceneUnit_ClampToGround.md) | `0x140266180` | Each frame, keeps a battle unit's sprite from sinking below the ground under it, unless it is flagged airborne; also runs a short hover and settle. |
 | [SceneUnit_CycleStatusIcon](../functions/SceneUnit_CycleStatusIcon.md) | `0x140266288` | Steps a battle unit's overhead status icon: every 16 frames it moves to the next icon index (0..21) that the unit's scene flags call for, and sets the icon's height offset from the unit's look. |
 | [SceneUnit_Draw](../functions/SceneUnit_Draw.md) | `0x14026D200` | Draws one battle unit: its body and its up to three other sprite layers, in the order of the unit's row of tbl_SceneSlotPermutations. |
@@ -570,6 +572,7 @@ Functions: 758, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [SceneUnit_FaceToward](../functions/SceneUnit_FaceToward.md) | `0x140204CDC` | Turns a scene unit toward another scene unit, or toward a target tile when other is null. |
 | [SceneUnit_FrameRecord](../functions/SceneUnit_FrameRecord.md) | `0x14026AC58` | Picks the record of one frame of a battle unit's sprite: the plain one, or its variant for a unit standing in water. |
 | [SceneUnit_GetDrawPoint](../functions/SceneUnit_GetDrawPoint.md) | `0x140261F60` | Writes the point a battle unit's sprite is drawn at, in the scene unit's classic units: its position plus the offsets its sequence and its other motion add. |
+| [SceneUnit_LandWeaponStrike](../functions/SceneUnit_LandWeaponStrike.md) | `0x1401FAEE8` | A shot or thrown thing reaches its target: the blow's sound, the target's reaction, its result label and the hit effect. |
 | [SceneUnit_MoveAlongFacing](../functions/SceneUnit_MoveAlongFacing.md) | `0x14026B2CC` | Shifts a unit's sprite offset forward along its facing by a signed amount (a sprite sequence step). |
 | [SceneUnit_PlayWeaponSound](../functions/SceneUnit_PlayWeaponSound.md) | `0x140269554` | Plays the sound of the unit's weapon: its swing (which = 0) or the sound of the blow on each target (which = 1). |
 | [SceneUnit_Release](../functions/SceneUnit_Release.md) | `0x14026E0F4` | Frees a drawn unit's scene unit (drawing slot) and, when no other drawn unit uses the same look pool record, frees that record too. |
@@ -974,7 +977,7 @@ Functions: 758, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (170)
+## Observed behaviours (173)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -986,6 +989,7 @@ Functions: 758, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [AFailedMeshLoadSkipsEveryLaterRendererStep](../behaviors/AFailedMeshLoadSkipsEveryLaterRendererStep.md) | engine (map renderer) | When MapMesh_Load returns anything but 0 (missing file, oversize, wrong header, ids 15 and 33) the texture, system-texture and anim steps are not run and the mesh set's loaded-id field stays at none; the map block's... |
 | [AfterDamageReactionChain](../behaviors/AfterDamageReactionChain.md) | engine (battle action result) | At the end of Battle_ApplyActionResult the unit held in g_BattleActingUnit is tested for passive reactions in a fixed order; the first one present goes to a Brave-roll helper, and the reaction executor then handles... |
 | [AfterMoveBonusGivesOneOfFour](../behaviors/AfterMoveBonusGivesOneOfFour.md) | engine (battle, after a move) | After a move, a unit gets at most one of the four after-move bonuses (Lifefont, Manafont, Accrue EXP, Accrue JP), the first in that order whose movement bit is set; the amounts are a tenth of max HP or MP, or a roll... |
+| [AHeldWeaponIsSoftenedByTheFocusBlurFromSomeViews](../behaviors/AHeldWeaponIsSoftenedByTheFocusBlurFromSomeViews.md) | engine (battle drawing, the weapon a unit holds) | From some camera angles a weapon in a unit's hand is drawn soft, as if faded, while the unit stays sharp: any weapon, a stock sword too. |
 | [AiActionHintBitsAreAiOnly](../behaviors/AiActionHintBitsAreAiOnly.md) | engine (ability aux flags4) | Bytes 0..2 of an ability's flags4 are hints for the enemy AI: they change what the AI tries and how it scores it, not what the action does. |
 | [AiAimsAreasFromTheRadius](../behaviors/AiAimsAreasFromTheRadius.md) | engine (battle AI) | The battle AI picks the tiles to aim an area ability at from diamonds of the ability's range and area radius (record bytes 0 and 1) around the units it may hit, then plays each pick out through the ordinary resolve... |
 | [AiCommandTableHolds34EntriesAUnit](../behaviors/AiCommandTableHolds34EntriesAUnit.md) | engine (enemy AI) | The AI keeps one command table row of 34 four-byte entries per AI unit number: the unit's Attack, the usable actions of its primary and then its secondary command, and a closing entry; sub_140316B04 builds the row... |
@@ -1133,6 +1137,8 @@ Functions: 758, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [TerrainTableOnlyTheHarmfulBitIsRead](../behaviors/TerrainTableOnlyTheHarmfulBitIsRead.md) | engine (terrain properties table, 128 bytes) | The terrain properties table has two halves of 64 bytes indexed by the tile's terrain type (tile byte & 0x3F): an ability id per type and a flag byte per type. |
 | [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md) | engine (battle AI) | The battle AI numbers the units on the field 0, 1, 2... and works only when every number is below 16: with a 17th unit on the field (any team) no AI-controlled unit acts at all, and the first player move-range build... |
 | [TheBattleCaptureCopiesFixedCounts](../behaviors/TheBattleCaptureCopiesFixedCounts.md) | engine (battle capture, mid-battle resume) | The battle capture (Battle_SaveCapture / Battle_RestoreCapture, the data a mid-battle save writes) copies fixed counts: 16 scene units, 15 look pool records, 10 face values and the AI block's first 0x19D0 bytes... |
+| [TheOverhandThrowSharesItsPosesWithTheClothAttack](../behaviors/TheOverhandThrowSharesItsPosesWithTheClothAttack.md) | engine (battle sprites, attack motions of human bodies) | Every human body kind has an overhand throw, motion 76 (body sequences 152 from the front, 153 from behind), which the Throw command plays; it goes through the same body poses as the cloth attack and the level sword... |
+| [TheWeaponSheetHoldsPicturesNoWeaponShows](../behaviors/TheWeaponSheetHoldsPicturesNoWeaponShows.md) | engine (battle sprites, the weapon a unit holds) | The held weapon sheet (g2d entry 161) has pictures no stock item draws: a boomerang, a round disc above it and two dolls in the top left corner. |
 | [TileListsOnTheStack](../behaviors/TileListsOnTheStack.md) | engine (battle map size) | Four functions keep a list with one entry a tile (512) in their own stack frame: sub_14027DDB8 and sub_14027E5D4 a byte, TileOverlay_Rebuild a float, Unit_MouseHitTest 16 bytes. |
 | [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md) | engine (battle map size) | Outside the range and move builders and the AI, the level of a tile enters its number or address in three ways: a shift by 8, the upper half named in a displacement (+0x800 bytes), or a test against 0x100. |
 | [TrapKindFourTakesTheMissingHp](../behaviors/TrapKindFourTakesTheMissingHp.md) | engine (Move-Find trap kind 4) | Trap kind 4 deals the unit's missing HP x (95..105) / 100, then at least 1 and at most 999. |

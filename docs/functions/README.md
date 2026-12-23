@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3447 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3450 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -2075,6 +2075,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [ProfitResultPanel_Fill](ProfitResultPanel_Fill.md) | `0x1401A5398` | [UI framework](../areas/ui-framework.md) | Fills the result panel of a profit / bonus line: the bonus item's name or the obtained book / collection title, and the gil amount. |
 | [ProjectilePath_HitTest](ProjectilePath_HitTest.md) | `0x1403125D0` | [Battle](../areas/battle.md) | Tells whether a point of a projectile's path lies inside a tile of the map or inside a unit. |
 | [ProjectilePath_Solve](ProjectilePath_Solve.md) | `0x1403129E0` | [Battle](../areas/battle.md) | Finds which of the two arcs of a shot reaches a unit or a tile, and what stops it. |
+| [ProjectilePath_SolveStraight](ProjectilePath_SolveStraight.md) | `0x140312ED0` | [Battle](../areas/battle.md) | Solves the path of a straight shot from a unit to a target unit or tile: stores its start, end, pitch and what it runs into. |
 | [RadialBlur_Ctor](RadialBlur_Ctor.md) | `0x1403C55E4` | [Graphics](../areas/graphics.md) | Constructor of the RadialBlur post-process object: installs its vtable, loads its shader technique and lookup texture, creates its 64-byte constant buffer and resolves the cConstant0, t0 and tLUT slots. |
 | [RandomSound_SelectTakes](RandomSound_SelectTakes.md) | `0x14053EDF0` | [Event system](../areas/event-system.md) | Start function of a Sound of kind 2: chooses which of its takes will play. |
 | [RangeMarks_PickRandomHighest](RangeMarks_PickRandomHighest.md) | `0x1402824A8` | [Battle](../areas/battle.md) | Picks one tile at random among those with the highest mark in g_BattleRangeMarks (byte 0 of each entry) and returns its number, or -1 when no tile is marked. |
@@ -2263,6 +2264,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_BuildPalette](SceneUnit_BuildPalette.md) | `0x14026C858` | [Event system](../areas/event-system.md) | The body of opcode 0xA8: when the unit exists, builds 16 packed 15-bit words from the table 302 row selected by the unit's byte +343 and passes them to `sub_1402F7594` with the index 3. |
 | [SceneUnit_BuildPoint](SceneUnit_BuildPoint.md) | `0x140272BD0` | [Event system](../areas/event-system.md) | Builds the three-word world point (x, height, z) of a unit from its live record. |
 | [SceneUnit_BuildStatusIconPieces](SceneUnit_BuildStatusIconPieces.md) | `0x1402664C8` | [Battle](../areas/battle.md) | Fills the piece-list object of a scene unit's overhead status icon (the two layer bytes and the draw arguments) and submits it to SceneUnit_DrawList. |
+| [SceneUnit_BuildStrikeRecord](SceneUnit_BuildStrikeRecord.md) | `0x1401FAAC8` | [Battle](../areas/battle.md) | Fills the 234-byte record a strike's or projectile's effect sequence entry is made from: who strikes, whom, with what result, with which item. |
 | [SceneUnit_CallbackSend19](SceneUnit_CallbackSend19.md) | `0x140273810` | [Event system](../areas/event-system.md) | The callback that opcode 0x98 installs in the global qword_140D40940: for one unit key it sends the value 0x13 to the unit's sub-record and returns whether the unit exists. |
 | [SceneUnit_ClampToGround](SceneUnit_ClampToGround.md) | `0x140266180` | [Battle](../areas/battle.md) | Each frame, keeps a battle unit's sprite from sinking below the ground under it, unless it is flagged airborne; also runs a short hover and settle. |
 | [SceneUnit_CopyField4C](SceneUnit_CopyField4C.md) | `0x14022697C` | [Event system](../areas/event-system.md) | Copies three 16-bit words from a unit node into a caller buffer, used by the opcode 0x53 and 0x69 bodies. |
@@ -2276,6 +2278,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_FillSpriteRecord](SceneUnit_FillSpriteRecord.md) | `0x1402C2520` | [Graphics](../areas/graphics.md) | Builds a work record from the selector-scene unit entry named by the object's byte +180 and fills the object's sprite record (+188) with its preview shape. |
 | [SceneUnit_FrameRecord](SceneUnit_FrameRecord.md) | `0x14026AC58` | [Battle](../areas/battle.md) | Picks the record of one frame of a battle unit's sprite: the plain one, or its variant for a unit standing in water. |
 | [SceneUnit_GetDrawPoint](SceneUnit_GetDrawPoint.md) | `0x140261F60` | [Battle](../areas/battle.md) | Writes the point a battle unit's sprite is drawn at, in the scene unit's classic units: its position plus the offsets its sequence and its other motion add. |
+| [SceneUnit_LandWeaponStrike](SceneUnit_LandWeaponStrike.md) | `0x1401FAEE8` | [Battle](../areas/battle.md) | A shot or thrown thing reaches its target: the blow's sound, the target's reaction, its result label and the hit effect. |
 | [SceneUnit_LoadExtraPage](SceneUnit_LoadExtraPage.md) | `0x14026C2E8` | [Graphics](../areas/graphics.md) | Gives a scene unit one of the two extra sprite pages for its second-sheet frames (special poses such as a punch) and points that page's HD sheet slot at the unit's second sheet entry. |
 | [SceneUnit_MeasureRange](SceneUnit_MeasureRange.md) | `0x1403130C4` | [Event system](../areas/event-system.md) | The callback that opcode 0x87 installs in the global qword_140D40940: it measures a scaled distance from a source unit to a target unit, or to a fixed three-word point when no target unit has a preview index, and... |
 | [SceneUnit_MoveAlongFacing](SceneUnit_MoveAlongFacing.md) | `0x14026B2CC` | [Battle](../areas/battle.md) | Shifts a unit's sprite offset forward along its facing by a signed amount (a sprite sequence step). |

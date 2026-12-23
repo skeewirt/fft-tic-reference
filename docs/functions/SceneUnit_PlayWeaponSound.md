@@ -25,7 +25,7 @@ Plays the sound of the unit's weapon: its swing (which = 0) or the sound of the 
 
 ## Referenced by
 
-- Called by: [SceneUnit_StepSequence](SceneUnit_StepSequence.md)
+- Called by: [SceneUnit_LandWeaponStrike](SceneUnit_LandWeaponStrike.md), [SceneUnit_StepSequence](SceneUnit_StepSequence.md)
 - Observed behaviours: [EquipCategory35IsAWiredSwordKind](../behaviors/EquipCategory35IsAWiredSwordKind.md), [SequenceCommandsMoveTheSprite](../behaviors/SequenceCommandsMoveTheSprite.md)
 - Reads tables: [BattleWeaponHitSoundCues](../tables/BattleWeaponHitSoundCues.md)
 

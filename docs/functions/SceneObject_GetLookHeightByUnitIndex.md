@@ -22,7 +22,7 @@ The same accessor as SceneObject_GetLookHeightBySlot, finding the scene object b
 
 ## Referenced by
 
-- Called by: [ProjectilePath_Solve](ProjectilePath_Solve.md)
+- Called by: [ProjectilePath_Solve](ProjectilePath_Solve.md), [ProjectilePath_SolveStraight](ProjectilePath_SolveStraight.md)
 
 ## Open questions
 

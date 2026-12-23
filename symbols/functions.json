@@ -37224,6 +37224,24 @@
       },
       "doc": "docs/functions/ProjectilePath_Solve.md"
     },
+    "ProjectilePath_SolveStraight": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 8,
+            "calls": "sha256:3f911e2cf5c15dac4427b4944486c9f0357201bec2504ad20e1f658870dc71ca",
+            "insn_count": 48,
+            "mnemonics": "sha256:141536b84be0dde763a0e1a03fcb0d16c45b5cd0d1a84c0fd7c9e8ad60408c1b",
+            "size": 498
+          },
+          "nargs": 3,
+          "rva": "0x312ed0",
+          "size": 498
+        }
+      },
+      "doc": "docs/functions/ProjectilePath_SolveStraight.md"
+    },
     "RadialBlur_Ctor": {
       "area": "graphics",
       "builds": {
@@ -40824,6 +40842,24 @@
       },
       "doc": "docs/functions/SceneUnit_BuildStatusIconPieces.md"
     },
+    "SceneUnit_BuildStrikeRecord": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:28335763b108d9ca315428af553c39075fcc392eca57fd121dacbba8a00f6bb9",
+            "insn_count": 48,
+            "mnemonics": "sha256:9fed6fbab67fe2503fe7d0e7fdca889408321ce18fd13543c375d1147e7d4a65",
+            "size": 312
+          },
+          "nargs": 2,
+          "rva": "0x1faac8",
+          "size": 312
+        }
+      },
+      "doc": "docs/functions/SceneUnit_BuildStrikeRecord.md"
+    },
     "SceneUnit_CallbackSend19": {
       "area": "event-system",
       "builds": {
@@ -41057,6 +41093,24 @@
         }
       },
       "doc": "docs/functions/SceneUnit_GetDrawPoint.md"
+    },
+    "SceneUnit_LandWeaponStrike": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 6,
+            "calls": "sha256:8893efd0ab531ade16ec352e5c19096affb7ef2235d548aeaa2f31969ed8841f",
+            "insn_count": 31,
+            "mnemonics": "sha256:15a056bde77eaf94d517ecef5084e9b6238c98132f0a7fb92f695f6eedfc8fda",
+            "size": 108
+          },
+          "nargs": 2,
+          "rva": "0x1faee8",
+          "size": 108
+        }
+      },
+      "doc": "docs/functions/SceneUnit_LandWeaponStrike.md"
     },
     "SceneUnit_LoadExtraPage": {
       "area": "graphics",

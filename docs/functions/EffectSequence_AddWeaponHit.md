@@ -25,6 +25,7 @@ Queues the hit effect of a weapon strike on its target: effect kind 7, 18 or 20 
 
 ## Referenced by
 
+- Called by: [SceneUnit_LandWeaponStrike](SceneUnit_LandWeaponStrike.md)
 - Observed behaviours: [EffectSpritesTakeElementPalettes](../behaviors/EffectSpritesTakeElementPalettes.md)
 
 ## Notes

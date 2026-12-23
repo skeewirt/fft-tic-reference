@@ -23,7 +23,7 @@ Walks the straight segment from the user to the target and tells whether no obst
 
 ## Referenced by
 
-- Called by: [Ai_TryTargetTile](Ai_TryTargetTile.md)
+- Called by: [Ai_TryTargetTile](Ai_TryTargetTile.md), [ProjectilePath_SolveStraight](ProjectilePath_SolveStraight.md)
 
 ## Notes
 

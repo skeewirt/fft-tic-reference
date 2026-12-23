@@ -33,7 +33,7 @@ Builds the sprite piece records of a unit's held item for one animation frame.
 ## Referenced by
 
 - Called by: [SceneUnit_UpdateMotion](SceneUnit_UpdateMotion.md)
-- Observed behaviours: [ABattleUnitDrawsFourSpriteLayersInItsOrderRow](../behaviors/ABattleUnitDrawsFourSpriteLayersInItsOrderRow.md), [EffectLayersPlayTheEffectFileSequences](../behaviors/EffectLayersPlayTheEffectFileSequences.md), [HeldWeaponsDrawFromOneSheetPageByAByteRow](../behaviors/HeldWeaponsDrawFromOneSheetPageByAByteRow.md), [WeaponPoseFollowsTheEquipCategory](../behaviors/WeaponPoseFollowsTheEquipCategory.md)
+- Observed behaviours: [ABattleUnitDrawsFourSpriteLayersInItsOrderRow](../behaviors/ABattleUnitDrawsFourSpriteLayersInItsOrderRow.md), [EffectLayersPlayTheEffectFileSequences](../behaviors/EffectLayersPlayTheEffectFileSequences.md), [HeldWeaponsDrawFromOneSheetPageByAByteRow](../behaviors/HeldWeaponsDrawFromOneSheetPageByAByteRow.md), [TheOverhandThrowSharesItsPosesWithTheClothAttack](../behaviors/TheOverhandThrowSharesItsPosesWithTheClothAttack.md), [TheWeaponSheetHoldsPicturesNoWeaponShows](../behaviors/TheWeaponSheetHoldsPicturesNoWeaponShows.md), [WeaponPoseFollowsTheEquipCategory](../behaviors/WeaponPoseFollowsTheEquipCategory.md)
 - Reads file formats: [HeldItemFrameFile](../formats/HeldItemFrameFile.md), [HeldItemSequenceFile](../formats/HeldItemSequenceFile.md)
 
 ## Notes

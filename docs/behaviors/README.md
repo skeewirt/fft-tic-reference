@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-528 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+531 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -23,6 +23,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags](AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags.md) | engine (end of a battle) | At the end of a battle AfterBattle_StoreUnits decides which battle units go into the save's unit records. |
 | [AfterDamageReactionChain](AfterDamageReactionChain.md) | engine (battle action result) | At the end of Battle_ApplyActionResult the unit held in g_BattleActingUnit is tested for passive reactions in a fixed order; the first one present goes to a Brave-roll helper, and the reaction executor then handles... |
 | [AfterMoveBonusGivesOneOfFour](AfterMoveBonusGivesOneOfFour.md) | engine (battle, after a move) | After a move, a unit gets at most one of the four after-move bonuses (Lifefont, Manafont, Accrue EXP, Accrue JP), the first in that order whose movement bit is set; the amounts are a tenth of max HP or MP, or a roll... |
+| [AHeldWeaponIsSoftenedByTheFocusBlurFromSomeViews](AHeldWeaponIsSoftenedByTheFocusBlurFromSomeViews.md) | engine (battle drawing, the weapon a unit holds) | From some camera angles a weapon in a unit's hand is drawn soft, as if faded, while the unit stays sharp: any weapon, a stock sword too. |
 | [AiActionHintBitsAreAiOnly](AiActionHintBitsAreAiOnly.md) | engine (ability aux flags4) | Bytes 0..2 of an ability's flags4 are hints for the enemy AI: they change what the AI tries and how it scores it, not what the action does. |
 | [AiAimsAreasFromTheRadius](AiAimsAreasFromTheRadius.md) | engine (battle AI) | The battle AI picks the tiles to aim an area ability at from diamonds of the ability's range and area radius (record bytes 0 and 1) around the units it may hit, then plays each pick out through the ordinary resolve... |
 | [AiCommandTableHolds34EntriesAUnit](AiCommandTableHolds34EntriesAUnit.md) | engine (enemy AI) | The AI keeps one command table row of 34 four-byte entries per AI unit number: the unit's Attack, the usable actions of its primary and then its secondary command, and a closing entry; sub_140316B04 builds the row... |
@@ -466,6 +467,8 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [TheAiHandlesSixteenUnitsOnTheField](TheAiHandlesSixteenUnitsOnTheField.md) | engine (battle AI) | The battle AI numbers the units on the field 0, 1, 2... and works only when every number is below 16: with a 17th unit on the field (any team) no AI-controlled unit acts at all, and the first player move-range build... |
 | [TheBattleCaptureCopiesFixedCounts](TheBattleCaptureCopiesFixedCounts.md) | engine (battle capture, mid-battle resume) | The battle capture (Battle_SaveCapture / Battle_RestoreCapture, the data a mid-battle save writes) copies fixed counts: 16 scene units, 15 look pool records, 10 face values and the AI block's first 0x19D0 bytes... |
 | [TheLeaderIsCharacterByteOneToThree](TheLeaderIsCharacterByteOneToThree.md) | engine (leader tests) | The leader is the unit whose character byte is 1, 2 or 3 (one byte per chapter form). |
+| [TheOverhandThrowSharesItsPosesWithTheClothAttack](TheOverhandThrowSharesItsPosesWithTheClothAttack.md) | engine (battle sprites, attack motions of human bodies) | Every human body kind has an overhand throw, motion 76 (body sequences 152 from the front, 153 from behind), which the Throw command plays; it goes through the same body poses as the cloth attack and the level sword... |
+| [TheWeaponSheetHoldsPicturesNoWeaponShows](TheWeaponSheetHoldsPicturesNoWeaponShows.md) | engine (battle sprites, the weapon a unit holds) | The held weapon sheet (g2d entry 161) has pictures no stock item draws: a boomerang, a round disc above it and two dolls in the top left corner. |
 | [TileListsOnTheStack](TileListsOnTheStack.md) | engine (battle map size) | Four functions keep a list with one entry a tile (512) in their own stack frame: sub_14027DDB8 and sub_14027E5D4 a byte, TileOverlay_Rebuild a float, Unit_MouseHitTest 16 bytes. |
 | [TileMarkObjectLayout](TileMarkObjectLayout.md) | engine (battle map size) | The tile mark object (g_TileMarkObject, EnhancedMarkingUtility) is 0x300 bytes: ten 24-byte place records from +8, one flag byte a tile for 512 tiles from +0xF8, and a 'changed' byte at +0x2F8. |
 | [TileNumberLevelEntersThreeWays](TileNumberLevelEntersThreeWays.md) | engine (battle map size) | Outside the range and move builders and the AI, the level of a tile enters its number or address in three ways: a shift by 8, the upper half named in a displacement (+0x800 bytes), or a test against 0x100. |

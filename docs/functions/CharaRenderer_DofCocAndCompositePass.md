@@ -23,7 +23,7 @@ Draw pass that builds the circle of confusion and composites the depth-of-field 
 
 ## Referenced by
 
-- Observed behaviours: [PostEffectRowValuesReachTheShadersAsPixelConstants](../behaviors/PostEffectRowValuesReachTheShadersAsPixelConstants.md)
+- Observed behaviours: [AHeldWeaponIsSoftenedByTheFocusBlurFromSomeViews](../behaviors/AHeldWeaponIsSoftenedByTheFocusBlurFromSomeViews.md), [PostEffectRowValuesReachTheShadersAsPixelConstants](../behaviors/PostEffectRowValuesReachTheShadersAsPixelConstants.md)
 
 ## Notes
 

@@ -29,7 +29,7 @@ Answers a yes / no question about a unit's reaction voice line by the rule row o
 
 ## Referenced by
 
-- Called by: [EffectScript_OpRunTargetTimeline](EffectScript_OpRunTargetTimeline.md), [EffectScript_StartTargetPhase](EffectScript_StartTargetPhase.md), [EffectScript_StartTimelinePhase](EffectScript_StartTimelinePhase.md)
+- Called by: [EffectScript_OpRunTargetTimeline](EffectScript_OpRunTargetTimeline.md), [EffectScript_StartTargetPhase](EffectScript_StartTargetPhase.md), [EffectScript_StartTimelinePhase](EffectScript_StartTimelinePhase.md), [SceneUnit_LandWeaponStrike](SceneUnit_LandWeaponStrike.md)
 
 ## Open questions
 
