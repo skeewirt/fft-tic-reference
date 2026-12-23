@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3451 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3454 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -3394,13 +3394,16 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [WorldEncounter_StartBattle](WorldEncounter_StartBattle.md) | `0x140248254` | [Battle](../areas/battle.md) | Starts the random battle WorldEncounter_Roll picked: writes the scene variables the battle load reads (the entry, one deployment area and its row) and clears the story event number. |
 | [WorldEvent_StartFromResult](WorldEvent_StartFromResult.md) | `0x1402481B4` | [Event system](../areas/event-system.md) | Starts the story event a location's settlement conditions answered: writes its number to event variable 39 and pushes the screen wipe that leads into its scene. |
 | [WorldMap_ApplyProgressInfo](WorldMap_ApplyProgressInfo.md) | `0x140341094` | [Event system](../areas/event-system.md) | Applies the world-map progress rows that the story counters select to the world-map location values. |
+| [WorldMap_BeginAction](WorldMap_BeginAction.md) | `0x1402D0538` | [Event system](../areas/event-system.md) | Readies the world map before an action starts (a message shown, a road growing): resets the map menu's step words. |
 | [WorldMap_GuideKeyForCursor](WorldMap_GuideKeyForCursor.md) | `0x14015B970` | [Event system](../areas/event-system.md) | Returns the UIButtonGuide key of the world map footer for the location under the cursor. |
 | [WorldMap_InitLocations](WorldMap_InitLocations.md) | `0x14033EC0C` | [Event system](../areas/event-system.md) | Sets up the world-map screen: the sprite piece list, the location markers and the road markers. |
 | [WorldMap_MoveCursorToTown](WorldMap_MoveCursorToTown.md) | `0x1402D1778` | [Event system](../areas/event-system.md) | Moves the world-map cursor to a town from a settlement action. |
+| [WorldMap_OnBecomeTop](WorldMap_OnBecomeTop.md) | `0x1402D04B8` | [Event system](../areas/event-system.md) | Runs when the world map is the top menu again, for example when the main menu closes over it: reads the gil anew and looks for an action to run. |
 | [WorldMap_OpenBaseForTown](WorldMap_OpenBaseForTown.md) | `0x1402D1CD8` | [Event system](../areas/event-system.md) | Opens the base screen of a town from a settlement action. |
 | [WorldMap_OpenLocationsList](WorldMap_OpenLocationsList.md) | `0x14036D21C` | [UI framework](../areas/ui-framework.md) | Opens the world map's Locations list: starts the old location node (or the old main menu node when a roster request waits), has the world map agent show the list, and pushes the hub controller. |
 | [WorldMap_RunSettlementActions](WorldMap_RunSettlementActions.md) | `0x1402D05A0` | [Event system](../areas/event-system.md) | Evaluates the current town's settlement conditions with mask 0x1F80 and runs the first action found; when none, shows the automatic guides. |
 | [WorldMap_ScreenInput](WorldMap_ScreenInput.md) | `0x1402D0EE0` | [UI framework](../areas/ui-framework.md) | Input step of the world map screen (table index 0): moves between locations, opens a town menu or starts an encounter. |
+| [WorldMap_StartAfterSetUp](WorldMap_StartAfterSetUp.md) | `0x14033F8C0` | [Event system](../areas/event-system.md) | The last step of setting up the world map: serves the requests that two flag words hold, or, with none, looks for a message or an action at the party's place. |
 | [WorldMap_StartEventHere](WorldMap_StartEventHere.md) | `0x140247E10` | [Event system](../areas/event-system.md) | Starts the story event waiting at the location Ramza stands on (the Progress Story command). |
 | [WorldMap_StartRoadAnimation](WorldMap_StartRoadAnimation.md) | `0x1402D19C8` | [Event system](../areas/event-system.md) | Starts the animation that opens or closes a world-map road. |
 | [WorldMap_TravelOrStartEvent](WorldMap_TravelOrStartEvent.md) | `0x140247E8C` | [Event system](../areas/event-system.md) | The world map's travel command: starts the story event waiting where Ramza stands when the destination is that location, else plans and starts the walk to the destination. |

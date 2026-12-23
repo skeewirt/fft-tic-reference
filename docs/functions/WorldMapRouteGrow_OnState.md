@@ -22,7 +22,7 @@ Plays the state of the route-grow effect.
 
 ## Referenced by
 
-- Observed behaviours: [WorldMapRoutesAndLocationsFollowProgress](../behaviors/WorldMapRoutesAndLocationsFollowProgress.md)
+- Observed behaviours: [WorldMapRoadGrowsBehindAMovingMask](../behaviors/WorldMapRoadGrowsBehindAMovingMask.md), [WorldMapRoutesAndLocationsFollowProgress](../behaviors/WorldMapRoutesAndLocationsFollowProgress.md)
 
 ## Open questions
 

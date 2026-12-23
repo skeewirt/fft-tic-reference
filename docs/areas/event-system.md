@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 357, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 48, Tables: 29.
+Functions: 360, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 48, Tables: 29.
 
-## Functions (357)
+## Functions (360)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -349,11 +349,14 @@ Functions: 357, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [WorldEncounter_Roll](../functions/WorldEncounter_Roll.md) | `0x140248BE4` | Decides whether a random battle starts at a battleground and which formation it uses. |
 | [WorldEvent_StartFromResult](../functions/WorldEvent_StartFromResult.md) | `0x1402481B4` | Starts the story event a location's settlement conditions answered: writes its number to event variable 39 and pushes the screen wipe that leads into its scene. |
 | [WorldMap_ApplyProgressInfo](../functions/WorldMap_ApplyProgressInfo.md) | `0x140341094` | Applies the world-map progress rows that the story counters select to the world-map location values. |
+| [WorldMap_BeginAction](../functions/WorldMap_BeginAction.md) | `0x1402D0538` | Readies the world map before an action starts (a message shown, a road growing): resets the map menu's step words. |
 | [WorldMap_GuideKeyForCursor](../functions/WorldMap_GuideKeyForCursor.md) | `0x14015B970` | Returns the UIButtonGuide key of the world map footer for the location under the cursor. |
 | [WorldMap_InitLocations](../functions/WorldMap_InitLocations.md) | `0x14033EC0C` | Sets up the world-map screen: the sprite piece list, the location markers and the road markers. |
 | [WorldMap_MoveCursorToTown](../functions/WorldMap_MoveCursorToTown.md) | `0x1402D1778` | Moves the world-map cursor to a town from a settlement action. |
+| [WorldMap_OnBecomeTop](../functions/WorldMap_OnBecomeTop.md) | `0x1402D04B8` | Runs when the world map is the top menu again, for example when the main menu closes over it: reads the gil anew and looks for an action to run. |
 | [WorldMap_OpenBaseForTown](../functions/WorldMap_OpenBaseForTown.md) | `0x1402D1CD8` | Opens the base screen of a town from a settlement action. |
 | [WorldMap_RunSettlementActions](../functions/WorldMap_RunSettlementActions.md) | `0x1402D05A0` | Evaluates the current town's settlement conditions with mask 0x1F80 and runs the first action found; when none, shows the automatic guides. |
+| [WorldMap_StartAfterSetUp](../functions/WorldMap_StartAfterSetUp.md) | `0x14033F8C0` | The last step of setting up the world map: serves the requests that two flag words hold, or, with none, looks for a message or an action at the party's place. |
 | [WorldMap_StartEventHere](../functions/WorldMap_StartEventHere.md) | `0x140247E10` | Starts the story event waiting at the location Ramza stands on (the Progress Story command). |
 | [WorldMap_StartRoadAnimation](../functions/WorldMap_StartRoadAnimation.md) | `0x1402D19C8` | Starts the animation that opens or closes a world-map road. |
 | [WorldMap_TravelOrStartEvent](../functions/WorldMap_TravelOrStartEvent.md) | `0x140247E8C` | The world map's travel command: starts the story event waiting where Ramza stands when the destination is that location, else plans and starts the walk to the destination. |

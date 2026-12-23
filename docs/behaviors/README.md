@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-532 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+533 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -534,6 +534,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [WorldMapFooterTravelHereOrEnterSettlement](WorldMapFooterTravelHereOrEnterSettlement.md) | World map, cursor on a settlement | With the map cursor on a settlement, the footer offers 'Travel Here' (and 'Center on Ramza') when Ramza stands elsewhere, and 'Enter Settlement' when he stands on it. |
 | [WorldMapLocationsAndBattleEntry](WorldMapLocationsAndBattleEntry.md) | world map free roam, Locations list, travel to a battleground, battle deployment | How a battle is entered from the world map, and which screens and memory fields show it, as seen live. |
 | [WorldMapObjectiveLineIsTheNearestCaptionRow](WorldMapObjectiveLineIsTheNearestCaptionRow.md) | engine (world map) | The objective line of the world map is the caption of the current progress row, or of the nearest earlier row of the same first key whose sets_objective byte is set. |
+| [WorldMapRoadGrowsBehindAMovingMask](WorldMapRoadGrowsBehindAMovingMask.md) | engine (world map) | When a road opens on the world map, its line is uncovered by a rectangle that slides along it for 60 frames; the layout file of each road says where the rectangle starts and ends and how it is turned. |
 | [WorldMapRoadLinesArePicturesOfOneSheet](WorldMapRoadLinesArePicturesOfOneSheet.md) | engine (world map) | A road line on the world map is a picture, not something the game draws from points: 52 pictures of one sheet, each a ribbon about 10 pixels wide whose colour is the map under it, lightened. |
 | [WorldMapRoutesAndLocationsFollowProgress](WorldMapRoutesAndLocationsFollowProgress.md) | engine (world map) | Routes are shown, hidden and greyed by the story progress row; a route grows between its two end points, forward or reversed; locations go into three lists by locations_list and are positioned by map_x / map_y. |
 | [WorldMapRouteWalkFollowsMapRouteTable](WorldMapRouteWalkFollowsMapRouteTable.md) | engine (world map) | When the player walks to a place on the world map, the marker follows the waypoints of the route's MapRouteTable rows, at a fixed speed, and the last waypoint is replaced by the destination town's own position. |

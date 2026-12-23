@@ -53438,6 +53438,24 @@
       },
       "doc": "docs/functions/WorldMap_ApplyProgressInfo.md"
     },
+    "WorldMap_BeginAction": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:ce4600cbd1000b3f64050dc45e603257f29dd950e97636f39588264da6dff84a",
+            "insn_count": 22,
+            "mnemonics": "sha256:42e6a59067b4cf9383ef16ee36d10e5c46fd525b7533ec7f156435d10ade5100",
+            "size": 104
+          },
+          "nargs": 1,
+          "rva": "0x2d0538",
+          "size": 104
+        }
+      },
+      "doc": "docs/functions/WorldMap_BeginAction.md"
+    },
     "WorldMap_GuideKeyForCursor": {
       "area": "event-system",
       "builds": {
@@ -53491,6 +53509,24 @@
         }
       },
       "doc": "docs/functions/WorldMap_MoveCursorToTown.md"
+    },
+    "WorldMap_OnBecomeTop": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:8f3ba51875a8560d69c1378bcff29e6637ce6a28c13c17cb6ffbf61681c28ba8",
+            "insn_count": 27,
+            "mnemonics": "sha256:ddfa0fd37cc3338c21fa5c4ba7628d121792798761ac088c541cf5153ba54364",
+            "size": 125
+          },
+          "nargs": 1,
+          "rva": "0x2d04b8",
+          "size": 125
+        }
+      },
+      "doc": "docs/functions/WorldMap_OnBecomeTop.md"
     },
     "WorldMap_OpenBaseForTown": {
       "area": "event-system",
@@ -53563,6 +53599,24 @@
         }
       },
       "doc": "docs/functions/WorldMap_ScreenInput.md"
+    },
+    "WorldMap_StartAfterSetUp": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 10,
+            "calls": "sha256:a566e10a41a3ac58714889840b1564b279e52d870156136d5ac9b782c38283d0",
+            "insn_count": 48,
+            "mnemonics": "sha256:6befb54b1208791a3b281ffcd3ec5f59433631a0257319a726b165ca4143f430",
+            "size": 576
+          },
+          "nargs": 0,
+          "rva": "0x33f8c0",
+          "size": 576
+        }
+      },
+      "doc": "docs/functions/WorldMap_StartAfterSetUp.md"
     },
     "WorldMap_StartEventHere": {
       "area": "event-system",

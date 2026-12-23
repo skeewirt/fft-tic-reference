@@ -3,7 +3,7 @@
 - **Address:** `0x1402D05A0`
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `void WorldMap_RunSettlementActions(void)`
-- **Callers:** the world-map step code
+- **Callers:** WorldMap_StartAfterSetUp, WorldMap_OnBecomeTop
 - **Callees:** SettlementEvent_EvaluateConditions, WorldMap_StartRoadAnimation, WorldMap_OpenBaseForTown, WorldMap_MoveCursorToTown, Guide_TryAutoShow
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -24,6 +24,7 @@ Evaluates the current town's settlement conditions with mask 0x1F80 and runs the
 ## Referenced by
 
 - Appears in flows: [WorldMapRoadOpenOrClose](../flows/WorldMapRoadOpenOrClose.md)
+- Called by: [WorldMap_OnBecomeTop](WorldMap_OnBecomeTop.md), [WorldMap_StartAfterSetUp](WorldMap_StartAfterSetUp.md)
 - Observed behaviours: [EventConditionTablesAreByteCode](../behaviors/EventConditionTablesAreByteCode.md), [StockTown22Entry11WritesVariable0](../behaviors/StockTown22Entry11WritesVariable0.md)
 - Resolves registries: [SettlementConditionOpcodes](../registries/SettlementConditionOpcodes.md)
 

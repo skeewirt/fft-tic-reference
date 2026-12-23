@@ -21,6 +21,10 @@ Opens a paged message window of the old world menu for an event text id and push
 
 - Calls: [EventText_FindMessage](EventText_FindMessage.md), [WorldMenu_AllocOverlayRecord](WorldMenu_AllocOverlayRecord.md), [PagedText_Init](PagedText_Init.md)
 
+## Referenced by
+
+- Called by: [WorldMap_StartAfterSetUp](WorldMap_StartAfterSetUp.md)
+
 ## Notes
 
 Name is ours (was sub_1403460C8).

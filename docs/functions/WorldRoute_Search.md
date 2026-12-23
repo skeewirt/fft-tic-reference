@@ -16,7 +16,7 @@ Recursive shortest-route search over the open world-map roads; keeps the best ro
 
 - V: walks the 51 roads of the road table (0x140684980); a road is usable when event variable 556 + road id is set and it is not already on the current path.
 - V: follows a road from either end (bit 8 of the stored entry = travelled from its second location to its first) and adds the road's length to the running cost.
-- V: a path that reaches the target with fewer roads, or as many roads and a lower cost, replaces the kept route (up to 16 roads).
+- V: a path that reaches the target with fewer roads, or as many roads and a cost that is not higher, replaces the kept route (up to 16 roads); the roads are tried in the order of their numbers, so of two equal ways the later one stays.
 
 ## State touched
 
