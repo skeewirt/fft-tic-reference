@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 756, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 170, Tables: 94.
+Functions: 758, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 170, Tables: 94.
 
-## Functions (756)
+## Functions (758)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -132,6 +132,7 @@ Functions: 756, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [BattleAct_SetupEffect](../functions/BattleAct_SetupEffect.md) | `0x1402060F4` | Selects the visual effect for an ability: builds the list of units on screen, reads the ability's charge byte from `g_AbilityAnim`, combines it with the ability element and calls the effect-number selector. |
 | [BattleAct_Step](../functions/BattleAct_Step.md) | `0x140206A0C` | The scene step that executes the acting object's action: builds the result, sets the effect word and chooses the presentation path. |
 | [BattleAction_ApplyRequest](../functions/BattleAction_ApplyRequest.md) | `0x140281434` | Wrapper that takes a request whose first byte is a unit slot, points at that unit action block, and applies the request; on success in the normal battle state it also refreshes the unit action. |
+| [BattleAction_AwardAndClear](../functions/BattleAction_AwardAndClear.md) | `0x140206050` | The end of an action and of the reactions after it: gives the selected unit the action's EXP and JP, keeps what it got for the display and clears the action's busy marks. |
 | [BattleAction_BuildUnitRequest](../functions/BattleAction_BuildUnitRequest.md) | `0x140283280` | Builds a unit's action request aimed at the unit in g_BattleActorSlot (the turn's acting unit): the request a reaction's strike is built from, with an optional check that the target stands within the unit's reach. |
 | [BattleAction_ConfirmCommand](../functions/BattleAction_ConfirmCommand.md) | `0x140203620` | Chooses one of the three command-confirm handlers for the unit under the cursor and records the cursor unit's id. |
 | [BattleAction_GetRangeInfo](../functions/BattleAction_GetRangeInfo.md) | `0x140281C24` | Chooses how an action acquires its range and area: the item path for the item-like command kinds and the ability record path otherwise, filling the caller flags and returning the range result. |
@@ -175,6 +176,7 @@ Functions: 756, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [BattleMenuB_ConfirmListEntry](../functions/BattleMenuB_ConfirmListEntry.md) | `0x1402EBA70` | The twin of BattleMenu_ConfirmListEntry over the second menu family's globals: decides whether a confirmed list entry may be used now and, if not, which refusal to show. |
 | [BattleMenuWindows_ShowCommandCard](../functions/BattleMenuWindows_ShowCommandCard.md) | `0x14010182C` | Shows a filled command card in the battle menu windows: the help panel is shown when the card has a job part, and the card is drawn. |
 | [BattleMessage_TickVoiceDelay](../functions/BattleMessage_TickVoiceDelay.md) | `0x1401627B8` | Per-frame step of the battle message panel: counts down the voice delay and plays the line's voice when it runs out (the rest of the step drives the panel's fade states). |
+| [BattleMove_TakeBack](../functions/BattleMove_TakeBack.md) | `0x14020B6DC` | Puts a unit back where it stood before its move (the command menu's 'Reset Move'), with the mount it had left or the mount it had got on. |
 | [BattleMsg_AnnounceAction](../functions/BattleMsg_AnnounceAction.md) | `0x140238444` | When a unit starts an action: the caster's chant (battle message kind 5, a spell quote and its voice line) or the plain message of kind 7. |
 | [BattleMsg_Dispatch](../functions/BattleMsg_Dispatch.md) | `0x1402387C4` | Fills the battle message record from an event: switches on the message kind and writes the kind and id of up to three record entries, starts the message scene tasks and resets the action-list widget states. |
 | [BattleMsg_PopQueue](../functions/BattleMsg_PopQueue.md) | `0x14020558C` | Shows the newest entry of the battle message queue: sets the battle state to 47 and hands the last entry to BattleMsg_Dispatch(17, code, unit, value, 1, 0). |
@@ -621,7 +623,7 @@ Functions: 756, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [sub_14020435C](../functions/sub_14020435C.md) | `0x14020435C` | Runs the first pending tile event of the flag word dword_142FCE878 (set when a unit has stopped on a tile): crystal or chest pickup, map item, trap and the other terrain events. |
 | [sub_140206344](../functions/sub_140206344.md) | `0x140206344` | Runs a battle reaction notification and reads the inventory, so a reaction that consumes an item can be shown. |
 | [sub_140206C14](../functions/sub_140206C14.md) | `0x140206C14` | Maps an ability's charge type to a charge motion through the charge-motion pair table. |
-| [sub_140206CE8](../functions/sub_140206CE8.md) | `0x140206CE8` | Releases a charged action: it turns the unit toward its target, takes the charge pose and starts the action script. |
+| [sub_140206CE8](../functions/sub_140206CE8.md) | `0x140206CE8` | Carries out the action the selected unit has been given, by the player's command or by the AI: marks the unit as having acted, turns it to its target and applies the request. |
 | [sub_140206F90](../functions/sub_140206F90.md) | `0x140206F90` | Validates and commits the chosen ability command, then puts the unit into its charge pose. |
 | [sub_14020A7F0](../functions/sub_14020A7F0.md) | `0x14020A7F0` | One of the battle command handlers: it reads the command request and runs the chosen row, ending the turn for the wait/auto ids. |
 | [sub_14020AD64](../functions/sub_14020AD64.md) | `0x14020AD64` | The auto-battle style command handler: it finishes the unit without a player choice and hands the turn over. |

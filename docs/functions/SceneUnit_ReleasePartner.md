@@ -26,7 +26,7 @@ When the unit node's low status bits equal 1, clears the unit's and its partner'
 
 ## Referenced by
 
-- Called by: [EventBlock_ApplyOperands](EventBlock_ApplyOperands.md), [SceneUnit_ResetFields](SceneUnit_ResetFields.md)
+- Called by: [BattleMove_TakeBack](BattleMove_TakeBack.md), [EventBlock_ApplyOperands](EventBlock_ApplyOperands.md), [SceneUnit_ResetFields](SceneUnit_ResetFields.md)
 
 ## Notes
 

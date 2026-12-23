@@ -30,7 +30,7 @@ Wrapper that takes a request whose first byte is a unit slot, points at that uni
 
 ## Referenced by
 
-- Called by: [BTurn_PreviewAction](BTurn_PreviewAction.md), [BattleAction_BuildUnitRequest](BattleAction_BuildUnitRequest.md), [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md)
+- Called by: [BTurn_PreviewAction](BTurn_PreviewAction.md), [BattleAction_BuildUnitRequest](BattleAction_BuildUnitRequest.md), [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md), [sub_140206CE8](sub_140206CE8.md)
 
 ## Notes
 

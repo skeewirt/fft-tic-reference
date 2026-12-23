@@ -23,6 +23,10 @@ Sets battle state 37, the step that decides what follows a unit's turn step (its
 
 - Calls: [BattleMsg_Dispatch](BattleMsg_Dispatch.md)
 
+## Referenced by
+
+- Called by: [sub_140206CE8](sub_140206CE8.md)
+
 ## Notes
 
 Whole function read (2026-12-21).

@@ -20,6 +20,7 @@ is done.
 - V: `ended != 0` sets `unit[0x1BA] = 1`; if `unit[0x1B9]` was exactly 1 it becomes 3 (move done + turn given up).
 - V: then `BTurn_IsUnitDone(unit)` decides whether `BTurn_FinishUnit(slot)` runs (CT bonus + clear active flag).
 - V: the Wait path calls it with `(slot, 0, 1)`.
+- V: carrying out an action calls it with `(slot, 0, 1)` too, before the action is applied (sub_140206CE8): a unit that had moved has its turn closed (`unit[0x1B8] = 0`, its CT lowered) while its action is still to play.
 
 ## State touched
 
