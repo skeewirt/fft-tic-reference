@@ -20,7 +20,7 @@ The highlight squares of a battle map (the faces of the parts that take part in 
 - V (checked over every battle map of the game with a model): every square is in the map's own group.
 - V: MapMesh_ResetFaceLight and MapMesh_CopyFaceLightToFrame set and copy the light word of group 0's faces only; the colours of every face are repainted (MapMesh_SetFaceLight 148).
 - V: seen live 2026-12-18 (a summon on an enemy, on a map whose ground lies in the map's own group and in other groups): the field dimmed the ground of every group alike and each came back to the same brightness after it (mean 152.2 / 154.6 / 151.7 before and after).
-- V: event command 152 shares all faces among groups 1 to 8 in eighths and empties group 0 (EventWork_RunCommand).
+- V: work command 152 (EventWork_RunCommand), which shares the faces of the map's own group among groups 1 to 8, does nothing in the Enhanced version.
 
 ## Open questions
 

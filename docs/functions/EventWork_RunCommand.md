@@ -23,7 +23,9 @@ A command switch over per-slot work records of the event system: save, restore, 
 - V: 152 does nothing while `g_ShopModeGate` is non-zero; otherwise it zeroes two word buffers, rebuilds eight 42-dword records (counts as ceil(n/8) of four globals) and calls `sub_140254F48` for each.
 - V: 154 clears `byte_140D4003F`; 157 (slot < 32) stores `arg` in a byte of the slot's record and clears one byte (the low byte of the next word).
 - I: the commands are event-script operations on per-unit or per-actor work slots; the meaning rests on the callers (EventScript_Run passes the constant 113; Effect_RunStateMachine passes values at offsets 0x70 and 0x72 (113 and 114 as a save-all / restore-all pair); sub_14023A0B4 passes 128 and a variable form 0x59 plus a register).
-- V: command 152 (outside shops) shares all the map's faces among groups 1 to 8: each group's counts become an eighth of the totals (rounded up), its starts its share, group 0's counts and starts 0, then MapGroup_MarkFaceCorners for each group.
+- V: command 152 works in the original version only: the flag it asks first (g_ShopModeGate) is set to 1 when the Enhanced version starts (ffto::Game::GameApplicationListener_vfunc_1, its only writer) and never cleared. V (seen live 2026-12-23, Enhanced, a battle): called by hand it returned 0 and left the group records and the picture as they were.
+- V: what it does there: it shares the faces of the map's own group among groups 1 to 8. The totals are group 0's counts, kept at the map's load (dword_142FF8AC4, 142FF8AC8, 142FF8ACC, 142FF8FA0); each group gets an eighth (rounded up) and starts at its share, group 0's counts and starts become 0, then MapGroup_MarkFaceCorners for each group.
+- V (data, every effect script and event script of the game): one effect uses it, number 453 through callback 134 (EffectCb_WorkCmd98Cmd80Eight); it is event effect 545, which only the story event 325 starts.
 
 ## State touched
 
