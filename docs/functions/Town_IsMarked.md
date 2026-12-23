@@ -22,7 +22,8 @@ Tells whether a town carries the 'marked' state that settlement opcode 42 tests.
 
 ## Referenced by
 
-- Called by: [SettlementCond_TownNotMarked](SettlementCond_TownNotMarked.md)
+- Called by: [SettlementCond_TownNotMarked](SettlementCond_TownNotMarked.md), [WorldMap_RefreshLocation](WorldMap_RefreshLocation.md)
+- Observed behaviours: [WorldMapPlacesAreKeptInFixedArrays](../behaviors/WorldMapPlacesAreKeptInFixedArrays.md)
 
 ## Open questions
 

@@ -25,7 +25,7 @@ Activates an event sound slot: loads its sound id and the three record dwords in
 
 ## Referenced by
 
-- Called by: [OpeningTask_7](OpeningTask_7.md), [SoundManager_Update](SoundManager_Update.md), [sub_1401D9174](sub_1401D9174.md), [sub_14033FE00](sub_14033FE00.md)
+- Called by: [OpeningTask_7](OpeningTask_7.md), [SoundManager_Update](SoundManager_Update.md), [Tavern_Leave](Tavern_Leave.md), [sub_1401D9174](sub_1401D9174.md), [sub_14033FE00](sub_14033FE00.md)
 - Observed behaviours: [EventSoundGroupAndMusicSlotOperandWidths](../behaviors/EventSoundGroupAndMusicSlotOperandWidths.md), [MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath](../behaviors/MusicIdTravelsAsAByteInTheScriptPathAndAsADwordInTheTransitionPath.md), [MusicTransitionRowsAreTwoSecondsCountdowns](../behaviors/MusicTransitionRowsAreTwoSecondsCountdowns.md)
 
 ## Notes

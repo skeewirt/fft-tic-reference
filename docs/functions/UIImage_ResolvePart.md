@@ -14,7 +14,7 @@ Finds the texture slot and part rectangle for an Image node texture reference an
 
 ## Behavior
 
-- V: slot id = ref+80 (default) or the entry of the id list at ref+56 chosen by a6 (clamped); the slot comes from GUIFontSlots_GetSlot; the rectangle is the 16-byte entry in the ref part table (+24), doubled in both coordinates when slot byte 35 is set and the part index > 0; with no part table the whole texture rectangle (0, 0, w, h).
+- V: slot id = ref+80, or with a6 above 0 the entry number a5 (held inside the list) of the id list at ref+56; the drawing passes node +248 as the part, +252 as a5 and +256 as a6; the slot comes from GUIFontSlots_GetSlot; the rectangle is the 16-byte entry in the ref part table (+24), doubled in both coordinates when slot byte 35 is set and the part index > 0; with no part table the whole texture rectangle (0, 0, w, h).
 
 ## State touched
 

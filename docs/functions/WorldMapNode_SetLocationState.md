@@ -25,7 +25,8 @@ Applies a location's 16-byte state record to its world-map node: shown or hidden
 
 ## Referenced by
 
-- Observed behaviours: [TownRowColumnsWorldMapReads](../behaviors/TownRowColumnsWorldMapReads.md)
+- Called by: [WorldMap_RefreshLocation](WorldMap_RefreshLocation.md)
+- Observed behaviours: [TownRowColumnsWorldMapReads](../behaviors/TownRowColumnsWorldMapReads.md), [WorldMapPlacesAreKeptInFixedArrays](../behaviors/WorldMapPlacesAreKeptInFixedArrays.md)
 
 ## Notes
 

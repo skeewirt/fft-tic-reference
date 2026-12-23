@@ -25,6 +25,7 @@ Re-evaluates which of the ten system bonuses the player owns and applies the cha
 
 ## Referenced by
 
+- Called by: [sub_1402CF768](sub_1402CF768.md)
 - Observed behaviours: [SystemBonusRefreshAndGrant](../behaviors/SystemBonusRefreshAndGrant.md)
 - Resolves registries: [SystemBonusLinkTargets](../registries/SystemBonusLinkTargets.md)
 

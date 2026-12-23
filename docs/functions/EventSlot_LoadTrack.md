@@ -20,7 +20,7 @@ Loads a music track number into an event music slot when that slot is free.
 
 ## Referenced by
 
-- Called by: [SoundManager_StartOrCancelTransition](SoundManager_StartOrCancelTransition.md)
+- Called by: [SoundManager_StartOrCancelTransition](SoundManager_StartOrCancelTransition.md), [Tavern_Leave](Tavern_Leave.md)
 - Observed behaviours: [MusicTrackIndex](../behaviors/MusicTrackIndex.md)
 
 ## Notes

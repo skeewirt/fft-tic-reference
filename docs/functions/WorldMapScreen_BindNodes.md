@@ -25,7 +25,7 @@ Binds the world-map screen's nodes: the widget's root, MapAll with its Route and
 
 ## Referenced by
 
-- Observed behaviours: [WorldMapRoutesAndLocationsFollowProgress](../behaviors/WorldMapRoutesAndLocationsFollowProgress.md)
+- Observed behaviours: [WorldMapPlacesAreKeptInFixedArrays](../behaviors/WorldMapPlacesAreKeptInFixedArrays.md), [WorldMapRoutesAndLocationsFollowProgress](../behaviors/WorldMapRoutesAndLocationsFollowProgress.md)
 
 ## Notes
 

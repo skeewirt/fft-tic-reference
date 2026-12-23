@@ -152,7 +152,7 @@ Functions: 148, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flow
 | [sub_140257354](../functions/sub_140257354.md) | `0x140257354` | The single resume entry point: it reads the part selector, imports the header and hands over to the materialiser. |
 | [sub_14025FC38](../functions/sub_14025FC38.md) | `0x14025FC38` | Copies rows into the 16-bit image page stored in the battle payload. |
 | [sub_1402CEEE8](../functions/sub_1402CEEE8.md) | `0x1402CEEE8` | The checkpoint writer: it builds a fresh work copy of the party, stores it in the checkpoint copy, and then overwrites the checkpoint copy's unit area and many other fields with the live state, so the checkpoint... |
-| [sub_1402CF768](../functions/sub_1402CF768.md) | `0x1402CF768` | The reverse of the slot-record builder: it takes the work copy and writes its sections back into live state, including the ten item order lists. |
+| [sub_1402CF768](../functions/sub_1402CF768.md) | `0x1402CF768` | The checkpoint reader, the reverse of sub_1402CEEE8: it puts the party and the world back as they were when the checkpoint was written. |
 | [sub_140327004](../functions/sub_140327004.md) | `0x140327004` | Moves the ten item order lists between a work record and the live arrays, in either direction. |
 | [UISaveLoad_StateEnter](../functions/UISaveLoad_StateEnter.md) | `0x1401838F0` | Agent state 4 of the save/load screen: the hand-off from the loaded save index to the live list. |
 | [UISaveLoad_StateSourcePick](../functions/UISaveLoad_StateSourcePick.md) | `0x140183B78` | Agent state 8 of the save/load screen: the pick that hands a chosen save slot back to the caller. |

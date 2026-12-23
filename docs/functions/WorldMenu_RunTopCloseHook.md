@@ -17,6 +17,10 @@ Calls the second-table hook of the world-menu control on top of the control stac
 - V: as `WorldMenu_RunTopOpenHook` but the table is the one at 0x140681030.
 - I: its entries are the counterpart hooks (entries 6 and 7 set `dword_140D498D0` to -1); callers invoke it after popping a level (rests on call order in sub_1402D50E4 and MenuCtl_Entry43).
 
+## Referenced by
+
+- Called by: [Tavern_Leave](Tavern_Leave.md)
+
 ## Notes
 
 Whole body read.

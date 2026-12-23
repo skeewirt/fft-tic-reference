@@ -24,8 +24,8 @@ Lists the town menu items of a settlement (Outfitter, Tavern, Warriors' Guild, P
 
 ## Referenced by
 
-- Called by: [WorldMap_ScreenInput](WorldMap_ScreenInput.md)
-- Observed behaviours: [PoachersDenFirstVisit](../behaviors/PoachersDenFirstVisit.md), [SettlementShopsComeFromOneByte](../behaviors/SettlementShopsComeFromOneByte.md)
+- Called by: [Tavern_Leave](Tavern_Leave.md), [WorldMap_ScreenInput](WorldMap_ScreenInput.md)
+- Observed behaviours: [PoachersDenFirstVisit](../behaviors/PoachersDenFirstVisit.md), [SettlementShopsComeFromOneByte](../behaviors/SettlementShopsComeFromOneByte.md), [WorldMapPlacesAreKeptInFixedArrays](../behaviors/WorldMapPlacesAreKeptInFixedArrays.md)
 - Reads tables: [TownMenuKindBySettlement](../tables/TownMenuKindBySettlement.md)
 
 ## Notes

@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3454 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3461 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -811,6 +811,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Errand_FinishDayPage](Errand_FinishDayPage.md) | `0x140379180` | [UI framework](../areas/ui-framework.md) | Step of the page of an entry of list 41 (table index 42): shows the day text of the entry, then returns to the list. |
 | [Errand_FinishListInput](Errand_FinishListInput.md) | `0x140378E10` | [UI framework](../areas/ui-framework.md) | Input step of a list (table index 41): confirm opens the entry's page (kind 42). |
 | [Errand_GetDispatchableRecord](Errand_GetDispatchableRecord.md) | `0x1402EE37C` | [Errands](../areas/errands.md) | Returns the save record of a unit an errand may take, or null: a live, present generic unit; story characters, the leader and the units of the 0x20 kind are refused. |
+| [Errand_GetTownState](Errand_GetTownState.md) | `0x140340F84` | [Errands](../areas/errands.md) | Tells whether a town has an errand under way or a report waiting. |
 | [Errand_IsAvailable](Errand_IsAvailable.md) | `0x1402CCE20` | [Errands](../areas/errands.md) | Decides whether an errand is offered at a town right now. |
 | [Errand_IsOffered](Errand_IsOffered.md) | `0x1402EE0A4` | [Errands](../areas/errands.md) | Whether an errand is offered at a town now: not dispatched, not completed, no delay left, and available there. |
 | [Errand_LoadRecord](Errand_LoadRecord.md) | `0x1402CCDC4` | [Errands](../areas/errands.md) | Copies one 23-byte errand (dispatch) definition out of the executable's errand data block into 23 16-bit words, resolving the two fee fields. |
@@ -2751,7 +2752,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_1402CCEE0](sub_1402CCEE0.md) | `0x1402CCEE0` | [Errands](../areas/errands.md) | Checks the errand state on a world tick: it reads the active errand slots and their delay bytes, ages the eggs, and posts the result message when an errand is due. |
 | [sub_1402CD168](sub_1402CD168.md) | `0x1402CD168` | [UI framework](../areas/ui-framework.md) | Posts a parameterised UI message from a kind and a value, after checking both against the small pair table the message system accepts. |
 | [sub_1402CEEE8](sub_1402CEEE8.md) | `0x1402CEEE8` | [Save data](../areas/save-data.md) | The checkpoint writer: it builds a fresh work copy of the party, stores it in the checkpoint copy, and then overwrites the checkpoint copy's unit area and many other fields with the live state, so the checkpoint... |
-| [sub_1402CF768](sub_1402CF768.md) | `0x1402CF768` | [Save data](../areas/save-data.md) | The reverse of the slot-record builder: it takes the work copy and writes its sections back into live state, including the ten item order lists. |
+| [sub_1402CF768](sub_1402CF768.md) | `0x1402CF768` | [Save data](../areas/save-data.md) | The checkpoint reader, the reverse of sub_1402CEEE8: it puts the party and the world back as they were when the checkpoint was written. |
 | [sub_1402D57C0](sub_1402D57C0.md) | `0x1402D57C0` | [UI framework](../areas/ui-framework.md) | The Outfitter entry handler: it prepares and calls the menu function at 0x1402BE7E8, then runs the per-frame dispatcher. |
 | [sub_1402D5818](sub_1402D5818.md) | `0x1402D5818` | [UI framework](../areas/ui-framework.md) | A second Outfitter entry handler; it only clears the entry byte once and runs the per-frame dispatcher. |
 | [sub_1402D58EC](sub_1402D58EC.md) | `0x1402D58EC` | [UI framework](../areas/ui-framework.md) | The Outfitter slot-list handler: it tracks the selected slot, shows its help id, and on confirm either undoes a pending bit-15 purchase or opens the equip-change preview for the slot. |
@@ -2946,6 +2947,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TabRow_SelectTab](TabRow_SelectTab.md) | `0x1402A89C0` | [UI framework](../areas/ui-framework.md) | Selects one tab of the tab row (or none) and shows its title. |
 | [TabRow_SetSubTabs](TabRow_SetSubTabs.md) | `0x1402A876C` | [UI framework](../areas/ui-framework.md) | Fills the tab-row gadget from a UISubTab set. |
 | [Tavern_HasNewEntries](Tavern_HasNewEntries.md) | `0x140344B68` | [Event system](../areas/event-system.md) | I: tells whether the tavern has an entry still marked new (rumours and errands), for the marker of the town menu. |
+| [Tavern_Leave](Tavern_Leave.md) | `0x1402D50E4` | [Event system](../areas/event-system.md) | Closes the tavern and brings the town menu back. |
 | [Tavern_RumorsListInput](Tavern_RumorsListInput.md) | `0x14036F07C` | [UI framework](../areas/ui-framework.md) | Input step of the tavern rumor list (table index 6): reads the list widget's result and opens the chosen rumor. |
 | [Tavern_RumorTextWait](Tavern_RumorTextWait.md) | `0x14036F398` | [UI framework](../areas/ui-framework.md) | Step of the rumor text screen (table index 8): runs the paged text widget, then returns to the rumor list. |
 | [Tavern_TopInput](Tavern_TopInput.md) | `0x1402D5210` | [Errands](../areas/errands.md) | The tavern top screen's input step: rumors, errands, or leave. |
@@ -3045,8 +3047,10 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TitleScene_Task](TitleScene_Task.md) | `0x1402F0944` | [Application and startup](../areas/app-startup.md) | Scene task id 14: it runs `TitleScene_Update` once per dispatch and turns the result into the next scene task id, or ends the scene for the outer loop. |
 | [TitleScene_Update](TitleScene_Update.md) | `0x1401DE744` | [Application and startup](../areas/app-startup.md) | The title scene's state machine. |
 | [TopLevelExceptionFilter](TopLevelExceptionFilter.md) | `0x14002EAE0` | [Application and startup](../areas/app-startup.md) | The unhandled-exception filter installed by Startup_InstallExceptionHandling. |
+| [Town_CountsForNotices](Town_CountsForNotices.md) | `0x1401DF5B4` | [Event system](../areas/event-system.md) | Whether what is new at a town (stock, rumours, errands) is told to the player. |
 | [Town_GetMapPosition](Town_GetMapPosition.md) | `0x14015CC00` | [UI framework](../areas/ui-framework.md) | Returns a location's map position. |
 | [Town_IsMarked](Town_IsMarked.md) | `0x1401DF4F0` | [Event system](../areas/event-system.md) | Tells whether a town carries the 'marked' state that settlement opcode 42 tests. |
+| [Town_SetMarked](Town_SetMarked.md) | `0x1401DF558` | [Event system](../areas/event-system.md) | Puts a place on the world map or takes it off: the writer beside Town_IsMarked. |
 | [TownMenu_BuildItems](TownMenu_BuildItems.md) | `0x1403449B0` | [Errands](../areas/errands.md) | Lists the town menu items of a settlement (Outfitter, Tavern, Warriors' Guild, Poachers' Den). |
 | [Transition_GetParams](Transition_GetParams.md) | `0x1401DDFA4` | [UI framework](../areas/ui-framework.md) | Reads the parameters of one Transition row. |
 | [TurnList_Build](TurnList_Build.md) | `0x14030FFC4` | [Battle](../areas/battle.md) | Builds the 40-entry turn-order forecast: simulates each unit's CT until it reaches 100, inserts entries sorted by time, and adds the entries of pending (charging) actions. |
@@ -3401,6 +3405,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [WorldMap_OnBecomeTop](WorldMap_OnBecomeTop.md) | `0x1402D04B8` | [Event system](../areas/event-system.md) | Runs when the world map is the top menu again, for example when the main menu closes over it: reads the gil anew and looks for an action to run. |
 | [WorldMap_OpenBaseForTown](WorldMap_OpenBaseForTown.md) | `0x1402D1CD8` | [Event system](../areas/event-system.md) | Opens the base screen of a town from a settlement action. |
 | [WorldMap_OpenLocationsList](WorldMap_OpenLocationsList.md) | `0x14036D21C` | [UI framework](../areas/ui-framework.md) | Opens the world map's Locations list: starts the old location node (or the old main menu node when a roster request waits), has the world map agent show the list, and pushes the hub controller. |
+| [WorldMap_RefreshLocation](WorldMap_RefreshLocation.md) | `0x140340FD0` | [Event system](../areas/event-system.md) | Makes the world map show a place as it is now: on the map or not, its errand mark, its story mark. |
 | [WorldMap_RunSettlementActions](WorldMap_RunSettlementActions.md) | `0x1402D05A0` | [Event system](../areas/event-system.md) | Evaluates the current town's settlement conditions with mask 0x1F80 and runs the first action found; when none, shows the automatic guides. |
 | [WorldMap_ScreenInput](WorldMap_ScreenInput.md) | `0x1402D0EE0` | [UI framework](../areas/ui-framework.md) | Input step of the world map screen (table index 0): moves between locations, opens a town menu or starts an encounter. |
 | [WorldMap_StartAfterSetUp](WorldMap_StartAfterSetUp.md) | `0x14033F8C0` | [Event system](../areas/event-system.md) | The last step of setting up the world map: serves the requests that two flag words hold, or, with none, looks for a message or an action at the party's place. |
@@ -3433,6 +3438,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [WorldMapRoute_StartGrow](WorldMapRoute_StartGrow.md) | `0x140157E88` | [UI framework](../areas/ui-framework.md) | Starts the grow animation of a route between two locations. |
 | [WorldMapRouteGrow_OnState](WorldMapRouteGrow_OnState.md) | `0x140162344` | [UI framework](../areas/ui-framework.md) | Plays the state of the route-grow effect. |
 | [WorldMapScreen_BindNodes](WorldMapScreen_BindNodes.md) | `0x140159304` | [UI framework](../areas/ui-framework.md) | Binds the world-map screen's nodes: the widget's root, MapAll with its Route and Bases groups, the 48 base/point nodes, and each base's TextBoardMapName title. |
+| [WorldMapScreen_GetLocationCentre](WorldMapScreen_GetLocationCentre.md) | `0x14015C9BC` | [Event system](../areas/event-system.md) | Gives the middle of a place's picture on the world map. |
+| [WorldMapScreen_IsLocationChanging](WorldMapScreen_IsLocationChanging.md) | `0x14015BD84` | [Event system](../areas/event-system.md) | Tells whether a place without a picture of its own is still appearing or vanishing. |
 | [WorldMapScreen_ScrollToProgress](WorldMapScreen_ScrollToProgress.md) | `0x14015DAE4` | [UI framework](../areas/ui-framework.md) | Computes the map scroll target of the current progress row. |
 | [WorldMapScreen_SetProgress](WorldMapScreen_SetProgress.md) | `0x14015A754` | [UI framework](../areas/ui-framework.md) | Stores the current story progress on the world-map screen and shows the objective line. |
 | [WorldMapScreen_SetRoute](WorldMapScreen_SetRoute.md) | `0x140157D74` | [UI framework](../areas/ui-framework.md) | Records the route being opened on the world-map screen. |

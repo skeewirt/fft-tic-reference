@@ -22,6 +22,10 @@ Creates the five addons of the world map agent (UI agent 20) and loads each from
 
 - Calls: [Mem_Alloc](Mem_Alloc.md), [UIAgent_AttachAddon](UIAgent_AttachAddon.md), [UIAddon_LoadByRow](UIAddon_LoadByRow.md), [WorldMapBaseList_Construct](WorldMapBaseList_Construct.md), [UIListGadget_Ctor](UIListGadget_Ctor.md)
 
+## Referenced by
+
+- Observed behaviours: [WorldMapPlacesAreKeptInFixedArrays](../behaviors/WorldMapPlacesAreKeptInFixedArrays.md)
+
 ## Open questions
 
 None recorded.

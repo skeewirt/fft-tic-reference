@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 360, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 48, Tables: 29.
+Functions: 366, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 48, Tables: 29.
 
-## Functions (360)
+## Functions (366)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -332,10 +332,13 @@ Functions: 360, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [SubtitlesTimeline_Play](../functions/SubtitlesTimeline_Play.md) | `0x1401817A4` | Plays one step of the subtitle timeline on a subtitle component: optionally clears the text, then plays the state the row names. |
 | [SubtitlesTimeline_SetText](../functions/SubtitlesTimeline_SetText.md) | `0x1401816FC` | Sets the text of the subtitle component a UISubtitlesTimeline row names. |
 | [Tavern_HasNewEntries](../functions/Tavern_HasNewEntries.md) | `0x140344B68` | I: tells whether the tavern has an entry still marked new (rumours and errands), for the marker of the town menu. |
+| [Tavern_Leave](../functions/Tavern_Leave.md) | `0x1402D50E4` | Closes the tavern and brings the town menu back. |
 | [TavernMenu_OnCommand](../functions/TavernMenu_OnCommand.md) | `0x14019D548` | I: the tavern screens' command handler: marks a rumour or an errand as read, takes a quest rumour, and forwards the other commands of the tavern pages. |
 | [TavernRumour_IsAvailable](../functions/TavernRumour_IsAvailable.md) | `0x14036F53C` | Answers whether rumour `id` may be listed in the tavern of `town`. |
 | [TavernRumours_BuildList](../functions/TavernRumours_BuildList.md) | `0x14036EE50` | Builds the tavern's Rumors list: walks rumour ids 0..63, keeps the ones the current town may show, and pushes each into the list widget with its new marker. |
+| [Town_CountsForNotices](../functions/Town_CountsForNotices.md) | `0x1401DF5B4` | Whether what is new at a town (stock, rumours, errands) is told to the player. |
 | [Town_IsMarked](../functions/Town_IsMarked.md) | `0x1401DF4F0` | Tells whether a town carries the 'marked' state that settlement opcode 42 tests. |
+| [Town_SetMarked](../functions/Town_SetMarked.md) | `0x1401DF558` | Puts a place on the world map or takes it off: the writer beside Town_IsMarked. |
 | [UIAddonFFTOEvent_vfunc_2](../functions/UIAddonFFTOEvent_vfunc_2.md) | `0x140137B80` | The event window's UI event handler: hides and shows its balloons, and passes its option nodes' focus and press events to the event agent. |
 | [UnitVoice_PlayForUnit](../functions/UnitVoice_PlayForUnit.md) | `0x1401D7874` | Plays a voice line of a given kind for a unit: the voice pattern comes from the unit's job and name number, and the request goes to the unit voice player. |
 | [UnitVoice_Request](../functions/UnitVoice_Request.md) | `0x1401D861C` | Asks for a unit voice line (a menu or deployment cue) of a voice pattern: rolls its chance, picks the cue and starts or queues it on the pattern's voice object. |
@@ -355,11 +358,14 @@ Functions: 360, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [WorldMap_MoveCursorToTown](../functions/WorldMap_MoveCursorToTown.md) | `0x1402D1778` | Moves the world-map cursor to a town from a settlement action. |
 | [WorldMap_OnBecomeTop](../functions/WorldMap_OnBecomeTop.md) | `0x1402D04B8` | Runs when the world map is the top menu again, for example when the main menu closes over it: reads the gil anew and looks for an action to run. |
 | [WorldMap_OpenBaseForTown](../functions/WorldMap_OpenBaseForTown.md) | `0x1402D1CD8` | Opens the base screen of a town from a settlement action. |
+| [WorldMap_RefreshLocation](../functions/WorldMap_RefreshLocation.md) | `0x140340FD0` | Makes the world map show a place as it is now: on the map or not, its errand mark, its story mark. |
 | [WorldMap_RunSettlementActions](../functions/WorldMap_RunSettlementActions.md) | `0x1402D05A0` | Evaluates the current town's settlement conditions with mask 0x1F80 and runs the first action found; when none, shows the automatic guides. |
 | [WorldMap_StartAfterSetUp](../functions/WorldMap_StartAfterSetUp.md) | `0x14033F8C0` | The last step of setting up the world map: serves the requests that two flag words hold, or, with none, looks for a message or an action at the party's place. |
 | [WorldMap_StartEventHere](../functions/WorldMap_StartEventHere.md) | `0x140247E10` | Starts the story event waiting at the location Ramza stands on (the Progress Story command). |
 | [WorldMap_StartRoadAnimation](../functions/WorldMap_StartRoadAnimation.md) | `0x1402D19C8` | Starts the animation that opens or closes a world-map road. |
 | [WorldMap_TravelOrStartEvent](../functions/WorldMap_TravelOrStartEvent.md) | `0x140247E8C` | The world map's travel command: starts the story event waiting where Ramza stands when the destination is that location, else plans and starts the walk to the destination. |
+| [WorldMapScreen_GetLocationCentre](../functions/WorldMapScreen_GetLocationCentre.md) | `0x14015C9BC` | Gives the middle of a place's picture on the world map. |
+| [WorldMapScreen_IsLocationChanging](../functions/WorldMapScreen_IsLocationChanging.md) | `0x14015BD84` | Tells whether a place without a picture of its own is still appearing or vanishing. |
 | [WorldMenu_ShowPagedMessage](../functions/WorldMenu_ShowPagedMessage.md) | `0x1403460C8` | Opens a paged message window of the old world menu for an event text id and pushes it as screen kind 51. |
 | [WorldRoad_FindByTowns](../functions/WorldRoad_FindByTowns.md) | `0x140341B64` | Finds the road between two towns and prepares its animation data. |
 | [WorldRoads_BuildMarkers](../functions/WorldRoads_BuildMarkers.md) | `0x140341788` | Builds the drawable marker points of every open road on the world map. |
