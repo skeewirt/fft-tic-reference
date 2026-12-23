@@ -23,7 +23,7 @@ Shows or hides one route on the world map and sets its grey state.
 
 ## Referenced by
 
-- Observed behaviours: [WorldMapRoutesAndLocationsFollowProgress](../behaviors/WorldMapRoutesAndLocationsFollowProgress.md)
+- Observed behaviours: [WorldMapRoadLinesArePicturesOfOneSheet](../behaviors/WorldMapRoadLinesArePicturesOfOneSheet.md), [WorldMapRoutesAndLocationsFollowProgress](../behaviors/WorldMapRoutesAndLocationsFollowProgress.md)
 
 ## Open questions
 

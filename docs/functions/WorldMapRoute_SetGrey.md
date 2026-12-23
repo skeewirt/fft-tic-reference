@@ -23,7 +23,7 @@ Plays a route's grey or default colour state.
 ## Referenced by
 
 - Called by: [WorldMapRoute_Refresh](WorldMapRoute_Refresh.md)
-- Observed behaviours: [WorldMapRoutesAndLocationsFollowProgress](../behaviors/WorldMapRoutesAndLocationsFollowProgress.md)
+- Observed behaviours: [WorldMapRoadLinesArePicturesOfOneSheet](../behaviors/WorldMapRoadLinesArePicturesOfOneSheet.md), [WorldMapRoutesAndLocationsFollowProgress](../behaviors/WorldMapRoutesAndLocationsFollowProgress.md)
 
 ## Open questions
 

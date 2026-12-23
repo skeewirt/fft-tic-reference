@@ -28,7 +28,7 @@ Moves the world-map walking marker one frame along the waypoints of the current 
 ## Referenced by
 
 - Called by: [WorldWalk_RunTask](WorldWalk_RunTask.md)
-- Observed behaviours: [WorldMapRouteWalkFollowsMapRouteTable](../behaviors/WorldMapRouteWalkFollowsMapRouteTable.md)
+- Observed behaviours: [WorldMapRoadLinesArePicturesOfOneSheet](../behaviors/WorldMapRoadLinesArePicturesOfOneSheet.md), [WorldMapRouteWalkFollowsMapRouteTable](../behaviors/WorldMapRouteWalkFollowsMapRouteTable.md)
 
 ## Notes
 

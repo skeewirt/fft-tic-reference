@@ -25,7 +25,7 @@ Starts the grow animation of a route between two locations.
 ## Referenced by
 
 - Called by: [WorldMap_StartRoadAnimation](WorldMap_StartRoadAnimation.md)
-- Observed behaviours: [WorldMapRoutesAndLocationsFollowProgress](../behaviors/WorldMapRoutesAndLocationsFollowProgress.md)
+- Observed behaviours: [WorldMapRoadLinesArePicturesOfOneSheet](../behaviors/WorldMapRoadLinesArePicturesOfOneSheet.md), [WorldMapRoutesAndLocationsFollowProgress](../behaviors/WorldMapRoutesAndLocationsFollowProgress.md)
 
 ## Open questions
 
