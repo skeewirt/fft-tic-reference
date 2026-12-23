@@ -15,7 +15,8 @@ Walks the straight segment from the user to the target and tells whether no obst
 ## Behavior
 
 - V: steps along the segment and tests each point against the obstacle list with ProjectilePath_HitTest; returns 1 when clear.
-- I: the exact step geometry.
+- V (read 2026-12-23): the arguments are the way (three dwords: x, height, z), the start (three words), the length and the obstacle list; it takes length / 0x2000 steps of two units each (28 a tile), the first one two units from the start, and stops at the first point ProjectilePath_HitTest calls a hit.
+- V (read 2026-12-23): it leaves the number of steps taken / 4 in dword_14186D770, the last point in qword_1437A5C38 and the last step in xmmword_1437A5C28.
 
 ## State touched
 
