@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-531 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+532 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -528,6 +528,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [WeaponFormulaByteSingleValueTests](WeaponFormulaByteSingleValueTests.md) | engine (battle formulas, AI) | Besides the action resolver, three readers look at a weapon record's formula byte (+2), each testing single values: formula 2 keeps the weapon's inflict row as its on-hit status, formula 4 turns a reaction preview's... |
 | [WeaponPoseFollowsTheEquipCategory](WeaponPoseFollowsTheEquipCategory.md) | engine (battle sprites, weapon attack motion) | ItemSprite_LoadPalettes stores a weapon's animation type at object +338 from its equipment category (item record byte +5): category 35 becomes 3, any other category of 32 or more becomes 21, and a category below 32... |
 | [WeatherBySeasonIndexing](WeatherBySeasonIndexing.md) | engine (weather table, 56 bytes) | How WorldWeather_Update indexes its table: boundaries at +48, season picks, adjustments in a 4 x 10 block. |
+| [WhatIsDrawnInFrontInABattle](WhatIsDrawnInFrontInABattle.md) | engine (battle drawing, Enhanced) | Two things decide what covers what in a battle: the order the pictures are painted in (384 steps, from the back) and a depth buffer, which each kind of picture uses in its own way. |
 | [WidgetRootsAreLayers](WidgetRootsAreLayers.md) | every UI widget (the Job Tree, the finger cursor, the footer guides) | Every widget's root component is drawn into its own layer record, whether or not it has an effect: the renderer's feature byte at r+606621 is 1 from the initialiser and the widget byte at +83 is 1 for all 51 widgets... |
 | [WordSeventeensArithmeticReachesNewSheetGroups](WordSeventeensArithmeticReachesNewSheetGroups.md) | engine (battle unit looks, Enhanced HD) | Every look past the 10th draws correctly in HD, with its own portrait, once it has a sheet group of its own: the code of sheet word 17 computes slot and group from the draw id by arithmetic that continues past its... |
 | [WorldMapFooterTravelHereOrEnterSettlement](WorldMapFooterTravelHereOrEnterSettlement.md) | World map, cursor on a settlement | With the map cursor on a settlement, the footer offers 'Travel Here' (and 'Center on Ramza') when Ramza stands elsewhere, and 'Enter Settlement' when he stands on it. |

@@ -31,4 +31,4 @@ Detail and evidence: the sheets DrawList_Submit, MapRenderer_ApplyMapRow, Gpu_Se
 
 ## Open questions
 
-? what each of the 14 layers draws; what +0 / +4 measure; the bytes +8..+0xF and +0x16..+0x17.
+? what each of the 14 layers draws (the known ones: DepthStateRecord and DrawMode_BuildShaderTable); +0 / +4 are a depth bias; the bytes +8..+0xF and +0x16..+0x17.

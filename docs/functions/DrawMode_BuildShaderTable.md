@@ -19,13 +19,14 @@ Fills a 34-entry table that maps a draw mode number to a shader id, a variant nu
 - V: no mode is given 1020 or 1021.
 - V: modes 20 and 21 get variant 9, mode 22 variant 10, modes 23 and 24 variant 0 with the flag set, mode 25 neither: within 20..25 the table itself does not tell 20 from 21 or 23 from 24 (DrawList_Submit does, through m_uiShaderType).
 - V: DrawList_Submit reads the shader id for a textured record, and the variant and flag only when two render globals are set (dword_142E7FC98 non-zero and unk_142E7FAFC == 1).
-- I: the variant numbers 1..13 select a sub-variant of the shader (rest on their grouping by mode only).
-- V: of the two modes that share shader 1010 (SHADER_ID_REFINED_BG_NONE), mode 7 gets variant 2 and flag 1 and mode 8 gets variant 1 and flag 1; the variant is the index of a 24-byte depth-state record at g_CharaRenderer +147716 + 24 x variant that DrawList_Submit reads. Those records are zeroed by the renderer's initialiser and no instruction writes them afterwards.
-- I: the two modes therefore draw alike (same shader, zeroed depth-state records); they differ only in that a change of mode starts a new batch (DrawList_Submit compares the mode of consecutive records).
+- V: variants by mode: 1 for modes 4, 6, 8, 28, 31 and 32; 2 for 1, 3, 5 and 7; 3 for 9; 4 for 2, 10 and 11; 5 for 15 and 16; 6 for 17, 18 and 19; 7 for 12; 8 for 13 and 14; 9 for 20 and 21; 10 for 22; 11 for 29; 12 for 26 and 27; 13 for 33. A variant is the number of a depth-state record (renderer +147716 + 24 x variant).
+- V (seen live 2026-12-23): the mode of a sprite quad is its record's material word (+52): the same picture drawn as 11 was hidden by the map's trees and drawn as 15 was not.
+- V: of the two modes that share shader 1010 (SHADER_ID_REFINED_BG_NONE), mode 7 gets variant 2 and flag 1 and mode 8 gets variant 1 and flag 1; the variant is the index of a 24-byte depth-state record at g_CharaRenderer +147716 + 24 x variant that DrawList_Submit reads.
+- V (corrected 2026-12-23): both test depth (less); variant 2 (mode 7) also writes it, variant 1 (mode 8) does not. CharaRenderer_Init fills the records.
 
 ## Referenced by
 
-- Observed behaviours: [DebugShadersAreRegisteredButNeverRequested](../behaviors/DebugShadersAreRegisteredButNeverRequested.md), [RefinedVfxShaderHalvesAlpha](../behaviors/RefinedVfxShaderHalvesAlpha.md)
+- Observed behaviours: [DebugShadersAreRegisteredButNeverRequested](../behaviors/DebugShadersAreRegisteredButNeverRequested.md), [RefinedVfxShaderHalvesAlpha](../behaviors/RefinedVfxShaderHalvesAlpha.md), [WhatIsDrawnInFrontInABattle](../behaviors/WhatIsDrawnInFrontInABattle.md)
 
 ## Notes
 
@@ -33,4 +34,4 @@ Modes 0, 3, 4, 28 and 31 keep the default 1002.
 
 ## Open questions
 
-? the meaning of the variant numbers and of the draw modes.
+? the meaning of the other draw modes.

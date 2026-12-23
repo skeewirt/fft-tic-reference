@@ -27,7 +27,7 @@ The callback that opcode 0x87 installs in the global qword_140D40940: it measure
 
 ## State touched
 
-- Calls: [BattleMap_GetTileRecord](BattleMap_GetTileRecord.md)
+- Calls: [BattleMap_GetTileRecord](BattleMap_GetTileRecord.md), [sub_140262808](sub_140262808.md)
 
 ## Referenced by
 

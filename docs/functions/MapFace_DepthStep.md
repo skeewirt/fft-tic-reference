@@ -20,7 +20,7 @@ Gives a face of the battle map its place in the draw order: the step worked out 
 
 ## State touched
 
-- Calls: [BattleMap_GetTileRecord](BattleMap_GetTileRecord.md), [Tile_NearCornerPoint](Tile_NearCornerPoint.md)
+- Calls: [BattleMap_GetTileRecord](BattleMap_GetTileRecord.md), [sub_140262808](sub_140262808.md), [Tile_NearCornerPoint](Tile_NearCornerPoint.md)
 
 ## Referenced by
 

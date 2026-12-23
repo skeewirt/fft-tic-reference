@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 761, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 173, Tables: 94.
+Functions: 762, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 174, Tables: 94.
 
-## Functions (761)
+## Functions (762)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -644,6 +644,7 @@ Functions: 761, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [sub_14022EFF4](../functions/sub_14022EFF4.md) | `0x14022EFF4` | Refreshes a battle help panel from the currently selected 16-bit word. |
 | [sub_140233588](../functions/sub_140233588.md) | `0x140233588` | A battle scene task, started by BattleMsg_Dispatch for message kind 5, that shows and voices the line a unit speaks when it starts an ability (the SpellMessage row of its voice pattern). |
 | [sub_140237FA4](../functions/sub_140237FA4.md) | `0x140237FA4` | Commits the highlighted command-list cell into the selection message words. |
+| [sub_140262808](../functions/sub_140262808.md) | `0x140262808` | Gives the height of the ground at a point of the map, slopes counted. |
 | [sub_140269BBC](../functions/sub_140269BBC.md) | `0x140269BBC` | Applies the action's look word to the acting unit's scene object. |
 | [sub_14026A508](../functions/sub_14026A508.md) | `0x14026A508` | Decides whether an action's effect word means no ability, treating both 0 and 512 as empty. |
 | [sub_140271AC0](../functions/sub_140271AC0.md) | `0x140271AC0` | Builds the flag word (dword_142FCE878) of tile events that apply to a unit that has just stopped, for sub_14020435C to work through. |
@@ -977,7 +978,7 @@ Functions: 761, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (173)
+## Observed behaviours (174)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1154,6 +1155,7 @@ Functions: 761, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [VoicePatternChoice](../behaviors/VoicePatternChoice.md) | engine (Job, CharaName, VoicePatternSituation, VoicePattern) | How the game chooses the voice pattern of a unit: the job's pattern first, else the character's, which is either direct or the first met row of a situation set. |
 | [WeaponAttackStrikes](../behaviors/WeaponAttackStrikes.md) | engine (a weapon attack's strikes: count, weapon, loop, Doublehand) | How the battle counts and runs the strikes of a weapon attack: a strike block at 0x1407B0760 (+2 the count, +3 the strike index, +4 / +6 the right / left weapon) set when the action is built, one strike per... |
 | [WeaponPoseFollowsTheEquipCategory](../behaviors/WeaponPoseFollowsTheEquipCategory.md) | engine (battle sprites, weapon attack motion) | ItemSprite_LoadPalettes stores a weapon's animation type at object +338 from its equipment category (item record byte +5): category 35 becomes 3, any other category of 32 or more becomes 21, and a category below 32... |
+| [WhatIsDrawnInFrontInABattle](../behaviors/WhatIsDrawnInFrontInABattle.md) | engine (battle drawing, Enhanced) | Two things decide what covers what in a battle: the order the pictures are painted in (384 steps, from the back) and a depth buffer, which each kind of picture uses in its own way. |
 
 ## Tables (94)
 

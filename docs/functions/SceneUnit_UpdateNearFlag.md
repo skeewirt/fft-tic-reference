@@ -4,13 +4,13 @@
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `void SceneUnit_UpdateNearFlag(int16_t slot)`
 - **Callers:** EventObject_MoveWorker (EventObject_MoveWorker).
-- **Callees:** SceneObject_FindBySlot, sub_140262808 (not read)
+- **Callees:** SceneObject_FindBySlot, sub_140262808
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Sets or clears one flag byte of a unit node by comparing two values from sub_140262808, only when the global mode dword_140782A94 equals 386.
+Sets or clears one flag byte of a unit node by comparing the ground heights of the two levels under it (sub_140262808), only when the global mode dword_140782A94 equals 386.
 
 ## Behavior
 
@@ -22,7 +22,7 @@ Sets or clears one flag byte of a unit node by comparing two values from sub_140
 
 ## State touched
 
-- Calls: [SceneObject_FindBySlot](SceneObject_FindBySlot.md)
+- Calls: [SceneObject_FindBySlot](SceneObject_FindBySlot.md), [sub_140262808](sub_140262808.md)
 
 ## Notes
 
@@ -30,4 +30,4 @@ Not called by opcode 0x70 (the earlier sheet listed it as a callee); the caller 
 
 ## Open questions
 
-What sub_140262808 returns; the meaning of byte +138.
+The meaning of byte +138.

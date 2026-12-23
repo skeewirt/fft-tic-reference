@@ -57578,6 +57578,24 @@
       },
       "doc": "docs/functions/sub_140260CF0.md"
     },
+    "sub_140262808": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:6b6e447211d48f2ee27e705c4b249e8335de6d876e217ccdd3869cb4b2d115f7",
+            "insn_count": 48,
+            "mnemonics": "sha256:9242d30dfedd299129363340fdd2e6649f2aef29dec8d23926d9440f93daa417",
+            "size": 657
+          },
+          "nargs": 2,
+          "rva": "0x262808",
+          "size": 657
+        }
+      },
+      "doc": "docs/functions/sub_140262808.md"
+    },
     "sub_140266890": {
       "area": "unit-rendering",
       "builds": {

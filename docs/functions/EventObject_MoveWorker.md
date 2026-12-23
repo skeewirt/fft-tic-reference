@@ -47,4 +47,4 @@ The opcode record for 0x6E (data/opcodes.jsonl) does not set starts_task; its op
 
 ## Open questions
 
-The exact fixed-point form of mode 2; what EventRef_ResolveSlot does for its later branches (ids 100 to 105 and the special id ranges); what sub_140273908 writes; what sub_140262808 returns; the caller at EventUnitMove_Task and its mode value.
+The exact fixed-point form of mode 2; what EventRef_ResolveSlot does for its later branches (ids 100 to 105 and the special id ranges); what sub_140273908 writes; the caller at EventUnitMove_Task and its mode value.

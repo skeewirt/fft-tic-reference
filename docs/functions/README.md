@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3450 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3451 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -2301,7 +2301,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_TestGroupMember](SceneUnit_TestGroupMember.md) | `0x1402408F0` | [Event system](../areas/event-system.md) | Tests whether unit key 'key' (0 to 20 in the callers' loops) is a member of the group selected by *groupMode. |
 | [SceneUnit_TintOwnRow](SceneUnit_TintOwnRow.md) | `0x14026929C` | [Graphics](../areas/graphics.md) | Picks the 16-colour row a scene unit is drawn with and passes it to UnitClut_TintRow with the caller's mode and offsets. |
 | [SceneUnit_UpdateMotion](SceneUnit_UpdateMotion.md) | `0x14026CAA4` | [Battle](../areas/battle.md) | Runs a battle unit's sprite for one frame: starts the motion requested at +0x10, or counts down the running sequence's wait and steps it, and runs the unit's movement program. |
-| [SceneUnit_UpdateNearFlag](SceneUnit_UpdateNearFlag.md) | `0x140273838` | [Event system](../areas/event-system.md) | Sets or clears one flag byte of a unit node by comparing two values from sub_140262808, only when the global mode dword_140782A94 equals 386. |
+| [SceneUnit_UpdateNearFlag](SceneUnit_UpdateNearFlag.md) | `0x140273838` | [Event system](../areas/event-system.md) | Sets or clears one flag byte of a unit node by comparing the ground heights of the two levels under it (sub_140262808), only when the global mode dword_140782A94 equals 386. |
 | [SceneUnit_ZeroPosAndReset](SceneUnit_ZeroPosAndReset.md) | `0x1402356B0` | [Event system](../areas/event-system.md) | Zeroes the three position words of the unit named by its operands and then calls the unit reset routine on it, with one preview-table byte set to 6 for the duration of that call. |
 | [SceneUnits_ReleaseAll](SceneUnits_ReleaseAll.md) | `0x14020DE64` | [Battle](../areas/battle.md) | Releases every drawn unit (SceneUnit_Release on each node of g_SceneObjectList) after clearing 32 pending dwords and their 8 linked bytes. |
 | [SceneUnits_SaveRestore](SceneUnits_SaveRestore.md) | `0x1401D46B0` | [Graphics](../areas/graphics.md) | Copies the scene units, the scene list, the CLUT image and the CLUT manager to or from the battle capture. |
@@ -2678,6 +2678,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_140257354](sub_140257354.md) | `0x140257354` | [Save data](../areas/save-data.md) | The single resume entry point: it reads the part selector, imports the header and hands over to the materialiser. |
 | [sub_14025FC38](sub_14025FC38.md) | `0x14025FC38` | [Save data](../areas/save-data.md) | Copies rows into the 16-bit image page stored in the battle payload. |
 | [sub_140260CF0](sub_140260CF0.md) | `0x140260CF0` | [Unit rendering](../areas/unit-rendering.md) | Writes a 136-byte draw record for each piece of one piece list of a scene unit (its body, held item or attack effect): corners, texture place, colours, material and HD draw id. |
+| [sub_140262808](sub_140262808.md) | `0x140262808` | [Battle](../areas/battle.md) | Gives the height of the ground at a point of the map, slopes counted. |
 | [sub_140266890](sub_140266890.md) | `0x140266890` | [Unit rendering](../areas/unit-rendering.md) | Copies a classic item-icon tile state into the unit's icon sprite record, so the unit's item overlay uses that tile. |
 | [sub_140269BBC](sub_140269BBC.md) | `0x140269BBC` | [Battle](../areas/battle.md) | Applies the action's look word to the acting unit's scene object. |
 | [sub_14026A508](sub_14026A508.md) | `0x14026A508` | [Battle](../areas/battle.md) | Decides whether an action's effect word means no ability, treating both 0 and 512 as empty. |

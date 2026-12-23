@@ -20,7 +20,7 @@ Turns a map face's depth into its draw-order bucket, from 12 to 380.
 
 ## Referenced by
 
-- Observed behaviours: [MapModelStorageHoldsFourThousandFacesAKind](../behaviors/MapModelStorageHoldsFourThousandFacesAKind.md)
+- Observed behaviours: [MapModelStorageHoldsFourThousandFacesAKind](../behaviors/MapModelStorageHoldsFourThousandFacesAKind.md), [WhatIsDrawnInFrontInABattle](../behaviors/WhatIsDrawnInFrontInABattle.md)
 
 ## Open questions
 

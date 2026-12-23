@@ -21,7 +21,7 @@ Movement programs 4 and 8: carries a unit's sprite in a straight line to its act
 
 ## State touched
 
-- Calls: [SceneObject_FindByUnitIndex](SceneObject_FindByUnitIndex.md)
+- Calls: [SceneObject_FindByUnitIndex](SceneObject_FindByUnitIndex.md), [sub_140262808](sub_140262808.md)
 
 ## Referenced by
 

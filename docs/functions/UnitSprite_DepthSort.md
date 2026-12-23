@@ -16,6 +16,7 @@ Computes the depth value of a unit sprite for sorting.
 
 - V: for a scene object whose dword +0x15C has bit 4 set it adds the render object's byte +964 (the CharShape unknown_2d column, signed, copied there by sub_14027032C) to the unit's y before the depth value is computed.
 - V: the same flag makes BattleFormation_DrawUnits use the alternate height (CharShape height_2).
+- V: the key is the depth of that point (the view's depth row, renderer +147484 / +147488 / +147492 over 4096, plus +147504) divided by 4: a step of the drawing order, painted from 383 down to 0, so a larger key is farther back. Seen live 2026-12-23: a standing unit's key is 5 to 6 steps smaller than the depth of its own middle, because of the near corner.
 - V: after the depth key (scene object +0x138) is computed from the camera-snapped position (words 0 / 1 / 2 from Tile_NearCornerPoint / Tile_NearSidePoint, map units, 28 per tile; 5 units inside the corner, not 1, where the tile's first byte has bit 0x40), it takes the record renderer[+148128] + 20 x slot (slot = object byte +8, the record CharaRender_LoadMapLights wrote from an EventCharaDraw row): when its dword 4 is non-zero and position word 0 lies within dwords 0..1 and word 2 within dwords 2..3, it adds dword 4 to the key (0x14026DE4A..0x14026DE76).
 - ?: which way a positive bias moves the sprite in the draw order.
 
@@ -26,7 +27,7 @@ Computes the depth value of a unit sprite for sorting.
 
 ## Referenced by
 
-- Observed behaviours: [CharShapeDepthSortOffset](../behaviors/CharShapeDepthSortOffset.md), [MapFacesAreSortedIntoDepthSteps](../behaviors/MapFacesAreSortedIntoDepthSteps.md)
+- Observed behaviours: [CharShapeDepthSortOffset](../behaviors/CharShapeDepthSortOffset.md), [MapFacesAreSortedIntoDepthSteps](../behaviors/MapFacesAreSortedIntoDepthSteps.md), [WhatIsDrawnInFrontInABattle](../behaviors/WhatIsDrawnInFrontInABattle.md)
 
 ## Notes
 
