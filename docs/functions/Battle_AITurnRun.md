@@ -34,6 +34,11 @@ steps), scores the outcome and restores the engine state.
 - V: in a trial Battle_Rand15 answers a constant, so an outcome is the middle one; a hit is taken as landing whatever its chance,
   and the chance is kept beside the plan (`Ai_ComparePlans`).
 - V: it uses `sub_140279370` (facing/pose) when the chosen action needs one.
+- V (seen live 2026-12-24, the addition at 0x14038A9D3 traced per unit): the MP term counts for a KO'd unit too, so knocking out
+  a unit that still has MP is worth less than -192 (two goblins of one battle: 192 and 180); a unit's own share is what is added
+  for the acting side and subtracted for the other.
+- V: run with no action (byte_1418716BD = 0) by Ai_WeighReachTiles, the score is what standing on the tile alone is
+  worth: the same number on every tile unless something about the tile changes a unit (seen live: 229 on 10 of 10 tiles).
 
 ## State touched
 
