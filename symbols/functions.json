@@ -972,6 +972,42 @@
       },
       "doc": "docs/functions/Ai_CanRemoveStatus.md"
     },
+    "Ai_CheckRetreat": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:c6059fe85c19908e7131391347236b4f8742851ea3c005001ca2e22bebe2bf31",
+            "insn_count": 48,
+            "mnemonics": "sha256:a017afb71f06f9383e0c7540ccec96a6321b2b466b8dc2f6283e11d0ec036045",
+            "size": 261
+          },
+          "nargs": 3,
+          "rva": "0x31f68c",
+          "size": 261
+        }
+      },
+      "doc": "docs/functions/Ai_CheckRetreat.md"
+    },
+    "Ai_ChooseModeAndTarget": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:6e927f0bf3e1898353a9717ebd8f104b3e9f5f1483b3ca23264f7c1741970111",
+            "insn_count": 48,
+            "mnemonics": "sha256:292e4f5a6a18b32de70e6257739d820c3fb8ba32a561dd50275818b9839a9437",
+            "size": 408
+          },
+          "nargs": 3,
+          "rva": "0x31f794",
+          "size": 408
+        }
+      },
+      "doc": "docs/functions/Ai_ChooseModeAndTarget.md"
+    },
     "Ai_ChooseReachTile": {
       "area": "battle",
       "builds": {
@@ -1097,6 +1133,24 @@
         }
       },
       "doc": "docs/functions/Ai_ListUnitCommands.md"
+    },
+    "Ai_NearestUnit": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:8a40288e0d5f3b63746a1487e30960997f324d3f7f9035a082c6bfe576fa125f",
+            "insn_count": 48,
+            "mnemonics": "sha256:567ad05ec99d91515a4d92ac71f9cfd9e4ad006ccbaeea946ee62b3e2293ede3",
+            "size": 562
+          },
+          "nargs": 1,
+          "rva": "0x38d8e8",
+          "size": 562
+        }
+      },
+      "doc": "docs/functions/Ai_NearestUnit.md"
     },
     "Ai_PickMoveTileKeepingRange": {
       "area": "battle",

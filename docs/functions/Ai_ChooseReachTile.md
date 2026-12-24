@@ -22,7 +22,7 @@ Chooses the best tile of the step's reach set within a distance of the target, a
 ## Referenced by
 
 - Called by: [Ai_PickMoveTileKeepingRange](Ai_PickMoveTileKeepingRange.md), [Ai_PlanApproach](Ai_PlanApproach.md), [Ai_PlanKeepRange](Ai_PlanKeepRange.md), [sub_14038BC00](sub_14038BC00.md), [sub_14038D65C](sub_14038D65C.md)
-- Observed behaviours: [AiTileStorageIsSixteenBySixteen](../behaviors/AiTileStorageIsSixteenBySixteen.md)
+- Observed behaviours: [AiTileStorageIsSixteenBySixteen](../behaviors/AiTileStorageIsSixteenBySixteen.md), [HurtAiUnitsRetreat](../behaviors/HurtAiUnitsRetreat.md)
 
 ## Open questions
 

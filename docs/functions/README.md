@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3478 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3481 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -58,6 +58,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Ai_BuildTargetTileMasks](Ai_BuildTargetTileMasks.md) | `0x140389554` | [Battle](../areas/battle.md) | Builds the AI's per-row bit masks of tiles an action could be aimed at, one 16-bit word per map row and height layer, and for the terrain command keeps only tiles whose terrain gives the chosen ability. |
 | [Ai_BuildUnitProfile](Ai_BuildUnitProfile.md) | `0x1403167E4` | [Battle](../areas/battle.md) | Builds one unit's AI profile (16 bytes in g_AiUnitProfiles): its standing order from the battle entry and three counts over its candidate actions. |
 | [Ai_CanRemoveStatus](Ai_CanRemoveStatus.md) | `0x14038D1EC` | [Battle](../areas/battle.md) | Tells the AI whether the acting unit has a usable action that removes `status` from `unit` (resumable: it returns -1 while target planning is still running). |
+| [Ai_CheckRetreat](Ai_CheckRetreat.md) | `0x14031F68C` | [Battle](../areas/battle.md) | Decides, at the start of an AI turn, whether units in Critical or Toad of the acting unit's side may retreat. |
+| [Ai_ChooseModeAndTarget](Ai_ChooseModeAndTarget.md) | `0x14031F794` | [Battle](../areas/battle.md) | Sets the AI mode of the acting unit (byte_141873062) and the unit it goes for (its target record) before the planner runs. |
 | [Ai_ChooseReachTile](Ai_ChooseReachTile.md) | `0x140321394` | [Battle](../areas/battle.md) | Chooses the best tile of the step's reach set within a distance of the target, and writes it as the step's tile. |
 | [Ai_CollectObstacleUnits](Ai_CollectObstacleUnits.md) | `0x1403124E8` | [Battle](../areas/battle.md) | Lists the units that can block a line or arc between units a and b. |
 | [Ai_ComparePlans](Ai_ComparePlans.md) | `0x1403217B4` | [Battle](../areas/battle.md) | Says whether the first of two plans is the better one. |
@@ -65,6 +67,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Ai_FillDistances](Ai_FillDistances.md) | `0x14038DE94` | [Battle](../areas/battle.md) | Fills the AI's distance per tile (0x141871A54) from a tile: steps, or the difference of the range marks spread from it. |
 | [Ai_LinePathClear](Ai_LinePathClear.md) | `0x140312D4C` | [Battle](../areas/battle.md) | Walks the straight segment from the user to the target and tells whether no obstacle unit is hit. |
 | [Ai_ListUnitCommands](Ai_ListUnitCommands.md) | `0x140316D24` | [Battle](../areas/battle.md) | Fills a unit's AI command table row with the usable abilities of one of its command sets; returns the new entry count. |
+| [Ai_NearestUnit](Ai_NearestUnit.md) | `0x14038D8E8` | [Battle](../areas/battle.md) | Finds the nearest unit of a kind for the acting unit, by steps in a straight count (\|dx\| + \|dy\|). |
 | [Ai_PickMoveTileKeepingRange](Ai_PickMoveTileKeepingRange.md) | `0x140321344` | [Battle](../areas/battle.md) | Raises the distance the AI keeps from its target to at least 3 when it has a line or arc action. |
 | [Ai_PlanActionTargets](Ai_PlanActionTargets.md) | `0x1403883C0` | [Battle](../areas/battle.md) | Resumable step of the AI's target planning for the current command entry: decides which kinds of targets (self, unit, tile) are tried. |
 | [Ai_PlanApproach](Ai_PlanApproach.md) | `0x140320F2C` | [Battle](../areas/battle.md) | The step toward the target record: the distance of each tile from it, whether the unit can reach it this turn, the tiles it may stand on, their worth, the best one. |

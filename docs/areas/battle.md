@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 762, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 174, Tables: 94.
+Functions: 765, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 175, Tables: 94.
 
-## Functions (762)
+## Functions (765)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -23,6 +23,8 @@ Functions: 762, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [Ai_BuildTargetTileMasks](../functions/Ai_BuildTargetTileMasks.md) | `0x140389554` | Builds the AI's per-row bit masks of tiles an action could be aimed at, one 16-bit word per map row and height layer, and for the terrain command keeps only tiles whose terrain gives the chosen ability. |
 | [Ai_BuildUnitProfile](../functions/Ai_BuildUnitProfile.md) | `0x1403167E4` | Builds one unit's AI profile (16 bytes in g_AiUnitProfiles): its standing order from the battle entry and three counts over its candidate actions. |
 | [Ai_CanRemoveStatus](../functions/Ai_CanRemoveStatus.md) | `0x14038D1EC` | Tells the AI whether the acting unit has a usable action that removes `status` from `unit` (resumable: it returns -1 while target planning is still running). |
+| [Ai_CheckRetreat](../functions/Ai_CheckRetreat.md) | `0x14031F68C` | Decides, at the start of an AI turn, whether units in Critical or Toad of the acting unit's side may retreat. |
+| [Ai_ChooseModeAndTarget](../functions/Ai_ChooseModeAndTarget.md) | `0x14031F794` | Sets the AI mode of the acting unit (byte_141873062) and the unit it goes for (its target record) before the planner runs. |
 | [Ai_ChooseReachTile](../functions/Ai_ChooseReachTile.md) | `0x140321394` | Chooses the best tile of the step's reach set within a distance of the target, and writes it as the step's tile. |
 | [Ai_CollectObstacleUnits](../functions/Ai_CollectObstacleUnits.md) | `0x1403124E8` | Lists the units that can block a line or arc between units a and b. |
 | [Ai_ComparePlans](../functions/Ai_ComparePlans.md) | `0x1403217B4` | Says whether the first of two plans is the better one. |
@@ -30,6 +32,7 @@ Functions: 762, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [Ai_FillDistances](../functions/Ai_FillDistances.md) | `0x14038DE94` | Fills the AI's distance per tile (0x141871A54) from a tile: steps, or the difference of the range marks spread from it. |
 | [Ai_LinePathClear](../functions/Ai_LinePathClear.md) | `0x140312D4C` | Walks the straight segment from the user to the target and tells whether no obstacle unit is hit. |
 | [Ai_ListUnitCommands](../functions/Ai_ListUnitCommands.md) | `0x140316D24` | Fills a unit's AI command table row with the usable abilities of one of its command sets; returns the new entry count. |
+| [Ai_NearestUnit](../functions/Ai_NearestUnit.md) | `0x14038D8E8` | Finds the nearest unit of a kind for the acting unit, by steps in a straight count (\|dx\| + \|dy\|). |
 | [Ai_PickMoveTileKeepingRange](../functions/Ai_PickMoveTileKeepingRange.md) | `0x140321344` | Raises the distance the AI keeps from its target to at least 3 when it has a line or arc action. |
 | [Ai_PlanActionTargets](../functions/Ai_PlanActionTargets.md) | `0x1403883C0` | Resumable step of the AI's target planning for the current command entry: decides which kinds of targets (self, unit, tile) are tried. |
 | [Ai_PlanApproach](../functions/Ai_PlanApproach.md) | `0x140320F2C` | The step toward the target record: the distance of each tile from it, whether the unit can reach it this turn, the tiles it may stand on, their worth, the best one. |
@@ -978,7 +981,7 @@ Functions: 762, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (174)
+## Observed behaviours (175)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1067,6 +1070,7 @@ Functions: 762, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [HeldWeaponsDrawFromOneSheetPageByAByteRow](../behaviors/HeldWeaponsDrawFromOneSheetPageByAByteRow.md) | engine (battle sprites, the weapon a unit holds) | The weapon a unit holds is drawn from one sheet: g2d entry 161, 512 x 512 pixels at 4 bits a pixel in the HD renderer (the classic sheet's 256 x 256 drawn twice the size), in HD sheet group 2. |
 | [HiddenTileRowFollowsTheLoadedMap](../behaviors/HiddenTileRowFollowsTheLoadedMap.md) | engine (hidden items and traps) | The hidden tiles of a battle (Move-Find items and traps) are the 24 bytes Map_LoadBattleData copies from the map's row of tbl_MapMoveFind into g_MoveFindWorkingRow; that copy rides the battle's capture, and... |
 | [HitLabelsAndThePanelEffectLineAreSeparateLists](../behaviors/HitLabelsAndThePanelEffectLineAreSeparateLists.md) | engine | The status label over a unit hit by an action and the effect line of the unit status panel are two different lists. |
+| [HurtAiUnitsRetreat](../behaviors/HurtAiUnitsRetreat.md) | engine | An AI unit in Critical (or Toad) first picks the best tile to stand on and only then looks for an action from there; an AI unit of the player's side already goes to a healer or a crystal at a third of its HP. |
 | [KoLeavesSomeStatusesOnTheUnit](../behaviors/KoLeavesSomeStatusesOnTheUnit.md) | engine | KO does not end every status: its property row (status 2) cancels the action states 4..7, Confusion, Vampire, Float, Invisibility, Berserk, Critical and every status 23..39, and leaves Undead, Stone, Traitor... |
 | [MagicGunPicksOneOfThreeSpells](../behaviors/MagicGunPicksOneOfThreeSpells.md) | engine (formula 4, magic guns) | A magic gun rolls 0..99: below 10 it casts the strongest of its element's three spells, below 40 the middle one, else the weakest. |
 | [MapBackgroundColourPairOverride](../behaviors/MapBackgroundColourPairOverride.md) | engine (map block light command 50, Map variation element +0x38..+0x42) | A variation element can replace the two background colours that the map block's light command sets; the pair is then written into the colours of four vertices as a two-colour gradient. |

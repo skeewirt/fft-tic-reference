@@ -27,7 +27,7 @@ Starts the plan of the acting unit: resets the plan records, picks the units the
 ## Referenced by
 
 - Called by: [Ai_UnitTurnStep](Ai_UnitTurnStep.md)
-- Observed behaviours: [AiPlanningRunsToItsEnd](../behaviors/AiPlanningRunsToItsEnd.md), [AiTileStorageIsSixteenBySixteen](../behaviors/AiTileStorageIsSixteenBySixteen.md)
+- Observed behaviours: [AiPlanningRunsToItsEnd](../behaviors/AiPlanningRunsToItsEnd.md), [AiTileStorageIsSixteenBySixteen](../behaviors/AiTileStorageIsSixteenBySixteen.md), [HurtAiUnitsRetreat](../behaviors/HurtAiUnitsRetreat.md)
 
 ## Open questions
 

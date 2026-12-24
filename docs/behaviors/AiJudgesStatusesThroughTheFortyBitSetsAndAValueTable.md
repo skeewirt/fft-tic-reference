@@ -18,7 +18,7 @@ An AI-controlled unit weighs statuses in two places, both limited to the 40 stat
 - V (code read): Battle_AITurnRun scores the simulated outcome per unit as HP x 128 / max HP, plus tbl_AiStatusValue[s] for each status s (0..39) the unit has (Blindness and Silence scaled by a unit value / 4; Charmed, Vampire, Confusion halved under some conditions), plus an MP term; units of the acting side count positive, the others negative.
 - V (code read): the scale: full HP is worth 128, KO -192, Poison -26, Haste +19.
 - V (code read): the AI's trials run with g_BattleSimulating (0x14186AF80) set; Ai_UnitTurnStep sets it before the first stage and clears it when the planner is done.
-- ?: whether the simulation runs later turns (turn-end damage, status countdowns) before the score is taken.
+- V (seen live 2026-12-24): the simulation runs the end of the unit's turn before the score is taken: a tile where the unit gains HP at its turn's end scored higher by that share of 128 (9 of 76 HP: +15), and by 32 more when the gain ends Critical.
 
 ## Open questions
 
