@@ -23,7 +23,7 @@ Makes the world map show a place as it is now: on the map or not, its errand mar
 
 ## Referenced by
 
-- Called by: [Tavern_Leave](Tavern_Leave.md)
+- Called by: [MenuCtl_Entry54](MenuCtl_Entry54.md), [Tavern_Leave](Tavern_Leave.md)
 - Observed behaviours: [WorldMapPlacesAreKeptInFixedArrays](../behaviors/WorldMapPlacesAreKeptInFixedArrays.md)
 
 ## Open questions

@@ -53654,6 +53654,24 @@
       },
       "doc": "docs/functions/WorldMap_BeginAction.md"
     },
+    "WorldMap_DrawPlaceLabel": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:0f3bea368f36804a7fc59c3324e2012a48c98493506c934476225b943bd35c9f",
+            "insn_count": 48,
+            "mnemonics": "sha256:77e8649b53f9ad90aeefd82c039288a2ef46fb039e709ae8ee96eb9b7b29d0d0",
+            "size": 211
+          },
+          "nargs": 1,
+          "rva": "0x3433fc",
+          "size": 211
+        }
+      },
+      "doc": "docs/functions/WorldMap_DrawPlaceLabel.md"
+    },
     "WorldMap_GuideKeyForCursor": {
       "area": "event-system",
       "builds": {

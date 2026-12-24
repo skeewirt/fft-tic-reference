@@ -29,6 +29,7 @@ Advances one widget animation by a frame and draws the sprite pieces of the fram
 
 ## Referenced by
 
+- Called by: [WorldMap_DrawPlaceLabel](WorldMap_DrawPlaceLabel.md)
 - Observed behaviours: [ClassicDrawingPathIsNotShownInEnhanced](../behaviors/ClassicDrawingPathIsNotShownInEnhanced.md)
 - Reads tables: [FrameSetsDefault](../tables/FrameSetsDefault.md), [FrameSetsLanguage0](../tables/FrameSetsLanguage0.md), [FrameSetsLanguage2](../tables/FrameSetsLanguage2.md), [FrameSetsLanguage3](../tables/FrameSetsLanguage3.md)
 
@@ -38,4 +39,4 @@ Read: the whole function; the piece dword bits and the two offset lists are now 
 
 ## Open questions
 
-?: which widgets the 123 scripts belong to (not shown in the Enhanced game as played).
+?: which widgets the 123 scripts belong to (not shown in the Enhanced game as played); 55 to 101 are the labels of the old map's places (WorldMap_DrawPlaceLabel).

@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3468 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3469 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -3404,6 +3404,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [WorldEvent_StartFromResult](WorldEvent_StartFromResult.md) | `0x1402481B4` | [Event system](../areas/event-system.md) | Starts the story event a location's settlement conditions answered: writes its number to event variable 39 and pushes the screen wipe that leads into its scene. |
 | [WorldMap_ApplyProgressInfo](WorldMap_ApplyProgressInfo.md) | `0x140341094` | [Event system](../areas/event-system.md) | Applies the world-map progress rows that the story counters select to the world-map location values. |
 | [WorldMap_BeginAction](WorldMap_BeginAction.md) | `0x1402D0538` | [Event system](../areas/event-system.md) | Readies the world map before an action starts (a message shown, a road growing): resets the map menu's step words. |
+| [WorldMap_DrawPlaceLabel](WorldMap_DrawPlaceLabel.md) | `0x1403433FC` | [Event system](../areas/event-system.md) | Draws the label of the place under the cursor on the old world map, as one frame of a widget animation. |
 | [WorldMap_GuideKeyForCursor](WorldMap_GuideKeyForCursor.md) | `0x14015B970` | [Event system](../areas/event-system.md) | Returns the UIButtonGuide key of the world map footer for the location under the cursor. |
 | [WorldMap_InitLocations](WorldMap_InitLocations.md) | `0x14033EC0C` | [Event system](../areas/event-system.md) | Sets up the world-map screen: the sprite piece list, the location markers and the road markers. |
 | [WorldMap_ListArrivalChoices](WorldMap_ListArrivalChoices.md) | `0x140344A64` | [Event system](../areas/event-system.md) | Lists what a place offers the party that has just arrived for the first time. |

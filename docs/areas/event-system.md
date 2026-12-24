@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 372, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 51, Tables: 29.
+Functions: 373, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 51, Tables: 29.
 
-## Functions (372)
+## Functions (373)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -357,6 +357,7 @@ Functions: 372, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [WorldEvent_StartFromResult](../functions/WorldEvent_StartFromResult.md) | `0x1402481B4` | Starts the story event a location's settlement conditions answered: writes its number to event variable 39 and pushes the screen wipe that leads into its scene. |
 | [WorldMap_ApplyProgressInfo](../functions/WorldMap_ApplyProgressInfo.md) | `0x140341094` | Applies the world-map progress rows that the story counters select to the world-map location values. |
 | [WorldMap_BeginAction](../functions/WorldMap_BeginAction.md) | `0x1402D0538` | Readies the world map before an action starts (a message shown, a road growing): resets the map menu's step words. |
+| [WorldMap_DrawPlaceLabel](../functions/WorldMap_DrawPlaceLabel.md) | `0x1403433FC` | Draws the label of the place under the cursor on the old world map, as one frame of a widget animation. |
 | [WorldMap_GuideKeyForCursor](../functions/WorldMap_GuideKeyForCursor.md) | `0x14015B970` | Returns the UIButtonGuide key of the world map footer for the location under the cursor. |
 | [WorldMap_InitLocations](../functions/WorldMap_InitLocations.md) | `0x14033EC0C` | Sets up the world-map screen: the sprite piece list, the location markers and the road markers. |
 | [WorldMap_ListArrivalChoices](../functions/WorldMap_ListArrivalChoices.md) | `0x140344A64` | Lists what a place offers the party that has just arrived for the first time. |

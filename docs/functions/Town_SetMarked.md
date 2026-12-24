@@ -23,6 +23,7 @@ Puts a place on the world map or takes it off: the writer beside Town_IsMarked.
 
 ## Referenced by
 
+- Called by: [MenuCtl_Entry54](MenuCtl_Entry54.md)
 - Observed behaviours: [WorldMapPlacesAreKeptInFixedArrays](../behaviors/WorldMapPlacesAreKeptInFixedArrays.md)
 
 ## Open questions

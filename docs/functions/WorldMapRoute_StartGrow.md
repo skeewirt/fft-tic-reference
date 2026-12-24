@@ -17,6 +17,7 @@ Starts the grow animation of a route between two locations.
 - V: creates UIAddonFFTOWorldMapRouteGrowEffect from 'wm_route_<Route name (+4)>.uib' (UIAddon row 138).
 - V: the direction byte +209 is flipped when the request's byte +24 is 0 and the current WorldMapProgressInfo row has reverse_route (+0x28) set.
 - V: effect +188 / +192 = start / end location (Route town +8 / town_2 +0xC, swapped when flipped); +196 / +200 = Route +8 / +0xC.
+- V: for each end (up to 47) whose byte +8 in the map screen's state list (screen +2504 + 16 * place) is not 0 it also loads the place's picture (wm_base_<number>.uib, or UIAddon row 141 for a place without one), so the picture lies over the growing line until the animation ends.
 
 ## State touched
 
