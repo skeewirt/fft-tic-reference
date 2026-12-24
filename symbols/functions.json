@@ -30513,6 +30513,42 @@
       },
       "doc": "docs/functions/LandscapeLabel_ShowByParity.md"
     },
+    "Language_AddListener": {
+      "area": "app-startup",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:9f2dbb4704ce98cdedfbda28bb70a9c364b8c806ddf603ca401482b740e609b3",
+            "insn_count": 31,
+            "mnemonics": "sha256:b42ea046538311b789f89023b2d4a40c8f08c49f20b12a6a44e2cc97222c8b18",
+            "size": 117
+          },
+          "nargs": 2,
+          "rva": "0x288e8",
+          "size": 117
+        }
+      },
+      "doc": "docs/functions/Language_AddListener.md"
+    },
+    "Language_ApplySupported": {
+      "area": "app-startup",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:38770324bfc5e04f9c846255d07dbde0058218b917130d6271d6a283db8a9642",
+            "insn_count": 36,
+            "mnemonics": "sha256:408205df045922eb6f130cc2b129a36c853d1fe59c0208941deaf857d06be252",
+            "size": 111
+          },
+          "nargs": 2,
+          "rva": "0x2bce0",
+          "size": 111
+        }
+      },
+      "doc": "docs/functions/Language_ApplySupported.md"
+    },
     "Language_ColumnIndex": {
       "area": "ui-framework",
       "builds": {
@@ -30530,6 +30566,42 @@
         }
       },
       "doc": "docs/functions/Language_ColumnIndex.md"
+    },
+    "Language_PathSuffix": {
+      "area": "resource",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 30,
+            "mnemonics": "sha256:7bc67b3c24de83c9c0a35da2e44abe8465a4a5c63d85fbb247bdb4fbe5d914dc",
+            "size": 101
+          },
+          "nargs": 1,
+          "rva": "0x26eb4",
+          "size": 101
+        }
+      },
+      "doc": "docs/functions/Language_PathSuffix.md"
+    },
+    "Language_SetText": {
+      "area": "app-startup",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:57bd45ed0354beb8dd2821cdfa84f79c98d3295791d2e1b26ad74e8ae6d1172f",
+            "insn_count": 33,
+            "mnemonics": "sha256:379803cbbb97c86f07799091c3a2af10beb2a72cf463bdfeefb04ea78315d1c6",
+            "size": 116
+          },
+          "nargs": 2,
+          "rva": "0x28874",
+          "size": 116
+        }
+      },
+      "doc": "docs/functions/Language_SetText.md"
     },
     "Launcher_DrawControlsPage": {
       "area": "ui-framework",
@@ -35570,6 +35642,24 @@
       },
       "doc": "docs/functions/PackFile_EntryPtr.md"
     },
+    "PackFile_OpenStep": {
+      "area": "resource",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 16,
+            "calls": "sha256:6fea34c9bed9776c08c938daeb5ba2bdfab3994f97b4016f12db2ea55424d03d",
+            "insn_count": 48,
+            "mnemonics": "sha256:e54e3d09c334991083d437c7300ee2c057bb0f5f141e20edee57027a082cf23a",
+            "size": 993
+          },
+          "nargs": 2,
+          "rva": "0x93c30",
+          "size": 993
+        }
+      },
+      "doc": "docs/functions/PackFile_OpenStep.md"
+    },
     "PackFile_ReadEntry": {
       "area": "resource",
       "builds": {
@@ -36450,6 +36540,42 @@
         }
       },
       "doc": "docs/functions/Party_WriteCharacterStateVar.md"
+    },
+    "Path_AddLanguage": {
+      "area": "resource",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:fc1578f1212227a43fc42943e65cc50df8a576322a41210b1b521aefd1aa1c8a",
+            "insn_count": 48,
+            "mnemonics": "sha256:2e1042794477f1dae752438ea34415488181f0442264afffb994a7a23fabbd1f",
+            "size": 304
+          },
+          "nargs": 4,
+          "rva": "0x271d0",
+          "size": 304
+        }
+      },
+      "doc": "docs/functions/Path_AddLanguage.md"
+    },
+    "Path_AddVariant": {
+      "area": "resource",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:3b7718fc25c75aad1c6a72c2e47dc8b3a1c4286fa39482b0f6a9aa3e8155adb3",
+            "insn_count": 48,
+            "mnemonics": "sha256:bc9597ae47e78f2413ec6870988c9544aab543b69f6b3423d2384562cdecc917",
+            "size": 425
+          },
+          "nargs": 4,
+          "rva": "0x277e0",
+          "size": 425
+        }
+      },
+      "doc": "docs/functions/Path_AddVariant.md"
     },
     "PauseManager_ApplyOff": {
       "area": "ui-framework",
@@ -38141,6 +38267,42 @@
         }
       },
       "doc": "docs/functions/ResourceHandle_StateStep.md"
+    },
+    "ResourceKey_SetLanguage": {
+      "area": "resource",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:f61641fcbead182684424ccb327e04873e2bed969feb08ac39c38d541700f11d",
+            "insn_count": 40,
+            "mnemonics": "sha256:4cd6416cf9030b9389497f541f2f260c1828824026b7a4e382cf57e8e9a28ad4",
+            "size": 138
+          },
+          "nargs": 2,
+          "rva": "0x9214c",
+          "size": 138
+        }
+      },
+      "doc": "docs/functions/ResourceKey_SetLanguage.md"
+    },
+    "ResourceManager_FollowLanguage": {
+      "area": "resource",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 10,
+            "calls": "sha256:df8d5fad787b63e440651c5fa2e6ee4c27af3b2ba6e684674ce42343331571fb",
+            "insn_count": 48,
+            "mnemonics": "sha256:9598acf19563902d44e4aa34ab897169d5b4b6925567d2864dc89b440b1b9663",
+            "size": 985
+          },
+          "nargs": 1,
+          "rva": "0x93610",
+          "size": 985
+        }
+      },
+      "doc": "docs/functions/ResourceManager_FollowLanguage.md"
     },
     "ResourceManager_ReloadLocalized": {
       "area": "resource",

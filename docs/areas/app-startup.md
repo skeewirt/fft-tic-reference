@@ -2,9 +2,9 @@
 
 Entry, frame loop, message pump, clock, exception handling and the startup debug/capture gates.
 
-Functions: 72, Structures: 6, Globals: 2, Registries: 1, Flows: 9, Observed behaviours: 7, Tables: 3.
+Functions: 75, Structures: 6, Globals: 2, Registries: 1, Flows: 9, Observed behaviours: 7, Tables: 3.
 
-## Functions (72)
+## Functions (75)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -40,6 +40,9 @@ Functions: 72, Structures: 6, Globals: 2, Registries: 1, Flows: 9, Observed beha
 | [GameWindow_FillCreateParams](../functions/GameWindow_FillCreateParams.md) | `0x140010750` | Listener step that fills the window creation record: class and title text, icon, position, size and style, from the saved settings and the startup switches. |
 | [GlobalWork_GetFastForwardMode](../functions/GlobalWork_GetFastForwardMode.md) | `0x1401E8A9C` | Returns the fast-forward mode of the current frame after the 'Fast-forward' setting is applied: 0 none, 1 battle, 2 event script, 3 world map. |
 | [GlobalWork_GetSpeedMultiplier](../functions/GlobalWork_GetSpeedMultiplier.md) | `0x1401E8AC4` | The number of game steps per displayed frame: 1 normally, 3 at fast-forward level 1, 5 at level 2. |
+| [Language_AddListener](../functions/Language_AddListener.md) | `0x1400288E8` | Adds a function to call when the text language changes. |
+| [Language_ApplySupported](../functions/Language_ApplySupported.md) | `0x14002BCE0` | Makes a number the text language when the game supports it; returns the number that is used. |
+| [Language_SetText](../functions/Language_SetText.md) | `0x140028874` | Makes a number the text language and tells every listener. |
 | [Mem_CopyChecked](../functions/Mem_CopyChecked.md) | `0x14002630C` | The game's checked copy: copies the smaller of the destination size and the count, and reports a destination too small or a null pointer; every copy of the 20-byte action block (unit +0x1A0) and of the formula... |
 | [Memory_GetAvailableBytes](../functions/Memory_GetAvailableBytes.md) | `0x140018A2C` | Reports how much memory the game may still use: the operating system's available physical memory, or the /memory_limit figure minus what the allocators hold. |
 | [Memory_InitAllocators](../functions/Memory_InitAllocators.md) | `0x1400112F4` | Brings the allocators up (reference counted) and records the memory limit given by /memory_limit. |

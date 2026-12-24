@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3469 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3478 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1702,7 +1702,11 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Knockback_PickLandingLayer](Knockback_PickLandingLayer.md) | `0x140304F44` | [Battle formulas](../areas/formulas.md) | For a knockback: picks the height layer of the tile a target is pushed onto, and works out how far it falls. |
 | [LandscapeLabel_Show](LandscapeLabel_Show.md) | `0x140107F14` | [UI framework](../areas/ui-framework.md) | Shows the text of a LandscapeHeight row on a text node and plays its state. |
 | [LandscapeLabel_ShowByParity](LandscapeLabel_ShowByParity.md) | `0x140108038` | [UI framework](../areas/ui-framework.md) | The two-state variant of LandscapeLabel_Show: the node state depends on the row number. |
+| [Language_AddListener](Language_AddListener.md) | `0x1400288E8` | [Application and startup](../areas/app-startup.md) | Adds a function to call when the text language changes. |
+| [Language_ApplySupported](Language_ApplySupported.md) | `0x14002BCE0` | [Application and startup](../areas/app-startup.md) | Makes a number the text language when the game supports it; returns the number that is used. |
 | [Language_ColumnIndex](Language_ColumnIndex.md) | `0x140179C5C` | [UI framework](../areas/ui-framework.md) | Maps the game's language code to the index of the per-language value in a table row that stores seven values. |
+| [Language_PathSuffix](Language_PathSuffix.md) | `0x140026EB4` | [Resource](../areas/resource.md) | The file name part of a language. |
+| [Language_SetText](Language_SetText.md) | `0x140028874` | [Application and startup](../areas/app-startup.md) | Makes a number the text language and tells every listener. |
 | [Launcher_DrawControlsPage](Launcher_DrawControlsPage.md) | `0x1401BB9D8` | [UI framework](../areas/ui-framework.md) | Switches the launcher guide to its controls panel. |
 | [Launcher_DrawInfoPage](Launcher_DrawInfoPage.md) | `0x1401BB77C` | [UI framework](../areas/ui-framework.md) | Draws an information page of the launcher's guide. |
 | [Launcher_DrawPage](Launcher_DrawPage.md) | `0x1401BB5EC` | [UI framework](../areas/ui-framework.md) | Draws the current page of the launcher's guide pages. |
@@ -1987,6 +1991,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [PackedBlock767_Load](PackedBlock767_Load.md) | `0x14034370C` | [Resource](../areas/resource.md) | Starts loading one block of packed data file 767 into its block buffer. |
 | [PackEntry_Inflate](PackEntry_Inflate.md) | `0x1403D1ED8` | [Resource](../areas/resource.md) | Reads one pack entry: a 16-byte header, then either stored bytes or a zlib stream. |
 | [PackFile_EntryPtr](PackFile_EntryPtr.md) | `0x1403D2668` | [Resource](../areas/resource.md) | Returns the in-memory address of a loaded pack entry: from one of the 8 cached entry slots when index is cached, else base + (offset[index] - offset[first loaded]). |
+| [PackFile_OpenStep](PackFile_OpenStep.md) | `0x140093C30` | [Resource](../areas/resource.md) | One step of opening a pack: find the file, read its head, read its tables, mount it. |
 | [PackFile_ReadEntry](PackFile_ReadEntry.md) | `0x1403D25D8` | [Resource](../areas/resource.md) | Copies (and, when needed, inflates) one entry of an index-addressed pack into a caller buffer. |
 | [Pad_Poll](Pad_Poll.md) | `0x1400200F8` | [Input](../areas/input.md) | Polls pad number pad+608 with XInputGetState and fills one output block: sticks, triggers, buttons. |
 | [Pad_ReadSticks](Pad_ReadSticks.md) | `0x1400201F4` | [Input](../areas/input.md) | Turns the two thumb sticks of one XInput state into four signed bytes in -100 .. 100. |
@@ -2032,6 +2037,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [PartyUnit_ReloadEquipment](PartyUnit_ReloadEquipment.md) | `0x1402BD924` | [Unit data](../areas/unit-data.md) | Rebuilds the selected unit's work record from its save row and refreshes the three screen records: the 0x1407B27xx party record, the 0x141876E90 panel block and the per-unit stat block. |
 | [PartyUnit_SetAbilityWord](PartyUnit_SetAbilityWord.md) | `0x14028916C` | [Unit data](../areas/unit-data.md) | Stores one word in a party unit's ability slots (job command, second command, reaction, support, movement), writes every party unit back to its save record and, when asked, picks the unit's gear again. |
 | [PartyUnit_WriteBackToSave](PartyUnit_WriteBackToSave.md) | `0x140285744` | [Unit data](../areas/unit-data.md) | Writes one party unit's record back into its 600-byte save row. |
+| [Path_AddLanguage](Path_AddLanguage.md) | `0x1400271D0` | [Resource](../areas/resource.md) | Puts a language into a file name: 'a/b.tex' becomes 'a/b.en.tex'. |
+| [Path_AddVariant](Path_AddVariant.md) | `0x1400277E0` | [Resource](../areas/resource.md) | Puts a file's variant into its name: '.h' for 0, '.l' for 1. |
 | [PauseManager_ApplyOff](PauseManager_ApplyOff.md) | `0x1400B47B4` | [UI framework](../areas/ui-framework.md) | Switches a pause off: clears the eight controls and stops the row's sound. |
 | [PauseManager_ApplyOn](PauseManager_ApplyOn.md) | `0x1400B4968` | [UI framework](../areas/ui-framework.md) | Switches a pause on: plays the row's sound and applies its eight control bytes. |
 | [PauseManager_Pop](PauseManager_Pop.md) | `0x1400B4760` | [Input](../areas/input.md) | Pops the top pause id and restores the previous pause (or unpauses). |
@@ -2129,7 +2136,9 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [ResourceHandle_ReadData](ResourceHandle_ReadData.md) | `0x1400961D4` | [Resource](../areas/resource.md) | Reads the handle's file into its buffer (+56) through its reader object (+48), allocating from the heap the handle's slot 14 returns. |
 | [ResourceHandle_ResolvedPath](ResourceHandle_ResolvedPath.md) | `0x1400962FC` | [Resource](../areas/resource.md) | The path the reader resolved (+40, a string object whose text is at +8, heap pointer when its capacity +32 is 16 or more), else the requested path (+24), else an empty string. |
 | [ResourceHandle_StateStep](ResourceHandle_StateStep.md) | `0x1403BA658` | [Graphics](../areas/graphics.md) | Slot 7 of every faith::Graphics::*ResourceHandle class (Font, Model, Texture, Custom, AdditionalKerning): advances the handle's load state machine by one step. |
-| [ResourceManager_ReloadLocalized](ResourceManager_ReloadLocalized.md) | `0x1400919A8` | [Resource](../areas/resource.md) | Sets a text language and reloads every localized resource handle (flag 8). |
+| [ResourceKey_SetLanguage](ResourceKey_SetLanguage.md) | `0x14009214C` | [Resource](../areas/resource.md) | Puts the text language into a resource key. |
+| [ResourceManager_FollowLanguage](ResourceManager_FollowLanguage.md) | `0x140093610` | [Resource](../areas/resource.md) | Loads every localized file again after a change of the text language. |
+| [ResourceManager_ReloadLocalized](ResourceManager_ReloadLocalized.md) | `0x1400919A8` | [Resource](../areas/resource.md) | Gives the files under a path prefix a language function of their own and reloads the ones loaded. |
 | [ResourcePool_AllocBlocks](ResourcePool_AllocBlocks.md) | `0x1402F3888` | [Resource](../areas/resource.md) | Allocates a run of 2048-byte blocks from a fixed pool of 128 blocks and returns its address, or null. |
 | [ResultLabel_AnimateScale](ResultLabel_AnimateScale.md) | `0x140268880` | [Battle](../areas/battle.md) | One frame of a battle result label over a unit: grows its three sprite parts along the scale curves, places them, fades the label out at frame 50 and ends it after frame 60. |
 | [ResultLabel_QueueFromUnit](ResultLabel_QueueFromUnit.md) | `0x14026801C` | [Battle](../areas/battle.md) | Fills a unit's label task from the unit's action-result block: which number and text labels to show, and the queue of status labels (BattleSignal ids) for the statuses the action added or removed. |
@@ -2505,7 +2514,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_140036D8C](sub_140036D8C.md) | `0x140036D8C` | [Save data](../areas/save-data.md) | Writes the finished container into a PNG: it creates the picture, adds the private chunk that holds the container body, and saves it under the formatted `%s.png` name. |
 | [sub_14006B144](sub_14006B144.md) | `0x14006B144` | [Save data](../areas/save-data.md) | Builds the save folder path once at startup: Documents, the game folder, the profile part and the Steam account id, then creates it. |
 | [sub_14006BA2C](sub_14006BA2C.md) | `0x14006BA2C` | [Save data](../areas/save-data.md) | Returns one of the two save-root strings held on the manager, selected by index: the primary root or the fallback root without the Steam id. |
-| [sub_14006BAA8](sub_14006BAA8.md) | `0x14006BAA8` | [Resource](../areas/resource.md) | Reads a file through the engine's virtual file system: it resolves the path, opens the stream, copies the bytes into the caller's buffer and closes it. |
+| [sub_14006BAA8](sub_14006BAA8.md) | `0x14006BAA8` | [Resource](../areas/resource.md) | Finds where a file is: the name it lies under in a mounted pack or on the disk, for a resource key (path, language, variant). |
 | [sub_14006C6F4](sub_14006C6F4.md) | `0x14006C6F4` | [Resource](../areas/resource.md) | A typed read wrapper over the virtual file system: opens a named file, optionally seeks to an offset, reads a fixed block and closes it. |
 | [sub_14006E5DC](sub_14006E5DC.md) | `0x14006E5DC` | [Save data](../areas/save-data.md) | Resolves the user's Documents folder through the shell and returns it as the base for the save path. |
 | [sub_140073918](sub_140073918.md) | `0x140073918` | [Resource](../areas/resource.md) | Creates a directory: the engine's mkdir, used for the save folder, the pack cache and the log folder. |

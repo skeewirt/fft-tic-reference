@@ -4,7 +4,7 @@
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `__int64 GUICore_Ctor(GUICore *core)`
 - **Callers:** GUI startup
-- **Callees:** sub_1403E5B84, sub_1403F89B8, sub_14008EFA0, CreateEventA, sub_1400288E8
+- **Callees:** sub_1403E5B84, sub_1403F89B8, sub_14008EFA0, CreateEventA, Language_AddListener
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -20,6 +20,7 @@ Constructs the GUI core: widget lists, the UI renderer, the focus key strings, t
 
 ## State touched
 
+- Calls: [Language_AddListener](Language_AddListener.md)
 - Reads: [g_LanguageInfo](../globals/g_LanguageInfo.md)
 
 ## Referenced by

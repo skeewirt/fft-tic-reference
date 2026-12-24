@@ -22,7 +22,7 @@ Per-frame update of the General Options screen (vtable slot 14): queued dialogs,
 
 ## Notes
 
-Case 7 validates a chosen Text Language code (sub_14002BCE0); see behavior TextLanguage.
+Case 7 validates a chosen Text Language code (Language_ApplySupported); see behavior TextLanguage.
 
 ## Open questions
 

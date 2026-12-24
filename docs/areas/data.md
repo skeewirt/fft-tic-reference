@@ -203,7 +203,7 @@ Functions: 63, Structures: 112, Globals: 2, Registries: 4, File formats: 7, Flow
 | [TablesAndTheirReaders](../registries/TablesAndTheirReaders.md) | Which functions read some character, animation, battle and texture tables (table id, cache global), found by a census of every NxdRegistry_Find and UITable_* call site; only the tables of this round are listed. |
 | [TextIdKinds](../registries/TextIdKinds.md) | The 32 text-id kinds: the 5 bits of a text id, their base (kind x 0x800) and the pool or source each selects. |
 | [TextLanguageCodes](../registries/TextLanguageCodes.md) | The text language codes the game keeps at `g_LanguageInfo`+8, with the language pack and the name suffix each one selects. |
-| [TextTagName](../registries/TextTagName.md) | The first 40 records of the UI text engine's tag-name table (16 bytes each: a name pointer and a flag dword). |
+| [TextTagName](../registries/TextTagName.md) | The 65 records of the UI text engine's tag-name table (16 bytes each: a name pointer and a flag dword). |
 
 ## File formats (7)
 

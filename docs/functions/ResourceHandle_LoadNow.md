@@ -24,7 +24,7 @@ Drives one handle's load to the end: steps the read until state 3, calls the loa
 
 ## Referenced by
 
-- Called by: [Resource_AcquireHandle](Resource_AcquireHandle.md)
+- Called by: [ResourceManager_FollowLanguage](ResourceManager_FollowLanguage.md), [Resource_AcquireHandle](Resource_AcquireHandle.md)
 
 ## Notes
 

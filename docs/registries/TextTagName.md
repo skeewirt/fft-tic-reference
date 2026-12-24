@@ -7,7 +7,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-The first 40 records of the UI text engine's tag-name table (16 bytes each: a name pointer and a flag dword). A text tag is looked up in it by name; the four counted-noun tags are the last four of these records.
+The 65 records of the UI text engine's tag-name table (16 bytes each: a name pointer and a flag dword). A text tag is looked up in it by name.
 
 ## Entries
 
@@ -53,6 +53,31 @@ The first 40 records of the UI text engine's tag-name table (16 bytes each: a na
 | <a id="denoun"></a>37 | `denoun` | `37` | V | Flag 1; counted noun with a German form (TextTag_CountedNounForms: five arguments). |
 | <a id="frnoun"></a>38 | `frnoun` | `38` | V | Flag 1; counted noun with a French form (TextTag_CountedNounIndexed: four arguments). |
 | <a id="esnoun"></a>39 | `esnoun` | `39` | V | Flag 1; counted noun with no grammar byte (TextTag_CountedNounPlain: four arguments). |
+| <a id="subtitlestime"></a>40 | `subtitlestime` | `40` | V | Flag 1. |
+| <a id="hero"></a>41 | `hero` | `41` | V | Flag 1. |
+| <a id="cursor"></a>42 | `cursor` | `42` | V | Flag 1. |
+| <a id="cursorend"></a>43 | `cursorend` | `43` | V | Flag 1. |
+| <a id="forced"></a>44 | `forced` | `44` | V | Flag 1. |
+| <a id="noset"></a>45 | `noset` | `45` | V | Flag 1. |
+| <a id="valset"></a>46 | `valset` | `46` | V | Flag 1. |
+| <a id="hidespeaker"></a>47 | `hidespeaker` | `47` | V | Flag 1. |
+| <a id="sp"></a>48 | `sp` | `48` | V | Flag 1. |
+| <a id="invisible"></a>49 | `invisible` | `49` | V | Flag 0. |
+| <a id="crossicon"></a>50 | `crossicon` | `50` | V | Flag 1. |
+| <a id="stoplip"></a>51 | `stoplip` | `51` | V | Flag 1. |
+| <a id="jobname"></a>52 | `jobname` | `52` | V | Flag 1. A job's name (TextTag_ExpandKeyIcon). |
+| <a id="jobhelp"></a>53 | `jobhelp` | `53` | V | Flag 1. A job's help text (TextTag_ExpandKeyIcon). |
+| <a id="janoun"></a>54 | `janoun` | `54` | V | Flag 1. |
+| <a id="-"></a>55 | `-` | `55` | V | Flag 1. Seen in the French texts inside long words, where a line may break. |
+| <a id="gen"></a>56 | `gen` | `56` | V | Flag 1. |
+| <a id="lowerall"></a>57 | `lowerall` | `57` | V | Flag 1. |
+| <a id="upperall"></a>58 | `upperall` | `58` | V | Flag 1. |
+| <a id="softold"></a>59 | `softold` | `59` | V | Flag 1. |
+| <a id="upicon"></a>60 | `upicon` | `60` | V | Flag 1. |
+| <a id="csnoun"></a>61 | `csnoun` | `61` | V | Flag 1. |
+| <a id="ctnoun"></a>62 | `ctnoun` | `62` | V | Flag 1. |
+| <a id="konoun"></a>63 | `konoun` | `63` | V | Flag 1. |
+| <a id="if_vowel"></a>64 | `if_vowel` | `64` | V | Flag 1. |
 
 ## Behavior
 
@@ -64,4 +89,4 @@ The table starts at 0x14066F710 in the executable; the meaning of the flag dword
 
 ## Open questions
 
-? the meaning of the flag dword; whether the table has records after index 39.
+? the meaning of the flag dword.

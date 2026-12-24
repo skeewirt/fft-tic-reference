@@ -2,9 +2,9 @@
 
 Pack entry lookup, file reading and inflation.
 
-Functions: 38, Structures: 7, Observed behaviours: 1, Tables: 15.
+Functions: 44, Structures: 7, Observed behaviours: 1, Tables: 15.
 
-## Functions (38)
+## Functions (44)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -13,6 +13,7 @@ Functions: 38, Structures: 7, Observed behaviours: 1, Tables: 15.
 | [AudioDsp_InitCoefficientSets](../functions/AudioDsp_InitCoefficientSets.md) | `0x1404A203C` | Initialises the work area of an audio DSP unit and fills its per-channel coefficient pointer slots. |
 | [Callback_InvokeWithHandle](../functions/Callback_InvokeWithHandle.md) | `0x1400674E8` | The invoker every nxd resource handle gets: calls the callback with the context and the handle. |
 | [GameDataPack_Open](../functions/GameDataPack_Open.md) | `0x1402F3A3C` | Opens system/ffto/fftpack.bin once and loads its two tables of 4-byte entries (offsets and sizes) that GameData_ReadSectors indexes by file number. |
+| [Language_PathSuffix](../functions/Language_PathSuffix.md) | `0x140026EB4` | The file name part of a language. |
 | [MapResource_Read](../functions/MapResource_Read.md) | `0x140251640` | Reads one resource file of the current battle map, using the per-map file list when the request carries the marker id. |
 | [Mem_Alloc](../functions/Mem_Alloc.md) | `0x140011750` | The engine's allocation entry: asks the heap object for `size` bytes with at least 8-byte alignment. |
 | [Mem_Free](../functions/Mem_Free.md) | `0x140011804` | The engine's free entry: finds the heap that owns a pointer (or uses the one given) and returns the block to it. |
@@ -23,7 +24,10 @@ Functions: 38, Structures: 7, Observed behaviours: 1, Tables: 15.
 | [PackedBlock767_Load](../functions/PackedBlock767_Load.md) | `0x14034370C` | Starts loading one block of packed data file 767 into its block buffer. |
 | [PackEntry_Inflate](../functions/PackEntry_Inflate.md) | `0x1403D1ED8` | Reads one pack entry: a 16-byte header, then either stored bytes or a zlib stream. |
 | [PackFile_EntryPtr](../functions/PackFile_EntryPtr.md) | `0x1403D2668` | Returns the in-memory address of a loaded pack entry: from one of the 8 cached entry slots when index is cached, else base + (offset[index] - offset[first loaded]). |
+| [PackFile_OpenStep](../functions/PackFile_OpenStep.md) | `0x140093C30` | One step of opening a pack: find the file, read its head, read its tables, mount it. |
 | [PackFile_ReadEntry](../functions/PackFile_ReadEntry.md) | `0x1403D25D8` | Copies (and, when needed, inflates) one entry of an index-addressed pack into a caller buffer. |
+| [Path_AddLanguage](../functions/Path_AddLanguage.md) | `0x1400271D0` | Puts a language into a file name: 'a/b.tex' becomes 'a/b.en.tex'. |
+| [Path_AddVariant](../functions/Path_AddVariant.md) | `0x1400277E0` | Puts a file's variant into its name: '.h' for 0, '.l' for 1. |
 | [Resource_AcquireHandle](../functions/Resource_AcquireHandle.md) | `0x1400912B4` | Finds or creates the registry entry of one resource name (a pack or a file) under its bucket's lock and, when asked, loads it before returning. |
 | [Resource_FindOrOpen](../functions/Resource_FindOrOpen.md) | `0x140091124` | Opens a game resource by path through the mounted packs, after normalising the path, and returns a handle or null. |
 | [Resource_GetSlotObject](../functions/Resource_GetSlotObject.md) | `0x1402BACCC` | Returns the shared twenty-byte wrapper object for a resource slot, creating and constructing it on first use. |
@@ -33,11 +37,13 @@ Functions: 38, Structures: 7, Observed behaviours: 1, Tables: 15.
 | [ResourceHandle_LoadNow](../functions/ResourceHandle_LoadNow.md) | `0x14009627C` | Drives one handle's load to the end: steps the read until state 3, calls the loaded callback (slot 8), records the status, calls the ready callback (slot 13) and finishes. |
 | [ResourceHandle_ReadData](../functions/ResourceHandle_ReadData.md) | `0x1400961D4` | Reads the handle's file into its buffer (+56) through its reader object (+48), allocating from the heap the handle's slot 14 returns. |
 | [ResourceHandle_ResolvedPath](../functions/ResourceHandle_ResolvedPath.md) | `0x1400962FC` | The path the reader resolved (+40, a string object whose text is at +8, heap pointer when its capacity +32 is 16 or more), else the requested path (+24), else an empty string. |
-| [ResourceManager_ReloadLocalized](../functions/ResourceManager_ReloadLocalized.md) | `0x1400919A8` | Sets a text language and reloads every localized resource handle (flag 8). |
+| [ResourceKey_SetLanguage](../functions/ResourceKey_SetLanguage.md) | `0x14009214C` | Puts the text language into a resource key. |
+| [ResourceManager_FollowLanguage](../functions/ResourceManager_FollowLanguage.md) | `0x140093610` | Loads every localized file again after a change of the text language. |
+| [ResourceManager_ReloadLocalized](../functions/ResourceManager_ReloadLocalized.md) | `0x1400919A8` | Gives the files under a path prefix a language function of their own and reloads the ones loaded. |
 | [ResourcePool_AllocBlocks](../functions/ResourcePool_AllocBlocks.md) | `0x1402F3888` | Allocates a run of 2048-byte blocks from a fixed pool of 128 blocks and returns its address, or null. |
 | [SeadConfig_LoadBuses](../functions/SeadConfig_LoadBuses.md) | `0x140528260` | Builds the driver's bus graph from the bus chunk: one 320-byte Audio::Bus per record, resolving output routes, sends, volumes and effects. |
 | [Sound_PlayNovelSe](../functions/Sound_PlayNovelSe.md) | `0x1402BA7C4` | Plays one of the common novel sound effects by id: it finds a free channel, loads the sound from the shared novel sound bank and starts it. |
-| [sub_14006BAA8](../functions/sub_14006BAA8.md) | `0x14006BAA8` | Reads a file through the engine's virtual file system: it resolves the path, opens the stream, copies the bytes into the caller's buffer and closes it. |
+| [sub_14006BAA8](../functions/sub_14006BAA8.md) | `0x14006BAA8` | Finds where a file is: the name it lies under in a mounted pack or on the disk, for a resource key (path, language, variant). |
 | [sub_14006C6F4](../functions/sub_14006C6F4.md) | `0x14006C6F4` | A typed read wrapper over the virtual file system: opens a named file, optionally seeks to an offset, reads a fixed block and closes it. |
 | [sub_140073918](../functions/sub_140073918.md) | `0x140073918` | Creates a directory: the engine's mkdir, used for the save folder, the pack cache and the log folder. |
 | [sub_140093108](../functions/sub_140093108.md) | `0x140093108` | Looks a file name up in the mounted-pack registry's hash tree, inserting a new node when the name is not there yet. |
