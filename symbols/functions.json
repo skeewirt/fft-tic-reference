@@ -14577,6 +14577,24 @@
       },
       "doc": "docs/functions/Errand_GetTownState.md"
     },
+    "Errand_IsAnnounced": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:58cb376dfb89945205d370cc3331d4f6b987538a5f0ed02aef9ebe7b9a68f498",
+            "insn_count": 16,
+            "mnemonics": "sha256:d85d7bbbfe5a1ef69fa93fd5851838f5cbfa643695deae7d51d8014a46f2e813",
+            "size": 60
+          },
+          "nargs": 1,
+          "rva": "0x2edf58",
+          "size": 60
+        }
+      },
+      "doc": "docs/functions/Errand_IsAnnounced.md"
+    },
     "Errand_IsAvailable": {
       "area": "errands",
       "builds": {
@@ -14630,6 +14648,24 @@
         }
       },
       "doc": "docs/functions/Errand_LoadRecord.md"
+    },
+    "Errand_NotifyNew": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:376eaf141ba159d526d79d7684b2ed495b9b919b6ce7b2eb0e5f5304f4c8522c",
+            "insn_count": 48,
+            "mnemonics": "sha256:7d348c2ac762fb79183ad90c6041765f2f057aa9729a898ece8bef39c786cee4",
+            "size": 270
+          },
+          "nargs": 1,
+          "rva": "0x2edf94",
+          "size": 270
+        }
+      },
+      "doc": "docs/functions/Errand_NotifyNew.md"
     },
     "Errand_PickInput": {
       "area": "ui-framework",
@@ -44856,6 +44892,24 @@
       },
       "doc": "docs/functions/TabRow_SetSubTabs.md"
     },
+    "TavernMenu_BuildItems": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:f52173074bd405ba7a9e969001ff3549fe1400ac2119b0483e1b54bac734ee41",
+            "insn_count": 48,
+            "mnemonics": "sha256:6363b274f89663ee4431ca0427401d51ee8d4f72d99dedada7b36ce367f3089c",
+            "size": 804
+          },
+          "nargs": 1,
+          "rva": "0x2d4c60",
+          "size": 804
+        }
+      },
+      "doc": "docs/functions/TavernMenu_BuildItems.md"
+    },
     "TavernMenu_OnCommand": {
       "area": "event-system",
       "builds": {
@@ -44909,6 +44963,24 @@
         }
       },
       "doc": "docs/functions/TavernRumour_IsAvailable.md"
+    },
+    "TavernRumour_NotifyNew": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:007593b1bec39ea9ce66b2bae730c082296f6ecd5f3f8c7f5325325f646aa3d8",
+            "insn_count": 48,
+            "mnemonics": "sha256:524ad4e30d80171044046025059f058e8d8c19edcf6cea2ff1e21eea77b05a62",
+            "size": 250
+          },
+          "nargs": 1,
+          "rva": "0x36f440",
+          "size": 250
+        }
+      },
+      "doc": "docs/functions/TavernRumour_NotifyNew.md"
     },
     "TavernRumours_BuildList": {
       "area": "event-system",
@@ -53618,6 +53690,24 @@
       },
       "doc": "docs/functions/WorldMap_InitLocations.md"
     },
+    "WorldMap_ListArrivalChoices": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:07c77e04b741cd0841b40d39e4a1b717fb1a7af31ebe228c0a258b30889fadf8",
+            "insn_count": 48,
+            "mnemonics": "sha256:312e8255e62106c915630a6ea7a4008a9c33e5f5c7c0a995191e140dee429f09",
+            "size": 260
+          },
+          "nargs": 2,
+          "rva": "0x344a64",
+          "size": 260
+        }
+      },
+      "doc": "docs/functions/WorldMap_ListArrivalChoices.md"
+    },
     "WorldMap_MoveCursorToTown": {
       "area": "event-system",
       "builds": {
@@ -53755,7 +53845,7 @@
             "mnemonics": "sha256:6befb54b1208791a3b281ffcd3ec5f59433631a0257319a726b165ca4143f430",
             "size": 576
           },
-          "nargs": 0,
+          "nargs": 4,
           "rva": "0x33f8c0",
           "size": 576
         }
@@ -54049,6 +54139,24 @@
         }
       },
       "doc": "docs/functions/WorldSituationBalloon_StoreAnchors.md"
+    },
+    "WorldWalk_IsHeldByEvent": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 42,
+            "mnemonics": "sha256:832a8fbbaa670196965d99fa8c1954b539916bd76fd00fbaec7d671bb20efe4f",
+            "size": 159
+          },
+          "nargs": 0,
+          "rva": "0x247d70",
+          "size": 159
+        }
+      },
+      "doc": "docs/functions/WorldWalk_IsHeldByEvent.md"
     },
     "WorldWalk_RunTask": {
       "area": "event-system",
@@ -60811,7 +60919,7 @@
             "mnemonics": "sha256:6befb54b1208791a3b281ffcd3ec5f59433631a0257319a726b165ca4143f430",
             "size": 576
           },
-          "nargs": 0,
+          "nargs": 4,
           "rva": "0x33f8c0",
           "size": 576
         }

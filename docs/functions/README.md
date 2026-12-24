@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3462 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3468 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -812,9 +812,11 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Errand_FinishListInput](Errand_FinishListInput.md) | `0x140378E10` | [UI framework](../areas/ui-framework.md) | Input step of a list (table index 41): confirm opens the entry's page (kind 42). |
 | [Errand_GetDispatchableRecord](Errand_GetDispatchableRecord.md) | `0x1402EE37C` | [Errands](../areas/errands.md) | Returns the save record of a unit an errand may take, or null: a live, present generic unit; story characters, the leader and the units of the 0x20 kind are refused. |
 | [Errand_GetTownState](Errand_GetTownState.md) | `0x140340F84` | [Errands](../areas/errands.md) | Tells whether a town has an errand under way or a report waiting. |
+| [Errand_IsAnnounced](Errand_IsAnnounced.md) | `0x1402EDF58` | [Event system](../areas/event-system.md) | Whether a new errand is told to the player. |
 | [Errand_IsAvailable](Errand_IsAvailable.md) | `0x1402CCE20` | [Errands](../areas/errands.md) | Decides whether an errand is offered at a town right now. |
 | [Errand_IsOffered](Errand_IsOffered.md) | `0x1402EE0A4` | [Errands](../areas/errands.md) | Whether an errand is offered at a town now: not dispatched, not completed, no delay left, and available there. |
 | [Errand_LoadRecord](Errand_LoadRecord.md) | `0x1402CCDC4` | [Errands](../areas/errands.md) | Copies one 23-byte errand (dispatch) definition out of the executable's errand data block into 23 16-bit words, resolving the two fee fields. |
+| [Errand_NotifyNew](Errand_NotifyNew.md) | `0x1402EDF94` | [Event system](../areas/event-system.md) | Counts the errands a town the player knows has begun to offer and queues the message about them. |
 | [Errand_PickInput](Errand_PickInput.md) | `0x14036A190` | [UI framework](../areas/ui-framework.md) | Choice step of an errand window (table index 12): collects a cancel or a pick, then returns to the board or paints the next board. |
 | [Errand_ProfitEndStep](Errand_ProfitEndStep.md) | `0x1402D35F8` | [UI framework](../areas/ui-framework.md) | Step of the errand end sequence (table index 55): waits, sends the profit-end notification and goes through a short prompt. |
 | [Errand_ProgressListInput](Errand_ProgressListInput.md) | `0x140377D28` | [UI framework](../areas/ui-framework.md) | Input step of a list of entries (table index 38): confirm opens the next list through sub_140377E9C (kind 39). |
@@ -2724,7 +2726,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_14028A8B0](sub_14028A8B0.md) | `0x14028A8B0` | [Job data](../areas/job-data.md) | Builds the ability list of a job-screen ability page for the selected party unit: the rows of the unit's own job plus the jobs 75..92, optionally sorted by a name-row order key. |
 | [sub_14028B180](sub_14028B180.md) | `0x14028B180` | [Items and shops](../areas/items.md) | Compares two item ids by one named record field and returns a signed ordering value. |
 | [sub_14028B354](sub_14028B354.md) | `0x14028B354` | [Items and shops](../areas/items.md) | Produces the numeric sort key of one item for one field. |
-| [sub_14028B510](sub_14028B510.md) | `0x14028B510` | [Items and shops](../areas/items.md) | Marks the items sold in any open shop. |
+| [sub_14028B510](sub_14028B510.md) | `0x14028B510` | [Items and shops](../areas/items.md) | Counts the items the shops of the towns the player knows have begun to sell and queues the message about them. |
 | [sub_14029554C](sub_14029554C.md) | `0x14029554C` | [UI framework](../areas/ui-framework.md) | Pure this-adjusting thunk: forwards (a1 + 16, a2, a3) to sub_1402AB5B0, the gadget event dispatcher. |
 | [sub_14029BCD4](sub_14029BCD4.md) | `0x14029BCD4` | [UI framework](../areas/ui-framework.md) | Shows or hides one icon image slot and sets its icon by id: plays the node's Show / Hide state and, when the icon is shown, calls GuiImage_SetIconById. |
 | [sub_1402A20A4](sub_1402A20A4.md) | `0x1402A20A4` | [Job tree](../areas/job-tree.md) | Sets the description text of the job command detail window: the second description once its condition holds. |
@@ -2855,7 +2857,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_140344B68](sub_140344B68.md) | `0x140344B68` | [Items and shops](../areas/items.md) | World-map / shop update (large); the part studied decides whether a shop has new items. |
 | [sub_1403456D4](sub_1403456D4.md) | `0x1403456D4` | [Event system](../areas/event-system.md) | Event task that runs a scripted message window: it resolves the message, waits for the player's input and writes the outcome to the event variables. |
 | [sub_140345FE4](sub_140345FE4.md) | `0x140345FE4` | [Items and shops](../areas/items.md) | Opens the shop: it resets the three shop counters, reads the shop id, selects its 0x5C-byte record and starts the shop task. |
-| [sub_140346524](sub_140346524.md) | `0x140346524` | [Items and shops](../areas/items.md) | Clears the shop "new" badges and the poach "new" marks after the player has been through a shop or the den. |
+| [sub_140346524](sub_140346524.md) | `0x140346524` | [Items and shops](../areas/items.md) | Tells the player what is new in the towns: stock, rumours, errands, and the poached goods' marks. |
 | [sub_14034DE90](sub_14034DE90.md) | `0x14034DE90` | [Unit data](../areas/unit-data.md) | Equipment refresh for the scene and battle unit records: it rewrites the per-slot item-id word at unit +0x1C2 from the party records. |
 | [sub_14036099C](sub_14036099C.md) | `0x14036099C` | [Battle](../areas/battle.md) | Gives the side category of the unit a unit-info record names: 1 own side, 2 enemy side, 3 'special' ally, 0 none. |
 | [sub_140364408](sub_140364408.md) | `0x140364408` | [Battle](../areas/battle.md) | The second battle item panel initialiser, the twin of sub_140323D1C: it sets up the panel for a unit and its current item. |
@@ -2951,8 +2953,10 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Tavern_RumorsListInput](Tavern_RumorsListInput.md) | `0x14036F07C` | [UI framework](../areas/ui-framework.md) | Input step of the tavern rumor list (table index 6): reads the list widget's result and opens the chosen rumor. |
 | [Tavern_RumorTextWait](Tavern_RumorTextWait.md) | `0x14036F398` | [UI framework](../areas/ui-framework.md) | Step of the rumor text screen (table index 8): runs the paged text widget, then returns to the rumor list. |
 | [Tavern_TopInput](Tavern_TopInput.md) | `0x1402D5210` | [Errands](../areas/errands.md) | The tavern top screen's input step: rumors, errands, or leave. |
+| [TavernMenu_BuildItems](TavernMenu_BuildItems.md) | `0x1402D4C60` | [Event system](../areas/event-system.md) | Builds the item list and the window of the old tavern menu. |
 | [TavernMenu_OnCommand](TavernMenu_OnCommand.md) | `0x14019D548` | [Event system](../areas/event-system.md) | I: the tavern screens' command handler: marks a rumour or an errand as read, takes a quest rumour, and forwards the other commands of the tavern pages. |
 | [TavernRumour_IsAvailable](TavernRumour_IsAvailable.md) | `0x14036F53C` | [Event system](../areas/event-system.md) | Answers whether rumour `id` may be listed in the tavern of `town`. |
+| [TavernRumour_NotifyNew](TavernRumour_NotifyNew.md) | `0x14036F440` | [Event system](../areas/event-system.md) | Counts the rumours a town the player knows has begun to tell and queues the message about them. |
 | [TavernRumourPage_Show](TavernRumourPage_Show.md) | `0x1401A041C` | [UI framework](../areas/ui-framework.md) | Shows a rumour's text and picture. |
 | [TavernRumours_BuildList](TavernRumours_BuildList.md) | `0x14036EE50` | [Event system](../areas/event-system.md) | Builds the tavern's Rumors list: walks rumour ids 0..63, keeps the ones the current town may show, and pushes each into the list widget with its new marker. |
 | [TecFile_Parse](TecFile_Parse.md) | `0x1403A33F0` | [Graphics](../areas/graphics.md) | Parses a .tec shader technique file held in memory and fills a ShaderTechnique: the selector, program-state, program and shader-index tables, the shader reflections, one shader program object per matching program... |
@@ -3402,6 +3406,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [WorldMap_BeginAction](WorldMap_BeginAction.md) | `0x1402D0538` | [Event system](../areas/event-system.md) | Readies the world map before an action starts (a message shown, a road growing): resets the map menu's step words. |
 | [WorldMap_GuideKeyForCursor](WorldMap_GuideKeyForCursor.md) | `0x14015B970` | [Event system](../areas/event-system.md) | Returns the UIButtonGuide key of the world map footer for the location under the cursor. |
 | [WorldMap_InitLocations](WorldMap_InitLocations.md) | `0x14033EC0C` | [Event system](../areas/event-system.md) | Sets up the world-map screen: the sprite piece list, the location markers and the road markers. |
+| [WorldMap_ListArrivalChoices](WorldMap_ListArrivalChoices.md) | `0x140344A64` | [Event system](../areas/event-system.md) | Lists what a place offers the party that has just arrived for the first time. |
 | [WorldMap_MoveCursorToTown](WorldMap_MoveCursorToTown.md) | `0x1402D1778` | [Event system](../areas/event-system.md) | Moves the world-map cursor to a town from a settlement action. |
 | [WorldMap_OnBecomeTop](WorldMap_OnBecomeTop.md) | `0x1402D04B8` | [Event system](../areas/event-system.md) | Runs when the world map is the top menu again, for example when the main menu closes over it: reads the gil anew and looks for an action to run. |
 | [WorldMap_OpenBaseForTown](WorldMap_OpenBaseForTown.md) | `0x1402D1CD8` | [Event system](../areas/event-system.md) | Opens the base screen of a town from a settlement action. |
@@ -3457,6 +3462,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [WorldRoute_Search](WorldRoute_Search.md) | `0x1402471FC` | [Event system](../areas/event-system.md) | Recursive shortest-route search over the open world-map roads; keeps the best road list. |
 | [WorldSituationBalloon_Layout](WorldSituationBalloon_Layout.md) | `0x1401790BC` | [UI framework](../areas/ui-framework.md) | Places and animates the situation balloons of the current Chronicle period on the world-map board, from the WorldSituationBalloon rows. |
 | [WorldSituationBalloon_StoreAnchors](WorldSituationBalloon_StoreAnchors.md) | `0x140174878` | [UI framework](../areas/ui-framework.md) | Part of the world-map Chronicle board setup: stores the position of each balloon part the WorldSituationBalloon table names. |
+| [WorldWalk_IsHeldByEvent](WorldWalk_IsHeldByEvent.md) | `0x140247D70` | [Event system](../areas/event-system.md) | Whether the party may not leave its place by the next road of the walk because the event waiting there was put off. |
 | [WorldWalk_RunTask](WorldWalk_RunTask.md) | `0x1402482F8` | [Event system](../areas/event-system.md) | The per-frame task of a world-map walk along roads: advances the step counter, places the figure between the two end points of the stretch, loads the next stretch and ends the walk at the last one. |
 | [WorldWalk_StartSegment](WorldWalk_StartSegment.md) | `0x140341A0C` | [Event system](../areas/event-system.md) | Loads one stretch of a world-map road (the way point at index segment to the next one) into the walker: its two end points, heading and length, in either direction. |
 | [WorldWalk_UpdateFigure](WorldWalk_UpdateFigure.md) | `0x1403423B8` | [Event system](../areas/event-system.md) | Turns the walk figure's change flags into the figure's animation id and its drawn position. |

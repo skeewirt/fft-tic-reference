@@ -3,7 +3,7 @@
 - **Address:** `0x1402EE0A4`
 - **Area:** [Errands](../areas/errands.md)
 - **Prototype:** `bool Errand_IsOffered(int errand, int town)`
-- **Callers:** sub_1402EDF94, sub_140344B68, sub_14036E5DC
+- **Callers:** Errand_NotifyNew, sub_140344B68, sub_14036E5DC
 - **Callees:** EventVar_Read, Errand_IsAvailable
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -24,6 +24,7 @@ Whether an errand is offered at a town now: not dispatched, not completed, no de
 
 ## Referenced by
 
+- Called by: [Errand_NotifyNew](Errand_NotifyNew.md)
 - Observed behaviours: [ErrandStateIsSpreadOverFiveStores](../behaviors/ErrandStateIsSpreadOverFiveStores.md)
 
 ## Notes

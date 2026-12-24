@@ -3,7 +3,7 @@
 - **Address:** `0x1401DF5B4`
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `bool Town_CountsForNotices(int unused, int place)`
-- **Callers:** Tavern_HasNewEntries, sub_14028B510, sub_1402EDF94, sub_14036F440
+- **Callers:** Tavern_HasNewEntries, sub_14028B510, Errand_NotifyNew, TavernRumour_NotifyNew
 - **Callees:** EventVar_Read, SettlementEvent_EvaluateConditions
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -20,6 +20,11 @@ Whether what is new at a town (stock, rumours, errands) is told to the player.
 ## State touched
 
 - Calls: [EventVar_Read](EventVar_Read.md), [SettlementEvent_EvaluateConditions](SettlementEvent_EvaluateConditions.md)
+
+## Referenced by
+
+- Called by: [Errand_NotifyNew](Errand_NotifyNew.md), [TavernRumour_NotifyNew](TavernRumour_NotifyNew.md)
+- Observed behaviours: [TownNewsMessages](../behaviors/TownNewsMessages.md)
 
 ## Open questions
 

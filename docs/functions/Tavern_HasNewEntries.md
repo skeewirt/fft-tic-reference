@@ -25,7 +25,7 @@ I: tells whether the tavern has an entry still marked new (rumours and errands),
 ## Referenced by
 
 - Called by: [Tavern_Leave](Tavern_Leave.md), [WorldMap_ScreenInput](WorldMap_ScreenInput.md)
-- Observed behaviours: [PoachersDenNewFlags](../behaviors/PoachersDenNewFlags.md), [RumourNewFlagsAreIndexedByTheLowByteOfTheId](../behaviors/RumourNewFlagsAreIndexedByTheLowByteOfTheId.md), [ScreenMusicComesFromBGMTransitionRows](../behaviors/ScreenMusicComesFromBGMTransitionRows.md)
+- Observed behaviours: [PoachersDenNewFlags](../behaviors/PoachersDenNewFlags.md), [RumourNewFlagsAreIndexedByTheLowByteOfTheId](../behaviors/RumourNewFlagsAreIndexedByTheLowByteOfTheId.md), [ScreenMusicComesFromBGMTransitionRows](../behaviors/ScreenMusicComesFromBGMTransitionRows.md), [TownNewsMessages](../behaviors/TownNewsMessages.md)
 
 ## Notes
 

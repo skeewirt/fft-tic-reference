@@ -3,7 +3,7 @@
 - **Address:** `0x140379C68`
 - **Area:** [Graphics](../areas/graphics.md)
 - **Prototype:** `__int64 __fastcall WinRec_PutText(int rec, int textRef, __int64 point, int buffer)`
-- **Callers:** PagedText_DrawPage, sub_1402D4C60, sub_1402F1690, sub_140318A1C (four calls), sub_14036A294 (four calls), EventVarEditor_DrawPage, sub_140371550 (four calls), sub_140374B50, sub_140377118, sub_140379CCC, __ld12mul_2 (three calls)
+- **Callers:** PagedText_DrawPage, TavernMenu_BuildItems, sub_1402F1690, sub_140318A1C (four calls), sub_14036A294 (four calls), EventVarEditor_DrawPage, sub_140371550 (four calls), sub_140374B50, sub_140377118, sub_140379CCC, __ld12mul_2 (three calls)
 - **Callees:** sub_1402EC9D0
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -24,7 +24,7 @@ Draws a message into a window record: hands the text reference, a target buffer 
 
 ## Referenced by
 
-- Called by: [EventVarEditor_DrawPage](EventVarEditor_DrawPage.md), [PagedText_DrawPage](PagedText_DrawPage.md), [sub_14036A294](sub_14036A294.md), [sub_140371550](sub_140371550.md)
+- Called by: [EventVarEditor_DrawPage](EventVarEditor_DrawPage.md), [PagedText_DrawPage](PagedText_DrawPage.md), [TavernMenu_BuildItems](TavernMenu_BuildItems.md), [sub_14036A294](sub_14036A294.md), [sub_140371550](sub_140371550.md)
 
 ## Notes
 

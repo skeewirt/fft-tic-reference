@@ -21,6 +21,10 @@ The world map's travel command: starts the story event waiting where Ramza stand
 
 - Calls: [SettlementEvent_EvaluateConditions](SettlementEvent_EvaluateConditions.md), [EventId_IsContinuousBattle](EventId_IsContinuousBattle.md), [ContinuousBattle_Begin](ContinuousBattle_Begin.md), [SortieConfirm_GetRow](SortieConfirm_GetRow.md), [WorldMap_StartEventHere](WorldMap_StartEventHere.md), [EventVar_Write](EventVar_Write.md), [WorldRoute_Search](WorldRoute_Search.md), [WorldWalk_StartSegment](WorldWalk_StartSegment.md)
 
+## Referenced by
+
+- Observed behaviours: [WorldMapEventPutOff](../behaviors/WorldMapEventPutOff.md)
+
 ## Notes
 
 Was sub_140247E8C. Read up to the start of the walk; the branch that refuses a walk (ConfirmWindow_ShowHide) was not followed.

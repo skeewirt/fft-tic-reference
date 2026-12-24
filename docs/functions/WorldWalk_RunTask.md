@@ -32,6 +32,7 @@ The per-frame task of a world-map walk along roads: advances the step counter, p
 ## Referenced by
 
 - Appears in flows: [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md), [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md)
+- Observed behaviours: [WorldMapEventPutOff](../behaviors/WorldMapEventPutOff.md)
 
 ## Notes
 

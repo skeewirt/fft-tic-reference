@@ -3,7 +3,7 @@
 - **Address:** `0x140379AAC`
 - **Area:** [Graphics](../areas/graphics.md)
 - **Prototype:** `__int64 __fastcall WinRec_SetRect(int rec, RECT16 rect, unsigned int page, __int64 extra)`
-- **Callers:** PagedText_DrawPage, sub_1402D4C60, sub_140318A1C, sub_14036A294, EventVarEditor_DrawPage, sub_140371550, sub_140373BB0, sub_140374B50, sub_140377118, sub_140379CCC, __ld12mul_2
+- **Callers:** PagedText_DrawPage, TavernMenu_BuildItems, sub_140318A1C, sub_14036A294, EventVarEditor_DrawPage, sub_140371550, sub_140373BB0, sub_140374B50, sub_140377118, sub_140379CCC, __ld12mul_2
 - **Callees:** WinRec_PageToVramPoint, sub_1402B4F0C
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -26,7 +26,7 @@ Fills one window record from a rectangle and a texture page number, derives the 
 
 ## Referenced by
 
-- Called by: [EventVarEditor_DrawPage](EventVarEditor_DrawPage.md), [PagedText_DrawPage](PagedText_DrawPage.md), [sub_14036A294](sub_14036A294.md), [sub_140371550](sub_140371550.md), [sub_140373BB0](sub_140373BB0.md)
+- Called by: [EventVarEditor_DrawPage](EventVarEditor_DrawPage.md), [PagedText_DrawPage](PagedText_DrawPage.md), [TavernMenu_BuildItems](TavernMenu_BuildItems.md), [sub_14036A294](sub_14036A294.md), [sub_140371550](sub_140371550.md), [sub_140373BB0](sub_140373BB0.md)
 
 ## Notes
 

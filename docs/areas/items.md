@@ -84,7 +84,7 @@ Functions: 113, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [sub_140287D9C](../functions/sub_140287D9C.md) | `0x140287D9C` | Builds the Outfitter's candidate list for the selected unit and shop: five category lists are merged, ordered, and the first four output words are marked with bit 15 when they differ from the live and override words. |
 | [sub_14028B180](../functions/sub_14028B180.md) | `0x14028B180` | Compares two item ids by one named record field and returns a signed ordering value. |
 | [sub_14028B354](../functions/sub_14028B354.md) | `0x14028B354` | Produces the numeric sort key of one item for one field. |
-| [sub_14028B510](../functions/sub_14028B510.md) | `0x14028B510` | Marks the items sold in any open shop. |
+| [sub_14028B510](../functions/sub_14028B510.md) | `0x14028B510` | Counts the items the shops of the towns the player knows have begun to sell and queues the message about them. |
 | [sub_1402B89F8](../functions/sub_1402B89F8.md) | `0x1402B89F8` | Returns the Item row byte +0x1A (column noun_class_2) of an item, or -1 when the row is missing. |
 | [sub_1402B8D3C](../functions/sub_1402B8D3C.md) | `0x1402B8D3C` | Returns the 2-byte head / body sub-record (added to the unit's max HP / MP, capped 999: Unit_ApplyEquipment), or null when the item is not of this kind. |
 | [sub_1402B8E04](../functions/sub_1402B8E04.md) | `0x1402B8E04` | Returns the 3-byte usable-item sub-record (I: formula, amount, status record index into the 6-byte table at 0x14080FBA0), or null when the item is not of this kind. |
@@ -104,7 +104,7 @@ Functions: 113, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [sub_14033FB84](../functions/sub_14033FB84.md) | `0x14033FB84` | Re-initialises a block of small per-entity records and clears a 0xA0-byte area beside them; it is called from the main loop. |
 | [sub_140344B68](../functions/sub_140344B68.md) | `0x140344B68` | World-map / shop update (large); the part studied decides whether a shop has new items. |
 | [sub_140345FE4](../functions/sub_140345FE4.md) | `0x140345FE4` | Opens the shop: it resets the three shop counters, reads the shop id, selects its 0x5C-byte record and starts the shop task. |
-| [sub_140346524](../functions/sub_140346524.md) | `0x140346524` | Clears the shop "new" badges and the poach "new" marks after the player has been through a shop or the den. |
+| [sub_140346524](../functions/sub_140346524.md) | `0x140346524` | Tells the player what is new in the towns: stock, rumours, errands, and the poached goods' marks. |
 | [sub_14036A924](../functions/sub_14036A924.md) | `0x14036A924` | Returns the party's total holding of the item in the currently selected shop list row. |
 | [sub_14036A95C](../functions/sub_14036A95C.md) | `0x14036A95C` | Returns how many copies of the selected shop row's item the party has equipped. |
 | [sub_14036A994](../functions/sub_14036A994.md) | `0x14036A994` | Returns the price of the item in a shop list row, with the list's cannot-equip flag reported separately. |

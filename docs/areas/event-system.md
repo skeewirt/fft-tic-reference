@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 366, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 48, Tables: 29.
+Functions: 372, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 51, Tables: 29.
 
-## Functions (366)
+## Functions (372)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -27,6 +27,8 @@ Functions: 366, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [DspDesc_Vfunc24](../functions/DspDesc_Vfunc24.md) | `0x1406024EC` | Slot 3 of the descriptor table at 0x14065CB00: calls the object's virtual function at offset 24. |
 | [DspDesc_Vfunc32](../functions/DspDesc_Vfunc32.md) | `0x140608AE4` | Slot 4 of the descriptor table at 0x14065CB00: calls the object's virtual function at offset 32 with the fields of an input block and an output block. |
 | [DspDesc_Vfunc40](../functions/DspDesc_Vfunc40.md) | `0x140463CB8` | Slot 8 of the descriptor table at 0x14065CB00: calls the object's virtual function at offset 40. |
+| [Errand_IsAnnounced](../functions/Errand_IsAnnounced.md) | `0x1402EDF58` | Whether a new errand is told to the player. |
+| [Errand_NotifyNew](../functions/Errand_NotifyNew.md) | `0x1402EDF94` | Counts the errands a town the player knows has begun to offer and queues the message about them. |
 | [EventAngle_Quantize](../functions/EventAngle_Quantize.md) | `0x140240408` | Stores a copy of an angle rounded down to a multiple of 4096 in a global, for angles from -16384 to 16383. |
 | [EventBlock_ApplyOperands](../functions/EventBlock_ApplyOperands.md) | `0x1402355E0` | The callback installed by opcode 0x28: resolves the unit named by its operands and gives it a 128-byte block, a doubled count and a fixed value, using a block helper. |
 | [EventCamera_MoveTask](../functions/EventCamera_MoveTask.md) | `0x1402401A8` | The task started by event opcode 0x1B: moves the camera from its current state to six target values over a number of frames. |
@@ -333,8 +335,10 @@ Functions: 366, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [SubtitlesTimeline_SetText](../functions/SubtitlesTimeline_SetText.md) | `0x1401816FC` | Sets the text of the subtitle component a UISubtitlesTimeline row names. |
 | [Tavern_HasNewEntries](../functions/Tavern_HasNewEntries.md) | `0x140344B68` | I: tells whether the tavern has an entry still marked new (rumours and errands), for the marker of the town menu. |
 | [Tavern_Leave](../functions/Tavern_Leave.md) | `0x1402D50E4` | Closes the tavern and brings the town menu back. |
+| [TavernMenu_BuildItems](../functions/TavernMenu_BuildItems.md) | `0x1402D4C60` | Builds the item list and the window of the old tavern menu. |
 | [TavernMenu_OnCommand](../functions/TavernMenu_OnCommand.md) | `0x14019D548` | I: the tavern screens' command handler: marks a rumour or an errand as read, takes a quest rumour, and forwards the other commands of the tavern pages. |
 | [TavernRumour_IsAvailable](../functions/TavernRumour_IsAvailable.md) | `0x14036F53C` | Answers whether rumour `id` may be listed in the tavern of `town`. |
+| [TavernRumour_NotifyNew](../functions/TavernRumour_NotifyNew.md) | `0x14036F440` | Counts the rumours a town the player knows has begun to tell and queues the message about them. |
 | [TavernRumours_BuildList](../functions/TavernRumours_BuildList.md) | `0x14036EE50` | Builds the tavern's Rumors list: walks rumour ids 0..63, keeps the ones the current town may show, and pushes each into the list widget with its new marker. |
 | [Town_CountsForNotices](../functions/Town_CountsForNotices.md) | `0x1401DF5B4` | Whether what is new at a town (stock, rumours, errands) is told to the player. |
 | [Town_IsMarked](../functions/Town_IsMarked.md) | `0x1401DF4F0` | Tells whether a town carries the 'marked' state that settlement opcode 42 tests. |
@@ -355,6 +359,7 @@ Functions: 366, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [WorldMap_BeginAction](../functions/WorldMap_BeginAction.md) | `0x1402D0538` | Readies the world map before an action starts (a message shown, a road growing): resets the map menu's step words. |
 | [WorldMap_GuideKeyForCursor](../functions/WorldMap_GuideKeyForCursor.md) | `0x14015B970` | Returns the UIButtonGuide key of the world map footer for the location under the cursor. |
 | [WorldMap_InitLocations](../functions/WorldMap_InitLocations.md) | `0x14033EC0C` | Sets up the world-map screen: the sprite piece list, the location markers and the road markers. |
+| [WorldMap_ListArrivalChoices](../functions/WorldMap_ListArrivalChoices.md) | `0x140344A64` | Lists what a place offers the party that has just arrived for the first time. |
 | [WorldMap_MoveCursorToTown](../functions/WorldMap_MoveCursorToTown.md) | `0x1402D1778` | Moves the world-map cursor to a town from a settlement action. |
 | [WorldMap_OnBecomeTop](../functions/WorldMap_OnBecomeTop.md) | `0x1402D04B8` | Runs when the world map is the top menu again, for example when the main menu closes over it: reads the gil anew and looks for an action to run. |
 | [WorldMap_OpenBaseForTown](../functions/WorldMap_OpenBaseForTown.md) | `0x1402D1CD8` | Opens the base screen of a town from a settlement action. |
@@ -370,6 +375,7 @@ Functions: 366, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [WorldRoad_FindByTowns](../functions/WorldRoad_FindByTowns.md) | `0x140341B64` | Finds the road between two towns and prepares its animation data. |
 | [WorldRoads_BuildMarkers](../functions/WorldRoads_BuildMarkers.md) | `0x140341788` | Builds the drawable marker points of every open road on the world map. |
 | [WorldRoute_Search](../functions/WorldRoute_Search.md) | `0x1402471FC` | Recursive shortest-route search over the open world-map roads; keeps the best road list. |
+| [WorldWalk_IsHeldByEvent](../functions/WorldWalk_IsHeldByEvent.md) | `0x140247D70` | Whether the party may not leave its place by the next road of the walk because the event waiting there was put off. |
 | [WorldWalk_RunTask](../functions/WorldWalk_RunTask.md) | `0x1402482F8` | The per-frame task of a world-map walk along roads: advances the step counter, places the figure between the two end points of the stretch, loads the next stretch and ends the walk at the last one. |
 | [WorldWalk_StartSegment](../functions/WorldWalk_StartSegment.md) | `0x140341A0C` | Loads one stretch of a world-map road (the way point at index segment to the next one) into the walker: its two end points, heading and length, in either direction. |
 | [WorldWalk_UpdateFigure](../functions/WorldWalk_UpdateFigure.md) | `0x1403423B8` | Turns the walk figure's change flags into the figure's animation id and its drawn position. |
@@ -467,7 +473,7 @@ Functions: 366, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [WorldMapStoryEventFlow](../flows/WorldMapStoryEventFlow.md) | How the world map starts a story event and what its scene plays. |
 | [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md) | How the figure walks a road: a stretch is loaded, the step counter runs to its length, the next stretch is loaded, the last one ends the walk. |
 
-## Observed behaviours (48)
+## Observed behaviours (51)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -476,6 +482,7 @@ Functions: 366, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [CaptionLinkKinds](../behaviors/CaptionLinkKinds.md) | engine (event captions) | A Caption row's link word decides what kind of caption an event shows. |
 | [ChapterPictureFromChapterFile](../behaviors/ChapterPictureFromChapterFile.md) | engine (chapter title pictures) | A ChapterFile row tells the chapter intro whether to show a chapter picture and which picture index to use. |
 | [EntryRowMarksEventSkipOnce](../behaviors/EntryRowMarksEventSkipOnce.md) | engine (event skip) | An entry override row can mark its battle's events as skippable only once: the interpreter checks bytes +0x93, +0x94 and +0x95 of the battle's first row along with the EventId skip-once byte. |
+| [ErrandTownIsAByte](../behaviors/ErrandTownIsAByte.md) | engine (errands) | An errand under way remembers the town it was sent from in one byte. |
 | [EventConditionTablesAreByteCode](../behaviors/EventConditionTablesAreByteCode.md) | engine (EnhancedBattleEvent, EnhancedWorldEvent) | Both condition tables are byte-code built from rows: a row is one word (the opcode) plus the argument columns that opcode uses; an entry is an AND chain that ends at the first false test or at an action. |
 | [EventIdFlagColumns](../behaviors/EventIdFlagColumns.md) | engine (EventId table) | The read EventId columns and what the code does with them: message_group (message loading), skip_fixup (a fix-up of a skipped event), no_weather_sound, no_story_prompt, no_turn_voice, sead_state_parameter. |
 | [EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping](../behaviors/EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping.md) | engine (event script load, EventId table) | When the current event changes and skipping is enabled, EventScript_LoadCurrent looks up the EventId row (data table 156) of the event number and reads its byte +32 without testing the lookup result: an event number... |
@@ -513,12 +520,14 @@ Functions: 366, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [TavernRumoursListGossipRowsByIdTownMaskAndUnlockVariable](../behaviors/TavernRumoursListGossipRowsByIdTownMaskAndUnlockVariable.md) | engine (tavern rumours) | The tavern's Rumors list holds the nxd Gossip rows whose ids pass an availability test: ids 0..63 are walked; an id is listed when its Gossip row exists, its condition is met, and either its Gossip flag is set or the... |
 | [TestBattleModeVariable510](../behaviors/TestBattleModeVariable510.md) | engine (battle set-up) | Variable 510 marks a test battle started from the old world menu's map number entry; several battle set-up steps read it and take a shortened path. |
 | [TodaysCalendarDateIsHeldInEventVariables46And47](../behaviors/TodaysCalendarDateIsHeldInEventVariables46And47.md) | engine (calendar) | The calendar's current month and day are event variables 46 (month 1..12) and 47 (day). |
+| [TownNewsMessages](../behaviors/TownNewsMessages.md) | engine (world map) | The messages that tell of new stock, rumours and errands when the world map comes up: each is counted over the game's own towns only. |
 | [TrackedDateCountersAreCopiedBySixteenByteMovesInFiveSequences](../behaviors/TrackedDateCountersAreCopiedBySixteenByteMovesInFiveSequences.md) | engine (calendar counters) | Outside the two counting loops, the 64 counter bytes are moved only by sequences of four 16-byte moves: the save pack and unpack, the checkpoint writer and reader, the battle capture's errand-state copy in both... |
 | [TrackedDateCountersAreCountedByTwoFunctionsAndShownByTheLevelListPage](../behaviors/TrackedDateCountersAreCountedByTwoFunctionsAndShownByTheLevelListPage.md) | engine (calendar counters, second tavern list) | Each of 64 tracked date slots owns one counter byte (cap 99) in a 64-byte block; the daily calendar tick and the jump by N days count a slot when its date is reached; the page of the second tavern list prints the... |
 | [TrackedDateLoopsVisitEverySlotBelowTheirBoundAndTheJumpAddsTheYearsToEachOne](../behaviors/TrackedDateLoopsVisitEverySlotBelowTheirBoundAndTheJumpAddsTheYearsToEachOne.md) | engine (calendar counters) | The daily tick and the jump by N days walk the slots from 1 (the tick) or 0 (the jump) up to a bound of 64 and treat every slot they visit alike: the tick counts a slot whose pair equals today, the jump adds the... |
 | [UserSituationRowHasThreeCheckSlots](../behaviors/UserSituationRowHasThreeCheckSlots.md) | engine (conditions) | A UserSituation entry holds exactly three check slots; each slot has a check type, a subject, a second subject, two values and a blocking result. |
 | [VoiceBankIndex](../behaviors/VoiceBankIndex.md) | sound/voice/*.sab, nxd.VoicePattern, nxd.UnitVoice, nxd.BattleVoice, nxd.FacilityVoicePattern, nxd.BattleVoiceGroupRate and the text tables | The 14,355 voice banks are 171 multi-cue unlines banks (sparse cue slots with 1..10 takes) and 14,051 per-line banks (one sound each); 14,208 PZD voiced lines map to them, including 6,783... |
 | [WeatherBySeasonIndexing](../behaviors/WeatherBySeasonIndexing.md) | engine (weather table, 56 bytes) | How WorldWeather_Update indexes its table: boundaries at +48, season picks, adjustments in a 4 x 10 block. |
+| [WorldMapEventPutOff](../behaviors/WorldMapEventPutOff.md) | engine (world map) | What the world map remembers of a story event the player has put off (Cancel in the window before a battle): where it waits and by which road the party came, so that only the way back is open. |
 
 ## Tables (29)
 

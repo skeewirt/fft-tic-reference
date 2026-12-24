@@ -27,7 +27,7 @@ Opens the sortie confirm window for a battle when its SortieConfirm row asks for
 ## Referenced by
 
 - Called by: [WorldWalk_RunTask](WorldWalk_RunTask.md)
-- Observed behaviours: [SortieConfirmButtonListUsesRowZeroOnly](../behaviors/SortieConfirmButtonListUsesRowZeroOnly.md)
+- Observed behaviours: [SortieConfirmButtonListUsesRowZeroOnly](../behaviors/SortieConfirmButtonListUsesRowZeroOnly.md), [WorldMapEventPutOff](../behaviors/WorldMapEventPutOff.md)
 
 ## Open questions
 

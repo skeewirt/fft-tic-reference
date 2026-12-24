@@ -25,7 +25,7 @@ Answers whether rumour `id` may be listed in the tavern of `town`.
 
 ## Referenced by
 
-- Called by: [TavernRumours_BuildList](TavernRumours_BuildList.md), [Tavern_HasNewEntries](Tavern_HasNewEntries.md)
+- Called by: [TavernRumour_NotifyNew](TavernRumour_NotifyNew.md), [TavernRumours_BuildList](TavernRumours_BuildList.md), [Tavern_HasNewEntries](Tavern_HasNewEntries.md)
 - Observed behaviours: [TavernRumoursListGossipRowsByIdTownMaskAndUnlockVariable](../behaviors/TavernRumoursListGossipRowsByIdTownMaskAndUnlockVariable.md)
 
 ## Notes

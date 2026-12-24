@@ -19,6 +19,7 @@ Tells whether a town has an errand under way or a report waiting.
 ## Referenced by
 
 - Called by: [WorldMap_RefreshLocation](WorldMap_RefreshLocation.md)
+- Observed behaviours: [ErrandTownIsAByte](../behaviors/ErrandTownIsAByte.md)
 
 ## Open questions
 
