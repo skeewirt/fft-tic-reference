@@ -22,7 +22,7 @@ Copies a C string of at most 64 characters into a 64-byte fixed string.
 
 ## Referenced by
 
-- Called by: [EquipNotice_FillRemovedRow](EquipNotice_FillRemovedRow.md), [RosterCell_RefreshUnit](RosterCell_RefreshUnit.md), [UnitInfo_FillFromBattleUnit](UnitInfo_FillFromBattleUnit.md)
+- Called by: [EquipNotice_FillRemovedRow](EquipNotice_FillRemovedRow.md), [RosterCell_RefreshUnit](RosterCell_RefreshUnit.md), [UnitInfo_FillFromBattleUnit](UnitInfo_FillFromBattleUnit.md), [sub_1402C1310](sub_1402C1310.md)
 
 ## Notes
 

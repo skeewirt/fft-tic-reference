@@ -35,7 +35,7 @@ the 0x141876E90 panel block and the 0x141876C80 tail record, then rebuilds the j
 
 ## State touched
 
-- Calls: [sub_1402855F0](sub_1402855F0.md), [JobTree_FillJobRecords](JobTree_FillJobRecords.md)
+- Calls: [sub_1402855F0](sub_1402855F0.md), [sub_1402C1310](sub_1402C1310.md), [JobTree_FillJobRecords](JobTree_FillJobRecords.md)
 - Reads: [g_CharaRenderMgr](../globals/g_CharaRenderMgr.md), [g_PartyCount](../globals/g_PartyCount.md), [g_PartyUnits](../globals/g_PartyUnits.md)
 - Writes: [xmmword_141876E90](../globals/xmmword_141876E90.md)
 

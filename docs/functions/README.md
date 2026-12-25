@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3481 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3483 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -2756,9 +2756,11 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_1402BAB78](sub_1402BAB78.md) | `0x1402BAB78` | [Event system](../areas/event-system.md) | Applies the pending music request: starts the requested track, stops the current one, and runs the pending fade. |
 | [sub_1402BBBCC](sub_1402BBBCC.md) | `0x1402BBBCC` | [UI framework](../areas/ui-framework.md) | The equip screen's confirm/refresh path. |
 | [sub_1402C0554](sub_1402C0554.md) | `0x1402C0554` | [UI framework](../areas/ui-framework.md) | Restores a list's cursor when the list is built again: it reads the list's saved entry (row, scroll, word) from the table at word_143760800 and puts the cursor back on the row that holds the saved word. |
+| [sub_1402C1310](sub_1402C1310.md) | `0x1402C1310` | [Job data](../areas/job-data.md) | Fills the unit header (face, name, level, HP, MP, job, job level, JP) from a party record handed over in copied parts. |
 | [sub_1402C1628](sub_1402C1628.md) | `0x1402C1628` | [Job data](../areas/job-data.md) | Fills a unit's stat summary from a party record handed over in the same three copied parts as sub_1402C185C. |
 | [sub_1402C185C](sub_1402C185C.md) | `0x1402C185C` | [Job data](../areas/job-data.md) | Builds a unit's detail panel (job line, icon, equipment, ability names) from a party record handed over in three copied parts. |
 | [sub_1402C20F0](sub_1402C20F0.md) | `0x1402C20F0` | [UI framework](../areas/ui-framework.md) | Applies an item id to the first slot that does not already hold it and updates the equip block and the stat readout. |
+| [sub_1402C33D0](sub_1402C33D0.md) | `0x1402C33D0` | [Job data](../areas/job-data.md) | Shows one party record on a unit page: copies it to the stack in parts and fills the header and the card from the copies. |
 | [sub_1402C4D1C](sub_1402C4D1C.md) | `0x1402C4D1C` | [Battle](../areas/battle.md) | One of the battle unit panel builders: it fills the panel rows for a unit's equipment from the unit's item slots. |
 | [sub_1402C53F0](sub_1402C53F0.md) | `0x1402C53F0` | [Battle](../areas/battle.md) | Run as a task by EventMode_DispatchTask; the part read picks the top unit of the placed party for a result page. |
 | [sub_1402C8010](sub_1402C8010.md) | `0x1402C8010` | [Items and shops](../areas/items.md) | Sells the equipment a unit owns beyond the 99-per-item cap, the equip-side twin of the inventory overflow pass. |

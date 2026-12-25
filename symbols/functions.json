@@ -10826,7 +10826,6 @@
             "mnemonics": "sha256:c93e4d4e2d0812673814ad62e1c38d8117d306569931d8c8cd26c1cc59c1f790",
             "size": 1718
           },
-          "nargs": 1,
           "rva": "0x1f014c",
           "size": 1718
         }
@@ -59252,6 +59251,24 @@
       },
       "doc": "docs/functions/sub_1402C0554.md"
     },
+    "sub_1402C1310": {
+      "area": "job-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 12,
+            "calls": "sha256:e36beeadc9b8f7b011e0790e780ab4a9af5212928bfc89b645003c9f2d05ce13",
+            "insn_count": 48,
+            "mnemonics": "sha256:84878d708f70bd80ee93d139ec53822102cfc123314c13f0d115953b265d145e",
+            "size": 791
+          },
+          "nargs": 5,
+          "rva": "0x2c1310",
+          "size": 791
+        }
+      },
+      "doc": "docs/functions/sub_1402C1310.md"
+    },
     "sub_1402C1628": {
       "area": "job-data",
       "builds": {
@@ -59305,6 +59322,24 @@
         }
       },
       "doc": "docs/functions/sub_1402C20F0.md"
+    },
+    "sub_1402C33D0": {
+      "area": "job-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:0c3e1d5e466a4dc1ceb9443212307209bcd38031b1add1d0b232191ec9824939",
+            "insn_count": 48,
+            "mnemonics": "sha256:85919be55024040866bdf2fb723e5fe87588d8730dd3d3935b3336ae411d52bf",
+            "size": 289
+          },
+          "nargs": 4,
+          "rva": "0x2c33d0",
+          "size": 289
+        }
+      },
+      "doc": "docs/functions/sub_1402C33D0.md"
     },
     "sub_1402C4D1C": {
       "area": "battle",

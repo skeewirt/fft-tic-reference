@@ -2,9 +2,9 @@
 
 Job table accessors, job records, skillsets, learning and job icon paths.
 
-Functions: 51, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 37, Tables: 15.
+Functions: 53, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 37, Tables: 15.
 
-## Functions (51)
+## Functions (53)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -49,8 +49,10 @@ Functions: 51, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed beh
 | [sub_14028668C](../functions/sub_14028668C.md) | `0x14028668C` | Builds the job list of a unit given as a work record (C), not a party index: it points the bit reader at the work record's unlock mask and calls JobList_Build in mode 1, so the result holds only the jobs the unit has... |
 | [sub_140286A78](../functions/sub_140286A78.md) | `0x140286A78` | Collects the abilities of a party unit's current job into the list buffer used by the job screen, marking each entry that is available to the unit. |
 | [sub_14028A8B0](../functions/sub_14028A8B0.md) | `0x14028A8B0` | Builds the ability list of a job-screen ability page for the selected party unit: the rows of the unit's own job plus the jobs 75..92, optionally sorted by a name-row order key. |
+| [sub_1402C1310](../functions/sub_1402C1310.md) | `0x1402C1310` | Fills the unit header (face, name, level, HP, MP, job, job level, JP) from a party record handed over in copied parts. |
 | [sub_1402C1628](../functions/sub_1402C1628.md) | `0x1402C1628` | Fills a unit's stat summary from a party record handed over in the same three copied parts as sub_1402C185C. |
 | [sub_1402C185C](../functions/sub_1402C185C.md) | `0x1402C185C` | Builds a unit's detail panel (job line, icon, equipment, ability names) from a party record handed over in three copied parts. |
+| [sub_1402C33D0](../functions/sub_1402C33D0.md) | `0x1402C33D0` | Shows one party record on a unit page: copies it to the stack in parts and fills the header and the card from the copies. |
 | [sub_140366FE0](../functions/sub_140366FE0.md) | `0x140366FE0` | The job screen's per-frame update: it tracks the selected unit and row, rebuilds the ability rows for the unit's job, handles input on the ability and equipment lists, and refreshes the detail panel. |
 | [Unit_AwardJobJp](../functions/Unit_AwardJobJp.md) | `0x140283664` | Adds JP to one job of a battle unit: current JP and total JP (both capped at 9999), recomputes the job's level from the total and rebuilds the unit's unlock mask. |
 | [Unit_CollectJobSkillsetPairs](../functions/Unit_CollectJobSkillsetPairs.md) | `0x14028A7C0` | Lists (job, skillset) pairs of the jobs a party unit can take as its secondary skill: 8-byte entries, 0xFFFF in the second word ends the list. |

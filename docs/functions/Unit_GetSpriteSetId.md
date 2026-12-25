@@ -34,7 +34,7 @@ Resolves a unit's sprite number for the event and scene code. In scenes of a few
 ## Referenced by
 
 - Appears in flows: [PartyMenuFaceChain](../flows/PartyMenuFaceChain.md), [PartyMenuFaceChain](../flows/PartyMenuFaceChain.md)
-- Called by: [EventScene_QueueHelpText](EventScene_QueueHelpText.md)
+- Called by: [EventScene_QueueHelpText](EventScene_QueueHelpText.md), [sub_1402C1310](sub_1402C1310.md)
 - Observed behaviours: [ClassicSpriteFilesByNumber](../behaviors/ClassicSpriteFilesByNumber.md), [FaceNumberCapsClipRawCodesToo](../behaviors/FaceNumberCapsClipRawCodesToo.md), [GenericUnitSpriteNumberFromJob](../behaviors/GenericUnitSpriteNumberFromJob.md), [LookSitesUseTheSaveRecordNotTheSlot](../behaviors/LookSitesUseTheSaveRecordNotTheSlot.md), [NamedCharactersKeepTheirOwnLookWhateverTheirJob](../behaviors/NamedCharactersKeepTheirOwnLookWhateverTheirJob.md), [PortraitCodeIsAByteOnTheSaveRecordPath](../behaviors/PortraitCodeIsAByteOnTheSaveRecordPath.md), [SpriteTablesCanLiveInBlocksOf1300Rows](../behaviors/SpriteTablesCanLiveInBlocksOf1300Rows.md), [SpriteTablesEndAtSprite169](../behaviors/SpriteTablesEndAtSprite169.md), [UnitFaceFromSpriteNumber](../behaviors/UnitFaceFromSpriteNumber.md)
 - Reads tables: [PortraitCodes](../tables/PortraitCodes.md)
 - Resolves registries: [SpriteNumberTables](../registries/SpriteNumberTables.md)

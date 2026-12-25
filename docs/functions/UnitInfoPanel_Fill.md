@@ -26,7 +26,7 @@ Writes one unit's figures into a unit panel: face, name and job line, level, EXP
 
 ## Referenced by
 
-- Called by: [BattleMain_UpdateFrame](BattleMain_UpdateFrame.md)
+- Called by: [BattleMain_UpdateFrame](BattleMain_UpdateFrame.md), [sub_1402C1310](sub_1402C1310.md)
 
 ## Open questions
 
