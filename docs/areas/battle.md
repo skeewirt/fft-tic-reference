@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 765, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 175, Tables: 94.
+Functions: 765, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 176, Tables: 94.
 
 ## Functions (765)
 
@@ -981,7 +981,7 @@ Functions: 765, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (175)
+## Observed behaviours (176)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1055,6 +1055,7 @@ Functions: 765, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [EnhancedBattleMapFilesAreNamedByMapId](../behaviors/EnhancedBattleMapFilesAreNamedByMapId.md) | engine (enhanced renderer map load) | The enhanced renderer loads the battle map's mesh and animation by file name built from the map id (three digits at least), and reads one row of the data table 'Map' (registry table 60, keys 0..128) by the map id for... |
 | [EntryUnitsCarryVictorySpoils](../behaviors/EntryUnitsCarryVictorySpoils.md) | engine (scripted battle entries) | Each unit of a scripted battle can carry one item and some gil that the party gets when the battle is won; the battle also pays gil for the levels of the units it placed on the enemy side. |
 | [EntryUnitsShareADistinctLookBudget](../behaviors/EntryUnitsShareADistinctLookBudget.md) | engine (scripted battle spawn) | While the 16 entry units of a battle are placed, two budgets drop units: at most 9 minus scene variable 57 distinct sprite numbers (the battle's unique-sprite limit of 9 when the variable is 0) and at most 16 minus... |
+| [EquipCategory0IsBareHands](../behaviors/EquipCategory0IsBareHands.md) | engine (items, battle formulas) | Equipment category 0 is bare hands. |
 | [EquipCategory35IsAWiredSwordKind](../behaviors/EquipCategory35IsAWiredSwordKind.md) | engine (items, battle formulas, menus) | Equipment category 35 has no stock item, but the code treats it as a kind of sword: it draws and sounds as a sword, counts as a sword for the sword flag, and the weapon formula gives it its own attack value, physical... |
 | [EventUnitFaceOfAScenarioRecord](../behaviors/EventUnitFaceOfAScenarioRecord.md) | engine (turn panel portrait) | A scenario setup record can name one event unit and a portrait code: the turn panel shows that unit's small face with the code instead of the face of its look. |
 | [EveryUnitStartsABattleAtCtZero](../behaviors/EveryUnitStartsABattleAtCtZero.md) | engine | Every unit starts a battle with CT 0; the first turn goes to whoever reaches 100 first, so by Speed. |

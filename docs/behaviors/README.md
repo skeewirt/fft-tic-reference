@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-538 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+539 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -153,6 +153,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [EntryUnitsShareADistinctLookBudget](EntryUnitsShareADistinctLookBudget.md) | engine (scripted battle spawn) | While the 16 entry units of a battle are placed, two budgets drop units: at most 9 minus scene variable 57 distinct sprite numbers (the battle's unique-sprite limit of 9 when the variable is 0) and at most 16 minus... |
 | [EquipCardRowIsTheSlotIndex](EquipCardRowIsTheSlotIndex.md) | engine (Status screen, Equip & Abilities) | On the Equip & Abilities card the cursor row is used directly as the slot: rows 0..4 are the item words +84 + 2 * row of the selected party unit's menu record, rows 5..9 its ability words (the same word array: +84 +... |
 | [EquipCardSlotSymbolsAreSheetParts](EquipCardSlotSymbolsAreSheetParts.md) | engine (Status screen, Equip & Abilities) | A card row's slot symbol is one part of the parts sheet ui_common_icon_ability_equip_uitx: the row's symbol node (the card's IconAbilityEquip component) draws the part whose number is written at its +0xF8, taken from... |
+| [EquipCategory0IsBareHands](EquipCategory0IsBareHands.md) | engine (items, battle formulas) | Equipment category 0 is bare hands. |
 | [EquipCategory35IsAWiredSwordKind](EquipCategory35IsAWiredSwordKind.md) | engine (items, battle formulas, menus) | Equipment category 35 has no stock item, but the code treats it as a kind of sword: it draws and sounds as a sword, counts as a sword for the sword flag, and the weapon formula gives it its own attack value, physical... |
 | [EquipDetailCategoryFilter](EquipDetailCategoryFilter.md) | engine (UIStatusEffectCategory, UIElementAttribute) | How the help page builders filter the status and element lines by category group. |
 | [EquipDetailParameterLists](EquipDetailParameterLists.md) | engine (UIUnitStatusNumParam, UIEquipDetailNumParam) | How the equipment detail parameter rows (table 198) reach the two status parameter tables (197) and the screen. |
