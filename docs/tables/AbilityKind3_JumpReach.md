@@ -19,6 +19,10 @@ Horizontal and vertical reach of each Jump ability. The real array starts at the
 
 - V: sub_14027F270 uses it to light the reachable tiles of Jump abilities.
 
+## Referenced by
+
+- Observed behaviours: [JumpReachTakesTheLargest](../behaviors/JumpReachTakesTheLargest.md)
+
 ## Notes
 
 Our names. Tags per member and behaviour line; read statically in the decompilation of the Enhanced executable.

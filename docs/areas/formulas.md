@@ -2,9 +2,9 @@
 
 The battle formula functions, dispatched by formula id.
 
-Functions: 161, Globals: 2, Observed behaviours: 6.
+Functions: 162, Globals: 2, Observed behaviours: 7.
 
-## Functions (161)
+## Functions (162)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -161,6 +161,7 @@ Functions: 161, Globals: 2, Observed behaviours: 6.
 | [Formula_Zodiac](../functions/Formula_Zodiac.md) | `0x140305178` | The zodiac compatibility step on A: raises or lowers it by the pair of signs. |
 | [Knockback_PickLandingLayer](../functions/Knockback_PickLandingLayer.md) | `0x140304F44` | For a knockback: picks the height layer of the tile a target is pushed onto, and works out how far it falls. |
 | [Reaction_PickOnHit](../functions/Reaction_PickOnHit.md) | `0x14030BBA8` | Picks the one reaction the target (g_BattleActingUnit) rolls for when a result is applied, from its reaction bits. |
+| [Reaction_RollHitEvades](../functions/Reaction_RollHitEvades.md) | `0x14030AFEC` | Before an action's formula runs on a target: the reactions that make the action miss outright (Reflect, Shirahadori, Archer's Bane), each with its roll. |
 | [Reaction_RollOnFormulaValue](../functions/Reaction_RollOnFormulaValue.md) | `0x14030BDC0` | The Brave roll of a reaction Reaction_PickOnHit chose, for a hit whose ability carries the reaction's flag bit. |
 | [Reaction_RollOnMpCost](../functions/Reaction_RollOnMpCost.md) | `0x14030BEB4` | The Brave roll of Faith Surge and Absorb MP: only for an action that cost MP. |
 | [Reaction_RollResultReactions](../functions/Reaction_RollResultReactions.md) | `0x14030BC64` | When a result is applied, rolls the target's reactions that work on the HP result itself: Mana Shield (445), Cup of Life (444) and Soulbind (446). |
@@ -177,7 +178,7 @@ Functions: 161, Globals: 2, Observed behaviours: 6.
 | [g_ZodiacClassByDistance](../globals/g_ZodiacClassByDistance.md) | `0x140682F20` | `uint8[12]` | The zodiac class of two signs by their distance 0..11: 0, 0, 0, 1, 2, 0, 3, 0, 2, 1, 0, 0 (0 neutral, 1 bad, 2 good, 3 opposite). |
 | [g_ZodiacClassPercent](../globals/g_ZodiacClassPercent.md) | `0x140723720` | `int32[4]` | The zodiac percent of classes 0..3: 100, 75, 125, 100 (classes 4 and 5 are the immediates 50 and 150 beside its two readers). |
 
-## Observed behaviours (6)
+## Observed behaviours (7)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -186,4 +187,5 @@ Functions: 161, Globals: 2, Observed behaviours: 6.
 | [OneOnHitReactionIsPickedByBitOrder](../behaviors/OneOnHitReactionIsPickedByBitOrder.md) | engine | Reaction_PickOnHit picks at most one on-hit reaction per result, by a fixed order of the target's reaction bits (unit +0x94..+0x96), behind the gate Formula_ReactionPrecheck; a reaction of the Counter kind then needs... |
 | [OnHitReactionsAreChosenBeforeTheHitTest](../behaviors/OnHitReactionsAreChosenBeforeTheHitTest.md) | engine | Battle_ApplyActionResult chooses the on-hit reaction (Counter and the others of Reaction_PickOnHit) before it tests the result's hit byte, so a target an action missed can still have a reaction chosen (seen live... |
 | [ReactionsFireAtBravePercent](../behaviors/ReactionsFireAtBravePercent.md) | engine | Every reaction passive fires with a chance equal to the reacting unit's Brave: each one calls Rng_Percent(100, Brave), which fails when (15-bit random x 100) >> 15 reaches Brave. |
+| [TheForecastAsksWithTheActingUnitFirst](../behaviors/TheForecastAsksWithTheActingUnitFirst.md) | engine | Both callers of Zodiac_PairClass give the acting unit first and the target second, so a class that is not the same both ways would show the right way round in the preview. |
 | [WeaponFormulaByteSingleValueTests](../behaviors/WeaponFormulaByteSingleValueTests.md) | engine (battle formulas, AI) | Besides the action resolver, three readers look at a weapon record's formula byte (+2), each testing single values: formula 2 keeps the weapon's inflict row as its on-hit status, formula 4 turns a reaction preview's... |

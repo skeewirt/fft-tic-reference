@@ -17,7 +17,7 @@ Loads the hit baseline and the target's four evade bytes before a physical hit i
 - V: the unit is g_BattleActingUnit (the target). It writes the hit baseline g_FormulaBlock +0x0F (0x1407B077F) = 100 and clears the evade bytes 0x1407B0781..0x1407B0783; byte 0x1407B0784 (evade byte 3) = the unit's +0x4B.
 - V: a monster (+6 bit 0x20) stops there: only evade byte 3 counts for it.
 - V: evade byte 0 = byte 0 of the accessory record of the item at +0x1E when that item's record byte +3 has bit 0x08.
-- V: evade byte 1 = the first hand (items +0x20 / +0x22): when the item at +0x20 is a weapon (record +3 bit 0x80) and the target has +0x97 bit 0x40 (I: the parry support) with Unit_GetActionGateState returning 0, the weapon record's byte +5; else, when the item at +0x22 is a shield (record +3 bit 0x40), the shield record's byte 0.
+- V: evade byte 1 = the first hand (items +0x20 / +0x22): when the item at +0x20 is a weapon (record +3 bit 0x80) and the target has +0x97 bit 0x40 (ability 447, Parry) with Unit_GetActionGateState returning 0, the weapon record's byte +5; else, when the item at +0x22 is a shield (record +3 bit 0x40), the shield record's byte 0.
 - V: evade byte 2 = the same for the other hand (+0x24 / +0x26).
 - V: Formula_EvadeByAttackSide then drops evade byte 3 for a hit from the side and bytes 1..3 for a hit from behind.
 
@@ -36,4 +36,4 @@ Read whole in IDA (2026-11-30); this sheet was sub_1403055F0, whose earlier text
 
 ## Open questions
 
-? what Unit_GetActionGateState's 0 stands for here (the parry with a weapon needs it).
+None: Unit_GetActionGateState's 0 is a unit that may act where it stands (not disabled, not held back by deep water). Shields, the accessory and byte 3 are loaded without that test.

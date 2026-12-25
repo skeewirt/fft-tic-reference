@@ -23,6 +23,7 @@ Computes the two launch angles of an arcing action between two points, kept unde
 ## Referenced by
 
 - Called by: [Ai_TryTargetTile](Ai_TryTargetTile.md), [ProjectilePath_Solve](ProjectilePath_Solve.md)
+- Observed behaviours: [ArrowArcChoice](../behaviors/ArrowArcChoice.md)
 
 ## Notes
 

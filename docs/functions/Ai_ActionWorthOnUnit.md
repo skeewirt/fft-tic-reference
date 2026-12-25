@@ -26,6 +26,7 @@ Tells the AI whether the action in g_AiCurrentAction is worth trying on unit `sl
 - V: return 2 comes from helping an enemy (flags4 bit 0 on the other side, 0x14038B71D), hurting an ally outside the listed exceptions, hurting an enemy that absorbs the element, and the cases swapped by Undead (flags4 bit 13, 0x14038B5C0 / 0x14038B6FD); Ai_SimulateActionOnTargets then requires the user absent from the results when the self test said 2 and present when it said 1. I: 2 is the harmful case.
 - V: the cancel test is +13 bit 0x20 (flags4 bit 5; the decompiler shows it as v8 + 27 with r8 = 5 left by the previous call, 0x14038B461); flags4 bit 2 makes the last fallback worth 1 instead of 0 (0x14038BA8D).
 - V: aux flags4 byte 1 bit 5 (copied to g_AiCurrentAction +14) is tested at 0x14038B5C0 / 0x14038B6FD together with the target's +0x61 & 0x10 (Undead) and its side byte to decide worth 2; (g_AiCurrentAction +13 & 3) == 0 with (+13 sign set or +13 & 0x40) returns worth 1 at once.
+- V: the add test per status byte (candidates = the action's statuses less the unit's effective ones and its immunities; the switch starts at 0x14038B7CC): byte 0 always counts; Silence and Blindness only on a unit whose survey bytes 0x141872EE4 / 0x141872EE5 say so; Reraise below half HP, Float below 75 percent, Toad on the other side; Regen below half HP, Protect, Shell and 31 below 75 percent, Haste and Slow not on a unit with Stop or Sleep; Faith and Reflect below 75 percent.
 
 ## State touched
 
@@ -35,7 +36,7 @@ Tells the AI whether the action in g_AiCurrentAction is worth trying on unit `sl
 ## Referenced by
 
 - Called by: [Ai_PlanActionTargets](Ai_PlanActionTargets.md), [Ai_PlanUnitPairs](Ai_PlanUnitPairs.md), [Ai_SurveyTargets](Ai_SurveyTargets.md)
-- Observed behaviours: [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md)
+- Observed behaviours: [AiJudgesEachStatusItWouldGive](../behaviors/AiJudgesEachStatusItWouldGive.md), [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md)
 - Resolves registries: [AbilityAuxFlags4Bits](../registries/AbilityAuxFlags4Bits.md)
 
 ## Notes

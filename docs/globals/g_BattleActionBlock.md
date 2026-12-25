@@ -14,14 +14,14 @@ Pointer to the result block of the current action on its target: unit +0x1BE of 
 
 ## Behavior
 
-- V: sub_14030AFEC loads it and writes the ability, the CT spend and the kind.
+- V: Reaction_RollHitEvades loads it and writes the ability, the CT spend and the kind.
 - V: Battle_ResolveAction stores it (0x140309A2D) as g_PreviewUnitTable + 0x1BE + 512 * (request byte 1) and resets it with Battle_ResultReset; every formula handler and block writes its result through it (struct ActionResult). The caster's own result block is g_BattleCasterResult.
 
 ## Referenced by
 
 - Observed behaviours: [FormulaHandlerContract](../behaviors/FormulaHandlerContract.md)
-- Read by: [BattleTask_ActorForecastPanel](../functions/BattleTask_ActorForecastPanel.md), [BattleTask_TargetForecastPanel](../functions/BattleTask_TargetForecastPanel.md), [sub_14030AFEC](../functions/sub_14030AFEC.md)
-- Written by: [sub_14030AFEC](../functions/sub_14030AFEC.md)
+- Read by: [BattleTask_ActorForecastPanel](../functions/BattleTask_ActorForecastPanel.md), [BattleTask_TargetForecastPanel](../functions/BattleTask_TargetForecastPanel.md), [Reaction_RollHitEvades](../functions/Reaction_RollHitEvades.md)
+- Written by: [Reaction_RollHitEvades](../functions/Reaction_RollHitEvades.md)
 
 ## Open questions
 

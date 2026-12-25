@@ -28,7 +28,7 @@ Writes a work record back into a save record: the unit's slot (a new slot for a 
 ## Referenced by
 
 - Called by: [AfterBattle_StoreUnits](AfterBattle_StoreUnits.md), [Party_JoinFlaggedUnits](Party_JoinFlaggedUnits.md), [Party_RebuildFromBattleEntry](Party_RebuildFromBattleEntry.md), [Party_ReturnLentCharacter](Party_ReturnLentCharacter.md)
-- Observed behaviours: [AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags](../behaviors/AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags.md), [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md), [GuestRecordsHoldOnlyStoryCharacters](../behaviors/GuestRecordsHoldOnlyStoryCharacters.md), [NameNumberReaders](../behaviors/NameNumberReaders.md)
+- Observed behaviours: [AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags](../behaviors/AfterBattleUnitsJoinOrStayAsGuestsByTheirFlags.md), [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md), [GuestRecordsHoldOnlyStoryCharacters](../behaviors/GuestRecordsHoldOnlyStoryCharacters.md), [NameNumberReaders](../behaviors/NameNumberReaders.md), [RecruitedMonsterLosesItsPassives](../behaviors/RecruitedMonsterLosesItsPassives.md)
 
 ## Notes
 

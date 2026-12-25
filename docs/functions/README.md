@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3522 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3525 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -2127,6 +2127,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Reaction_PickOnHit](Reaction_PickOnHit.md) | `0x14030BBA8` | [Battle formulas](../areas/formulas.md) | Picks the one reaction the target (g_BattleActingUnit) rolls for when a result is applied, from its reaction bits. |
 | [Reaction_PreviewOnHit](Reaction_PreviewOnHit.md) | `0x14030B4F0` | [Battle](../areas/battle.md) | Works out, for the battle status panel, whether the target (g_BattleActingUnit) would react to the previewed action and with what, on copies of the two units so nothing real changes. |
 | [Reaction_RollAtCritical](Reaction_RollAtCritical.md) | `0x14030BE68` | [Battle](../areas/battle.md) | The second reaction helper: the same Brave roll as Reaction_RollOnHpDamage, only for a unit with status bit 0x01 at +0x63, and it stores the reaction id without copying the HP result. |
+| [Reaction_RollHitEvades](Reaction_RollHitEvades.md) | `0x14030AFEC` | [Battle formulas](../areas/formulas.md) | Before an action's formula runs on a target: the reactions that make the action miss outright (Reflect, Shirahadori, Archer's Bane), each with its roll. |
 | [Reaction_RollOnFormulaValue](Reaction_RollOnFormulaValue.md) | `0x14030BDC0` | [Battle formulas](../areas/formulas.md) | The Brave roll of a reaction Reaction_PickOnHit chose, for a hit whose ability carries the reaction's flag bit. |
 | [Reaction_RollOnHpDamage](Reaction_RollOnHpDamage.md) | `0x14030BE18` | [Battle](../areas/battle.md) | The Brave roll that decides whether a reaction fires; on success it stores the reaction id and the amount the reaction acts on in the action block. |
 | [Reaction_RollOnMpCost](Reaction_RollOnMpCost.md) | `0x14030BEB4` | [Battle formulas](../areas/formulas.md) | The Brave roll of Faith Surge and Absorb MP: only for an action that cost MP. |
@@ -2345,6 +2346,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_SetFlag12C](SceneUnit_SetFlag12C.md) | `0x14026CA00` | [Event system](../areas/event-system.md) | The body of opcode 0xA9: clears bit 0x40 of the unit's byte +0x12C (300) and sets it again to bit 0 of byte +8 of the table 305 row selected by the unit's byte +345, when that row exists. |
 | [SceneUnit_SetFlag156](SceneUnit_SetFlag156.md) | `0x14027322C` | [Event system](../areas/event-system.md) | Marks a unit's flag byte at +0x156 as set (0 during event 54) and clears two of its state words. |
 | [SceneUnit_StartAfterimage](SceneUnit_StartAfterimage.md) | `0x140266728` | [Battle](../areas/battle.md) | Turns on a unit's afterimage trail: six copies of its sprite that follow its moves. |
+| [SceneUnit_StartKnockSlide](SceneUnit_StartKnockSlide.md) | `0x1401FEABC` | [Battle](../areas/battle.md) | Starts the slide of a unit that a hit knocks back: writes a path of one step into its scene object. |
+| [SceneUnit_StepKnockSlide](SceneUnit_StepKnockSlide.md) | `0x1401FE94C` | [Battle](../areas/battle.md) | One frame of a knocked back unit's slide along its list of steps. |
 | [SceneUnit_StepSequence](SceneUnit_StepSequence.md) | `0x14026B310` | [Battle](../areas/battle.md) | Runs one step of a battle unit's body sequence: carries out every 0xFF command up to the next frame entry, then draws that frame and sets its wait. |
 | [SceneUnit_SwapPlaces](SceneUnit_SwapPlaces.md) | `0x1403038FC` | [Battle](../areas/battle.md) | Swaps two units' places: their scene positions, their tiles and layers, and restarts both units' motion. |
 | [SceneUnit_SyncControlFlag](SceneUnit_SyncControlFlag.md) | `0x140202800` | [Battle](../areas/battle.md) | Copies a battle unit's control byte (+5: team and player control) into its scene object (+340), clearing the player-control bit while the unit's +0x1EC is set. |
@@ -2353,6 +2356,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_TintOwnRow](SceneUnit_TintOwnRow.md) | `0x14026929C` | [Graphics](../areas/graphics.md) | Picks the 16-colour row a scene unit is drawn with and passes it to UnitClut_TintRow with the caller's mode and offsets. |
 | [SceneUnit_UpdateMotion](SceneUnit_UpdateMotion.md) | `0x14026CAA4` | [Battle](../areas/battle.md) | Runs a battle unit's sprite for one frame: starts the motion requested at +0x10, or counts down the running sequence's wait and steps it, and runs the unit's movement program. |
 | [SceneUnit_UpdateNearFlag](SceneUnit_UpdateNearFlag.md) | `0x140273838` | [Event system](../areas/event-system.md) | Sets or clears one flag byte of a unit node by comparing the ground heights of the two levels under it (sub_140262808), only when the global mode dword_140782A94 equals 386. |
+| [SceneUnit_WayToTarget](SceneUnit_WayToTarget.md) | `0x1401FD7E0` | [Battle](../areas/battle.md) | The way from a figure's tile (+0x88, +0x89) to its target tile (+0x8C, +0x8D): 0 -y, 1 +x, 2 +y, 3 -x; y is looked at first. |
 | [SceneUnit_ZeroPosAndReset](SceneUnit_ZeroPosAndReset.md) | `0x1402356B0` | [Event system](../areas/event-system.md) | Zeroes the three position words of the unit named by its operands and then calls the unit reset routine on it, with one preview-table byte set to 6 for the duration of that call. |
 | [SceneUnits_ReleaseAll](SceneUnits_ReleaseAll.md) | `0x14020DE64` | [Battle](../areas/battle.md) | Releases every drawn unit (SceneUnit_Release on each node of g_SceneObjectList) after clearing 32 pending dwords and their 8 linked bytes. |
 | [SceneUnits_SaveRestore](SceneUnits_SaveRestore.md) | `0x1401D46B0` | [Graphics](../areas/graphics.md) | Copies the scene units, the scene list, the CLUT image and the CLUT manager to or from the battle capture. |
@@ -2850,7 +2854,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_1403095E4](sub_1403095E4.md) | `0x1403095E4` | [Battle](../areas/battle.md) | Executes a reaction ability: builds the result record the reaction causes from the reaction id in the word at 0x14186AFF0, or refuses an id it does not handle. |
 | [sub_1403099B0](sub_1403099B0.md) | `0x1403099B0` | [Battle](../areas/battle.md) | Resolves one battle action: copies the 20-byte action, sets up per-command data, dispatches the formula and runs the post steps. |
 | [sub_14030A11C](sub_14030A11C.md) | `0x14030A11C` | [Battle](../areas/battle.md) | Finishes the result block of one resolved action: either drops the whole result when the acting unit's own state forbids it, or runs the per-formula post hook, clamps the numbers to 999 and decides whether a... |
-| [sub_14030AFEC](sub_14030AFEC.md) | `0x14030AFEC` | [Battle](../areas/battle.md) | A post-resolution reaction helper: after an action resolves it can queue one of a small set of reaction abilities for the acting unit, under a set of command, unit-flag and item-category conditions. |
 | [sub_14030B1A0](sub_14030B1A0.md) | `0x14030B1A0` | [Battle](../areas/battle.md) | The preview twin of BattleAct_CheckUseAndPayMp: works out the MP cost of the action under the cursor and the same refusal codes, without paying. |
 | [sub_14030B278](sub_14030B278.md) | `0x14030B278` | [Battle](../areas/battle.md) | Checks whether the unit can answer with an automatic item: it picks one of the two item words the unit carries, tests that the item is a usable weapon-slot item, and queues the fixed ability `0x1BF` when the test passes. |
 | [sub_14030CAA8](sub_14030CAA8.md) | `0x14030CAA8` | [Battle](../areas/battle.md) | Applies a unit's pending status bits (bitset at unit-state +29..+33) to its status state, subject to immunity and conflict checks. |
@@ -3350,7 +3353,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Unit_ComputeStats](Unit_ComputeStats.md) | `0x140276EBC` | [Unit data](../areas/unit-data.md) | Turns a work record's five 24-bit stat accumulators and the job row's growth pairs into the unit's displayed HP, MP, Speed, PA and MA. Called whenever a work record is built or refreshed. |
 | [Unit_FindByCharacter](Unit_FindByCharacter.md) | `0x140272538` | [Unit data](../areas/unit-data.md) | Finds a unit by its character number (byte +0 of a unit record) among the battle units, then the absent ones, then the save records, and tells where it is by the return value. |
 | [Unit_FindChargeToCancel](Unit_FindChargeToCancel.md) | `0x140271C50` | [Battle](../areas/battle.md) | Finds the charge a hit unit (or the unit it is linked to) is preparing that a knockback breaks, and optionally cancels it. |
-| [Unit_GetActionGateState](Unit_GetActionGateState.md) | `0x14030DD1C` | [Battle](../areas/battle.md) | Classifies a battle unit as 1, 0 or 2 from some status and flag bits and the terrain under it. |
+| [Unit_GetActionGateState](Unit_GetActionGateState.md) | `0x14030DD1C` | [Battle](../areas/battle.md) | Tells whether a battle unit may act, react and evade where it stands: 0 yes, 1 it is kept from acting, 2 it stands in deep water. |
 | [Unit_GetFaceIndex](Unit_GetFaceIndex.md) | `0x1402896B8` | [Unit data](../areas/unit-data.md) | Maps a unit job and its variant byte to the face index the portrait and unit panel draw. |
 | [Unit_GetGeomancyAbility](Unit_GetGeomancyAbility.md) | `0x14030EB44` | [Battle](../areas/battle.md) | The Geomancy ability a unit can use where it stands: the ability of its tile's terrain when the unit's usable Geomancy list holds it. |
 | [Unit_GetReachHeight](Unit_GetReachHeight.md) | `0x14027EDA4` | [Battle](../areas/battle.md) | The height (in half-steps) the weapon reach rules measure from: the unit's own tile without its water depth, raised when the unit is mounted or floating, with the depth added back for some movement flags. |

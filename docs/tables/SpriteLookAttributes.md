@@ -22,7 +22,7 @@ Per look: which frame file and animation sequence file kind it uses, the pose re
 
 ## Referenced by
 
-- Observed behaviours: [MonsterSheetsShareOneFrameLayout](../behaviors/MonsterSheetsShareOneFrameLayout.md)
+- Observed behaviours: [MonsterSheetsShareOneFrameLayout](../behaviors/MonsterSheetsShareOneFrameLayout.md), [ShotObstacles](../behaviors/ShotObstacles.md)
 
 ## Notes
 

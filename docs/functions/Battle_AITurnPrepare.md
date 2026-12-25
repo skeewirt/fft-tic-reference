@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `__int64 __fastcall Battle_AITurnPrepare()`
 - **Callers:** `sub_14031F130` (`0x14031F262`, the AI turn task)
-- **Callees:** `sub_140321740`, `Battle_AITurnRun` (`0x14038A468`)
+- **Callees:** `Ai_LeavesUnitOut`, `Battle_AITurnRun` (`0x14038A468`)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -14,7 +14,7 @@ Fills the per-unit AI table (visibility, HP/MP ratios, flags) and then runs one 
 
 ## Behavior
 
-- V: for all 21 units: `sub_140321740(i)` marks the unit in the AI table at `v1`; units not visible get flag `0x10`.
+- V: for all 21 units: `Ai_LeavesUnitOut(i)` marks the unit in the AI table at `v1`; units not visible get flag `0x10`.
 - V: sets per-unit flags: `v1[1] = 1` for units other than the acting one, `0x20`/`0x40` from `unit[2] & 0x20`,
   `0x01`/`0x02` from HP and MP below half, `0x80` when HP is below 3/4 of max; the low bits of `v1[0]` are cleared
   first.
@@ -38,11 +38,12 @@ Fills the per-unit AI table (visibility, HP/MP ratios, flags) and then runs one 
 
 ## State touched
 
-- Calls: [Battle_AITurnRun](Battle_AITurnRun.md)
+- Calls: [Ai_LeavesUnitOut](Ai_LeavesUnitOut.md), [Battle_AITurnRun](Battle_AITurnRun.md)
 
 ## Referenced by
 
 - Called by: [Ai_UnitTurnStep](Ai_UnitTurnStep.md)
+- Observed behaviours: [AiLeavesOutHiddenUnits](../behaviors/AiLeavesOutHiddenUnits.md)
 
 ## Notes
 

@@ -30,7 +30,7 @@ Marks in the range-mark array the tiles one unit's weapon reaches from its tile:
 ## Referenced by
 
 - Called by: [BattleRange_MarkAttack](BattleRange_MarkAttack.md), [sub_14027F974](sub_14027F974.md)
-- Observed behaviours: [AttackWeaponReach](../behaviors/AttackWeaponReach.md)
+- Observed behaviours: [ActionReachByCommandKind](../behaviors/ActionReachByCommandKind.md), [AttackWeaponReach](../behaviors/AttackWeaponReach.md)
 
 ## Notes
 

@@ -32,7 +32,7 @@ Gives a unit work record its starting equipment while the unit is built from a s
 ## Referenced by
 
 - Called by: [Unit_BuildFromRecord](Unit_BuildFromRecord.md)
-- Observed behaviours: [PreplacedUnitsStartWithOneByteItems](../behaviors/PreplacedUnitsStartWithOneByteItems.md)
+- Observed behaviours: [PreplacedUnitsStartWithOneByteItems](../behaviors/PreplacedUnitsStartWithOneByteItems.md), [StartingGearIsOneByte](../behaviors/StartingGearIsOneByte.md)
 
 ## Notes
 

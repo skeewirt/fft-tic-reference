@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int64_t Battle_ResolveAction(const void *request, uint8_t targetSlot)`
 - **Callers:** `BattleAct_BuildResult` (`0x140281F0D`), `sub_140283C00` (`0x140283CF2`, reaction path), `Formula_37_RendEquipment` (`0x140307ED4`, second hit)
-- **Callees:** memcpy (`sub_14002630C`), `sub_1403095E4`, `Action_SetWeaponItem`, `sub_140309540`, `Item_FindCategoryIndex`, `Item_GetWeaponRecord`, `AbilityAction_GetRecord`, `sub_14030A410`, `sub_14030AFEC`, `Item_IsInCategory`, `Item_GetChemistRecord`, the formula handler table, `sub_1403067D0`, `sub_14030A11C`
+- **Callees:** memcpy (`sub_14002630C`), `sub_1403095E4`, `Action_SetWeaponItem`, `sub_140309540`, `Item_FindCategoryIndex`, `Item_GetWeaponRecord`, `AbilityAction_GetRecord`, `sub_14030A410`, `Reaction_RollHitEvades`, `Item_IsInCategory`, `Item_GetChemistRecord`, the formula handler table, `sub_1403067D0`, `sub_14030A11C`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -27,7 +27,7 @@ the formula handler and leaves a 40-byte result record for the apply step. This 
 - V: ability id -> `AbilityAction_GetRecord` (`0x140309B95`, `0x140309D41`), copies the 20-byte ability
   action record to `xmmword_1407B0790+4`; formula = record `+8`, element `+7`, inflict `+11`,
   CT `+12`, MP `+13`.
-- V: `sub_14030AFEC` (`0x140309E19`) runs the pre-formula reaction/status guards.
+- V: `Reaction_RollHitEvades` (`0x140309E19`) runs the pre-formula reaction/status guards.
 - V: calls the handler as `g_FormulaHandlers[formulaId]` at `0x140309F53`; formula 106 is the
   re-dispatch entry.
 - V: afterwards `sub_14030A11C` (`0x140309F78`) clamps damage/heal to 999 and clears result flags.
@@ -47,7 +47,7 @@ the formula handler and leaves a 40-byte result record for the apply step. This 
 
 ## State touched
 
-- Calls: [sub_1403095E4](sub_1403095E4.md), [Action_SetWeaponItem](Action_SetWeaponItem.md), [Item_FindCategoryIndex](Item_FindCategoryIndex.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md), [AbilityAction_GetRecord](AbilityAction_GetRecord.md), [sub_14030AFEC](sub_14030AFEC.md), [Item_IsInCategory](Item_IsInCategory.md), [sub_1403067D0](sub_1403067D0.md), [sub_14030A11C](sub_14030A11C.md), [Mem_CopyChecked](Mem_CopyChecked.md)
+- Calls: [sub_1403095E4](sub_1403095E4.md), [Action_SetWeaponItem](Action_SetWeaponItem.md), [Item_FindCategoryIndex](Item_FindCategoryIndex.md), [Item_GetWeaponRecord](Item_GetWeaponRecord.md), [AbilityAction_GetRecord](AbilityAction_GetRecord.md), [Reaction_RollHitEvades](Reaction_RollHitEvades.md), [Item_IsInCategory](Item_IsInCategory.md), [sub_1403067D0](sub_1403067D0.md), [sub_14030A11C](sub_14030A11C.md), [Mem_CopyChecked](Mem_CopyChecked.md)
 - Writes: [FormulaBlock](../structs/FormulaBlock.md), [g_BattleCasterUnit](../globals/g_BattleCasterUnit.md), [g_BattleCasterResult](../globals/g_BattleCasterResult.md), [ActionResult](../structs/ActionResult.md)
 
 ## Referenced by

@@ -33,7 +33,7 @@ On success: per ability id (buffs, Brave / Faith changes, transfers) or Formula_
 
 ## Referenced by
 
-- Observed behaviours: [FormulaHandlersBranchOnTheAbilityId](../behaviors/FormulaHandlersBranchOnTheAbilityId.md), [FormulaHandlersChooseTheirEffectByAbilityId](../behaviors/FormulaHandlersChooseTheirEffectByAbilityId.md)
+- Observed behaviours: [FormulaHandlersBranchOnTheAbilityId](../behaviors/FormulaHandlersBranchOnTheAbilityId.md), [FormulaHandlersChooseTheirEffectByAbilityId](../behaviors/FormulaHandlersChooseTheirEffectByAbilityId.md), [ReactionChanceIsBraveRolledOnce](../behaviors/ReactionChanceIsBraveRolledOnce.md)
 
 ## Notes
 

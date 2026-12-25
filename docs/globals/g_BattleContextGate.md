@@ -13,13 +13,13 @@ Battle context gate: while it is non-zero the reaction and secondary-action path
 
 ## Behavior
 
-- V: set to 2 around reaction and secondary actions (Inventory_ReturnItem); both branches of sub_14030AFEC test it before and after their calls.
+- V: set to 2 around reaction and secondary actions (Inventory_ReturnItem); both branches of Reaction_RollHitEvades test it before and after their calls.
 - V: IDA names the same dword g_BattleSimulating: non-zero while a forecast (the preview, the AI's look-ahead) runs a formula. The formula blocks read it: Battle_Rand15 returns 0x4000, Formula_ChanceRoll (unless the chance is 0), Formula_EvadeByteRoll and Formula_BardDancerGate skip their rolls, Formula_StatusChance19 returns false at the value 2 and Formula_56_StatusOnlyApplication drops every listed status at 2.
 - V: BTurn_PreviewAction and Battle_ExecuteSecondaryAction write it; sub_140281488, BattlePreview_BuildAction and the reaction builders read it.
 
 ## Referenced by
 
-- Read by: [Inventory_ReturnItem](../functions/Inventory_ReturnItem.md), [sub_14030AFEC](../functions/sub_14030AFEC.md)
+- Read by: [Inventory_ReturnItem](../functions/Inventory_ReturnItem.md), [Reaction_RollHitEvades](../functions/Reaction_RollHitEvades.md)
 
 ## Notes
 

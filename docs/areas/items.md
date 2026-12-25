@@ -2,7 +2,7 @@
 
 Item records and categories, and the shops.
 
-Functions: 113, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 21, Tables: 33.
+Functions: 113, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 23, Tables: 33.
 
 ## Functions (113)
 
@@ -203,12 +203,13 @@ Functions: 113, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [EquipSessionFlagFlow](../flows/EquipSessionFlagFlow.md) | The Outfitter/equip session: build candidates, buy or apply a slot word with bit 15, then commit (strip the bit, charge the price, save) or cancel (restore the override). |
 | [ItemMenuListLifecycle](../flows/ItemMenuListLifecycle.md) | Where a shop or equip list word is written, reordered and read: one producer fills g_MenuList for the screen, the saved-order filter rewrites it right after a mode-1 build, and seven functions read single words back... |
 
-## Observed behaviours (21)
+## Observed behaviours (23)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [EquipListsDropRowsAUnitCannotEquip](../behaviors/EquipListsDropRowsAUnitCannotEquip.md) | engine (equip lists) | The Outfitter Fitting list and the Status screen's equipment list leave out the items the unit cannot equip; they do not show them greyed. |
 | [EquipSessionFlagLifecycle](../behaviors/EquipSessionFlagLifecycle.md) | the five party equipment words, the override array and the candidate array during an Outfitter or shop session | Bit 15 marks a slot changed in the current session and priced into dword_143D1AC68; bit 14 is a list-entry 'cannot equip' mark. |
+| [HowTheGamePicksTheBestGear](../behaviors/HowTheGamePicksTheBestGear.md) | engine | A job change, Optimize and the Outfitter's Optimal Fitting sort the items a unit may equip with one comparator and take the first for each slot. |
 | [ItemCommandRelation](../behaviors/ItemCommandRelation.md) | how the Item command and Throw turn an item id into an ability id and back | An Item-command use is an item id plus a paired ability id: the table maps abilities 368..381 to items 240..253, while at use the engine computes ability = item + 0x80 and the current-action builder computes item =... |
 | [ItemDisplayInShopAndEquipPanels](../behaviors/ItemDisplayInShopAndEquipPanels.md) | the shop lists and the equipment detail panel for an item id | What a shop row and the detail panel show for an item, all keyed by the item id: name and description from the Item-en row, price from the item record, icon files named by the id. |
 | [ItemIdSpace](../behaviors/ItemIdSpace.md) | the item functions and every bound on an item id | Item ids are u16 wherever they are stored for units (roster, party, battle and preview records), but the code bounds them in three ways: the item functions serve 0..0x104 (two stock record arrays split at 0x100)... |
@@ -228,6 +229,7 @@ Functions: 113, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [PoachListSortOrders](../behaviors/PoachListSortOrders.md) | engine (poacher screens) | The poacher lists are sorted by one of two insertion sorts: by the PoachItem sort_name string, or by the sort_order byte; the list labels use a notice form by two other columns. |
 | [PoachResultFromJob](../behaviors/PoachResultFromJob.md) | engine (Poach action) | A successful Poach gives the PoachItem named by the target unit's job: usually the job's poach_item, about one time in eight its poach_item_rare. |
 | [SettlementShopsComeFromOneByte](../behaviors/SettlementShopsComeFromOneByte.md) | engine (town menu per settlement) | Whether a settlement's town menu offers the Outfitter, Tavern and Warriors' Guild is one byte per settlement (+3 of the 4-byte records at 0x140693530, 44 settlements): 1 lists them; with any other value the... |
+| [StartingGearIsOneByte](../behaviors/StartingGearIsOneByte.md) | engine | The gear of a generated unit whose battle entry leaves a slot to the game is picked by UnitWork_PickStartingItem, whose answer is one byte: no item past 255 can be picked, and 254 is 'none'. |
 
 ## Tables (33)
 

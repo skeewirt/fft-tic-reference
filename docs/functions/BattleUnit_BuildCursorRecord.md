@@ -33,7 +33,7 @@ Builds the seven-byte cursor record a unit contributes to the targeting display:
 
 ## Referenced by
 
-- Observed behaviours: [MountsAreTheChocoboJobRange](../behaviors/MountsAreTheChocoboJobRange.md)
+- Observed behaviours: [MountsAreTheChocoboJobRange](../behaviors/MountsAreTheChocoboJobRange.md), [ThrustAndBlowBodies](../behaviors/ThrustAndBlowBodies.md)
 
 ## Notes
 

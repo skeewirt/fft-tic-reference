@@ -2,7 +2,7 @@
 
 Unit save, work and party records, stat and growth computation, egg hatching and scripted battle entries.
 
-Functions: 100, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 22, Tables: 1.
+Functions: 100, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 23, Tables: 1.
 
 ## Functions (100)
 
@@ -142,7 +142,7 @@ Functions: 100, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 2
 | [UnitIdentityIds](../registries/UnitIdentityIds.md) | A unit is identified by its marker (save record +0, the character template), not by its job (+2): the job changes, the marker stays. |
 | [VoicePatternLinkTags](../registries/VoicePatternLinkTags.md) | The tags of the typed reference in CharaName's link column (VoicePatternSituation_Resolve). |
 
-## Observed behaviours (22)
+## Observed behaviours (23)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -160,6 +160,7 @@ Functions: 100, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 2
 | [PassiveAbilitiesAreAPerUnitBitMap](../behaviors/PassiveAbilitiesAreAPerUnitBitMap.md) | engine (battle unit record) | A battle unit's reactions, supports and movement abilities are kept as an 88-bit map (ids 422..509) in bytes +0x94..+0x9E of its record, rebuilt from the innate ability words and the three equipped words; the game's... |
 | [PerJobSlotStateLayouts](../behaviors/PerJobSlotStateLayouts.md) | engine (party, battle and save unit records) | Per-job state (learned flags, level nibbles, JP, total JP) sits in several unit layouts at different offsets, indexed by the job slot that Job_IdToIndex returns. |
 | [PreplacedUnitsStartWithOneByteItems](../behaviors/PreplacedUnitsStartWithOneByteItems.md) | engine (scripted battle entries) | A pre-placed unit of a scripted battle takes its starting equipment from one-byte item ids, so no item above id 255 can be a starting item. |
+| [RecruitedMonsterLosesItsPassives](../behaviors/RecruitedMonsterLosesItsPassives.md) |  | A monster joins with the reaction, support and movement ability it fought with, and the menus drop them. |
 | [SpecificCharacterBytesTestedInCode](../behaviors/SpecificCharacterBytesTestedInCode.md) | engine (fixed character bytes) | Besides the bands, the code tests a few character bytes by value: 15 and 72 (one character in two forms), 25, 30, 31, 42, 162 and 163. |
 | [StoryCharactersHaveStateVariables](../behaviors/StoryCharactersHaveStateVariables.md) | engine (party membership of story characters) | Twelve story characters have a scene variable of their own (974..1013) that the game writes when the character leaves or comes back: 12 dismissed or refused, 13 left with low Brave, 14 left with high Faith, 15 lost... |
 | [StoryCommandLearnedBitsAtJobIndexZero](../behaviors/StoryCommandLearnedBitsAtJobIndexZero.md) | engine (battle ability lists, AI, crystal roll) | A story character keeps the learned bits of its own job at job index 0, where a generic unit keeps Squire's; the battle lists find them through the unit's own command (+402), and a command set that is neither a... |

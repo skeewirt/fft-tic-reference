@@ -23,7 +23,7 @@ Lists the units that can block a line or arc between units a and b.
 ## Referenced by
 
 - Called by: [Ai_TryTargetTile](Ai_TryTargetTile.md), [ProjectilePath_Solve](ProjectilePath_Solve.md), [ProjectilePath_SolveStraight](ProjectilePath_SolveStraight.md)
-- Observed behaviours: [PerUnitArraysInsideBattleObjectsAreTwentyOneWide](../behaviors/PerUnitArraysInsideBattleObjectsAreTwentyOneWide.md)
+- Observed behaviours: [PerUnitArraysInsideBattleObjectsAreTwentyOneWide](../behaviors/PerUnitArraysInsideBattleObjectsAreTwentyOneWide.md), [ShotObstacles](../behaviors/ShotObstacles.md)
 
 ## Notes
 

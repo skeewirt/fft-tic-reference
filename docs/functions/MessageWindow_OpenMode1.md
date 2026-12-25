@@ -24,6 +24,7 @@ Opens the legacy unit info message window for the acting unit with the hit chanc
 
 ## Referenced by
 
+- Observed behaviours: [TheForecastAsksWithTheActingUnitFirst](../behaviors/TheForecastAsksWithTheActingUnitFirst.md)
 - Reads tables: [UnitStatusNumbersMode1](../tables/UnitStatusNumbersMode1.md)
 
 ## Notes

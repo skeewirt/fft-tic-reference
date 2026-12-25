@@ -21,6 +21,7 @@ The zodiac class of two units for the preview, stored in dword 0x14186AFFC.
 ## Referenced by
 
 - Called by: [BattleTask_ActorForecastPanel](BattleTask_ActorForecastPanel.md), [MessageWindow_OpenMode1](MessageWindow_OpenMode1.md)
+- Observed behaviours: [TheForecastAsksWithTheActingUnitFirst](../behaviors/TheForecastAsksWithTheActingUnitFirst.md)
 
 ## Notes
 

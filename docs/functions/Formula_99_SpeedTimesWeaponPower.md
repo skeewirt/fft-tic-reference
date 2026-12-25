@@ -37,7 +37,7 @@ Damage = A x B (caster status, target passive and status, zodiac), element affin
 
 ## Referenced by
 
-- Observed behaviours: [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md)
+- Observed behaviours: [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md), [ReactionChanceIsBraveRolledOnce](../behaviors/ReactionChanceIsBraveRolledOnce.md)
 
 ## Notes
 

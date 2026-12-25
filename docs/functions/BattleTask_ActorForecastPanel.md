@@ -37,6 +37,10 @@ Scene task entry for the battle status panel's acting-unit variant B: refreshes 
 - Reads: [g_PreviewUnitTable](../globals/g_PreviewUnitTable.md), [g_BattleCasterResult](../globals/g_BattleCasterResult.md), [g_BattleActionBlock](../globals/g_BattleActionBlock.md)
 - Writes: [g_TextCommandSlot](../globals/g_TextCommandSlot.md), [g_CharaRenderMgr](../globals/g_CharaRenderMgr.md), [g_BattleControl](../globals/g_BattleControl.md)
 
+## Referenced by
+
+- Observed behaviours: [TheForecastAsksWithTheActingUnitFirst](../behaviors/TheForecastAsksWithTheActingUnitFirst.md)
+
 ## Notes
 
 Whole body read (589 bytes). The battle-side twin of the event-window `MessageWindow_OpenMode1`: same request check, same two-frame wait and the same projected HP/MP pair, a different panel builder and work area. The 78-byte mode-3 wrapper `BattleTask_StatusPanelMode3` has no page; the four variants belong to the variant registry. Named for what it does: it runs the action preview and projects the actor's HP/MP for the forecast panel.

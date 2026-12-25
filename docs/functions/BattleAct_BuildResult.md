@@ -36,7 +36,7 @@ Resolves the unit's queued action against its targets and fills the scene object
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md)
 - Called by: [Ai_SimulateActionOnTargets](Ai_SimulateActionOnTargets.md), [BattleAct_Step](BattleAct_Step.md)
-- Observed behaviours: [AbilityAreaIsBuiltInOnePlace](../behaviors/AbilityAreaIsBuiltInOnePlace.md), [AnActionAppliesToAtMostSixteenTargets](../behaviors/AnActionAppliesToAtMostSixteenTargets.md), [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md), [WeaponAttackStrikes](../behaviors/WeaponAttackStrikes.md)
+- Observed behaviours: [AbilityAreaIsBuiltInOnePlace](../behaviors/AbilityAreaIsBuiltInOnePlace.md), [AnActionAppliesToAtMostSixteenTargets](../behaviors/AnActionAppliesToAtMostSixteenTargets.md), [AnActionsStrikes](../behaviors/AnActionsStrikes.md), [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md), [WeaponAttackStrikes](../behaviors/WeaponAttackStrikes.md)
 
 ## Notes
 

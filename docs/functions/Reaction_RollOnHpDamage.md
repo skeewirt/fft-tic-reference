@@ -27,7 +27,7 @@ The Brave roll that decides whether a reaction fires; on success it stores the r
 
 ## Referenced by
 
-- Observed behaviours: [AfterDamageReactionChain](../behaviors/AfterDamageReactionChain.md), [ReactionsFireAtBravePercent](../behaviors/ReactionsFireAtBravePercent.md)
+- Observed behaviours: [AfterDamageReactionChain](../behaviors/AfterDamageReactionChain.md), [ReactionChanceIsBraveRolledOnce](../behaviors/ReactionChanceIsBraveRolledOnce.md), [ReactionsFireAtBravePercent](../behaviors/ReactionsFireAtBravePercent.md)
 
 ## Notes
 

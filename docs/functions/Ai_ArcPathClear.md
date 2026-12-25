@@ -24,6 +24,7 @@ Walks an arc from the user to the target and tells whether no obstacle unit is h
 ## Referenced by
 
 - Called by: [Ai_TryTargetTile](Ai_TryTargetTile.md), [ProjectilePath_Solve](ProjectilePath_Solve.md)
+- Observed behaviours: [ArrowArcChoice](../behaviors/ArrowArcChoice.md)
 
 ## Notes
 

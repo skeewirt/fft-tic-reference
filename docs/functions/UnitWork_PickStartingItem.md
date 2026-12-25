@@ -33,6 +33,7 @@ Chooses one item id for a starting-equipment slot: it scans one item kind's id r
 ## Referenced by
 
 - Called by: [UnitWork_ApplyStartingEquipment](UnitWork_ApplyStartingEquipment.md)
+- Observed behaviours: [StartingGearIsOneByte](../behaviors/StartingGearIsOneByte.md)
 
 ## Notes
 

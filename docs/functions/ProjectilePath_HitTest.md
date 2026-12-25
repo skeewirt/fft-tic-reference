@@ -26,7 +26,7 @@ Tells whether a point of a projectile's path lies inside a tile of the map or in
 ## Referenced by
 
 - Called by: [Ai_ArcPathClear](Ai_ArcPathClear.md), [Ai_LinePathClear](Ai_LinePathClear.md)
-- Observed behaviours: [PerUnitArraysInsideBattleObjectsAreTwentyOneWide](../behaviors/PerUnitArraysInsideBattleObjectsAreTwentyOneWide.md)
+- Observed behaviours: [PerUnitArraysInsideBattleObjectsAreTwentyOneWide](../behaviors/PerUnitArraysInsideBattleObjectsAreTwentyOneWide.md), [ShotObstacles](../behaviors/ShotObstacles.md)
 
 ## Notes
 

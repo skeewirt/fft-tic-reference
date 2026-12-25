@@ -40,7 +40,7 @@ the unit's result block at `unit + 0x1BE`.
 ## Referenced by
 
 - Called by: [Battle_TurnEngine](Battle_TurnEngine.md)
-- Observed behaviours: [AKnockedOutUnitBecomesACrystalAChestOrGetsUp](../behaviors/AKnockedOutUnitBecomesACrystalAChestOrGetsUp.md), [BattleForkDeterminism](../behaviors/BattleForkDeterminism.md), [ChickenBelowBraveTen](../behaviors/ChickenBelowBraveTen.md), [KoLeavesSomeStatusesOnTheUnit](../behaviors/KoLeavesSomeStatusesOnTheUnit.md), [ReraiseHpIsATenth](../behaviors/ReraiseHpIsATenth.md)
+- Observed behaviours: [AKnockedOutUnitBecomesACrystalAChestOrGetsUp](../behaviors/AKnockedOutUnitBecomesACrystalAChestOrGetsUp.md), [AKoCountdownOf255](../behaviors/AKoCountdownOf255.md), [BattleForkDeterminism](../behaviors/BattleForkDeterminism.md), [ChickenBelowBraveTen](../behaviors/ChickenBelowBraveTen.md), [KoLeavesSomeStatusesOnTheUnit](../behaviors/KoLeavesSomeStatusesOnTheUnit.md), [ReraiseHpIsATenth](../behaviors/ReraiseHpIsATenth.md)
 
 ## Notes
 

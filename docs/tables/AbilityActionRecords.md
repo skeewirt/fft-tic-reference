@@ -22,7 +22,7 @@ The action record of each action ability. At first use it is copied into a writa
 
 ## Referenced by
 
-- Observed behaviours: [AbilityActionRecordBytesAndTheirReaders](../behaviors/AbilityActionRecordBytesAndTheirReaders.md)
+- Observed behaviours: [AbilityActionRecordBytesAndTheirReaders](../behaviors/AbilityActionRecordBytesAndTheirReaders.md), [ActionReachByCommandKind](../behaviors/ActionReachByCommandKind.md)
 
 ## Notes
 

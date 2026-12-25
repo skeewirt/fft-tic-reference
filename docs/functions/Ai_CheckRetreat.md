@@ -21,7 +21,7 @@ Decides, at the start of an AI turn, whether units in Critical or Toad of the ac
 
 ## Referenced by
 
-- Observed behaviours: [HurtAiUnitsRetreat](../behaviors/HurtAiUnitsRetreat.md)
+- Observed behaviours: [HurtAiUnitsRetreat](../behaviors/HurtAiUnitsRetreat.md), [WhichAiUnitsRetreat](../behaviors/WhichAiUnitsRetreat.md)
 
 ## Notes
 

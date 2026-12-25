@@ -41,6 +41,8 @@ The General Options screen object (3416 bytes, `Mem_Alloc(3416)` in 0x140182478)
 
 - V: vtable entries: 0 deleting destructor 0x1401886CC (destructor body 0x140188700); 2 node event handler 0x14018A344; 3 may take input 0x1401D21D8; 4 node binding 0x140188878; 5 on close 0x140188FA4; 7 shown 0x14018A31C; 9 hidden 0x14018A33C (focus cleared); 12 input 0x1401892A8; 13 the rows' texts again 0x1401890E0; 14 per-frame update 0x140189D54.
 - V: read in the constructor, 0x140188878, 0x14018EA74, 0x140189D54 and 0x1401892A8.
+- V: the tab buttons are the parts TabButton01..TabButton07 of the layout's Config > TabAll; the in-game screen fills six (tab numbers 0..5) and the layout has a seventh with its own row state, Tab07, that the game leaves unused. A tab button's node holds its number at +536, up to four owner ids at +584 and its Title and Collision00 parts.
+- V: GUITabButton_Select first sends event 23 to the owners: an answer of 1 at +12 of the event refuses the choice; then event 24 says that the tab was chosen, and the screen's handler shows it through ConfigMenu_ShowTab.
 
 ## Notes
 
