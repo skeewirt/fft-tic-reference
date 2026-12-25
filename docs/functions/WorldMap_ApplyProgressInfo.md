@@ -16,7 +16,8 @@ Applies the world-map progress rows that the story counters select to the world-
 
 - V: skipped while the low dword of g_EventSkipFlags is set.
 - V: for each GameProgress (nxd 92) counter index i: counter = g_UserSituation +24 + 4i; row = GameProgress (i, counter); then the WorldMapProgressInfo (nxd 123) row named by the GameProgress columns world_map_progress_info (+0x08) and world_map_progress_info_2 (+0x0C).
-- V: when that row's +0x1C (column user_situation) is 0 or UserSituation_IsMet holds, its +8 and +0xC (47 = none) are taken as location values (index 0 keeps +0xC as well).
+- V: when that row's +0x1C (column user_situation) is 0 or UserSituation_IsMet holds, its +8 (column town) and +0xC (column town_2; 47 = none) give the story marks: mark 3 = town and mark 2 = town_2 of counter 0's row, mark 1 = town of the other counters' rows (the last one met). A value 47 leaves the mark at its start value -1.
+- V: the marks are stored in three bytes (g_WorldStoryMarks): 0x1411A73F6 = column town of counter 0's row, 0x1411A73F5 = its town_2, 0x1411A73F4 = town of the other counters' rows; sub_14033FB84 resets them to -1. The map screen (+2472, four dwords) is handed only the marks that changed (-1 = unchanged).
 
 ## State touched
 
@@ -28,4 +29,4 @@ Applies the world-map progress rows that the story counters select to the world-
 
 ## Open questions
 
-? where the location values are stored for the map screens (I: the progress row's keys are kept at world-map screen +3308 / +3312 by WorldMapScreen_SetProgress and compared with location ids by sub_14036E5DC, which marks the location records with state 3 / 2).
+? what the map screen does with the marks (I: the values are kept at world-map screen +3308 / +3312 by WorldMapScreen_SetProgress and compared with location ids by sub_14036E5DC, which marks the location records with state 3 / 2).

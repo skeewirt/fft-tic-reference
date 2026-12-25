@@ -19,6 +19,7 @@ Loads the event the game is currently on, if it is not already loaded.
 - V: if it equals the last loaded event number `dword_140782A94` it returns 0 and does nothing else.
 - V: otherwise it consults row 156 of the NXD table list (through the table helpers `sub_1403D325C`, `sub_1403D3AE8` and `sub_1403D2FD8`) and an eight-entry list to set a flag in `qword_142FF9E4C`, sets a byte in the record at `qword_143CD9FD0 + 52`, calls EventScript_LoadIntoBuffer with the event number, stores it in `dword_140782A94` and returns 1.
 - I: variable 39 holds the story event number that decides which script plays.
+- V: a battle restore brings back both the loaded number and the first 10,240 bytes of the buffer, so the same event started again after it runs that image and its file is not read.
 
 ## State touched
 

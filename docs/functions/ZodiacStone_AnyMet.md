@@ -20,6 +20,10 @@ Tells whether any ZodiacStone row has its user_situation met.
 
 - Calls: [NxdTable_GetSetEntries](NxdTable_GetSetEntries.md), [UserSituation_IsMet](UserSituation_IsMet.md)
 
+## Referenced by
+
+- Called by: [MenuEntry_IsOffered](MenuEntry_IsOffered.md)
+
 ## Open questions
 
 None recorded.

@@ -20,7 +20,7 @@ The checkpoint writer: it builds a fresh work copy of the party, stores it in th
 - V: then copies many live fields into the checkpoint block by fixed offsets: scalar and 16-byte copies from the live area around 0x1411A7030..0x1411A7270 and 0x1411A7560 (two rounds of 128 bytes plus 24) to 0x142E80608..0x142E8095D.
 - V: copies 0x7E90 bytes (54 unit records of 600) from g_UnitSaveData (0x1411A7D10) to 0x142E80968 with a memmove. 0x142E80968 - 0x142E80450 = 0x518, which is the unit area offset inside a slot record (arithmetic of the two addresses; the pack code writes the units at work copy + 1304, the same number, in SaveWork_PackFromLive), so this write lands exactly on the unit area of the checkpoint's slot record.
 - V: copies the inventory counts (261 bytes from g_InventoryCounts) to 0x142E887F8 and the Poachers' Den stock (261 bytes from g_PoachersDenStock) to 0x142E888FD, 128 bytes from 0x1411A7680 to 0x142E88A02, 1,024 bytes (eight rounds of 128) from the event variable store behind off_1407830D8 to 0x142E88A84, a run of scalar and block copies from a run of globals in the 0x1407B2xxx range to 0x142E88E84..0x142E890CC, and the item-new flags (g_ItemNewFlags, 0x1411A7810) to 0x142E894BE.
-- V: consequence for any hook on the pack step: whatever a hook on SaveWork_PackFromLive or SaveWork_PackFromParty changed in the unit area of the work copy (job bytes, spare bytes) is in the checkpoint copy only until the live-record memmove of this function overwrites it; the checkpoint copy then holds the live records. See the behaviour CheckpointCopyHoldsTheLiveUnitRecords.
+- V: the unit area SaveWork_PackFromLive or SaveWork_PackFromParty wrote into the work copy is in the checkpoint copy only until the live-record memmove of this function overwrites it; the checkpoint copy then holds the live records. See the behaviour CheckpointCopyHoldsTheLiveUnitRecords.
 - V: the one caller sub_1402B8690 calls it when event variable 508 reads 0 and the byte at +100 of g_GlobalWork is 0, and then sets the low dword of a state word (in the caller, not in this function) to 3; sub_1402B8690 has thirteen callers in the event and scene code (ClassicMenu_RunScreenStack and others). I: so the checkpoint is captured from scene-change and event paths, not on a save-menu action; the trigger of each caller was not read.
 - ?: what the group copies from that 0x1407B2xxx range are (names of those globals were not studied).
 
@@ -32,6 +32,7 @@ The checkpoint writer: it builds a fresh work copy of the party, stores it in th
 
 ## Referenced by
 
+- Called by: [WorldCheckpoint_Take](WorldCheckpoint_Take.md)
 - Observed behaviours: [CheckpointCopyHoldsTheLiveUnitRecords](../behaviors/CheckpointCopyHoldsTheLiveUnitRecords.md), [TrackedDateCountersAreCopiedBySixteenByteMovesInFiveSequences](../behaviors/TrackedDateCountersAreCopiedBySixteenByteMovesInFiveSequences.md), [TrackedDateCountersAreCountedByTwoFunctionsAndShownByTheLevelListPage](../behaviors/TrackedDateCountersAreCountedByTwoFunctionsAndShownByTheLevelListPage.md)
 
 ## Notes

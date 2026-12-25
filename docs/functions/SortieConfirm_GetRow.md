@@ -27,7 +27,7 @@ Finds the SortieConfirm row (table 54) that belongs to an event or an entry of t
 
 ## Referenced by
 
-- Called by: [Deployment_Finish](Deployment_Finish.md), [Deployment_Start](Deployment_Start.md), [SortieConfirm_Open](SortieConfirm_Open.md), [WorldMap_TravelOrStartEvent](WorldMap_TravelOrStartEvent.md)
+- Called by: [Deployment_BuildCarousel](Deployment_BuildCarousel.md), [Deployment_Finish](Deployment_Finish.md), [Deployment_Start](Deployment_Start.md), [SortieConfirm_Open](SortieConfirm_Open.md), [WorldMap_TravelOrStartEvent](WorldMap_TravelOrStartEvent.md)
 - Observed behaviours: [SortieConfirmButtonListUsesRowZeroOnly](../behaviors/SortieConfirmButtonListUsesRowZeroOnly.md)
 
 ## Notes

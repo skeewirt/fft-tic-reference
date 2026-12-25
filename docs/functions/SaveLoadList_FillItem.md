@@ -21,6 +21,7 @@ Fills one save/load list item from an entry: slot number, level, location, next 
 - V: the chapter line (node 'text_todo', part 'text') walks the Chapter rows (table 206) by index 0..6 (NxdTable_GetEntryByIndex), stops at the first row whose game_progress (+0x8) is greater than the entry's main-progress dword (entry +12) and shows the title (+0xC) of the last row passed; an empty string when the first row already stops. It is the only reader of the Chapter table (cache g_ChapterTable). The entry layout is the structure SaveListSlotEntry.
 - V: a save item of kind 1 (item +24) shows the PlaceName of the ContinuousSortieConfirm row of the EventId (item +28) row's key (dword +0x14), column place_name_2 (+0x34), found through the table 230 lookup near 0x1401864A4.
 - V: the Map row (table 60) comes from MapRow_GetById (0x1400F85F4, called at 0x140186AA8 and 0x140186E89): row +0x0C (place_name_2) at 0x140186AB2 is the place-name key, or row +8 (place_name) at 0x140186AB9 when +0x0C is 0; row +0x10 (place_name_3) at 0x140186EAA is the state or place key (also read at 0x140186EBD).
+- V: an item of kind 1 is a save of situation 1 (between two battles): its place comes from the next event's EventId link key, and the link's kind is not looked at.
 
 ## State touched
 

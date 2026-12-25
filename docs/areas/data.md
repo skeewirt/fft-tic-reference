@@ -2,9 +2,9 @@
 
 NXD table accessors, the table registry and other game-data lookups.
 
-Functions: 63, Structures: 112, Globals: 2, Registries: 4, File formats: 7, Flows: 3, Observed behaviours: 24, Tables: 116.
+Functions: 62, Structures: 112, Globals: 2, Registries: 4, File formats: 7, Flows: 3, Observed behaviours: 24, Tables: 116.
 
-## Functions (63)
+## Functions (62)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -59,7 +59,6 @@ Functions: 63, Structures: 112, Globals: 2, Registries: 4, File formats: 7, Flow
 | [sub_140231C9C](../functions/sub_140231C9C.md) | `0x140231C9C` | Resolves one text id through the shared pool decoder and passes the result to the text helper. |
 | [sub_140243330](../functions/sub_140243330.md) | `0x140243330` | Posts a text-id command with a target node to the UI dispatcher. |
 | [sub_140243390](../functions/sub_140243390.md) | `0x140243390` | Sets a text node from either a text id or a string and records the current-message descriptor. |
-| [sub_140243A60](../functions/sub_140243A60.md) | `0x140243A60` | The scene text formatter: it composes a text node from a format string and the shared argument vector. |
 | [sub_1402EC9D0](../functions/sub_1402EC9D0.md) | `0x1402EC9D0` | The menu-side text-id command thunk. |
 | [sub_140332B48](../functions/sub_140332B48.md) | `0x140332B48` | Returns the string pool that belongs to a text kind; the kind selects a pool, which is prepared and then returned by pointer. |
 | [TextTag_CountedNounArticle](../functions/TextTag_CountedNounArticle.md) | `0x1400F3F94` | Counted-noun text tag builder that first adds an article or form string from the English word forms of UIAttributive. |

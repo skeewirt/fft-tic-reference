@@ -22,6 +22,8 @@ Builds a unit work record from a spawn record: applies the record, sets up job s
 - V: for a unit of team 0..3 the first save record with that team (byte 0 below 4, byte +1 not 0xFF) supplies bits of the word at work+8 (its +5 and +6 bytes).
 - V: the fifth argument (kept in rbp from 0x140275CBF) is passed to UnitWork_InitFromSpawnRecord as its third: the entry's OverrideEntryData row from Battle_PlaceEntryUnits, null from sub_1402841D0 and Battle_RebuildUnitInPlace (2026-11-09).
 - V: UnitWork_ApplyStartingEquipment is called with (work, entry) at the end (rcx is set before the leaf sub_14027788C, which does not write it); the gate is mode not 130 and work +2 above 0x13.
+- V: it keeps its third argument in the global 0x1437414A0.
+- V: the sex bits of the entry (+1 & 0xE0) choose which range a random generic name comes from (+2 = 0xFF asks for one); they are forced only for the character bytes 0x80 to 0x82.
 
 ## State touched
 

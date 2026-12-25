@@ -21,6 +21,7 @@ Decides whether a given opcode counts as a stopping point when the interpreter s
 - V: opcode 0xE5 counts only when `*flagOut` is non-zero, and then clears it.
 - V: called twice from EventScript_Run, in loops that step forward with EventScript_InstructionLength until this returns true.
 - I: the true opcodes are the ones that must still run, or be noticed, while the player skips a cutscene.
+- V: with 0x43, 0x44, 0x45 and 0x7A stops in every event, units still appear, join and leave in a skipped scene; 0x3D (remove a unit) is a stop only in event 2, so elsewhere it does not run there.
 
 ## Referenced by
 

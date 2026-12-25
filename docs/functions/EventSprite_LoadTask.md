@@ -21,6 +21,7 @@ The task started by event opcode 0x58: loads the sprite data for an event charac
 - V: stores the side in `dword_140D40818` and the buffer in `qword_140D40820`, waits one frame, frees the buffer and ends through SceneTask_Terminate.
 - V: the .tex file replaces the block's picture and tail (28,288 bytes = 221 rows of the 4-bit picture; format EvtchrBlock).
 - V: the next frame EventSprite_CopyToPage (run from the event scene's per-frame requests) copies the block into extra page `side`.
+- V: its buffer is the first whose in-use word is 0, which need not go with the page a unit takes (the first whose owner is 255, see SceneUnit_LoadExtraPage).
 
 ## State touched
 

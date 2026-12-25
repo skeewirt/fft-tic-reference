@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-408 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+417 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -68,9 +68,10 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_BattleCursorTileY](g_BattleCursorTileY.md) | `0x140C6ADAC` | `int` | The y of the battle tile cursor. |
 | [g_BattleEntrySource](g_BattleEntrySource.md) | `0x141856930` | `unit data` | 16 bytes: dword +0 the battle key (set from scene variable 50 by BattleLoad_StepFresh, read by Battle_GetEntryBlock and Battle_BuildEntryUnits as the OverrideEntryData key), qword +8 the base of the loaded entry data... |
 | [g_BattleLineAbility](g_BattleLineAbility.md) | `0x142FD3590` | `uint32` | The ability, cut to 9 bits, that the battle-line task turns into a text id (0xA800 OR the ability) when a unit speaks a line for an action. |
+| [g_BattleMainResult](g_BattleMainResult.md) | `0x140D3A848` | `int` | How battle main ended: 0 the next scene, 1 the world map, 2 leave through the Game Over or ending save, 3 the ending, 5 to 7 leave to other modes, 8 back to the world map from the checkpoint, 10 a save was loaded. |
 | [g_BattleMapId](g_BattleMapId.md) | `0x140D3A838` | `int` | 32-bit battle map id: set from scene variable 51 or from the signed event words 0x140D40924 / 0x140D40928, passed to the map task (BattleLoad_StepFresh, the load task) and copied whole by the battle capture; the... |
 | [g_BattleMapSize](g_BattleMapSize.md) | `0x140C6AD6A` | `uint8[2]` | Battle map width (byte 0) and height (byte 1) in tiles; every range builder bounds its loops by them. |
-| [g_BattleMapWords](g_BattleMapWords.md) | `0x140D3F950` | `uint16[]` | The runtime per-EVENT word table (887 words): one word per story event number, built by ScenarioSetup_ApplyRecord from the scenario setup records at every scene start; the battle message, skip and event code read it... |
+| [g_BattleMapWords](g_BattleMapWords.md) | `0x140D3F950` | `uint16[]` | What follows each event when it ends (887 words; the name is older than that reading, they are not words about maps): one word per story event number, built by ScenarioSetup_ApplyRecord from the scenario setup... |
 | [g_BattleMenuBlock](g_BattleMenuBlock.md) | `0x140D40950` | `battle` | pointer: the battle command menu block; its word +0x1B0 is the cursor row read by the command picker (also read as +432) |
 | [g_BattleMenuCursorMemory](g_BattleMenuCursorMemory.md) | `0x1408BA0D0` | `battle ui` | 17 bytes per unit slot: the last cursor row of the battle command menu of each unit (written by BattleCommand_StoreCursorRow and BattleCommand_CommitCursor) |
 | [g_BattleMenuListBlock](g_BattleMenuListBlock.md) | `0x1407831B0` | `ui system` | The battle menu list's block: word +0 rows shown, +2 rows past them, +6 / +8 / +0xA / +0xC / +0xE layout words, +0x10 / +0x18 / +0x20 the pointers to the list object's three word columns (written by... |
@@ -81,6 +82,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_BattleMsgObject](g_BattleMsgObject.md) | `0x143CDA388` | `ptr` | Pointer to the battle message object. |
 | [g_BattleMsgQueue](g_BattleMsgQueue.md) | `0x142FCF870` | `uint8[256]` | The deferred battle message queue: sixteen entries of sixteen bytes (id byte, unit byte, qword value). |
 | [g_BattleMsgQueueCount](g_BattleMsgQueueCount.md) | `0x142FCF864` | `int` | The number of entries in the deferred battle message queue, at most sixteen. |
+| [g_BattleObjective](g_BattleObjective.md) | `0x140D3AD54` | `uint32` | The battle objective (a BattleObjective row). |
 | [g_BattleObjectiveTable](g_BattleObjectiveTable.md) | `0x143CDA330` | `battle ui` | Cache of the BattleObjective table (47); read by BattleObjective_GetText and BattleObjective_ShowsTarget |
 | [g_BattleParkedEvent](g_BattleParkedEvent.md) | `0x142FF8274` | `u32` | The event number a probe of the battle's end check (BattleMsg_Dispatch kind 8, mode 2) parked: the event a trigger row fired (scene variable 39 is put back), or 400 / 402 / 401 for the defeat, the victory and the start. |
 | [g_BattleRangeMarks](g_BattleRangeMarks.md) | `0x1418004E0` | `uint8[2560]` | Range-mark array: 512 records of 5 bytes, index x + y * width + 256 * layer (layer 1 at +0x500). |
@@ -130,6 +132,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_CursorTileScreenX](g_CursorTileScreenX.md) | `0x140C6B310` | `battle` | Screen x of the cursor tile's projected centre, written by CursorTile_ProjectToScreen (projection I) |
 | [g_CursorTileScreenY](g_CursorTileScreenY.md) | `0x140C6B2B8` | `battle` | Screen y of the cursor tile's projected centre, written by CursorTile_ProjectToScreen (projection I) |
 | [g_DefaultSamplerWord](g_DefaultSamplerWord.md) | `0x141D8BC7C` | `uint32` | Default sampler word every render context is reset to (masked with 0x7FFFFFFF). |
+| [g_DeploymentAutoFill](g_DeploymentAutoFill.md) | `0x140C757AA` | `uint8` | Read by Battle_Init only, into deployment state +0x764, which makes the deployment screen go on placing units when it opens. |
 | [g_DeploymentCells](g_DeploymentCells.md) | `0x1437A01F0` | `battle ui` | 25 eight-byte cell records of the loaded deployment area, rebuilt by Deployment_LoadAreaPlacement (record DeploymentCellRecord) |
 | [g_DeploymentDimmedUnitCount](g_DeploymentDimmedUnitCount.md) | `0x1437A019C` | `battle ui` | dword: how many ids g_DeploymentDimmedUnitIds holds |
 | [g_DeploymentDimmedUnitIds](g_DeploymentDimmedUnitIds.md) | `0x1437A02D0` | `battle ui` | 21 dwords: the event unit ids (unit +401) of the battle units whose flag dword +504 has bit 1 (OverrideEntryData deployment_dimmed), filled by Deployment_Start (-1 = none), faded dark at deployment start and back at... |
@@ -166,13 +169,17 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_ErrandFinishDay](g_ErrandFinishDay.md) | `0x1411A70D0` | `errands` | uint8[108]: the finish date of each errand as 9 bits (day 5 bits, month 4 bits) at bit 9 * errand: 96 x 9 bits = 108 bytes (DateBits_Store9), saved with the game (world save field mouke_finishday). |
 | [g_ErrandNewFlags](g_ErrandNewFlags.md) | `0x1411A7319` | `errands` | uint8[96][2]: per errand two flags (is new, is new arrival) of the tavern board menu, saved in ffto_world bar.mouke.menu_new. |
 | [g_ErrandRow](g_ErrandRow.md) | `0x140D49430` | `uint16[23]` | The errand record the last Errand_LoadRecord call filled: the 23 record bytes widened to words, with words 8 and 10 replaced by entries of the blob's 16-bit table. |
+| [g_EventBalloonBlock](g_EventBalloonBlock.md) | `0x143CD9E20` | `void *` | The block that holds the event balloon records (EventBalloonRecord), 1592 bytes each from +16. |
 | [g_EventCharaDrawSlots](g_EventCharaDrawSlots.md) | `0x140783038` | `graphics` | four words: the drawing slots of the special characters 100..103 (1000 = none), reset by EventScript_Run at each script start and read by CharaRender_LoadMapLights |
 | [g_EventControl](g_EventControl.md) | `0x143CD9FD0` | `EventControl *` | Singleton ffto::Game::Event::EventControl: the event pause overlay state machine; +8 state 0 off / 1 running / 2 paused / 3 skip chosen (record EventControl). |
 | [g_EventEffectWord](g_EventEffectWord.md) | `0x140D40930` | `event system` | int16: the effect word set by event command 0x18 (a 16-bit little-endian operand of script bytes 1 and 2), -1 = none; the event effect starter reads it with a sign extension and passes it to EventEffect_Start; the... |
 | [g_EventIdDatabase](g_EventIdDatabase.md) | `0x143CD9DF0` | `event` | Pointer to the EventIdDatabase object (constructor EventIdDatabase_Construct, created in sub_1400B2738) |
 | [g_EventKeepAutoLatch](g_EventKeepAutoLatch.md) | `0x140C6AD73` | `uint8` | 1 after auto-advance was switched on with action 91 while the setting enableEventKeepAuto is on; EventControl_RunningTick then switches auto on again in the next event; 0 after auto is switched off. |
+| [g_EventPreviewFace](g_EventPreviewFace.md) | `0x142FCF86C` | `int` | The face an event's unit preview shows when the unit's own record gives none; sub_140214404 reads it. |
 | [g_EventScriptActive](g_EventScriptActive.md) | `0x142FF9EC0` | `uint32[2]` | Low dword: 1 while EventScript_Run runs a script (set at its start, 0x14023A8DE; cleared at both ends 0x14023EDD0 / 0x14023F29E, by sub_14023F324, sub_140210AF0, Video_RefreshState and sub_1402D3918)... |
 | [g_EventScriptBuffer](g_EventScriptBuffer.md) | `0x140D3CD50` | `uint8[10240]` | The 0x2800-byte event-script file image the script loader fills and the event interpreter runs. |
+| [g_EventScriptPtr](g_EventScriptPtr.md) | `0x140D40A90` | `uint8 *` | The event buffer (size word, then the script) as the interpreter and its searches read it. |
+| [g_EventScriptRestoreOffset](g_EventScriptRestoreOffset.md) | `0x142FF827C` | `int` | The position EventScript_Run starts at while a battle save is being restored. |
 | [g_EventSkipEnabled](g_EventSkipEnabled.md) | `0x142E7FB3C` | `uint32` | Event skip master switch; its only writer, VideoState_InitDefaults, stores 1. |
 | [g_EventSkipFlags](g_EventSkipFlags.md) | `0x142FF9E4C` | `uint32[2]` | Low dword 'allowed': 1 only on the event-viewer paths (EventViewer_EntryPage, sub_1402D28C8 write both dwords 1); when 1, EventScript_LoadCurrent arms every event. |
 | [g_EventSkipOnce](g_EventSkipOnce.md) | `0x142FF9EBC` | `uint32` | 0 = the script may be skipped, 1 = skippable once, 2 = no (more) skip: EventScript_Run sets 0 or 1 at its start (1 when EventId byte +36 is set, when the battle's NXD 96 row has byte +147, +148 or +149 set, or for... |
@@ -186,6 +193,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_EventSpriteShowSide](g_EventSpriteShowSide.md) | `0x140D40834` | `int32` | Opcode 0x59: page to show; when that page's owner is 255 its picture is copied to video memory (VramPage_CopyRect) and the owner becomes 254. |
 | [g_EventSpriteUnbindSide](g_EventSpriteUnbindSide.md) | `0x140D40800` | `int32` | Opcode 0x5D: page whose unit owner (owner with bit 0x80) is released: owner 255, state word 0. |
 | [g_EventViewerChained](g_EventViewerChained.md) | `0x141849E10` | `uint32` | Written by the event-viewer paths as (EventChain_Find(event) != -1), cleared by sub_140236378 and EventScript_Run; EventSkip_IsViewerEvent needs 0 (I: meaning from the writers only). |
+| [g_EventWaitState](g_EventWaitState.md) | `0x143CD9DF8` | `EventWaitState *` | The record with the frame counter and the balloon flag that event instruction 0x7E waits on for variable 87. |
 | [g_EventWorkPtr](g_EventWorkPtr.md) | `0x14078DCE8` | `ptr` | Pointer to the event work block at 0x140D40060; the event tasks reach their work area through it. |
 | [g_ExceptionFilterDepth](g_ExceptionFilterDepth.md) | `0x142C8B964` | `int` | Counter incremented/decremented by TopLevelExceptionFilter around the crash dialog. |
 | [g_ExtraPageOwner](g_ExtraPageOwner.md) | `0x140CE3260` | `int32[2] (stride 0x7CE8)` | Owner of each of the two extra sprite pages: the scene unit byte +8 \| 0x80, 255 = free (SceneUnit_LoadExtraPage, sub_14026CAA4). |
@@ -391,6 +399,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_WeaponMotionByKind](g_WeaponMotionByKind.md) | `0x140673890` | `battle presentation / animation` | uint8[24][3]: the attack motion for each weapon kind (the scene unit's byte +0x152) when the target stands lower, level or higher (BattleAnim_SelectWeaponMotion; units of sprite kinds 155..158 always use 62). |
 | [g_WorldRoadAnimFlags](g_WorldRoadAnimFlags.md) | `0x140D4B890` | `event system` | word: road animation flags, bit 0 running, bit 1 reversed (the road was found with its ends swapped); the road index is the word at +2 |
 | [g_WorldSituationBalloonTable](g_WorldSituationBalloonTable.md) | `0x143CDA4F0` | `UI system` | qword: the WorldSituationBalloon (286) table, fetched from the table registry the first time and kept (the cache every reader of this table goes through) |
+| [g_WorldStoryMarks](g_WorldStoryMarks.md) | `0x1411A73F4` | `uint8[3]` | The three story marks of the world map, as WorldMap_ApplyProgressInfo last stored them. |
 | [g_WorldWalkFigure](g_WorldWalkFigure.md) | `0x140D493E0` | `event system` | qword: flags of the walking figure (bit 0 position changed, bit 1 heading changed, bit 2 selects the animation set), the high dword is the heading; the figure position is the qword at +0x10 (0x140D493F0) |
 | [g_WorldWalkState](g_WorldWalkState.md) | `0x140D8DBB0` | `event system` | block: the state of the world-map walk along roads (flag dword: bit 0 active, bit 1 reversed; road index +4, segment index +8, segment count +12, step counter +16, stretch length +20, locations +104 / +108, heading... |
 | [g_ZeroPair](g_ZeroPair.md) | `0x143D12018` | `int32[2]` | A pair of zeros in uninitialised data (no writer; the database shows -1 for it because the bytes are not stored in the file, but the running game reads 0, live 2026-10-30). |

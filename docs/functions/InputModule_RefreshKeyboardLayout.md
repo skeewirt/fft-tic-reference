@@ -25,6 +25,7 @@ Picks the input-device layout kind from the connected device id.
 
 ## Referenced by
 
+- Called by: [InputModule_FillActionRows](InputModule_FillActionRows.md)
 - Observed behaviours: [UIKeyDefineIsAPerDeviceGlyphTable](../behaviors/UIKeyDefineIsAPerDeviceGlyphTable.md)
 - Resolves registries: [InputLayoutKind](../registries/InputLayoutKind.md)
 

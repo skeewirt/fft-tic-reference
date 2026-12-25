@@ -16,6 +16,8 @@ Stores the current story progress on the world-map screen and shows the objectiv
 
 - V: screen +3336 = a2[0]; the GameProgress (92) row (0, a2[1]) gives +8 / +0xC, stored at screen +3308 / +3312 (the keys of the current WorldMapProgressInfo row).
 - V: the node 'TextTodo' (+2104) gets WorldMapProgress_GetObjectiveCaption(...).
+- V: with no GameProgress row (0, stage) it keeps its old keys and writes no objective line.
+- V: a place above 47 skips the party's figure.
 
 ## State touched
 

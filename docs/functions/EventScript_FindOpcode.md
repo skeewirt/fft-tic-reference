@@ -18,6 +18,7 @@ Scans the loaded event script from a byte offset for the next instruction with a
 - V: returns the offset of the first instruction whose opcode equals the requested one.
 - V: the end opcode 0xDB (219) is checked first: reaching it returns 0, so searching for 0xDB itself always returns 0.
 - V: used by the event preparation routine `sub_14023A868`, for example to find every 0x92 instruction before the event starts.
+- V: positions are signed 32-bit.
 
 ## State touched
 
@@ -27,6 +28,7 @@ Scans the loaded event script from a byte offset for the next instruction with a
 
 - Called by: [EventScript_Run](EventScript_Run.md)
 - Called by event opcodes: [0x10](../opcodes/README.md), [0x1D](../opcodes/README.md), [0x2A](../opcodes/README.md), [0x49](../opcodes/README.md)
+- Observed behaviours: [EventScriptPositions](../behaviors/EventScriptPositions.md)
 
 ## Notes
 

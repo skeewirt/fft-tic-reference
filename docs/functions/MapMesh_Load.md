@@ -18,6 +18,7 @@ Reads the map's mesh file into the mesh set and sets up its node rows; 0 = built
 - V: a size over 7,534,452 bytes returns 1; the 48-byte header must carry the format tag and, at +8, the requested map id, else the buffer is freed and 1 is returned (seen in the instructions and in the headers of three stock files); +12 is the layer count (1 in those files).
 - V: per layer the tile-index, height and polygon arrays are copied in; for stock maps up to id 116 MapMesh_StockNodeOffset shifts node positions.
 - V: stores the map id in the mesh set, reads the node rows with MapMesh_FindNodeRows (variation key when the kind code is 0, else 0; a second try with key 0), then MapMesh_InitNodeFlags and the node ordering; returns 0.
+- V: the map's number is stored at mesh set +294,924 and scene variable 48 (the third argument) at +294,928.
 
 ## State touched
 

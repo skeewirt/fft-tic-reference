@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 765, Structures: 81, Globals: 67, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 176, Tables: 94.
+Functions: 785, Structures: 81, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 176, Tables: 94.
 
-## Functions (765)
+## Functions (785)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -60,6 +60,7 @@ Functions: 765, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [Ai_WeighReachTiles](../functions/Ai_WeighReachTiles.md) | `0x14038E120` | Weighs every tile of the step's reach set: puts the plan there and runs the turn engine on it. |
 | [AiTiles_Count](../functions/AiTiles_Count.md) | `0x14038C7B8` | Counts the tiles of an AI tile set on the map. |
 | [AiTiles_TakeRandom](../functions/AiTiles_TakeRandom.md) | `0x14038C688` | Takes one tile of a set at random: the count-th draw of the generator decides which. |
+| [Announce_RaiseWithBattleArgs](../functions/Announce_RaiseWithBattleArgs.md) | `0x140152494` | Raises a UIAnnounce row with its format arguments filled from the battle message object. |
 | [BannerWord_Draw](../functions/BannerWord_Draw.md) | `0x140227AD8` | Builds the gradient quads of one banner word image from its run of sprite cells. |
 | [Battle_ActorResultLevels](../functions/Battle_ActorResultLevels.md) | `0x14030C704` | Applies the acting unit's action result and returns, in four bytes, what the level-up banners need: two result bytes, the new unit level and the new job level. |
 | [Battle_AddJoinedUnit](../functions/Battle_AddJoinedUnit.md) | `0x140270FBC` | Builds a battle unit record for a party unit that enters the battle (a deployment placement or a mid-battle join) in the first free record of 16..20. |
@@ -73,6 +74,7 @@ Functions: 765, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [Battle_BuildRosterTeam](../functions/Battle_BuildRosterTeam.md) | `0x140270CE4` | Fills the live 21-slot battle unit table (`g_BattleUnitTable`, `0x141853CE0`, stride 512) from a 5-entry spawn list, one team at a time. |
 | [Battle_CheckOutcome](../functions/Battle_CheckOutcome.md) | `0x14030FC00` | The stock win / lose test of a battle: 0 = won, 1 = goes on, -1 = lost. |
 | [Battle_CommandTask](../functions/Battle_CommandTask.md) | `0x140202B08` | The per-frame player battle command task: advances the turn engine, claims the active unit, and puts up the command menu (Move / Abilities / Wait / Status) or hands the unit to the AI. |
+| [Battle_EndWithResult](../functions/Battle_EndWithResult.md) | `0x1402077BC` | Stores how battle main is to end and puts the battle state that leads there. |
 | [Battle_EnterEventState](../functions/Battle_EnterEventState.md) | `0x1402024A8` | Puts the battle into its event state after an event script was started: battle state 52, the event camera block reset, and the event pause overlay object created when there is none. |
 | [Battle_FindUnitNodeAt](../functions/Battle_FindUnitNodeAt.md) | `0x140260824` | Returns the scene object for a unit standing at a tile coordinate, preferring the current actor when several objects match. |
 | [Battle_Init](../functions/Battle_Init.md) | `0x14020EF10` | Allocates and resets the battle singletons when a battle starts: BattleControl, post-battle calculator, a 3008-byte battle object, the map-view camera manager, markers and the command menu. |
@@ -292,22 +294,39 @@ Functions: 765, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [DeepDungeon_FinishLightChange](../functions/DeepDungeon_FinishLightChange.md) | `0x14020D730` | Waits for the map's light to be loaded again, then gives the units their status colours back. |
 | [DeepDungeon_StartLightChange](../functions/DeepDungeon_StartLightChange.md) | `0x140202930` | Makes a floor of the Deep Dungeon lighter or darker when the number of crystals on it has changed. |
 | [DeployCell_CompareRank](../functions/DeployCell_CompareRank.md) | `0x1401F5208` | qsort comparator over deployment cell indices: orders them by the rank byte of the cell. |
+| [Deployment_AdvanceToNextPlace](../functions/Deployment_AdvanceToNextPlace.md) | `0x1401F3394` | After a placement, moves the tile cursor to the next free cell of a group with room and the selection to the next unit not placed. |
 | [Deployment_AreaOfPlacedUnit](../functions/Deployment_AreaOfPlacedUnit.md) | `0x1401EE734` | Returns the deployment area (0 or 1) that placed party entry n stands in, or -1. |
+| [Deployment_AreaUnderCursor](../functions/Deployment_AreaUnderCursor.md) | `0x1401F3060` | Finds the deployment area whose open cell the tile cursor is on. |
+| [Deployment_BuildCarousel](../functions/Deployment_BuildCarousel.md) | `0x1401F0C44` | Rebuilds the party list of the deployment screen and writes the carousel's 54 entries. |
+| [Deployment_CheckMove](../functions/Deployment_CheckMove.md) | `0x1401F5078` | Answers whether the held unit may go to the tile under the cursor. |
+| [Deployment_ClampCarousel](../functions/Deployment_ClampCarousel.md) | `0x1401F0BDC` | Keeps the selected carousel candidate inside the list and works out the first of the cards shown. |
 | [Deployment_CompactPlaced](../functions/Deployment_CompactPlaced.md) | `0x1401EE6DC` | Moves the placed party indices of the deployment state to the front of their array. |
+| [Deployment_ConfirmPlacement](../functions/Deployment_ConfirmPlacement.md) | `0x1401F5CEC` | Places the selected unit and opens the Commence dialog when the placement is complete. |
 | [Deployment_CountPlaced](../functions/Deployment_CountPlaced.md) | `0x1401EE6AC` | Counts the placed party units of the deployment state. |
 | [Deployment_CountUnitsInArea](../functions/Deployment_CountUnitsInArea.md) | `0x1401EE830` | Counts the units that stand on the deployment cells of area 0 or 1. |
+| [Deployment_DropHeldUnit](../functions/Deployment_DropHeldUnit.md) | `0x1401F128C` | Ends the move of a placed unit on the deployment screen. |
 | [Deployment_FillAreaCellGrid](../functions/Deployment_FillAreaCellGrid.md) | `0x1402FF440` | Expands the current deployment area's 25-bit cell mask into a 5 x 5 grid in one of four fill orders and writes the 25 cell entries of the area preview into the caller's buffer. |
+| [Deployment_FillCarouselCards](../functions/Deployment_FillCarouselCards.md) | `0x1401F0FD0` | Fills the nine cards of the deployment carousel. |
 | [Deployment_FindFreeCell](../functions/Deployment_FindFreeCell.md) | `0x1401F5238` | Finds a free placeable cell in one area's grid (25 cell records of Deployment_LoadAreaPlacement): the cell under (x, y, layer) when free, else the nearest free one; writes it back and returns 1, or returns 0. |
 | [Deployment_FindPlacedUnitArea](../functions/Deployment_FindPlacedUnitArea.md) | `0x1401F3E3C` | Finds which deployment area a placed party unit (by its battle slot) stands in, and its order among the placed units of that area. |
 | [Deployment_Finish](../functions/Deployment_Finish.md) | `0x1401F014C` | Ends the deployment state (battle state 84): restores what the deployment setup kept, fades the dimmed units back and restarts the scene music. |
+| [Deployment_HandleInput](../functions/Deployment_HandleInput.md) | `0x1401F22D0` | The buttons of the deployment screen. |
 | [Deployment_LoadAreaPlacement](../functions/Deployment_LoadAreaPlacement.md) | `0x140303408` | Loads the deployment area index (scene variable 53 + index): selects its placement record and builds the grid of placeable cells around it. |
 | [Deployment_MoveCursorToFreeCell](../functions/Deployment_MoveCursorToFreeCell.md) | `0x1401F49EC` | Moves the deployment tile cursor to a free cell after a placement or a group switch: per area it finds a free cell, then picks one by the area the state names, the areas' room and the distance from the cursor. |
 | [Deployment_PlaceUnitAtCursor](../functions/Deployment_PlaceUnitAtCursor.md) | `0x1401F3128` | Places the deployment candidate under the carousel glove on the cursor tile: frees the unit standing there, joins the candidate and adds it to the placed list. |
 | [Deployment_PrepareCandidates](../functions/Deployment_PrepareCandidates.md) | `0x1402FB4F8` | Battle setup step that builds the deployment candidate list from the roster and, for a battle without a scenario record, sets scene variable 57 to the first deployment area's party count. |
+| [Deployment_ReadyToCommence](../functions/Deployment_ReadyToCommence.md) | `0x1401F5B64` | Tells the footer whether the battle may start. |
+| [Deployment_RejoinEditedUnit](../functions/Deployment_RejoinEditedUnit.md) | `0x1401F0948` | After a Status page opened from the deployment screen, frees the unit and joins it again on its tile, so new gear and jobs show. |
 | [Deployment_ResetState](../functions/Deployment_ResetState.md) | `0x1401EE518` | Resets the deployment state: capacity 0, no placed unit, no candidate. |
+| [Deployment_RunScreen](../functions/Deployment_RunScreen.md) | `0x1401F2C50` | The frame of the live deployment screen. |
+| [Deployment_RunSteps](../functions/Deployment_RunSteps.md) | `0x1401F008C` | The deployment state's step counter (state +0x30). |
 | [Deployment_SelectArea](../functions/Deployment_SelectArea.md) | `0x140303380` | Makes the deployment area of the scene (index 0 or 1) the current one and returns a count byte of its placement record. |
+| [Deployment_SelectNextUnplaced](../functions/Deployment_SelectNextUnplaced.md) | `0x1401F4898` | Puts the carousel selection on the next listed unit that is not placed. |
 | [Deployment_SelectTile](../functions/Deployment_SelectTile.md) | `0x1401F474C` | Runs when A is pressed on the deployment tile cursor: selects the placed unit on the tile, or opens the carousel for an empty cell of an area that has room. |
+| [Deployment_ShowGuide](../functions/Deployment_ShowGuide.md) | `0x1401F5808` | Picks the footer row of the deployment screen. |
 | [Deployment_Start](../functions/Deployment_Start.md) | `0x1401EE9B4` | Begins the deployment state (battle state 83): keeps the scene's variables and the view, lists the units to be dimmed, and puts the camera over the first free cell of the deployment area. |
+| [Deployment_StepState](../functions/Deployment_StepState.md) | `0x1401F16F4` | Runs the placement steps of the deployment screen and the Commence dialog. |
+| [Deployment_UpdateCarousel](../functions/Deployment_UpdateCarousel.md) | `0x1401F36A0` | Applies a changed carousel selection: scrolls the cards and shows the unit's details. |
 | [DeploymentGrid_CommenceCheck](../functions/DeploymentGrid_CommenceCheck.md) | `0x1401EE890` | Decides whether the deployment screen may start the battle with the units placed: returns a result code, 1 meaning go. |
 | [DrawFrame_Flip](../functions/DrawFrame_Flip.md) | `0x140274D54` | Switches the frame's draw data to the other of its two frames and empties that frame's ordering table. |
 | [DrawFrames_Init](../functions/DrawFrames_Init.md) | `0x14024BA24` | Sets up the two draw frames of the battle scene: the frame pointer, each frame's ordering table pointer and the fixed records in them. |
@@ -559,6 +578,7 @@ Functions: 765, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [SceneColourPair_WriteVertexColours](../functions/SceneColourPair_WriteVertexColours.md) | `0x14024A6E8` | Writes the scene's two-colour pair (qword_14114A4E8) into the colour entries of four vertices of a render block, a two-colour vertical gradient. |
 | [SceneLight_SetAmbient](../functions/SceneLight_SetAmbient.md) | `0x14024A068` | Sets the running ambient colour of the scene. |
 | [SceneLight_SetLights](../functions/SceneLight_SetLights.md) | `0x140249F58` | Sets the three running lights of the scene. |
+| [SceneObject_FindAtTile](../functions/SceneObject_FindAtTile.md) | `0x1402607E4` | Finds the scene object standing on a tile. |
 | [SceneObject_GetLookHeightBySlot](../functions/SceneObject_GetLookHeightBySlot.md) | `0x140273698` | Returns the sprite height byte of the look of the scene object in a slot, or 0 when the object is missing or hidden. |
 | [SceneObject_GetLookHeightByUnitIndex](../functions/SceneObject_GetLookHeightByUnitIndex.md) | `0x1402736D0` | The same accessor as SceneObject_GetLookHeightBySlot, finding the scene object by unit index. |
 | [SceneObjects_DrawAll](../functions/SceneObjects_DrawAll.md) | `0x14026DEF8` | Each frame, draws every battle unit of the scene object list. |
@@ -860,7 +880,7 @@ Functions: 765, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [UnitPanelLayoutTable](../structs/UnitPanelLayoutTable.md) | 64 | The eight slots of a language's unit status panel layout (exe.ui.status_panel_layouts and exe.ui.panel_cell_group_pointers, 8 pointers per language): rect lists of panel kinds 0..3 and the frame piece lists. |
 | [WeaponHitSoundCuesRow](../structs/WeaponHitSoundCuesRow.md) | 1 | One row of BattleWeaponHitSoundCues. |
 
-## Globals (67)
+## Globals (70)
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -891,13 +911,15 @@ Functions: 765, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [g_BattleCursorTileX](../globals/g_BattleCursorTileX.md) | `0x140C6AFB8` | `int` | The x of the battle tile cursor: the tile the player points at on the move, target and deployment screens, and the tile the timeline focus reads the unit from. |
 | [g_BattleCursorTileY](../globals/g_BattleCursorTileY.md) | `0x140C6ADAC` | `int` | The y of the battle tile cursor. |
 | [g_BattleLineAbility](../globals/g_BattleLineAbility.md) | `0x142FD3590` | `uint32` | The ability, cut to 9 bits, that the battle-line task turns into a text id (0xA800 OR the ability) when a unit speaks a line for an action. |
+| [g_BattleMainResult](../globals/g_BattleMainResult.md) | `0x140D3A848` | `int` | How battle main ended: 0 the next scene, 1 the world map, 2 leave through the Game Over or ending save, 3 the ending, 5 to 7 leave to other modes, 8 back to the world map from the checkpoint, 10 a save was loaded. |
 | [g_BattleMapId](../globals/g_BattleMapId.md) | `0x140D3A838` | `int` | 32-bit battle map id: set from scene variable 51 or from the signed event words 0x140D40924 / 0x140D40928, passed to the map task (BattleLoad_StepFresh, the load task) and copied whole by the battle capture; the... |
-| [g_BattleMapWords](../globals/g_BattleMapWords.md) | `0x140D3F950` | `uint16[]` | The runtime per-EVENT word table (887 words): one word per story event number, built by ScenarioSetup_ApplyRecord from the scenario setup records at every scene start; the battle message, skip and event code read it... |
+| [g_BattleMapWords](../globals/g_BattleMapWords.md) | `0x140D3F950` | `uint16[]` | What follows each event when it ends (887 words; the name is older than that reading, they are not words about maps): one word per story event number, built by ScenarioSetup_ApplyRecord from the scenario setup... |
 | [g_BattleMenuCursorMemory](../globals/g_BattleMenuCursorMemory.md) | `0x1408BA0D0` | `battle ui` | 17 bytes per unit slot: the last cursor row of the battle command menu of each unit (written by BattleCommand_StoreCursorRow and BattleCommand_CommitCursor) |
 | [g_BattleModeFlag](../globals/g_BattleModeFlag.md) | `0x141853C08` | `int` | 32-bit mode global the main loop sets around battles and the scene start; 1 while a random-encounter battle loads (seen live: 0 on the world map, 1 at the title card and deployment); MapRow_SelectVariation takes its... |
 | [g_BattleMsgObject](../globals/g_BattleMsgObject.md) | `0x143CDA388` | `ptr` | Pointer to the battle message object. |
 | [g_BattleMsgQueue](../globals/g_BattleMsgQueue.md) | `0x142FCF870` | `uint8[256]` | The deferred battle message queue: sixteen entries of sixteen bytes (id byte, unit byte, qword value). |
 | [g_BattleMsgQueueCount](../globals/g_BattleMsgQueueCount.md) | `0x142FCF864` | `int` | The number of entries in the deferred battle message queue, at most sixteen. |
+| [g_BattleObjective](../globals/g_BattleObjective.md) | `0x140D3AD54` | `uint32` | The battle objective (a BattleObjective row). |
 | [g_BattleState](../globals/g_BattleState.md) | `0x140C6B1CC` | `int` | The battle state word the battle state machine switches on. |
 | [g_BattleStateGate](../globals/g_BattleStateGate.md) | `0x14186AF9C` | `uint32` | Battle state word that suspends the reaction helper while it is non-zero. |
 | [g_BattleTileTable](../globals/g_BattleTileTable.md) | `0x140D8DCB0` | `uint8[4096]` | The battle map tile table: 512 records of 8 bytes (flags and movement cost), filled by the map setup from the packed level record and read by the map code. |
@@ -907,6 +929,7 @@ Functions: 765, Structures: 81, Globals: 67, Registries: 12, File formats: 10, F
 | [g_CommandKind](../globals/g_CommandKind.md) | `0x14067E010` | `uint8[256]` | Command id to command kind, one byte per row: 256 stock rows indexed by the command (skillset) byte. |
 | [g_CurrentActionBlock](../globals/g_CurrentActionBlock.md) | `0x1418716A0` | `uint8[?]` | The current-action block Action_BuildCurrentAction fills for the AI and the action preview: command at +0, packed action word at +2, item id at +6, flags at +0x10 and the ability aux flags further in. |
 | [g_CurrentMapId](../globals/g_CurrentMapId.md) | `0x140784478` | `int` | 32-bit id of the map being loaded or in play, stored by the map load task before it calls Map_LoadBattleData; MapResource_Read indexes the per-map resource pointer tables with it; 0x77777777 means no map; the other... |
+| [g_DeploymentAutoFill](../globals/g_DeploymentAutoFill.md) | `0x140C757AA` | `uint8` | Read by Battle_Init only, into deployment state +0x764, which makes the deployment screen go on placing units when it opens. |
 | [g_DeploymentCells](../globals/g_DeploymentCells.md) | `0x1437A01F0` | `battle ui` | 25 eight-byte cell records of the loaded deployment area, rebuilt by Deployment_LoadAreaPlacement (record DeploymentCellRecord) |
 | [g_EffectCameraBlock](../globals/g_EffectCameraBlock.md) | `0x1411A3860` | `void *` | Pointer to section 7 of the loaded effect file, the timeline (format EffectTimeline: header words, the main timeline, the lead-in and closing tracks and the camera keys); g_EffectTimelineTracks is the same + 8. |
 | [g_FastForwardStateTable](../globals/g_FastForwardStateTable.md) | `0x142FCF730` | `uint8[256]` | Per battle state (index g_BattleState): non-zero = fast-forward allowed. |

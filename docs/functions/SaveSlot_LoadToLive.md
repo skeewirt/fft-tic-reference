@@ -16,6 +16,7 @@ Loads one save slot: copies it from the RAM cache into the work copy and unpacks
 
 - V (decompile): `memmove(g_SaveWorkCurrent, g_SaveSlotCache + 40164 * slot, 0x9CE4); SaveWork_UnpackToLive(0)`.
 - V: if the situation byte (`Src[282]`) is 1 it also loads the `resume_enma%02d_world.sav` entry as AUTOENHANCED and flags a battle resume.
+- V: situation 1 is a save between two battles: the file fetched is the world checkpoint stored beside the slot.
 
 ## State touched
 

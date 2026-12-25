@@ -24,6 +24,7 @@ Sets up the world-map screen: the sprite piece list, the location markers and th
 - V: 2 minus the row byte +2 goes to Town_IsMarked at two sites and the marker record's page / sprite id at +0x10 is 107 minus (that value is non-zero): the byte is a 3-state location class, not a mark; the byte at row +3 is not read again.
 - V: the road loop reads event variable 556 + i for i = 0..50 and calls WorldMapRoute_Refresh: variable 556 + the road id opens a road.
 - V: the table walk reads the template block through its own address only; no other function reads SpritePieceTemplates.
+- V: second half: when event variable 84 is not 0, that many days pass (sub_14039DA58) and it is set to 0. WorldMapScreen_SetProgress gets event variable 49 and situation counter 0, the date comes from variables 46 and 47; then WorldMap_ApplyProgressInfo runs, then every place and every road.
 
 ## State touched
 
@@ -37,8 +38,8 @@ Sets up the world-map screen: the sprite piece list, the location markers and th
 
 ## Notes
 
-Head only: the first half (piece, marker and road set-up); the rest of the function is not read.
+The first half (piece, marker and road set-up) was read closely; of the second half only what the last bullet says.
 
 ## Open questions
 
-?: the second half of the function.
+?: the rest of the second half of the function.

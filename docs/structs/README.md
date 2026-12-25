@@ -2,7 +2,7 @@
 
 Runtime records: objects and blocks the game keeps in memory, field by field, with who writes and who reads each field.
 
-623 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
+625 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
 
 | Name | Size (bytes) | Area | Summary |
 |---|---|---|---|
@@ -112,6 +112,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [ErrandMilestoneRow](ErrandMilestoneRow.md) | 1 | [Errands](../areas/errands.md) | One treasure milestone. |
 | [ErrandRecordRow](ErrandRecordRow.md) | 23 | [Errands](../areas/errands.md) | One errand record in the errand data block. |
 | [ErrandReportEntry](ErrandReportEntry.md) |  | [Errands](../areas/errands.md) | The errand entry the errand report and detail windows read: three 104-byte unit blocks, then the errand id. |
+| [EventBalloonRecord](EventBalloonRecord.md) | 1592 | [Event system](../areas/event-system.md) | One event balloon as EventMessage_ShowBalloon types it: records from +16 of the block at qword_143CD9E20, one for each of the two sides and number 2 for the box with no portrait. |
 | [EventControl](EventControl.md) | 64 | [Event system](../areas/event-system.md) | ffto::Game::Event::EventControl (vtable 0x140713658), the singleton at g_EventControl: the event-script pause overlay and its hold-to-skip. |
 | [EventDepthSortRecord](EventDepthSortRecord.md) | 20 | [Graphics](../areas/graphics.md) | One record of the first part of the HD character renderer's per-slot block (16 records, indexed by drawing slot): the screen box in which a character's sprite gets a depth bias while an event runs. |
 | [EventFadeRecord](EventFadeRecord.md) | 8 | [Graphics](../areas/graphics.md) | The record EventFade_ApplyToUnitGroup takes: which unit group to fade and how. |
@@ -122,6 +123,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [EventSideYaw](EventSideYaw.md) | 2 | [Event system](../areas/event-system.md) | One row of the EventSideYawTargets table. |
 | [EventSoundGroup](EventSoundGroup.md) | 4 | [Event system](../areas/event-system.md) | One row of the EventSoundGroups table: four sound effect numbers played together. |
 | [EventViewerEntry](EventViewerEntry.md) | 2 | [Event system](../areas/event-system.md) | One row of the EventViewerList table. |
+| [EventWaitState](EventWaitState.md) |  | [Event system](../areas/event-system.md) | The record at qword_143CD9DF8 that event instruction 0x7E reads for variable 87; only these fields were read. |
 | [EventWindowCommandRecord](EventWindowCommandRecord.md) | 12 | [Event system](../areas/event-system.md) | One recorded command tag of an event window text: where it sat in the text and its value. |
 | [ExtraSpritePage](ExtraSpritePage.md) | 31976 | [Graphics](../areas/graphics.md) | One of the two extra sprite pages (0x140CE3260 and 0x140CEAF48). |
 | [FaceShapeId](FaceShapeId.md) | 4 | [Event system](../areas/event-system.md) | One row of the FaceSlotShapeIds table. |

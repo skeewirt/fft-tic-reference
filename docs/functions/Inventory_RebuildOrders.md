@@ -30,7 +30,7 @@ Rebuilds the five item order lists and the derived menu state after a load or a 
 
 ## Referenced by
 
-- Called by: [ClassicPartyMenu_Run](ClassicPartyMenu_Run.md)
+- Called by: [ClassicPartyMenu_Run](ClassicPartyMenu_Run.md), [Deployment_BuildCarousel](Deployment_BuildCarousel.md)
 
 ## Notes
 

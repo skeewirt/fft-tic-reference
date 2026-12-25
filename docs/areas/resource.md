@@ -2,9 +2,9 @@
 
 Pack entry lookup, file reading and inflation.
 
-Functions: 44, Structures: 7, Observed behaviours: 1, Tables: 15.
+Functions: 46, Structures: 7, Observed behaviours: 1, Tables: 15.
 
-## Functions (44)
+## Functions (46)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -24,7 +24,9 @@ Functions: 44, Structures: 7, Observed behaviours: 1, Tables: 15.
 | [PackedBlock767_Load](../functions/PackedBlock767_Load.md) | `0x14034370C` | Starts loading one block of packed data file 767 into its block buffer. |
 | [PackEntry_Inflate](../functions/PackEntry_Inflate.md) | `0x1403D1ED8` | Reads one pack entry: a 16-byte header, then either stored bytes or a zlib stream. |
 | [PackFile_EntryPtr](../functions/PackFile_EntryPtr.md) | `0x1403D2668` | Returns the in-memory address of a loaded pack entry: from one of the 8 cached entry slots when index is cached, else base + (offset[index] - offset[first loaded]). |
+| [PackFile_OpenLanguagePack](../functions/PackFile_OpenLanguagePack.md) | `0x14009494C` | Opens the language pack that belongs to a pack just opened (`0004.en.pac` for `0004.pac`). |
 | [PackFile_OpenStep](../functions/PackFile_OpenStep.md) | `0x140093C30` | One step of opening a pack: find the file, read its head, read its tables, mount it. |
+| [PackFile_OpenVariantPack](../functions/PackFile_OpenVariantPack.md) | `0x140094D4C` | Opens the variant pack that belongs to a pack just opened. |
 | [PackFile_ReadEntry](../functions/PackFile_ReadEntry.md) | `0x1403D25D8` | Copies (and, when needed, inflates) one entry of an index-addressed pack into a caller buffer. |
 | [Path_AddLanguage](../functions/Path_AddLanguage.md) | `0x1400271D0` | Puts a language into a file name: 'a/b.tex' becomes 'a/b.en.tex'. |
 | [Path_AddVariant](../functions/Path_AddVariant.md) | `0x1400277E0` | Puts a file's variant into its name: '.h' for 0, '.l' for 1. |

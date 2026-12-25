@@ -27,6 +27,7 @@ Runs when A is pressed on the deployment tile cursor: selects the placed unit on
 
 ## Referenced by
 
+- Called by: [Deployment_HandleInput](Deployment_HandleInput.md)
 - Observed behaviours: [DeploymentAcceptsOneToFivePlacedUnits](../behaviors/DeploymentAcceptsOneToFivePlacedUnits.md), [TwoDeploymentAreasShareOneCapacity](../behaviors/TwoDeploymentAreasShareOneCapacity.md)
 
 ## Notes

@@ -25,6 +25,7 @@ Gives a unit built from a spawn record its first command, the abilities it has l
 - V (2026-11-10): for a human unit (c + 6 & 0xC0) built from a spawn record, its loop over the level bytes c + 228..237 gives job indices 0..19 their starting JP (Unit_InitJobJp) and queues their abilities (Unit_QueueJobAbilitiesToLearn).
 - V: the spawn record's three R / S / M words join the learn queue only below 0x1FE (dx, shared by the three compares at 0x1402772E2, 0x1402772F3, 0x140277307).
 - V: for a unit built from a spawn record with c +6 & 0xC0 it first zeroes the 66 learned bytes c +162..+227 (four 16-byte stores and a word), then queues the jobs; afterwards, when the spawn record's skillset byte +29 is 1..254, it sets job group 0 (c +162..+164) to 0xFF 0xFF 0xFF: all 24 slots of the special set learned.
+- V: its two work lists are allocated on the game's heap (0x140010F50) and freed at the end.
 
 ## State touched
 

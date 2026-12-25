@@ -25,6 +25,7 @@ Moves the deployment tile cursor to a free cell after a placement or a group swi
 
 ## Referenced by
 
+- Called by: [Deployment_HandleInput](Deployment_HandleInput.md)
 - Observed behaviours: [DeploymentCellsAreNotCheckedAgainstTheMapAndCountByTile](../behaviors/DeploymentCellsAreNotCheckedAgainstTheMapAndCountByTile.md)
 
 ## Notes

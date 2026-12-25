@@ -23,6 +23,10 @@ Swaps two units' places: their scene positions, their tiles and layers, and rest
 
 - Calls: [Unit_SetTile](Unit_SetTile.md), [BattleAnim_StartMotion](BattleAnim_StartMotion.md)
 
+## Referenced by
+
+- Called by: [Deployment_DropHeldUnit](Deployment_DropHeldUnit.md)
+
 ## Notes
 
 Read whole in IDA (2026-11-30); was sub_1403038FC. I: its caller sub_1401F128C (sound cue 0x12D, a UI message) is a deployment or formation screen step; not read whole.

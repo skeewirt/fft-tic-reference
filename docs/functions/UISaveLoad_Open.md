@@ -35,7 +35,7 @@ Opens the save/load screen: it selects the load mode, starts the screen's music 
 ## Referenced by
 
 - Appears in flows: [SaveLoadScreenFlow](../flows/SaveLoadScreenFlow.md), [TitleSceneFlow](../flows/TitleSceneFlow.md)
-- Called by: [TitleScene_Update](TitleScene_Update.md)
+- Called by: [SaveLoad_RunUntilClosed](SaveLoad_RunUntilClosed.md), [TitleScene_Update](TitleScene_Update.md)
 
 ## Notes
 

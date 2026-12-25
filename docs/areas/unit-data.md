@@ -2,14 +2,15 @@
 
 Unit save, work and party records, stat and growth computation, egg hatching and scripted battle entries.
 
-Functions: 96, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 22, Tables: 1.
+Functions: 100, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 22, Tables: 1.
 
-## Functions (96)
+## Functions (100)
 
 | Name | Address | Purpose |
 |---|---|---|
 | [AfterBattle_StoreUnits](../functions/AfterBattle_StoreUnits.md) | `0x1402C60E4` | After a won battle, writes the battle's units back to the save records: party and guest units to their records (a unit that fell returns its equipment to the inventory and leaves), new guests to free guest records... |
 | [Battle_BuildEntryUnits](../functions/Battle_BuildEntryUnits.md) | `0x14030428C` | Builds the battle units of the current battle from its 16 entries: fetches the entry block, lets the battle's OverrideEntryData rows overwrite the entries, then places the units. |
+| [Battle_FindRecordByPartyIndex](../functions/Battle_FindRecordByPartyIndex.md) | `0x1403033CC` | Finds the battle record of a party record. |
 | [Battle_GetEntryBlock](../functions/Battle_GetEntryBlock.md) | `0x14028416C` | The 16 spawn entries (40 bytes each, 640 bytes) of the current battle inside the loaded entry data. |
 | [Battle_PlaceEntryUnits](../functions/Battle_PlaceEntryUnits.md) | `0x14027128C` | Builds battle unit i (g_PreviewUnitTable + 512 x i) from entry i for the 16 entries of a battle, decides who is placed and queues each placed unit's look. |
 | [Calendar_ZodiacIndexFromDayOfYear](../functions/Calendar_ZodiacIndexFromDayOfYear.md) | `0x140279328` | Returns the zodiac sign index (0..11) of a day of the year by counting how many of twelve start-day thresholds the day has reached. |
@@ -31,6 +32,7 @@ Functions: 96, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 22
 | [Party_EggUpkeep](../functions/Party_EggUpkeep.md) | `0x140289900` | Per-step upkeep of monster eggs over the 54 save slots: counts down existing eggs and hatches them, and may also create a new egg from a monster that carries an Egg key. |
 | [Party_GetSlotState](../functions/Party_GetSlotState.md) | `0x140289298` | Returns the availability state of one party slot: usable, absent, blocked or a special job, as a small signed code. |
 | [Party_GetSlotStateSpecial](../functions/Party_GetSlotStateSpecial.md) | `0x140289320` | Wrapper around the party slot check that replaces the usable result with the special-job code for jobs 161 and 164. |
+| [Party_JoinFlaggedUnits](../functions/Party_JoinFlaggedUnits.md) | `0x140227458` | Stores in the party, at once, every battle unit that is marked to join and is not yet in it (event instruction 0x43 with 1). |
 | [Party_MarkCharacterGone](../functions/Party_MarkCharacterGone.md) | `0x1402C5178` | Sets the state variable of the character a unit is (Party_WriteCharacterStateVar) to the given value when the unit leaves; for the two bytes 15 and 72 only when no other save record still holds either. |
 | [Party_ReturnHandItems](../functions/Party_ReturnHandItems.md) | `0x140288A24` | Returns a party unit's equipment to the inventory and clears its slots, with special handling for the two-handed and dual-wield cases. |
 | [Party_SetSlotItem](../functions/Party_SetSlotItem.md) | `0x140288590` | Puts an item into one of a party unit's five equipment words (0 takes the item off): the old item goes back to the inventory, the hands are kept in the game's order. |
@@ -47,6 +49,8 @@ Functions: 96, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 22
 | [PartyUnit_SetAbilityWord](../functions/PartyUnit_SetAbilityWord.md) | `0x14028916C` | Stores one word in a party unit's ability slots (job command, second command, reaction, support, movement), writes every party unit back to its save record and, when asked, picks the unit's gear again. |
 | [PartyUnit_WriteBackToSave](../functions/PartyUnit_WriteBackToSave.md) | `0x140285744` | Writes one party unit's record back into its 600-byte save row. |
 | [Recruit_GenerateUnit](../functions/Recruit_GenerateUnit.md) | `0x140275310` | Fills a fresh save record with a newly generated unit: identity marker, starting job, birth sign, Brave and Faith, stat accumulators, equipment and sprite palette. |
+| [SaveRecord_FindEmpty](../functions/SaveRecord_FindEmpty.md) | `0x1402751D0` | Finds an empty save record. |
+| [SaveRecord_FindEmptyMember](../functions/SaveRecord_FindEmptyMember.md) | `0x140275254` | Finds an empty save record of the members. |
 | [SaveRecord_RenumberJoinOrder](../functions/SaveRecord_RenumberJoinOrder.md) | `0x140279470` | Renumbers the join-order byte +292 of every live save record 0, 1, 2 ... in the order of the values they hold, closing the gaps a unit that left made. |
 | [SaveRecord_StampJoinOrder](../functions/SaveRecord_StampJoinOrder.md) | `0x140279508` | Gives a save record that a unit just joined its two order numbers (one past the highest each live record holds) and clears its trailing 3 x 88-byte block. |
 | [sub_1400DC4C8](../functions/sub_1400DC4C8.md) | `0x1400DC4C8` | One of the battle targeting predicates: it decides whether a unit (or its target list) qualifies, and in this variant it accepts only a Mime and then walks the unit's stored target list through the caller's callback. |

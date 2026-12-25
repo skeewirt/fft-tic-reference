@@ -20,6 +20,8 @@ Loads an event script into the shared 10,240-byte event buffer and substitutes a
 - V: finally, unless the size prefix already holds the marker 0xF2F2F2F2, it stores a pointer to the end of the script (buffer plus the size prefix) in `qword_140D40990[0]` and overwrites the size prefix with 0xF2F2F2F2.
 - I: the eight variant events are the scripts that carry per-run changes, such as player-chosen content.
 - I: an event number with no script file is never given up: EventScript_LoadFile fails without touching the buffer and the loop here waits a frame and asks again, so a scene started under such a number does not go on (the game keeps running; the scenario records of numbers from 500 up have no scripts). Not traced through GameData_ReadSectors's return.
+- V: the size 10,240 it hands to GameData_ReadSectors is not passed on for event scripts (kind 17).
+- V: the buffer is named by eight instructions in the whole program: four here, one each in SceneTasks_Init, EventTasks_Init, Battle_SaveCapture and Battle_RestoreCapture. Everything else reads g_EventScriptPtr.
 
 ## State touched
 
@@ -29,6 +31,7 @@ Loads an event script into the shared 10,240-byte event buffer and substitutes a
 ## Referenced by
 
 - Called by: [EventScript_LoadCurrent](EventScript_LoadCurrent.md)
+- Observed behaviours: [EventScriptPositions](../behaviors/EventScriptPositions.md)
 
 ## Notes
 

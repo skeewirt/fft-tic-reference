@@ -22,6 +22,7 @@ Rebuilds the battle records of the placed party units from their roster records.
 
 ## Referenced by
 
+- Called by: [Deployment_RejoinEditedUnit](Deployment_RejoinEditedUnit.md)
 - Observed behaviours: [BattleUnitTableIsSixteenEntriesPlusFiveJoiners](../behaviors/BattleUnitTableIsSixteenEntriesPlusFiveJoiners.md), [DeploymentPlacedIndicesReaders](../behaviors/DeploymentPlacedIndicesReaders.md), [DeploymentStateLayout](../behaviors/DeploymentStateLayout.md)
 
 ## Open questions

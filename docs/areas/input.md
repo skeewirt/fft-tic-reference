@@ -2,9 +2,9 @@
 
 Pointer polling and input state.
 
-Functions: 29, Structures: 12, Globals: 1, Registries: 4, Flows: 1, Observed behaviours: 3, Tables: 9.
+Functions: 30, Structures: 12, Globals: 1, Registries: 4, Flows: 1, Observed behaviours: 3, Tables: 9.
 
-## Functions (29)
+## Functions (30)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -27,6 +27,7 @@ Functions: 29, Structures: 12, Globals: 1, Registries: 4, Flows: 1, Observed beh
 | [InputGlyph_AppendSeparator](../functions/InputGlyph_AppendSeparator.md) | `0x1400F3940` | Appends the separator between two glyphs of a button chord. |
 | [InputGlyph_GetKeyGlyph](../functions/InputGlyph_GetKeyGlyph.md) | `0x1400F6C58` | Returns the glyph id of a button's key for the connected device's layout kind. |
 | [InputKey_ReadBinding](../functions/InputKey_ReadBinding.md) | `0x1400F06AC` | Reads the state of one keyboard or mouse binding of an action row, honouring its modifier flags. |
+| [InputModule_FillActionRows](../functions/InputModule_FillActionRows.md) | `0x1400F17D4` | Fills the input module's action rows for the frame from the state of the devices. |
 | [InputModule_Init](../functions/InputModule_Init.md) | `0x1400F159C` | Initialises the UI input module, among other fields its context mask. |
 | [InputModule_RefreshKeyboardLayout](../functions/InputModule_RefreshKeyboardLayout.md) | `0x1400F1EFC` | Picks the input-device layout kind from the connected device id. |
 | [InputRows_ApplyKeyBindings](../functions/InputRows_ApplyKeyBindings.md) | `0x1400F1B58` | Builds the two keyboard bindings of every action row from the key-assignment table: key code plus modifier and long-press flags. |

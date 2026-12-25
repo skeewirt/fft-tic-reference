@@ -3,7 +3,7 @@
 - **Address:** `0x1400962FC`
 - **Area:** [Resource](../areas/resource.md)
 - **Prototype:** `const char *ResourceHandle_ResolvedPath(ResourceHandle *h)`
-- **Callers:** ResourceHandle_FinishLoad, sub_14009494C, sub_140094D4C and two others
+- **Callers:** ResourceHandle_FinishLoad, PackFile_OpenLanguagePack, PackFile_OpenVariantPack and two others
 - **Callees:** not recorded
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -18,11 +18,7 @@ The path the reader resolved (+40, a string object whose text is at +8, heap poi
 
 ## Referenced by
 
-- Called by: [ResourceHandle_FinishLoad](ResourceHandle_FinishLoad.md)
-
-## Notes
-
-None recorded.
+- Called by: [PackFile_OpenLanguagePack](PackFile_OpenLanguagePack.md), [PackFile_OpenVariantPack](PackFile_OpenVariantPack.md), [ResourceHandle_FinishLoad](ResourceHandle_FinishLoad.md)
 
 ## Open questions
 

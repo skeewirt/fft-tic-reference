@@ -25,7 +25,7 @@ Finds a free placeable cell in one area's grid (25 cell records of Deployment_Lo
 
 ## Referenced by
 
-- Called by: [Deployment_MoveCursorToFreeCell](Deployment_MoveCursorToFreeCell.md), [Deployment_Start](Deployment_Start.md)
+- Called by: [Deployment_AdvanceToNextPlace](Deployment_AdvanceToNextPlace.md), [Deployment_MoveCursorToFreeCell](Deployment_MoveCursorToFreeCell.md), [Deployment_Start](Deployment_Start.md)
 - Observed behaviours: [DeploymentCellsAreNotCheckedAgainstTheMapAndCountByTile](../behaviors/DeploymentCellsAreNotCheckedAgainstTheMapAndCountByTile.md)
 
 ## Notes

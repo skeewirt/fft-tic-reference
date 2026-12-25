@@ -18,7 +18,7 @@ One 12-byte placement record of the deployment areas (the table at 0x1407AE2D0, 
 | <a id="anchor_x"></a>`0x4` | anchor_x | `uint8` | I | Anchor of the 5 x 5 cell grid, one axis (Deployment_LoadAreaPlacement adds or subtracts the cell offsets around it). |
 | <a id="anchor_y"></a>`0x5` | anchor_y | `uint8` | I | Anchor of the cell grid, the other axis. |
 | <a id="facing_bit"></a>`0x6` | facing_bit | `uint8` | I | Shifted into the facing bits (bit 7 of the cell's byte +3) of every cell. |
-| <a id="orientation"></a>`0x7` | orientation | `uint8` | I | Together with the first byte of the record's tile word, picks one of the four orientations of the grid. |
+| <a id="orientation"></a>`0x7` | orientation | `uint8` | V | Two nibbles. The low nibble (0..3) picks the order in which the 25 mask bits fill the 5 x 5 grid (Deployment_FillAreaCellGrid); (low + high - 1) & 3 picks how the grid lies on the map (Deployment_LoadAreaPlacement). |
 | <a id="count"></a>`0x8` | count | `int8` | V | The number of party units the area takes. Returned by Deployment_SelectArea; the deployment capacity is the sum over the battle's areas (sub_1401EF0D8), and Deployment_SelectTile refuses a placement once the units standing on the area's cells reach it (the red 'this group is full' banner, which prints the count). Seen live: raised in memory from 5 to 6, the area took a sixth unit and the 'Remaining' counter started at 6. It is not the number of cells (row 554: 9 cells, count 5). |
 
 ## Behavior

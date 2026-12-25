@@ -558,6 +558,15 @@
       },
       "doc": "docs/globals/g_BattleLineAbility.md"
     },
+    "g_BattleMainResult": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd3a848"
+        }
+      },
+      "doc": "docs/globals/g_BattleMainResult.md"
+    },
     "g_BattleMapId": {
       "area": "battle",
       "builds": {
@@ -674,6 +683,15 @@
         }
       },
       "doc": "docs/globals/g_BattleMsgQueueCount.md"
+    },
+    "g_BattleObjective": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd3ad54"
+        }
+      },
+      "doc": "docs/globals/g_BattleObjective.md"
     },
     "g_BattleObjectiveTable": {
       "area": "",
@@ -1116,6 +1134,15 @@
       },
       "doc": "docs/globals/g_DefaultSamplerWord.md"
     },
+    "g_DeploymentAutoFill": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xc757aa"
+        }
+      },
+      "doc": "docs/globals/g_DeploymentAutoFill.md"
+    },
     "g_DeploymentCells": {
       "area": "battle",
       "builds": {
@@ -1440,6 +1467,15 @@
       },
       "doc": "docs/globals/g_ErrandRow.md"
     },
+    "g_EventBalloonBlock": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cd9e20"
+        }
+      },
+      "doc": "docs/globals/g_EventBalloonBlock.md"
+    },
     "g_EventCharaDrawSlots": {
       "area": "",
       "builds": {
@@ -1485,6 +1521,15 @@
       },
       "doc": "docs/globals/g_EventKeepAutoLatch.md"
     },
+    "g_EventPreviewFace": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x2fcf86c"
+        }
+      },
+      "doc": "docs/globals/g_EventPreviewFace.md"
+    },
     "g_EventScriptActive": {
       "area": "",
       "builds": {
@@ -1502,6 +1547,24 @@
         }
       },
       "doc": "docs/globals/g_EventScriptBuffer.md"
+    },
+    "g_EventScriptPtr": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xd40a90"
+        }
+      },
+      "doc": "docs/globals/g_EventScriptPtr.md"
+    },
+    "g_EventScriptRestoreOffset": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x2ff827c"
+        }
+      },
+      "doc": "docs/globals/g_EventScriptRestoreOffset.md"
     },
     "g_EventSkipEnabled": {
       "area": "",
@@ -1619,6 +1682,15 @@
         }
       },
       "doc": "docs/globals/g_EventViewerChained.md"
+    },
+    "g_EventWaitState": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cd9df8"
+        }
+      },
+      "doc": "docs/globals/g_EventWaitState.md"
     },
     "g_EventWorkPtr": {
       "area": "event-system",
@@ -3464,6 +3536,15 @@
         }
       },
       "doc": "docs/globals/g_WorldSituationBalloonTable.md"
+    },
+    "g_WorldStoryMarks": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x11a73f4"
+        }
+      },
+      "doc": "docs/globals/g_WorldStoryMarks.md"
     },
     "g_WorldWalkFigure": {
       "area": "event-system",

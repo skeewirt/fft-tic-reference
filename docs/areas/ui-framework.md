@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1102, Structures: 176, Globals: 9, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 77, Tables: 233.
+Functions: 1104, Structures: 176, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 77, Tables: 233.
 
-## Functions (1102)
+## Functions (1104)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -638,6 +638,7 @@ Functions: 1102, Structures: 176, Globals: 9, Registries: 35, File formats: 11, 
 | [MenuCtl_Entry53](../functions/MenuCtl_Entry53.md) | `0x1402D1ABC` | Step of the world-map road animation (table index 53): walks the segments of one road forward (opening it) or back (closing it) and writes the road's open flag in the event variables. |
 | [MenuCtl_Entry54](../functions/MenuCtl_Entry54.md) | `0x1402D1DA8` | Step of a one-shot window controller (table index 54): a state dword starts a window action, then it pops. |
 | [MenuCtl_ListCursorStep](../functions/MenuCtl_ListCursorStep.md) | `0x140378B88` | Moves the cursor of a vertical list screen by one row on an up or down press. |
+| [MenuEntry_IsOffered](../functions/MenuEntry_IsOffered.md) | `0x140162D38` | Whether an entry of the Chronicle menu is offered (1) or not (0). |
 | [MenuEntry_UpdateCompleteMark](../functions/MenuEntry_UpdateCompleteMark.md) | `0x140163968` | Sets the 'complete' flag of a chronicle-menu entry (part read: the Collection and one further case). |
 | [MessageGlyph_DrawDigits](../functions/MessageGlyph_DrawDigits.md) | `0x1403619DC` | Draws a decimal number in the message font, digit by digit, advancing the pen and returning the pen update. |
 | [MessageGlyph_DrawEvent](../functions/MessageGlyph_DrawEvent.md) | `0x14038F918` | Draws one 10 x 14 message glyph from the font/font.bin glyph records into a 4-bit destination buffer through the 2-bit glyph reader, then returns the glyph's advance width. |
@@ -1067,6 +1068,7 @@ Functions: 1102, Structures: 176, Globals: 9, Registries: 35, File formats: 11, 
 | [WindowRect_AnimateCurve](../functions/WindowRect_AnimateCurve.md) | `0x1402DDFE8` | Opens or closes a window by moving two rectangles along one of the five animation step lists. |
 | [WorldMap_OpenLocationsList](../functions/WorldMap_OpenLocationsList.md) | `0x14036D21C` | Opens the world map's Locations list: starts the old location node (or the old main menu node when a roster request waits), has the world map agent show the list, and pushes the hub controller. |
 | [WorldMap_ScreenInput](../functions/WorldMap_ScreenInput.md) | `0x1402D0EE0` | Input step of the world map screen (table index 0): moves between locations, opens a town menu or starts an encounter. |
+| [WorldMapAgent_Close](../functions/WorldMapAgent_Close.md) | `0x140157488` | Closes the world map's screen agent. |
 | [WorldMapAgent_CreateAddons](../functions/WorldMapAgent_CreateAddons.md) | `0x1401570C8` | Creates the five addons of the world map agent (UI agent 20) and loads each from its UI addon row. |
 | [WorldMapAgent_IsMapShown](../functions/WorldMapAgent_IsMapShown.md) | `0x140157BBC` | True when the world map agent's main map addon exists and is shown (or the agent is in state 9). |
 | [WorldMapAgent_LocationsListBlocked](../functions/WorldMapAgent_LocationsListBlocked.md) | `0x140157BE4` | Tells the list tasks that a confirm on the Locations list must be ignored: the list cannot take input or has no record under the cursor. |
@@ -1292,7 +1294,7 @@ Functions: 1102, Structures: 176, Globals: 9, Registries: 35, File formats: 11, 
 | [WorldMapBaseList](../structs/WorldMapBaseList.md) | 1856 | The Locations list addon of the world map (X on the map): addon +80 of the world map agent, made once by WorldMapAgent_CreateAddons from UI addon row 133. |
 | [WorldMapLocationRecord](../structs/WorldMapLocationRecord.md) | 64 | One 64-byte record per world-map location that the location-list builder accepts (location ids 0..46): what is on offer there and its state at the current story progress. |
 
-## Globals (9)
+## Globals (10)
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -1305,6 +1307,7 @@ Functions: 1102, Structures: 176, Globals: 9, Registries: 35, File formats: 11, 
 | [g_StatusIconTileY](../globals/g_StatusIconTileY.md) | `0x143D1B58A` | `uint16` | Tile y of the status/item icon the status screen last set, copied from the icon state. |
 | [g_StatusIconWord](../globals/g_StatusIconWord.md) | `0x143D1B590` | `uint16` | The packed page-and-palette word of the status/item icon the status screen last set. |
 | [g_UIChosenItemId](../globals/g_UIChosenItemId.md) | `0x143C518F0` | `uint16` | The 16-bit UI field that holds the item id the player picked in the shop list. |
+| [g_WorldStoryMarks](../globals/g_WorldStoryMarks.md) | `0x1411A73F4` | `uint8[3]` | The three story marks of the world map, as WorldMap_ApplyProgressInfo last stored them. |
 
 ## Registries (35)
 

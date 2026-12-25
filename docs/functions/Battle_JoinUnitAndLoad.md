@@ -23,7 +23,7 @@ The mid-battle join: runs Battle_AddJoinedUnit, then the look loader once per fr
 
 ## Referenced by
 
-- Called by: [Deployment_PlaceUnitAtCursor](Deployment_PlaceUnitAtCursor.md)
+- Called by: [Deployment_PlaceUnitAtCursor](Deployment_PlaceUnitAtCursor.md), [Deployment_RejoinEditedUnit](Deployment_RejoinEditedUnit.md)
 - Observed behaviours: [BattleRetriesRestoreTheirOwnCapture](../behaviors/BattleRetriesRestoreTheirOwnCapture.md), [BattleUnitTableIsSixteenEntriesPlusFiveJoiners](../behaviors/BattleUnitTableIsSixteenEntriesPlusFiveJoiners.md), [DeploymentAcceptsOneToFivePlacedUnits](../behaviors/DeploymentAcceptsOneToFivePlacedUnits.md), [DeploymentStateLayout](../behaviors/DeploymentStateLayout.md), [MidBattleJoinLoadsLooks](../behaviors/MidBattleJoinLoadsLooks.md)
 
 ## Open questions

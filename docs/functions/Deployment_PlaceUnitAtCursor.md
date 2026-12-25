@@ -30,6 +30,7 @@ Places the deployment candidate under the carousel glove on the cursor tile: fre
 
 ## Referenced by
 
+- Called by: [Deployment_ConfirmPlacement](Deployment_ConfirmPlacement.md), [sub_1401EF0D8](sub_1401EF0D8.md)
 - Observed behaviours: [BattleRetriesRestoreTheirOwnCapture](../behaviors/BattleRetriesRestoreTheirOwnCapture.md), [DeploymentCellsAreNotCheckedAgainstTheMapAndCountByTile](../behaviors/DeploymentCellsAreNotCheckedAgainstTheMapAndCountByTile.md)
 
 ## Notes

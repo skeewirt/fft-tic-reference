@@ -24,6 +24,7 @@ Raises an announcement from a UIAnnounce row: shows the banner and plays the row
 
 ## Referenced by
 
+- Called by: [Announce_RaiseWithBattleArgs](Announce_RaiseWithBattleArgs.md)
 - Resolves registries: [TypedReferenceTypes](../registries/TypedReferenceTypes.md)
 
 ## Notes

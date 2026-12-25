@@ -2,9 +2,9 @@
 
 The schema layer for save and config records: the generic descriptor walker, the schemas for the save file and its sections, and the config file.
 
-Functions: 148, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flows: 4, Observed behaviours: 8, Tables: 10.
+Functions: 151, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flows: 4, Observed behaviours: 8, Tables: 10.
 
-## Functions (148)
+## Functions (151)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -52,6 +52,7 @@ Functions: 148, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flow
 | [SaveKeyNew_Serialize](../functions/SaveKeyNew_Serialize.md) | `0x1400C1CBC` | Describes a keyed entry with new and arrival flags. |
 | [SaveLatestKey_Serialize](../functions/SaveLatestKey_Serialize.md) | `0x1400C1F7C` | Describes the latest-key marker. |
 | [SaveLibrary_Serialize](../functions/SaveLibrary_Serialize.md) | `0x1400C2020` | Describes the library menu state: zodiac stones, books, journal, glossary, world situation and the unlock flag. |
+| [SaveLoad_RunUntilClosed](../functions/SaveLoad_RunUntilClosed.md) | `0x1401DDD2C` | Opens the save list or the load list and runs frames until it is closed. |
 | [SaveLoadList_BuildAutoEntries](../functions/SaveLoadList_BuildAutoEntries.md) | `0x1401859A8` | Rebuilds vector B, the auto-row list of the save/load add-on, from the agent's five 264-byte resume descriptors. |
 | [SaveLoadList_BuildEntries](../functions/SaveLoadList_BuildEntries.md) | `0x140185D1C` | Builds vector A, the row list the screen shows for the current tab: the tab-specific extra rows, one 240-byte row per selected cache slot, then a sort of the pointer array. |
 | [SaveLoadList_ClearAutoEntries](../functions/SaveLoadList_ClearAutoEntries.md) | `0x140185CB0` | Releases every row of vector B, the auto-row list, and resets the vector's end pointer. |
@@ -145,6 +146,7 @@ Functions: 148, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flow
 | [sub_14021AEC0](../functions/sub_14021AEC0.md) | `0x14021AEC0` | The classic-mode save step: it packs the live party into the work copy and writes the chosen slot. |
 | [sub_14021BD04](../functions/sub_14021BD04.md) | `0x14021BD04` | Builds the classic save menu's slot list, one title card per valid slot. |
 | [sub_14021C620](../functions/sub_14021C620.md) | `0x14021C620` | The classic load menu: it reads the chosen card, imports the header and materialises the run. |
+| [sub_140243A60](../functions/sub_140243A60.md) | `0x140243A60` | Copies the event system's globals into a battle save's image (0) or back (1). |
 | [sub_140245B7C](../functions/sub_140245B7C.md) | `0x140245B7C` | Maps classic list slot 0 to the auto slot record and moves the 0x9CE4 bytes between them. |
 | [sub_140245C84](../functions/sub_140245C84.md) | `0x140245C84` | The save-cache clear as a three-step poll: the first call requests the flush, clears the slot cache and reports busy; the next call reports busy again; a later call reports ready. |
 | [sub_140246014](../functions/sub_140246014.md) | `0x140246014` | Moves the 0x9CE4-byte slot record between the work copy and the checkpoint copy: a non-zero second argument copies the checkpoint back into the work copy; zero builds the work copy from the party and stores it in the... |
@@ -156,6 +158,7 @@ Functions: 148, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flow
 | [sub_140327004](../functions/sub_140327004.md) | `0x140327004` | Moves the ten item order lists between a work record and the live arrays, in either direction. |
 | [UISaveLoad_StateEnter](../functions/UISaveLoad_StateEnter.md) | `0x1401838F0` | Agent state 4 of the save/load screen: the hand-off from the loaded save index to the live list. |
 | [UISaveLoad_StateSourcePick](../functions/UISaveLoad_StateSourcePick.md) | `0x140183B78` | Agent state 8 of the save/load screen: the pick that hands a chosen save slot back to the caller. |
+| [WorldCheckpoint_Take](../functions/WorldCheckpoint_Take.md) | `0x1402B8690` | Takes the world checkpoint that Return to World Map goes back to. |
 
 ## Structures (14)
 

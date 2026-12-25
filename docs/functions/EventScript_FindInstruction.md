@@ -19,6 +19,7 @@ Scans the loaded event script for an instruction with a given opcode (or an alte
 - V: when the end opcode is reached with no match it calls `sub_1402F7EC8` and returns 0.
 - V: opcode 0xD5 takes a different path: it walks the instructions from the start of the script up to `offset` and returns a position derived from the last one passed.
 - I: opcode 0xD5 is a jump-target style opcode and is searched by position, not by argument.
+- V: positions are signed 32-bit; the search back starts at the head of the buffer, the search ahead at the position given.
 
 ## State touched
 
@@ -27,6 +28,7 @@ Scans the loaded event script for an instruction with a given opcode (or an alte
 ## Referenced by
 
 - Called by: [EventScript_Run](EventScript_Run.md)
+- Observed behaviours: [EventScriptPositions](../behaviors/EventScriptPositions.md)
 
 ## Notes
 

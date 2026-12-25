@@ -20,6 +20,10 @@ Returns the screen x and the y of a unit's base and of its base plus its shape h
 
 - Calls: [NxdRegistry_Find](NxdRegistry_Find.md), [NxdTable_GetRowById](NxdTable_GetRowById.md), [NxdEntry_GetRow](NxdEntry_GetRow.md)
 
+## Referenced by
+
+- Called by: [EventBalloon_MeasureWidth](EventBalloon_MeasureWidth.md)
+
 ## Notes
 
 Name is ours.

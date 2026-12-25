@@ -23,6 +23,7 @@ Loads the deployment area index (scene variable 53 + index): selects its placeme
 - V: cell record +5 = the rank from EntryArea row (area, n) byte +4 (placement_order) for the n-th placeable cell (n < 25); +4 = the cell index among the placeable cells (record DeploymentCellRecord).
 - V: record byte +7 holds two nibbles: (low nibble + high nibble - 1) & 3 is stored in dword_1437A0188 at 0x14030363B and selects one of four cell-building orientations (the switch at 0x140303641); record +6 is shifted left 7 and ORed into the third byte of every cell record (bit 7 of its +3), and is 0 in all 768 stock rows.
 - V: record bytes +4 and +5 give the cell grid's anchor (cell byte 1 = +4 minus a cell offset plus 2, read at 0x14030366D; cell byte 2 = +5 plus a cell offset minus 2, read at 0x14030367E).
+- V: with (ax, ay) = record bytes +4 / +5 and row, col of the filled grid from 0, the orientation (low + high - 1) & 3 gives the cell's tile: 0: x = ax - col + 2, y = ay + row - 2; 1: x = ax - row + 2, y = ay - col + 2; 2: x = ax + col - 2, y = ay - row + 2; 3: x = ax + row - 2, y = ay + col - 2.
 
 ## State touched
 
@@ -31,7 +32,7 @@ Loads the deployment area index (scene variable 53 + index): selects its placeme
 
 ## Referenced by
 
-- Called by: [Deployment_AreaOfPlacedUnit](Deployment_AreaOfPlacedUnit.md), [Deployment_CountUnitsInArea](Deployment_CountUnitsInArea.md), [Deployment_MoveCursorToFreeCell](Deployment_MoveCursorToFreeCell.md), [Deployment_Start](Deployment_Start.md)
+- Called by: [Deployment_AdvanceToNextPlace](Deployment_AdvanceToNextPlace.md), [Deployment_AreaOfPlacedUnit](Deployment_AreaOfPlacedUnit.md), [Deployment_AreaUnderCursor](Deployment_AreaUnderCursor.md), [Deployment_CountUnitsInArea](Deployment_CountUnitsInArea.md), [Deployment_MoveCursorToFreeCell](Deployment_MoveCursorToFreeCell.md), [Deployment_ShowGuide](Deployment_ShowGuide.md), [Deployment_Start](Deployment_Start.md)
 - Observed behaviours: [DeploymentAcceptsOneToFivePlacedUnits](../behaviors/DeploymentAcceptsOneToFivePlacedUnits.md), [DeploymentCellsAreNotCheckedAgainstTheMapAndCountByTile](../behaviors/DeploymentCellsAreNotCheckedAgainstTheMapAndCountByTile.md)
 - Reads tables: [DeploymentAreaPlacements](../tables/DeploymentAreaPlacements.md)
 

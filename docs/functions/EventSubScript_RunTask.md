@@ -29,6 +29,7 @@ The task started by event opcode 0x2A: runs the instructions after 0x2A up to 0x
 - V: opcode 0x3B (or 0x6E) searches the slots after this one, up to 16, for one whose qword 18 is zero, starts EventUnitMove_Task (for 0x3B) or EventObject_MoveTask (for 0x6E) in it with SceneTask_Start, and stores the operand pointer in `unk_140D40AA0` at that slot, tag 11 in `qword_140D40B38` at that slot, and the resolved unit id in `unk_140D40B40` at that slot. When no slot is free it calls SceneTask_Terminate and uses slot 0 (not traced further).
 - V: the task ends through SceneTask_Terminate when the block or the skip test ends its loop.
 - I: this is the same kind of interpreter as the main script loop, restricted to the opcodes listed here; the other opcodes in the block are skipped.
+- V: the block's end is tested at 0x140235934: the opcode at the block's position (r14) is compared with 0x2B, and 0x2B goes to the end at 0x140235D12.
 
 ## State touched
 
@@ -36,6 +37,7 @@ The task started by event opcode 0x2A: runs the instructions after 0x2A up to 0x
 
 ## Referenced by
 
+- Observed behaviours: [EventScriptPositions](../behaviors/EventScriptPositions.md)
 - Started by event opcodes: [0x2A](../opcodes/README.md)
 
 ## Notes

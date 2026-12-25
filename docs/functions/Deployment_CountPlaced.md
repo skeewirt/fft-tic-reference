@@ -18,7 +18,7 @@ Counts the placed party units of the deployment state.
 
 ## Referenced by
 
-- Called by: [DeploymentGrid_CommenceCheck](DeploymentGrid_CommenceCheck.md), [Deployment_PlaceUnitAtCursor](Deployment_PlaceUnitAtCursor.md)
+- Called by: [DeploymentGrid_CommenceCheck](DeploymentGrid_CommenceCheck.md), [Deployment_AdvanceToNextPlace](Deployment_AdvanceToNextPlace.md), [Deployment_ConfirmPlacement](Deployment_ConfirmPlacement.md), [Deployment_PlaceUnitAtCursor](Deployment_PlaceUnitAtCursor.md), [Deployment_ReadyToCommence](Deployment_ReadyToCommence.md), [Deployment_SelectNextUnplaced](Deployment_SelectNextUnplaced.md), [Deployment_StepState](Deployment_StepState.md)
 - Observed behaviours: [DeploymentAcceptsOneToFivePlacedUnits](../behaviors/DeploymentAcceptsOneToFivePlacedUnits.md), [DeploymentPlacedIndicesReaders](../behaviors/DeploymentPlacedIndicesReaders.md)
 
 ## Notes

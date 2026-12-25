@@ -17,6 +17,7 @@ Writes one save slot: packs the live state into the work copy and copies it into
 - V (decompile): `Src = &g_SaveWorkCurrent; memset(Src, 0xFF, 0x9CE4); SaveWork_PackFromParty(slot); Src[282] = situation; Src[284..285] = SceneVar 39`.
 - V: `memmove(g_SaveSlotCache + 40164 * slot, Src, 0x9CE4)` (0x9CE4 = 40164).
 - V: when situation == 1 it also queues a `resume_enma%02d_world.sav` entry (battle resume).
+- V: situation 1 is a save between two battles (not in a battle): the word at +284 is the next event, and the world checkpoint is stored beside the slot when one is held.
 
 ## State touched
 

@@ -26,7 +26,7 @@ Loads a UIDialog row into the battle dialog's first confirm window and copies it
 
 ## Referenced by
 
-- Called by: [EventPanel_ShowWaitTask](EventPanel_ShowWaitTask.md), [sub_1400EEC18](sub_1400EEC18.md), [sub_140206F90](sub_140206F90.md)
+- Called by: [Deployment_ConfirmPlacement](Deployment_ConfirmPlacement.md), [EventPanel_ShowWaitTask](EventPanel_ShowWaitTask.md), [sub_1400EEC18](sub_1400EEC18.md), [sub_140206F90](sub_140206F90.md)
 
 ## Notes
 

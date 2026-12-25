@@ -22,6 +22,9 @@ Finds a preview-unit slot for a 16-bit reference, copies its 512-byte record int
 - V: it zeroes a 156-byte scratch record (sub_140103C50), then fills it from the slot with sub_1402CBCA0. The dword just after the scratch record is the value it uses as the result.
 - V: result = dword_142FCF86C. When the dword after the scratch record is not -1, that value is the result. The result is written back to dword_142FCF86C. When the saved byte +1 is positive, it is restored to the slot. The function returns the result.
 - I: the dword after the scratch record is treated as an output of sub_1402CBCA0, which was not checked in full.
+- V: when no unit is found the record pointer stays null and UnitInfo_FillFromBattleUnit (sub_1402CBCA0) is still called with it and reads the record: the instruction must name a unit the resolver finds.
+- V (data): the case for unit 25 is used once in the stock scripts, by event 281: the unit is then found by its character byte 25, fallen or not.
+- V: dword_142FCF86C (g_EventPreviewFace) is the face shown when the unit's own record gives none; sub_140214404 reads it.
 
 ## State touched
 

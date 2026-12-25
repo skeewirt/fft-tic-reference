@@ -19,8 +19,10 @@ Runs one dialogue balloon of the event window in the Enhanced build, from its op
 - V: for a choice line it sets the window's choice fields: cursor (+132) and first option (+144) to the first option line, last option (+148) to the last, the two override indexes (+136 hover, +140 press) to -1, and +152 / +156 / +160 from the setup (side and window size).
 - V: each frame while the choice waits it calls EventWindow_ChoiceInput(window, the event button mask, ...); when that reports an answer it writes window +132 minus window +144 to dword 24 of the event variable store (off_1407830D8, so event variable 24 at 0x140D400C0) and returns.
 - V (seen live 2026-12-09, a world scene's choice balloon): a hardware watch on 0x140D400C0 caught the write at 0x14022344F, inside this function, on each confirm; the classic choice loop in EventMessage_Task (the 0xFC case at 0x140224A2B) had no hit while the choice was up.
-- ?: the rest of the balloon (text reveal speed, fast-forward and auto-advance, the page wait) was not read in full.
 - V: the balloon's show / hide animation uses the MessageWindowAnimationType row of its key: duration = MessageWindowAnimation_DurationFrames (0x140223059); the hide state is played with MessageWindow_SwitchAnimationState(-1) and waited on while the duration is above 0 or the hide state is playing (near 0x140223535); then the show state (0); during the text loop MessageWindowAnimation_ForceDrawFlag (0x140222DAA) can force the render flush (0x140222E5C). Stock +4 names are 'ShowSpeedNormal' / 'ShowSpeedFast' / 'ShowSpeedSlow' / 'ShowNormalfont' and so on, +8 the matching 'Hide...' names.
+- V: it types its line: the bytes typed are the dword +1560 of the balloon record (struct EventBalloonRecord); the line copy is capped at 519 bytes. EventBalloon_StartTyping starts it and EventBalloon_TypeStep advances it, at most one step per pass of the loop.
+- V: a step is due when the accumulated frame time passes the next multiple of a fixed time set by the language and the window kind: 0.025 s (ja, cs, ct, ko), 0.015 s (en, fr, de); a choice balloon 0.01 / 0.005 s; the box with no portrait 0.06 / 0.02 s.
+- V: the whole line appears at once on fast-forward, on a forced-draw animation flag, or on a confirm press unless the window's flags forbid it.
 
 ## State touched
 
@@ -32,8 +34,8 @@ Runs one dialogue balloon of the event window in the Enhanced build, from its op
 
 ## Notes
 
-Was sub_14022284C. Read for the choice path only (2026-12-09).
+Was sub_14022284C. Read for the choice path (2026-12-09) and the typing (2026-12-24).
 
 ## Open questions
 
-? the non-choice parts of the balloon (page wait, reveal, the other branches of the setup).
+? the rest of the balloon (the page wait, the other branches of the setup).

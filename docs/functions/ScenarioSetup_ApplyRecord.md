@@ -32,6 +32,8 @@ At a scene start, applies the scenario setup record of the scene's event to the 
 - V: a zero argument column is left out instead of being written as 0, so a chain loses its alignment with the argument-count table the scan steps by. Opcode 39 rows carry arguments the builder never copies, and the evaluator treats 39 as false.
 - V: a non-zero CharaControlId key without a row makes the builder read byte 8 of a null pointer.
 - V: bytes +5 (music) and +6 (music_2) are 1-based music ids stored in the scene words 0x140D407C4/C8 and consumed by Scene_StartMusic; 665 of the 887 rows carry music and 221 carry music_2. The 713 nonzero event ids (1..743) are unique; the 174 tail rows are zero.
+- V: the word of an event says what follows it: bytes +18 and +19 (bits 0..1) are the next event's number, byte +20 what follows it: 0 the battle goes on, 0x80 the world map, 0x81 the next event's scene, 0x82 Game Over, 0x83 unused in the stock records. The mid-event refresh therefore reads bytes +13 / +14 of the next event's record.
+- V: words 401 and 403 are 0, 402 is 0x8000; 400 and 404 are 0x8200, or 0x8000 while event variable 510 is set.
 
 ## State touched
 
@@ -50,4 +52,4 @@ Read: the whole decompilation and the three loops in the disassembly; the charac
 
 ## Open questions
 
-?: what the flag bits 8, 9 and 12..15 of the word mean to the battle functions that test them.
+?: how the battle functions that test the word against 0xF300 use the single bits.

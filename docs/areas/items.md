@@ -89,7 +89,7 @@ Functions: 113, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [sub_1402B8D3C](../functions/sub_1402B8D3C.md) | `0x1402B8D3C` | Returns the 2-byte head / body sub-record (added to the unit's max HP / MP, capped 999: Unit_ApplyEquipment), or null when the item is not of this kind. |
 | [sub_1402B8E04](../functions/sub_1402B8E04.md) | `0x1402B8E04` | Returns the 3-byte usable-item sub-record (I: formula, amount, status record index into the 6-byte table at 0x14080FBA0), or null when the item is not of this kind. |
 | [sub_1402C8010](../functions/sub_1402C8010.md) | `0x1402C8010` | Sells the equipment a unit owns beyond the 99-per-item cap, the equip-side twin of the inventory overflow pass. |
-| [sub_1402C80D8](../functions/sub_1402C80D8.md) | `0x1402C80D8` | Counts the copies of an item a unit has equipped, used by the equip screens to show whether another copy is available. |
+| [sub_1402C80D8](../functions/sub_1402C80D8.md) | `0x1402C80D8` | Sells the equipment a battle unit holds beyond what the party may own (the same as sub_1402C8010) and shows the message about it. |
 | [sub_1402EEC2C](../functions/sub_1402EEC2C.md) | `0x1402EEC2C` | Sums the prices of the five items a party unit has equipped and adds a fixed base amount. |
 | [sub_14031EF70](../functions/sub_14031EF70.md) | `0x14031EF70` | Initialises the item order state at the start of a game: it terminates the five saved item order lists, clears the whole equipment order block, terminates its five lists, and re-creates the sort-field lists the menu... |
 | [sub_140332C54](../functions/sub_140332C54.md) | `0x140332C54` | A shop row helper: it returns the party's total holding of the item shown in a shop list row, with a flag bit for whether it can be equipped. |

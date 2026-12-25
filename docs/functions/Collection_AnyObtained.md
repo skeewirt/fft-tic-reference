@@ -24,6 +24,7 @@ Tells whether any Collection entry has been obtained.
 ## Referenced by
 
 - Appears in flows: [CollectionEntryToScreenLists](../flows/CollectionEntryToScreenLists.md)
+- Called by: [MenuEntry_IsOffered](MenuEntry_IsOffered.md)
 
 ## Open questions
 

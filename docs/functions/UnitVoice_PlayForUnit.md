@@ -25,7 +25,7 @@ Plays a voice line of a given kind for a unit: the voice pattern comes from the 
 
 ## Referenced by
 
-- Called by: [Guild_ScreenAction](Guild_ScreenAction.md)
+- Called by: [Deployment_ConfirmPlacement](Deployment_ConfirmPlacement.md), [Guild_ScreenAction](Guild_ScreenAction.md)
 - Observed behaviours: [CharaNameVoices](../behaviors/CharaNameVoices.md), [NameNumberReaders](../behaviors/NameNumberReaders.md), [VoiceBankIndex](../behaviors/VoiceBankIndex.md)
 
 ## Notes

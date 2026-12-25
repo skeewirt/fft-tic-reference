@@ -26,7 +26,7 @@ Finds or creates the registry entry of one resource name (a pack or a file) unde
 
 ## Referenced by
 
-- Called by: [Pack_MountOne](Pack_MountOne.md), [Resource_FindOrOpen](Resource_FindOrOpen.md)
+- Called by: [PackFile_OpenLanguagePack](PackFile_OpenLanguagePack.md), [PackFile_OpenVariantPack](PackFile_OpenVariantPack.md), [Pack_MountOne](Pack_MountOne.md), [Resource_FindOrOpen](Resource_FindOrOpen.md)
 
 ## Notes
 

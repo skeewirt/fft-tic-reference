@@ -17,6 +17,7 @@ The 0x2800-byte event-script file image the script loader fills and the event in
 
 ## Referenced by
 
+- Observed behaviours: [EventScriptPositions](../behaviors/EventScriptPositions.md)
 - Written by: [EventTasks_Init](../functions/EventTasks_Init.md)
 
 ## Open questions

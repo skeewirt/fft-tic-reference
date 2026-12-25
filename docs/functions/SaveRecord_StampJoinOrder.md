@@ -22,7 +22,7 @@ Gives a save record that a unit just joined its two order numbers (one past the 
 
 ## Referenced by
 
-- Called by: [Recruit_GenerateUnit](Recruit_GenerateUnit.md)
+- Called by: [Party_JoinFlaggedUnits](Party_JoinFlaggedUnits.md), [Recruit_GenerateUnit](Recruit_GenerateUnit.md)
 
 ## Notes
 

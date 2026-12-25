@@ -35,7 +35,7 @@ Functions: 36, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tab
 | [ErrandDays_Set](../functions/ErrandDays_Set.md) | `0x1401A33D0` | Sets the chosen number of days, formats it into the picker's text and greys the arrow at either end of the range. |
 | [ErrandDays_Step](../functions/ErrandDays_Step.md) | `0x1401A2A14` | Moves the chosen number of days by one step, clamped or wrapped between the errand's two day bounds. |
 | [sub_14016E60C](../functions/sub_14016E60C.md) | `0x14016E60C` | Event handler of an errand screen: on event 0x10001 shows the two treasure-progress gauges (milestone counts). |
-| [sub_14016E7F4](../functions/sub_14016E7F4.md) | `0x14016E7F4` | Builds the errand board's list: one 8-byte entry (errand id, sort value) for each errand whose progress variable has bit 2, sorted by the sort value. |
+| [sub_14016E7F4](../functions/sub_14016E7F4.md) | `0x14016E7F4` | Builds the list of the Chronicle's errand page: one 8-byte entry (errand id, sort value) for each errand completed with success, sorted by the sort value. |
 | [sub_14016FFC8](../functions/sub_14016FFC8.md) | `0x14016FFC8` | Opens the errand report: resets the cursor, and shows the report window's title from the selected errand's Profit row. |
 | [sub_1401A161C](../functions/sub_1401A161C.md) | `0x1401A161C` | The menu screen's decide step: it counts the entries in a list owned by the screen, reads the selected record's kind and switches the screen to the matching sub-state or help page. |
 | [sub_1401A1D78](../functions/sub_1401A1D78.md) | `0x1401A1D78` | Fills the errand detail panel: the errand's title and description, and the client's name. |

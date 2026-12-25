@@ -21,6 +21,7 @@ Gives a scene unit one of the two extra sprite pages for its second-sheet frames
 - V (seen live 2026-11-17): a resumed battle restores slot 16 from the save (g_HdSheetEntryBySlot 13..28 come from the payload), so it names the second sheet of the unit that last used page 0 while every page owner reads 255.
 - V (seen live 2026-11-17): the sprite byte decides the second sheet: a scene unit whose byte read 0 left slot 16 as it was (another unit's entry), and the HD layer drew that unit's second-sheet pieces in its colours.
 - V (seen live 2026-11-24): a scene unit of sprite 50 (HD entry 910) whose byte read 0 took extra page 0 for a casting pose in a resumed battle while slot 16 held 1069, the second sheet of sprite 134 (HD entry 1068): the pose drew as a block of that sheet's pieces for the whole cast, and slot 16 still read 1069 afterwards. With the byte at 50 the same cast drew the unit's own frames. Sprite 0 has HD entry -1, so the three stores are skipped; with slot 16 at -1 instead, nothing is drawn for the pose.
+- V: the page a unit takes is the first whose owner is 255. A page loaded by event instruction 0x58 keeps owner 255 until 0x59, so a unit can take it in between; the page's HD words then name the unit's second sheet, and 0x59 does not write them again.
 
 ## State touched
 

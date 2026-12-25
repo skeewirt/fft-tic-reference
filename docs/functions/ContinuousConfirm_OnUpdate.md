@@ -16,6 +16,7 @@ Screen update of the continuous-battle screen (states 0 to 18).
 
 - V: calls ContinuousConfirm_FocusPoint and ContinuousConfirm_SetMarkerTexture; on leaving it calls sub_14014ECBC and sub_14014EDB0, which end the BGM transition (modes 2 and 1).
 - ?: the state numbers' meanings.
+- V: the Save Progress button runs the save screen (SaveLoad_RunUntilClosed) with situation 1; a row whose battle_number is 1 has no such button.
 
 ## State touched
 

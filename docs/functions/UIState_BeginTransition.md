@@ -24,7 +24,7 @@ Starts the fade out of a screen transition from a Transition row.
 
 ## Referenced by
 
-- Called by: [Boot_Update](Boot_Update.md), [Game_MainLoop](Game_MainLoop.md), [OpeningTask_10](OpeningTask_10.md), [UILauncher_Update](UILauncher_Update.md), [UISaveLoad_Open](UISaveLoad_Open.md), [UISaveLoad_StateSourcePick](UISaveLoad_StateSourcePick.md), [WorldMenu_SetFade](WorldMenu_SetFade.md), [sub_1401839E4](sub_1401839E4.md)
+- Called by: [Boot_Update](Boot_Update.md), [Game_MainLoop](Game_MainLoop.md), [OpeningTask_10](OpeningTask_10.md), [SaveLoad_RunUntilClosed](SaveLoad_RunUntilClosed.md), [SceneEnd_Apply](SceneEnd_Apply.md), [UILauncher_Update](UILauncher_Update.md), [UISaveLoad_Open](UISaveLoad_Open.md), [UISaveLoad_StateSourcePick](UISaveLoad_StateSourcePick.md), [WorldMenu_SetFade](WorldMenu_SetFade.md), [sub_1401839E4](sub_1401839E4.md)
 - Observed behaviours: [FadeLayerRequesterMasks](../behaviors/FadeLayerRequesterMasks.md), [TransitionRowColumns](../behaviors/TransitionRowColumns.md)
 - Resolves registries: [TransitionFadeTypes](../registries/TransitionFadeTypes.md)
 

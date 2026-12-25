@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 373, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 51, Tables: 29.
+Functions: 378, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 52, Tables: 29.
 
-## Functions (373)
+## Functions (378)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -30,6 +30,9 @@ Functions: 373, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [Errand_IsAnnounced](../functions/Errand_IsAnnounced.md) | `0x1402EDF58` | Whether a new errand is told to the player. |
 | [Errand_NotifyNew](../functions/Errand_NotifyNew.md) | `0x1402EDF94` | Counts the errands a town the player knows has begun to offer and queues the message about them. |
 | [EventAngle_Quantize](../functions/EventAngle_Quantize.md) | `0x140240408` | Stores a copy of an angle rounded down to a multiple of 4096 in a global, for angles from -16384 to 16383. |
+| [EventBalloon_MeasureWidth](../functions/EventBalloon_MeasureWidth.md) | `0x140221C00` | Works out the width of an event balloon. |
+| [EventBalloon_StartTyping](../functions/EventBalloon_StartTyping.md) | `0x1402F0E04` | Starts the typing of a balloon record (EventBalloonRecord). |
+| [EventBalloon_TypeStep](../functions/EventBalloon_TypeStep.md) | `0x1402F0E68` | One step of the typing of a balloon record. |
 | [EventBlock_ApplyOperands](../functions/EventBlock_ApplyOperands.md) | `0x1402355E0` | The callback installed by opcode 0x28: resolves the unit named by its operands and gives it a 128-byte block, a doubled count and a fixed value, using a block helper. |
 | [EventCamera_MoveTask](../functions/EventCamera_MoveTask.md) | `0x1402401A8` | The task started by event opcode 0x1B: moves the camera from its current state to six target values over a number of frames. |
 | [EventChain_Find](../functions/EventChain_Find.md) | `0x14033D840` | Looks an event number up in a 9-entry table of chained events and records the entry's two bytes. |
@@ -97,6 +100,7 @@ Functions: 373, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [EventScript_Run](../functions/EventScript_Run.md) | `0x14023A868` | The event interpreter: it walks the loaded event script one instruction at a time and carries out each opcode. |
 | [EventScript_SkipTick](../functions/EventScript_SkipTick.md) | `0x14023987C` | The event fast-forward tick: while the skip action is held it raises the skip state that makes the event text advance. |
 | [EventScript_TaskMain](../functions/EventScript_TaskMain.md) | `0x14023A830` | The entry function of the event interpreter task: loads the current event, adjusts one global flag, and runs the interpreter. |
+| [EventScript_WaitUntilVarAtLeast](../functions/EventScript_WaitUntilVarAtLeast.md) | `0x140242A08` | Event instruction 0x7E: waits until a variable reads at least a value. |
 | [EventSequence_RecordTask](../functions/EventSequence_RecordTask.md) | `0x140233558` | The task started by event opcode 0x76: takes a turn in the shared sequencer, then records two values per frame into a history until the task is stopped. |
 | [EventSequencer_TakeTurn](../functions/EventSequencer_TakeTurn.md) | `0x1402334FC` | Waits for the shared sequencer to be free, claims it by writing the caller's tag, waits until it is released, and ends the caller when the flag word at word_140D408F8 is 1. |
 | [EventSkip_IsAvailable](../functions/EventSkip_IsAvailable.md) | `0x140239834` | Says whether the running event script may be skipped now. |
@@ -200,6 +204,7 @@ Functions: 373, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [ScenarioText_ReleaseAll](../functions/ScenarioText_ReleaseAll.md) | `0x1401DB06C` | Releases every loaded scenario text resource and clears the list. |
 | [Scene_StartMusic](../functions/Scene_StartMusic.md) | `0x1402FC484` | At a scene start, keeps the running music when the scene's track is the one already playing, otherwise starts the scene's tracks. |
 | [SceneCallback_Dispatch](../functions/SceneCallback_Dispatch.md) | `0x1402F7D1C` | Calls the callback in the global function pointer `qword_140D40940` for modes 0 to 5. |
+| [SceneEnd_Apply](../functions/SceneEnd_Apply.md) | `0x14020DAEC` | Acts on the answer of EventScript_SkipTick when a scene's scripts have ended: starts what follows the event. |
 | [SceneGroup_ResolveId](../functions/SceneGroup_ResolveId.md) | `0x140240888` | Reads an operand id and decides whether it names one unit or a group: ids 1 to 255 are resolved to a unit id, and ids 0 and 256 and up select a group mode for SceneUnit_TestGroupMember. |
 | [SceneGroup_SetFlag04](../functions/SceneGroup_SetFlag04.md) | `0x140241F54` | The shared body of opcodes 0x6C and 0x6D: sets or clears bit 0x04 of byte +143 of each unit selected by the operand. |
 | [SceneMsgTask_Run](../functions/SceneMsgTask_Run.md) | `0x140231D7C` | Scene task that reads the current scene's message word and dispatches a message descriptor built from it. |
@@ -382,12 +387,13 @@ Functions: 373, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [WorldWalk_UpdateFigure](../functions/WorldWalk_UpdateFigure.md) | `0x1403423B8` | Turns the walk figure's change flags into the figure's animation id and its drawn position. |
 | [WorldWeather_Update](../functions/WorldWeather_Update.md) | `0x140304330` | Updates the world map weather level when the calendar advances. |
 
-## Structures (39)
+## Structures (41)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
 | [BufferPointer](../structs/BufferPointer.md) | 8 | One row of the EventWorkBufferPointers table. |
 | [CalendarDateRow](../structs/CalendarDateRow.md) | 2 | One row of CalendarTrackedDates. |
+| [EventBalloonRecord](../structs/EventBalloonRecord.md) | 1592 | One event balloon as EventMessage_ShowBalloon types it: records from +16 of the block at qword_143CD9E20, one for each of the two sides and number 2 for the box with no portrait. |
 | [EventControl](../structs/EventControl.md) | 64 | ffto::Game::Event::EventControl (vtable 0x140713658), the singleton at g_EventControl: the event-script pause overlay and its hold-to-skip. |
 | [EventGenericLookSet](../structs/EventGenericLookSet.md) | 32 | One row of the EventGenericLookSets table. |
 | [EventIdDatabase](../structs/EventIdDatabase.md) |  | The object in g_EventIdDatabase: a map from event number to the ScenarioId row that holds its dialogue file, with the group lists used to load the texts of related events together. |
@@ -396,6 +402,7 @@ Functions: 373, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [EventSideYaw](../structs/EventSideYaw.md) | 2 | One row of the EventSideYawTargets table. |
 | [EventSoundGroup](../structs/EventSoundGroup.md) | 4 | One row of the EventSoundGroups table: four sound effect numbers played together. |
 | [EventViewerEntry](../structs/EventViewerEntry.md) | 2 | One row of the EventViewerList table. |
+| [EventWaitState](../structs/EventWaitState.md) |  | The record at qword_143CD9DF8 that event instruction 0x7E reads for variable 87; only these fields were read. |
 | [EventWindowCommandRecord](../structs/EventWindowCommandRecord.md) | 12 | One recorded command tag of an event window text: where it sat in the text and its value. |
 | [FaceShapeId](../structs/FaceShapeId.md) | 4 | One row of the FaceSlotShapeIds table. |
 | [LocationMarker](../structs/LocationMarker.md) | 8 | One row of the LocationMarkerOffsets table. |
@@ -426,15 +433,20 @@ Functions: 373, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [WorldMapMarkerRecord](../structs/WorldMapMarkerRecord.md) | 52 | One of the 48 marker records (base unk_140D4AFD0) that WorldMap_InitLocations builds from the rows of LocationMarkerOffsets. |
 | [WorldMapRoad](../structs/WorldMapRoad.md) | 8 | One row of the WorldMapRoads table. |
 
-## Globals (10)
+## Globals (15)
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
 | [g_BattleCheckUnit](../globals/g_BattleCheckUnit.md) | `0x1407DC494` | `u32` | The unit (battle record 0..20, 255 = none) the battle's trigger conditions refer to: kind 8 stores its unit here once its first guards pass, and BattleEventCond_Eval reads it for the conditions that name the checked... |
 | [g_BattleParkedEvent](../globals/g_BattleParkedEvent.md) | `0x142FF8274` | `u32` | The event number a probe of the battle's end check (BattleMsg_Dispatch kind 8, mode 2) parked: the event a trigger row fired (scene variable 39 is put back), or 400 / 402 / 401 for the defeat, the victory and the start. |
 | [g_BattleTriggerChainCount](../globals/g_BattleTriggerChainCount.md) | `0x140D407CC` | `u16` | Set while the battle's trigger rows are to be checked: the battle's end check runs SceneTransition_CheckTables only while it is non-zero, and otherwise runs the stock start / outcome tests instead. |
+| [g_EventBalloonBlock](../globals/g_EventBalloonBlock.md) | `0x143CD9E20` | `void *` | The block that holds the event balloon records (EventBalloonRecord), 1592 bytes each from +16. |
 | [g_EventKeepAutoLatch](../globals/g_EventKeepAutoLatch.md) | `0x140C6AD73` | `uint8` | 1 after auto-advance was switched on with action 91 while the setting enableEventKeepAuto is on; EventControl_RunningTick then switches auto on again in the next event; 0 after auto is switched off. |
+| [g_EventPreviewFace](../globals/g_EventPreviewFace.md) | `0x142FCF86C` | `int` | The face an event's unit preview shows when the unit's own record gives none; sub_140214404 reads it. |
 | [g_EventScriptBuffer](../globals/g_EventScriptBuffer.md) | `0x140D3CD50` | `uint8[10240]` | The 0x2800-byte event-script file image the script loader fills and the event interpreter runs. |
+| [g_EventScriptPtr](../globals/g_EventScriptPtr.md) | `0x140D40A90` | `uint8 *` | The event buffer (size word, then the script) as the interpreter and its searches read it. |
+| [g_EventScriptRestoreOffset](../globals/g_EventScriptRestoreOffset.md) | `0x142FF827C` | `int` | The position EventScript_Run starts at while a battle save is being restored. |
+| [g_EventWaitState](../globals/g_EventWaitState.md) | `0x143CD9DF8` | `EventWaitState *` | The record with the frame counter and the balloon flag that event instruction 0x7E waits on for variable 87. |
 | [g_EventWorkPtr](../globals/g_EventWorkPtr.md) | `0x14078DCE8` | `ptr` | Pointer to the event work block at 0x140D40060; the event tasks reach their work area through it. |
 | [g_ScreenFade](../globals/g_ScreenFade.md) | `0x142FF9E08` | `uint64` | The fade and skip state: the low dword is the fade alpha, the high dword the skip state (0 none, 1 requested, 2 skipping). |
 | [g_SkipRequestSource](../globals/g_SkipRequestSource.md) | `0x142FF9EF4` | `uint64` | The skip-request source: its high dword is copied into the fade/skip state by the event runner. |
@@ -474,7 +486,7 @@ Functions: 373, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [WorldMapStoryEventFlow](../flows/WorldMapStoryEventFlow.md) | How the world map starts a story event and what its scene plays. |
 | [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md) | How the figure walks a road: a stretch is loaded, the step counter runs to its length, the next stretch is loaded, the last one ends the walk. |
 
-## Observed behaviours (51)
+## Observed behaviours (52)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -487,6 +499,7 @@ Functions: 373, Structures: 39, Globals: 10, Registries: 6, File formats: 4, Flo
 | [EventConditionTablesAreByteCode](../behaviors/EventConditionTablesAreByteCode.md) | engine (EnhancedBattleEvent, EnhancedWorldEvent) | Both condition tables are byte-code built from rows: a row is one word (the opcode) plus the argument columns that opcode uses; an entry is an AND chain that ends at the first false test or at an action. |
 | [EventIdFlagColumns](../behaviors/EventIdFlagColumns.md) | engine (EventId table) | The read EventId columns and what the code does with them: message_group (message loading), skip_fixup (a fix-up of a skipped event), no_weather_sound, no_story_prompt, no_turn_voice, sead_state_parameter. |
 | [EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping](../behaviors/EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping.md) | engine (event script load, EventId table) | When the current event changes and skipping is enabled, EventScript_LoadCurrent looks up the EventId row (data table 156) of the event number and reads its byte +32 without testing the lookup result: an event number... |
+| [EventScriptPositions](../behaviors/EventScriptPositions.md) |  | How the running event's script is addressed: by a signed 32-bit offset from the head of the event buffer (its 4-byte size word included) or by a full address. |
 | [EventScriptWordUse](../behaviors/EventScriptWordUse.md) | event variables 0..127 in the Enhanced event scripts | Which whole-number variables (0..127) the 560 Enhanced event scripts touch through the variable arithmetic. |
 | [EventSoundGroupAndMusicSlotOperandWidths](../behaviors/EventSoundGroupAndMusicSlotOperandWidths.md) | engine (event sound commands) | The event sound group number reaches the player as a byte of a command record (class 44), as the replay of that byte from a word of the command state, or as the value of event variable 93 (a 32-bit cell); the music... |
 | [EventSpritesInStockScripts](../behaviors/EventSpritesInStockScripts.md) | engine (event scripts) | How the stock enhanced event scripts use event character sprites: always opcode 0x58 (load) followed by 0x59 (show), often 0x7F (palette); 33 of the events are story battle scenes. |
