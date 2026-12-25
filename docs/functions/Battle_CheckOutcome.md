@@ -28,6 +28,7 @@ The stock win / lose test of a battle: 0 = won, 1 = goes on, -1 = lost. The batt
 ## Referenced by
 
 - Called by: [BattleEventCond_Eval](BattleEventCond_Eval.md), [BattleMsg_Dispatch](BattleMsg_Dispatch.md)
+- Observed behaviours: [WalksOverTheUnitTableEndAtAFieldOffset](../behaviors/WalksOverTheUnitTableEndAtAFieldOffset.md)
 
 ## Notes
 

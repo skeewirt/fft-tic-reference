@@ -31,7 +31,7 @@ Applies the trap of a unit's tile to the unit as an action result.
 
 ## Referenced by
 
-- Observed behaviours: [TrapKindFourTakesTheMissingHp](../behaviors/TrapKindFourTakesTheMissingHp.md)
+- Observed behaviours: [BattleUnitMountLinkByte](../behaviors/BattleUnitMountLinkByte.md), [TrapKindFourTakesTheMissingHp](../behaviors/TrapKindFourTakesTheMissingHp.md)
 - Reads tables: [MoveFindItems](../tables/MoveFindItems.md)
 
 ## Open questions

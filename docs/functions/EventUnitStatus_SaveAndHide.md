@@ -27,7 +27,7 @@ For an event scene, saves the status state of a unit into the event unit store a
 
 ## Referenced by
 
-- Observed behaviours: [StatusBitWritersAndTheRemovalPath](../behaviors/StatusBitWritersAndTheRemovalPath.md)
+- Observed behaviours: [PerUnitArraysInsideBattleObjectsAreTwentyOneWide](../behaviors/PerUnitArraysInsideBattleObjectsAreTwentyOneWide.md), [StatusBitWritersAndTheRemovalPath](../behaviors/StatusBitWritersAndTheRemovalPath.md)
 
 ## Notes
 

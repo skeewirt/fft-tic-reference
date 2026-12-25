@@ -27,7 +27,7 @@ Builds a sprite record from preview-table entry `previewIndex` (<= 0x14), resolv
 ## Referenced by
 
 - Appears in flows: [CharacterSkinToPalette](../flows/CharacterSkinToPalette.md)
-- Called by: [AfterBattle_ShowBraveFaithWarnings](AfterBattle_ShowBraveFaithWarnings.md), [AfterBattle_ShowLeavingUnits](AfterBattle_ShowLeavingUnits.md), [UIAddonRamzaJobChange_SetUnits](UIAddonRamzaJobChange_SetUnits.md), [Unit_BuildPreviewSpriteRecord](Unit_BuildPreviewSpriteRecord.md)
+- Called by: [AfterBattle_ShowBraveFaithWarnings](AfterBattle_ShowBraveFaithWarnings.md), [AfterBattle_ShowLeavingUnits](AfterBattle_ShowLeavingUnits.md), [UIAddonRamzaJobChange_SetUnits](UIAddonRamzaJobChange_SetUnits.md), [Unit_BuildPreviewSpriteRecord](Unit_BuildPreviewSpriteRecord.md), [sub_1402D0080](sub_1402D0080.md)
 - Observed behaviours: [CharacterSkinChoiceOnTheStatusScreen](../behaviors/CharacterSkinChoiceOnTheStatusScreen.md)
 
 ## Notes

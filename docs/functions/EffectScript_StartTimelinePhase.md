@@ -30,7 +30,7 @@ Carries out the phase word of an emitter phase of the main timeline as it starts
 
 ## Notes
 
-Name is ours (was sub_14031BA38). Bit 0x80 is read by neither phase-start function.
+Name is ours (was sub_14031BA38). Bit 0x80 is read by neither phase-start function. The context has four callback slots (state bytes +38..+41, function pointers +224..+255, data pointers +256..+287); stock effects use slots 0..3. A phase word with s = 5..7 writes past these arrays (s = 5 lands on ctx +256, the first data pointer).
 
 ## Open questions
 

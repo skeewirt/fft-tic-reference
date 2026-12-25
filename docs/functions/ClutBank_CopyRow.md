@@ -24,7 +24,7 @@ Copies a 16-colour row (or, with all = 1, all 16 rows) into a bank of the palett
 ## Referenced by
 
 - Called by: [BattleWepFile_Load](BattleWepFile_Load.md), [EventSprite_ApplyPalette](EventSprite_ApplyPalette.md), [PaletteAnim_StepRecords](PaletteAnim_StepRecords.md)
-- Observed behaviours: [AOneColourRowMakesASilhouette](../behaviors/AOneColourRowMakesASilhouette.md), [EventSpritePaletteOutlastsThePose](../behaviors/EventSpritePaletteOutlastsThePose.md), [TwentyOneUnitsNeedSixPerSlotStoresWidened](../behaviors/TwentyOneUnitsNeedSixPerSlotStoresWidened.md)
+- Observed behaviours: [AOneColourRowMakesASilhouette](../behaviors/AOneColourRowMakesASilhouette.md), [EventSpritePaletteOutlastsThePose](../behaviors/EventSpritePaletteOutlastsThePose.md), [TwentyOneUnitsNeedSixPerSlotStoresWidened](../behaviors/TwentyOneUnitsNeedSixPerSlotStoresWidened.md), [UnitPaletteRowsAreOnePerDrawingSlot](../behaviors/UnitPaletteRowsAreOnePerDrawingSlot.md)
 
 ## Open questions
 

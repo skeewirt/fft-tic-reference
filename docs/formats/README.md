@@ -2,12 +2,14 @@
 
 Layouts of the game's file formats (described, never copied): headers, records, string pools.
 
-41 records. Format of a record: [kinds/format.json](../../kinds/format.json). Data: [data/formats.jsonl](../../data/formats.jsonl).
+43 records. Format of a record: [kinds/format.json](../../kinds/format.json). Data: [data/formats.jsonl](../../data/formats.jsonl).
 
 | Name | Extension | Summary |
 |---|---|---|
 | [AdditionalKerningFile](AdditionalKerningFile.md) | `.ker` | The extra-kerning resource named by a .fnt descriptor: a 40-byte KEIF header with two section sizes and a record count, followed by the two sections. |
+| [BattleFrameFile](BattleFrameFile.md) | `shp` | A classic battle frame file (battle_<kind>_shp.bin): a header, 208 plain frame offsets and 208 water-variant offsets, and the frame records that place up to eight pieces of the 256 x 488 classic sprite sheet. |
 | [BattleResumeImage](BattleResumeImage.md) | `.sav` | The payload of a resume entry of `autoenhanced.png`. |
+| [BattleSequenceFile](BattleSequenceFile.md) | `seq` | A classic battle sequence file (battle_<kind>_seq.bin): two header words, 256 sequence offsets into one copied block of frame and command bytes. |
 | [BattleWepFile](BattleWepFile.md) |  | fftpack/unit/battle_wep_spr.bin (85,504 bytes): the held-weapon picture and the attack-effect pictures of battle, each with its own palettes. |
 | [ClassicTextList](ClassicTextList.md) | `.mes` | `fftpack/text_sys/9999_sys_*.<lang>.mes` (English in pack `0002.en.pac`): the Classic mode's name lists, one entry per id, each entry ended by the byte 0xFE, in the Classic character code (not UTF-8). |
 | [ConfigCategoryTable](ConfigCategoryTable.md) | `.nxd` | `configcategory.nxd` (nxd 249): the tabs of the settings screens; `config_items` are the rows of a tab and `name_text` its title. |

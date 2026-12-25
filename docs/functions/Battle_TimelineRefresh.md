@@ -15,8 +15,9 @@ Refreshes the Combat Timeline panel: builds the forecast, copies it into `g_Turn
 
 ## Behavior
 
-- V: when the panel is not in timeline mode (`dword_140D4058C != -1`) it calls `Battle_UnitStatusFill` for slots 0..20 and
-  returns. Before that, an early-out (`dword_140D4058C` set to 0, return) applies when the unit record found by `sub_1402607C0` has its
+- V: `g_TimelineRefreshMask` (`dword_140D4058C`, one bit per battle slot) says what to refill: when it is not -1 the
+  function calls `Battle_UnitStatusFill` for slots 0..20 (each tests and clears its bit) and returns; -1 rebuilds the
+  whole timeline (compare at `0x140215EE1`). It is not a layout or mode value, as this sheet once said. Before that, an early-out (`dword_140D4058C` set to 0, return) applies when the unit record found by `sub_1402607C0` has its
   byte +0x1EC above 10, `dword_140D40594` is 19, `g_BattleState` is 39 and the turn result is 768 or 1280.
 - V: calls `Battle_TimelineBuildList` (`0x1402333E8`) with a local 40-entry array; the returned count and the flags
   decide the scroll: with the layout word at `g_CharaRenderMgr+13420` equal to 1 or 2 the scroll is the count minus 3

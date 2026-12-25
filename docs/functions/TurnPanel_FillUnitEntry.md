@@ -25,7 +25,7 @@ Fills one entry (448 bytes at panel + 448 x index) of a battle turn panel: the u
 
 ## Referenced by
 
-- Observed behaviours: [StatusScreenReadersAndIconPath](../behaviors/StatusScreenReadersAndIconPath.md)
+- Observed behaviours: [PerUnitArraysInsideBattleObjectsAreTwentyOneWide](../behaviors/PerUnitArraysInsideBattleObjectsAreTwentyOneWide.md), [StatusScreenReadersAndIconPath](../behaviors/StatusScreenReadersAndIconPath.md)
 
 ## Notes
 

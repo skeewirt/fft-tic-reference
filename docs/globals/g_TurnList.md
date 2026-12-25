@@ -3,6 +3,7 @@
 - **Kind:** global
 - **Address:** `0x140D40490`
 - **Type:** `battle action data`
+- **Points to / is a:** [TurnListEntry](../structs/TurnListEntry.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 

@@ -10,7 +10,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Tests whether unit key 'key' (0 to 20 in the callers' loops) is a member of the group selected by *groupMode. Used in a loop over 21 keys by the callers of SceneGroup_ResolveId.
+Tests whether the unit in drawing slot 'key' (0 to 20 in the callers' loops) is a member of the group selected by *groupMode. Used in a loop over 21 keys by the callers of SceneGroup_ResolveId; the key is a drawing slot, the battle record is found from it with ScenePreview_IndexOfSlot.
 
 ## Behavior
 

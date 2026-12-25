@@ -26,7 +26,7 @@ Builds the AI's per-row bit masks of tiles an action could be aimed at, one 16-b
 
 ## Referenced by
 
-- Observed behaviours: [AiAimsAreasFromTheRadius](../behaviors/AiAimsAreasFromTheRadius.md), [AiSeesSixteenColumnsAndEighteenRows](../behaviors/AiSeesSixteenColumnsAndEighteenRows.md), [GeomancyAbilityFollowsTheTerrainUnderTheUnit](../behaviors/GeomancyAbilityFollowsTheTerrainUnderTheUnit.md)
+- Observed behaviours: [AiAimsAreasFromTheRadius](../behaviors/AiAimsAreasFromTheRadius.md), [AiSeesSixteenColumnsAndEighteenRows](../behaviors/AiSeesSixteenColumnsAndEighteenRows.md), [GeomancyAbilityFollowsTheTerrainUnderTheUnit](../behaviors/GeomancyAbilityFollowsTheTerrainUnderTheUnit.md), [WalksOverTheUnitTableEndAtAFieldOffset](../behaviors/WalksOverTheUnitTableEndAtAFieldOffset.md)
 - Reads tables: [TerrainProperties](../tables/TerrainProperties.md)
 
 ## Notes

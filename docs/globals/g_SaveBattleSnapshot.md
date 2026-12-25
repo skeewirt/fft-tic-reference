@@ -17,6 +17,7 @@ The battle snapshot buffer: 668,112 bytes of sparse live battle state (unit tabl
 
 ## Referenced by
 
+- Observed behaviours: [MidBattleSavePreviewsHaveNoCountCheck](../behaviors/MidBattleSavePreviewsHaveNoCountCheck.md)
 - Read by: [sub_140217EF8](../functions/sub_140217EF8.md)
 - Written by: [sub_1402181EC](../functions/sub_1402181EC.md)
 

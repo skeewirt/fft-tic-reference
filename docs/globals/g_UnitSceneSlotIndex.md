@@ -13,6 +13,7 @@ Scene-unit slot of each battle unit by its unit index (+444), -1 none: written b
 ## Referenced by
 
 - Described by tables: [UnitSceneSlotIndex](../tables/UnitSceneSlotIndex.md)
+- Observed behaviours: [PerUnitArraysInGlobalMemoryAreTwentyOneWide](../behaviors/PerUnitArraysInGlobalMemoryAreTwentyOneWide.md)
 - Read by: [SceneUnit_BuildFromQueueEntry](../functions/SceneUnit_BuildFromQueueEntry.md)
 - Written by: [SceneUnit_BuildFromQueueEntry](../functions/SceneUnit_BuildFromQueueEntry.md), [sub_140210AF0](../functions/sub_140210AF0.md)
 

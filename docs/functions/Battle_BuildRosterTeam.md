@@ -30,7 +30,8 @@ list, one team at a time. This is the function that places units on the two side
 - V: when the spawn entry's byte 3 bit 4 is clear, the unit is registered with `sub_1403041A4(x, y, layer,
   facing, shape, palette, 255, rec, 0)` and reset with `sub_140278E0C(rec, 1)`; bit 4 set leaves
   `rec[0x1B5] = 0`.
-- V: for `a2 != 0` only, slots 5..15 are cleared (`+0x1B5 = 0`, `+1 = 0xFF`, `+0x1B4 = 0xFF`).
+- V: for `a2 != 0` only, records 5..15 are marked empty: `+1 = 0xFF`, `+0x1B5 = 0xFF` and `+0x1BC` = their index
+  (`0x140270F87`..`0x140270F93`).
 - I: the failing `sub_140271178` test rejects a unit that cannot be built (e.g. an empty/corrupt save slot).
 
 ## State touched
@@ -40,7 +41,7 @@ list, one team at a time. This is the function that places units on the two side
 ## Referenced by
 
 - Called by: [BattleLoad_StepFresh](BattleLoad_StepFresh.md), [sub_14030476C](sub_14030476C.md)
-- Observed behaviours: [BattleUnitOnFieldByte](../behaviors/BattleUnitOnFieldByte.md), [BattleUnitTableIsSixteenEntriesPlusFiveJoiners](../behaviors/BattleUnitTableIsSixteenEntriesPlusFiveJoiners.md), [CharacterNumbersAboveTheGenericOnes](../behaviors/CharacterNumbersAboveTheGenericOnes.md), [SceneUnitShapeIsTheQueueWord](../behaviors/SceneUnitShapeIsTheQueueWord.md), [TheLeaderIsCharacterByteOneToThree](../behaviors/TheLeaderIsCharacterByteOneToThree.md)
+- Observed behaviours: [BattleUnitOnFieldByte](../behaviors/BattleUnitOnFieldByte.md), [BattleUnitTableIsSixteenEntriesPlusFiveJoiners](../behaviors/BattleUnitTableIsSixteenEntriesPlusFiveJoiners.md), [CharacterNumbersAboveTheGenericOnes](../behaviors/CharacterNumbersAboveTheGenericOnes.md), [EventScriptsNameUnitsByARecordByte](../behaviors/EventScriptsNameUnitsByARecordByte.md), [SceneUnitShapeIsTheQueueWord](../behaviors/SceneUnitShapeIsTheQueueWord.md), [TheLeaderIsCharacterByteOneToThree](../behaviors/TheLeaderIsCharacterByteOneToThree.md)
 
 ## Notes
 

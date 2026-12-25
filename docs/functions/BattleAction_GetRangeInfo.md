@@ -30,7 +30,7 @@ Chooses how an action acquires its range and area: the item path for the item-li
 
 ## Referenced by
 
-- Called by: [Battle_ResolveReaction](Battle_ResolveReaction.md)
+- Called by: [BattleAct_BuildResult](BattleAct_BuildResult.md), [Battle_ResolveReaction](Battle_ResolveReaction.md)
 - Observed behaviours: [AbilityAreaIsBuiltInOnePlace](../behaviors/AbilityAreaIsBuiltInOnePlace.md)
 - Reads tables: [CommandKind](../tables/CommandKind.md)
 

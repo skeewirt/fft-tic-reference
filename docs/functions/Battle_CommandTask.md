@@ -36,6 +36,7 @@ menu (Move / Abilities / Wait / Status) or hands the unit to the AI.
 ## Referenced by
 
 - Called by: [BattleTurn_EndEventCheck](BattleTurn_EndEventCheck.md), [SceneEnd_Apply](SceneEnd_Apply.md), [sub_14020A7F0](sub_14020A7F0.md), [sub_14020BCF0](sub_14020BCF0.md)
+- Observed behaviours: [PerUnitArraysInGlobalMemoryAreTwentyOneWide](../behaviors/PerUnitArraysInGlobalMemoryAreTwentyOneWide.md), [PerUnitArraysInsideBattleObjectsAreTwentyOneWide](../behaviors/PerUnitArraysInsideBattleObjectsAreTwentyOneWide.md)
 
 ## Notes
 

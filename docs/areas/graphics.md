@@ -2,7 +2,7 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 245, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 5, Flows: 7, Observed behaviours: 80, Tables: 47.
+Functions: 245, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 7, Flows: 7, Observed behaviours: 83, Tables: 47.
 
 ## Functions (245)
 
@@ -392,10 +392,12 @@ Functions: 245, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [RT3_EffectAlpha](../render-targets/RT3_EffectAlpha.md) | RT 3 | output size (1280 x 720 at 720p) | `R8G8B8A8_UNORM` | Effect alpha atlas: each layer with a drop shadow copies its alpha here (inside its atlas rectangle), the UI blur blurs it in place, and the shadow pass samples it. |
 | [UITarget_Frame](../render-targets/UITarget_Frame.md) | per-type slot 2 (Renderer +0x5CB8 + 800 x type) | output size (1280 x 720 at 720p) | `UNORM (8 bits per channel by the captures)` | The UI frame target: the render target every layer blit composites onto (GUILayer_BlitFinal, GUILayer_BlurShadowPass and the glow pass take it from the same per-type table entry, slot 2 of the 800-byte row of the... |
 
-## File formats (5)
+## File formats (7)
 
 | Name | Extension | Summary |
 |---|---|---|
+| [BattleFrameFile](../formats/BattleFrameFile.md) | `shp` | A classic battle frame file (battle_<kind>_shp.bin): a header, 208 plain frame offsets and 208 water-variant offsets, and the frame records that place up to eight pieces of the 256 x 488 classic sprite sheet. |
+| [BattleSequenceFile](../formats/BattleSequenceFile.md) | `seq` | A classic battle sequence file (battle_<kind>_seq.bin): two header words, 256 sequence offsets into one copied block of frame and command bytes. |
 | [BattleWepFile](../formats/BattleWepFile.md) |  | fftpack/unit/battle_wep_spr.bin (85,504 bytes): the held-weapon picture and the attack-effect pictures of battle, each with its own palettes. |
 | [HeldItemFrameFile](../formats/HeldItemFrameFile.md) |  | fftpack/unit/battle_wep1_shp.bin and battle_wep2_shp.bin: the frames a held item (weapon, shield) is drawn with, per animation type. |
 | [HeldItemSequenceFile](../formats/HeldItemSequenceFile.md) |  | fftpack/unit/battle_wep1_seq.bin and battle_wep2_seq.bin: the sequences the held-item sprite layer plays (a body sequence starts one with 0xFF 0xF2 01 n). |
@@ -414,7 +416,7 @@ Functions: 245, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [PartyMenuFaceChain](../flows/PartyMenuFaceChain.md) | How a party unit's face reaches a menu with enhanced graphics: the save record's marker and job give a look index, the index a portrait code, the code a byte and a colour, the byte a face number through the face... |
 | [UiLayerComposite](../flows/UiLayerComposite.md) | One frame of UI, layer by layer, in the order the game does it: how a widget becomes layers, which target a layer's draws go to, when that target is cleared, what runs on it, and how it is blended onto the frame. |
 
-## Observed behaviours (80)
+## Observed behaviours (83)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -450,6 +452,7 @@ Functions: 245, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [GraphicsScaleGlobalsOfTheEffectRenderer](../behaviors/GraphicsScaleGlobalsOfTheEffectRenderer.md) | engine (effect and map depth scales) | The globals through which an effect's depth range scale and the map row's scale reach the projection. |
 | [HdLayerUnitSheetsAreTenFixedGroups](../behaviors/HdLayerUnitSheetsAreTenFixedGroups.md) | engine (Enhanced battle HD sprites) | The battle HD layer draws unit sheets through fixed sheet groups, one per look pool record 0..9, each owning 16 of the HD layer's 379 texture slots; every group, slot range and slot table is in use or packed against... |
 | [HdSheetFromSlotColoursFromRecord](../behaviors/HdSheetFromSlotColoursFromRecord.md) | engine (Enhanced battle sprite) | In Enhanced a pool's HD sheet comes from its sheet slot (the g2d entry) while its colours come from the pool record's palette. |
+| [HdSheetGroupKeepsSixteenPalettesPerFrame](../behaviors/HdSheetGroupKeepsSixteenPalettesPerFrame.md) | engine (battle unit drawing, Enhanced HD) | One HD sheet group keeps at most 16 different CLUT words in a frame. |
 | [JobCardPictureOpacityAndPlacement](../behaviors/JobCardPictureOpacityAndPlacement.md) | engine (job card pictures) | A job card (the painting behind the Status panel) is a 400 x 652 picture that is never fully opaque and fades out toward its lower left; its figure touches the top edge with the head left of the middle. |
 | [JobChangeTransitionShapeFromTheListEntryByte](../behaviors/JobChangeTransitionShapeFromTheListEntryByte.md) | engine (Change Job transition sprite) | While a job change plays its light pillar, the Status header figure is drawn in a shape JobScreen_UpdateState asks Unit_ResolvePreviewShape for, passing the Change Job list entry's job as one byte; for a generic unit... |
 | [LayerAtlasPlacement](../behaviors/LayerAtlasPlacement.md) | every layer of a UI frame that is packed (composited, kind 0 or 1, none of the flags +78 / +486 / +488); the Job Tree frame was checked end to end | Where a UI layer's pixels are placed in the layer atlas each frame: the layers are put in a fixed order (their order key), and a shelf packer places each layer's integer rectangle plus a margin of 2 px (32 px when a... |
@@ -465,6 +468,7 @@ Functions: 245, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [MapMeshNodesHideByTheSceneColourPairOrAFixedDistance](../behaviors/MapMeshNodesHideByTheSceneColourPairOrAFixedDistance.md) | engine (map mesh nodes) | A map mesh node can hide itself by two thresholds of its RefinedBgMeshNodeInvisType row: one is tested against the live two-colour scene background, the other against the fixed value 4096. |
 | [MapUiTextureSheetsAreCutByTheFirstSlotsGrid](../behaviors/MapUiTextureSheetsAreCutByTheFirstSlotsGrid.md) | engine (map UI textures) | The two RefinedBgUITexture bytes after the frame counts are a sheet's column and row counts: both set means the slot is a static sheet, and the grid stored for slot 1 cuts every slot's frame index into texture... |
 | [MidBattleJoinLoadsLooks](../behaviors/MidBattleJoinLoadsLooks.md) | engine (battle join) | A unit that joins mid-battle is queued by Battle_AddJoinedUnit and loaded by running the look loader once per frame until it returns 0; the loader's file reads are synchronous. |
+| [MonsterSheetsShareOneFrameLayout](../behaviors/MonsterSheetsShareOneFrameLayout.md) | engine (monster sprite sheets and sequences) | The monster sprite sheets (shapes such as the cat 137, bird 142, pig 143 and tree 144) share one frame file and, most of them, one sequence file: the same 208 frame slots and the same 4 x 4 action grid apply to every... |
 | [MoviesAreKeptInTwoSizesUnderOnePath](../behaviors/MoviesAreKeptInTwoSizesUnderOnePath.md) | engine (movies) | A movie row names one path; the file is read from movie/half or movie/full, which hold the same movies in two sizes. |
 | [NamedCharactersKeepTheirOwnLookWhateverTheirJob](../behaviors/NamedCharactersKeepTheirOwnLookWhateverTheirJob.md) | engine (unit look by character byte) | A named character (character byte +0 of the save, party or battle record below 0x80, e.g. |
 | [NamedTgaTextures](../behaviors/NamedTgaTextures.md) | engine (TGA files under char/, ui/ and vfx/post_process/) | The loose TGA pictures named by code: seven character/UI textures loaded by CharaRenderer_Init, and the two post-process screen filters named by PostEffect table rows 0 and 1. |
@@ -494,6 +498,7 @@ Functions: 245, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [UnitFigureRenderSlotNumbers](../behaviors/UnitFigureRenderSlotNumbers.md) | engine (menu unit figures) | Every unit figure a menu draws is registered under a render slot number 0..255; the Change Job list, the Job Tree and the Status header each use fixed numbers, so two figures registered under one number draw as one. |
 | [UnitMovementAnimationTables](../behaviors/UnitMovementAnimationTables.md) | engine (unit sprite animation) | Eight data tables, one per sprite class, hold the unit's movement animations only (standing, walking, floating, turning, jumping, a few single-frame poses): a row per step, keyed by animation id and step number... |
 | [UnitNegativeLightFlag](../behaviors/UnitNegativeLightFlag.md) | engine (unit lighting) | A CharaPartsDrawParam row can make a unit's light negative: the flag travels from the table to the HD light factor. |
+| [UnitPaletteRowsAreOnePerDrawingSlot](../behaviors/UnitPaletteRowsAreOnePerDrawingSlot.md) | engine (battle unit drawing) | Six banks of the palette manager hold one row per drawing slot (3, 4, 5, 6, 7 and 10), and the CLUT words of a unit's shadow, weapon and labels are derived from the unit's own word by a fixed step per bank. |
 | [UnitSpritesTakeTheirTablesByTwoKindNumbers](../behaviors/UnitSpritesTakeTheirTablesByTwoKindNumbers.md) | engine (battle and menus) | Which frames and which sequences a unit sprite is drawn with come from two kind numbers of its look; the game's looks use eight pairs, and a battle keeps only one sequence table for all kinds from 5 up. |
 | [UnormStoreRoundsHalfDown](../behaviors/UnormStoreRoundsHalfDown.md) | GPU (the test machine's GPU and driver) | When a shader stores a float into an 8-bit UNORM target, an exact half rounds down: 16.5 stores 16, 9.5 stores 9. |
 | [VertexColourBytesTruncated](../behaviors/VertexColourBytesTruncated.md) | engine (UI node colours) | A UI node's vertex colour reaches the shader as bytes: each channel is the product of the node colour and its opacity, truncated to an integer. |

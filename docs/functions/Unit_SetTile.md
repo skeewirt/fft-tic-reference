@@ -28,7 +28,7 @@ Puts a battle unit on a tile: writes its tile x, y, layer and facing and keeps a
 ## Referenced by
 
 - Called by: [Deployment_DropHeldUnit](Deployment_DropHeldUnit.md), [SceneUnit_FaceToward](SceneUnit_FaceToward.md), [SceneUnit_SwapPlaces](SceneUnit_SwapPlaces.md)
-- Observed behaviours: [SequenceCommandsMoveTheSprite](../behaviors/SequenceCommandsMoveTheSprite.md)
+- Observed behaviours: [BattleUnitMountLinkByte](../behaviors/BattleUnitMountLinkByte.md), [SequenceCommandsMoveTheSprite](../behaviors/SequenceCommandsMoveTheSprite.md), [SlotIndexCarriersAreBytesAndFiveBits](../behaviors/SlotIndexCarriersAreBytesAndFiveBits.md), [TheMoveRangeListsSixteenOtherUnits](../behaviors/TheMoveRangeListsSixteenOtherUnits.md)
 
 ## Notes
 

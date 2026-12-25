@@ -2,7 +2,7 @@
 
 Runtime records: objects and blocks the game keeps in memory, field by field, with who writes and who reads each field.
 
-625 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
+626 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
 
 | Name | Size (bytes) | Area | Summary |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [BattleMsgRecord](BattleMsgRecord.md) |  | [Battle](../areas/battle.md) | The record the message object holds at +8: the values the argument filler reads for a message. |
 | [BattlePanelHandWord](BattlePanelHandWord.md) | 2 | [Battle](../areas/battle.md) | One hand word as the flag-aware panels read it: the item id in bits 0..8 and a two-bit value in bits 14..15. |
 | [BattleRangeMarkRecord](BattleRangeMarkRecord.md) | 5 | [Battle](../areas/battle.md) | One record of g_BattleRangeMarks, parallel to BattleTileRecord (512 records, layer 1 at +0x500). |
-| [BattleSnapshot](BattleSnapshot.md) | 668112 | [Save data](../areas/save-data.md) | The 668,112-byte battle image a kind-1 resume entry carries, as the capture builds it in g_BattleState: a battle context, five blocks (A..E), the 21 x 512-byte unit records and 3,000 more bytes of scene-task state. |
+| [BattleSnapshot](BattleSnapshot.md) | 668112 | [Save data](../areas/save-data.md) | The 668,112-byte battle image a kind-1 resume entry carries, built at 0x1408167A0: a battle context, the event state, the drawing units with their looks and palettes, the 21 x 512-byte unit records, several per-unit... |
 | [BattleSpawnEntry](BattleSpawnEntry.md) | 40 | [Unit data](../areas/unit-data.md) | One 40-byte entry of a scripted battle's entry block: the description of one unit to build. |
 | [BattleTileRecord](BattleTileRecord.md) | 8 | [Battle](../areas/battle.md) | One tile of the battle map in g_BattleTileTable: 256 records per layer, two layers (layer 1 at +0x800), index x + y * width. |
 | [BattleUnitRecordEventFlags](BattleUnitRecordEventFlags.md) | 512 | [Battle](../areas/battle.md) | Two fields of the 512-byte battle unit record (g_PreviewUnitTable / g_BattleUnitTable) that the event and deployment code use. |
@@ -578,6 +578,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [TownMenuKind](TownMenuKind.md) | 4 | [Event system](../areas/event-system.md) | One row of the TownMenuKindBySettlement table. |
 | [TriggerConditionArgCount](TriggerConditionArgCount.md) | 1 | [Event system](../areas/event-system.md) | One row of the TriggerConditionArgCounts table. |
 | [TrigSample](TrigSample.md) | 4 | [Math](../areas/math.md) | One row of the CosineTable table. |
+| [TurnListEntry](TurnListEntry.md) | 4 | [Battle](../areas/battle.md) | One entry of a turn order list. |
 | [UIAddonFFTOBattleDialog](UIAddonFFTOBattleDialog.md) |  | [UI framework](../areas/ui-framework.md) | The battle dialog add-on (constructor sub_14014CA6C): two confirm windows with their message text areas, used by battle and event code to ask questions. |
 | [UIAddonFFTOBraveStoryWorldSituation](UIAddonFFTOBraveStoryWorldSituation.md) |  | [UI framework](../areas/ui-framework.md) | The Chronicle world-situation screen: the chart fields that the character list and the chart zoom use. |
 | [UIAddonFFTOConfig](UIAddonFFTOConfig.md) | 3416 | [UI framework](../areas/ui-framework.md) | The General Options screen object (3416 bytes, `Mem_Alloc(3416)` in 0x140182478): base `UIAddonMenuBase`, vtable 0x14070DB30 with 18 entries (RTTI locator at 0x14070DB28). |

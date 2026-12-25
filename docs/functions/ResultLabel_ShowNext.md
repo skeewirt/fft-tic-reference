@@ -31,7 +31,7 @@ Shows the next pending label over a unit: a number (HP / MP / stat change), a fi
 
 - Appears in flows: [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md)
 - Called by: [ResultLabel_AnimateScale](ResultLabel_AnimateScale.md), [ResultLabel_QueueFromUnit](ResultLabel_QueueFromUnit.md)
-- Observed behaviours: [HitLabelsAndThePanelEffectLineAreSeparateLists](../behaviors/HitLabelsAndThePanelEffectLineAreSeparateLists.md)
+- Observed behaviours: [HitLabelsAndThePanelEffectLineAreSeparateLists](../behaviors/HitLabelsAndThePanelEffectLineAreSeparateLists.md), [UnitPaletteRowsAreOnePerDrawingSlot](../behaviors/UnitPaletteRowsAreOnePerDrawingSlot.md)
 
 ## Notes
 

@@ -23,6 +23,10 @@ Carries out a waiting change of a unit on the field: the malboro transformation,
 
 - Calls: [SceneUnit_ResetAndQueue4](SceneUnit_ResetAndQueue4.md), [LookPool_ClaimForSprite](LookPool_ClaimForSprite.md), [SpriteFrames_TableForSprite](SpriteFrames_TableForSprite.md), [SpriteSeq_TableForSprite](SpriteSeq_TableForSprite.md), [BattleAnim_StartMotion](BattleAnim_StartMotion.md), [Battle_RebuildUnitInPlace](Battle_RebuildUnitInPlace.md), [Ai_BuildUnitProfile](Ai_BuildUnitProfile.md), [Guide_TryAutoShow](Guide_TryAutoShow.md)
 
+## Referenced by
+
+- Observed behaviours: [PerUnitArraysInGlobalMemoryAreTwentyOneWide](../behaviors/PerUnitArraysInGlobalMemoryAreTwentyOneWide.md)
+
 ## Notes
 
 The name is ours (IDB: sub_14026A048).

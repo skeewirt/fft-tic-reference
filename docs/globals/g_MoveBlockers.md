@@ -15,6 +15,7 @@ Up to 16 entries of 7 bytes, one per other unit on the map (record MoveBlockerRe
 ## Referenced by
 
 - Described by tables: [MoveBlockers](../tables/MoveBlockers.md)
+- Observed behaviours: [TheMoveRangeListsSixteenOtherUnits](../behaviors/TheMoveRangeListsSixteenOtherUnits.md)
 - Read by: [Battle_MoveRange_CheckMount](../functions/Battle_MoveRange_CheckMount.md), [Battle_MoveRange_CheckSource](../functions/Battle_MoveRange_CheckSource.md), [Battle_MoveRange_CheckStep](../functions/Battle_MoveRange_CheckStep.md), [Battle_MoveRange_GapBlocked](../functions/Battle_MoveRange_GapBlocked.md), [Battle_MoveRange_InitTiles](../functions/Battle_MoveRange_InitTiles.md)
 - Written by: [Battle_MoveRangeSetup](../functions/Battle_MoveRangeSetup.md)
 

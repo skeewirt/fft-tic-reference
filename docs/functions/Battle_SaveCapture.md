@@ -16,7 +16,7 @@ Captures the battle state into the autosave battle payload: the scene variables,
 
 - V: it stores the mode argument in the save manager field at 0x141D3B9C8+? and reads the scene variables it needs.
 - V: the five memory blocks it copies are the event-script buffer at 0x140D3CD50, the second block at 0x140D3F950, the map cell block at 0x140D8DCB0, the nine scene-task slots at 0x14114B150 and the current action block at 0x1418716A0.
-- V: the block copies are memmove calls with the sizes 0x2800, 0x6EE, 0x5E8, 0xBB8 and 0x28 bytes respectively.
+- V: the memmove sizes are 0x2800 (event script), 0x6EE, 0x2A00 (the 21 unit records), 0x1000 (map tiles), 0xBB8, 0x2850, 0x5E8, 0x1320, 0x3480 (the 21 unit list records), 0x8980 (party records) and 0x19D0 (the AI block at 0x1418716A0); SceneUnits_SaveRestore and EventState_SaveRestore add the drawing units and the event state. An earlier list was short and gave 0x28 for the AI block.
 - V: Battle_SnapshotLiveState captures the item stores and the unit save table under the same call.
 - V: SaveWork_CopyErrandState copies the errand and status state into the payload.
 - V: sub_140327004 copies the item order record in the capture direction.

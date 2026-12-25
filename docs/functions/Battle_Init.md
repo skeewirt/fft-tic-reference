@@ -31,6 +31,7 @@ Allocates and resets the battle singletons when a battle starts: BattleControl, 
 ## Referenced by
 
 - Called by: [sub_140210AF0](sub_140210AF0.md)
+- Observed behaviours: [PerUnitArraysInsideBattleObjectsAreTwentyOneWide](../behaviors/PerUnitArraysInsideBattleObjectsAreTwentyOneWide.md)
 
 ## Notes
 

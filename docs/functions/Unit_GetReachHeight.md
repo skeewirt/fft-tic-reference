@@ -28,7 +28,7 @@ The height (in half-steps) the weapon reach rules measure from: the unit's own t
 ## Referenced by
 
 - Called by: [BattleRange_MarkArcReach](BattleRange_MarkArcReach.md), [BattleRange_MarkStrikeOrLunge](BattleRange_MarkStrikeOrLunge.md)
-- Observed behaviours: [AttackWeaponReach](../behaviors/AttackWeaponReach.md)
+- Observed behaviours: [AttackWeaponReach](../behaviors/AttackWeaponReach.md), [BattleUnitMountLinkByte](../behaviors/BattleUnitMountLinkByte.md)
 
 ## Notes
 

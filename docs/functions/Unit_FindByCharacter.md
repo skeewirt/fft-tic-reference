@@ -22,7 +22,7 @@ Finds a unit by its character number (byte +0 of a unit record) among the battle
 ## Referenced by
 
 - Called by: [BattleEventCond_Eval](BattleEventCond_Eval.md), [BattleEventCond_FindUnit](BattleEventCond_FindUnit.md), [BattleMsg_Dispatch](BattleMsg_Dispatch.md)
-- Observed behaviours: [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md), [CharacterNumbersAboveTheGenericOnes](../behaviors/CharacterNumbersAboveTheGenericOnes.md), [SceneScriptsNameStoryCharactersByCharacterByte](../behaviors/SceneScriptsNameStoryCharactersByCharacterByte.md), [TheLeaderIsCharacterByteOneToThree](../behaviors/TheLeaderIsCharacterByteOneToThree.md), [UnitsAreFoundByTheirCharacterByte](../behaviors/UnitsAreFoundByTheirCharacterByte.md)
+- Observed behaviours: [CharacterByteRangesAndTheirReaders](../behaviors/CharacterByteRangesAndTheirReaders.md), [CharacterNumbersAboveTheGenericOnes](../behaviors/CharacterNumbersAboveTheGenericOnes.md), [EventScriptsNameUnitsByARecordByte](../behaviors/EventScriptsNameUnitsByARecordByte.md), [SceneScriptsNameStoryCharactersByCharacterByte](../behaviors/SceneScriptsNameStoryCharactersByCharacterByte.md), [TheLeaderIsCharacterByteOneToThree](../behaviors/TheLeaderIsCharacterByteOneToThree.md), [UnitsAreFoundByTheirCharacterByte](../behaviors/UnitsAreFoundByTheirCharacterByte.md), [WalksOverTheUnitTableEndAtAFieldOffset](../behaviors/WalksOverTheUnitTableEndAtAFieldOffset.md)
 
 ## Notes
 

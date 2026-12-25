@@ -20,6 +20,10 @@ Per look: which frame file and animation sequence file kind it uses, the pose re
 - V: read by about twenty functions of the sprite renderer and animation code.
 - V: 20 functions read this table (cross-references in the database); the first ten are linked.
 
+## Referenced by
+
+- Observed behaviours: [MonsterSheetsShareOneFrameLayout](../behaviors/MonsterSheetsShareOneFrameLayout.md)
+
 ## Notes
 
 Our names. Tags per member and behaviour line; read statically in the decompilation of the Enhanced executable.

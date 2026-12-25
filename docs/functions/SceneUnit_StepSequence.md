@@ -35,7 +35,7 @@ Runs one step of a battle unit's body sequence: carries out every 0xFF command u
 ## Referenced by
 
 - Called by: [SceneUnit_UpdateMotion](SceneUnit_UpdateMotion.md)
-- Observed behaviours: [AnAttackRunsTurnStandingThenOneSwingSequence](../behaviors/AnAttackRunsTurnStandingThenOneSwingSequence.md), [EventSpritesDrawOnAnyUnit](../behaviors/EventSpritesDrawOnAnyUnit.md), [GenericSheetsHaveFewUnusedPoses](../behaviors/GenericSheetsHaveFewUnusedPoses.md), [SequenceCommandsMoveTheSprite](../behaviors/SequenceCommandsMoveTheSprite.md), [TheOverhandThrowSharesItsPosesWithTheClothAttack](../behaviors/TheOverhandThrowSharesItsPosesWithTheClothAttack.md)
+- Observed behaviours: [AnAttackRunsTurnStandingThenOneSwingSequence](../behaviors/AnAttackRunsTurnStandingThenOneSwingSequence.md), [EventSpritesDrawOnAnyUnit](../behaviors/EventSpritesDrawOnAnyUnit.md), [GenericSheetsHaveFewUnusedPoses](../behaviors/GenericSheetsHaveFewUnusedPoses.md), [MonsterSheetsShareOneFrameLayout](../behaviors/MonsterSheetsShareOneFrameLayout.md), [SequenceCommandsMoveTheSprite](../behaviors/SequenceCommandsMoveTheSprite.md), [TheOverhandThrowSharesItsPosesWithTheClothAttack](../behaviors/TheOverhandThrowSharesItsPosesWithTheClothAttack.md)
 
 ## Notes
 

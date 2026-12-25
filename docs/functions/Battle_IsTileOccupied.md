@@ -32,7 +32,7 @@ Tests a map tile for the targeting cursor: bounds, terrain passability, the unit
 ## Referenced by
 
 - Called by: [Knockback_PickLandingLayer](Knockback_PickLandingLayer.md), [MoveFind_ProbeTile](MoveFind_ProbeTile.md), [Unit_RollAbilityLearning](Unit_RollAbilityLearning.md), [Unit_SetTile](Unit_SetTile.md), [sub_140271AC0](sub_140271AC0.md)
-- Observed behaviours: [MountsAreTheChocoboJobRange](../behaviors/MountsAreTheChocoboJobRange.md)
+- Observed behaviours: [BattleUnitMountLinkByte](../behaviors/BattleUnitMountLinkByte.md), [MountsAreTheChocoboJobRange](../behaviors/MountsAreTheChocoboJobRange.md), [WalksOverTheUnitTableEndAtAFieldOffset](../behaviors/WalksOverTheUnitTableEndAtAFieldOffset.md)
 
 ## Notes
 

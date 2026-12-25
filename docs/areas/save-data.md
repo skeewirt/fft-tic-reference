@@ -2,9 +2,9 @@
 
 The schema layer for save and config records: the generic descriptor walker, the schemas for the save file and its sections, and the config file.
 
-Functions: 151, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flows: 4, Observed behaviours: 8, Tables: 10.
+Functions: 152, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flows: 4, Observed behaviours: 9, Tables: 10.
 
-## Functions (151)
+## Functions (152)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -155,6 +155,7 @@ Functions: 151, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flow
 | [sub_14025FC38](../functions/sub_14025FC38.md) | `0x14025FC38` | Copies rows into the 16-bit image page stored in the battle payload. |
 | [sub_1402CEEE8](../functions/sub_1402CEEE8.md) | `0x1402CEEE8` | The checkpoint writer: it builds a fresh work copy of the party, stores it in the checkpoint copy, and then overwrites the checkpoint copy's unit area and many other fields with the live state, so the checkpoint... |
 | [sub_1402CF768](../functions/sub_1402CF768.md) | `0x1402CF768` | The checkpoint reader, the reverse of sub_1402CEEE8: it puts the party and the world back as they were when the checkpoint was written. |
+| [sub_1402D0080](../functions/sub_1402D0080.md) | `0x1402D0080` | Adds one battle unit's preview record to a save payload header when the unit passes its filter. |
 | [sub_140327004](../functions/sub_140327004.md) | `0x140327004` | Moves the ten item order lists between a work record and the live arrays, in either direction. |
 | [UISaveLoad_StateEnter](../functions/UISaveLoad_StateEnter.md) | `0x1401838F0` | Agent state 4 of the save/load screen: the hand-off from the loaded save index to the live list. |
 | [UISaveLoad_StateSourcePick](../functions/UISaveLoad_StateSourcePick.md) | `0x140183B78` | Agent state 8 of the save/load screen: the pick that hands a chosen save slot back to the caller. |
@@ -164,7 +165,7 @@ Functions: 151, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flow
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
-| [BattleSnapshot](../structs/BattleSnapshot.md) | 668112 | The 668,112-byte battle image a kind-1 resume entry carries, as the capture builds it in g_BattleState: a battle context, five blocks (A..E), the 21 x 512-byte unit records and 3,000 more bytes of scene-task state. |
+| [BattleSnapshot](../structs/BattleSnapshot.md) | 668112 | The 668,112-byte battle image a kind-1 resume entry carries, built at 0x1408167A0: a battle context, the event state, the drawing units with their looks and palettes, the 21 x 512-byte unit records, several per-unit... |
 | [ClassicLoadWindowDefaultRecord](../structs/ClassicLoadWindowDefaultRecord.md) |  | One row of the ClassicLoadWindowDefault table. |
 | [ClassicSaveListLanguage0Record](../structs/ClassicSaveListLanguage0Record.md) | 176 | One row of the ClassicSaveListLanguage0 table. |
 | [ClassicSaveWindowALanguage0Record](../structs/ClassicSaveWindowALanguage0Record.md) |  | One row of the ClassicSaveWindowALanguage0 table. |
@@ -217,7 +218,7 @@ Functions: 151, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flow
 | [SaveFrameStep](../flows/SaveFrameStep.md) | How a manual save or load reaches the file: the save screen changes a command, and one frame step does the work once per frame, blocking that frame while the container is read or written. |
 | [SaveLoadScreenFlow](../flows/SaveLoadScreenFlow.md) | The save/load screen's ordered path. |
 
-## Observed behaviours (8)
+## Observed behaviours (9)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -225,6 +226,7 @@ Functions: 151, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flow
 | [BattleLoadWritesThePartyBackToTheSaveRecords](../behaviors/BattleLoadWritesThePartyBackToTheSaveRecords.md) | loading a story battle from the world map | While a battle loads, the game writes every party work record back into its save record (PartyUnit_WriteBackToSave once per party slot, 0 to 6 with a party of seven). |
 | [BattleRetriesRestoreTheirOwnCapture](../behaviors/BattleRetriesRestoreTheirOwnCapture.md) | the battle System Menu's Retry choices | Both Retry choices rebuild the battle from a battle capture, not from the battle as it stands: 'Change Formation and Retry' restores a capture taken after the battle's own units were built and before any party unit... |
 | [CheckpointCopyHoldsTheLiveUnitRecords](../behaviors/CheckpointCopyHoldsTheLiveUnitRecords.md) | the checkpoint copy of the slot record (g_SaveCheckpointCopy) | The checkpoint writer packs the party into the work copy, copies the work copy to the checkpoint copy, and then overwrites the checkpoint copy's unit area with the live unit records. |
+| [MidBattleSavePreviewsHaveNoCountCheck](../behaviors/MidBattleSavePreviewsHaveNoCountCheck.md) | engine (battle autosave payload) | The header of a mid-battle save has room for 6 unit previews, but one is written for every unit that passes the filter. |
 | [ResumedBattleRestoresUnitRecordsWithoutUnpack](../behaviors/ResumedBattleRestoresUnitRecordsWithoutUnpack.md) | resuming a battle from an autosave: where the live unit records come from | A battle resumed from an autosave gets its live unit records (g_UnitSaveData) from the battle snapshot region through Battle_RestoreSceneVars, and SaveWork_UnpackToLive does not run for it: the resume entry unpacks... |
 | [RetryClearsTheItemStoresThenRestoresTheBattleSnapshot](../behaviors/RetryClearsTheItemStoresThenRestoresTheBattleSnapshot.md) | Change Formation and Retry in a battle: where the party's item counts come from | A Retry first clears the item stores with GameState_ResetParty and then writes them back from the battle snapshot taken when the battle began (Battle_SnapshotLiveState, direction 1). |
 | [SaveCardJobIsTheLeadersPartyJobWordLowByte](../behaviors/SaveCardJobIsTheLeadersPartyJobWordLowByte.md) | a manual save's slot card | The slot card's job byte (slot image +274) is the low byte of the leader's 16-bit party job word: SaveWork_PackFromParty picks the first party unit whose marker (+114) is 1..3 and passes its word +36 to... |

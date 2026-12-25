@@ -8,7 +8,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-Owner of each of the two extra sprite pages: the scene unit byte +8 | 0x80, 255 = free (SceneUnit_LoadExtraPage, sub_14026CAA4).
+Owner of each of the two extra sprite pages: the drawing slot (scene unit byte +8) | 0x80 (SceneUnit_LoadExtraPage, EventSprite_BindUnit) or | 0x40 (sub_140210AF0), read back with & 0x1F, so a drawing slot above 31 cannot be stored; 254 = an event picture, 255 = free.
 
 ## Open questions
 

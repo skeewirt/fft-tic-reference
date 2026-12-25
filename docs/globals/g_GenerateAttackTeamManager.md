@@ -12,7 +12,7 @@ The deployment screen's state object (vtable ffto::Game::Battle::GenerateAttackT
 
 ## Referenced by
 
-- Observed behaviours: [DeploymentPlacedIndicesReaders](../behaviors/DeploymentPlacedIndicesReaders.md)
+- Observed behaviours: [DeploymentPlacedIndicesReaders](../behaviors/DeploymentPlacedIndicesReaders.md), [PerUnitArraysInsideBattleObjectsAreTwentyOneWide](../behaviors/PerUnitArraysInsideBattleObjectsAreTwentyOneWide.md)
 
 ## Open questions
 

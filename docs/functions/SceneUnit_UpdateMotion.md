@@ -28,7 +28,7 @@ Runs a battle unit's sprite for one frame: starts the motion requested at +0x10,
 
 ## Referenced by
 
-- Observed behaviours: [ABattleUnitDrawsFourSpriteLayersInItsOrderRow](../behaviors/ABattleUnitDrawsFourSpriteLayersInItsOrderRow.md)
+- Observed behaviours: [ABattleUnitDrawsFourSpriteLayersInItsOrderRow](../behaviors/ABattleUnitDrawsFourSpriteLayersInItsOrderRow.md), [MonsterSheetsShareOneFrameLayout](../behaviors/MonsterSheetsShareOneFrameLayout.md)
 - Resolves registries: [SceneUnitDrawFlagBits](../registries/SceneUnitDrawFlagBits.md)
 
 ## Notes

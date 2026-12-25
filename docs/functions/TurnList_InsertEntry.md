@@ -18,6 +18,10 @@ Inserts one 4-byte entry into a 40-entry turn-order list, sorted by its time key
 - V: byte 0 = unit (bits 0..4; 31 marks the end of the list); isAction adds 0x40; then, when the unit's command byte (unit work record +0x1A1) is 18, 0x20 and no ability; otherwise byte 1 = low byte of the unit's ability word (+0x1A2) and 0x80 when that word is above 0xFF.
 - V: so 9 bits of the ability survive: 512 is stored as (0x80, 0) and read back as 256 (Vengeance).
 
+## State touched
+
+- Writes: [TurnListEntry.unit_and_flags](../structs/TurnListEntry.md#unit_and_flags), [TurnListEntry.ability_low](../structs/TurnListEntry.md#ability_low), [TurnListEntry.time](../structs/TurnListEntry.md#time)
+
 ## Referenced by
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md)

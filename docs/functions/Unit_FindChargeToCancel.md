@@ -23,6 +23,10 @@ Finds the charge a hit unit (or the unit it is linked to) is preparing that a kn
 
 - Calls: [Unit_SetChargeStateBits](Unit_SetChargeStateBits.md)
 
+## Referenced by
+
+- Observed behaviours: [BattleUnitMountLinkByte](../behaviors/BattleUnitMountLinkByte.md)
+
 ## Notes
 
 Read whole in IDA (2026-11-30); was sub_140271C50. Result byte +0x22 is the first byte of the status-remove set (Readying = status 4, bit 0x08 of byte 0).

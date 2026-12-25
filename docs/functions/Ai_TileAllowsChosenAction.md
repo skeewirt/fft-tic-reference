@@ -29,7 +29,7 @@ Answers whether a candidate tile suits the action the AI is evaluating: for the 
 
 - Appears in flows: [GeomancyCommandFromMenuToResolution](../flows/GeomancyCommandFromMenuToResolution.md)
 - Called by: [Ai_PlanUnitPairs](Ai_PlanUnitPairs.md)
-- Observed behaviours: [GeomancyAbilityFollowsTheTerrainUnderTheUnit](../behaviors/GeomancyAbilityFollowsTheTerrainUnderTheUnit.md)
+- Observed behaviours: [GeomancyAbilityFollowsTheTerrainUnderTheUnit](../behaviors/GeomancyAbilityFollowsTheTerrainUnderTheUnit.md), [WalksOverTheUnitTableEndAtAFieldOffset](../behaviors/WalksOverTheUnitTableEndAtAFieldOffset.md)
 - Reads tables: [TerrainProperties](../tables/TerrainProperties.md)
 
 ## Notes

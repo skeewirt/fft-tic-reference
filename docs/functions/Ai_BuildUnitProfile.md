@@ -36,7 +36,7 @@ Builds one unit's AI profile (16 bytes in g_AiUnitProfiles): its standing order 
 ## Referenced by
 
 - Called by: [BattleUnit_SetStatusVisual](BattleUnit_SetStatusVisual.md), [SceneUnit_RunRebuild](SceneUnit_RunRebuild.md), [sub_1403166C0](sub_1403166C0.md)
-- Observed behaviours: [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md)
+- Observed behaviours: [PerUnitArraysInGlobalMemoryAreTwentyOneWide](../behaviors/PerUnitArraysInGlobalMemoryAreTwentyOneWide.md), [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md)
 
 ## Notes
 

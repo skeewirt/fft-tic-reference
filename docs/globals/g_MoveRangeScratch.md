@@ -14,6 +14,7 @@ Scratch block of the move-range builder, filled by Battle_MoveRangeSetup: Jump, 
 
 ## Referenced by
 
+- Observed behaviours: [PerUnitArraysInsideBattleObjectsAreTwentyOneWide](../behaviors/PerUnitArraysInsideBattleObjectsAreTwentyOneWide.md)
 - Written by: [Battle_MoveRangeSetup](../functions/Battle_MoveRangeSetup.md)
 
 ## Open questions

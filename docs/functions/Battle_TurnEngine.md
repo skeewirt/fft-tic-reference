@@ -11,13 +11,17 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 ## Purpose
 
 The battle turn state machine: ticks CT, picks the next unit, starts and finishes turns, and resolves charged actions.
-It returns an action code `slot | 0x100/0x200/0x300/0x400` (or `0xFF00` on the loop guard) that the caller interprets.
+It returns an action code `slot | 0x100/0x200/0x300/0x500` (or `0xFF00` on the loop guard) that the caller interprets.
 
 ## Behavior
 
-- V: `reset != 0` clears `dword_14186B044` (phase), sets `dword_1407B0708 = -1`, clears the four per-team words at
-  `0x14186B020`, the per-team arrays at `0x14186AFA0`/`0x14186B000`, per-unit state (`+0x1B8`, `+0x1E8`, `+0x1BA`)
-  and `g_BattleSimulating`, then returns `0xE000` (`0x14030F0C0`-`0x14030F103`).
+- V: `reset != 0` (the argument 1) clears `dword_14186B044` (phase), sets `dword_1407B0708 = -1`, clears the four
+  words at `0x14186B020`; in all 21 records it clears `+0x41` (CT), `+0x1B8` and `+0x1BB` and sets `+0x18D = 0xFF`;
+  it zeroes the 32 bytes at `0x14186B000` and copies them over `0x14186AFA0` (the stored action a mimic copies, not
+  per-team arrays), clears `g_BattleSimulating`, then returns `0xE000` (`0x14030F0A6`-`0x14030F103`).
+- V: 21 bytes at `0x1437A5BE0`, one per slot, hold in phases 5 and 6 the unit's countdown result waiting to be
+  applied and in phases 13 and 14 the mimics that still have to copy the stored action.
+- V: phase 14 returns `slot | 0x500` for a mimic whose copy failed; no path returns `0x400`.
 - V: phases are dispatched from `dword_14186B044` at `0x14030F126`: 0 tick, 1 select, 2 pending-action countdown,
   3 pending-action ready, 4 status counters, 5 build finished table, 6 pop finished unit, 9 battle start,
   10 active-unit wait, 13/14/15/17/19 clean-up.
@@ -52,7 +56,7 @@ It returns an action code `slot | 0x100/0x200/0x300/0x400` (or `0xFF00` on the l
 ## Referenced by
 
 - Called by: [BattleLoad_StepFresh](BattleLoad_StepFresh.md), [Battle_AITurnRun](Battle_AITurnRun.md), [Battle_TurnStep](Battle_TurnStep.md), [sub_14030476C](sub_14030476C.md)
-- Observed behaviours: [AKnockedOutUnitBecomesACrystalAChestOrGetsUp](../behaviors/AKnockedOutUnitBecomesACrystalAChestOrGetsUp.md), [BattleForkDeterminism](../behaviors/BattleForkDeterminism.md), [BattleStatChangeAndCtGainSteps](../behaviors/BattleStatChangeAndCtGainSteps.md), [EveryUnitStartsABattleAtCtZero](../behaviors/EveryUnitStartsABattleAtCtZero.md), [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md), [PoisonAndRegenActAtTheEndOfTheUnitsTurn](../behaviors/PoisonAndRegenActAtTheEndOfTheUnitsTurn.md), [PoisonAndRegenTakeAnEighth](../behaviors/PoisonAndRegenTakeAnEighth.md), [SlotIndexCarriersAreBytesAndFiveBits](../behaviors/SlotIndexCarriersAreBytesAndFiveBits.md), [UnitEventFlagWord](../behaviors/UnitEventFlagWord.md)
+- Observed behaviours: [AKnockedOutUnitBecomesACrystalAChestOrGetsUp](../behaviors/AKnockedOutUnitBecomesACrystalAChestOrGetsUp.md), [BattleForkDeterminism](../behaviors/BattleForkDeterminism.md), [BattleStatChangeAndCtGainSteps](../behaviors/BattleStatChangeAndCtGainSteps.md), [EveryUnitStartsABattleAtCtZero](../behaviors/EveryUnitStartsABattleAtCtZero.md), [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md), [PerUnitArraysInGlobalMemoryAreTwentyOneWide](../behaviors/PerUnitArraysInGlobalMemoryAreTwentyOneWide.md), [PoisonAndRegenActAtTheEndOfTheUnitsTurn](../behaviors/PoisonAndRegenActAtTheEndOfTheUnitsTurn.md), [PoisonAndRegenTakeAnEighth](../behaviors/PoisonAndRegenTakeAnEighth.md), [SlotIndexCarriersAreBytesAndFiveBits](../behaviors/SlotIndexCarriersAreBytesAndFiveBits.md), [UnitEventFlagWord](../behaviors/UnitEventFlagWord.md), [WalksOverTheUnitTableEndAtAFieldOffset](../behaviors/WalksOverTheUnitTableEndAtAFieldOffset.md)
 
 ## Notes
 

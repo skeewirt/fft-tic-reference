@@ -25,7 +25,7 @@ Finds the tiles the acting unit could stand on this turn and keeps them for the 
 
 ## Referenced by
 
-- Observed behaviours: [AiSeesSixteenColumnsAndEighteenRows](../behaviors/AiSeesSixteenColumnsAndEighteenRows.md)
+- Observed behaviours: [AiSeesSixteenColumnsAndEighteenRows](../behaviors/AiSeesSixteenColumnsAndEighteenRows.md), [BattleUnitMountLinkByte](../behaviors/BattleUnitMountLinkByte.md)
 
 ## Notes
 

@@ -3,7 +3,7 @@
 - **Address:** `0x14030FFC4`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int __fastcall TurnList_Build(uint8_t *list, int mode, int fillCurrent)`
-- **Callers:** `Battle_TimelineBuildList` (`0x1402333E8`), `Unit_ListUsableAbilities`, `Unit_ListLearnedSetAbilities`, `BTurn_ForecastIndex`, `BTurn_ForecastUnitAt`, `BTurn_PreviewAction`, `sub_14032437C`, `sub_140364A50`
+- **Callers:** `Battle_TimelineBuildList` (`0x1402333E8`), `Unit_ListUsableAbilities`, `Unit_ListLearnedSetAbilities`, `BTurn_ForecastIndex`, `BTurn_ForecastUnitAt`, `BTurn_PreviewAction` (six direct calls)
 - **Callees:** `TurnList_InsertEntry` (`0x140310490`), `sub_14030FE18`, `AbilityAction_GetRecord`, `sub_1402607C0`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -25,9 +25,15 @@ time, and adds the entries of pending (charging) actions.
   and the entry time is `(tick << 8) - ct + 100`. Up to 40 entries and 255 ticks per unit.
 - V: a pending action (`+0x18D != 0`) adds an entry with `0x40`, its ability low byte and the charge time from
   `AbilityAction_GetRecord(ability)[12] & 0x7F`, at `tick + charge`; the ability id's bit 8 goes to flag `0x80`.
-- V: mode 3 (`a3 == 1`) is the AI prediction: it sets `g_BattleSimulating = 2` around the call (saved/restored by the
-  callers `BTurn_PreviewAction` and `Battle_AITurnRun`); mode 0 is the normal timeline.
-- V: the tail is filled with copies of the last entry so all 40 slots are valid.
+- V: the second argument is the mode: 1 lists CT turns only (no pending actions), 2 pending actions only; 3 is passed by
+  `BTurn_PreviewAction` (`0x14030FF16`). No AI function calls this routine; an earlier reading that mode 3 is the AI
+  prediction was wrong.
+- V: the third argument set to 1 leaves out the acting unit's time-0 entry at the start and puts it at the front of the
+  list at the end.
+- V: when fewer than 40 entries were inserted, the rest repeat the slots of the earlier entries in order, with no
+  flags, byte 1 = 0 and the time of the last inserted entry (not copies of the last entry).
+- V: entry byte 0 is the slot in bits 0..4 plus flags and a slot of 31 ends the list, so slots 0..30 can be listed
+  (record TurnListEntry).
 - V: returns `-1` when nothing was inserted, else 0.
 
 ## State touched
@@ -37,7 +43,7 @@ time, and adds the entries of pending (charging) actions.
 ## Referenced by
 
 - Called by: [BTurn_PreviewAction](BTurn_PreviewAction.md), [Battle_TimelineBuildList](Battle_TimelineBuildList.md)
-- Observed behaviours: [SlotIndexCarriersAreBytesAndFiveBits](../behaviors/SlotIndexCarriersAreBytesAndFiveBits.md)
+- Observed behaviours: [SlotIndexCarriersAreBytesAndFiveBits](../behaviors/SlotIndexCarriersAreBytesAndFiveBits.md), [WalksOverTheUnitTableEndAtAFieldOffset](../behaviors/WalksOverTheUnitTableEndAtAFieldOffset.md)
 
 ## Notes
 

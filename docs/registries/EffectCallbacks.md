@@ -225,4 +225,4 @@ Names are ours; read 2026-12-04 (the mesh and particle callbacks at purpose leve
 
 ## Open questions
 
-? which game effects use each callback id.
+? which game effects use the callbacks outside the ribbon-trail family (the ribbon-trail users are listed in record EffectRibbonTrails).

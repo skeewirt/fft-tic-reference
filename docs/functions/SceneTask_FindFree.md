@@ -20,7 +20,7 @@ Finds a free slot in the second task table for a task that the caller is about t
 - V: if the second search fails, it calls SceneTask_Terminate, which ends the current task, and returns 0.
 - V: when the argument is below 16 and its bit is clear, it returns the argument at once, without checking its runnable qword.
 - V: the bit test uses only the low 8 bits of the argument. Task blocks are 2048 bytes apart in `off_140783088`, so the runnable qword of slot n is at byte offset 2048 * n + 144.
-- V: EventScript_Run passes 16 at 22 of its 23 calls. The other call passes a value from ScenePreview_IndexOfSlot.
+- V: EventScript_Run passes 16 at 22 of its 23 calls. The other call (0x14023B651, opcode 0x10) passes the instruction's first operand byte, loaded at 0x14023B011.
 
 ## State touched
 

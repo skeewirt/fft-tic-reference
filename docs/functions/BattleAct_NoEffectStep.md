@@ -31,7 +31,7 @@ Applies the resolved action to every target and starts each target's hit motion:
 ## Referenced by
 
 - Called by: [BattleAct_Step](BattleAct_Step.md)
-- Observed behaviours: [BattleKoCountsAndGreatestContribution](../behaviors/BattleKoCountsAndGreatestContribution.md), [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md)
+- Observed behaviours: [AnActionAppliesToAtMostSixteenTargets](../behaviors/AnActionAppliesToAtMostSixteenTargets.md), [BattleKoCountsAndGreatestContribution](../behaviors/BattleKoCountsAndGreatestContribution.md), [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md), [PerUnitArraysInsideBattleObjectsAreTwentyOneWide](../behaviors/PerUnitArraysInsideBattleObjectsAreTwentyOneWide.md)
 
 ## Notes
 

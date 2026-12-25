@@ -19,6 +19,7 @@ Puts back what Ai_SaveTrialUnits saved.
 ## Referenced by
 
 - Called by: [Battle_AITurnRun](Battle_AITurnRun.md)
+- Observed behaviours: [WalksOverTheUnitTableEndAtAFieldOffset](../behaviors/WalksOverTheUnitTableEndAtAFieldOffset.md)
 
 ## Notes
 

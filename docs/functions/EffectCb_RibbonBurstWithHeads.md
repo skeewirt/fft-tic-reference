@@ -10,15 +10,16 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-A larger variant of the ribbon-trail particle burst with eight particles, 16-segment ribbons and extra head sprites for each particle.
+Ribbon-trail callback with eight particles and nine-point trails that draws two layered quads per segment; in the special projection mode both layers are linked at the fixed ordering-table bucket 16 (drawn in front).
 
 ## Behavior
 
-- V: an effect callback (tbl_EffectCallbacks, 198 slots), attached to a live callback slot by effect script opcode 0x06 or called at once by 0x07; it runs as a small state machine on the context's per-slot state byte (+38 + slot): 1 = set up, 2 = every frame, 3 = end. Registry: EffectCallbacks.
-- V (state 1): allocates 48048 bytes: 8 particle records (outer 8) of 8 inner groups each, 2 draw buffers per particle (about 6000 bytes per particle), each sprite record initialised as in the family; header counters zeroed; state 2.
-- I (state 2): same spawn and motion logic as EffectCb_RibbonBurst8x8 (xorshift word_1408E5FC8, anchor modes, emission modes, position ring per particle). Draws per particle a ribbon (tbl_EaseCurvesSetA, helper sub_1403553B4) and additional head sprites at a fixed ordering-table slot (offset 64, i.e. depth 16) with sub_1400D4324 and EffectNxd_SpriteKindA (8 sprite calls). It uses sub_1400B458C(g_PauseManager, 3) as the pause test before the end-of-particle child spawn (byte +212).
-- V (state 3): two-call delayed free.
-- V: ribbon sprite quads and head sprites through EffectNxd_SpriteKindA; the head sprites are inserted at a fixed ordering-table slot.
+- V: callback state machine on ctx +38 + slot (1 setup, 2 per frame, 3 two-call free); buffer pointer at ctx +256 + 8*slot; slots 0..3 only.
+- V (state 1): allocates 48048 bytes (0xBBB0) with sub_14038DBDC and initialises 8 particle records of 6000 bytes at buffer +8: 32 quad records of 184 bytes per particle (two frame buffers x two layers x 8 segments), a nine-point ring at record +5928, age +5982, life +5984, active +5986, phase +5990, timer +5992. Quads are initialised as in the 8x8 variant; state 2.
+- V (state 2): same spawn, anchor, motion and colour rules as EffectCb_RibbonBurst8x8: interval/count curves, anchor 0x200/0x400/0x600/0xA00 only (the parent-particle and scene-unit values are not handled), offset/spread/angles/angle_random/speed, homing_point-based base with homing anchor bits 0xE0 and force_change even-word jitter, flags 0x10 aim / 0x40 colour / 0x400/0x410 velocity / child emit bits, constant velocity, 9-point ring (age % 9, cosine slide to base, 8-frame shrink after life). Uses tbl_EaseCurvesSetA (ease row record +78), width record +170, U span record +168, U base record +100, V base record +104, weight[0] record +84 camera offset, and sub_1403553B4 for segment angle.
+- V (state 2, draw): two quads per segment. The second quad uses a width vector with both components increased by 1.0. In the special projection mode (dword_142E7FC98 != 0 and unk_142E7FAFC == 1) every quad is linked at fixed ordering-table bucket 16 (offset 64) instead of by depth; in the normal path both quads are linked by depth. Quad records go through sub_1400D2FA4, sub_1400D3EEC, sub_1400D4324 and EffectNxd_SpriteKindA. The pause test before the death child emitter is sub_1400B458C(g_PauseManager, 3), i.e. the pause flag bit 3 (0x8 at manager +24).
+- V (state 3): two-call delayed free flag at buffer +48040.
+- V (data): callback ids 101, 102, 103, 108, 112, 131. Stock effects: 376, 381, 382, 384, 401, 453 (453 has no stock ability effect_number or anim_effect entry).
 
 ## State touched
 
@@ -30,8 +31,8 @@ A larger variant of the ribbon-trail particle burst with eight particles, 16-seg
 
 ## Notes
 
-Read at purpose level (buffer sizes and record counts checked against the code). The per-frame state of this long function was skimmed: its details are tagged I. Name is ours (was sub_140358CCC). Callback ids: 101, 102, 103, 108, 112, 131. Larger sibling of EffectCb_RibbonBurst8x8 and EffectCb_RibbonBurst4x16 (same callees, same structure).
+Name is ours (was sub_140358CCC). Read in full. Crosscheck: the scene-unit anchor value is not a literal in the body; the switch case list (0x200/0x400/0x600/0xA00) omits it and sends it to default. Earlier reading called the second layer 'head sprites'; the code shows a second, slightly wider quad for every ribbon segment, not a separate head sprite. Larger sibling of EffectCb_RibbonBurst8x8 and EffectCb_RibbonBurst4x16.
 
 ## Open questions
 
-? The exact record counts per particle (the allocation is about 8 x 6000 bytes) and what the head sprites look like were not decoded; the pause query sub_1400B458C(â€¦, 3) was not decompiled.
+? why the special projection mode forces every ribbon quad into bucket 16; ? what sprite byte +15 and the unread quad fields mean.

@@ -25,7 +25,7 @@ Tests the mouse position against the hit areas of the units on the field.
 
 ## Referenced by
 
-- Observed behaviours: [BattleMapHoldsTwoLevelsOf256Tiles](../behaviors/BattleMapHoldsTwoLevelsOf256Tiles.md), [MapSquaresAreLookedForInTheMapsOwnGroup](../behaviors/MapSquaresAreLookedForInTheMapsOwnGroup.md), [TileListsOnTheStack](../behaviors/TileListsOnTheStack.md), [UiManagerTilePanel](../behaviors/UiManagerTilePanel.md)
+- Observed behaviours: [BattleMapHoldsTwoLevelsOf256Tiles](../behaviors/BattleMapHoldsTwoLevelsOf256Tiles.md), [MapSquaresAreLookedForInTheMapsOwnGroup](../behaviors/MapSquaresAreLookedForInTheMapsOwnGroup.md), [MouseHitTestHasRoomForSeventeenDrawnUnits](../behaviors/MouseHitTestHasRoomForSeventeenDrawnUnits.md), [TileListsOnTheStack](../behaviors/TileListsOnTheStack.md), [UiManagerTilePanel](../behaviors/UiManagerTilePanel.md)
 
 ## Notes
 

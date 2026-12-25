@@ -18,7 +18,7 @@ Called at the end of every HD texture pass: in each of the 20 sheet groups, free
 
 ## Referenced by
 
-- Observed behaviours: [WordSeventeensArithmeticReachesNewSheetGroups](../behaviors/WordSeventeensArithmeticReachesNewSheetGroups.md)
+- Observed behaviours: [HdSheetGroupKeepsSixteenPalettesPerFrame](../behaviors/HdSheetGroupKeepsSixteenPalettesPerFrame.md), [WordSeventeensArithmeticReachesNewSheetGroups](../behaviors/WordSeventeensArithmeticReachesNewSheetGroups.md)
 
 ## Open questions
 

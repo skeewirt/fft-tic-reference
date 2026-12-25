@@ -2,7 +2,7 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 378, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 52, Tables: 29.
+Functions: 378, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29.
 
 ## Functions (378)
 
@@ -242,7 +242,7 @@ Functions: 378, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flo
 | [SceneUnit_RunPlacement](../functions/SceneUnit_RunPlacement.md) | `0x140269074` | Runs the placement setup for one scene object record, using the record's bytes 8 to 11 to choose a table entry and a position table. |
 | [SceneUnit_SetFlag12C](../functions/SceneUnit_SetFlag12C.md) | `0x14026CA00` | The body of opcode 0xA9: clears bit 0x40 of the unit's byte +0x12C (300) and sets it again to bit 0 of byte +8 of the table 305 row selected by the unit's byte +345, when that row exists. |
 | [SceneUnit_SetFlag156](../functions/SceneUnit_SetFlag156.md) | `0x14027322C` | Marks a unit's flag byte at +0x156 as set (0 during event 54) and clears two of its state words. |
-| [SceneUnit_TestGroupMember](../functions/SceneUnit_TestGroupMember.md) | `0x1402408F0` | Tests whether unit key 'key' (0 to 20 in the callers' loops) is a member of the group selected by *groupMode. |
+| [SceneUnit_TestGroupMember](../functions/SceneUnit_TestGroupMember.md) | `0x1402408F0` | Tests whether the unit in drawing slot 'key' (0 to 20 in the callers' loops) is a member of the group selected by *groupMode. |
 | [SceneUnit_UpdateNearFlag](../functions/SceneUnit_UpdateNearFlag.md) | `0x140273838` | Sets or clears one flag byte of a unit node by comparing the ground heights of the two levels under it (sub_140262808), only when the global mode dword_140782A94 equals 386. |
 | [SceneUnit_ZeroPosAndReset](../functions/SceneUnit_ZeroPosAndReset.md) | `0x1402356B0` | Zeroes the three position words of the unit named by its operands and then calls the unit reset routine on it, with one preview-table byte set to 6 for the duration of that call. |
 | [SceneVar_Alu](../functions/SceneVar_Alu.md) | `0x140242700` | The second task group's event variable arithmetic unit. |
@@ -486,7 +486,7 @@ Functions: 378, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flo
 | [WorldMapStoryEventFlow](../flows/WorldMapStoryEventFlow.md) | How the world map starts a story event and what its scene plays. |
 | [WorldMapWalkAlongARoad](../flows/WorldMapWalkAlongARoad.md) | How the figure walks a road: a stretch is loaded, the step counter runs to its length, the next stretch is loaded, the last one ends the walk. |
 
-## Observed behaviours (52)
+## Observed behaviours (53)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -500,6 +500,7 @@ Functions: 378, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flo
 | [EventIdFlagColumns](../behaviors/EventIdFlagColumns.md) | engine (EventId table) | The read EventId columns and what the code does with them: message_group (message loading), skip_fixup (a fix-up of a skipped event), no_weather_sound, no_story_prompt, no_turn_voice, sead_state_parameter. |
 | [EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping](../behaviors/EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping.md) | engine (event script load, EventId table) | When the current event changes and skipping is enabled, EventScript_LoadCurrent looks up the EventId row (data table 156) of the event number and reads its byte +32 without testing the lookup result: an event number... |
 | [EventScriptPositions](../behaviors/EventScriptPositions.md) |  | How the running event's script is addressed: by a signed 32-bit offset from the head of the event buffer (its 4-byte size word included) or by a full address. |
+| [EventScriptsNameUnitsByARecordByte](../behaviors/EventScriptsNameUnitsByARecordByte.md) | engine (event scripts, unit references) | An event script names a battle unit by the event unit number in record byte +0x191, not by its slot; the resolver turns it into the unit's drawing slot. |
 | [EventScriptWordUse](../behaviors/EventScriptWordUse.md) | event variables 0..127 in the Enhanced event scripts | Which whole-number variables (0..127) the 560 Enhanced event scripts touch through the variable arithmetic. |
 | [EventSoundGroupAndMusicSlotOperandWidths](../behaviors/EventSoundGroupAndMusicSlotOperandWidths.md) | engine (event sound commands) | The event sound group number reaches the player as a byte of a command record (class 44), as the replay of that byte from a word of the command state, or as the value of event variable 93 (a 32-bit cell); the music... |
 | [EventSpritesInStockScripts](../behaviors/EventSpritesInStockScripts.md) | engine (event scripts) | How the stock enhanced event scripts use event character sprites: always opcode 0x58 (load) followed by 0x59 (show), often 0x7F (palette); 33 of the events are story battle scenes. |

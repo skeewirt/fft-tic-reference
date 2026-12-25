@@ -21,6 +21,7 @@ Saves the parts of every battle unit that a trial run may change.
 ## Referenced by
 
 - Called by: [Battle_AITurnRun](Battle_AITurnRun.md)
+- Observed behaviours: [WalksOverTheUnitTableEndAtAFieldOffset](../behaviors/WalksOverTheUnitTableEndAtAFieldOffset.md)
 
 ## Notes
 

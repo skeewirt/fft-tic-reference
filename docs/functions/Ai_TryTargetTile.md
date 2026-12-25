@@ -17,7 +17,7 @@ Tests whether the current AI action can be aimed at a tile, including the path r
 - V: for flags4 bit 22 (straight path), bit 23 (arc path) or target mode 6, the tile must hold a unit: the loop over the 21 battle units compares x +0x4F, y +0x50 and the layer bit (+0x51 >> 7).
 - V: bit 22: the obstacle list is built (Ai_CollectObstacleUnits) and the straight segment from the user is checked (Ai_LinePathClear); skipped for command kind 1 (Item) at a Manhattan distance of 1 or less (0x14038A1CA).
 - V: bit 23: the two arc solutions (Ai_SolveArcs) are computed and each is walked (Ai_ArcPathClear); the tile is accepted when either arc is clear (0x14038A081).
-- V: it also reads +15 sign and +15 & 0x40; the battle units are read at 0x141853CE0 + slot x 0x200 through the address of g_AiCurrentAction (the table base is not formed in a register); SceneUnit_BuildPoint and atan2f turn tile positions into points and angles.
+- V: it also reads +15 sign and +15 & 0x40; the battle units are read at 0x141853CE0 + slot x 0x200 as the image base (in a register) plus a displacement (0x14038A024..0x14038A070), and g_AiTargetUnit takes the slot found, or 21 for none (0x14038A072, 0x14038A078); SceneUnit_BuildPoint and atan2f turn tile positions into points and angles.
 
 ## State touched
 

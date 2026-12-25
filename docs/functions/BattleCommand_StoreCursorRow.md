@@ -23,7 +23,7 @@ Remembers the cursor row of the current battle command menu for the acting unit.
 
 ## Referenced by
 
-- Observed behaviours: [BattleMenuCursorDefaultsReading](../behaviors/BattleMenuCursorDefaultsReading.md)
+- Observed behaviours: [BattleMenuCursorDefaultsReading](../behaviors/BattleMenuCursorDefaultsReading.md), [PerUnitArraysInGlobalMemoryAreTwentyOneWide](../behaviors/PerUnitArraysInGlobalMemoryAreTwentyOneWide.md)
 - Reads tables: [MenuCursorDefaults](../tables/MenuCursorDefaults.md)
 
 ## Notes

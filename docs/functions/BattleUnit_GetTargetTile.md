@@ -20,7 +20,7 @@ Gives a battle unit's tile number and whether an area should leave it out.
 
 ## Referenced by
 
-- Called by: [BattleRange_FilterSides](BattleRange_FilterSides.md)
+- Called by: [BattleRange_FilterSides](BattleRange_FilterSides.md), [Battle_BuildTargetList](Battle_BuildTargetList.md)
 
 ## Notes
 

@@ -983,7 +983,7 @@
             "mnemonics": "sha256:a017afb71f06f9383e0c7540ccec96a6321b2b466b8dc2f6283e11d0ec036045",
             "size": 261
           },
-          "nargs": 3,
+          "nargs": 0,
           "rva": "0x31f68c",
           "size": 261
         }
@@ -1001,7 +1001,7 @@
             "mnemonics": "sha256:292e4f5a6a18b32de70e6257739d820c3fb8ba32a561dd50275818b9839a9437",
             "size": 408
           },
-          "nargs": 3,
+          "nargs": 0,
           "rva": "0x31f794",
           "size": 408
         }
@@ -1097,6 +1097,24 @@
         }
       },
       "doc": "docs/functions/Ai_FillDistances.md"
+    },
+    "Ai_LeavesUnitOut": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 28,
+            "mnemonics": "sha256:bcc811c38ab0a35bafca48566b88df31e9106af9f020708898e8c062e4eafec4",
+            "size": 116
+          },
+          "nargs": 1,
+          "rva": "0x321740",
+          "size": 116
+        }
+      },
+      "doc": "docs/functions/Ai_LeavesUnitOut.md"
     },
     "Ai_LinePathClear": {
       "area": "battle",
@@ -1217,7 +1235,7 @@
             "mnemonics": "sha256:e7c7675729e3cb0a33a4bda2082581f3159d029554b0eae45c754660f11f5c1e",
             "size": 202
           },
-          "nargs": 0,
+          "nargs": 2,
           "rva": "0x38c95c",
           "size": 202
         }
@@ -1667,7 +1685,7 @@
             "mnemonics": "sha256:0e9f58683e789ac52ce9a1bc5d40319ea04f03f63e4ed83d91f2272ccb36cdd9",
             "size": 197
           },
-          "nargs": 2,
+          "nargs": 4,
           "rva": "0x152494",
           "size": 197
         }
@@ -2423,7 +2441,7 @@
             "mnemonics": "sha256:4c00acfca2f610804435a0d2382ccaf21720036335569cadf6ab2a0422fdac2e",
             "size": 163
           },
-          "nargs": 3,
+          "nargs": 0,
           "rva": "0x206050",
           "size": 163
         }
@@ -5058,6 +5076,24 @@
       },
       "doc": "docs/functions/Battle_BuildRosterTeam.md"
     },
+    "Battle_BuildTargetList": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:65eae7ceb828e82969a9d220f17c18884bc5c208c1c0144aa8915b0e77f4a3fd",
+            "insn_count": 48,
+            "mnemonics": "sha256:54fe6f65aaae040b7dd12aa6ac80c0b1edd157702348cd155b038d51fdf827bc",
+            "size": 398
+          },
+          "nargs": 2,
+          "rva": "0x282754",
+          "size": 398
+        }
+      },
+      "doc": "docs/functions/Battle_BuildTargetList.md"
+    },
     "Battle_CheckOutcome": {
       "area": "battle",
       "builds": {
@@ -7046,7 +7082,7 @@
             "mnemonics": "sha256:2ecf513324c2635d9b45d1ec2ef2529e28f5fef30fc354d2bb51c84b38641f8f",
             "size": 1219
           },
-          "nargs": 1,
+          "nargs": 4,
           "rva": "0xebfc4",
           "size": 1219
         }
@@ -10790,7 +10826,7 @@
             "mnemonics": "sha256:0129fe0dbb15ce971e3ff87af7f5fc38cb04b6ef5acab5c24a700ce6b5692163",
             "size": 197
           },
-          "nargs": 2,
+          "nargs": 4,
           "rva": "0x1f3060",
           "size": 197
         }
@@ -10970,7 +11006,7 @@
             "mnemonics": "sha256:5ecb885c46974a663eaebca3dd23f35c838da3928158605b649d4913de9c90a6",
             "size": 698
           },
-          "nargs": 3,
+          "nargs": 4,
           "rva": "0x1f0fd0",
           "size": 698
         }
@@ -11149,7 +11185,7 @@
             "mnemonics": "sha256:52c4ef8b9accefc1e023522129e078a552c15a0673afdbc0cf7536e4f4b2d4fb",
             "size": 434
           },
-          "nargs": 3,
+          "nargs": 1,
           "rva": "0x1f0948",
           "size": 434
         }
@@ -11185,7 +11221,7 @@
             "mnemonics": "sha256:030be5cca6f9c3157012f07d29c3c1363b2285ec1e127b02b7e6197f65da0e10",
             "size": 302
           },
-          "nargs": 1,
+          "nargs": 4,
           "rva": "0x1f2c50",
           "size": 302
         }
@@ -11275,7 +11311,7 @@
             "mnemonics": "sha256:60ccde92e1f6d28238b95e0dd479dd2221dd365787323c366cd8aee41a11d962",
             "size": 755
           },
-          "nargs": 1,
+          "nargs": 4,
           "rva": "0x1f5808",
           "size": 755
         }
@@ -26483,7 +26519,7 @@
             "mnemonics": "sha256:fe27224da1a16160136bc35bbdaaab8ebafac9e01495aba3b55cf367aec7fafa",
             "size": 226
           },
-          "nargs": 4,
+          "nargs": 2,
           "rva": "0x1d736c",
           "size": 226
         }
@@ -27581,7 +27617,7 @@
             "mnemonics": "sha256:27975645c07589bc3a6857816a4f577df84b4268f914282e8adb7847179a06a8",
             "size": 110
           },
-          "nargs": 4,
+          "nargs": 2,
           "rva": "0x284998",
           "size": 110
         }
@@ -34202,7 +34238,7 @@
       "doc": "docs/functions/MenuCtl_ListCursorStep.md"
     },
     "MenuEntry_IsOffered": {
-      "area": "",
+      "area": "ui-framework",
       "builds": {
         "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
           "fingerprint": {
@@ -34212,7 +34248,7 @@
             "mnemonics": "sha256:5e0a82e50e0758a4271d4bbb4ca3a771d85f4ad372f17de960c6df784b503040",
             "size": 456
           },
-          "nargs": 2,
+          "nargs": 4,
           "rva": "0x162d38",
           "size": 456
         }
@@ -37001,7 +37037,7 @@
             "mnemonics": "sha256:1c654161e4c5811de0110ea9a4db7085ce48ba4860cae8600ebeb6d28d611637",
             "size": 277
           },
-          "nargs": 2,
+          "nargs": 4,
           "rva": "0x2c5178",
           "size": 277
         }
@@ -44974,7 +45010,7 @@
             "mnemonics": "sha256:f7815a7c7b65a243b37eea06d63b0d4d2507b8a68a44ef44ee93f55358ef0ca4",
             "size": 77
           },
-          "nargs": 3,
+          "nargs": 4,
           "rva": "0x115c78",
           "size": 77
         }
@@ -60132,6 +60168,24 @@
         }
       },
       "doc": "docs/functions/sub_1402CF768.md"
+    },
+    "sub_1402D0080": {
+      "area": "save-data",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:379ab1b3e88172e80917b938528faee65ba4cf3a199d24f6bd62a233d0ab3b21",
+            "insn_count": 37,
+            "mnemonics": "sha256:b18eb9efaa44b3653a4920b4930193dc72801b3cecbedcd66206e4e266a282f3",
+            "size": 133
+          },
+          "nargs": 3,
+          "rva": "0x2d0080",
+          "size": 133
+        }
+      },
+      "doc": "docs/functions/sub_1402D0080.md"
     },
     "sub_1402D57C0": {
       "area": "ui-framework",
