@@ -21,7 +21,7 @@ Returns the index (0..15) of the palette entry a battle HD sheet group keeps for
 ## Referenced by
 
 - Called by: [sub_140260CF0](sub_140260CF0.md)
-- Observed behaviours: [AnEleventhLookDrawsInHdWithItsOwnSheetGroup](../behaviors/AnEleventhLookDrawsInHdWithItsOwnSheetGroup.md), [HdLayerUnitSheetsAreTenFixedGroups](../behaviors/HdLayerUnitSheetsAreTenFixedGroups.md), [HdSheetGroupKeepsSixteenPalettesPerFrame](../behaviors/HdSheetGroupKeepsSixteenPalettesPerFrame.md)
+- Observed behaviours: [AnEleventhLookDrawsInHdWithItsOwnSheetGroup](../behaviors/AnEleventhLookDrawsInHdWithItsOwnSheetGroup.md), [BattleDrawingBuffersHoldFixedCounts](../behaviors/BattleDrawingBuffersHoldFixedCounts.md), [HdLayerUnitSheetsAreTenFixedGroups](../behaviors/HdLayerUnitSheetsAreTenFixedGroups.md), [HdSheetGroupKeepsSixteenPalettesPerFrame](../behaviors/HdSheetGroupKeepsSixteenPalettesPerFrame.md)
 
 ## Notes
 

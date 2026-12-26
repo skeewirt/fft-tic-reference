@@ -36,4 +36,4 @@ Was sub_140336664 (hand-written sheet replaced; it read the kind byte as a pass-
 
 ## Open questions
 
-? what the menu record word +64 holds (a right-hand-only weapon id, by the test).
+None recorded.

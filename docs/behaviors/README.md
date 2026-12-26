@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-569 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+570 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -66,6 +66,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [BattleCommandHeaderTakesTheUnitsJobByte](BattleCommandHeaderTakesTheUnitsJobByte.md) | engine (battle Abilities list) | The header of the battle Abilities list (the job name and icon above the commands) is a job record built by sub_140335140: for the unit's own job command it takes the battle unit's job byte (+3); for a secondary... |
 | [BattleCommandMenuCarriesSetsAsBytes](BattleCommandMenuCarriesSetsAsBytes.md) | engine | The battle command menu works with skillset ids as single bytes at every step: the unit's two set bytes, the byte lists the menu builders write, the kind array, the AI's command table and the command byte of the... |
 | [BattleCommandMenuStates](BattleCommandMenuStates.md) | battle, own turn: command menu, Abilities list, Move tile selection, target selection, facing prompt | How to tell the screens of an own battle turn apart and which row the command menu cursor is on, from game state only: the glove position, the focused widget and the text of the instruction-message widget. |
+| [BattleDrawingBuffersHoldFixedCounts](BattleDrawingBuffersHoldFixedCounts.md) | engine (battle drawing, Enhanced) | What a frame of a battle can draw is bounded by several buffers of fixed size, shared by units, cursor and effects; the count of units that fits depends on the pieces each unit is drawn from. |
 | [BattleEffectsAreOneFilePerNumber](BattleEffectsAreOneFilePerNumber.md) | engine | A battle effect is one self-contained file per effect number (0..511): EffectFile_GetTrackRow gives its pack file and size, the loader reads it into one shared buffer and the effect runs from offsets inside the file. |
 | [BattleEntryDataIsFiveFilesByKey](BattleEntryDataIsFiveFilesByKey.md) | engine (battle unit entries) | The entry key (variable 50) selects 16 entries of 40 bytes: keys 1..127 read from file 224, 128..255 from 225, 256..383 from 226, 384..511 from 227 (81,920 bytes each, 128 keys), and keys 512..591 from file 892... |
 | [BattleEventChecksPerTurn](BattleEventChecksPerTurn.md) | engine (battle turns) | When the battle checks for events (the end check, BattleMsg_Dispatch kind 8, which runs the trigger rows): twice at each unit's turn start and once after each move or action in mode 0 (BattleTurn_EventCheck), and... |
