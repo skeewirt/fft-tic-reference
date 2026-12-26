@@ -26,7 +26,7 @@ Moves the Equip & Abilities card's cursor row one step for the pad, and to the r
 ## Referenced by
 
 - Called by: [StatusScreen_EquipInput](StatusScreen_EquipInput.md)
-- Observed behaviours: [EquipCardRowIsTheSlotIndex](../behaviors/EquipCardRowIsTheSlotIndex.md)
+- Observed behaviours: [DoublehandHidesTheOtherHand](../behaviors/DoublehandHidesTheOtherHand.md), [EquipCardRowIsTheSlotIndex](../behaviors/EquipCardRowIsTheSlotIndex.md)
 
 ## Notes
 

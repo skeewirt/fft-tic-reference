@@ -2,7 +2,7 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1104, Structures: 176, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 77, Tables: 233.
+Functions: 1104, Structures: 176, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 78, Tables: 233.
 
 ## Functions (1104)
 
@@ -1379,7 +1379,7 @@ Functions: 1104, Structures: 176, Globals: 10, Registries: 35, File formats: 11,
 | [TitleMenuAction](../flows/TitleMenuAction.md) | From a press on a title menu row to the action: the button event reaches the agent, which dispatches on the row's kind. |
 | [UIAgentLifecycle](../flows/UIAgentLifecycle.md) | From the manager's construction to its teardown: the 184-byte manager is built once, fills a 54-slot agent vector, attaches addons to agents, ticks them each frame, changes their states, and finally deletes every... |
 
-## Observed behaviours (77)
+## Observed behaviours (78)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1396,6 +1396,7 @@ Functions: 1104, Structures: 176, Globals: 10, Registries: 35, File formats: 11,
 | [ConfigItemSlidersStepByNotchAndModifier](../behaviors/ConfigItemSlidersStepByNotchAndModifier.md) | engine (ConfigItem slider columns) | A settings slider moves by slider_step (+0x30) per input notch, or by slider_step_fast (+0x34) times that step while the fast modifier is held, clamped to slider_min (+0x10) .. slider_max (+0x14). |
 | [ConfirmWindowRowColumns](../behaviors/ConfirmWindowRowColumns.md) | engine (UIDialog table 34) | What the columns of a UIDialog row do in the confirm window: message and option texts, sounds, the default option, and the guide bar and input flags. |
 | [CursorGloveBob](../behaviors/CursorGloveBob.md) | finger cursor (the glove on the Job Tree) | The glove's idle bob: a 40-frame, looping, position track on the IconHand node of the Hand component, played on the UI frame time, sampled as an integer, and added to the glove's glide only in the node matrices. |
+| [DoublehandHidesTheOtherHand](../behaviors/DoublehandHidesTheOtherHand.md) | engine (the equipment card, Fitting and combat sets: one weapon and Doublehand) | A unit with Doublehand that holds one weapon fit for both hands gets one joined hand row on every equipment screen, so no second weapon or shield can be picked, although the equip rule would take it. |
 | [EnhancedScreensSkipOldWindowTables](../behaviors/EnhancedScreensSkipOldWindowTables.md) | engine | The executable still holds the cell lists, number field records and menu nodes of the old window code (equipment, stats and battle unit panels, unit status numbers, the old menu tree). |
 | [EquipCardRowIsTheSlotIndex](../behaviors/EquipCardRowIsTheSlotIndex.md) | engine (Status screen, Equip & Abilities) | On the Equip & Abilities card the cursor row is used directly as the slot: rows 0..4 are the item words +84 + 2 * row of the selected party unit's menu record, rows 5..9 its ability words (the same word array: +84 +... |
 | [EquipCardSlotSymbolsAreSheetParts](../behaviors/EquipCardSlotSymbolsAreSheetParts.md) | engine (Status screen, Equip & Abilities) | A card row's slot symbol is one part of the parts sheet ui_common_icon_ability_equip_uitx: the row's symbol node (the card's IconAbilityEquip component) draws the part whose number is written at its +0xF8, taken from... |

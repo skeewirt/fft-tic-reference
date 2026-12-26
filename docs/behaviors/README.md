@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-568 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+569 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -142,6 +142,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [DeploymentRowsOfEachBattle](DeploymentRowsOfEachBattle.md) | engine (battle deployment) | Where a battle's deployment rows come from: a story battle's scenario setup records name one or two rows, a random battle's encounter row names one per arrival road; a row's own map byte is not always the battle's... |
 | [DeploymentStateLayout](DeploymentStateLayout.md) | engine (battle deployment screen state) | The fields of the deployment screen's state object that hold the capacity, the placed party, the candidate list and the unit being placed. |
 | [DirectFireSkipsTheNearTiles](DirectFireSkipsTheNearTiles.md) | engine (attack range of guns, crossbows, harps and books) | A direct-fire weapon's range leaves out every tile within 2 of the attacker. |
+| [DoublehandHidesTheOtherHand](DoublehandHidesTheOtherHand.md) | engine (the equipment card, Fitting and combat sets: one weapon and Doublehand) | A unit with Doublehand that holds one weapon fit for both hands gets one joined hand row on every equipment screen, so no second weapon or shield can be picked, although the equip rule would take it. |
 | [EffectLayersPlayTheEffectFileSequences](EffectLayersPlayTheEffectFileSequences.md) | engine (battle unit sprites, the effect layers 2 and 3) | Sprite layers 2 and 3 of every battle unit (scene unit +0x288 and +0x2D0) read the effect tables, g_EffectSpriteTables: the frames of fftpack/unit/battle_eff1_shp.bin and the 26 sequences of battle_eff1_seq.bin... |
 | [EffectPaletteSeedPacking](EffectPaletteSeedPacking.md) | engine (effect palette seeds, 6 x 3 bytes) | How EffectPalette_Step turns a seed colour (r, g, b bytes) into a 16-bit colour word: the bytes are not masked, so their upper bits spill into neighbouring channels. |
 | [EffectPassesInheritDefaultSampler](EffectPassesInheritDefaultSampler.md) | engine | Layer effect passes read their textures through g_Sampler without setting it; because they are packed before the UI draws that set it, they always get the default word (point filter, wrap). |

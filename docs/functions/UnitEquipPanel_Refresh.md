@@ -30,6 +30,7 @@ Refreshes a unit equipment panel from a request record: the combat set header, t
 ## Referenced by
 
 - Called by: [StatusScreen_SetEquipRequest](StatusScreen_SetEquipRequest.md), [sub_1402D6FB8](sub_1402D6FB8.md), [sub_140333FE0](sub_140333FE0.md)
+- Observed behaviours: [DoublehandHidesTheOtherHand](../behaviors/DoublehandHidesTheOtherHand.md)
 
 ## Notes
 
