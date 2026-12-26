@@ -16,6 +16,7 @@ Fills one tag of the turn-order panel from a list entry: the unit's portrait dat
 
 - V: the name: when entryFlags has 0x40 and not 0x20, ability = entryAbility + (entryFlags & 0x80 ? 256 : 0); ids 394..405 get no name; otherwise AbilityTable_GetRow(ability) gives the text (formatted into byte_143CDA780).
 - V: the rest comes from the unit's work record (shape through sub_14022AA88, HP / MP words +48 / +50, status bytes +494, +504) and goes to sub_1400E5814.
+- V (2026-12-26): it tests no bits of the entry's flags but 0x40, 0x20 and 0x80, and uses them for the ability's name only.
 
 ## State touched
 

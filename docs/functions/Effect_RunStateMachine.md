@@ -19,6 +19,7 @@ Per-frame state machine of one battle effect: waits for the file load, uploads t
 - V: state 3 then calls sub_1400D258C with the effect number (the NXD parameter rows) and starts the first effect node.
 - V: state 4 runs the node list each frame (sub_14031D658, sub_14031A840 per node) and, when the list is empty, restores the renderer values, plays EventWork_RunCommand with 0x72, sets dword_142E801F4 to -1 and returns the state to 0.
 - V: state 6 (reached through the default branch, same guards) repeats the heap reset from the saved pointers qword_1411A3838 and qword_1411A3820 and restarts the node list; it then sets the state to 4 plus an inner value.
+- V (2026-12-26): effect word 444 with two or more targets that are all units: it takes a script context for each target itself at the start.
 
 ## State touched
 

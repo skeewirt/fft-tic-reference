@@ -20,6 +20,7 @@ Puts a battle unit on a tile: writes its tile x, y, layer and facing and keeps a
 - V: writes +0x4F = x, +0x50 = y, +0x51 = facing & 0x0F with bit 7 = layer (bits 4..6 kept); the unit fields are reached as the absolute bytes 0x141853D2F, 0x141853D30, 0x141853D31 and 0x141853E94 (+0x1B4) indexed by slot x 512.
 - V: when +0x1B4 has bit 0x40 (I: the unit carries a rider), the linked unit (+0x1B4 & 0x1F) gets the same tile, layer and facing.
 - V: returns 0 on success.
+- V (2026-12-26): it is the only function that writes a link into +0x1B4; the other writers (0x140270F93, 0x140275C11, 0x140275D03, 0x140275FB0) set it to 0.
 
 ## State touched
 
@@ -28,7 +29,7 @@ Puts a battle unit on a tile: writes its tile x, y, layer and facing and keeps a
 ## Referenced by
 
 - Called by: [Deployment_DropHeldUnit](Deployment_DropHeldUnit.md), [SceneUnit_FaceToward](SceneUnit_FaceToward.md), [SceneUnit_SwapPlaces](SceneUnit_SwapPlaces.md)
-- Observed behaviours: [BattleUnitMountLinkByte](../behaviors/BattleUnitMountLinkByte.md), [SequenceCommandsMoveTheSprite](../behaviors/SequenceCommandsMoveTheSprite.md), [SlotIndexCarriersAreBytesAndFiveBits](../behaviors/SlotIndexCarriersAreBytesAndFiveBits.md), [TheMoveRangeListsSixteenOtherUnits](../behaviors/TheMoveRangeListsSixteenOtherUnits.md)
+- Observed behaviours: [BattleUnitMountLinkByte](../behaviors/BattleUnitMountLinkByte.md), [SequenceCommandsMoveTheSprite](../behaviors/SequenceCommandsMoveTheSprite.md), [SlotIndexCarriersAreBytesAndFiveBits](../behaviors/SlotIndexCarriersAreBytesAndFiveBits.md), [SomeUnitNumbersShareTheirByteWithFlags](../behaviors/SomeUnitNumbersShareTheirByteWithFlags.md), [TheMoveRangeListsSixteenOtherUnits](../behaviors/TheMoveRangeListsSixteenOtherUnits.md)
 
 ## Notes
 

@@ -12,6 +12,7 @@ number of party members considered by Job_IsLockedForParty
 
 ## Referenced by
 
+- Observed behaviours: [MenusRememberTheUnitTheyWereFilledForInSignedBytes](../behaviors/MenusRememberTheUnitTheyWereFilledForInSignedBytes.md)
 - Read by: [JobScreen_RefreshAfterChange](../functions/JobScreen_RefreshAfterChange.md), [Job_IsLockedForParty](../functions/Job_IsLockedForParty.md), [SaveWork_PackFromParty](../functions/SaveWork_PackFromParty.md)
 
 ## Open questions

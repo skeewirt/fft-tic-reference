@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 378, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29.
+Functions: 379, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29.
 
-## Functions (378)
+## Functions (379)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -138,6 +138,7 @@ Functions: 378, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flo
 | [EventUnitBlock_RunTask](../functions/EventUnitBlock_RunTask.md) | `0x140235D38` | The task started by event opcode 0x49: runs the instructions after 0x49 up to 0x4A once, handling the unit opcodes 0x45 and 0x82 and skipping the rest, then ends. |
 | [EventUnitMove_Task](../functions/EventUnitMove_Task.md) | `0x1402400C0` | The task started by event opcode 0x3B: moves a unit's three-value vector from its current value to three operand targets over the operand step count, then ends. |
 | [EventUnitObject_ApplyId](../functions/EventUnitObject_ApplyId.md) | `0x140136798` | Looks up a 4-byte id in table 87 and applies the matching text to the UI sub-object of the object at [[qword_143CD9DA8+16]+104], closing its panel first. |
+| [EventUnitRows_Reset](../functions/EventUnitRows_Reset.md) | `0x140236300` | Resets what an event keeps for each drawing slot: a 7-byte row and two words. |
 | [EventUnitStatus_ApplyTask](../functions/EventUnitStatus_ApplyTask.md) | `0x14024189C` | The task started by event opcode 0x92: resolves a unit id, applies a mode-dependent update to the unit's preview row and status bits, runs the unit-end callback, waits the given frames, then ends. |
 | [EventUnitStatus_RefreshNode](../functions/EventUnitStatus_RefreshNode.md) | `0x14027294C` | The unit-end callback installed by the 0x92 status paths: finds the unit node for a slot and passes it to sub_1401FAF54, which refreshes that unit's flag words and state. |
 | [EventUnitStatus_RunMembers](../functions/EventUnitStatus_RunMembers.md) | `0x1402416C8` | For each unit the reference selects, refreshes its per-unit block from its preview row and runs the unit-end callback for it, then waits 0, 40 or 80 frames; when flag is zero it finishes with the group-end callback... |

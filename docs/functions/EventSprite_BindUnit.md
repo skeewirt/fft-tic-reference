@@ -19,6 +19,7 @@ Gives an event sprite page to one unit: copies a strip of that unit's own sprite
 - V: fills that buffer from the unit's look pool record (g_LookPool + 2 + 0x32D6 x pool, pool = byte 1 of the unit's scene object name) through sub_1400CB5B4, copies it to page `side`'s rectangle (+0xC) with VramPage_CopyRect, then copies the 64 x 32 video memory block of the unit's pool (x = 64 x (pool / 8 + 13), y = 32 x (pool % 8 + 8)) to that rectangle's x and y + 200 with sub_14025FE14.
 - V: sets page `side`'s in-use word to 2, its state word to 1 and its owner to slot + 128, and returns 1.
 - I: rows 200 and down are where frames 35..39 of a stock block point (format EvtchrBlock), so bound frames can show the unit's own strip.
+- V (2026-12-26): the look's second palette row is found the same way as in SceneUnit_LoadExtraPage (0x14027354B): x = (look record / 8 + 13) x 64.
 
 ## State touched
 

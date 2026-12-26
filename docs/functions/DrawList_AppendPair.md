@@ -16,6 +16,7 @@ Appends one (data offset, length) pair to the draw builder's pair array and adva
 
 - V: does nothing when the builder's record count (dword +0) has reached its capacity (dword +8).
 - V: the pair array is at builder +32: pair n holds the running offset (dword +40 of the builder) and the length; the record count grows by one, the running offset by the length and the next pair's offset is written ahead.
+- V (2026-12-26): the callers write the record and its vertices before they call it. At a full list the refused record has therefore been written one place past the end, each time.
 
 ## Notes
 

@@ -19,6 +19,7 @@ At the end of a battle moves every party unit's Brave and Faith a quarter of the
 - V: a new Brave of 6..15 lists a Brave warning and a new Faith of 85..94 a Faith warning (the list dword_14376CD40, count dword_14376CC68; the kind word in dword_14376CE10, 0 Brave, 1 Faith).
 - V: the message of the entry: a character byte below 0x80 is looked up in tbl_CharacterMessageRows and gives 2072 + row (Brave) or 2146 + row (Faith); a byte in no row gives row 0; in one language branch row 71 becomes 72. Bytes 162 and 163 take sub_1402CBC30(byte, 0 or 1). Any other byte (0x80 and above) gives 4 x (byte + 384) or 4 x (byte + 387), plus the slot's low two bits.
 - V: returns the number of entries added.
+- V (2026-12-26): it takes a unit's event number (+401) and looks the record up again by it: of two units with the same number only the first is ever found, so the second is passed over.
 
 ## State touched
 

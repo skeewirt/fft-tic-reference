@@ -22,6 +22,7 @@ Answers a yes / no question about a unit's reaction voice line by the rule row o
 - V: indices passed by the callers: sub_1401FAEE8 -> 5; sub_14020CC50 -> 6; EffectScript_StartTimelinePhase -> 7 or 8, and 0 or 1 at another call; EffectScript_StartTargetPhase -> 9, 10, 2 and 3; EffectScript_OpRunTargetTimeline -> a variable.
 - V: the once-per-unit gate (rule value 4) tests the first unit for the indices 0, 2, 7 and 9 and the second unit for 1, 3, 4, 8 and 10.
 - ?: which situation each index stands for in the calling scene was not identified.
+- V (2026-12-26): the once-an-action flags (0x141873180, cleared by Effect_SelectForAbility) are 16: for drawing slots 16 and up the answer of rule 4 is always no.
 
 ## State touched
 

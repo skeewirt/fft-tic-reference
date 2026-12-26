@@ -21,6 +21,10 @@ Shows the level-up banner over the acting unit when its action raised its unit l
 
 - Calls: [BattleMsg_Dispatch](BattleMsg_Dispatch.md)
 
+## Referenced by
+
+- Called by: [BattleState_ShowGrowth](BattleState_ShowGrowth.md)
+
 ## Notes
 
 Name is ours.

@@ -27,6 +27,7 @@ The task started by event opcode 0x92: resolves a unit id, applies a mode-depend
 - V: modes 0 and other values (no switch case) use the state: state 2 runs sub_140272964 with the slot; state 1 does nothing; state 0 sets the per-unit byte to 1, calls EventUnitStatus_SetBit with bit 5 (flag 0) and bit 16 (flag 1), runs EventUnitStatus_RefreshNode with the slot, and sets dword_140782CAC to 65 unless it is 166.
 - V: a callback run here is stored in qword_140D40940; for task slot 0 it runs at once, for other slots the qwords at +96 and +104 of block 0 are cleared first.
 - V: after the branch, when the frame count is 1 or more, waits that many frames with SceneTask_WaitFrame; then ends with SceneTask_Terminate.
+- V (2026-12-26): the per-unit byte (+945) says what the scene did to the unit, 1 to 4; for a unit put aside the same store keeps its status bytes (+0x57, +0x61 and +0x1EF, 5 bytes each), the 16 timers from +0x66, +0x18D, the KO counter +7, +5 and its HP.
 
 ## State touched
 

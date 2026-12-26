@@ -12,7 +12,7 @@ uint8[2][18][16]: per tile (x + 16 y + 288 level) how close it is to the units t
 
 ## Referenced by
 
-- Observed behaviours: [AiTileStorageIsSixteenBySixteen](../behaviors/AiTileStorageIsSixteenBySixteen.md)
+- Observed behaviours: [AiSumsOverAllUnitsAreNarrow](../behaviors/AiSumsOverAllUnitsAreNarrow.md), [AiTileStorageIsSixteenBySixteen](../behaviors/AiTileStorageIsSixteenBySixteen.md)
 
 ## Open questions
 

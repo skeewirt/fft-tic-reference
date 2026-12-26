@@ -21,6 +21,7 @@ Battle state 46, the end of an action: reports it to the achievement system, fin
 - V: object byte +446 equal to 6 or 9 plays a jingle and a battle message (6200 or 6201, 6184) and may show a guide page (217, 216).
 - V: another branch reads the battle-text byte of the ability animation row (0x140672DA2 + 3 x object dword +0x18C): 6 plays jingle 10, and 43 and other values go to BattleMsg_Dispatch with 0x1800 | the byte (not followed further).
 - V: it reads g_SkipRequestSource (the event fast-forward source) into the notification it sends.
+- V (2026-12-26): the target list on its stack has 16 places and is filled by the result record's count alone.
 
 ## State touched
 
@@ -30,7 +31,7 @@ Battle state 46, the end of an action: reports it to the achievement system, fin
 ## Referenced by
 
 - Called by: [sub_14020CC50](sub_14020CC50.md)
-- Observed behaviours: [AbilityAnimBytesAndTheirReaders](../behaviors/AbilityAnimBytesAndTheirReaders.md), [AnActionsStrikes](../behaviors/AnActionsStrikes.md), [WeaponAttackStrikes](../behaviors/WeaponAttackStrikes.md)
+- Observed behaviours: [AbilityAnimBytesAndTheirReaders](../behaviors/AbilityAnimBytesAndTheirReaders.md), [AnActionsStrikes](../behaviors/AnActionsStrikes.md), [CodeThatGoesOverAnActionsTargetsWorksWithSixteen](../behaviors/CodeThatGoesOverAnActionsTargetsWorksWithSixteen.md), [WeaponAttackStrikes](../behaviors/WeaponAttackStrikes.md)
 - Reads tables: [AbilityAnim](../tables/AbilityAnim.md)
 
 ## Notes

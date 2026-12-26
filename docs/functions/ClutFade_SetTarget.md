@@ -23,6 +23,7 @@ Gives one row of a palette bank (or all 16 rows) a new colour to move to, at onc
 - V: after the colours, with a duration: each row's 9-byte timer gets active 1, step 0, frame counter 0, the duration twice, and for modes 9 and 11 the ping-pong byte 1 with the three offsets kept; with a duration of 0 the timers are cleared and the dirty dword is set.
 - V: mode 10 clears the ping-pong byte of the row (or of all 16) and returns.
 - V: when the dword at 0x142E80048 is non-zero and the bank is 0 or 1 it first reads scene variable 39 and calls sub_1400C961C with the mode, the duration and the offsets.
+- V (2026-12-26): the bank and row numbers are not tested: they are turned into an address with 64-bit arithmetic.
 
 ## State touched
 
@@ -30,7 +31,7 @@ Gives one row of a palette bank (or all 16 rows) a new colour to move to, at onc
 
 ## Referenced by
 
-- Called by: [ClutFade_UnitSlotByTerrain](ClutFade_UnitSlotByTerrain.md), [ClutManager_Update](ClutManager_Update.md), [ResultLabel_AnimateScale](ResultLabel_AnimateScale.md)
+- Called by: [ClutFade_UnitSlotByTerrain](ClutFade_UnitSlotByTerrain.md), [ClutManager_Update](ClutManager_Update.md), [ResultLabel_AnimateScale](ResultLabel_AnimateScale.md), [UnitTag_LightOn](UnitTag_LightOn.md)
 - Observed behaviours: [TwentyOneUnitsNeedSixPerSlotStoresWidened](../behaviors/TwentyOneUnitsNeedSixPerSlotStoresWidened.md), [UnitColoursAreATintThenAFade](../behaviors/UnitColoursAreATintThenAFade.md)
 
 ## Notes

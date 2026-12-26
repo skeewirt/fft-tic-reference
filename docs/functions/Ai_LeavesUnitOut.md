@@ -27,7 +27,7 @@ Answers whether the battle AI leaves a battle unit out of what it considers.
 ## Referenced by
 
 - Called by: [Ai_NearestUnit](Ai_NearestUnit.md), [Ai_SimulateActionOnTargets](Ai_SimulateActionOnTargets.md), [Battle_AITurnPrepare](Battle_AITurnPrepare.md)
-- Observed behaviours: [BattleUnitMountLinkByte](../behaviors/BattleUnitMountLinkByte.md)
+- Observed behaviours: [BattleUnitMountLinkByte](../behaviors/BattleUnitMountLinkByte.md), [SomeUnitNumbersShareTheirByteWithFlags](../behaviors/SomeUnitNumbersShareTheirByteWithFlags.md)
 
 ## Notes
 

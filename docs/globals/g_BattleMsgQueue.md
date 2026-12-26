@@ -4,6 +4,7 @@
 - **Address:** `0x142FCF870`
 - **Area:** [Battle](../areas/battle.md)
 - **Type:** `uint8[256]`
+- **Points to / is a:** [BattleMsgQueueEntry](../structs/BattleMsgQueueEntry.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 

@@ -18,6 +18,7 @@ Finds or claims the look pool record for a sprite number and returns its index, 
 - V: when none matches it takes the first record whose byte +0 is zero, stores the low byte of the argument in +0 and +1 and returns its index.
 - V: returns 0xFFFF when no record is free.
 - V: first the record whose byte +1 equals the sprite (sets +0 to it), else the first record whose +0 is 0 (sets +0 and +1 to the sprite); 0xFFFF when all 15 are claimed.
+- V (2026-12-26): SceneUnit_BuildFromQueueEntry gives the drawing object up when the answer is 0xFFFF: the unit is in the battle and is not drawn.
 
 ## Referenced by
 

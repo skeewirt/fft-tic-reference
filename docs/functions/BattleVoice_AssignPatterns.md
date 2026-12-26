@@ -20,7 +20,7 @@ Gives a battle unit's voice controller its pattern, from the unit's job and name
 
 ## Referenced by
 
-- Called by: [Battle_RebuildUnitInPlace](Battle_RebuildUnitInPlace.md), [sub_140214610](sub_140214610.md)
+- Called by: [BattleVoice_BindUnits](BattleVoice_BindUnits.md), [Battle_RebuildUnitInPlace](Battle_RebuildUnitInPlace.md), [sub_140214610](sub_140214610.md)
 - Observed behaviours: [CharaNameVoices](../behaviors/CharaNameVoices.md), [NameNumberReaders](../behaviors/NameNumberReaders.md)
 
 ## Notes

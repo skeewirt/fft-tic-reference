@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1104, Structures: 176, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 78, Tables: 233.
+Functions: 1110, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 79, Tables: 233.
 
-## Functions (1104)
+## Functions (1110)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -48,6 +48,7 @@ Functions: 1104, Structures: 176, Globals: 10, Registries: 35, File formats: 11,
 | [BattleMenu_ClearCommandList](../functions/BattleMenu_ClearCommandList.md) | `0x1402366C0` | Clears the battle menu list object g_ListAlias names, and its flag words, before a command menu is built. |
 | [BattleMenuB_BuildCommandList](../functions/BattleMenuB_BuildCommandList.md) | `0x1402EA58C` | The twin of BattleMenu_BuildCommandList over the other family's globals. |
 | [BattleMenuB_ClearCommandList](../functions/BattleMenuB_ClearCommandList.md) | `0x1402EA4C0` | The twin of BattleMenu_ClearCommandList: the same clear with the flag words g_BattleMenuListFlagsB. |
+| [BattleMenus_ListUnits](../functions/BattleMenus_ListUnits.md) | `0x140360780` | Lists the units of the running battle for the menus: one 640-byte menu record for each unit present, then the order in which the Units screen shows them. |
 | [BattleMsg_BannerHandlerA](../functions/BattleMsg_BannerHandlerA.md) | `0x1400E8930` | Handler body that shows the centre banner after its agent's vfunc +16 returns true: it calls UIMessageBanner_Show with the battle banner object, the descriptor and the enable flag. |
 | [BattleMsg_BannerHandlerB](../functions/BattleMsg_BannerHandlerB.md) | `0x1400E8A84` | Second handler body on the banner path: like BattleMsg_BannerHandlerA it calls UIMessageBanner_Show with the battle banner object, the descriptor and the enable flag after its agent's vfunc +16 test. |
 | [BattleMsg_InitHandlerTable](../functions/BattleMsg_InitHandlerTable.md) | `0x1400E28D0` | Fills an object's battle-message handler slots from the table based at a1+2528. |
@@ -877,6 +878,8 @@ Functions: 1104, Structures: 176, Globals: 10, Registries: 35, File formats: 11,
 | [TitleMenu_StampInput](../functions/TitleMenu_StampInput.md) | `0x1401C40C8` | Records the time of the last input for the idle timeout. |
 | [Town_GetMapPosition](../functions/Town_GetMapPosition.md) | `0x14015CC00` | Returns a location's map position. |
 | [Transition_GetParams](../functions/Transition_GetParams.md) | `0x1401DDFA4` | Reads the parameters of one Transition row. |
+| [TurnPanel_RefreshUnit](../functions/TurnPanel_RefreshUnit.md) | `0x140216C78` | Fills one battle unit's tag on the field again (its place in the turn order, a pending action, its HP and statuses) when the unit is marked for it. |
+| [TurnPanel_ResetRows](../functions/TurnPanel_ResetRows.md) | `0x140216C04` | Takes down the turn list's display: 21 rows are emptied and nothing is left marked for a refresh. |
 | [UI_FrameUpdate](../functions/UI_FrameUpdate.md) | `0x1400E3B20` | Per-frame update of the UI: sets the UI frame time, runs a pending cursor restart, updates the agents (the hand's glide) and hands the frame time to the GUI core. |
 | [UI_GetHelpSlotState](../functions/UI_GetHelpSlotState.md) | `0x1402BB604` | Decides whether the shared help-description slot is visible and returns a masked UI state word for the caller. |
 | [UIAddon_ApplyRowToWidget](../functions/UIAddon_ApplyRowToWidget.md) | `0x1401D1C6C` | After a screen's layout is loaded, copies the add-on's UIAddon row (table 24) flags into its root widget and activates it. |
@@ -1062,7 +1065,10 @@ Functions: 1104, Structures: 176, Globals: 10, Registries: 35, File formats: 11,
 | [UnitEquipPanel_Refresh](../functions/UnitEquipPanel_Refresh.md) | `0x140295558` | Refreshes a unit equipment panel from a request record: the combat set header, the job line, the five equipment rows and the equipment attribute text. |
 | [UnitEquipPanel_SetFocus](../functions/UnitEquipPanel_SetFocus.md) | `0x140296290` | Plays the card's FocusOn or FocusOff state and, when turning on, starts the highlight of the cursor row. |
 | [UnitEquipPanel_StepCursor](../functions/UnitEquipPanel_StepCursor.md) | `0x140295EE0` | Moves the Equip & Abilities card's cursor row one step for the pad, and to the row under the pointer; the only per-frame writer of the row. |
+| [UnitFlytext_HideLabels](../functions/UnitFlytext_HideLabels.md) | `0x14014B47C` | Hides the eight labels a unit has for damage numbers and the like. |
 | [UnitInfoPanel_Fill](../functions/UnitInfoPanel_Fill.md) | `0x140291490` | Writes one unit's figures into a unit panel: face, name and job line, level, EXP, HP, MP, CT, Brave, Faith, zodiac sign and the three gauges. |
+| [UnitTag_LightOff](../functions/UnitTag_LightOff.md) | `0x1401018E0` | Puts out the light of a unit's tag on the field. |
+| [UnitTag_LightOn](../functions/UnitTag_LightOn.md) | `0x1401EAAF8` | Lights a unit on the field and its tag: the unit's colours fade and the tag plays its lit state. |
 | [WindowPattern_Build](../functions/WindowPattern_Build.md) | `0x140332330` | Builds the pixel pattern of a legacy window frame row by row and, in mode 2, uploads it to VRAM. |
 | [WindowPattern_FillRow](../functions/WindowPattern_FillRow.md) | `0x1403324F8` | Fills one row of a window frame pattern from a six-word template. |
 | [WindowRect_AnimateCurve](../functions/WindowRect_AnimateCurve.md) | `0x1402DDFE8` | Opens or closes a window by moving two rectangles along one of the five animation step lists. |
@@ -1113,7 +1119,7 @@ Functions: 1104, Structures: 176, Globals: 10, Registries: 35, File formats: 11,
 | [ZodiacStone_FillTip](../functions/ZodiacStone_FillTip.md) | `0x14016D72C` | Fills the stone's tip (icon, name, summary). |
 | [ZodiacStoneBoard_Setup](../functions/ZodiacStoneBoard_Setup.md) | `0x14016C414` | Sets up the Zodiac Stone board: for each of the 13 stones picks the row to show, plays the stone's state and sets its name. |
 
-## Structures (176)
+## Structures (180)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
@@ -1133,6 +1139,7 @@ Functions: 1104, Structures: 176, Globals: 10, Registries: 35, File formats: 11,
 | [EaseEndpoints](../structs/EaseEndpoints.md) | 8 | One row of the EaseCurvesSetG table. |
 | [EaseSample](../structs/EaseSample.md) | 4 | One row of the EaseCurvesSetA table. |
 | [EaseSample3](../structs/EaseSample3.md) | 12 | One row of the EaseCurvesSetH table. |
+| [FlytextUnitSet](../structs/FlytextUnitSet.md) | 144 | The labels for damage numbers and the like over one unit. |
 | [FrameSetPointer](../structs/FrameSetPointer.md) | 8 | One row of the UiFrameSets tables. |
 | [GameAchievementManager](../structs/GameAchievementManager.md) | 3520 | The achievement manager singleton (g_GameAchievementManager): the telemetry descriptors, the platform object map and the per-achievement state bytes. |
 | [GameTelemetryManager](../structs/GameTelemetryManager.md) |  | The telemetry manager singleton (g_GameTelemetryManager): four interface vtables in its first 32 bytes, through which the platform telemetry code reads the telemetry tables. |
@@ -1278,11 +1285,14 @@ Functions: 1104, Structures: 176, Globals: 10, Registries: 35, File formats: 11,
 | [UIRender](../structs/UIRender.md) |  | The UI render object (the command ring): the slot ids it resolved by name when it was created, used by every UI draw. |
 | [UiScriptRecord](../structs/UiScriptRecord.md) |  | One record of a UI script: an opcode byte, a length byte and the arguments. |
 | [UiSpriteCell](../structs/UiSpriteCell.md) | 12 | One row of the MessageWindowTagCellsLanguage2 table and the tables that share its shape. |
+| [UnitCardRecord](../structs/UnitCardRecord.md) | 328 | One unit's card on the menus' unit lists (made by sub_140115024). |
 | [UnitEditorRange](../structs/UnitEditorRange.md) | 8 | One row of the UnitEditorRanges tables. |
 | [UnitEditorWidget](../structs/UnitEditorWidget.md) | 24 | One row of the UnitEditorWidgets tables. |
 | [UnitEquipPanel](../structs/UnitEquipPanel.md) | 2904 | The Equip & Abilities card of the Status screen (at the Status addon +968): 12 row records, the radio-button menu that reports the pointer, the copy of the request it shows, and the cursor row. |
 | [UnitInfoView](../structs/UnitInfoView.md) | 212 | What a unit panel shows, in one block: the battle screen holds two (one a side), the Status screen builds its own. |
 | [UnitSummaryRecord](../structs/UnitSummaryRecord.md) | 100 | The 100-byte unit summary built by sub_1402C1628 and kept by the status screen at +7264 (copied by StatusScreen_SetSummary). |
+| [UnitTagBlock](../structs/UnitTagBlock.md) | 1000 | The parts of one unit's tag on the field (name, HP bar, status icon, KO count, balloon). |
+| [UnitTagEntry](../structs/UnitTagEntry.md) | 448 | What one unit's tag is to show. |
 | [WidgetFrameCell](../structs/WidgetFrameCell.md) | 8 | One 8-byte cell of a widget frame set. |
 | [WidgetFrameSet](../structs/WidgetFrameSet.md) |  | A widget animation frame set: a header and cell_count 8-byte cells (drawn last first). |
 | [WindowCellRecordRow](../structs/WindowCellRecordRow.md) | 12 | One row of UiLegacyWindowCellLayoutBase. |
@@ -1379,7 +1389,7 @@ Functions: 1104, Structures: 176, Globals: 10, Registries: 35, File formats: 11,
 | [TitleMenuAction](../flows/TitleMenuAction.md) | From a press on a title menu row to the action: the button event reaches the agent, which dispatches on the row's kind. |
 | [UIAgentLifecycle](../flows/UIAgentLifecycle.md) | From the manager's construction to its teardown: the 184-byte manager is built once, fills a 54-slot agent vector, attaches addons to agents, ticks them each frame, changes their states, and finally deletes every... |
 
-## Observed behaviours (78)
+## Observed behaviours (79)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1415,6 +1425,7 @@ Functions: 1104, Structures: 176, Globals: 10, Registries: 35, File formats: 11,
 | [LegacyMenuRowLists](../behaviors/LegacyMenuRowLists.md) | engine (classic menus) | How the classic menu row lists (ui.legacy_menu_row_list_pointers) are read: signed bytes turned into row ids, counted by a separate count table. |
 | [ListGadgetInputPath](../behaviors/ListGadgetInputPath.md) | why a list cursor moves only when the screen calls the list input | A list gadget's cursor moves by pad or keyboard only when the screen's input handler calls the list's own input; the Left / Right branches of the settings screen return before that call. |
 | [LocationsListTabIndex](../behaviors/LocationsListTabIndex.md) | engine (world map Locations list) | The Locations list's current tab is a dword at +1840 of the list addon: three tabs, 0..2, each with its own record list. |
+| [MenusRememberTheUnitTheyWereFilledForInSignedBytes](../behaviors/MenusRememberTheUnitTheyWereFilledForInSignedBytes.md) | engine (menus) | Six bytes keep the place of the unit a job or equipment screen was last filled for. |
 | [MovieSkipKinds](../behaviors/MovieSkipKinds.md) | engine (movies) | Classic movies and the first four movies end on one press; the enhanced story movies open the pause window, from which they can be skipped. |
 | [ObtainedPanelEntryResolution](../behaviors/ObtainedPanelEntryResolution.md) | engine (Book and Collection tables) | How the 'obtained' panel maps an id to a Book or Collection row. |
 | [OutfitterAmountWrapsAndCaps](../behaviors/OutfitterAmountWrapsAndCaps.md) | Outfitter > Buy > amount window | The amount window of an Outfitter purchase starts at 1 and steps by 1 with up / down, wrapping at both ends. |

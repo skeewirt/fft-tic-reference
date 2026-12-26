@@ -19,7 +19,7 @@ Returns the scene object of the unit whose action is in play: walks g_SceneObjec
 
 ## Referenced by
 
-- Called by: [BattleAct_EndStep](BattleAct_EndStep.md), [EffectScript_StartTimelinePhase](EffectScript_StartTimelinePhase.md), [SceneObjects_DrawAll](SceneObjects_DrawAll.md)
+- Called by: [BattleAct_EndStep](BattleAct_EndStep.md), [EffectScript_StartTimelinePhase](EffectScript_StartTimelinePhase.md), [SceneObjects_DrawAll](SceneObjects_DrawAll.md), [TurnPanel_RefreshUnit](TurnPanel_RefreshUnit.md)
 
 ## Notes
 

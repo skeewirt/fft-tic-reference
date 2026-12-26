@@ -21,6 +21,7 @@ Effect script opcode 0x29: one frame of the per-target timeline: lead-in tracks,
 - V: from +4 + +10 + +6 x (targets - 1) on (the last target's run has ended; EffectScript_OpJumpAfterTargets adds the +2 closing frames to that) it runs the five closing tracks (words 1365 + 64 n), the closing colour tracks at +4450 / +4650 / +4850 / +5050 and sound tracks at +3460 / +3490 / +3520; then EffectScript_RunTargetCameraKeys(frame) in every unpaused frame.
 - V: the child script started per target runs the main timeline (its own opcode 40 instruction), so a target's run uses the main timeline's tracks and length (+10).
 - V: instruction length 4 bytes.
+- V (2026-12-26): when the request names an element (its byte +3) the distance between two targets is 100 frames, or the byte +4 of the effect's sixth section, instead of the block's +6. With a distance of 0 all targets start in one frame.
 
 ## State touched
 
@@ -28,6 +29,7 @@ Effect script opcode 0x29: one frame of the per-target timeline: lead-in tracks,
 
 ## Referenced by
 
+- Observed behaviours: [CodeThatGoesOverAnActionsTargetsWorksWithSixteen](../behaviors/CodeThatGoesOverAnActionsTargetsWorksWithSixteen.md)
 - Reads file formats: [EffectTimeline](../formats/EffectTimeline.md)
 
 ## Notes

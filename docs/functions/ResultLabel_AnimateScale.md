@@ -26,6 +26,7 @@ One frame of a battle result label over a unit: grows its three sprite parts alo
 
 ## Referenced by
 
+- Observed behaviours: [ResultLabelsRunOnlyInsideTheDrawDepthRange](../behaviors/ResultLabelsRunOnlyInsideTheDrawDepthRange.md)
 - Reads tables: [ResultLabelScaleCurves](../tables/ResultLabelScaleCurves.md)
 
 ## Notes

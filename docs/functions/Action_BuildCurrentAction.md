@@ -45,6 +45,7 @@ commands resolves the item id and the ability that represents it.
   or command-preview function.
 - V: its estimate of the time until a unit's turn counts from 100 - CT (unit +0x41) divided by the CT gain (+0x40): r8d = 64h at 0x140320665 (then a signed halving) and at 0x140320688 (the other unit path).
 - V: the action's MP cost byte (block +0x12, dword_1418716B0 + 2) is the action row's +13 (read at 0x140320856), halved when the unit's byte +0x99 is negative (0x14032085F); Ai_SurveyTargets compares it with the unit's MP. (+0x12 is the offset into the block through dword_1418716B0, and +0x99 is read through the unit pointer register, so neither literal is an immediate of this function.)
+- V (2026-12-26): it is the only reader of the unit's number in a command word, and takes it out with a signed shift (bits 10..15): a number of 32 or more would come out negative.
 
 ## State touched
 
@@ -55,7 +56,7 @@ commands resolves the item id and the ability that represents it.
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md)
 - Called by: [Ai_BuildUnitProfile](Ai_BuildUnitProfile.md), [Ai_CanRemoveStatus](Ai_CanRemoveStatus.md), [Ai_SurveyTargets](Ai_SurveyTargets.md), [sub_14038BC00](sub_14038BC00.md), [sub_14038C8F8](sub_14038C8F8.md), [sub_14038D65C](sub_14038D65C.md)
-- Observed behaviours: [AbilityActionRecordBytesAndTheirReaders](../behaviors/AbilityActionRecordBytesAndTheirReaders.md), [AiActionHintBitsAreAiOnly](../behaviors/AiActionHintBitsAreAiOnly.md), [AiAimsAreasFromTheRadius](../behaviors/AiAimsAreasFromTheRadius.md), [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md), [BattleItemsAreUsedThroughItemAbilities](../behaviors/BattleItemsAreUsedThroughItemAbilities.md), [ItemCommandRelation](../behaviors/ItemCommandRelation.md), [SlotIndexCarriersAreBytesAndFiveBits](../behaviors/SlotIndexCarriersAreBytesAndFiveBits.md), [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md)
+- Observed behaviours: [AbilityActionRecordBytesAndTheirReaders](../behaviors/AbilityActionRecordBytesAndTheirReaders.md), [AiActionHintBitsAreAiOnly](../behaviors/AiActionHintBitsAreAiOnly.md), [AiAimsAreasFromTheRadius](../behaviors/AiAimsAreasFromTheRadius.md), [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md), [BattleItemsAreUsedThroughItemAbilities](../behaviors/BattleItemsAreUsedThroughItemAbilities.md), [ItemCommandRelation](../behaviors/ItemCommandRelation.md), [SlotIndexCarriersAreBytesAndFiveBits](../behaviors/SlotIndexCarriersAreBytesAndFiveBits.md), [SomeUnitNumbersShareTheirByteWithFlags](../behaviors/SomeUnitNumbersShareTheirByteWithFlags.md), [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md)
 - Reads tables: [AbilityAux](../tables/AbilityAux.md), [AbilityKind3_JumpReach](../tables/AbilityKind3_JumpReach.md), [AbilityKind4_Charge](../tables/AbilityKind4_Charge.md), [InflictRecords](../tables/InflictRecords.md)
 - Resolves registries: [AbilityAuxFlags4Bits](../registries/AbilityAuxFlags4Bits.md)
 

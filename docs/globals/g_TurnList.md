@@ -13,7 +13,9 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Referenced by
 
-- Read by: [Battle_TimelineFocusCamera](../functions/Battle_TimelineFocusCamera.md)
+- Observed behaviours: [SomeUnitNumbersShareTheirByteWithFlags](../behaviors/SomeUnitNumbersShareTheirByteWithFlags.md), [TurnOrderListsAreCopiedNotShared](../behaviors/TurnOrderListsAreCopiedNotShared.md)
+- Read by: [Battle_TimelineFocusCamera](../functions/Battle_TimelineFocusCamera.md), [TurnPanel_RefreshUnit](../functions/TurnPanel_RefreshUnit.md)
+- Written by: [TurnPanel_ResetRows](../functions/TurnPanel_ResetRows.md)
 
 ## Open questions
 

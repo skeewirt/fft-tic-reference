@@ -18,6 +18,7 @@ Lists the battle slots of the units that stand on the marked tiles of an action.
 - V: with the dword at 0x1411A7024 zero the list is in record order; otherwise it is ordered by the tile distance (difference in x plus difference in y) from the acting unit, nearest first, equal distances in record order.
 - V: the rest of the 21-byte list is filled with 0xFF; returns the number of units listed.
 - V: the dword is set to 1 by BattleRange_MarkConeAbility (0x14027F897) and BattleRange_MarkLinePasses (0x140281068).
+- V (2026-12-26): the marks are bit 0x80 of a tile's byte +5 (the first one at 0x140D8DCB5, 8 bytes a tile).
 
 ## State touched
 

@@ -21,6 +21,7 @@ Runs a battle unit's sprite for one frame: starts the motion requested at +0x10,
 - V: it calls EquipSprite_BuildPieces for the held item's pieces of the frame.
 - V: tbl_SpriteDir16MirrorFlags is read at two sites (0x14026CBAA, 0x14026CFB9): the unit's +0x18 is ANDed with 0xFFF9 and the whole 16-bit table word for the facing is ORed in, so bits other than 1 and 2 that the table sets stay on the unit (see SceneUnitDrawFlagBits).
 - V: the motion argument of SceneUnit_DrawFrame (call at 0x14026CE28) is read from SpriteMotionByKind at the kind's column (0x14026CDF6 row 0 when the low bit of v26 is set, 0x14026CDFF row 1), through an image-relative displacement; the kind is byte +0 of the look's SpriteLookAttributes row (the frame kind: 0..4, 6 and 7 in stock, so columns 5 and 8..15 are never reached).
+- V (2026-12-26): a pose of the second sheet needs one of the two extra pages. When neither is free the second page is taken from its unit, which goes back to its standing frame (0x14026CDBC); when that page belongs to no unit, the new unit waits.
 
 ## State touched
 

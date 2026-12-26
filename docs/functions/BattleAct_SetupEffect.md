@@ -23,6 +23,7 @@ byte from `g_AbilityAnim`, combines it with the ability element and calls the ef
 - V (2026-11-12): `rdi` holds the scene object from `0x14020611E` to the call at `0x140206317` (no instruction in between writes it; the callees keep it); the effect word is in `edx` at the call.
 - I: the resulting effect is the spell/impact visual played by the target hit sequence; the motion is
   chosen separately by `BattleAnim_SelectMotion`.
+- V (2026-12-26): the target list on its stack has 16 places and is filled by the result record's count alone; the request (EffectRequest) has 16 entries of 12 bytes. The units not aimed at (+2, +0xD0) are looked for in the drawing slots 0 to 15 only.
 
 ## State touched
 
@@ -31,7 +32,7 @@ byte from `g_AbilityAnim`, combines it with the ability element and calls the ef
 ## Referenced by
 
 - Called by: [BattleAct_Step](BattleAct_Step.md)
-- Observed behaviours: [AbilityAnimBytesAndTheirReaders](../behaviors/AbilityAnimBytesAndTheirReaders.md), [BattleEffectsAreOneFilePerNumber](../behaviors/BattleEffectsAreOneFilePerNumber.md)
+- Observed behaviours: [AbilityAnimBytesAndTheirReaders](../behaviors/AbilityAnimBytesAndTheirReaders.md), [BattleEffectsAreOneFilePerNumber](../behaviors/BattleEffectsAreOneFilePerNumber.md), [CodeThatGoesOverAnActionsTargetsWorksWithSixteen](../behaviors/CodeThatGoesOverAnActionsTargetsWorksWithSixteen.md)
 - Reads tables: [AbilityAnim](../tables/AbilityAnim.md)
 
 ## Notes

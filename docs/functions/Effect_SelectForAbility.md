@@ -21,6 +21,7 @@ Picks the effect number for an effect word and starts the effect.
 - V (tested 2026-12-05): with tbl_ChargeEffectKinds row 1 set to effect kind 8 (the hit flash, which ends by itself) Curaja's cast stopped the battle for good with the caster in the cast pose (EventDataLoad_Poll waits on the entry); with row 1 naming a kind that ran until state 3 and then ended, the cast went on.
 - V (2026-11-12): the stored number is masked with 0x1FF (0x140319C23 / 0x140319C32) after the sign test; the g_AbilityEffectNumber row is loaded into eax at 0x140319BF1 (zero-extended, indexed from rdi = the image base), and a jump then reaches the store at 0x140319C13.
 - V: the raw pseudo-effect word is stored to g_CurrentEffectNumber (0x140319C13); a negative word (bit 15) skips the start (neither fallback test at 0x140319CFB matches a word of 512 or more), otherwise the number is masked with 0x1FF and the effect starts; bits 9..14 are lost by the mask.
+- V (2026-12-26): it clears the 16 flags at 0x141873180 by which Unit_ReactionVoiceAllowed lets a unit's voice be heard once an action.
 
 ## State touched
 

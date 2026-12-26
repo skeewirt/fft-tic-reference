@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 789, Structures: 82, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 195, Tables: 94.
+Functions: 793, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 200, Tables: 94.
 
-## Functions (789)
+## Functions (793)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -52,6 +52,7 @@ Functions: 789, Structures: 82, Globals: 70, Registries: 12, File formats: 10, F
 | [Ai_StatusLastsTurns](../functions/Ai_StatusLastsTurns.md) | `0x14038BAB4` | Tells the battle AI whether a unit has a status and will still have it after the given number of its turns. |
 | [Ai_SurveyTargets](../functions/Ai_SurveyTargets.md) | `0x14031FD40` | Before planning, goes over every unit and every action in the acting unit's action list and notes what those actions could do to each unit (hurt it, help it), then marks which of its own actions are worth planning with. |
 | [Ai_TakeLowestTargetTile](../functions/Ai_TakeLowestTargetTile.md) | `0x1403893E4` | Takes the target tile of the lowest worth out of the target set and makes it g_AiTargetTile. |
+| [Ai_TicksToUnitTurn](../functions/Ai_TicksToUnitTurn.md) | `0x14038E2AC` | How many CT ticks pass until a unit has its turn, as the battle AI counts it. |
 | [Ai_TileAllowsChosenAction](../functions/Ai_TileAllowsChosenAction.md) | `0x1403888D8` | Answers whether a candidate tile suits the action the AI is evaluating: for the terrain command the tile's terrain must give the chosen ability, for any other action a nearby-unit test applies when the action's flag... |
 | [Ai_TrialApplyAction](../functions/Ai_TrialApplyAction.md) | `0x14038AB28` | Resolves one action inside a trial run and says whether the trial may go on. |
 | [Ai_TrialMoveUnit](../functions/Ai_TrialMoveUnit.md) | `0x14038AA68` | Puts the AI's unit on the plan's tile inside a trial run. |
@@ -216,6 +217,7 @@ Functions: 789, Structures: 82, Globals: 70, Registries: 12, File formats: 10, F
 | [BattleSpoils_Collect](../functions/BattleSpoils_Collect.md) | `0x1402726CC` | Adds up what the units of a battle give when it is won: the item list and the gil of each unit, and the level gil of the battle. |
 | [BattleStart_ObjectiveTask](../functions/BattleStart_ObjectiveTask.md) | `0x1402CA3AC` | The battle-start task that announces the objective (part read). |
 | [BattleState_AllowsMouseSelect](../functions/BattleState_AllowsMouseSelect.md) | `0x1401F8618` | Answers whether the mouse may select a unit or tile in the current battle state. |
+| [BattleState_ShowGrowth](../functions/BattleState_ShowGrowth.md) | `0x140205F28` | Battle state 40: the banners after an action for a unit that has grown (level up, job level up) and the message about JP that another unit gets. |
 | [BattleTask_ActorForecastPanel](../functions/BattleTask_ActorForecastPanel.md) | `0x140229DD4` | Scene task entry for the battle status panel's acting-unit variant B: refreshes the shared status work area, runs the acting unit's pending secondary action, pre-seeds the panel's projected HP/MP and tail-calls... |
 | [BattleTask_Slot13Entry](../functions/BattleTask_Slot13Entry.md) | `0x140229D24` | One battle scene task, started as slot 13 by the battle program records 2, 3 and 6: refreshes scene state, seeds the panel counters and hands the slot to the mode-0 (actor-side) variant of the alternate battle unit... |
 | [BattleTask_StatusPanelMode3](../functions/BattleTask_StatusPanelMode3.md) | `0x140229D84` | A battle display task: refreshes the scene and starts the alternate unit status panel in mode 3 (the second target-side panel). |
@@ -230,10 +232,12 @@ Functions: 789, Structures: 82, Globals: 70, Registries: 12, File formats: 10, F
 | [BattleUnitEditor_EventTask](../functions/BattleUnitEditor_EventTask.md) | `0x1402E9DE0` | Event task wrapper of the battle unit editor: node 44 of the event menu node table tbl_EventMenuNodesLanguage0. |
 | [BattleUnitEditor_Run](../functions/BattleUnitEditor_Run.md) | `0x14033BE88` | The battle unit editor: a field grid over one battle unit whose values are stepped with the direction keys between per-field limits; actions 45 / 46 switch units. |
 | [BattleUnitEditor_SceneTask](../functions/BattleUnitEditor_SceneTask.md) | `0x140233DA0` | Scene task wrapper of the battle unit editor: node 44 of the scene menu node table tbl_UiMenuNodesLang0. |
+| [BattleUnitNames_WriteList](../functions/BattleUnitNames_WriteList.md) | `0x140226C2C` | Writes the names of the battle's 21 units one behind the other into the text list that messages take a unit's name from. |
 | [BattleView_MoveFree](../functions/BattleView_MoveFree.md) | `0x1401F8D90` | Moves the battle camera by hand, up and down as well as sideways, and keeps it within the map's limits. |
 | [BattleView_MoveOnGround](../functions/BattleView_MoveOnGround.md) | `0x1401F8A7C` | Moves the battle camera by hand along the ground at the height it has. |
 | [BattleVoice_AssignPatterns](../functions/BattleVoice_AssignPatterns.md) | `0x1401EDB88` | Gives a battle unit's voice controller its pattern, from the unit's job and name key. |
 | [BattleVoice_AssignSharedPattern](../functions/BattleVoice_AssignSharedPattern.md) | `0x1401ED240` | Sets the pattern of one shared voice controller. |
+| [BattleVoice_BindUnits](../functions/BattleVoice_BindUnits.md) | `0x1401EA4D8` | Gives each of the 21 voice holders of the battle controller its unit. |
 | [BattleVoice_IsSuppressed](../functions/BattleVoice_IsSuppressed.md) | `0x1401ED4E0` | Decides by sides whether a battle voice line is spoken: 0 speak, or a reason 1..5 to suppress (CharacterBattleVoiceController virtual, slot 5). |
 | [BattleVoice_PickAbilityLineByVoiceSet](../functions/BattleVoice_PickAbilityLineByVoiceSet.md) | `0x1401ED9A8` | Picks which element of an ability's battle_voices list to use from the speaker's voice set. |
 | [BattleVoice_ResolveLine](../functions/BattleVoice_ResolveLine.md) | `0x1401ECF84` | Resolves a BattleVoice line to the cue number to play, with the three replacement rules. |
@@ -798,12 +802,13 @@ Functions: 789, Structures: 82, Globals: 70, Registries: 12, File formats: 10, F
 | [VramPage_CopyRect](../functions/VramPage_CopyRect.md) | `0x14025FA60` | Copies a rectangle of 16-bit pixels into the 1024 by 512 video page (g_SaveYoxPage) and marks that area for upload. |
 | [WorldEncounter_StartBattle](../functions/WorldEncounter_StartBattle.md) | `0x140248254` | Starts the random battle WorldEncounter_Roll picked: writes the scene variables the battle load reads (the entry, one deployment area and its row) and clears the story event number. |
 
-## Structures (82)
+## Structures (86)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
 | [ActionEntryWord](../structs/ActionEntryWord.md) | 2 | The 16-bit word of a four-byte action entry (the AI and preview form): the action id in bits 0..9 and the acting unit slot in bits 10..15. |
 | [ActionResult](../structs/ActionResult.md) | 48 | The result of one action on one target, filled by the formula handler and read by the result applier, the preview and the messages. |
+| [ActionResultSummary](../structs/ActionResultSummary.md) | 38 | What one strike of an action did, kept in the acting unit's drawing object at +0x1A8: the units it works on and what the scene needs to show it. |
 | [AiCommandEntry](../structs/AiCommandEntry.md) | 4 | One candidate action of the AI's command table: the ability word (id \| unit slot << 10), the command (skillset) byte it comes from and a flag byte. |
 | [AiUnitProfile](../structs/AiUnitProfile.md) | 16 | One unit's AI profile in g_AiUnitProfiles (21 records, one per battle unit index), built by Ai_BuildUnitProfile: the standing order from the unit's battle entry and three counts over its candidate actions. |
 | [ArithmeticksSkillsetsRow](../structs/ArithmeticksSkillsetsRow.md) | 1 | One row of the ArithmeticksSkillsets table. |
@@ -815,6 +820,7 @@ Functions: 789, Structures: 82, Globals: 70, Registries: 12, File formats: 10, F
 | [BattleMenuStepRow](../structs/BattleMenuStepRow.md) | 32 | One row of the command menu step tables (same shape as the stock menu step table). |
 | [BattleMsgDescriptor](../structs/BattleMsgDescriptor.md) | 16 | The 4-dword descriptor the banner takes: class, subtype, kind and a message word. |
 | [BattleMsgEntry](../structs/BattleMsgEntry.md) | 524 | One slot of the battle message store: the kind, the kind-dependent argument, a message id and a 512-byte text buffer. |
+| [BattleMsgQueueEntry](../structs/BattleMsgQueueEntry.md) | 16 | One line waiting to be shown after an action: what kind, which unit, and a value. |
 | [BattleMsgRecord](../structs/BattleMsgRecord.md) |  | The record the message object holds at +8: the values the argument filler reads for a message. |
 | [BattlePanelHandWord](../structs/BattlePanelHandWord.md) | 2 | One hand word as the flag-aware panels read it: the item id in bits 0..8 and a two-bit value in bits 14..15. |
 | [BattleRangeMarkRecord](../structs/BattleRangeMarkRecord.md) | 5 | One record of g_BattleRangeMarks, parallel to BattleTileRecord (512 records, layer 1 at +0x500). |
@@ -836,6 +842,7 @@ Functions: 789, Structures: 82, Globals: 70, Registries: 12, File formats: 10, F
 | [EffectLabelRectRow](../structs/EffectLabelRectRow.md) | 4 | One row of BattleEffectLabelRectsLang0. |
 | [EffectNumberPseudoRow](../structs/EffectNumberPseudoRow.md) | 2 | One row of the EffectNumberPseudo table. |
 | [EffectPaletteSeedsRow](../structs/EffectPaletteSeedsRow.md) | 3 | One row of the EffectPaletteSeeds table. |
+| [EffectRequest](../structs/EffectRequest.md) | 236 | The request an effect is started with: who acts, which units or tile it is aimed at, and which units only stand by. |
 | [EffectSequenceEntry](../structs/EffectSequenceEntry.md) | 96 | One entry of the battle effect sequence list (an array at 0x1437A5C40, 96 bytes each). |
 | [EffectSpriteSpawnRecordsRow](../structs/EffectSpriteSpawnRecordsRow.md) | 46 | One row of the EffectSpriteSpawnRecords table. |
 | [ElementColoursRow](../structs/ElementColoursRow.md) | 3 | One row of the ElementColours table. |
@@ -882,6 +889,7 @@ Functions: 789, Structures: 82, Globals: 70, Registries: 12, File formats: 10, F
 | [TerrainPropertiesRow](../structs/TerrainPropertiesRow.md) | 1 | One byte of a TerrainProperties block (two blocks of 64). |
 | [TurnListEntry](../structs/TurnListEntry.md) | 4 | One entry of a turn order list. |
 | [UiNumberField](../structs/UiNumberField.md) | 32 | One row of the StatusNumbersActorA table and the tables that share its shape. |
+| [UnitActionRequest](../structs/UnitActionRequest.md) | 20 | What a unit is about to do: who, which command and ability, and the unit or tile it is aimed at. |
 | [UnitPanelLayoutTable](../structs/UnitPanelLayoutTable.md) | 64 | The eight slots of a language's unit status panel layout (exe.ui.status_panel_layouts and exe.ui.panel_cell_group_pointers, 8 pointers per language): rect lists of panel kinds 0..3 and the frame piece lists. |
 | [WeaponHitSoundCuesRow](../structs/WeaponHitSoundCuesRow.md) | 1 | One row of BattleWeaponHitSoundCues. |
 
@@ -1009,7 +1017,7 @@ Functions: 789, Structures: 82, Globals: 70, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (195)
+## Observed behaviours (200)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1035,6 +1043,7 @@ Functions: 789, Structures: 82, Globals: 70, Registries: 12, File formats: 10, F
 | [AiSeesSixteenColumnsAndEighteenRows](../behaviors/AiSeesSixteenColumnsAndEighteenRows.md) | engine (battle AI) | The battle AI counts tiles as bits, 16 a row and 18 rows a level. |
 | [AiStaleFaithGate](../behaviors/AiStaleFaithGate.md) | engine (enemy AI, command list build) | When the AI lists a unit's usable abilities, its Atheist test reads the faith-based bit of whatever action was built last, not of the ability being listed. |
 | [AiStatusesPlanTheirOwnWay](../behaviors/AiStatusesPlanTheirOwnWay.md) | engine (battle AI) | Some statuses replace the AI's plan: Confusion tries the unit's commands at random, Berserk and Vampire go for the nearest unit, Chicken only weighs where to stand. |
+| [AiSumsOverAllUnitsAreNarrow](../behaviors/AiSumsOverAllUnitsAreNarrow.md) | engine (battle AI) | Two sums the battle AI takes over all units are kept in a byte and in a signed word, and are not tested for running over. |
 | [AiTileStorageIsSixteenBySixteen](../behaviors/AiTileStorageIsSixteenBySixteen.md) | engine (battle AI) | Besides its row words the battle AI keeps three arrays of a value per tile, 16 columns by 18 rows a level; 25 functions read or write the AI's tiles. |
 | [AKnockedOutUnitBecomesACrystalAChestOrGetsUp](../behaviors/AKnockedOutUnitBecomesACrystalAChestOrGetsUp.md) | engine | A KO'd unit counts its countdown (+0x07) down at each of its turn starts; at the turn start after it reaches 0 an Undead unit gets up half of the time, and any other becomes a Crystal or a Chest: a Crystal 75 % of... |
 | [AKoCountdownOf255](../behaviors/AKoCountdownOf255.md) | engine | A KO'd unit's counter (+7) is counted down at each of its turn starts whatever its value: 255 is no special value to the countdown. |
@@ -1073,6 +1082,7 @@ Functions: 789, Structures: 82, Globals: 70, Registries: 12, File formats: 10, F
 | [BattleVoiceChance](../behaviors/BattleVoiceChance.md) | engine (battle voices) | Whether a line plays is a roll of the speaker group's percentage in the line's column; fast-forward silences voices. |
 | [ChestItemWhenNothingIsHeld](../behaviors/ChestItemWhenNothingIsHeld.md) | engine (the item a KO'd unit's chest holds) | A chest holds one of the unit's seven equipment items at random; a unit with none gives a random item 240..244, re-rolled to 241..253 when the first roll lands on 245 or more. |
 | [ChickenBelowBraveTen](../behaviors/ChickenBelowBraveTen.md) | engine (status 21, Chicken) | Brave below 10 makes a unit a Chicken; Brave 10 or more takes it away. |
+| [CodeThatGoesOverAnActionsTargetsWorksWithSixteen](../behaviors/CodeThatGoesOverAnActionsTargetsWorksWithSixteen.md) | engine (battle action results) | Every list of an action's targets behind the first one has 16 places. |
 | [CriticalIsAFifthOfMaxHp](../behaviors/CriticalIsAFifthOfMaxHp.md) | engine (status 23, Critical) | A unit is in Critical while its HP is at most max HP / 5. |
 | [CrystalRollMarksAbilitiesBySlotAndId](../behaviors/CrystalRollMarksAbilitiesBySlotAndId.md) | engine | A crystal's roll marks each rolled ability by its skillset slot (that is what is learned) and, for the pickup window, by its id in two 512-bit sets; an id above 0x1FF is learned but not listed. |
 | [CrystalStatusMakesACrystalFromAnyUnit](../behaviors/CrystalStatusMakesACrystalFromAnyUnit.md) | engine | Crystal (status 1) applied through the game's status path (a pending add, Battle_StatusResolve) turns the unit into a crystal at once, KO'd or not: the crystal is drawn, other units can step on it, and the pickup works. |
@@ -1158,6 +1168,7 @@ Functions: 789, Structures: 82, Globals: 70, Registries: 12, File formats: 10, F
 | [RangeOverlayHasNoMiddleFromEightToFifteen](../behaviors/RangeOverlayHasNoMiddleFromEightToFifteen.md) | engine (battle AI) | The AI's range overlay for a range of 8 to 15 is a ring: the rows near its centre are empty, because the table of row masks holds only half-widths 0 to 7. |
 | [ReactionChanceIsBraveRolledOnce](../behaviors/ReactionChanceIsBraveRolledOnce.md) |  | Every reaction the game rolls for goes through Rng_Percent(range, Brave), which answers 0 when the reaction comes. |
 | [ReraiseHpIsATenth](../behaviors/ReraiseHpIsATenth.md) | engine (status 18, Reraise) | A KO'd unit with Reraise gets up with max HP / 10, at least 1. |
+| [ResultLabelsRunOnlyInsideTheDrawDepthRange](../behaviors/ResultLabelsRunOnlyInsideTheDrawDepthRange.md) | engine (battle results on the field) | The labels over a unit hit by an action advance only while the unit has a draw depth of 1 to 383, and the battle does not go on before they have ended. |
 | [ReviveAndTraitorInOneHit](../behaviors/ReviveAndTraitorInOneHit.md) | battle, a result that revives a KO'd enemy and makes it a Traitor in the same hit | A KO'd enemy that is revived and gets Traitor in one result gets up on the caster's side: it is listed as a guest, acts on its own, attacks its former side, and the game shows its Entice tutorial. |
 | [ScenarioMapStateIsOnlyAMapVariationSelector](../behaviors/ScenarioMapStateIsOnlyAMapVariationSelector.md) | engine (scene variable 48) | The map state (0..15) of a scenario setup record, scene variable 48, has two readers only: the Map row variation selector and the mesh set that remembers it. |
 | [ScenarioRamzaRequiredRule](../behaviors/ScenarioRamzaRequiredRule.md) | engine (deployment screen, scene variable 511) | A scenario setup record with a deployment area and the Ramza flag set makes the deployment screen place party member 0 first and refuse to start the battle without that member. |
@@ -1167,6 +1178,7 @@ Functions: 789, Structures: 82, Globals: 70, Registries: 12, File formats: 10, F
 | [ShortChargeHalvesTheChargeTime](../behaviors/ShortChargeHalvesTheChargeTime.md) | engine (supports Short Charge +0x9B bit 0x08, Non-charge bit 0x04) | Short Charge halves an action's charge time, rounded up; Non-charge makes it 0. |
 | [ShotObstacles](../behaviors/ShotObstacles.md) |  | Which units stop a shot. |
 | [SlotIndexCarriersAreBytesAndFiveBits](../behaviors/SlotIndexCarriersAreBytesAndFiveBits.md) | engine (battle unit slot index) | The slot index of a battle unit is carried in bytes, in five bits beside flags (turn-order entry, mount link), in six bits of an AI command and in parallel 21-wide arrays, and several hundred instructions bound it by... |
+| [SomeUnitNumbersShareTheirByteWithFlags](../behaviors/SomeUnitNumbersShareTheirByteWithFlags.md) | engine (battle unit slot index) | Where a battle slot is kept together with flags it has 5 or 6 bits, and one value of it often means 'none'. The places found are the turn order list, the mount link, the move blockers, the cursor record, a path's... |
 | [SortieConfirmButtonListUsesRowZeroOnly](../behaviors/SortieConfirmButtonListUsesRowZeroOnly.md) | engine (sortie confirm window) | The sortie confirm window looks its row up again by key 0, so the button caption list of every other SortieConfirm row is never used. |
 | [SpawnRecordPassiveWords](../behaviors/SpawnRecordPassiveWords.md) | engine | A battle spawn record's reaction / support / movement word below 0x1FE names an ability and 0x1FE or above asks for a random one of the unit's skillset slots 16..21. |
 | [SpawnRecordRollsBraveFaithExp](../behaviors/SpawnRecordRollsBraveFaithExp.md) | engine (battle units built from a spawn record) | A spawn record whose Brave or Faith is above 100 rolls it 45..74; one whose EXP is above 99 rolls EXP 0..99. |
@@ -1193,6 +1205,7 @@ Functions: 789, Structures: 82, Globals: 70, Registries: 12, File formats: 10, F
 | [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md) | engine (battle map size) | Outside the range and move builders and the AI, the level of a tile enters its number or address in three ways: a shift by 8, the upper half named in a displacement (+0x800 bytes), or a test against 0x100. |
 | [TrapKindFourTakesTheMissingHp](../behaviors/TrapKindFourTakesTheMissingHp.md) | engine (Move-Find trap kind 4) | Trap kind 4 deals the unit's missing HP x (95..105) / 100, then at least 1 and at most 999. |
 | [TurnOrderEntryKeepsNineBitsOfTheAbility](../behaviors/TurnOrderEntryKeepsNineBitsOfTheAbility.md) | engine | A turn-order entry keeps 9 bits of the pending ability (byte 1 plus bit 7 of byte 0 for 256), so the combat timeline names an ability of 512 or more by the stock ability 256 + its low byte (512 = Vengeance). |
+| [TurnOrderListsAreCopiedNotShared](../behaviors/TurnOrderListsAreCopiedNotShared.md) | engine (turn order display) | Every screen that shows who comes next builds a list of its own with TurnList_Build; only the timeline's goes to g_TurnList and is read later. |
 | [TurnStartWaitsForTheUnitSprite](../behaviors/TurnStartWaitsForTheUnitSprite.md) | battle, the start of any unit's turn (player, guest or enemy) | Before a unit's turn goes on to its command menu or its AI, the battle sits in state 17 until the unit's scene object (its sprite) reports it is still; a sprite that never settles holds the battle there. |
 | [TwentyOneUnitsNeedSixPerSlotStoresWidened](../behaviors/TwentyOneUnitsNeedSixPerSlotStoresWidened.md) | engine (battle units, drawing, AI, Enhanced HD) | A battle can hold all 21 battle unit records on the field with 21 distinct looks once six stores sized for 16 drawing slots, 15 looks or 16 AI numbers are widened: the scene units, the look pool (and its face... |
 | [TwoDeploymentAreasShareOneCapacity](../behaviors/TwoDeploymentAreasShareOneCapacity.md) | engine (battle deployment, two squads) | A battle with two deployment areas adds the two areas' counts into one capacity, which the commence check still holds to 1..5; stock scenario rows whose two counts add up to 6 or 7 exist but cannot pass that check. |

@@ -19,6 +19,7 @@ Finds the way a unit takes to the tile the player chose, from that tile back to 
 - V: returns null when neither finds a neighbour (for a rider after a second try with the mount's variants). The player then reads 'Select a tile within movement range.' although the tile is lit.
 - V: an occupied tile is refused unless it is a mount the unit may take (flag 0x20).
 - V: Teleport (movement mode 1) has no steps: the answer is 0xFE with the tile behind it when the teleport works, else 0xFF. It fails 10 times of 100 for each tile past Move; never with bit 0x04 of the flag byte 0x141882624. BattleActionTeleportNotification tells the achievements which it was.
+- V (2026-12-26): a path that ends on a mount keeps 0x80 + the mount's number at +0x7F; the drawing object holds the path from +0xA8 on, and sub_1401FD2D0 and sub_1401FE304 take the number out with & 0x7F.
 
 ## State touched
 
@@ -26,7 +27,7 @@ Finds the way a unit takes to the tile the player chose, from that tile back to 
 
 ## Referenced by
 
-- Observed behaviours: [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md)
+- Observed behaviours: [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md), [SomeUnitNumbersShareTheirByteWithFlags](../behaviors/SomeUnitNumbersShareTheirByteWithFlags.md)
 
 ## Notes
 

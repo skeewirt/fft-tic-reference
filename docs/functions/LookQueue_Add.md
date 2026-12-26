@@ -19,6 +19,7 @@ Appends one entry to the 16-entry look load queue that CharaPalette_ReloadForSha
 - V: the count is increased only while it is below 16, so the 17th call overwrites entry 16 and the count stays 16.
 - M (unicorn, pristine exe, empty queue; the values are arguments fed in, not constants of the code): the stored word for the sprite argument 0, 1, 169 is itself; 170, 200, 254, 255, 256 and 0x7FFF become 1; 0x8000 and 0xFFFF stay (the compare is signed).
 - M (unicorn, Unit_ResolvePreviewShape for every marker x job): 10,320 of the 65,536 pairs give a shape of 170 or more (Unit_ResolvePreviewShape's markers above 0x82 with jobs from 130, its markers 0x80 / 0x81 with jobs below 43; no generic job 74..93), so the clamp is reachable by stock data.
+- V (2026-12-26): nothing tells the caller that the queue is full.
 
 ## Referenced by
 

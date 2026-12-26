@@ -16,6 +16,7 @@ Frees a drawn unit's scene unit (drawing slot) and, when no other drawn unit use
 
 - V: clears the in-use dword of scene unit [unit+8] (0x140D30030 + 1352 x index).
 - V: walks g_SceneObjectList for another node with the same pool index (byte +9) whose scene unit is still in use; when none is found it clears the pool record's first byte (g_LookPool + 13014 x pool), freeing it; then unlinks the node.
+- V (2026-12-26): the look is kept while any other object of the list, in a record in use, has the same look number.
 
 ## Referenced by
 

@@ -18,6 +18,7 @@ Reads an operand id and decides whether it names one unit or a group: ids 1 to 2
 - V: if *id is 256 or more it writes *id - 254 to *groupMode (so ids 256, 257, 258 and 259 give modes 2, 3, 4 and 5), leaves *id unchanged and returns 1. Larger ids give larger modes, which the group test treats as no match.
 - V: for ids 1 to 255 it calls EventRef_ResolveSlot with the id, stores the result in *id as a 16-bit value and writes 0 to *groupMode. It returns 0 when the result is 2000 (0x7D0, no unit) and 1 otherwise.
 - V: how ids 1 to 255 map to slots (including the special ids 100 to 105) is described in EventRef_ResolveSlot.
+- V (2026-12-26): the request of a scene fade (7 bytes: the id as a word, the kind at +2, 0 for one unit) is resolved here.
 
 ## State touched
 

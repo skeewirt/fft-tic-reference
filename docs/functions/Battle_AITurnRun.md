@@ -39,6 +39,7 @@ steps), scores the outcome and restores the engine state.
   for the acting side and subtracted for the other.
 - V: run with no action (byte_1418716BD = 0) by Ai_WeighReachTiles, the score is what standing on the tile alone is
   worth: the same number on every tile unless something about the tile changes a unit (seen live: 229 on 10 of 10 tiles).
+- V (2026-12-26): the sum over the units is kept in a signed 16-bit word (0x1418716D2), without a limit test.
 
 ## State touched
 
@@ -47,7 +48,7 @@ steps), scores the outcome and restores the engine state.
 ## Referenced by
 
 - Called by: [Ai_WeighReachTiles](Ai_WeighReachTiles.md), [Battle_AITurnPrepare](Battle_AITurnPrepare.md)
-- Observed behaviours: [AiJudgesEachStatusItWouldGive](../behaviors/AiJudgesEachStatusItWouldGive.md), [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md), [AiPlanningRunsToItsEnd](../behaviors/AiPlanningRunsToItsEnd.md), [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md), [WalksOverTheUnitTableEndAtAFieldOffset](../behaviors/WalksOverTheUnitTableEndAtAFieldOffset.md)
+- Observed behaviours: [AiJudgesEachStatusItWouldGive](../behaviors/AiJudgesEachStatusItWouldGive.md), [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md), [AiPlanningRunsToItsEnd](../behaviors/AiPlanningRunsToItsEnd.md), [AiSumsOverAllUnitsAreNarrow](../behaviors/AiSumsOverAllUnitsAreNarrow.md), [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md), [WalksOverTheUnitTableEndAtAFieldOffset](../behaviors/WalksOverTheUnitTableEndAtAFieldOffset.md)
 
 ## Notes
 

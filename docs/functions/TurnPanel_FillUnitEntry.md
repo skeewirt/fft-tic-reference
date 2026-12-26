@@ -22,6 +22,7 @@ Fills one entry (448 bytes at panel + 448 x index) of a battle turn panel: the u
 ## State touched
 
 - Calls: [sub_14002620C](sub_14002620C.md), [StatusList_BuildFromSet](StatusList_BuildFromSet.md)
+- Writes: [UnitTagEntry](../structs/UnitTagEntry.md)
 
 ## Referenced by
 

@@ -35,6 +35,8 @@ time, and adds the entries of pending (charging) actions.
 - V: entry byte 0 is the slot in bits 0..4 plus flags and a slot of 31 ends the list, so slots 0..30 can be listed
   (record TurnListEntry).
 - V: returns `-1` when nothing was inserted, else 0.
+- V (2026-12-26): the acting unit's first entry (time 0) is not counted: when the rest of the list is filled with repeats, the last built entry is written over.
+- V (2026-12-26): byte 1 of an entry is written only for a pending action other than a jump; the entry of a turn keeps what lay there.
 
 ## State touched
 
@@ -43,7 +45,7 @@ time, and adds the entries of pending (charging) actions.
 ## Referenced by
 
 - Called by: [BTurn_PreviewAction](BTurn_PreviewAction.md), [Battle_TimelineBuildList](Battle_TimelineBuildList.md)
-- Observed behaviours: [SlotIndexCarriersAreBytesAndFiveBits](../behaviors/SlotIndexCarriersAreBytesAndFiveBits.md), [WalksOverTheUnitTableEndAtAFieldOffset](../behaviors/WalksOverTheUnitTableEndAtAFieldOffset.md)
+- Observed behaviours: [SlotIndexCarriersAreBytesAndFiveBits](../behaviors/SlotIndexCarriersAreBytesAndFiveBits.md), [TurnOrderListsAreCopiedNotShared](../behaviors/TurnOrderListsAreCopiedNotShared.md), [WalksOverTheUnitTableEndAtAFieldOffset](../behaviors/WalksOverTheUnitTableEndAtAFieldOffset.md)
 
 ## Notes
 

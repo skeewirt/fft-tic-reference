@@ -19,6 +19,7 @@ Copies a draw quad's colour bytes and, with enhanced graphics, its HD draw id an
 - V: an id in none of these ranges leaves hd +64 at 0 (the quad is not drawn from an HD sheet); the test of word 17's range (0x14025DF68) compares id - 10259 with 15.
 - V (2026-12-15): it then hands the quad to HdLayer_BuildPrimRecord. A translucent quad (the global byte 0x1411A375E set) whose palette holds an opaque colour (a word without the top bit: what Palette_ConvertToRgba returns) is drawn twice, each pass marked by sub_14041E4C8 (0, then 1 for the second, then 2).
 - V (2026-12-15): it keeps the quad's first 84 bytes before the first pass and puts them back before the second only when the quad's material word (+52) is 15. The first pass rewrites the coordinates of a quad with a sheet draw id (HdQuad_SheetRect), so a quad with a sheet draw id and another material would draw its second pass from column 0 at twice the size (tested limit, seen live with material 18).
+- V (2026-12-26): the HD quad is drawn before the function returns; the unit's light and highlight come from the renderer's block by drawing slot (SceneSlotDrawBlock).
 
 ## State touched
 

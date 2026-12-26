@@ -13,7 +13,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 ## Referenced by
 
 - Observed behaviours: [PerUnitArraysInGlobalMemoryAreTwentyOneWide](../behaviors/PerUnitArraysInGlobalMemoryAreTwentyOneWide.md)
-- Read by: [Ai_CanRemoveStatus](../functions/Ai_CanRemoveStatus.md), [Ai_LeavesUnitOut](../functions/Ai_LeavesUnitOut.md), [Ai_PickMoveTileKeepingRange](../functions/Ai_PickMoveTileKeepingRange.md), [Ai_SimulateActionOnTargets](../functions/Ai_SimulateActionOnTargets.md)
+- Read by: [Ai_CanRemoveStatus](../functions/Ai_CanRemoveStatus.md), [Ai_LeavesUnitOut](../functions/Ai_LeavesUnitOut.md), [Ai_PickMoveTileKeepingRange](../functions/Ai_PickMoveTileKeepingRange.md), [Ai_SimulateActionOnTargets](../functions/Ai_SimulateActionOnTargets.md), [Ai_TicksToUnitTurn](../functions/Ai_TicksToUnitTurn.md)
 - Written by: [Ai_BuildUnitProfile](../functions/Ai_BuildUnitProfile.md)
 
 ## Open questions

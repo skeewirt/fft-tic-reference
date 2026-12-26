@@ -12,7 +12,9 @@ Turn panel refresh mask, one bit per battle slot (32 bits): bit n = refill unit 
 
 ## Referenced by
 
-- Written by: [TurnPanel_HandleChangeDisplay](../functions/TurnPanel_HandleChangeDisplay.md)
+- Observed behaviours: [TurnOrderListsAreCopiedNotShared](../behaviors/TurnOrderListsAreCopiedNotShared.md)
+- Read by: [TurnPanel_RefreshUnit](../functions/TurnPanel_RefreshUnit.md)
+- Written by: [TurnPanel_HandleChangeDisplay](../functions/TurnPanel_HandleChangeDisplay.md), [TurnPanel_RefreshUnit](../functions/TurnPanel_RefreshUnit.md), [TurnPanel_ResetRows](../functions/TurnPanel_ResetRows.md)
 
 ## Open questions
 

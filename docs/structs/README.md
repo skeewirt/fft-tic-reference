@@ -2,7 +2,7 @@
 
 Runtime records: objects and blocks the game keeps in memory, field by field, with who writes and who reads each field.
 
-626 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
+635 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
 
 | Name | Size (bytes) | Area | Summary |
 |---|---|---|---|
@@ -23,6 +23,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [AchievementTelemetryDescriptor](AchievementTelemetryDescriptor.md) | 24 | [UI framework](../areas/ui-framework.md) | One 24-byte descriptor of the achievement manager: pairs an Achievement row with its TelemetryAchievement-en row and carries the few telemetry fields the achievement code and the achievement list use. |
 | [ActionEntryWord](ActionEntryWord.md) | 2 | [Battle](../areas/battle.md) | The 16-bit word of a four-byte action entry (the AI and preview form): the action id in bits 0..9 and the acting unit slot in bits 10..15. |
 | [ActionResult](ActionResult.md) | 48 | [Battle](../areas/battle.md) | The result of one action on one target, filled by the formula handler and read by the result applier, the preview and the messages. |
+| [ActionResultSummary](ActionResultSummary.md) | 38 | [Battle](../areas/battle.md) | What one strike of an action did, kept in the acting unit's drawing object at +0x1A8: the units it works on and what the scene needs to show it. |
 | [AiCommandEntry](AiCommandEntry.md) | 4 | [Battle](../areas/battle.md) | One candidate action of the AI's command table: the ability word (id \| unit slot << 10), the command (skillset) byte it comes from and a flag byte. |
 | [AiUnitProfile](AiUnitProfile.md) | 16 | [Battle](../areas/battle.md) | One unit's AI profile in g_AiUnitProfiles (21 records, one per battle unit index), built by Ai_BuildUnitProfile: the standing order from the unit's battle entry and three counts over its candidate actions. |
 | [AppEntitlementListEntry](AppEntitlementListEntry.md) | 40 | [Application and startup](../areas/app-startup.md) | One 40-byte node of the application's entitlement list (g_Application + 1488), built by BonusEntitlements_Setup from the SystemBonusEntitlement rows. |
@@ -38,6 +39,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [BattleMenuStepRow](BattleMenuStepRow.md) | 32 | [Battle](../areas/battle.md) | One row of the command menu step tables (same shape as the stock menu step table). |
 | [BattleMsgDescriptor](BattleMsgDescriptor.md) | 16 | [Battle](../areas/battle.md) | The 4-dword descriptor the banner takes: class, subtype, kind and a message word. |
 | [BattleMsgEntry](BattleMsgEntry.md) | 524 | [Battle](../areas/battle.md) | One slot of the battle message store: the kind, the kind-dependent argument, a message id and a 512-byte text buffer. |
+| [BattleMsgQueueEntry](BattleMsgQueueEntry.md) | 16 | [Battle](../areas/battle.md) | One line waiting to be shown after an action: what kind, which unit, and a value. |
 | [BattleMsgRecord](BattleMsgRecord.md) |  | [Battle](../areas/battle.md) | The record the message object holds at +8: the values the argument filler reads for a message. |
 | [BattlePanelHandWord](BattlePanelHandWord.md) | 2 | [Battle](../areas/battle.md) | One hand word as the flag-aware panels read it: the item id in bits 0..8 and a two-bit value in bits 14..15. |
 | [BattleRangeMarkRecord](BattleRangeMarkRecord.md) | 5 | [Battle](../areas/battle.md) | One record of g_BattleRangeMarks, parallel to BattleTileRecord (512 records, layer 1 at +0x500). |
@@ -97,6 +99,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [EffectNumberPseudoRow](EffectNumberPseudoRow.md) | 2 | [Battle](../areas/battle.md) | One row of the EffectNumberPseudo table. |
 | [EffectObjectFrameRecord](EffectObjectFrameRecord.md) | 28 | [Graphics](../areas/graphics.md) | One frame of EffectObjectFramePack. |
 | [EffectPaletteSeedsRow](EffectPaletteSeedsRow.md) | 3 | [Battle](../areas/battle.md) | One row of the EffectPaletteSeeds table. |
+| [EffectRequest](EffectRequest.md) | 236 | [Battle](../areas/battle.md) | The request an effect is started with: who acts, which units or tile it is aimed at, and which units only stand by. |
 | [EffectSequenceEntry](EffectSequenceEntry.md) | 96 | [Battle](../areas/battle.md) | One entry of the battle effect sequence list (an array at 0x1437A5C40, 96 bytes each). |
 | [EffectSpriteSpawnRecordsRow](EffectSpriteSpawnRecordsRow.md) | 46 | [Battle](../areas/battle.md) | One row of the EffectSpriteSpawnRecords table. |
 | [ElementColoursRow](ElementColoursRow.md) | 3 | [Battle](../areas/battle.md) | One row of the ElementColours table. |
@@ -128,6 +131,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [ExtraSpritePage](ExtraSpritePage.md) | 31976 | [Graphics](../areas/graphics.md) | One of the two extra sprite pages (0x140CE3260 and 0x140CEAF48). |
 | [FaceShapeId](FaceShapeId.md) | 4 | [Event system](../areas/event-system.md) | One row of the FaceSlotShapeIds table. |
 | [FixedRampBlockRow](FixedRampBlockRow.md) | 16 | [Graphics](../areas/graphics.md) | One block of ResultLabelScaleCurves. |
+| [FlytextUnitSet](FlytextUnitSet.md) | 144 | [UI framework](../areas/ui-framework.md) | The labels for damage numbers and the like over one unit. |
 | [FormatArgRecord](FormatArgRecord.md) | 264 | [Battle](../areas/battle.md) | One argument of a formatted UI text string: a 256-byte text area and a type dword at +0x100. |
 | [FormulaBlock](FormulaBlock.md) | 72 | [Battle](../areas/battle.md) | The state of the one action being resolved: Battle_ResolveAction fills it per target and every formula handler reads and writes it. |
 | [FrameSetPointer](FrameSetPointer.md) | 8 | [UI framework](../areas/ui-framework.md) | One row of the UiFrameSets tables. |
@@ -523,6 +527,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [SaveRequestRecord](SaveRequestRecord.md) | 328 | [Save data](../areas/save-data.md) | One queued file request of the save container manager: the consumer object, the entry name, the delivery buffer and its status. |
 | [ScenarioSetupRow](ScenarioSetupRow.md) | 24 | [Event system](../areas/event-system.md) | One row of the ScenarioSetup table: the scene setup of one story event, keyed by the event number; read field by field by ScenarioSetup_ApplyRecord (scene variables) and turned into the per-event word. |
 | [SceneObjectLutBlock](SceneObjectLutBlock.md) |  | [Unit rendering](../areas/unit-rendering.md) | The block of a scene unit object at +960..+979 that sub_14027032C fills from the shape's LUT parameter lookup (CharaRender_LookupLutParams) and two bytes of the CharShape row. |
+| [SceneSlotDrawBlock](SceneSlotDrawBlock.md) | 1104 | [Graphics](../areas/graphics.md) | What the Enhanced renderer keeps for the 16 drawing slots: depth boxes, a light and a highlight each. |
 | [SceneSpriteFaceRow](SceneSpriteFaceRow.md) | 4 | [Graphics](../areas/graphics.md) | One face number. |
 | [SceneUnitLutBlock](SceneUnitLutBlock.md) | 20 | [Graphics](../areas/graphics.md) | The block of a scene unit object at +960..+979 that sub_14027032C fills from the CharShape row and its CharShapeShadowSize and CharShapeLUTParam rows (through CharaRender_LookupLutParams). |
 | [SceneUnitPieceList](SceneUnitPieceList.md) |  | [Battle](../areas/battle.md) | The piece-list header object that a scene unit points to at +888: the draw count, the sprite record kind and the two layer bytes that the overhead status icon builder fills before the list is drawn. |
@@ -606,6 +611,8 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [UIRender](UIRender.md) |  | [UI framework](../areas/ui-framework.md) | The UI render object (the command ring): the slot ids it resolved by name when it was created, used by every UI draw. |
 | [UiScriptRecord](UiScriptRecord.md) |  | [UI framework](../areas/ui-framework.md) | One record of a UI script: an opcode byte, a length byte and the arguments. |
 | [UiSpriteCell](UiSpriteCell.md) | 12 | [UI framework](../areas/ui-framework.md) | One row of the MessageWindowTagCellsLanguage2 table and the tables that share its shape. |
+| [UnitActionRequest](UnitActionRequest.md) | 20 | [Battle](../areas/battle.md) | What a unit is about to do: who, which command and ability, and the unit or tile it is aimed at. |
+| [UnitCardRecord](UnitCardRecord.md) | 328 | [UI framework](../areas/ui-framework.md) | One unit's card on the menus' unit lists (made by sub_140115024). |
 | [UnitEditorRange](UnitEditorRange.md) | 8 | [UI framework](../areas/ui-framework.md) | One row of the UnitEditorRanges tables. |
 | [UnitEditorWidget](UnitEditorWidget.md) | 24 | [UI framework](../areas/ui-framework.md) | One row of the UnitEditorWidgets tables. |
 | [UnitEquipPanel](UnitEquipPanel.md) | 2904 | [UI framework](../areas/ui-framework.md) | The Equip & Abilities card of the Status screen (at the Status addon +968): 12 row records, the radio-button menu that reports the pointer, the copy of the request it shows, and the cursor row. |
@@ -616,6 +623,8 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [UnitSaveRecord](UnitSaveRecord.md) | 600 | [Unit data](../areas/unit-data.md) | A unit as the save keeps it (54 records at g_UnitSaveData; copied whole into the save slot at +1304 + 600 n). |
 | [UnitSaveRecordEggFields](UnitSaveRecordEggFields.md) | 600 | [Unit data](../areas/unit-data.md) | The save record bytes that make a monster an egg (g_UnitSaveData, 600 bytes per record). |
 | [UnitSummaryRecord](UnitSummaryRecord.md) | 100 | [UI framework](../areas/ui-framework.md) | The 100-byte unit summary built by sub_1402C1628 and kept by the status screen at +7264 (copied by StatusScreen_SetSummary). |
+| [UnitTagBlock](UnitTagBlock.md) | 1000 | [UI framework](../areas/ui-framework.md) | The parts of one unit's tag on the field (name, HP bar, status icon, KO count, balloon). |
+| [UnitTagEntry](UnitTagEntry.md) | 448 | [UI framework](../areas/ui-framework.md) | What one unit's tag is to show. |
 | [UnitVoiceEntry](UnitVoiceEntry.md) | 48 | [Event system](../areas/event-system.md) | The object (at +16 of a 72-byte list node) that plays the menu and deployment voice lines of one voice pattern. |
 | [UnitWorkRecord](UnitWorkRecord.md) | 512 | [Unit data](../areas/unit-data.md) | The working copy of a unit: the 21 battle units (g_BattleUnits) and temporary copies for previews and the job screens. |
 | [WeaponHitSoundCuesRow](WeaponHitSoundCuesRow.md) | 1 | [Battle](../areas/battle.md) | One row of BattleWeaponHitSoundCues. |

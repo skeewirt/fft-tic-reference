@@ -18,6 +18,8 @@ Shows the newest entry of the battle message queue: sets the battle state to 47 
 - V: otherwise it decrements the count and dispatches the entry at the old count - 1, so the queue is shown last in, first out.
 - V: BattleMsg_Dispatch kind 17 with code 39 and value 127 writes text token 0x5099 (C_Mes_Id_Sample row 10153, '<string=lstr0> CT dropped to 0') into menu step 50's token word (0x140809FA2) and starts BattleMenu_RunStep through sub_140238360, which reads the word later as a scene task (seen live 2026-12-09 with a hardware watch: written at 0x1402390FB, read at 0x14023828B).
 - V: then clears dword_140D3A844.
+- V (2026-12-26): one target can put up to 18 lines in the queue (11 kinds, then up to 7 of things stolen or broken); the queue is taken from its end, so the last target's lines come first, and a full queue drops what does not fit.
+- V (2026-12-26): of an entry (BattleMsgQueueEntry) the bytes +2 to +7 are neither written nor read.
 
 ## State touched
 
@@ -28,6 +30,7 @@ Shows the newest entry of the battle message queue: sets the battle state to 47 
 ## Referenced by
 
 - Called by: [sub_140210AF0](sub_140210AF0.md)
+- Observed behaviours: [CodeThatGoesOverAnActionsTargetsWorksWithSixteen](../behaviors/CodeThatGoesOverAnActionsTargetsWorksWithSixteen.md)
 
 ## Notes
 

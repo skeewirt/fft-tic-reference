@@ -18,6 +18,7 @@ Carries out the phase word of an emitter phase of the main timeline as it starts
 - V: bit 0x10 queues the unit's result label (ResultLabel_QueueFromUnit: the damage or healing number); bit 0x20 applies its status visuals (SceneUnit_ApplyStatusVisuals) and plays the reaction voice when Unit_ReactionVoiceAllowed allows; bit 0x40 the reaction (Unit_ReactionVoiceAllowed, sub_14026A7B8).
 - V: bits 8..15, when not 0, go to sub_140272A04(unit, value), which stores value + 1 in the unit's scene object word arg1; bits 0..2 = s attach effect callback slot s - 1 (ctx +224 + 8 (s - 1) = qword_1411A37E8[s - 1], its state byte ctx +38 + s - 1 = 1).
 - V (seen live 2026-12-05): moving the Potion's phase with word 48 (bits 0x10 and 0x20) from frame 34 to frame 90 of its main timeline made the ability's status label show about two seconds after the sparkles instead of during them.
+- V (2026-12-26): bit 0x40 calls sub_14026A7B8: how the unit takes the hit.
 
 ## State touched
 

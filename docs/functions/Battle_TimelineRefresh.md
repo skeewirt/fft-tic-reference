@@ -31,6 +31,8 @@ Refreshes the Combat Timeline panel: builds the forecast, copies it into `g_Turn
   otherwise the unit byte `+0x41` (the status fill's `wt` field; `sub_140226CA0` fills it from unit `+0x41`, or
   100 when `+0x1B8` is set) (`sub_1400E4E74`, I for the exact widget).
 - V: reads `g_BattleState` (`0x140C6B1CC`) twice: value 39 is part of the entry early-out, and value 91 (the focus camera) skips the per-unit header refresh. The normal timeline screens 90 and 97 reach this refresh through the main loop.
+- V (2026-12-26): nine units (0x140782A30) and nine ability bytes (0x140782A60) keep what the strip last drew. The ability byte of a turn is not set by TurnList_Build, so the strip is at times drawn again with nothing changed.
+- V (2026-12-26): bits of the mask are set for one unit by sub_14026A7B8 (0x14026AA3E) and for all 21 in the battle's frame (0x140211AEB, 0x140213955).
 
 ## State touched
 
@@ -40,7 +42,7 @@ Refreshes the Combat Timeline panel: builds the forecast, copies it into `g_Turn
 
 - Appears in flows: [BattleTimelineCameraFlow](../flows/BattleTimelineCameraFlow.md)
 - Called by: [Battle_TimelineFocusCamera](Battle_TimelineFocusCamera.md)
-- Observed behaviours: [NameNumberReaders](../behaviors/NameNumberReaders.md)
+- Observed behaviours: [NameNumberReaders](../behaviors/NameNumberReaders.md), [TurnOrderListsAreCopiedNotShared](../behaviors/TurnOrderListsAreCopiedNotShared.md)
 
 ## Notes
 

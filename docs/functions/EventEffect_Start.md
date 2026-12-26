@@ -18,6 +18,8 @@ Starts the effect an event script asked for: builds a small request record, fill
 - V: calls Effect_SelectForAbility(0, effect word, record); the effect word is passed unchanged as an int: 512 and up an entry of g_EffectNumberPseudo, below that an ability number.
 - V: the effect is loaded and then waits (dword_1418732C8 = 1) until EventFlagWait_Task (event instruction 0x8B) sets that to 2.
 - V: its only code caller is the event effect starter sub_14023A0B4, which reads the word at 0x140D40930 with a sign extension and passes it on (the address is the caller's: this body never touches it).
+- V (2026-12-26): the fourth argument is the target's drawing slot. The caster is the same slot with effect 220 or a second argument other than 0, else drawing slot 0.
+- V (2026-12-26): a reference that names no unit reaches it as 2000; only the low byte is kept, so the effect asks for drawing slot 208, which no battle has.
 
 ## State touched
 

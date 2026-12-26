@@ -1494,6 +1494,24 @@
       },
       "doc": "docs/functions/Ai_TakeLowestTargetTile.md"
     },
+    "Ai_TicksToUnitTurn": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 40,
+            "mnemonics": "sha256:d10c6e09c8a9a030a223afbf7308b135a31c5dd29e2fa61b02c95989c360b11f",
+            "size": 131
+          },
+          "nargs": 1,
+          "rva": "0x38e2ac",
+          "size": 131
+        }
+      },
+      "doc": "docs/functions/Ai_TicksToUnitTurn.md"
+    },
     "Ai_TileAllowsChosenAction": {
       "area": "battle",
       "builds": {
@@ -3456,6 +3474,24 @@
       },
       "doc": "docs/functions/BattleMenu_RunStep.md"
     },
+    "BattleMenus_ListUnits": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:65365e14e6103f01784dfc4bfb0946e72efcd8d706e25625dbc3aeb047f1b0dc",
+            "insn_count": 48,
+            "mnemonics": "sha256:c236cb3200e5a84fc737e849422723c22b42f93107b368fae9226c3a6409a884",
+            "size": 537
+          },
+          "nargs": 0,
+          "rva": "0x360780",
+          "size": 537
+        }
+      },
+      "doc": "docs/functions/BattleMenus_ListUnits.md"
+    },
     "BattleMessage_TickVoiceDelay": {
       "area": "battle",
       "builds": {
@@ -4266,6 +4302,24 @@
       },
       "doc": "docs/functions/BattleState_AllowsMouseSelect.md"
     },
+    "BattleState_ShowGrowth": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 9,
+            "calls": "sha256:d2d09eed9e319772413d88f9bcdd95772e662bbf86c8f8f9ce6a424369cf320f",
+            "insn_count": 48,
+            "mnemonics": "sha256:bc13f5b54041e87795d3f21ce9d91ddd40f225dae43ce8a0bc9f236d69cb04a1",
+            "size": 293
+          },
+          "nargs": 3,
+          "rva": "0x205f28",
+          "size": 293
+        }
+      },
+      "doc": "docs/functions/BattleState_ShowGrowth.md"
+    },
     "BattleTask_ActorForecastPanel": {
       "area": "battle",
       "builds": {
@@ -4482,6 +4536,24 @@
       },
       "doc": "docs/functions/BattleUnitEditor_SceneTask.md"
     },
+    "BattleUnitNames_WriteList": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:cfb6a66352699613f09b33e9a41be517fa6bd5762907459d88b11650d97d8089",
+            "insn_count": 32,
+            "mnemonics": "sha256:c8c2a6e5fc63cb2c5c65fa28f26a5f478c0cbc5faa6a4235616822406a1bae21",
+            "size": 113
+          },
+          "nargs": 0,
+          "rva": "0x226c2c",
+          "size": 113
+        }
+      },
+      "doc": "docs/functions/BattleUnitNames_WriteList.md"
+    },
     "BattleUnit_BuildCursorRecord": {
       "area": "battle",
       "builds": {
@@ -4661,6 +4733,24 @@
         }
       },
       "doc": "docs/functions/BattleVoice_AssignSharedPattern.md"
+    },
+    "BattleVoice_BindUnits": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:f633668e9c72818f9cf3048112553995c1734e520ded52d0a721be298dc53c3f",
+            "insn_count": 19,
+            "mnemonics": "sha256:b1b61341deeb80d1d9fbe75ef93de7a1541d8555c13e64499228471973e738f1",
+            "size": 81
+          },
+          "nargs": 1,
+          "rva": "0x1ea4d8",
+          "size": 81
+        }
+      },
+      "doc": "docs/functions/BattleVoice_BindUnits.md"
     },
     "BattleVoice_IsSuppressed": {
       "area": "battle",
@@ -18499,6 +18589,24 @@
         }
       },
       "doc": "docs/functions/EventUnitObject_ApplyId.md"
+    },
+    "EventUnitRows_Reset": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:64825e38336a33e7062e9a2a1d68f25dcc9f0807f7510a7f5c64bb03fe2868ea",
+            "insn_count": 31,
+            "mnemonics": "sha256:c9ba88cec0ee3a22fbbd0fe333f9af4569f76cae03a6820f76a1fa72ccbe4573",
+            "size": 119
+          },
+          "nargs": 0,
+          "rva": "0x236300",
+          "size": 119
+        }
+      },
+      "doc": "docs/functions/EventUnitRows_Reset.md"
     },
     "EventUnitStatus_ApplyTask": {
       "area": "event-system",
@@ -41183,6 +41291,24 @@
       },
       "doc": "docs/functions/SceneObject_FindByUnitIndex.md"
     },
+    "SceneObject_GetDirection16": {
+      "area": "graphics",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:cdb9a74ace07ff4056ded9832e9a47200c8d0970ff8d2a84c7463a8d6ac9b5f8",
+            "insn_count": 18,
+            "mnemonics": "sha256:1054706dd3af1ed28ef6314b9355efd46179f57dd36594d3de4e7cc6beb2d891",
+            "size": 51
+          },
+          "nargs": 1,
+          "rva": "0x272ae0",
+          "size": 51
+        }
+      },
+      "doc": "docs/functions/SceneObject_GetDirection16.md"
+    },
     "SceneObject_GetLookHeightBySlot": {
       "area": "battle",
       "builds": {
@@ -47915,6 +48041,42 @@
       },
       "doc": "docs/functions/TurnPanel_HandleChangeDisplay.md"
     },
+    "TurnPanel_RefreshUnit": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:7263724cd5b8165a5371c505bccd74b69f1a0c0c6dee8c8ce12d462806fd35a5",
+            "insn_count": 48,
+            "mnemonics": "sha256:81aca41b076f4c2e9e968441ef837c10b580d52e5a92a66376675e25a88e7803",
+            "size": 541
+          },
+          "nargs": 1,
+          "rva": "0x216c78",
+          "size": 541
+        }
+      },
+      "doc": "docs/functions/TurnPanel_RefreshUnit.md"
+    },
+    "TurnPanel_ResetRows": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:5a4ad37d13fab24addfe3b0ca0d233784c7ca2760c1fb94a2a68ad920b2ffe1a",
+            "insn_count": 29,
+            "mnemonics": "sha256:06c471afd7ae4f8a99afef0ad8b13f35473e8f90398bfa20c8459fd75b64be16",
+            "size": 114
+          },
+          "nargs": 0,
+          "rva": "0x216c04",
+          "size": 114
+        }
+      },
+      "doc": "docs/functions/TurnPanel_ResetRows.md"
+    },
     "TurnPanel_SetTag": {
       "area": "battle",
       "builds": {
@@ -51964,6 +52126,24 @@
       },
       "doc": "docs/functions/UnitEquipPanel_StepCursor.md"
     },
+    "UnitFlytext_HideLabels": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 15,
+            "mnemonics": "sha256:dc523a08726af37c2b53c3df9feba7d05d960d250cfc954bf3a6b71b4a9f2dfb",
+            "size": 60
+          },
+          "nargs": 2,
+          "rva": "0x14b47c",
+          "size": 60
+        }
+      },
+      "doc": "docs/functions/UnitFlytext_HideLabels.md"
+    },
     "UnitHelpMessage_Find": {
       "area": "battle",
       "builds": {
@@ -52197,6 +52377,42 @@
         }
       },
       "doc": "docs/functions/UnitSprite_DepthSort.md"
+    },
+    "UnitTag_LightOff": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:d74c86dfc77f40111be0ad2dcd9f4ff4b92b4d175f51ed687f302e3019d5cef9",
+            "insn_count": 22,
+            "mnemonics": "sha256:c22d859c6be3269316020c526e517e7a1d3e9c1806f9123b18f77b8b0ac22226",
+            "size": 87
+          },
+          "nargs": 2,
+          "rva": "0x1018e0",
+          "size": 87
+        }
+      },
+      "doc": "docs/functions/UnitTag_LightOff.md"
+    },
+    "UnitTag_LightOn": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:f5532c31fd2190bd743e572af4628a964b37d06e71a8d1f43b9e9bf8b1d29d91",
+            "insn_count": 44,
+            "mnemonics": "sha256:00e0181f10050106711faf240a8441b7f3a568be29a3d68aadd4ee3698b835d1",
+            "size": 182
+          },
+          "nargs": 3,
+          "rva": "0x1eaaf8",
+          "size": 182
+        }
+      },
+      "doc": "docs/functions/UnitTag_LightOn.md"
     },
     "UnitVoiceEntry_Create": {
       "area": "event-system",

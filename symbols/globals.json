@@ -3708,6 +3708,15 @@
       },
       "doc": "docs/globals/tbl_ProjectileEffectKinds.md"
     },
+    "tbl_SceneGroupSlotOrder": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x6720c0"
+        }
+      },
+      "doc": "docs/globals/tbl_SceneGroupSlotOrder.md"
+    },
     "tbl_SceneSlotPermutations": {
       "area": "",
       "builds": {

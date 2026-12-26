@@ -2,9 +2,9 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 245, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 7, Flows: 7, Observed behaviours: 84, Tables: 47.
+Functions: 246, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 7, Flows: 7, Observed behaviours: 84, Tables: 47.
 
-## Functions (245)
+## Functions (246)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -149,6 +149,7 @@ Functions: 245, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [Sampler_DescFromWord](../functions/Sampler_DescFromWord.md) | `0x140068D54` | Decodes a 32-bit packed sampler word (the words kept in the draw state at +5704 + 4 * slot) into a D3D12 static sampler description. |
 | [SamplerCache_Get](../functions/SamplerCache_Get.md) | `0x14004BA58` | Finds a run of sampler state words in the cache (or adds it, building the samplers) and returns its index. |
 | [SceneObject_FindByUnitIndex](../functions/SceneObject_FindByUnitIndex.md) | `0x140260ABC` | Walks the scene object list and returns the object whose battle unit record has the given unit index, or null. |
+| [SceneObject_GetDirection16](../functions/SceneObject_GetDirection16.md) | `0x140272AE0` | The way the unit in a drawing slot faces, in sixteenths of a turn. |
 | [SceneUnit_ApplyStatusTint](../functions/SceneUnit_ApplyStatusTint.md) | `0x140269330` | Gives a scene unit its colours: a status tint chosen from the unit's flag dword, or the plain row with the ambient light when no tint flag is set. |
 | [SceneUnit_ApplyStatusVisuals](../functions/SceneUnit_ApplyStatusVisuals.md) | `0x1401FAF54` | Applies a scene unit's status visual set / clear masks and redraws the pose. |
 | [SceneUnit_BuildFromQueueEntry](../functions/SceneUnit_BuildFromQueueEntry.md) | `0x14026EB74` | Builds the scene unit of one look queue entry: takes a scene-unit slot, claims the look pool record of the sprite, picks the palette row, loads the pool's palette and frames, sets the HD sheet slot and links the unit... |
@@ -254,7 +255,7 @@ Functions: 245, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [WinRec_SetRect](../functions/WinRec_SetRect.md) | `0x140379AAC` | Fills one window record from a rectangle and a texture page number, derives the page's packed texture word, and finishes through `sub_1402B4F0C` with the rectangle's width and height. |
 | [WinRec_SetSource](../functions/WinRec_SetSource.md) | `0x140379D34` | Fills a window record's texture source fields from a packed source descriptor, a flags value and an extra qword. |
 
-## Structures (68)
+## Structures (69)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
@@ -312,6 +313,7 @@ Functions: 245, Structures: 68, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [RenderContext](../structs/RenderContext.md) | 6032 | The per-thread draw state every pass fills before it packs a command: sort key, clip rectangle, render target, blend and raster words, vertex/index buffers and three binding tables (constant buffers, textures... |
 | [Renderer](../structs/Renderer.md) |  | The renderer object (global g_Renderer): output size, the render-target table and the per-type target slot tables, and the UI manager. |
 | [RgbaColourRow](../structs/RgbaColourRow.md) | 4 | One row of GfxColourCubePalette. |
+| [SceneSlotDrawBlock](../structs/SceneSlotDrawBlock.md) | 1104 | What the Enhanced renderer keeps for the 16 drawing slots: depth boxes, a light and a highlight each. |
 | [SceneSpriteFaceRow](../structs/SceneSpriteFaceRow.md) | 4 | One face number. |
 | [SceneUnitLutBlock](../structs/SceneUnitLutBlock.md) | 20 | The block of a scene unit object at +960..+979 that sub_14027032C fills from the CharShape row and its CharShapeShadowSize and CharShapeLUTParam rows (through CharaRender_LookupLutParams). |
 | [SceneUnitSlot](../structs/SceneUnitSlot.md) | 1352 | One of the 16 scene-unit records at 0x140D30038 (stride 0x548) that SceneUnit_BuildFromQueueEntry builds for a queued unit; the code addresses it by the pointer it returns, the in-use dword sits 8 bytes before that... |

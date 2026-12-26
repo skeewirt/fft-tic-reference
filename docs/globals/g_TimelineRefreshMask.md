@@ -10,6 +10,10 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 Combat Timeline refresh mask: -1 = full rebuild (Battle_TimelineRefresh), bit n = refresh unit n (Battle_UnitStatusFill); set to -1 when the battle state's row asks for a timeline refresh
 
+## Referenced by
+
+- Observed behaviours: [TurnOrderListsAreCopiedNotShared](../behaviors/TurnOrderListsAreCopiedNotShared.md)
+
 ## Open questions
 
 None recorded.

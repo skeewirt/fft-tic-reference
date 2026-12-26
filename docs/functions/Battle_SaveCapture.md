@@ -23,6 +23,7 @@ Captures the battle state into the autosave battle payload: the scene variables,
 - V: the routine writes 127 fields in all and is the only producer of the battle payload.
 - I: the sparse copy is a memory capture rather than a field-by-field serialiser, because whole buffers are moved verbatim.
 - ?: the mode argument meaning; only its store was seen.
+- V (2026-12-26): it runs in the battle states 74 (after Commence) and 75 (a turn begins) only, never between an action's result and its end (states 43 to 47). The drawing objects are copied with their result records, so the last action's target count and list go with them.
 
 ## State touched
 

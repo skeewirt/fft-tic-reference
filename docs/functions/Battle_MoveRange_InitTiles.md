@@ -22,6 +22,7 @@ Clears the range marks, gives every tile its movement flag byte (slope, standabl
 - V: a blocker whose unit record byte +0 is 73 turns its tile into blocked: bits 0x10 and 0x80 of the old flags are dropped and 0x80 is set (the mask is built in a register).
 - V: mode 1: the start tile (x + 256 * layer + width * y of the scratch) gets budget Move + 1, climb byte 0, flag 0x01, and the pending byte = Move + 1; the direction count is 8 and the variant count 4. When the start tile has flag 0x20 the direction count is 36 and the mount's own mark record (512 + its index) is seeded too.
 - V: with mode bit 0 the tile count g_MoveRangeTileCount is zeroed.
+- V (2026-12-26): the unit's number in a blocker entry (bits 0..4 of byte +3) is read here for one test only, the record's byte +0 = 73.
 
 ## State touched
 
@@ -31,7 +32,7 @@ Clears the range marks, gives every tile its movement flag byte (slope, standabl
 ## Referenced by
 
 - Called by: [Battle_MovePath_Build](Battle_MovePath_Build.md), [Battle_MoveRange_Build](Battle_MoveRange_Build.md)
-- Observed behaviours: [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md), [MoveRangeRules](../behaviors/MoveRangeRules.md), [TheMoveRangeListsSixteenOtherUnits](../behaviors/TheMoveRangeListsSixteenOtherUnits.md), [UnitThatBlocksItsAlliesInMoveRanges](../behaviors/UnitThatBlocksItsAlliesInMoveRanges.md)
+- Observed behaviours: [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md), [MoveRangeRules](../behaviors/MoveRangeRules.md), [SomeUnitNumbersShareTheirByteWithFlags](../behaviors/SomeUnitNumbersShareTheirByteWithFlags.md), [TheMoveRangeListsSixteenOtherUnits](../behaviors/TheMoveRangeListsSixteenOtherUnits.md), [UnitThatBlocksItsAlliesInMoveRanges](../behaviors/UnitThatBlocksItsAlliesInMoveRanges.md)
 
 ## Notes
 

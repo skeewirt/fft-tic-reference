@@ -27,16 +27,19 @@ Resolves the unit's queued action against its targets and fills the scene object
 - V (2026-12-24, seen live): the effect word is taken as it is: 512 to 548 select the event effects 450 to 486 (g_EffectNumberPseudo). In an action, word 514 (effect 459) left the battle in state 45 for good; word 513 (effect 458) ended by itself.
 - V (2026-12-06): the summary's target list is 16 bytes (+2..+17, 0xFF after the last), the first 16 entries of that list; byte +1 is the count of them, so it is never above 16.
 - V (2026-12-06, seen live): Battle_ApplyCasterResult applies g_CasterResultBlock to the caster at the action's end (BattleAct_EndStep), after every target's result, so what the block holds lands on the caster with its labels; the AI's simulation (Ai_SimulateActionOnTargets) applies it after each build too.
+- V (2026-12-26): when the byte 0x1407B0792 is a unit's number and either the word 0x1407B076A is not 0 or the byte 0x1407B0790 has bit 7, every tile mark is cleared and only that unit's tile is marked, so the action has that one unit.
+- V (2026-12-26): a result is worked out for every unit of the list; the cut to the first 16 comes after that (0x140281EEA).
 
 ## State touched
 
 - Calls: [BattleAction_GetRangeInfo](BattleAction_GetRangeInfo.md), [Battle_BuildTargetList](Battle_BuildTargetList.md), [Battle_ResolveAction](Battle_ResolveAction.md), [Action_SetWeaponItem](Action_SetWeaponItem.md), [sub_140281A64](sub_140281A64.md)
+- Writes: [ActionResultSummary.targets](../structs/ActionResultSummary.md#targets), [ActionResultSummary.target_count](../structs/ActionResultSummary.md#target_count)
 
 ## Referenced by
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md)
 - Called by: [Ai_SimulateActionOnTargets](Ai_SimulateActionOnTargets.md), [BattleAct_Step](BattleAct_Step.md)
-- Observed behaviours: [AbilityAreaIsBuiltInOnePlace](../behaviors/AbilityAreaIsBuiltInOnePlace.md), [AnActionAppliesToAtMostSixteenTargets](../behaviors/AnActionAppliesToAtMostSixteenTargets.md), [AnActionsStrikes](../behaviors/AnActionsStrikes.md), [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md), [WeaponAttackStrikes](../behaviors/WeaponAttackStrikes.md)
+- Observed behaviours: [AbilityAreaIsBuiltInOnePlace](../behaviors/AbilityAreaIsBuiltInOnePlace.md), [AnActionAppliesToAtMostSixteenTargets](../behaviors/AnActionAppliesToAtMostSixteenTargets.md), [AnActionsStrikes](../behaviors/AnActionsStrikes.md), [CodeThatGoesOverAnActionsTargetsWorksWithSixteen](../behaviors/CodeThatGoesOverAnActionsTargetsWorksWithSixteen.md), [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md), [WeaponAttackStrikes](../behaviors/WeaponAttackStrikes.md)
 
 ## Notes
 

@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-417 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+418 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -418,6 +418,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [tbl_HdFixedSheetKeys](tbl_HdFixedSheetKeys.md) | `0x140722930` | `uint32[7][5]` | Content keys of the fixed HD sheet requests: row = the request kind, column = DWORD2(xmmword_142E7FC70) - 1 (sub_140418A48); a second copy at 0x1407229C0 serves when the language record's +8 is 0. |
 | [tbl_ObtainedBookIds](tbl_ObtainedBookIds.md) | `0x140671EF0` | `UI system` | 5 dwords: the item-obtained ids that stand for books; ItemObtainedPanel_Fill reads the Book row (id - 17) for them and a Collection row (table 121) for every other id. |
 | [tbl_ProjectileEffectKinds](tbl_ProjectileEffectKinds.md) | `0x140673678` | `battle effects` | uint8[24]: per weapon animation type (scene unit +0x152), the effect kind of the projectile BattleAnim_PickProjectile queues (stock 11 -> 3, 12 -> 1, the rest 0) |
+| [tbl_SceneGroupSlotOrder](tbl_SceneGroupSlotOrder.md) | `0x1406720C0` | `battle` | 22 words: 0, 4, 8, 12, 16, 20, 1, 5, 9, 13, 17, 21, 2, 6, 10, 14, 18, 3, 7, 11, 15, 19: the order in which the functions that place a group of units in a scene (ScenePlacement_WritePair, sub_140240F34... |
 | [tbl_SceneSlotPermutations](tbl_SceneSlotPermutations.md) | `0x1406736B0` | `battle presentation / animation` | int32[24][4]: the 24 orders of a battle unit's four sprite layers (0 = the body, 1..3 = its other layers), by the unit's word +26 (sequence command 0xFF 0xE2 n sets it). |
 | [tbl_SpritePieceAngles](tbl_SpritePieceAngles.md) | `0x140673850` | `battle presentation / animation` | int16[32], 26 used: the angle of a sprite frame by the angle index in its record (byte 0 >> 3), in 1/4096 of a turn about the unit's ground point: 0, 182, 262, 301, 304, 307, 341, 489, 512, 626, 683, 797, 1024, 1365... |
 | [tbl_StatusBattleSignal](tbl_StatusBattleSignal.md) | `0x140672CC0` | `battle ui` | uint8[40]: the BattleSignal row of each status id (index = id), 0 = no label: ids 2 KO, 21 Chicken and 22 Toad map to 0 (KO's row is 0; Chicken and Toad have labels of their own, 65 / 66); 24 Poison -> 13. |

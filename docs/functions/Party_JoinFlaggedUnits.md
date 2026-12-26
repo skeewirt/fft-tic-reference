@@ -20,6 +20,7 @@ Stores in the party, at once, every battle unit that is marked to join and is no
 - I: a generic unit joined this way and still present when a battle is won is listed for the join screen again.
 - V: instruction 0x43 with 1 is skipped while event variable 508 is set. Before event 78 it first gives the new game's starting items and passes a stored flag (New Game+) as the argument; from event 78 on it passes 0.
 - V (data): the stock scripts 8 and 467 use it; no stock script uses both it and the join screen (instruction 0x78, mode 7).
+- V (2026-12-26): it takes a unit's event number (+401) and looks the record up again by it: of two units with the same number only the first is ever found, so the second is passed over.
 
 ## State touched
 

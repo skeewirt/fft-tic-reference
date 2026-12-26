@@ -24,6 +24,7 @@ Rebuilds the preview of the action a battle unit currently holds: it resets the 
 - V: the tile mask is refreshed through 0x14041FAE0 at the end.
 - I: this is the refresh the battle message system runs when the active unit changes, because its only caller is the battle notification function.
 - ?: what the saved and restored action word at +0x34 protects; the value is written back unchanged.
+- V (2026-12-26): it goes on only when the target list holds exactly one unit, and works with that one.
 
 ## State touched
 

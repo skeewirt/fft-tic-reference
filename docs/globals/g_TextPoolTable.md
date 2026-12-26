@@ -18,6 +18,7 @@ The thirty-two text-pool pointers the generic decoder indexes by a text id's fiv
 ## Referenced by
 
 - Described by tables: [TextPools](../tables/TextPools.md)
+- Read by: [BattleUnitNames_WriteList](../functions/BattleUnitNames_WriteList.md)
 
 ## Open questions
 

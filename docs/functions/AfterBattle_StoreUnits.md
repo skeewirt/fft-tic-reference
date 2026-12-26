@@ -30,6 +30,8 @@ After a won battle, writes the battle's units back to the save records: party an
 - V (seen live 2026-12-13, Sand Rat's Sietch won): a guest with bits 0x01 and 0x10 and no save record went to guest record 52 (the first free of 50..53); +290 and +292 of the record were set after the store.
 - V (seen live 2026-12-13, tested limit): an enemy-side entry given character byte 22 (OverrideEntryData sprite_shape), name key 22 (chara_name) and bit 0x10 was listed while no save record held byte 22; the join screen named it Mustadio, and Recruit stored a save record with byte 22, name key 22 and the entry's job (Archer), which the roster drew with that character's sprite.
 - V (seen live 2026-12-13, Sand Rat's Sietch won): a party unit whose battle record +0x1B5 read 0x80 at the end of the battle was lost: a write watch saw its save record's +1 set to 0xFF at 0x1402C631F, and the unit was gone from the party. In the same pass an enemy-side unit with bit 0x10 and no guest bit was listed and offered on the join screen ('New Party Member', Recruit / Refuse), under its entry's name.
+- V (2026-12-26): it takes a unit's event number (+401) and looks the record up again by it: of two units with the same number the first is worked on twice and the second not at all.
+- V (2026-12-26): the units that offer to join are shown by a page of its own (0x1401442FC), which copies at most 50 numbers.
 
 ## State touched
 

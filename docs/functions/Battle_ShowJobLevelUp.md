@@ -23,6 +23,10 @@ Shows the job level-up banner over the acting unit when its action raised its jo
 
 - Calls: [BattleMsg_Dispatch](BattleMsg_Dispatch.md)
 
+## Referenced by
+
+- Called by: [BattleState_ShowGrowth](BattleState_ShowGrowth.md)
+
 ## Notes
 
 Name is ours. Message 6207 is the unit level-up twin (Battle_ShowUnitLevelUp).
