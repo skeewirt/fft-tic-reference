@@ -34,7 +34,7 @@ Before planning, goes over every unit and every action in the acting unit's acti
 ## Referenced by
 
 - Called by: [Ai_UnitTurnStep](Ai_UnitTurnStep.md)
-- Observed behaviours: [AiDefensiveBuffNeed](../behaviors/AiDefensiveBuffNeed.md), [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md), [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md)
+- Observed behaviours: [AiDefensiveBuffNeed](../behaviors/AiDefensiveBuffNeed.md), [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md), [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md), [TheByteFFhStandsForNoUnit](../behaviors/TheByteFFhStandsForNoUnit.md)
 - Reads tables: [AbilityKind2_ThrowCategory](../tables/AbilityKind2_ThrowCategory.md)
 - Resolves registries: [AbilityAuxFlags4Bits](../registries/AbilityAuxFlags4Bits.md)
 

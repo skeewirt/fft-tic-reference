@@ -36,6 +36,7 @@ the unit's result block at `unit + 0x1BE`.
 - V (seen live 2026-12-03, a unit KO'd for a test with its countdown at 1): the countdown went 1 -> 0 at the unit's next
   turn start and the Crystal or Chest came at the turn start after that; while the unit also had Stop it gained no CT and
   the countdown stayed at 1.
+- V (2026-12-26): the draw at 0x14030F9BC is made at every turn start before anything is asked, also inside a trial of the battle AI: neither Ai_SaveTrialUnits nor Ai_RestoreTrialUnits touches the generator, so what the AI tries out changes the draws that follow.
 
 ## Referenced by
 

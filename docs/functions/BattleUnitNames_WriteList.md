@@ -23,6 +23,10 @@ Writes the names of the battle's 21 units one behind the other into the text lis
 
 - Reads: [g_BattleUnitTable](../globals/g_BattleUnitTable.md), [g_TextPoolTable](../globals/g_TextPoolTable.md)
 
+## Referenced by
+
+- Observed behaviours: [AUnitsNameIsReadToItsEndByte](../behaviors/AUnitsNameIsReadToItsEndByte.md)
+
 ## Notes
 
 Source: exe code read 2026-12-26. 117 bytes, read whole.

@@ -18,7 +18,7 @@ Moves a point by a matrix of Matrix_FromFixed.
 
 ## Referenced by
 
-- Called by: [MapLayer_PlaceCorners](MapLayer_PlaceCorners.md)
+- Called by: [MapLayer_PlaceCorners](MapLayer_PlaceCorners.md), [Scene_ProjectPoint](Scene_ProjectPoint.md)
 
 ## Open questions
 

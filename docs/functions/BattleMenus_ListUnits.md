@@ -26,6 +26,10 @@ Lists the units of the running battle for the menus: one 640-byte menu record fo
 - Calls: [PartyUnit_FillFromWorkRecord](PartyUnit_FillFromWorkRecord.md)
 - Reads: [g_BattleUnitTable](../globals/g_BattleUnitTable.md)
 
+## Referenced by
+
+- Observed behaviours: [EmptyUnitRecordsKeepTheirNumber](../behaviors/EmptyUnitRecordsKeepTheirNumber.md)
+
 ## Notes
 
 Source: exe code read 2026-12-26. UnitWork_BuildForSlot copies the list into the party's (g_PartyUnits).

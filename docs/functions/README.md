@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3537 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3551 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Ai_TrialMoveUnit](Ai_TrialMoveUnit.md) | `0x14038AA68` | [Battle](../areas/battle.md) | Puts the AI's unit on the plan's tile inside a trial run. |
 | [Ai_TryTargetTile](Ai_TryTargetTile.md) | `0x140389D84` | [Battle](../areas/battle.md) | Tests whether the current AI action can be aimed at a tile, including the path rules of line and arc actions. |
 | [Ai_UnitHasRemovableStatus](Ai_UnitHasRemovableStatus.md) | `0x14038D614` | [Battle](../areas/battle.md) | Tells whether `unit` has `status`, not innate, and the acting unit's side can remove it. |
-| [Ai_UnitTurnStep](Ai_UnitTurnStep.md) | `0x14031F130` | [Battle](../areas/battle.md) | Runs one step of an AI-controlled unit's decision (several frames per turn) and, when it is done, writes the chosen move and action. |
+| [Ai_UnitTurnStep](Ai_UnitTurnStep.md) | `0x14031F130` | [Battle](../areas/battle.md) | Decides an AI-controlled unit's turn and writes the chosen move and action. |
 | [Ai_WeighReachTiles](Ai_WeighReachTiles.md) | `0x14038E120` | [Battle](../areas/battle.md) | Weighs every tile of the step's reach set: puts the plan there and runs the turn engine on it. |
 | [AiTiles_Count](AiTiles_Count.md) | `0x14038C7B8` | [Battle](../areas/battle.md) | Counts the tiles of an AI tile set on the map. |
 | [AiTiles_TakeRandom](AiTiles_TakeRandom.md) | `0x14038C688` | [Battle](../areas/battle.md) | Takes one tile of a set at random: the count-th draw of the generator decides which. |
@@ -127,11 +127,13 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_BuildEntryUnits](Battle_BuildEntryUnits.md) | `0x14030428C` | [Unit data](../areas/unit-data.md) | Builds the battle units of the current battle from its 16 entries: fetches the entry block, lets the battle's OverrideEntryData rows overwrite the entries, then places the units. |
 | [Battle_BuildRosterTeam](Battle_BuildRosterTeam.md) | `0x140270CE4` | [Battle](../areas/battle.md) | Fills the live 21-slot battle unit table (`g_BattleUnitTable`, `0x141853CE0`, stride 512) from a 5-entry spawn list, one team at a time. |
 | [Battle_BuildTargetList](Battle_BuildTargetList.md) | `0x140282754` | [Battle](../areas/battle.md) | Lists the battle slots of the units that stand on the marked tiles of an action. |
+| [Battle_CheckEventsForNoUnit](Battle_CheckEventsForNoUnit.md) | `0x1402025E0` | [Event system](../areas/event-system.md) | Runs the battle's event check when no unit's turn stands behind it. |
 | [Battle_CheckOutcome](Battle_CheckOutcome.md) | `0x14030FC00` | [Battle](../areas/battle.md) | The stock win / lose test of a battle: 0 = won, 1 = goes on, -1 = lost. |
 | [Battle_CommandTask](Battle_CommandTask.md) | `0x140202B08` | [Battle](../areas/battle.md) | The per-frame player battle command task: advances the turn engine, claims the active unit, and puts up the command menu (Move / Abilities / Wait / Status) or hands the unit to the AI. |
 | [Battle_EndWithResult](Battle_EndWithResult.md) | `0x1402077BC` | [Battle](../areas/battle.md) | Stores how battle main is to end and puts the battle state that leads there. |
 | [Battle_EnterEventState](Battle_EnterEventState.md) | `0x1402024A8` | [Battle](../areas/battle.md) | Puts the battle into its event state after an event script was started: battle state 52, the event camera block reset, and the event pause overlay object created when there is none. |
 | [Battle_FallDamage](Battle_FallDamage.md) | `0x140309540` | [Battle formulas](../areas/formulas.md) | The damage a knocked-back unit takes from the fall: (fall / 2 - Jump) x max HP / 10, at most 999. |
+| [Battle_FindFreeTileNear](Battle_FindFreeTileNear.md) | `0x140283784` | [Battle](../areas/battle.md) | Finds a tile near a unit where it can be put down, and keeps it from being given twice. |
 | [Battle_FindRecordByPartyIndex](Battle_FindRecordByPartyIndex.md) | `0x1403033CC` | [Unit data](../areas/unit-data.md) | Finds the battle record of a party record. |
 | [Battle_FindUnitNodeAt](Battle_FindUnitNodeAt.md) | `0x140260824` | [Battle](../areas/battle.md) | Returns the scene object for a unit standing at a tile coordinate, preferring the current actor when several objects match. |
 | [Battle_GetEntryBlock](Battle_GetEntryBlock.md) | `0x14028416C` | [Unit data](../areas/unit-data.md) | The 16 spawn entries (40 bytes each, 640 bytes) of the current battle inside the loaded entry data. |
@@ -318,6 +320,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleUI_SetZodiacPercent](BattleUI_SetZodiacPercent.md) | `0x1400E52CC` | [Battle](../areas/battle.md) | Puts the zodiac percent of a class (the figure beside the hit chance) into the battle panel text. |
 | [BattleUnit_BuildCursorRecord](BattleUnit_BuildCursorRecord.md) | `0x140281248` | [Battle](../areas/battle.md) | Builds the seven-byte cursor record a unit contributes to the targeting display: slot and flags, level, terrain height and the tile the cursor should sit on. |
 | [BattleUnit_BuildJobRecord](BattleUnit_BuildJobRecord.md) | `0x1400FCF80` | [Job data](../areas/job-data.md) | Builds the 148-byte job record of battle unit `slot` for the battle panels: its job, levels and JP, through JobRecord_FromJobId. |
+| [BattleUnit_GetControlKind](BattleUnit_GetControlKind.md) | `0x1400FC904` | [Battle](../areas/battle.md) | Tells the menus who plays a battle unit: the player, the other side, a guest, or the player's unit under an Auto-battle order. |
 | [BattleUnit_GetTargetTile](BattleUnit_GetTargetTile.md) | `0x140280FB4` | [Battle](../areas/battle.md) | Gives a battle unit's tile number and whether an area should leave it out. |
 | [BattleUnit_RevealOnField](BattleUnit_RevealOnField.md) | `0x1402718CC` | [Battle](../areas/battle.md) | Puts a battle unit record that is off the field onto it, without building anything: the record must already exist. |
 | [BattleUnit_SetStatusVisual](BattleUnit_SetStatusVisual.md) | `0x1401FB064` | [Battle](../areas/battle.md) | Sets or clears a status's visual bits on the unit's scene object: the tint / pose word or the sprite-change word. |
@@ -2275,6 +2278,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [ScenarioText_LoadForEvent](ScenarioText_LoadForEvent.md) | `0x1401DAE20` | [Event system](../areas/event-system.md) | Loads the dialogue text file(s) of an event before its script runs (EventScript_LoadIntoBuffer calls it when g_ShopModeGate is 1). |
 | [ScenarioText_ReleaseAll](ScenarioText_ReleaseAll.md) | `0x1401DB06C` | [Event system](../areas/event-system.md) | Releases every loaded scenario text resource and clears the list. |
 | [Scene_Init](Scene_Init.md) | `0x14037F510` | [Application and startup](../areas/app-startup.md) | The scene-global reset: it seeds the scene flags, task stack and page buffer, then starts the title path directly for a non-zero mode or through the opening bootstrap for mode 0. |
+| [Scene_ProjectPoint](Scene_ProjectPoint.md) | `0x1400D31CC` | [Graphics](../areas/graphics.md) | Works out where a point of the battlefield lies on the screen. |
 | [Scene_StartMusic](Scene_StartMusic.md) | `0x1402FC484` | [Event system](../areas/event-system.md) | At a scene start, keeps the running music when the scene's track is the one already playing, otherwise starts the scene's tracks. |
 | [SceneCallback_Dispatch](SceneCallback_Dispatch.md) | `0x1402F7D1C` | [Event system](../areas/event-system.md) | Calls the callback in the global function pointer `qword_140D40940` for modes 0 to 5. |
 | [SceneColourPair_WriteVertexColours](SceneColourPair_WriteVertexColours.md) | `0x14024A6E8` | [Battle](../areas/battle.md) | Writes the scene's two-colour pair (qword_14114A4E8) into the colour entries of four vertices of a render block, a two-colour vertical gradient. |
@@ -2337,9 +2341,12 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_FillSpriteRecord](SceneUnit_FillSpriteRecord.md) | `0x1402C2520` | [Graphics](../areas/graphics.md) | Builds a work record from the selector-scene unit entry named by the object's byte +180 and fills the object's sprite record (+188) with its preview shape. |
 | [SceneUnit_FrameRecord](SceneUnit_FrameRecord.md) | `0x14026AC58` | [Battle](../areas/battle.md) | Picks the record of one frame of a battle unit's sprite: the plain one, or its variant for a unit standing in water. |
 | [SceneUnit_GetDrawPoint](SceneUnit_GetDrawPoint.md) | `0x140261F60` | [Battle](../areas/battle.md) | Writes the point a battle unit's sprite is drawn at, in the scene unit's classic units: its position plus the offsets its sequence and its other motion add. |
+| [SceneUnit_IsOnScreen](SceneUnit_IsOnScreen.md) | `0x1400CB780` | [Graphics](../areas/graphics.md) | Tells whether a drawn unit is on the screen, by the place the old picture gave it. |
 | [SceneUnit_LandWeaponStrike](SceneUnit_LandWeaponStrike.md) | `0x1401FAEE8` | [Battle](../areas/battle.md) | A shot or thrown thing reaches its target: the blow's sound, the target's reaction, its result label and the hit effect. |
+| [SceneUnit_LetRiderGo](SceneUnit_LetRiderGo.md) | `0x1401FB338` | [Battle](../areas/battle.md) | Takes a rider off its mount in the picture, without refreshing the two units' status visuals. |
 | [SceneUnit_LoadExtraPage](SceneUnit_LoadExtraPage.md) | `0x14026C2E8` | [Graphics](../areas/graphics.md) | Gives a scene unit one of the two extra sprite pages for its second-sheet frames (special poses such as a punch) and points that page's HD sheet slot at the unit's second sheet entry. |
 | [SceneUnit_MeasureRange](SceneUnit_MeasureRange.md) | `0x1403130C4` | [Event system](../areas/event-system.md) | The callback that opcode 0x87 installs in the global qword_140D40940: it measures a scaled distance from a source unit to a target unit, or to a fixed three-word point when no target unit has a preview index, and... |
+| [SceneUnit_MountAtMoveEnd](SceneUnit_MountAtMoveEnd.md) | `0x1401FD2D0` | [Battle](../areas/battle.md) | At the end of a drawn unit's walk: a unit that ends on a mount gets on it, a mount that walked with a rider keeps it. |
 | [SceneUnit_MoveAlongFacing](SceneUnit_MoveAlongFacing.md) | `0x14026B2CC` | [Battle](../areas/battle.md) | Shifts a unit's sprite offset forward along its facing by a signed amount (a sprite sequence step). |
 | [SceneUnit_Oscillate120](SceneUnit_Oscillate120.md) | `0x140240A78` | [Event system](../areas/event-system.md) | Runs a 120-frame sequence on one unit: a callback, a helper call, two SceneUnit_ResetAndQueue4 calls with +31 and then -31, waits of 10, 50 and 60 frames, and a final clear of two bytes of the unit's preview record. |
 | [SceneUnit_PlayWeaponSound](SceneUnit_PlayWeaponSound.md) | `0x140269554` | [Battle](../areas/battle.md) | Plays the sound of the unit's weapon: its swing (which = 0) or the sound of the blow on each target (which = 1). |
@@ -2350,6 +2357,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_ResetFields](SceneUnit_ResetFields.md) | `0x140272E98` | [Event system](../areas/event-system.md) | Resets the state fields of one unit node and calls the partner release routine on it. |
 | [SceneUnit_RunPlacement](SceneUnit_RunPlacement.md) | `0x140269074` | [Event system](../areas/event-system.md) | Runs the placement setup for one scene object record, using the record's bytes 8 to 11 to choose a table entry and a position table. |
 | [SceneUnit_RunRebuild](SceneUnit_RunRebuild.md) | `0x14026A048` | [Battle](../areas/battle.md) | Carries out a waiting change of a unit on the field: the malboro transformation, or a queued reset motion. |
+| [SceneUnit_SeatRider](SceneUnit_SeatRider.md) | `0x1401FB254` | [Battle](../areas/battle.md) | Puts one drawn unit on another: a rider on its mount. |
 | [SceneUnit_SetFlag12C](SceneUnit_SetFlag12C.md) | `0x14026CA00` | [Event system](../areas/event-system.md) | The body of opcode 0xA9: clears bit 0x40 of the unit's byte +0x12C (300) and sets it again to bit 0 of byte +8 of the table 305 row selected by the unit's byte +345, when that row exists. |
 | [SceneUnit_SetFlag156](SceneUnit_SetFlag156.md) | `0x14027322C` | [Event system](../areas/event-system.md) | Marks a unit's flag byte at +0x156 as set (0 during event 54) and clears two of its state words. |
 | [SceneUnit_StartAfterimage](SceneUnit_StartAfterimage.md) | `0x140266728` | [Battle](../areas/battle.md) | Turns on a unit's afterimage trail: six copies of its sprite that follow its moves. |
@@ -2375,6 +2383,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [ScionLabel_Resolve](ScionLabel_Resolve.md) | `0x1401D9D50` | [Battle](../areas/battle.md) | Resolves a label key through ScionLabels and ScionFiles to a text file and a line. |
 | [ScreenReopen_Step](ScreenReopen_Step.md) | `0x1403797F8` | [UI framework](../areas/ui-framework.md) | Step of a short controller (table index 49) that waits a few frames, then re-opens the screen whose kind is in its first dword. |
 | [ScreenTaskSet_Run](ScreenTaskSet_Run.md) | `0x1402E9FBC` | [Event system](../areas/event-system.md) | Keeps the window tasks of one legacy screen set running; never returns. |
+| [ScreenTaskSet_Start](ScreenTaskSet_Start.md) | `0x1402E9EA4` | [Event system](../areas/event-system.md) | Starts a set of screen tasks on the event task table: the twin of BattleAction_StartScript. |
 | [ScrollBar_SetPosition](ScrollBar_SetPosition.md) | `0x14040B994` | [UI framework](../areas/ui-framework.md) | Game setter for the native scroll bar component (vtable 0x140722238, kind 8 at node+536). |
 | [ScrollHelper_Bind](ScrollHelper_Bind.md) | `0x1402AADD8` | [UI framework](../areas/ui-framework.md) | Binds a screen's scrolling gadget: finds the child named `VScroll` (a scroll bar node, type 8) and its guide part, records the binding and refits the gadget. |
 | [SDFFont_GetAdvance](SDFFont_GetAdvance.md) | `0x1403A9A9C` | [Graphics](../areas/graphics.md) | Returns the scaled advance (x, y) of one character: per-axis renderer scale times the glyph record advance, or (0, 0) when the font is unavailable or the glyph is missing. |
@@ -3399,6 +3408,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Unit_SetTile](Unit_SetTile.md) | `0x14027192C` | [Battle](../areas/battle.md) | Puts a battle unit on a tile: writes its tile x, y, layer and facing and keeps a rider and its mount together. |
 | [Unit_SpendJp](Unit_SpendJp.md) | `0x1402B9AD0` | [Job data](../areas/job-data.md) | Subtracts the ability's JP cost from the unit's JP of the given job: *(u16 *)(g_PartyUnits[unit] + 2 * Job_IdToIndex(jobId) + 202) -= cost. |
 | [Unit_TryLearnAbility](Unit_TryLearnAbility.md) | `0x1402780B0` | [Unit data](../areas/unit-data.md) | Attempts to mark one ability of a job as learned in a work record, optionally charging JP and rolling the ability's learn chance. |
+| [UnitCard_FillBattleValues](UnitCard_FillBattleValues.md) | `0x1402C25E0` | [UI framework](../areas/ui-framework.md) | Fills the part of a unit's card in the menus that only a battle has: its statuses with their timers, and who plays it. |
 | [UnitCard_ShowChangedParams](UnitCard_ShowChangedParams.md) | `0x14011C940` | [UI framework](../areas/ui-framework.md) | Fills the unit card of the equipment preview with the parameters that change. |
 | [UnitClut_TintRow](UnitClut_TintRow.md) | `0x1402F7628` | [Graphics](../areas/graphics.md) | The battle side's tint rule: turns one 16-colour palette row into a unit slot's colours in bank 3 of the palette manager. |
 | [UnitClut_TintRowPlain](UnitClut_TintRowPlain.md) | `0x1402F78A4` | [Graphics](../areas/graphics.md) | Calls UnitClut_TintRow with mode 8 (the channels as they are plus the offsets) for a row and a slot. |
@@ -3424,8 +3434,10 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [UnitPanel_SetSignalList](UnitPanel_SetSignalList.md) | `0x14010A284` | [Battle](../areas/battle.md) | Turns a status list (ids, bit 0x80 = removed) into the panel's list of BattleSignal ids. |
 | [UnitPanel_SetStatusBytes](UnitPanel_SetStatusBytes.md) | `0x14010A42C` | [Battle](../areas/battle.md) | Fills a battle unit panel's status byte list (the icons on the panel) from a five-byte status set. |
 | [UnitSprite_DepthSort](UnitSprite_DepthSort.md) | `0x14026D9C8` | [Battle](../areas/battle.md) | Computes the depth value of a unit sprite for sorting. |
+| [UnitTag_BindParts](UnitTag_BindParts.md) | `0x140105230` | [UI framework](../areas/ui-framework.md) | Binds the parts of one unit's tag on the field: finds them by name in the tag's component and notes them in the window's UnitTagBlock. |
 | [UnitTag_LightOff](UnitTag_LightOff.md) | `0x1401018E0` | [UI framework](../areas/ui-framework.md) | Puts out the light of a unit's tag on the field. |
 | [UnitTag_LightOn](UnitTag_LightOn.md) | `0x1401EAAF8` | [UI framework](../areas/ui-framework.md) | Lights a unit on the field and its tag: the unit's colours fade and the tag plays its lit state. |
+| [UnitTags_ResetAll](UnitTags_ResetAll.md) | `0x140106C54` | [UI framework](../areas/ui-framework.md) | Puts the battle's main window back to its empty state, the tags of all 21 units with it. |
 | [UnitVoice_PlayForUnit](UnitVoice_PlayForUnit.md) | `0x1401D7874` | [Event system](../areas/event-system.md) | Plays a voice line of a given kind for a unit: the voice pattern comes from the unit's job and name number, and the request goes to the unit voice player. |
 | [UnitVoice_Request](UnitVoice_Request.md) | `0x1401D861C` | [Event system](../areas/event-system.md) | Asks for a unit voice line (a menu or deployment cue) of a voice pattern: rolls its chance, picks the cue and starts or queues it on the pattern's voice object. |
 | [UnitVoiceEntry_Create](UnitVoiceEntry_Create.md) | `0x1401D9AE0` | [Event system](../areas/event-system.md) | Builds a unit voice entry for a pattern and links it into the unit voice list. |
@@ -3446,6 +3458,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [UnitWork_PickStartingItem](UnitWork_PickStartingItem.md) | `0x140277F10` | [Unit data](../areas/unit-data.md) | Chooses one item id for a starting-equipment slot: it scans one item kind's id range, keeps the ids the unit may use at its level (the strongest it meets first, and what follows it at or below that level), and... |
 | [UnitWork_SetNameKey](UnitWork_SetNameKey.md) | `0x140277CF0` | [Unit data](../areas/unit-data.md) | Sets a unit's name key (work dword +508) and name string (work +332). |
 | [UnitWork_StoreToSaveSlot](UnitWork_StoreToSaveSlot.md) | `0x140274EB8` | [Unit data](../areas/unit-data.md) | Writes a work record back into a save record: the unit's slot (a new slot for a recruit), job, flags, equipment and the per-job arrays. |
+| [UploadBuffers_BeginRound](UploadBuffers_BeginRound.md) | `0x14004F414` | [Graphics](../areas/graphics.md) | Starts the first of a frame's two rounds of buffer copies: notes which written buffers there are and hands the copying to the job threads. |
+| [UploadBuffers_CopyWord](UploadBuffers_CopyWord.md) | `0x14004F654` | [Graphics](../areas/graphics.md) | Writes the copy commands of up to 64 written buffers: each from its upload memory to the graphics card, whole. |
 | [UserSituation_IsMet](UserSituation_IsMet.md) | `0x1400FF8A4` | [Event system](../areas/event-system.md) | Answers whether a UserSituation condition (nxd table 90, keyed by situation and entry) holds; the UI asks it to show or lock features. |
 | [UserSituation_SetValue](UserSituation_SetValue.md) | `0x1400FF660` | [Event system](../areas/event-system.md) | Sets one situation counter and tells the registered listeners. |
 | [UserSituation_TestCheck](UserSituation_TestCheck.md) | `0x1400FFAF0` | [Event system](../areas/event-system.md) | One check of a UserSituation row against the situation store (qword_143CD9DE0): a flag byte, a counter compare or a scene variable. |

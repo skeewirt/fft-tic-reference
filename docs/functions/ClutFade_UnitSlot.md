@@ -15,7 +15,7 @@ Starts a colour fade on a drawing slot's rows of palette banks 3 and 4 (ClutFade
 ## Behavior
 
 - V: a slot below 16 is one slot; anything else loops ClutFade_UnitSlotByTerrain over slots 0..15 (count at 0x1402F7C72).
-- V: four callers ask for every slot with 16: Deployment_ResetState (0x1401EE677), sub_1401EF0D8 (0x1401EF35B, 0x1401EF416), sub_1401F014C (0x1401F0625); sub_1401EF0D8 also passes 47 (0x1401EFE67). Others pass a scene unit's slot byte (+8) or an effect script's byte.
+- V: five places ask for every slot with 16: Deployment_ResetState (0x1401EE677), sub_1401EF0D8 (0x1401EF35B, 0x1401EF416), sub_1401F014C (0x1401F0625), and sub_1401EF0D8 again at 0x1401EFE67, where the 16 is made from the colour in edi (-31 + 47). Others pass a scene unit's slot byte (+8) or an effect script's byte.
 - V: ClutFade_UnitSlotByTerrain finds the slot's scene object and calls ClutFade_SetTarget on bank 3 and bank 4 row = slot.
 
 ## State touched

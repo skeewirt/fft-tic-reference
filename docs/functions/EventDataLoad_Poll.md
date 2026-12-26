@@ -4,7 +4,7 @@
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `bool EventDataLoad_Poll(void)`
 - **Callers:** MultiStr_Includes at 0x1402737A4 (MultiStr_Includes returns this routine's result as a nonzero test; opcode 0x8A reaches it through SceneCallback_Dispatch mode 1). Also sub_140210AF0 (at 0x140212D50), sub_140318090 (at 0x140318190 and 0x1403182CD), and one data reference at 0x143D39400.
-- **Callees:** `sub_1402742CC` (language table pair for a track index), GameData_ReadSectors (at 0x1402F40C4; sends kind 17 to EventScript_LoadFile and other kinds through `sub_1402F3D58` or `sub_1403D2358`)
+- **Callees:** EffectFile_GetTrackRow (the sector and size of an effect number), GameData_ReadSectors
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -24,10 +24,11 @@ A state machine that starts a table-selected game data read for the current trac
 - V: the function does not wait by itself. Each call is one poll; the caller repeats it once per frame.
 - V: state 3 ends when that dword (the charge entry's state, +8 of the effect sequence entry) is 0: EffectSequence_Run clears it when it retires the entry, that is when the entry's handler returns 0. So the charge entry is a placeholder shown while the file loads (at least 60 frames): the loader writes state 3 when the file is ready and waits for the entry to end. Nothing in this routine sets the high dword of qword_141856AB0 to non-zero; GameData_ReadSectors sets it to 0 at its end.
 - V (tested 2026-12-05): an entry whose handler ends by itself before the load is done (the hit flash) is retired first; the 3 is then written into a free entry that no handler runs, and this routine stays busy for good (the battle stopped with the caster in the cast pose). A handler that ran until state 3 and then returned 0 let the cast go on (62 calls).
+- V (2026-12-26): with no charge entry (g_EffectChargeEntry is 0) state 3 looks at entry 0, which nobody owns. Its state is 0 unless an effect was added while all 16 entries were in use: EffectSequence_AllocEntry then answers 0, the creator fills entry 0 and sets its state to 1, nothing runs or ends that entry, and this routine stays busy for good at the next action without a charge effect. Tested limit (seen live 2026-12-26): more than 16 monsters that fell in one action, each of which asks for an entry of effect kind 12.
 
 ## State touched
 
-- Calls: [GameData_ReadSectors](GameData_ReadSectors.md), [EventScript_LoadFile](EventScript_LoadFile.md)
+- Calls: [EffectFile_GetTrackRow](EffectFile_GetTrackRow.md), [GameData_ReadSectors](GameData_ReadSectors.md)
 
 ## Referenced by
 

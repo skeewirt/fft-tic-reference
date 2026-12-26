@@ -20,7 +20,7 @@ Lists the statuses set in a five-byte status set, one byte per status, sorted by
 
 ## Referenced by
 
-- Called by: [TurnPanel_FillUnitEntry](TurnPanel_FillUnitEntry.md), [UnitPanel_SetStatusBytes](UnitPanel_SetStatusBytes.md)
+- Called by: [TurnPanel_FillUnitEntry](TurnPanel_FillUnitEntry.md), [UnitCard_FillBattleValues](UnitCard_FillBattleValues.md), [UnitPanel_SetStatusBytes](UnitPanel_SetStatusBytes.md)
 - Observed behaviours: [StatusesAreFortyBitSetsInEightRegions](../behaviors/StatusesAreFortyBitSetsInEightRegions.md)
 
 ## Notes

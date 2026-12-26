@@ -17,6 +17,7 @@ Rebuilds a party unit's roster cell (job, name, sprite, the combat set badge, th
 - V: with skip_check 0, a unit sub_1402C0608 accepts is left alone.
 - V: the cell takes the job (JobRecord_FromJobId on +36 / +112), the name (+294), words +0 / +12 / +16 / +18 / +22 / +38 / +40, an away state from +359 (with the days left), the set badge from +375 when it is not 0xFF, +374 and +372.
 - V: the sprite record comes from SceneUnit_FillSpriteRecord or Unit_BuildPreviewSpriteRecord; the cell's place is unit / 5, unit % 5.
+- V (2026-12-26): unit % 5 and unit / 5 go into the bytes +0xD8 and +0xD9 of the card as the column and row of the light sheet's cell its figure is lit by (behaviour MenuFiguresAreLitByTheirPlaceInTheList). UnitCard_FillBattleValues adds the statuses of a battle unit.
 
 ## State touched
 
@@ -25,6 +26,7 @@ Rebuilds a party unit's roster cell (job, name, sprite, the combat set badge, th
 ## Referenced by
 
 - Called by: [CombatSet_FreeItems](CombatSet_FreeItems.md)
+- Observed behaviours: [MenuFiguresAreLitByTheirPlaceInTheList](../behaviors/MenuFiguresAreLitByTheirPlaceInTheList.md)
 
 ## Notes
 

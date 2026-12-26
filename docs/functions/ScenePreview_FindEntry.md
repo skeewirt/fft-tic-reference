@@ -19,6 +19,7 @@ Finds a preview-unit record by a one-byte key and reports how it was found throu
 - V: pass 2, only when pass 1 finds nothing: a record matches when byte +1 is 0xFF, byte +401 equals the key and byte +437 is not 0xFF. Byte +437 = 0 gives status -2, 0x80 gives -3 and 2 gives -6; each returns that record. Other values are skipped.
 - V: when nothing matches it returns null and sets status -3.
 - V: the key is a char parameter, so only its low 8 bits are compared. The function writes nothing else and calls nothing.
+- V (2026-12-26): it is called at 26 places. Twelve give it a record's own byte +0x191 and one the byte +8 of a CharaControlId row (0x1400CBA3C); the others, eight of them in the two resolvers of event references, give a script's word with its sign, so of a word the high byte is never looked at.
 
 ## Referenced by
 

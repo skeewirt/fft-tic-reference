@@ -40,6 +40,11 @@ steps), scores the outcome and restores the engine state.
 - V: run with no action (byte_1418716BD = 0) by Ai_WeighReachTiles, the score is what standing on the tile alone is
   worth: the same number on every tile unless something about the tile changes a unit (seen live: 229 on 10 of 10 tiles).
 - V (2026-12-26): the sum over the units is kept in a signed 16-bit word (0x1418716D2), without a limit test.
+- V (2026-12-26): after each answer of the turn engine it looks through the units: the trial goes on while any unit there is Readying or
+  Performing (+0x61 & 9), whoever it is, and ends when none is. So a trial made while another unit charges runs till that charge has come
+  off too, 255 answers at most.
+- V (2026-12-26): its way back into a trial left half done asks the byte 0x141872596, which no instruction writes: every trial starts anew
+  and runs to its end.
 
 ## State touched
 

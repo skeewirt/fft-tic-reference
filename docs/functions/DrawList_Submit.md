@@ -28,7 +28,7 @@ Turns a run of 152-byte draw records into GPU draw commands, starting a new batc
 
 ## Referenced by
 
-- Observed behaviours: [BattleDrawingBuffersHoldFixedCounts](../behaviors/BattleDrawingBuffersHoldFixedCounts.md), [MapLightFormula](../behaviors/MapLightFormula.md), [RefinedVfxShaderHalvesAlpha](../behaviors/RefinedVfxShaderHalvesAlpha.md), [WhatIsDrawnInFrontInABattle](../behaviors/WhatIsDrawnInFrontInABattle.md)
+- Observed behaviours: [AWrittenBufferIsCopiedWholeEveryFrame](../behaviors/AWrittenBufferIsCopiedWholeEveryFrame.md), [BattleDrawingBuffersHoldFixedCounts](../behaviors/BattleDrawingBuffersHoldFixedCounts.md), [MapLightFormula](../behaviors/MapLightFormula.md), [RefinedVfxShaderHalvesAlpha](../behaviors/RefinedVfxShaderHalvesAlpha.md), [WhatIsDrawnInFrontInABattle](../behaviors/WhatIsDrawnInFrontInABattle.md)
 
 ## Notes
 

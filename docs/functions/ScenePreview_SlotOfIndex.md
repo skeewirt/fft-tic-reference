@@ -19,11 +19,13 @@ The reverse of ScenePreview_IndexOfSlot: finds the object whose preview index is
 - V: returns 0xFFFFFFFF (-1 as a signed 32-bit value) when no node matches.
 - V: EventRef_ResolveSlot passes a record index of 0 to 20, or 21 when no record matched. The value is in ECX at the call; the decompiler does not show it as an argument.
 - I: the result is the slot of the object that uses the given preview record.
+- V (2026-12-26): it walks the list of drawn objects itself, as SceneObject_FindByUnitIndex does.
 
 ## Referenced by
 
 - Called by: [BattleEventCond_Eval](BattleEventCond_Eval.md), [CharaRender_LoadMapLights](CharaRender_LoadMapLights.md), [EventCmd_PlaceUnit](EventCmd_PlaceUnit.md), [EventRef_ResolveSlot](EventRef_ResolveSlot.md), [EventUnitBlock_RunTask](EventUnitBlock_RunTask.md), [sub_14022AA88](sub_14022AA88.md), [sub_140233588](sub_140233588.md)
 - Called by event opcodes: [0x45](../opcodes/README.md)
+- Observed behaviours: [DrawnUnitsAreFoundByWalkingOneList](../behaviors/DrawnUnitsAreFoundByWalkingOneList.md)
 
 ## Notes
 

@@ -36,7 +36,7 @@ What one unit's tag is to show. The battle's main window has 21 at +0x9590 and t
 
 ## Referenced by
 
-- Written by: [TurnPanel_FillUnitEntry](../functions/TurnPanel_FillUnitEntry.md)
+- Written by: [TurnPanel_FillUnitEntry](../functions/TurnPanel_FillUnitEntry.md), [UnitTags_ResetAll](../functions/UnitTags_ResetAll.md)
 
 ## Open questions
 

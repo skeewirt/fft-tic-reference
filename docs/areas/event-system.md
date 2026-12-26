@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 379, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29.
+Functions: 381, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29.
 
-## Functions (379)
+## Functions (381)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -12,6 +12,7 @@ Functions: 379, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flo
 | [AfterBattle_ShowLeavingUnits](../functions/AfterBattle_ShowLeavingUnits.md) | `0x1402C72B8` | The after-battle scene task (event opcode 0x78, mode 6) that shows each unit AfterBattle_ListLeavingUnits lists (the Desertion page, the unit's line) and then empties its save record. |
 | [AudioQueue_WaitIdle](../functions/AudioQueue_WaitIdle.md) | `0x140340088` | Blocks the calling event thread until the audio command queue has nothing running and nothing queued. |
 | [BannerWords_FillQuads](../functions/BannerWords_FillQuads.md) | `0x1402DF154` | Fills the gradient quads of one banner (a row of word cells) from the legacy banner tables. |
+| [Battle_CheckEventsForNoUnit](../functions/Battle_CheckEventsForNoUnit.md) | `0x1402025E0` | Runs the battle's event check when no unit's turn stands behind it. |
 | [BattleEvent_StartFromVar39](../functions/BattleEvent_StartFromVar39.md) | `0x140236378` | Starts the event script whose number is in scene variable 39 as task 1 of the second task table, from inside a running battle. |
 | [BattleEventCond_Eval](../functions/BattleEventCond_Eval.md) | `0x140239294` | Evaluates one word of the battle trigger-condition list: the opcode and the next four words (sign-extended). |
 | [BattleEventCond_FindUnit](../functions/BattleEventCond_FindUnit.md) | `0x140239144` | Finds the battle unit record a battle condition names: by event unit number first, by character number second. |
@@ -251,6 +252,7 @@ Functions: 379, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flo
 | [SceneVar_ResolveSlot](../functions/SceneVar_ResolveSlot.md) | `0x140242984` | Maps an event variable index to the address of its dword in the second task group's variable store. |
 | [SceneVar_Write](../functions/SceneVar_Write.md) | `0x140233368` | Writes one event variable by index through the second task group's copy of the variable system. |
 | [ScreenTaskSet_Run](../functions/ScreenTaskSet_Run.md) | `0x1402E9FBC` | Keeps the window tasks of one legacy screen set running; never returns. |
+| [ScreenTaskSet_Start](../functions/ScreenTaskSet_Start.md) | `0x1402E9EA4` | Starts a set of screen tasks on the event task table: the twin of BattleAction_StartScript. |
 | [SeadCategory_ApplyVolume](../functions/SeadCategory_ApplyVolume.md) | `0x14052D160` | Sets the volume and fade of one category layer, mapping config layer ids and the two built-in layers to the category's 48-byte layer slots. |
 | [SeadCategory_LoadOne](../functions/SeadCategory_LoadOne.md) | `0x14052C570` | Initialises one runtime category from a config ctgr record: id, parent, voice limit, name, and allocates its per-layer state stacks. |
 | [SeadConfig_LoadCategories](../functions/SeadConfig_LoadCategories.md) | `0x1404F9E50` | Reads the ctgr chunk of sead.config into an array of 268-byte runtime categories with id, name, parent id and hierarchy depth. |

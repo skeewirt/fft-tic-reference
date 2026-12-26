@@ -19,6 +19,7 @@ Copies the scene units, the scene list, the CLUT image and the CLUT manager to o
 - V: the restore's walks end at fixed addresses past the 16th record, not at a count: 0x140D354B8 (the block's end + 8) for the scratch walk (0x1401D4DB6, scratch 0x4200 bytes = 0x420 per record, 0x1401D4B71) and the relink (0x1401D50FD, 0x1401D511D), 0x140D358D0 (end + 0x420) for the pointer clear (0x1401D50E1); the size 0x5480 loaded into ebp (0x1401D4EA2) is both the copy's size and the fix-up loop's end (record TheBattleCaptureCopiesFixedCounts).
 - V (2026-12-26): the palette manager and its image are part of the copy.
 - V (2026-12-26): after a restore every pointer in a drawing object is worked out again from its slot byte and its sprite byte; a unit whose object had none takes look and sprite from g_UnitLookPoolIndex.
+- V (2026-12-26): with restore = 1 it also writes into the units' own records: for each unit whose drawing slot (g_UnitSceneSlotIndex) is not negative and names a drawing object in use that no unit has taken yet (+0x150 is 0), the object gets the record's address (0x1401D517D) and byte +1 of the record gets the unit's number (0x1401D5184). A unit without such an object keeps the byte the capture gave it.
 
 ## Referenced by
 

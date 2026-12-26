@@ -25,7 +25,7 @@ Carries out a waiting change of a unit on the field: the malboro transformation,
 
 ## Referenced by
 
-- Observed behaviours: [PerUnitArraysInGlobalMemoryAreTwentyOneWide](../behaviors/PerUnitArraysInGlobalMemoryAreTwentyOneWide.md)
+- Observed behaviours: [PerUnitArraysInGlobalMemoryAreTwentyOneWide](../behaviors/PerUnitArraysInGlobalMemoryAreTwentyOneWide.md), [TheBattleSnapshotIsWrittenByTheCaptureAndTheLoad](../behaviors/TheBattleSnapshotIsWrittenByTheCaptureAndTheLoad.md)
 
 ## Notes
 

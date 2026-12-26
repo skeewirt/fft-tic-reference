@@ -29,6 +29,7 @@ Fills the battle message record from an event: switches on the message kind and 
 - V (seen live 2026-12-07, a random battle at the Siedge Weald): kind 8 set scene variable 39 to 401 at the battle's opening, after the deployment: event 401 is the battle's start event (EventMode_Dispatch ran modes 8 and 0 for it), not an end.
 - I: the function is the battle message dispatcher: it fills the record entries that sub_1401EC01C then renders.
 - ?: the meaning of a2, a4 and a5 outside the cases named above; the remaining cases.
+- V (2026-12-26): 0xFF for the unit means none: Battle_CheckEventsForNoUnit gives it with kind 8.
 
 ## State touched
 
@@ -39,7 +40,7 @@ Fills the battle message record from an event: switches on the message kind and 
 ## Referenced by
 
 - Appears in flows: [AbilityLifecycle](../flows/AbilityLifecycle.md), [BattleEventStartFlow](../flows/BattleEventStartFlow.md)
-- Called by: [BattleAct_EndStep](BattleAct_EndStep.md), [BattleMsg_AnnounceAction](BattleMsg_AnnounceAction.md), [BattleMsg_PopQueue](BattleMsg_PopQueue.md), [BattleTurn_EndEventCheck](BattleTurn_EndEventCheck.md), [BattleTurn_EnterNextStep](BattleTurn_EnterNextStep.md), [BattleTurn_EventCheck](BattleTurn_EventCheck.md), [Battle_ShowJobLevelUp](Battle_ShowJobLevelUp.md), [Battle_ShowUnitLevelUp](Battle_ShowUnitLevelUp.md), [sub_14020435C](sub_14020435C.md)
+- Called by: [BattleAct_EndStep](BattleAct_EndStep.md), [BattleMsg_AnnounceAction](BattleMsg_AnnounceAction.md), [BattleMsg_PopQueue](BattleMsg_PopQueue.md), [BattleTurn_EndEventCheck](BattleTurn_EndEventCheck.md), [BattleTurn_EnterNextStep](BattleTurn_EnterNextStep.md), [BattleTurn_EventCheck](BattleTurn_EventCheck.md), [Battle_CheckEventsForNoUnit](Battle_CheckEventsForNoUnit.md), [Battle_ShowJobLevelUp](Battle_ShowJobLevelUp.md), [Battle_ShowUnitLevelUp](Battle_ShowUnitLevelUp.md), [sub_14020435C](sub_14020435C.md)
 - Observed behaviours: [BattleEventChecksPerTurn](../behaviors/BattleEventChecksPerTurn.md), [ItemStackOfNinetyNineIsCheckedByEachCaller](../behaviors/ItemStackOfNinetyNineIsCheckedByEachCaller.md), [TestBattleModeVariable510](../behaviors/TestBattleModeVariable510.md), [TheLeaderIsCharacterByteOneToThree](../behaviors/TheLeaderIsCharacterByteOneToThree.md), [UnitsAreFoundByTheirCharacterByte](../behaviors/UnitsAreFoundByTheirCharacterByte.md)
 - Reads tables: [BattleMenuSteps](../tables/BattleMenuSteps.md)
 

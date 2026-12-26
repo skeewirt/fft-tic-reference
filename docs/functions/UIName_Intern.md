@@ -19,6 +19,8 @@ Interns a UI name string: finds or adds it in the name table and fills `outKey` 
 - I: `adopt` decides whether the table keeps the caller's string or copies it (allocator call sub_140011750 present).
 - V: null or empty strings return without a key.
 - V: callers include UIName_Key, UIName_SetKey and UIAnim_ApplyTrack (7 total).
+- V (2026-12-26): read whole: it searches one of the 127 lists from the entry found last, going back. An entry whose count (a signed 16-bit word, +12) is above 0, with the same hash (+8) and the same text (+0), gets one holder more (0x1403D8B73); the count has no upper test.
+- V (2026-12-26): an entry with a count of 0 or less is a free one, and a new name takes it (behaviour AnInterfaceNameCountsItsHoldersInSixteenBits).
 
 ## State touched
 
@@ -27,6 +29,7 @@ Interns a UI name string: finds or adds it in the name table and fills `outKey` 
 ## Referenced by
 
 - Called by: [UiNames_InstallCoreNames](UiNames_InstallCoreNames.md)
+- Observed behaviours: [AnInterfaceNameCountsItsHoldersInSixteenBits](../behaviors/AnInterfaceNameCountsItsHoldersInSixteenBits.md)
 
 ## Notes
 

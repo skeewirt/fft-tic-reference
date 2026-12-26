@@ -19,6 +19,7 @@ Ends the deployment state (battle state 84): restores what the deployment setup 
 - V: runs on every frame of battle state 84, not once: the manager's word +1960 is the step (0, then 1) and +32 the frames spent in the step, counted up by each call; step 0 ends when the word +1964 reaches the word +2976, which adds 1 to +1960 and sets +32 to 0. sub_1401F008C, the state before it, sets both to 0 when it stores 84 into g_BattleState (its own step +48 at 410), so both are 0 only on the state's first call. Seen live: about 180 calls in one battle.
 - V: the restore, the fades and the music are in step 1, once +32 has reached the word +2980.
 - V: the 1,024 bytes of event variables it copies back include variable 511, so a change made to it during deployment does not outlive the deployment.
+- V (2026-12-26): the unit number it hands to the fade is the low byte of the list's dword; the byte behind it is 0 (0x1401F05D7).
 
 ## State touched
 

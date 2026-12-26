@@ -24,6 +24,7 @@ its CT increment.
 - V: an extra `0x0A` is OR-ed in when `unit[0x65] & 0x10` is set. No caller in the paths read tests those bits; their
   meaning is **?**.
 - V: `sub_140278FA8(unit, 3)` is the same guard used by the event/unit code for "unit is gone".
+- V (2026-12-26): phase 1 of Battle_TurnEngine asks for all 21 records on every pass (0x14030F362), before it looks at a unit's CT; the answer matters only for a unit with a CT above the highest so far or with bit 0x400 of +0x1F8 set. The function only reads.
 
 ## Referenced by
 

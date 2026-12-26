@@ -20,6 +20,7 @@ Adds up what the units of a battle give when it is won: the item list and the gi
 - V: spoils +48 = 100 x the level sum Battle_PlaceEntryUnits gathers (word_14114B0B4: the level of each placed unit whose side bits 0x30 are not 0), plus element [g_ConfigData+196] (the play mode) of the EntryNo column gil_bonus_by_mode in the row of the battle (key scene variable 50), when the list has that element; a total below 0 becomes 0.
 - V: spoils +52 = 100 x (the highest of those levels, byte_140D405A2, minus the lowest level among the units built from a save record, byte +2 not 0xFF, capped at 99) when that is positive and byte_140D405A3 is 0; else 0.
 - V: returns 0.
+- V (2026-12-26): the count at +42 is one byte; the byte behind it is not used.
 
 ## State touched
 

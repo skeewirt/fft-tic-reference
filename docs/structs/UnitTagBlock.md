@@ -30,7 +30,11 @@ The parts of one unit's tag on the field (name, HP bar, status icon, KO count, b
 
 ## Behavior
 
-- V: the parts are bound once when the window is made (sub_140105230 a unit) and emptied by sub_140106C54; sub_14010C624 fills one unit's parts from its UnitTagEntry.
+- V: the parts are bound once when the window is made (UnitTag_BindParts a unit) and emptied by UnitTags_ResetAll; sub_14010C624 fills one unit's parts from its UnitTagEntry.
+
+## Referenced by
+
+- Written by: [UnitTag_BindParts](../functions/UnitTag_BindParts.md)
 
 ## Open questions
 

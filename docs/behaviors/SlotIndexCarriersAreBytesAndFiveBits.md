@@ -18,7 +18,7 @@ The slot index of a battle unit is carried in bytes, in five bits beside flags (
 - V: a battle turn-order entry is 4 bytes in a 40-entry list; byte 0 is the slot in bits 0..4 plus the flags 0x20, 0x40 and 0x80, and a slot of 31 ends the list, so slots 0..30 can be listed (record TurnListEntry).
 - V: the mount link byte +0x1B4 keeps the other unit's slot in 5 bits beside two flags (BattleUnitMountLinkByte).
 - V: an AI command entry's first word is the ability id in bits 0..9 and a unit slot in bits 10..15, read back by a signed shift (0x140320566, 0x14032056D), so slots 0..31 read as themselves.
-- V: the slot byte at +1 and the index at +0x1BC of a unit record are single bytes, 0xFF meaning none.
+- V: the slot byte at +1 and the index at +0x1BC of a unit record are single bytes. 0xFF at +1 means that nobody is in the record; +0x1BC keeps the record's number even then (EmptyUnitRecordsKeepTheirNumber).
 - V: parallel arrays indexed by the record index are 21 wide (PerUnitArraysInGlobalMemoryAreTwentyOneWide, PerUnitArraysInsideBattleObjectsAreTwentyOneWide), among them the battle controller's 21 work holders of 136 bytes.
 
 ## Open questions

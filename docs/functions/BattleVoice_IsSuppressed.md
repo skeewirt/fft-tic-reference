@@ -26,6 +26,7 @@ Decides by sides whether a battle voice line is spoken: 0 speak, or a reason 1..
 ## Referenced by
 
 - Appears in flows: [BattleVoiceLine](../flows/BattleVoiceLine.md)
+- Observed behaviours: [TheByteFFhStandsForNoUnit](../behaviors/TheByteFFhStandsForNoUnit.md)
 
 ## Notes
 

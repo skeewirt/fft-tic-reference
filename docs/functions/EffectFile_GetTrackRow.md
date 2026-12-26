@@ -23,6 +23,7 @@ Returns the two numbers that locate the data file of one battle effect: its file
 
 ## Referenced by
 
+- Called by: [EventDataLoad_Poll](EventDataLoad_Poll.md)
 - Observed behaviours: [BattleEffectsAreOneFilePerNumber](../behaviors/BattleEffectsAreOneFilePerNumber.md)
 - Reads tables: [EffectFileLocatorsLang0](../tables/EffectFileLocatorsLang0.md), [EffectFileLocatorsLangOther](../tables/EffectFileLocatorsLangOther.md)
 

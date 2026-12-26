@@ -18,6 +18,7 @@ Takes the units of the side an area must not touch out of it, and flags the tile
 - V: an enemy's tile is kept (byte 1 = 1) when `enemies` is set, an ally's when `allies` is set; otherwise the tile's mark is cleared.
 - V: with whole_map 0, every other marked tile also gets byte 1 = 1 (empty tiles stay in the area).
 - V: BattleRange_MarkArea calls it when the action record's byte 4 has 0x80 or 0x40 (0x80 as allies, 0x40 as enemies, whole_map = the record's area radius 0xFF), and then counts byte 1 instead of byte 0.
+- V (2026-12-26): songs (abilities 86 to 92) and dances (93 to 99) have the whole field for an area (radius 0xFF) and this filter: a song keeps the user's side, the singer with it, a dance the other side. The marks belong to tiles, not to units.
 
 ## State touched
 

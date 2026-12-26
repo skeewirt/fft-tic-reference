@@ -42,6 +42,10 @@ It returns an action code `slot | 0x100/0x200/0x300/0x500` (or `0xFF00` on the l
   for units in the finished table; phase 10 returns `slot | 0x100` while the active unit is not done and finishes it
   when `BTurn_IsUnitDone` is true (`0x14030F776`-`0x14030F7A9`).
 - V: the internal loop guard returns `0xFF00` after 1200 steps (compare at `0x14030F7D0`, limit 0x4B0).
+- V (2026-12-26): the answer is one dword: the unit's slot in the low byte, the code above it. `Battle_TurnStep` (`0x1402029F2`) and
+  `Battle_AITurnRun` (`0x14038A644`) take the two apart with the masks `0xFF` and `0xFF00`.
+- V (2026-12-26): the two searches for the next unit, phases 1 and 9, start with `0xFF` as the unit found (`0x14030F356`, `0x14030F4F6`)
+  and take it for 'nobody' at the end (`0x14030F397`, `0x14030F53D`).
 - V: the threshold 99 is an instruction operand loaded three times (r8d = 63h at 0x14030F120 and at the loop re-entry 0x14030F7D9, which phase 1 copies into bp, and at 0x14030F3D8 for the CT a unit with +0x61 & 4 is parked at); the CT the chosen unit keeps is computed at 0x14030F3F6..0x14030F406 (bp x 51EB851Fh, high half >> 5, x 100, subtracted: bp % 100).
 - V: phase 9's pick starts from si = bx, and ebx = 0FEh (the tick cap, set at 0x14030F136) on every pass, so that pick takes only a unit whose CT is above 254.
 - V (seen live 2026-11-30, a random battle with the three 63h operands and the % 100 changed to a threshold of 50): enemies resumed at CT 85 took turns at once and kept 35; a unit that waited (CT 2 + 40) was picked again two ticks later at 54 and kept 4.
@@ -56,7 +60,7 @@ It returns an action code `slot | 0x100/0x200/0x300/0x500` (or `0xFF00` on the l
 ## Referenced by
 
 - Called by: [BattleLoad_StepFresh](BattleLoad_StepFresh.md), [Battle_AITurnRun](Battle_AITurnRun.md), [Battle_TurnStep](Battle_TurnStep.md), [sub_14030476C](sub_14030476C.md)
-- Observed behaviours: [AKnockedOutUnitBecomesACrystalAChestOrGetsUp](../behaviors/AKnockedOutUnitBecomesACrystalAChestOrGetsUp.md), [BattleForkDeterminism](../behaviors/BattleForkDeterminism.md), [BattleStatChangeAndCtGainSteps](../behaviors/BattleStatChangeAndCtGainSteps.md), [EveryUnitStartsABattleAtCtZero](../behaviors/EveryUnitStartsABattleAtCtZero.md), [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md), [PerUnitArraysInGlobalMemoryAreTwentyOneWide](../behaviors/PerUnitArraysInGlobalMemoryAreTwentyOneWide.md), [PoisonAndRegenActAtTheEndOfTheUnitsTurn](../behaviors/PoisonAndRegenActAtTheEndOfTheUnitsTurn.md), [PoisonAndRegenTakeAnEighth](../behaviors/PoisonAndRegenTakeAnEighth.md), [SlotIndexCarriersAreBytesAndFiveBits](../behaviors/SlotIndexCarriersAreBytesAndFiveBits.md), [UnitEventFlagWord](../behaviors/UnitEventFlagWord.md), [WalksOverTheUnitTableEndAtAFieldOffset](../behaviors/WalksOverTheUnitTableEndAtAFieldOffset.md)
+- Observed behaviours: [AKnockedOutUnitBecomesACrystalAChestOrGetsUp](../behaviors/AKnockedOutUnitBecomesACrystalAChestOrGetsUp.md), [BattleForkDeterminism](../behaviors/BattleForkDeterminism.md), [BattleStatChangeAndCtGainSteps](../behaviors/BattleStatChangeAndCtGainSteps.md), [EveryUnitStartsABattleAtCtZero](../behaviors/EveryUnitStartsABattleAtCtZero.md), [JobNinetyThreeIsTestedAcrossTheBattleCode](../behaviors/JobNinetyThreeIsTestedAcrossTheBattleCode.md), [PerUnitArraysInGlobalMemoryAreTwentyOneWide](../behaviors/PerUnitArraysInGlobalMemoryAreTwentyOneWide.md), [PoisonAndRegenActAtTheEndOfTheUnitsTurn](../behaviors/PoisonAndRegenActAtTheEndOfTheUnitsTurn.md), [PoisonAndRegenTakeAnEighth](../behaviors/PoisonAndRegenTakeAnEighth.md), [SlotIndexCarriersAreBytesAndFiveBits](../behaviors/SlotIndexCarriersAreBytesAndFiveBits.md), [TheByteFFhStandsForNoUnit](../behaviors/TheByteFFhStandsForNoUnit.md), [UnitEventFlagWord](../behaviors/UnitEventFlagWord.md), [WalksOverTheUnitTableEndAtAFieldOffset](../behaviors/WalksOverTheUnitTableEndAtAFieldOffset.md)
 
 ## Notes
 

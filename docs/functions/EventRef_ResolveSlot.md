@@ -23,6 +23,8 @@ Turns a script reference id into the slot number of the object it names. Most ev
 - V: it finds the record's index k (0 to 20) by comparing pointers over the 21 records, using 21 when there is no match, and calls ScenePreview_SlotOfIndex(k). It returns 2000 when that is -1 or when bit 0 of the record's byte +98 is set. Otherwise it returns the slot number, 0 to 255.
 - V (seen live 2026-12-07): event 43 run in a random battle: its references 0x20, 0x82 and 0x1B (Wiegraf, Gustav and a marker in the stock scene) matched nothing and their instructions did nothing, while its reference 1 resolved to Ramza's scene slot (5; references 4 and 7 to nothing). Ramza's move to tile (0, 3) came from opcode 0x5F, which writes the tile into the preview entry of key 1, not through this function.
 - V (seen live 2026-12-07): with g_EventCharaDrawSlots set to Ramza's and an enemy's scene slots (ScenePreview_SlotOfIndex of their battle records) right after EventScript_Run's reset, a script naming them 100 and 101 played the event's own motions (0x11 with the pose pages loaded by 0x58 / 0x59) and offset moves (0x3B) on those two battle units.
+- V (2026-12-26): a number it does not know by itself goes to ScenePreview_FindEntry, which looks at its low byte alone: 277 is unit 21 (the game's event 205 writes it so once, in instruction 0x4E, and names the same unit 21 everywhere else), 256 would be unit 0, 2000 unit 208.
+- V (2026-12-26): 0 is no special number here: it finds the first unit in use whose event number is 0. 'Everybody' is SceneGroup_ResolveId's meaning of 0.
 
 ## State touched
 

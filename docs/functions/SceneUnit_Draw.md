@@ -19,6 +19,7 @@ Draws one battle unit: its body and its up to three other sprite layers, in the 
 - V: every list is drawn with the unit's draw flags (+24 xor the byte +341), so a mirrored unit mirrors all its layers alike.
 - V (seen live 2026-12-02): the entry that comes earlier in the row is drawn on top: with row 0x11 (3, 2, 0, 1) the body covered the held item, with 0x17 (3, 2, 1, 0) the held item covered the body.
 - V (seen live 2026-12-02): a layer whose active word was set to 1 and whose tick counter (+10) was 0 was drawn every frame from the bytes its list held: layer 3 with a list of one base-page piece (the page and palette words of the body's list) drew that piece behind an attack-page body frame under row 7 (1, 0, 3, 2).
+- V (2026-12-26): after the test of the draw depth it asks SceneUnit_IsOnScreen (0x14026D2BA) and draws nothing for a unit that is off the screen.
 
 ## State touched
 

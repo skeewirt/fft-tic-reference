@@ -17,6 +17,7 @@ Resumable search of the tiles an AI action may be aimed at: either every candida
 - V: its state byte is byte_141872581.
 - V: when the command entry has flag 0x04 (entry +16 & 4; Ai_BuildUnitProfile sets it for flags4 bits 18..21) it walks every candidate tile: two height layers x rows x columns (0x14038920B).
 - V: otherwise byte_1418724F5 = 1 and only the shortlist that Ai_TakeLowestTargetTile scores is tried.
+- V (2026-12-26): the tiles left in the two sets it works through are counted in bytes, 0x14187235B and 0x14187235C (both filled by Ai_BuildTargetTileMasks; Ai_TryTargetTile and Ai_TakeLowestTargetTile take one off).
 
 ## State touched
 

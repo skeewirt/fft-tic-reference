@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 793, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 200, Tables: 94.
+Functions: 798, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 203, Tables: 94.
 
-## Functions (793)
+## Functions (798)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -58,7 +58,7 @@ Functions: 793, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [Ai_TrialMoveUnit](../functions/Ai_TrialMoveUnit.md) | `0x14038AA68` | Puts the AI's unit on the plan's tile inside a trial run. |
 | [Ai_TryTargetTile](../functions/Ai_TryTargetTile.md) | `0x140389D84` | Tests whether the current AI action can be aimed at a tile, including the path rules of line and arc actions. |
 | [Ai_UnitHasRemovableStatus](../functions/Ai_UnitHasRemovableStatus.md) | `0x14038D614` | Tells whether `unit` has `status`, not innate, and the acting unit's side can remove it. |
-| [Ai_UnitTurnStep](../functions/Ai_UnitTurnStep.md) | `0x14031F130` | Runs one step of an AI-controlled unit's decision (several frames per turn) and, when it is done, writes the chosen move and action. |
+| [Ai_UnitTurnStep](../functions/Ai_UnitTurnStep.md) | `0x14031F130` | Decides an AI-controlled unit's turn and writes the chosen move and action. |
 | [Ai_WeighReachTiles](../functions/Ai_WeighReachTiles.md) | `0x14038E120` | Weighs every tile of the step's reach set: puts the plan there and runs the turn engine on it. |
 | [AiTiles_Count](../functions/AiTiles_Count.md) | `0x14038C7B8` | Counts the tiles of an AI tile set on the map. |
 | [AiTiles_TakeRandom](../functions/AiTiles_TakeRandom.md) | `0x14038C688` | Takes one tile of a set at random: the count-th draw of the generator decides which. |
@@ -79,6 +79,7 @@ Functions: 793, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [Battle_CommandTask](../functions/Battle_CommandTask.md) | `0x140202B08` | The per-frame player battle command task: advances the turn engine, claims the active unit, and puts up the command menu (Move / Abilities / Wait / Status) or hands the unit to the AI. |
 | [Battle_EndWithResult](../functions/Battle_EndWithResult.md) | `0x1402077BC` | Stores how battle main is to end and puts the battle state that leads there. |
 | [Battle_EnterEventState](../functions/Battle_EnterEventState.md) | `0x1402024A8` | Puts the battle into its event state after an event script was started: battle state 52, the event camera block reset, and the event pause overlay object created when there is none. |
+| [Battle_FindFreeTileNear](../functions/Battle_FindFreeTileNear.md) | `0x140283784` | Finds a tile near a unit where it can be put down, and keeps it from being given twice. |
 | [Battle_FindUnitNodeAt](../functions/Battle_FindUnitNodeAt.md) | `0x140260824` | Returns the scene object for a unit standing at a tile coordinate, preferring the current actor when several objects match. |
 | [Battle_Init](../functions/Battle_Init.md) | `0x14020EF10` | Allocates and resets the battle singletons when a battle starts: BattleControl, post-battle calculator, a 3008-byte battle object, the map-view camera manager, markers and the command menu. |
 | [Battle_InitScene](../functions/Battle_InitScene.md) | `0x1402C8818` | The after-battle 'New Party Member' screen, started by event opcode 0x78 mode 7 in battle-end events: when units ask to join the party (AfterBattle_StoreUnits lists them) it shows each one with Recruit / Refuse and... |
@@ -226,6 +227,7 @@ Functions: 793, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [BattleTurn_EnterNextStep](../functions/BattleTurn_EnterNextStep.md) | `0x140203FDC` | Sets battle state 37, the step that decides what follows a unit's turn step (its command menu again, the AI's next step or the end of the turn), and refreshes the selected unit. |
 | [BattleUI_SetZodiacPercent](../functions/BattleUI_SetZodiacPercent.md) | `0x1400E52CC` | Puts the zodiac percent of a class (the figure beside the hit chance) into the battle panel text. |
 | [BattleUnit_BuildCursorRecord](../functions/BattleUnit_BuildCursorRecord.md) | `0x140281248` | Builds the seven-byte cursor record a unit contributes to the targeting display: slot and flags, level, terrain height and the tile the cursor should sit on. |
+| [BattleUnit_GetControlKind](../functions/BattleUnit_GetControlKind.md) | `0x1400FC904` | Tells the menus who plays a battle unit: the player, the other side, a guest, or the player's unit under an Auto-battle order. |
 | [BattleUnit_GetTargetTile](../functions/BattleUnit_GetTargetTile.md) | `0x140280FB4` | Gives a battle unit's tile number and whether an area should leave it out. |
 | [BattleUnit_RevealOnField](../functions/BattleUnit_RevealOnField.md) | `0x1402718CC` | Puts a battle unit record that is off the field onto it, without building anything: the record must already exist. |
 | [BattleUnit_SetStatusVisual](../functions/BattleUnit_SetStatusVisual.md) | `0x1401FB064` | Sets or clears a status's visual bits on the unit's scene object: the tint / pose word or the sprite-change word. |
@@ -602,11 +604,14 @@ Functions: 793, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [SceneUnit_FrameRecord](../functions/SceneUnit_FrameRecord.md) | `0x14026AC58` | Picks the record of one frame of a battle unit's sprite: the plain one, or its variant for a unit standing in water. |
 | [SceneUnit_GetDrawPoint](../functions/SceneUnit_GetDrawPoint.md) | `0x140261F60` | Writes the point a battle unit's sprite is drawn at, in the scene unit's classic units: its position plus the offsets its sequence and its other motion add. |
 | [SceneUnit_LandWeaponStrike](../functions/SceneUnit_LandWeaponStrike.md) | `0x1401FAEE8` | A shot or thrown thing reaches its target: the blow's sound, the target's reaction, its result label and the hit effect. |
+| [SceneUnit_LetRiderGo](../functions/SceneUnit_LetRiderGo.md) | `0x1401FB338` | Takes a rider off its mount in the picture, without refreshing the two units' status visuals. |
+| [SceneUnit_MountAtMoveEnd](../functions/SceneUnit_MountAtMoveEnd.md) | `0x1401FD2D0` | At the end of a drawn unit's walk: a unit that ends on a mount gets on it, a mount that walked with a rider keeps it. |
 | [SceneUnit_MoveAlongFacing](../functions/SceneUnit_MoveAlongFacing.md) | `0x14026B2CC` | Shifts a unit's sprite offset forward along its facing by a signed amount (a sprite sequence step). |
 | [SceneUnit_PlayWeaponSound](../functions/SceneUnit_PlayWeaponSound.md) | `0x140269554` | Plays the sound of the unit's weapon: its swing (which = 0) or the sound of the blow on each target (which = 1). |
 | [SceneUnit_Release](../functions/SceneUnit_Release.md) | `0x14026E0F4` | Frees a drawn unit's scene unit (drawing slot) and, when no other drawn unit uses the same look pool record, frees that record too. |
 | [SceneUnit_RequestMotion](../functions/SceneUnit_RequestMotion.md) | `0x140272A04` | Asks a unit's sprite to start a motion: stores value + 1 in the scene object's request word, which SceneUnit_UpdateMotion turns into a sequence on the next frame. |
 | [SceneUnit_RunRebuild](../functions/SceneUnit_RunRebuild.md) | `0x14026A048` | Carries out a waiting change of a unit on the field: the malboro transformation, or a queued reset motion. |
+| [SceneUnit_SeatRider](../functions/SceneUnit_SeatRider.md) | `0x1401FB254` | Puts one drawn unit on another: a rider on its mount. |
 | [SceneUnit_StartAfterimage](../functions/SceneUnit_StartAfterimage.md) | `0x140266728` | Turns on a unit's afterimage trail: six copies of its sprite that follow its moves. |
 | [SceneUnit_StartKnockSlide](../functions/SceneUnit_StartKnockSlide.md) | `0x1401FEABC` | Starts the slide of a unit that a hit knocks back: writes a path of one step into its scene object. |
 | [SceneUnit_StepKnockSlide](../functions/SceneUnit_StepKnockSlide.md) | `0x1401FE94C` | One frame of a knocked back unit's slide along its list of steps. |
@@ -1017,7 +1022,7 @@ Functions: 793, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (200)
+## Observed behaviours (203)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1054,6 +1059,7 @@ Functions: 793, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [ArrowArcChoice](../behaviors/ArrowArcChoice.md) |  | How a bow's shot chooses between its two arcs (`ProjectilePath_Solve`): the low one when it arrives, else the high one when that arrives, else by the side of the units the two meet (the shooter's +5 against the... |
 | [AStealOnTheCastersOwnSideDoesNothing](../behaviors/AStealOnTheCastersOwnSideDoesNothing.md) | engine | A steal aimed at a unit of the caster's own side forecasts '??%' and takes nothing: Formula_38_StealEquipment never runs for that target, neither in the forecast nor when the action is carried out. |
 | [AttackWeaponReach](../behaviors/AttackWeaponReach.md) | battle: the tiles the Attack command can target, from the equipped weapon or bare hands | Which tiles a unit's basic Attack can target: one weapon is chosen, its flag byte picks one of four shapes (strike, lunge, direct, arc), heights are compared in half-steps, the unit's own tile and some flagged tiles... |
+| [AUnitsNameIsReadToItsEndByte](../behaviors/AUnitsNameIsReadToItsEndByte.md) | engine (battle unit records) | A unit record has 64 bytes for the unit's own name; the game shows at most 16 characters of it and copies the rest along. |
 | [AutoBattleOrdersAreAiModes](../behaviors/AutoBattleOrdersAreAiModes.md) | engine (battle AI) | A party unit on Auto-battle is planned by the same AI as the enemies; its order is a mode in its battle record (+492) that picks the plan step: Attack Enemy 12, Protect Ally 14, Heal Allies 16, Get to Safety 17. |
 | [BattleAbilityListBuffersHold20Words](../behaviors/BattleAbilityListBuffersHold20Words.md) | engine (battle ability list callers) | Two callers of the battle ability list give it a word buffer of 40 bytes (19 entries and the 0xFFFF terminator), followed by another local, and byte side-arrays of 24; the list itself writes at most 16 entries and... |
 | [BattleAbilityListsReadOnlySlots0To15](../behaviors/BattleAbilityListsReadOnlySlots0To15.md) | engine (battle ability list, enemy AI) | The battle's list of a command's usable abilities, its twin, and the enemy AI's action choice read only slots 0..15 of a skillset; the battle list also appends any id it does not treat as an action, so a passive id... |
@@ -1098,6 +1104,7 @@ Functions: 793, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [EffectPaletteSeedPacking](../behaviors/EffectPaletteSeedPacking.md) | engine (effect palette seeds, 6 x 3 bytes) | How EffectPalette_Step turns a seed colour (r, g, b bytes) into a 16-bit colour word: the bytes are not masked, so their upper bits spill into neighbouring channels. |
 | [EffectRibbonTrails](../behaviors/EffectRibbonTrails.md) | engine (effect callbacks 1, 23, 72, 91, 93, 96, 98, 101..103, 108, 112..114, 118, 120, 131, 150, 153, 156, 162, 165) | Three effect callbacks draw a trail along a ring of past points of a ballistic particle: EffectCb_RibbonBurst8x8 (8 particles, 9-point ring, 8 segments), EffectCb_RibbonBurst4x16 (4 particles, 17-point ring, 16... |
 | [EffectSpritesTakeElementPalettes](../behaviors/EffectSpritesTakeElementPalettes.md) | engine (battle effect sprites: hit sparks, bursts, rings) | The battle's small effect sprites are frames of the effect page (video memory x 512; the burst picture of fftpack/unit/battle_wep_spr.bin fills rows 112..255) drawn additively in a palette of bank 11 (the file's... |
+| [EmptyUnitRecordsKeepTheirNumber](../behaviors/EmptyUnitRecordsKeepTheirNumber.md) | engine (battle unit records) | A battle unit record says twice which record it is. |
 | [EnhancedBattleMapFilesAreNamedByMapId](../behaviors/EnhancedBattleMapFilesAreNamedByMapId.md) | engine (enhanced renderer map load) | The enhanced renderer loads the battle map's mesh and animation by file name built from the map id (three digits at least), and reads one row of the data table 'Map' (registry table 60, keys 0..128) by the map id for... |
 | [EntryUnitsCarryVictorySpoils](../behaviors/EntryUnitsCarryVictorySpoils.md) | engine (scripted battle entries) | Each unit of a scripted battle can carry one item and some gil that the party gets when the battle is won; the battle also pays gil for the levels of the units it placed on the enemy side. |
 | [EntryUnitsShareADistinctLookBudget](../behaviors/EntryUnitsShareADistinctLookBudget.md) | engine (scripted battle spawn) | While the 16 entry units of a battle are placed, two budgets drop units: at most 9 minus scene variable 57 distinct sprite numbers (the battle's unique-sprite limit of 9 when the variable is 0) and at most 16 minus... |
@@ -1197,6 +1204,7 @@ Functions: 793, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [TerrainTableOnlyTheHarmfulBitIsRead](../behaviors/TerrainTableOnlyTheHarmfulBitIsRead.md) | engine (terrain properties table, 128 bytes) | The terrain properties table has two halves of 64 bytes indexed by the tile's terrain type (tile byte & 0x3F): an ability id per type and a flag byte per type. |
 | [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md) | engine (battle AI) | The battle AI numbers the units on the field 0, 1, 2... and works only when every number is below 16: with a 17th unit on the field (any team) no AI-controlled unit acts at all, and the first player move-range build... |
 | [TheBattleCaptureCopiesFixedCounts](../behaviors/TheBattleCaptureCopiesFixedCounts.md) | engine (battle capture, mid-battle resume) | The battle capture (Battle_SaveCapture / Battle_RestoreCapture, the data a mid-battle save writes) copies fixed counts: 16 scene units, 15 look pool records, 10 face values and the AI block's first 0x19D0 bytes... |
+| [TheByteFFhStandsForNoUnit](../behaviors/TheByteFFhStandsForNoUnit.md) | engine (battle unit numbers) | Where the battle code keeps or hands on the number of a unit, 0xFF usually means that there is none. |
 | [TheMoveRangeListsSixteenOtherUnits](../behaviors/TheMoveRangeListsSixteenOtherUnits.md) | engine (battle movement) | The list of standing units that movement and paths work from has 16 places. |
 | [TheOverhandThrowSharesItsPosesWithTheClothAttack](../behaviors/TheOverhandThrowSharesItsPosesWithTheClothAttack.md) | engine (battle sprites, attack motions of human bodies) | Every human body kind has an overhand throw, motion 76 (body sequences 152 from the front, 153 from behind), which the Throw command plays; it goes through the same body poses as the cloth attack and the level sword... |
 | [TheWeaponSheetHoldsPicturesNoWeaponShows](../behaviors/TheWeaponSheetHoldsPicturesNoWeaponShows.md) | engine (battle sprites, the weapon a unit holds) | The held weapon sheet (g2d entry 161) has pictures no stock item draws: a boomerang, a round disc above it and two dolls in the top left corner. |

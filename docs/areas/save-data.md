@@ -2,7 +2,7 @@
 
 The schema layer for save and config records: the generic descriptor walker, the schemas for the save file and its sections, and the config file.
 
-Functions: 152, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flows: 4, Observed behaviours: 9, Tables: 10.
+Functions: 152, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flows: 4, Observed behaviours: 10, Tables: 10.
 
 ## Functions (152)
 
@@ -218,7 +218,7 @@ Functions: 152, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flow
 | [SaveFrameStep](../flows/SaveFrameStep.md) | How a manual save or load reaches the file: the save screen changes a command, and one frame step does the work once per frame, blocking that frame while the container is read or written. |
 | [SaveLoadScreenFlow](../flows/SaveLoadScreenFlow.md) | The save/load screen's ordered path. |
 
-## Observed behaviours (9)
+## Observed behaviours (10)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -231,6 +231,7 @@ Functions: 152, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flow
 | [RetryClearsTheItemStoresThenRestoresTheBattleSnapshot](../behaviors/RetryClearsTheItemStoresThenRestoresTheBattleSnapshot.md) | Change Formation and Retry in a battle: where the party's item counts come from | A Retry first clears the item stores with GameState_ResetParty and then writes them back from the battle snapshot taken when the battle began (Battle_SnapshotLiveState, direction 1). |
 | [SaveCardJobIsTheLeadersPartyJobWordLowByte](../behaviors/SaveCardJobIsTheLeadersPartyJobWordLowByte.md) | a manual save's slot card | The slot card's job byte (slot image +274) is the low byte of the leader's 16-bit party job word: SaveWork_PackFromParty picks the first party unit whose marker (+114) is 1..3 and passes its word +36 to... |
 | [SaveSlotChapterLine](../behaviors/SaveSlotChapterLine.md) | engine (Chapter table, save list) | The chapter line of a save slot shows the title of the last Chapter row whose game_progress is not above the slot's main progress. |
+| [TheBattleSnapshotIsWrittenByTheCaptureAndTheLoad](../behaviors/TheBattleSnapshotIsWrittenByTheCaptureAndTheLoad.md) | engine (battle captures) | The 668,112 bytes at 0x1408167A0 are filled whole in two ways only: from the running battle, and from a payload. |
 
 ## Tables (10)
 

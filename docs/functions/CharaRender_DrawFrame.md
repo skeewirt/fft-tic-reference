@@ -21,6 +21,7 @@ Renders one unit slot's current animation frame into its 256 x 256 target: build
 - V: the frame index is the value from CharaAnim_ReadStep (entry +47160); frame records come from the pre-parsed SHP tables (one table per shape class, class stride 1668 words, 8-byte frame pointers, up to 208 frames); each 7-byte rectangle record gives x, y, w/h bytes, source u/v and mirror flags (bit 2 mirrors x about the ground, bit 4 mirrors y).
 - V: vertices (80 bytes, 6 per rectangle) get vertex colour 1.0; the pass uses shader id 1014 (SHADER_ID_REFINED_CHARA_PARTS) and a 256 x 256 viewport (set from renderer+75832).
 - V: two CharaRender_SubmitQuads calls follow: the first with the outline flag, the second without.
+- V (2026-12-26): column and row of the light cell are taken as they are (0x1400CD726, 0x1400CD737; signed bytes): a row the sheet does not have gives a black figure, as the colour is the picture times the light.
 
 ## State touched
 
@@ -31,7 +32,7 @@ Renders one unit slot's current animation frame into its 256 x 256 target: build
 ## Referenced by
 
 - Called by: [CharaRenderer_Update](CharaRenderer_Update.md)
-- Observed behaviours: [UnitMovementAnimationTables](../behaviors/UnitMovementAnimationTables.md), [UnitSpritesTakeTheirTablesByTwoKindNumbers](../behaviors/UnitSpritesTakeTheirTablesByTwoKindNumbers.md)
+- Observed behaviours: [MenuFiguresAreLitByTheirPlaceInTheList](../behaviors/MenuFiguresAreLitByTheirPlaceInTheList.md), [UnitMovementAnimationTables](../behaviors/UnitMovementAnimationTables.md), [UnitSpritesTakeTheirTablesByTwoKindNumbers](../behaviors/UnitSpritesTakeTheirTablesByTwoKindNumbers.md)
 - Reads tables: [SpriteLookAttributes](../tables/SpriteLookAttributes.md)
 
 ## Notes

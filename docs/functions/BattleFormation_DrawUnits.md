@@ -26,7 +26,7 @@ The battle formation draw (called from sub_140213F14): per unit index 0..20 it r
 
 ## Referenced by
 
-- Observed behaviours: [PerUnitArraysInsideBattleObjectsAreTwentyOneWide](../behaviors/PerUnitArraysInsideBattleObjectsAreTwentyOneWide.md)
+- Observed behaviours: [DrawnUnitsAreFoundByWalkingOneList](../behaviors/DrawnUnitsAreFoundByWalkingOneList.md), [PerUnitArraysInsideBattleObjectsAreTwentyOneWide](../behaviors/PerUnitArraysInsideBattleObjectsAreTwentyOneWide.md)
 - Reads tables: [NxdDataCharShape](../tables/NxdDataCharShape.md)
 
 ## Notes

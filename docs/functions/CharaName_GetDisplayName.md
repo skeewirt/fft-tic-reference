@@ -19,6 +19,7 @@ Returns the display name of a name key: the CharaName table's name, or the unit'
 - V: the callers (not this body) pass (save record +0x230, +0xDC) or (work +508, +332); about 22 callers (party lists, turn panel, battle messages, errands, save import).
 - V: PartyUnit_FillFromWork, PartyUnit_FillFromWorkRecord and sub_140360700 copy 64 bytes from the answer without a test, so a unit with name key 0 or a key without a row closes the game when its panel is built; Battle_MenuShowPage is the caller that tests for null.
 - V (data): the rows 0 and 255 have no name.
+- V (2026-12-26): the unit's own name is read up to its end byte (0) and shown with 16 characters at most, 8 in the languages 0, 4, 5 and 6 of g_LanguageInfo.
 
 ## State touched
 
@@ -27,7 +28,7 @@ Returns the display name of a name key: the CharaName table's name, or the unit'
 ## Referenced by
 
 - Called by: [Battle_TimelineRefresh](Battle_TimelineRefresh.md), [Battle_UnitStatusFillAlt](Battle_UnitStatusFillAlt.md), [sub_1402C53F0](sub_1402C53F0.md)
-- Observed behaviours: [NameNumberReaders](../behaviors/NameNumberReaders.md)
+- Observed behaviours: [AUnitsNameIsReadToItsEndByte](../behaviors/AUnitsNameIsReadToItsEndByte.md), [NameNumberReaders](../behaviors/NameNumberReaders.md)
 
 ## Open questions
 

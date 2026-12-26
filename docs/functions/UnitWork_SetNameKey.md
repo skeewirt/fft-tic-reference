@@ -20,11 +20,13 @@ Sets a unit's name key (work dword +508) and name string (work +332).
 - V (2026-12-13): for a unit without a save record the name string work +332 is emptied (its first byte set to 0), so the unit is shown by its name key's CharaName row.
 - V (seen live 2026-12-13, Sand Rat's Sietch): a name written into an entry unit's +332 after the entries were placed was shown on the join screen's panel ('New Party Member') instead of the random generic name; Recruit then stored it into the new save record's name (+0xDC) and the 'has joined your party' line used it (the generic name rows show the unit's own string).
 - M: every non-zero value of the OverrideEntryData chara_name column is a key of the CharaName table.
+- V (2026-12-26): a kind has 256 random names, by the bits 0xE0 of +6. A name is drawn again until no save record and no battle record of that kind has it; the search has no other end (0x140277E4F). The game never comes near it: 54 save records and 21 battle records can hold 75 names.
+- V (2026-12-26): the save's name is copied up to its end byte, 63 characters at most.
 
 ## Referenced by
 
 - Called by: [sub_1402760E8](sub_1402760E8.md)
-- Observed behaviours: [NameNumberReaders](../behaviors/NameNumberReaders.md)
+- Observed behaviours: [AUnitsNameIsReadToItsEndByte](../behaviors/AUnitsNameIsReadToItsEndByte.md), [NameNumberReaders](../behaviors/NameNumberReaders.md)
 
 ## Open questions
 

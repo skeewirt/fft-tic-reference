@@ -25,6 +25,7 @@ Returns the list category of a status from its UIStatusEffect text row: 1 a gain
 
 ## Referenced by
 
+- Called by: [UnitCard_FillBattleValues](UnitCard_FillBattleValues.md)
 - Observed behaviours: [StatusScreenReadersAndIconPath](../behaviors/StatusScreenReadersAndIconPath.md), [StatusSignalAndVoiceColumns](../behaviors/StatusSignalAndVoiceColumns.md)
 
 ## Notes

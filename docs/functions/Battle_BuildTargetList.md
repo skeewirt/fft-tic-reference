@@ -28,7 +28,7 @@ Lists the battle slots of the units that stand on the marked tiles of an action.
 ## Referenced by
 
 - Called by: [BattleAct_BuildResult](BattleAct_BuildResult.md)
-- Observed behaviours: [AnActionAppliesToAtMostSixteenTargets](../behaviors/AnActionAppliesToAtMostSixteenTargets.md)
+- Observed behaviours: [AnActionAppliesToAtMostSixteenTargets](../behaviors/AnActionAppliesToAtMostSixteenTargets.md), [TheByteFFhStandsForNoUnit](../behaviors/TheByteFFhStandsForNoUnit.md)
 
 ## Notes
 

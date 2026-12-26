@@ -20,7 +20,7 @@ Sets a node's scale pair (+80 / +84, floats); the node is marked dirty when eith
 
 ## Referenced by
 
-- Called by: [EventWindow_LayoutBalloon](EventWindow_LayoutBalloon.md)
+- Called by: [EventWindow_LayoutBalloon](EventWindow_LayoutBalloon.md), [UnitTags_ResetAll](UnitTags_ResetAll.md)
 - Observed behaviours: [JobTreeViewControl](../behaviors/JobTreeViewControl.md)
 
 ## Notes

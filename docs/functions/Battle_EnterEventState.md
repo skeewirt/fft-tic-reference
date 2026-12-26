@@ -27,7 +27,7 @@ Puts the battle into its event state after an event script was started: battle s
 ## Referenced by
 
 - Appears in flows: [BattleEventStartFlow](../flows/BattleEventStartFlow.md)
-- Called by: [BattleTurn_EndEventCheck](BattleTurn_EndEventCheck.md), [BattleTurn_EventCheck](BattleTurn_EventCheck.md)
+- Called by: [BattleTurn_EndEventCheck](BattleTurn_EndEventCheck.md), [BattleTurn_EventCheck](BattleTurn_EventCheck.md), [Battle_CheckEventsForNoUnit](Battle_CheckEventsForNoUnit.md)
 
 ## Open questions
 

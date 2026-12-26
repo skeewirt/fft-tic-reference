@@ -29,6 +29,7 @@ Resolves the unit's queued action against its targets and fills the scene object
 - V (2026-12-06, seen live): Battle_ApplyCasterResult applies g_CasterResultBlock to the caster at the action's end (BattleAct_EndStep), after every target's result, so what the block holds lands on the caster with its labels; the AI's simulation (Ai_SimulateActionOnTargets) applies it after each build too.
 - V (2026-12-26): when the byte 0x1407B0792 is a unit's number and either the word 0x1407B076A is not 0 or the byte 0x1407B0790 has bit 7, every tile mark is cleared and only that unit's tile is marked, so the action has that one unit.
 - V (2026-12-26): a result is worked out for every unit of the list; the cut to the first 16 comes after that (0x140281EEA).
+- V (2026-12-26): the result block (+0x1BE) of a unit that falls to that cut stays filled (Battle_ResolveAction fills it).
 
 ## State touched
 

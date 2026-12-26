@@ -10,11 +10,13 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Runs one step of an AI-controlled unit's decision (several frames per turn) and, when it is done, writes the chosen move and action.
+Decides an AI-controlled unit's turn and writes the chosen move and action. It is written to work in steps over several frames; in this version one call does it all.
 
 ## Behavior
 
 - V: a resumable state machine (stage byte byte_14187257C): Battle_AITurnPrepare, then Ai_SurveyTargets, then the move pass sub_14031F92C and sub_14031F68C / sub_14031F794, then the planner Ai_PlanStart; a stage that is not finished returns -1 and is resumed on the next call.
+- V (2026-12-26): no stage of this version stops half way (behaviour AiPlanningRunsToItsEnd), so every trial of a turn runs inside one call, in one frame.
+- V (2026-12-26): it answers 2 (no action) at once when the unit itself, or any unit whose record is in use (+1 is not 0xFF), has an AI number (g_AiUnitNumber) of 16 or more (0x14031F1BC, 0x14031F1D9): the AI plays with 16 units in use at the most, though there are 21 records.
 - V: before the first stage it sets g_BattleSimulating (0x14186AF80) to 1 and saves the 32-byte state at xmmword_14186AFA0; when the planner is done it clears the flag and puts the state back.
 - V: the result: out +0 = 0 with the target tile (x, y, layer) at +4 / +6 / +8, or 1 with a copied action block, or 2 (no action); the chosen tile is also written to the acting unit +79 / +80 / +81 bit 7.
 

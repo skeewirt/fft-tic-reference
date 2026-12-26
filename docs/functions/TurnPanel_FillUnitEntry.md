@@ -26,6 +26,7 @@ Fills one entry (448 bytes at panel + 448 x index) of a battle turn panel: the u
 
 ## Referenced by
 
+- Called by: [UnitTags_ResetAll](UnitTags_ResetAll.md)
 - Observed behaviours: [PerUnitArraysInsideBattleObjectsAreTwentyOneWide](../behaviors/PerUnitArraysInsideBattleObjectsAreTwentyOneWide.md), [StatusScreenReadersAndIconPath](../behaviors/StatusScreenReadersAndIconPath.md)
 
 ## Notes

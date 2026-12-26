@@ -19,6 +19,7 @@ Reads an operand id and decides whether it names one unit or a group: ids 1 to 2
 - V: for ids 1 to 255 it calls EventRef_ResolveSlot with the id, stores the result in *id as a 16-bit value and writes 0 to *groupMode. It returns 0 when the result is 2000 (0x7D0, no unit) and 1 otherwise.
 - V: how ids 1 to 255 map to slots (including the special ids 100 to 105) is described in EventRef_ResolveSlot.
 - V (2026-12-26): the request of a scene fade (7 bytes: the id as a word, the kind at +2, 0 for one unit) is resolved here.
+- V (2026-12-26): the unit and group numbers in the game's 496 event scripts (0 to 73, 100 to 103, 105, 120 to 124, 128 to 139, 240, 248 to 254, 256 to 259 and one 277): from 256 on the game uses the four groups that exist, 256 to 259, and never another as a group. The 277 stands in instruction 0x4E, which knows no groups.
 
 ## State touched
 

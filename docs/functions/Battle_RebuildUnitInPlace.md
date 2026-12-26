@@ -27,6 +27,7 @@ Turns a battle unit into a Malboro (job 130) where it stands: the end of Malboro
 ## Referenced by
 
 - Called by: [SceneUnit_RunRebuild](SceneUnit_RunRebuild.md)
+- Observed behaviours: [AUnitsNameIsReadToItsEndByte](../behaviors/AUnitsNameIsReadToItsEndByte.md)
 
 ## Open questions
 

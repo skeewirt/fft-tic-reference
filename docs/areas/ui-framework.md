@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1110, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 79, Tables: 233.
+Functions: 1113, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
 
-## Functions (1110)
+## Functions (1113)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -1058,6 +1058,7 @@ Functions: 1110, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [UITitle_StartNewGamePlus](../functions/UITitle_StartNewGamePlus.md) | `0x1401C3A28` | Kind 1 (text 2226, New Game +): fades out and sets agent state 0x201, only when no save request is pending. |
 | [UITitleMenu_BindNodes](../functions/UITitleMenu_BindNodes.md) | `0x1401C3EB0` | The title menu add-on's node binding (vtable slot 4): finds the TitleEnhanced and Menu nodes and the six MenuButton nodes, and tags them for the event handler. |
 | [UIWidget_IsPointerTarget](../functions/UIWidget_IsPointerTarget.md) | `0x1401D21EC` | Tells whether a widget is the one the pointer input reaches: shown, pointer input on, and no input barrier in front of it. |
+| [UnitCard_FillBattleValues](../functions/UnitCard_FillBattleValues.md) | `0x1402C25E0` | Fills the part of a unit's card in the menus that only a battle has: its statuses with their timers, and who plays it. |
 | [UnitCard_ShowChangedParams](../functions/UnitCard_ShowChangedParams.md) | `0x14011C940` | Fills the unit card of the equipment preview with the parameters that change. |
 | [UnitEquipPanel_BindRows](../functions/UnitEquipPanel_BindRows.md) | `0x140294A44` | Finds the card's 12 row nodes by name and records each row's parts; registers every row with the panel's radio-button menu (UIGadgetFFTORadioButtonMenu_Event reports a pointer on it). |
 | [UnitEquipPanel_Init](../functions/UnitEquipPanel_Init.md) | `0x140294824` | Constructs the Equip & Abilities card's panel object: clears the cursor row, the hand-layout byte and the radio-button menu. |
@@ -1067,8 +1068,10 @@ Functions: 1110, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [UnitEquipPanel_StepCursor](../functions/UnitEquipPanel_StepCursor.md) | `0x140295EE0` | Moves the Equip & Abilities card's cursor row one step for the pad, and to the row under the pointer; the only per-frame writer of the row. |
 | [UnitFlytext_HideLabels](../functions/UnitFlytext_HideLabels.md) | `0x14014B47C` | Hides the eight labels a unit has for damage numbers and the like. |
 | [UnitInfoPanel_Fill](../functions/UnitInfoPanel_Fill.md) | `0x140291490` | Writes one unit's figures into a unit panel: face, name and job line, level, EXP, HP, MP, CT, Brave, Faith, zodiac sign and the three gauges. |
+| [UnitTag_BindParts](../functions/UnitTag_BindParts.md) | `0x140105230` | Binds the parts of one unit's tag on the field: finds them by name in the tag's component and notes them in the window's UnitTagBlock. |
 | [UnitTag_LightOff](../functions/UnitTag_LightOff.md) | `0x1401018E0` | Puts out the light of a unit's tag on the field. |
 | [UnitTag_LightOn](../functions/UnitTag_LightOn.md) | `0x1401EAAF8` | Lights a unit on the field and its tag: the unit's colours fade and the tag plays its lit state. |
+| [UnitTags_ResetAll](../functions/UnitTags_ResetAll.md) | `0x140106C54` | Puts the battle's main window back to its empty state, the tags of all 21 units with it. |
 | [WindowPattern_Build](../functions/WindowPattern_Build.md) | `0x140332330` | Builds the pixel pattern of a legacy window frame row by row and, in mode 2, uploads it to VRAM. |
 | [WindowPattern_FillRow](../functions/WindowPattern_FillRow.md) | `0x1403324F8` | Fills one row of a window frame pattern from a six-word template. |
 | [WindowRect_AnimateCurve](../functions/WindowRect_AnimateCurve.md) | `0x1402DDFE8` | Opens or closes a window by moving two rectangles along one of the five animation step lists. |
@@ -1389,12 +1392,13 @@ Functions: 1110, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [TitleMenuAction](../flows/TitleMenuAction.md) | From a press on a title menu row to the action: the button event reaches the agent, which dispatches on the row's kind. |
 | [UIAgentLifecycle](../flows/UIAgentLifecycle.md) | From the manager's construction to its teardown: the 184-byte manager is built once, fills a 54-slot agent vector, attaches addons to agents, ticks them each frame, changes their states, and finally deletes every... |
 
-## Observed behaviours (79)
+## Observed behaviours (81)
 
 | Name | Scope | Summary |
 |---|---|---|
 | [AchievementArrayChecksMarkLists](../behaviors/AchievementArrayChecksMarkLists.md) | engine (achievements) | Some achievement conditions look up (list key, value) pairs in AchievementArray rows and mark the matching element in a byte array of the achievement manager. |
 | [AchievementClassesMatchByColumn](../behaviors/AchievementClassesMatchByColumn.md) | engine (achievements) | Which Achievement column an achievement class tests: a counter, a book or a Chronicle event. |
+| [AnInterfaceNameCountsItsHoldersInSixteenBits](../behaviors/AnInterfaceNameCountsItsHoldersInSixteenBits.md) | engine (interface names) | The interface keeps each name once and counts who holds it in a signed 16-bit word. |
 | [BattleCommandMenuStates](../behaviors/BattleCommandMenuStates.md) | battle, own turn: command menu, Abilities list, Move tile selection, target selection, facing prompt | How to tell the screens of an own battle turn apart and which row the command menu cursor is on, from game state only: the glove position, the focused widget and the text of the instruction-message widget. |
 | [BattleHudAndUnitFields](../behaviors/BattleHudAndUnitFields.md) | the Jobs screen and a battle's first turn | What the game shows from the Jobs screen into a battle, as seen live. |
 | [BattleTextOverlaysAndPreview](../behaviors/BattleTextOverlaysAndPreview.md) | battle: event dialogue, notice banner, attack / item preview, deployment placement | Where the battle's dialogue, notices and action preview are drawn, how placement works, and what the preview numbers meant in play, as seen live. |
@@ -1425,6 +1429,7 @@ Functions: 1110, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [LegacyMenuRowLists](../behaviors/LegacyMenuRowLists.md) | engine (classic menus) | How the classic menu row lists (ui.legacy_menu_row_list_pointers) are read: signed bytes turned into row ids, counted by a separate count table. |
 | [ListGadgetInputPath](../behaviors/ListGadgetInputPath.md) | why a list cursor moves only when the screen calls the list input | A list gadget's cursor moves by pad or keyboard only when the screen's input handler calls the list's own input; the Left / Right branches of the settings screen return before that call. |
 | [LocationsListTabIndex](../behaviors/LocationsListTabIndex.md) | engine (world map Locations list) | The Locations list's current tab is a dword at +1840 of the list addon: three tabs, 0..2, each with its own record list. |
+| [MenuFiguresAreLitByTheirPlaceInTheList](../behaviors/MenuFiguresAreLitByTheirPlaceInTheList.md) | engine (figures of units in the menus) | A figure on the menus' unit list is lit by a small light sheet, by the cell of its place in the list. |
 | [MenusRememberTheUnitTheyWereFilledForInSignedBytes](../behaviors/MenusRememberTheUnitTheyWereFilledForInSignedBytes.md) | engine (menus) | Six bytes keep the place of the unit a job or equipment screen was last filled for. |
 | [MovieSkipKinds](../behaviors/MovieSkipKinds.md) | engine (movies) | Classic movies and the first four movies end on one press; the enhanced story movies open the pause window, from which they can be skipped. |
 | [ObtainedPanelEntryResolution](../behaviors/ObtainedPanelEntryResolution.md) | engine (Book and Collection tables) | How the 'obtained' panel maps an id to a Book or Collection row. |

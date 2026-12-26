@@ -29,7 +29,7 @@ Loads one event script file from the game's script folder into a caller buffer.
 
 ## Referenced by
 
-- Called by: [EventDataLoad_Poll](EventDataLoad_Poll.md), [GameData_ReadSectors](GameData_ReadSectors.md)
+- Called by: [GameData_ReadSectors](GameData_ReadSectors.md)
 
 ## Notes
 

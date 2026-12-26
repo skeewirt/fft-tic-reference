@@ -2,9 +2,9 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 246, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 7, Flows: 7, Observed behaviours: 84, Tables: 47.
+Functions: 250, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 7, Flows: 7, Observed behaviours: 86, Tables: 47.
 
-## Functions (246)
+## Functions (250)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -148,6 +148,7 @@ Functions: 246, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [Sampler_BuildDesc](../functions/Sampler_BuildDesc.md) | `0x14004BC90` | Builds one GPU sampler per sampler state word: filter, address modes, LOD bias, anisotropy, comparison and LOD range. |
 | [Sampler_DescFromWord](../functions/Sampler_DescFromWord.md) | `0x140068D54` | Decodes a 32-bit packed sampler word (the words kept in the draw state at +5704 + 4 * slot) into a D3D12 static sampler description. |
 | [SamplerCache_Get](../functions/SamplerCache_Get.md) | `0x14004BA58` | Finds a run of sampler state words in the cache (or adds it, building the samplers) and returns its index. |
+| [Scene_ProjectPoint](../functions/Scene_ProjectPoint.md) | `0x1400D31CC` | Works out where a point of the battlefield lies on the screen. |
 | [SceneObject_FindByUnitIndex](../functions/SceneObject_FindByUnitIndex.md) | `0x140260ABC` | Walks the scene object list and returns the object whose battle unit record has the given unit index, or null. |
 | [SceneObject_GetDirection16](../functions/SceneObject_GetDirection16.md) | `0x140272AE0` | The way the unit in a drawing slot faces, in sixteenths of a turn. |
 | [SceneUnit_ApplyStatusTint](../functions/SceneUnit_ApplyStatusTint.md) | `0x140269330` | Gives a scene unit its colours: a status tint chosen from the unit's flag dword, or the plain row with the ambient light when no tint flag is set. |
@@ -156,6 +157,7 @@ Functions: 246, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [SceneUnit_BuildLightRequest](../functions/SceneUnit_BuildLightRequest.md) | `0x1402705E0` | Builds the 24-byte light request of a scene unit and hands it to CharaRender_UnitLight. |
 | [SceneUnit_EntryById](../functions/SceneUnit_EntryById.md) | `0x1402EFF34` | Returns a scene unit entry of the selector scenes (564 bytes each at 0x1408E6CB0) by its id, or null. |
 | [SceneUnit_FillSpriteRecord](../functions/SceneUnit_FillSpriteRecord.md) | `0x1402C2520` | Builds a work record from the selector-scene unit entry named by the object's byte +180 and fills the object's sprite record (+188) with its preview shape. |
+| [SceneUnit_IsOnScreen](../functions/SceneUnit_IsOnScreen.md) | `0x1400CB780` | Tells whether a drawn unit is on the screen, by the place the old picture gave it. |
 | [SceneUnit_LoadExtraPage](../functions/SceneUnit_LoadExtraPage.md) | `0x14026C2E8` | Gives a scene unit one of the two extra sprite pages for its second-sheet frames (special poses such as a punch) and points that page's HD sheet slot at the unit's second sheet entry. |
 | [SceneUnit_SyncSpriteFromPool](../functions/SceneUnit_SyncSpriteFromPool.md) | `0x14026A1DC` | Keeps a scene unit's sprite byte in step with its look pool record, and switches to the four effect sprites 155 to 158 when the unit's effect flags ask for them. |
 | [SceneUnit_TintOwnRow](../functions/SceneUnit_TintOwnRow.md) | `0x14026929C` | Picks the 16-colour row a scene unit is drawn with and passes it to UnitClut_TintRow with the caller's mode and offsets. |
@@ -249,6 +251,8 @@ Functions: 246, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [UITexturePath_FromRow](../functions/UITexturePath_FromRow.md) | `0x1400FCA68` | Builds a UITextureParts path (that scheme followed by the row's text) from one row of UI table 0x8F. |
 | [UnitClut_TintRow](../functions/UnitClut_TintRow.md) | `0x1402F7628` | The battle side's tint rule: turns one 16-colour palette row into a unit slot's colours in bank 3 of the palette manager. |
 | [UnitClut_TintRowPlain](../functions/UnitClut_TintRowPlain.md) | `0x1402F78A4` | Calls UnitClut_TintRow with mode 8 (the channels as they are plus the offsets) for a row and a slot. |
+| [UploadBuffers_BeginRound](../functions/UploadBuffers_BeginRound.md) | `0x14004F414` | Starts the first of a frame's two rounds of buffer copies: notes which written buffers there are and hands the copying to the job threads. |
+| [UploadBuffers_CopyWord](../functions/UploadBuffers_CopyWord.md) | `0x14004F654` | Writes the copy commands of up to 64 written buffers: each from its upload memory to the graphics card, whole. |
 | [WinRec_CopyToVram](../functions/WinRec_CopyToVram.md) | `0x140379BE8` | Copies a window record's rectangle into the video page, at the point its texture page maps to. |
 | [WinRec_PageToVramPoint](../functions/WinRec_PageToVramPoint.md) | `0x140379B8C` | Maps a window texture page number and a rectangle to the point in the video page where the window's pixels live. |
 | [WinRec_PutText](../functions/WinRec_PutText.md) | `0x140379C68` | Draws a message into a window record: hands the text reference, a target buffer and a point plus a record width to `sub_1402EC9D0`. |
@@ -418,7 +422,7 @@ Functions: 246, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [PartyMenuFaceChain](../flows/PartyMenuFaceChain.md) | How a party unit's face reaches a menu with enhanced graphics: the save record's marker and job give a look index, the index a portrait code, the code a byte and a colour, the byte a face number through the face... |
 | [UiLayerComposite](../flows/UiLayerComposite.md) | One frame of UI, layer by layer, in the order the game does it: how a widget becomes layers, which target a layer's draws go to, when that target is cleared, what runs on it, and how it is blended onto the frame. |
 
-## Observed behaviours (84)
+## Observed behaviours (86)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -428,6 +432,7 @@ Functions: 246, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [AnEleventhLookDrawsInHdWithItsOwnSheetGroup](../behaviors/AnEleventhLookDrawsInHdWithItsOwnSheetGroup.md) | engine (battle unit looks, Enhanced HD) | Look pool 10 draws correctly in HD as soon as it has a sheet group of its own: the scrambled image of looks past the 10th is only the shared sheet word, and nothing else in the HD path stands in the way. |
 | [AOneColourRowMakesASilhouette](../behaviors/AOneColourRowMakesASilhouette.md) | engine (battle unit sprites) | A colour row whose 15 visible colours are one colour, copied into a unit's row of colour bank 3, draws that unit as a flat silhouette in the HD drawing, whatever its sprite: the row's index layout does not matter. |
 | [ASpriteFrameIsPiecesOfOneSheetPage](../behaviors/ASpriteFrameIsPiecesOfOneSheetPage.md) | engine (battle unit sprites) | A frame of a battle unit's body sprite is a record of up to 8 pieces, each a rectangle of the unit's sheet placed from the unit's ground point. |
+| [AWrittenBufferIsCopiedWholeEveryFrame](../behaviors/AWrittenBufferIsCopiedWholeEveryFrame.md) | engine (graphics memory) | A buffer the game writes to on every frame (usage 2) lies twice in upload memory and twice on the card. |
 | [BattleDrawingBuffersHoldFixedCounts](../behaviors/BattleDrawingBuffersHoldFixedCounts.md) | engine (battle drawing, Enhanced) | What a frame of a battle can draw is bounded by several buffers of fixed size, shared by units, cursor and effects; the count of units that fits depends on the pieces each unit is drawn from. |
 | [BattleFaceIsThePoolSpriteByte](../behaviors/BattleFaceIsThePoolSpriteByte.md) | engine (battle faces) | A battle unit's face is not a portrait code: the look pool's sprite byte is stored as the pool's face value and ten readers use it as the face number behind the 0xCD cap; a separate code exists only for one special unit. |
 | [BattleMotionNumbers](../behaviors/BattleMotionNumbers.md) | engine (battle unit animation choice) | A battle action names its animation by a motion number from two tables (one per ability, one per weapon type); the unit stores motion + 1, and the motion number is the pair index of the classic animation file (front... |
@@ -441,6 +446,7 @@ Functions: 246, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [ClassicSpriteFilesByNumber](../behaviors/ClassicSpriteFilesByNumber.md) | the sprite pack, classic palettes and portraits of stock shapes | Classic sprite files are numbered entries of fftpack.bin, and the `offset` column of the classic kind tables is that file number; the game has no portrait for shapes 56 and 57. |
 | [CursorDrawnThroughLayerTarget](../behaviors/CursorDrawnThroughLayerTarget.md) | the finger cursor's glove (UI layer) | The glove reaches the screen in two 8-bit stores: it is drawn into a cleared layer target (premultiplied, rounded) and that layer is then blended onto the frame (dst = layer + dst * (1 - layer alpha), rounded again). |
 | [DebugShadersAreRegisteredButNeverRequested](../behaviors/DebugShadersAreRegisteredButNeverRequested.md) | engine (shader library) | The shader library registers two debug shaders, a line shader (id 1020) and a depth shader (id 1021), like the other 35. |
+| [DrawnUnitsAreFoundByWalkingOneList](../behaviors/DrawnUnitsAreFoundByWalkingOneList.md) | engine (battle scene objects) | All drawn units are one linked list with no index beside it. |
 | [EffectPassesInheritDefaultSampler](../behaviors/EffectPassesInheritDefaultSampler.md) | engine | Layer effect passes read their textures through g_Sampler without setting it; because they are packed before the UI draws that set it, they always get the default word (point filter, wrap). |
 | [EngineTextureFiles](../behaviors/EngineTextureFiles.md) | engine (0007.pac system/graphics) | The 31 .tex files under system/graphics are three groups: 14 SDF font atlases in font2, 16 64 x 64 blue-noise textures in texture/noise, and one 16 x 16 radial-blur lookup texture. |
 | [EnhancedDrawsHdSheetsWithTheClassicFilePalette](../behaviors/EnhancedDrawsHdSheetsWithTheClassicFilePalette.md) | engine (unit sprites) | In the enhanced build a unit's HD sprite sheet is drawn with the palette taken from the classic sprite file named in the classic file table, so the colours follow that file, not the sheet. |

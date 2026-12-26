@@ -12,7 +12,8 @@ Head of the scene object list (next pointer at +0). Walked by SceneObject_FindBy
 
 ## Referenced by
 
-- Read by: [Battle_FindUnitNodeAt](../functions/Battle_FindUnitNodeAt.md)
+- Observed behaviours: [DrawnUnitsAreFoundByWalkingOneList](../behaviors/DrawnUnitsAreFoundByWalkingOneList.md)
+- Read by: [Battle_FindUnitNodeAt](../functions/Battle_FindUnitNodeAt.md), [SceneUnit_MountAtMoveEnd](../functions/SceneUnit_MountAtMoveEnd.md)
 
 ## Open questions
 

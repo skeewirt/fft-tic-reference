@@ -29,6 +29,7 @@ Marks every tile of an ability's effect area: it reads the ability's action reco
 - V: the function returns the number of tiles whose bit 0x80 it set in the tile table, or -1 when the centre is off the map or its tile record's byte +6 has bit 0 set.
 - I: so the game's own areas are the diamond (any radius, or the whole map), one tile, the lines from the user (one, or three) and the one cone of ability 220; no area is given as a list of tiles.
 - V (seen live 2026-12-19): the targeting preview draws the tiles whose byte 5 has 0x80 after this function (an orange tile each), and only units on those tiles receive the action's result.
+- V (2026-12-26): byte 1 of the centre's mark is set before the spread, and once more at the tile named by the low byte of the centre's index alone (0x140280CF8). A level has 256 marks, so that is the centre's column on the lower level.
 
 ## State touched
 
