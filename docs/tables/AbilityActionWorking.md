@@ -21,7 +21,7 @@ Working copy of AbilityActionRecords built at first use and read by every action
 
 ## Referenced by
 
-- Observed behaviours: [AbilityActionRecordBytesAndTheirReaders](../behaviors/AbilityActionRecordBytesAndTheirReaders.md)
+- Observed behaviours: [AbilityActionFlagBits](../behaviors/AbilityActionFlagBits.md), [AbilityActionRecordBytesAndTheirReaders](../behaviors/AbilityActionRecordBytesAndTheirReaders.md)
 
 ## Notes
 

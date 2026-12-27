@@ -28,6 +28,7 @@ Before an action's formula runs on a target: the reactions that make the action 
 ## Referenced by
 
 - Called by: [Battle_ResolveAction](Battle_ResolveAction.md), [sub_1403099B0](sub_1403099B0.md)
+- Observed behaviours: [AbilityActionFlagBits](../behaviors/AbilityActionFlagBits.md)
 
 ## Notes
 

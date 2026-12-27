@@ -7,7 +7,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | Name | Address | Area | Purpose |
 |---|---|---|---|
 | [Ability_GetAuxRecord](Ability_GetAuxRecord.md) | `0x140275A78` | [Ability data](../areas/ability-data.md) | Returns the executable's per-ability auxiliary record and an extra category-specific pointer for an ability id. |
-| [Ability_GetJpCost](Ability_GetJpCost.md) | `0x1402CC0AC` | [Ability data](../areas/ability-data.md) | Returns the ability's JP cost: the u16 at Ability row +64 (jp_cost_low \| jp_cost_high << 8); 0xFFFF when the table or row is missing. |
+| [Ability_GetJpCost](Ability_GetJpCost.md) | `0x1402CC0AC` | [Ability data](../areas/ability-data.md) | Returns the ability's JP cost: the u16 at Ability row +64 (jp_cost); 0xFFFF when the table or row is missing. |
 | [AbilityAction_BuildWorkingCopy](AbilityAction_BuildWorkingCopy.md) | `0x1402BAE24` | [Ability data](../areas/ability-data.md) | Creates the writable ability action table: copies the executable's built-in table of 368 records (20 bytes each) and then overwrites fields from the OverrideAbilityActionData nxd table (id 247). |
 | [AbilityAction_GetRecord](AbilityAction_GetRecord.md) | `0x1402BB060` | [Ability data](../areas/ability-data.md) | Returns a pointer to the 20-byte action record of an ability, building the working table on first use. |
 | [AbilityCard_FillRow](AbilityCard_FillRow.md) | `0x1400FBA58` | [Battle](../areas/battle.md) | Fills an ability's 88-byte display row for its detail card (the help card beside the battle list, the job screens): the name part from the key, then the MP cost and the charge figures from the ability's auxiliary record. |
@@ -2771,7 +2771,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_140279110](sub_140279110.md) | `0x140279110` | [Battle](../areas/battle.md) | Sort comparator: orders two status ids by byte 2 of their status property entries. |
 | [sub_140279150](sub_140279150.md) | `0x140279150` | [Battle](../areas/battle.md) | Returns a code for the highest-priority status present in two 5-byte status sets of a unit state. |
 | [sub_14027F270](sub_14027F270.md) | `0x14027F270` | [Battle](../areas/battle.md) | Computes the reachable-tile highlight for a unit, extending the base movement/jump by the best Jump-command abilities in its skillset. |
-| [sub_14027F974](sub_14027F974.md) | `0x14027F974` | [Battle](../areas/battle.md) | Marks the tiles of an action's area (the range marks) for a request; ability 220 gets four extra directional marks. |
+| [sub_14027F974](sub_14027F974.md) | `0x14027F974` | [Battle](../areas/battle.md) | Marks the tiles an ability may be aimed at, from its action record: range, straight lines, height, the user's own tile. |
 | [sub_140280170](sub_140280170.md) | `0x140280170` | [Battle](../areas/battle.md) | Flags the one tile a weapon-like action reaches (the path of BattleAction_GetRangeInfo for actions that hit a single unit with the weapon's reach instead of an area): the unit a shot, an arc or a strike of the acting... |
 | [sub_140280850](sub_140280850.md) | `0x140280850` | [Battle](../areas/battle.md) | Marks the units that satisfy the two Arithmeticks mask abilities of an action; returns the number marked, -1 when invalid. |
 | [sub_140281488](sub_140281488.md) | `0x140281488` | [Battle](../areas/battle.md) | Validates a candidate action per command type and, when a3 asks for it, consumes the item or MP; returns -1 invalid, else a small result code (0..3). |

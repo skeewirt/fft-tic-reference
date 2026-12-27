@@ -696,7 +696,7 @@ Functions: 802, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [sub_140279110](../functions/sub_140279110.md) | `0x140279110` | Sort comparator: orders two status ids by byte 2 of their status property entries. |
 | [sub_140279150](../functions/sub_140279150.md) | `0x140279150` | Returns a code for the highest-priority status present in two 5-byte status sets of a unit state. |
 | [sub_14027F270](../functions/sub_14027F270.md) | `0x14027F270` | Computes the reachable-tile highlight for a unit, extending the base movement/jump by the best Jump-command abilities in its skillset. |
-| [sub_14027F974](../functions/sub_14027F974.md) | `0x14027F974` | Marks the tiles of an action's area (the range marks) for a request; ability 220 gets four extra directional marks. |
+| [sub_14027F974](../functions/sub_14027F974.md) | `0x14027F974` | Marks the tiles an ability may be aimed at, from its action record: range, straight lines, height, the user's own tile. |
 | [sub_140280170](../functions/sub_140280170.md) | `0x140280170` | Flags the one tile a weapon-like action reaches (the path of BattleAction_GetRangeInfo for actions that hit a single unit with the weapon's reach instead of an area): the unit a shot, an arc or a strike of the acting... |
 | [sub_140280850](../functions/sub_140280850.md) | `0x140280850` | Marks the units that satisfy the two Arithmeticks mask abilities of an action; returns the number marked, -1 when invalid. |
 | [sub_140281488](../functions/sub_140281488.md) | `0x140281488` | Validates a candidate action per command type and, when a3 asks for it, consumes the item or MP; returns -1 invalid, else a small result code (0..3). |

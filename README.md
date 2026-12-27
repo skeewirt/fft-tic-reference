@@ -2,7 +2,7 @@
 
 Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS: The Ivalice Chronicles** (`FFT_enhanced.exe`): functions, runtime structures, globals, registries, shaders, render targets, file formats, flows and observed behaviours, every fact tagged by how it was established.
 
-6315 records in 12 kinds; 3555 functions.
+6316 records in 12 kinds; 3555 functions.
 
 ## By kind
 
@@ -18,14 +18,14 @@ Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS:
 | [Render targets](docs/render-targets/README.md) | 8 | GPU surfaces the renderer keeps by index: size, format and what each one holds at which point of the frame. |
 | [File formats](docs/formats/README.md) | 43 | Layouts of the game's file formats (described, never copied): headers, records, string pools. |
 | [Flows](docs/flows/README.md) | 59 | Ordered sequences across functions and state: what happens in which order (a frame, a render pass, a load), and why the order matters. |
-| [Observed behaviours](docs/behaviors/README.md) | 585 | Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence. |
+| [Observed behaviours](docs/behaviors/README.md) | 586 | Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence. |
 | [Tables](docs/tables/README.md) | 679 | Where the game keeps its data tables, NXD files and the fixed tables inside the executable: what each holds, how it is keyed, how big its rows are, and which code reads it. Describes the tables; it does not reproduce their contents. |
 
 ## By area
 
 | Area | Contents |
 |---|---|
-| [Ability data](docs/areas/ability-data.md) | Functions: 6, Structures: 12, Registries: 2, Flows: 1, Observed behaviours: 8, Tables: 14 |
+| [Ability data](docs/areas/ability-data.md) | Functions: 6, Structures: 12, Registries: 2, Flows: 1, Observed behaviours: 9, Tables: 14 |
 | [Application and startup](docs/areas/app-startup.md) | Functions: 75, Structures: 6, Globals: 2, Registries: 1, Flows: 9, Observed behaviours: 7, Tables: 3 |
 | [Battle](docs/areas/battle.md) | Functions: 802, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94 |
 | [Data access](docs/areas/data.md) | Functions: 62, Structures: 112, Globals: 2, Registries: 4, File formats: 7, Flows: 3, Observed behaviours: 24, Tables: 116 |

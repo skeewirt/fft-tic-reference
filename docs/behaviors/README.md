@@ -2,12 +2,13 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-585 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+586 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
 | [ABattleUnitDrawsFourSpriteLayersInItsOrderRow](ABattleUnitDrawsFourSpriteLayersInItsOrderRow.md) | engine (battle unit sprites) | A battle unit's sprite is up to four piece lists: the body and three more layers (the held item is layer 1). |
 | [AbilityAboveStockBoundaryHasNoMpCheckOrCost](AbilityAboveStockBoundaryHasNoMpCheckOrCost.md) | engine (action start and preview) | The MP check and payment (BattleAct_CheckUseAndPayMp) and its preview twin (sub_14030B1A0) only look at ids up to 0x16F (367): an ability id above that boundary pays no MP, has no MP check and shows no cost. |
+| [AbilityActionFlagBits](AbilityActionFlagBits.md) | engine (ability action table) | What each bit of the four flag bytes (+3 to +6) of the ability action record does, with the place that tests it. |
 | [AbilityActionRecordBytesAndTheirReaders](AbilityActionRecordBytesAndTheirReaders.md) | engine (ability action table) | Which bytes of the 20-byte ability action record the game's code reads, and where: bytes +0 to +13 are read, +10 only through the current-action copy, and +14 to +19 are read by nothing. |
 | [AbilityAnimBytesAndTheirReaders](AbilityAnimBytesAndTheirReaders.md) | engine (ability presentation table) | Which code reads the three bytes of an ability's presentation row: the charge / effect type, the motion and the text selector. |
 | [AbilityAreaIsBuiltInOnePlace](AbilityAreaIsBuiltInOnePlace.md) | engine (ability areas) | Every area an ability covers is built by one function, BattleRange_MarkArea, from the ability's action record: the targeting preview, the hit list as the action resolves, the forecast, the AI's trial of each aim tile... |

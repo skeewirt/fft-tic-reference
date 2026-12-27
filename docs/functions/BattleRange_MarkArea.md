@@ -38,7 +38,7 @@ Marks every tile of an ability's effect area: it reads the ability's action reco
 ## Referenced by
 
 - Called by: [BattleRange_ApplyShape](BattleRange_ApplyShape.md)
-- Observed behaviours: [AbilityActionRecordBytesAndTheirReaders](../behaviors/AbilityActionRecordBytesAndTheirReaders.md), [AbilityAreaIsBuiltInOnePlace](../behaviors/AbilityAreaIsBuiltInOnePlace.md), [AiAimsAreasFromTheRadius](../behaviors/AiAimsAreasFromTheRadius.md), [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md)
+- Observed behaviours: [AbilityActionFlagBits](../behaviors/AbilityActionFlagBits.md), [AbilityActionRecordBytesAndTheirReaders](../behaviors/AbilityActionRecordBytesAndTheirReaders.md), [AbilityAreaIsBuiltInOnePlace](../behaviors/AbilityAreaIsBuiltInOnePlace.md), [AiAimsAreasFromTheRadius](../behaviors/AiAimsAreasFromTheRadius.md), [MoveCodeKeepsTileNumbersInSixteenBits](../behaviors/MoveCodeKeepsTileNumbersInSixteenBits.md)
 
 ## Notes
 

@@ -48,7 +48,7 @@ The row layout below is ported from the earlier Ability layout research and has 
 | `0x34` | PassiveSortOrder | int |
 | `0x38` | unknown38 | int |
 | `0x3C` | AbilityAnimType | int |
-| `0x40` | jp_cost_low, jp_cost_high | uint16 |
+| `0x40` | jp_cost | uint16 |
 | `0x42` | unknown42 | byte |
 | `0x43` | random_status | byte |
 

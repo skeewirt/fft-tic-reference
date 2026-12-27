@@ -33,8 +33,7 @@ One row of the nxd.ability table (English text table; the other languages share 
 | <a id="sort_order"></a>`0x34` | sort_order | `int32` | V | Read in the code: The key by which abilities are sorted in the job-screen ability pages (ascending; 0 or a missing row counts as 999999, ties by ability id). Observed in the stock rows: 0 to 3210, 81 distinct values. |
 | <a id="ability_reaction_voice_type"></a>`0x38` | ability_reaction_voice_type | `int32` | V | Read in the code: Key of AbilityReactionVoiceType (nxd 330): a row of 11 rule values; a yes/no question about the unit picks one of them (0 = yes, 1 = no, 2/3 = a test of the unit, 4 = yes once per unit, other = yes). Observed in the stock rows: 0 to 3, 3 distinct values. |
 | <a id="shows_unknown_info"></a>`0x3C` | shows_unknown_info | `int32` | V | Read in the code: 1 or 2 makes the battle command list cursor play the 'ShowUnknown' state (otherwise 'HideUnknown') on its info node. Observed in the stock rows: 0 to 1, 2 distinct values. |
-| <a id="jp_cost_low"></a>`0x40` | jp_cost_low | `uint8` | V | Low byte of the ability's JP cost. Observed in the stock rows: 0 to 250, 38 distinct values. |
-| <a id="jp_cost_high"></a>`0x41` | jp_cost_high | `uint8` | V | High byte of the JP cost. Observed in the stock rows: 0 to 39, 9 distinct values. |
+| <a id="jp_cost"></a>`0x40` | jp_cost | `uint16` | V | The ability's JP cost (Ability_GetJpCost reads the word). Observed in the stock rows: 0 to 9999. |
 | <a id="random_icon"></a>`0x42` | random_icon | `uint8` | V | Read in the code: Non-zero shows the 'random' icon (GUI node IconRandom) next to the damage number in the battle action panel when this ability is the action shown. Observed in the stock rows: 0 to 1, 2 distinct values. |
 | <a id="random_status"></a>`0x43` | random_status | `uint8` | V | 1 for five abilities (random status). Byte at +67 is returned by sub_1401086B4. Observed in the stock rows: 0 to 1, 2 distinct values. |
 
