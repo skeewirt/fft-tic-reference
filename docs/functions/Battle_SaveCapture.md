@@ -25,6 +25,7 @@ Captures the battle state into the autosave battle payload: the scene variables,
 - ?: the mode argument meaning; only its store was seen.
 - V (2026-12-26): it runs in the battle states 74 (after Commence) and 75 (a turn begins) only, never between an action's result and its end (states 43 to 47). The drawing objects are copied with their result records, so the last action's target count and list go with them.
 - V (2026-12-26): the dword 0x142FF9E38 holds what is to be done with the capture: 0x14 after the call in state 74 (0x1402131EC), 2 after the one in state 75 (0x140213366), 1 while the payload is being made from it (sub_14025724C), 0 when that is done (0x1402563F2 in Boot_UpdateVideo). The call in state 75 is made only while it is 0, so one turn's capture is not written over before it is packed.
+- V (seen live 2026-12-27): one autosave a turn: after an action that left the unit its turn the command menu came back, and the save list still held only the entry of the turn's start.
 
 ## State touched
 
