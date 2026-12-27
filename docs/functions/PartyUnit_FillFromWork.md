@@ -15,7 +15,7 @@ Builds the 640-byte party record B from a work record C and the save record A. B
 ## Behavior
 
 - V: zeroes all 640 bytes of B first.
-- V: scalar fields: B+0 = min(A+29, 99), B+8 = min(A+28, 99), B+10 = C+2, B+34 = C+2, B+36 (word) = A+2 (job id), B+112 = A+4 (flags), B+114 = A+0 (marker), B+115 = dword C+82, B+119 = C+86; several stat words come from C+50..C+78 with caps of 999 or 100; B+62 is a flag set when byte C+18 falls in a fixed range.
+- V: scalar fields: B+0 = min(A+29, 99), B+8 = min(A+28, 99), B+10 = C+2, B+34 = C+2, B+36 (word) = A+2 (job id), B+112 = A+4 (flags), B+114 = A+0 (marker), B+115 = dword C+82, B+119 = C+86; several stat words come from C+50..C+78 with caps of 999 or 100; B+62 (word) is 1 when byte C+18 (the first command set) is 176 to 223, the monsters' command sets, else 0.
 - V: unlock mask: if Job_IsHiddenFromTree(C+3) is true, or that B+62 flag is set, B+120..122 are copied from the stored mask C+159..161; otherwise the mask is recomputed with Unit_BuildJobUnlockMask(levels C+228, flags C+6 & 0xC0, learned bits C+162, story stage C+500) and stored at B+120 (high), +121, +122 (low).
 - V: block copies from A: A+50 -> B+123 (66 bytes, learned bits, ending in a word at B+187 from A+114); A+116 -> B+189 (12 bytes, job levels); A+128 -> B+202 (46 bytes, current JP); A+174 -> B+248 (46 bytes, second JP array).
 - I: a 264-byte tail of A starting at A+294 is copied to B+376 by a three-iteration block loop (read from the decompiled pointer arithmetic).

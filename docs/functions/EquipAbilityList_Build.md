@@ -30,8 +30,8 @@ Builds the list a row of the Equip & Abilities panel opens (second command, reac
 
 ## Notes
 
-Whole function read (474 bytes).
+Whole function read (474 bytes). The +62 word of the menu record is 1 for a unit whose command set is a monster's (176 to 223; PartyUnit_FillFromWork).
 
 ## Open questions
 
-? what the +62 word of the menu record is.
+None.

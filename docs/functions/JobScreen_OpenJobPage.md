@@ -14,7 +14,7 @@ Builds and shows the ability page of a job on the job screen: collects the unit'
 
 ## Behavior
 
-- V: reads the current party unit (g_PartyUnits[word_141811428]); when its job (unit+36) equals jobId and it is not dead (+62 <= 0) the unit's job-level word (+94) is used, otherwise -1.
+- V: reads the current party unit (g_PartyUnits[word_141811428]); when its job (unit+36) equals jobId and it has no monster's command set (+62 <= 0) the unit's job-level word (+94) is used, otherwise -1.
 - V: builds the ability list with sub_14028A6E8 (no unit data) or sub_14028A770, up to 146 entries of 8 bytes, mode 7.
 - V: it calls the list addon's JobChangeAddon_ResetPageList once with the count, then for each entry EquipAbilityList_FillEntry and the page-list adder sub_14012F000.
 - V: ends by selecting the first page row (sub_14028D8F4) when `flag` is set and rows exist, or clearing it (sub_1402A286C).
