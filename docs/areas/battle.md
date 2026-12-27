@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 800, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94.
+Functions: 802, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94.
 
-## Functions (800)
+## Functions (802)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -507,7 +507,9 @@ Functions: 800, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [MapBlock_StepCommand](../functions/MapBlock_StepCommand.md) | `0x1402514E0` | Runs one command record of the map block when its condition holds, and moves on to the next. |
 | [MapBlock_TestCondition](../functions/MapBlock_TestCondition.md) | `0x1402509A8` | Compares the scene's state word with the one a map block record names. |
 | [MapDrawLists_Load](../functions/MapDrawLists_Load.md) | `0x140249CB8` | Fills the two map draw-index bitsets from the per-map index lists of the current battle map. |
+| [MapFace_AddCornerDepth](../functions/MapFace_AddCornerDepth.md) | `0x1400CB4AC` | Takes one more corner of a map face into its depth record. |
 | [MapFace_BucketFromDepth](../functions/MapFace_BucketFromDepth.md) | `0x1400CB55C` | Turns a map face's depth into its draw-order bucket, from 12 to 380. |
+| [MapFace_BucketOfTriangle](../functions/MapFace_BucketOfTriangle.md) | `0x1400CB504` | Turns the depth of a map face of three corners into its draw-order bucket, from 12 to 380: MapFace_BucketFromDepth with a third of the sum for a quarter. |
 | [MapFace_DepthStep](../functions/MapFace_DepthStep.md) | `0x1400C9BD0` | Gives a face of the battle map its place in the draw order: the step worked out from its corners, moved for a lit highlight square and by the map's polygon rows. |
 | [MapGroup_MarkFaceCorners](../functions/MapGroup_MarkFaceCorners.md) | `0x140254F48` | Takes group's bit in the two corner lists and sets it on every corner the group's faces use. |
 | [MapLayer_GetModel](../functions/MapLayer_GetModel.md) | `0x14027A46C` | Answers the model record of one of the battle map's layers, 0 when it has none. |

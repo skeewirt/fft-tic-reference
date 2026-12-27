@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3553 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3555 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1830,7 +1830,9 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MapBlock_StepCommand](MapBlock_StepCommand.md) | `0x1402514E0` | [Battle](../areas/battle.md) | Runs one command record of the map block when its condition holds, and moves on to the next. |
 | [MapBlock_TestCondition](MapBlock_TestCondition.md) | `0x1402509A8` | [Battle](../areas/battle.md) | Compares the scene's state word with the one a map block record names. |
 | [MapDrawLists_Load](MapDrawLists_Load.md) | `0x140249CB8` | [Battle](../areas/battle.md) | Fills the two map draw-index bitsets from the per-map index lists of the current battle map. |
+| [MapFace_AddCornerDepth](MapFace_AddCornerDepth.md) | `0x1400CB4AC` | [Battle](../areas/battle.md) | Takes one more corner of a map face into its depth record. |
 | [MapFace_BucketFromDepth](MapFace_BucketFromDepth.md) | `0x1400CB55C` | [Battle](../areas/battle.md) | Turns a map face's depth into its draw-order bucket, from 12 to 380. |
+| [MapFace_BucketOfTriangle](MapFace_BucketOfTriangle.md) | `0x1400CB504` | [Battle](../areas/battle.md) | Turns the depth of a map face of three corners into its draw-order bucket, from 12 to 380: MapFace_BucketFromDepth with a third of the sum for a quarter. |
 | [MapFace_DepthStep](MapFace_DepthStep.md) | `0x1400C9BD0` | [Battle](../areas/battle.md) | Gives a face of the battle map its place in the draw order: the step worked out from its corners, moved for a lit highlight square and by the map's polygon rows. |
 | [MapGroup_MarkFaceCorners](MapGroup_MarkFaceCorners.md) | `0x140254F48` | [Battle](../areas/battle.md) | Takes group's bit in the two corner lists and sets it on every corner the group's faces use. |
 | [MapLayer_GetModel](MapLayer_GetModel.md) | `0x14027A46C` | [Battle](../areas/battle.md) | Answers the model record of one of the battle map's layers, 0 when it has none. |

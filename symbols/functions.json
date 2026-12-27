@@ -32798,6 +32798,24 @@
       },
       "doc": "docs/functions/MapDrawLists_Load.md"
     },
+    "MapFace_AddCornerDepth": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 25,
+            "mnemonics": "sha256:8be82b1d11aaaafa51731c20923c7a1eee8d45774b77595e7757d4d640a587e8",
+            "size": 85
+          },
+          "nargs": 2,
+          "rva": "0xcb4ac",
+          "size": 85
+        }
+      },
+      "doc": "docs/functions/MapFace_AddCornerDepth.md"
+    },
     "MapFace_BucketFromDepth": {
       "area": "battle",
       "builds": {
@@ -32815,6 +32833,24 @@
         }
       },
       "doc": "docs/functions/MapFace_BucketFromDepth.md"
+    },
+    "MapFace_BucketOfTriangle": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 21,
+            "mnemonics": "sha256:72268738edc65f988d28cb1fd8f4e53a426b4e13f841fa5900d404e7a1b3d6ac",
+            "size": 86
+          },
+          "nargs": 1,
+          "rva": "0xcb504",
+          "size": 86
+        }
+      },
+      "doc": "docs/functions/MapFace_BucketOfTriangle.md"
     },
     "MapFace_DepthStep": {
       "area": "battle",
