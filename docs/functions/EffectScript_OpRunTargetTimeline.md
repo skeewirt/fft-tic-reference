@@ -22,6 +22,10 @@ Effect script opcode 0x29: one frame of the per-target timeline: lead-in tracks,
 - V: the child script started per target runs the main timeline (its own opcode 40 instruction), so a target's run uses the main timeline's tracks and length (+10).
 - V: instruction length 4 bytes.
 - V (2026-12-26): when the request names an element (its byte +3) the distance between two targets is 100 frames, or the byte +4 of the effect's sixth section, instead of the block's +6. With a distance of 0 all targets start in one frame.
+- V (2026-12-26): while the lead-in, the 16 targets' scripts or the closing run, the effect's own script keeps its context, so 16 targets' scripts at a time are one more than there are contexts for (behaviour AnEffectsMemoryIsForSixteenTargets).
+- V (2026-12-26): in its context: +44 the frames it has run (a word with a sign), +46 the frames to the next target's start, +48 that target's place. The closing begins at +4 + word +6 x (targets - 1) + word +10 of the timeline; the count is compared as a signed 16-bit number, so an effect whose sum is over 32,767 never comes to its closing.
+- V (2026-12-26): the effect's speed by frame (section 5) is read at +44 / 2 without a test of the end: 300 bytes are the per-target timeline's, 600 frames; the main timeline's start behind them.
+- V (2026-12-26): the distance between two targets (word +6) is 0 to 171 frames in the 197 effects looked at, more than 12 in 164 of them. 30 frames pass in a second at normal speed (seen live, effect 200).
 
 ## State touched
 
@@ -29,7 +33,7 @@ Effect script opcode 0x29: one frame of the per-target timeline: lead-in tracks,
 
 ## Referenced by
 
-- Observed behaviours: [CodeThatGoesOverAnActionsTargetsWorksWithSixteen](../behaviors/CodeThatGoesOverAnActionsTargetsWorksWithSixteen.md)
+- Observed behaviours: [AnEffectsMemoryIsForSixteenTargets](../behaviors/AnEffectsMemoryIsForSixteenTargets.md), [CodeThatGoesOverAnActionsTargetsWorksWithSixteen](../behaviors/CodeThatGoesOverAnActionsTargetsWorksWithSixteen.md)
 - Reads file formats: [EffectTimeline](../formats/EffectTimeline.md)
 
 ## Notes

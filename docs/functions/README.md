@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3551 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3553 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -711,6 +711,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EffectFile_UploadTexture](EffectFile_UploadTexture.md) | `0x1402741E0` | [Battle](../areas/battle.md) | Registers the two palettes and copies the picture stored at the end of the loaded effect file into the 1024 by 512 video page. |
 | [EffectFlash_Start](EffectFlash_Start.md) | `0x140313F34` | [Battle](../areas/battle.md) | Sequence kind 4 handler: the screen flash effect that tints the view with an element colour. |
 | [EffectGroup_UpdateChildren](EffectGroup_UpdateChildren.md) | `0x140313390` | [Graphics](../areas/graphics.md) | Steps each child effect object of the current effect group and frees the ones that report they are finished. |
+| [EffectHeap_Alloc](EffectHeap_Alloc.md) | `0x14038DBDC` | [Battle](../areas/battle.md) | Takes a block from the effect heap. |
 | [EffectHeap_Free](EffectHeap_Free.md) | `0x14038DC58` | [Battle](../areas/battle.md) | Returns a block to the effect heap: removes it from its class's list of live blocks and puts it back into the address-sorted free list, merging with free neighbours. |
 | [EffectModel_Draw](EffectModel_Draw.md) | `0x140310CE4` | [Battle](../areas/battle.md) | Draws one sub-effect object chosen by an index; the fifth argument is the effect kind record's parameter word, of which only the low byte is used. |
 | [EffectNxd_AdjustSpriteKind](EffectNxd_AdjustSpriteKind.md) | `0x1400D2D30` | [Battle](../areas/battle.md) | Changes an effect sprite's draw kind when the effect row's flag asks for it. |
@@ -729,6 +730,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EffectObject_Step](EffectObject_Step.md) | `0x140387FB4` | [Battle](../areas/battle.md) | Advances one effect object by a frame: moves it, updates its motion vectors, steps its small frame script, runs a per-frame helper and reports whether it is still alive. |
 | [EffectPalette_Step](EffectPalette_Step.md) | `0x140315620` | [Battle](../areas/battle.md) | Sequence kind 18 handler: a full screen palette effect that starts from six seed colours. |
 | [EffectParticle_StepPhysics](EffectParticle_StepPhysics.md) | `0x140388170` | [Battle](../areas/battle.md) | Moves every effect particle one step: position by velocity, velocity by gravity, drag and force, force by its change or by homing. |
+| [EffectPools_Init](EffectPools_Init.md) | `0x14038DD00` | [Battle](../areas/battle.md) | Sets up the working memory of a battle effect before its script starts: the script contexts, the particles, the sprite nodes and the ring its draw packets are written to. |
 | [EffectRenderer_Init](EffectRenderer_Init.md) | `0x1400CEB4C` | [Graphics](../areas/graphics.md) | Initialises the post-effect renderer block (g_CharaRenderer + 148512): loads the PostEffect row 0 picture, then the first row of the four lookup tables and binds the sampler names. |
 | [EffectScript_OpAddCounter](EffectScript_OpAddCounter.md) | `0x14031B604` | [Battle](../areas/battle.md) | Effect script opcode 0x22: adds a value to a counter. |
 | [EffectScript_OpCallCallback](EffectScript_OpCallCallback.md) | `0x14031AC98` | [Battle](../areas/battle.md) | Effect script opcode: runs one effect callback at once. |

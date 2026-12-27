@@ -12578,6 +12578,24 @@
       },
       "doc": "docs/functions/EffectGroup_UpdateChildren.md"
     },
+    "EffectHeap_Alloc": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 33,
+            "mnemonics": "sha256:a16cb0bc684490bb035072c24852ac20ca558bad2dd219ac0dce06adf43f7728",
+            "size": 122
+          },
+          "nargs": 2,
+          "rva": "0x38dbdc",
+          "size": 122
+        }
+      },
+      "doc": "docs/functions/EffectHeap_Alloc.md"
+    },
     "EffectHeap_Free": {
       "area": "battle",
       "builds": {
@@ -12901,6 +12919,24 @@
         }
       },
       "doc": "docs/functions/EffectParticle_StepPhysics.md"
+    },
+    "EffectPools_Init": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:9fefb8cc29e4ba40637f0d40a76c9a00583d4938ccd6db7a45d484d29c5aad44",
+            "insn_count": 48,
+            "mnemonics": "sha256:08f223753b12de37e3d32da352ee89c8b084f72ee18dfbc50f9c4b1e005f5dcd",
+            "size": 403
+          },
+          "nargs": 0,
+          "rva": "0x38dd00",
+          "size": 403
+        }
+      },
+      "doc": "docs/functions/EffectPools_Init.md"
     },
     "EffectRenderer_Init": {
       "area": "graphics",

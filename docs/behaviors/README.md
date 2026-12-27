@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-584 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+585 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -47,6 +47,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget](AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget.md) | engine | The acting unit's EXP for an action is set while each target's result is applied: Battle_ApplyActionResult passes 'did this target change' to BattleResult_RaiseActionExp, which keeps the largest EXP amount in a... |
 | [AnActionsStrikes](AnActionsStrikes.md) |  | How many times an action strikes: BattlePreview_BuildAction writes the count into the strike block, and the battle runs the whole action once per strike. |
 | [AnAttackRunsTurnStandingThenOneSwingSequence](AnAttackRunsTurnStandingThenOneSwingSequence.md) | engine (battle unit sprites) | Traced every 2 ms on a human unit with a sword (Ramza): an attack plays a standing loop that opens with turn frames (motion 1 or 2) for a few frames, then one swing sequence that holds the hit command 0xFF 0xDE 18... |
+| [AnEffectsMemoryIsForSixteenTargets](AnEffectsMemoryIsForSixteenTargets.md) | engine (battle effects) | The game plays one battle effect at a time, from one set of script contexts, particles, sprite nodes and heap. |
 | [AnEleventhLookDrawsInHdWithItsOwnSheetGroup](AnEleventhLookDrawsInHdWithItsOwnSheetGroup.md) | engine (battle unit looks, Enhanced HD) | Look pool 10 draws correctly in HD as soon as it has a sheet group of its own: the scrambled image of looks past the 10th is only the shared sheet word, and nothing else in the HD path stands in the way. |
 | [AnInterfaceNameCountsItsHoldersInSixteenBits](AnInterfaceNameCountsItsHoldersInSixteenBits.md) | engine (interface names) | The interface keeps each name once and counts who holds it in a signed 16-bit word. |
 | [AnUnservedIdFromASaveFreezesTheGame](AnUnservedIdFromASaveFreezesTheGame.md) | loading a save whose item ids have no row | The game trusts every id in a save: an equipped item with no item row reaches the unit stat builder, which reads the armor record it does not get and faults inside a game task, freezing the game. |

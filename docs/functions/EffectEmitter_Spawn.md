@@ -25,6 +25,7 @@ Spawns the particles of one effect emitter at time t: count, position, velocity,
 - V: it copies record +2 (code +22) to the particle's +84 and record +6 (code +26) to its +86, and the three low nibbles of record +16 (code +36) to the particle's +78 / +79 / +80 (its red, green and blue curves, read by Effect_TintByNxdScale) next to +77 (code +32 >> 30); the child bytes (code +212 / +213) are emitter numbers, as the particle hands them to this function.
 - V: not read here: code +20, +25, +96..+103, +188..+195, +214, +215 and the nibbles +28 bits 20..23, +32 bits 16..19, +36 bits 12..31; the effect callbacks read +96 and +188 / +190 with their own meanings (format EffectEmitters).
 - V (seen live 2026-12-05): an emitter added as a ninth record spawned in battle as its record says, with section 3 at a new place and with section 3 grown in place (the later sections moved).
+- V (2026-12-26): each particle is taken from the free list 0x141D3B5F0 (512 particles for the whole effect, EffectPools_Init). There is no way out when that is empty: the loop goes on with address 0 and reads the sprite node's pointer at +96 from it.
 
 ## State touched
 
@@ -33,6 +34,7 @@ Spawns the particles of one effect emitter at time t: count, position, velocity,
 ## Referenced by
 
 - Called by: [EffectCb_EventPointEmitters](EffectCb_EventPointEmitters.md), [EffectCb_EventPointEmitters3](EffectCb_EventPointEmitters3.md), [EffectCb_ParticleEmitterSpawner](EffectCb_ParticleEmitterSpawner.md), [EffectCb_RibbonBurst4x16](EffectCb_RibbonBurst4x16.md), [EffectCb_RibbonBurst8x8](EffectCb_RibbonBurst8x8.md), [EffectCb_RibbonBurstWithHeads](EffectCb_RibbonBurstWithHeads.md), [EffectScript_OpSpawnEmitter](EffectScript_OpSpawnEmitter.md), [EffectScript_OpUpdateParticles](EffectScript_OpUpdateParticles.md), [EffectScript_RunEmitterTracks](EffectScript_RunEmitterTracks.md), [EffectScript_RunTargetEmitterTrack](EffectScript_RunTargetEmitterTrack.md)
+- Observed behaviours: [AnEffectsMemoryIsForSixteenTargets](../behaviors/AnEffectsMemoryIsForSixteenTargets.md)
 - Reads file formats: [EffectAnimations](../formats/EffectAnimations.md), [EffectEmitters](../formats/EffectEmitters.md), [EffectFrameSets](../formats/EffectFrameSets.md)
 
 ## Notes

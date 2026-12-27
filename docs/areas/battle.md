@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 798, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 203, Tables: 94.
+Functions: 800, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94.
 
-## Functions (798)
+## Functions (800)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -379,6 +379,7 @@ Functions: 798, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [EffectFile_ResetBasePointers](../functions/EffectFile_ResetBasePointers.md) | `0x1402741BC` | Points every entry of the 512-slot effect base array at the one shared effect buffer. |
 | [EffectFile_UploadTexture](../functions/EffectFile_UploadTexture.md) | `0x1402741E0` | Registers the two palettes and copies the picture stored at the end of the loaded effect file into the 1024 by 512 video page. |
 | [EffectFlash_Start](../functions/EffectFlash_Start.md) | `0x140313F34` | Sequence kind 4 handler: the screen flash effect that tints the view with an element colour. |
+| [EffectHeap_Alloc](../functions/EffectHeap_Alloc.md) | `0x14038DBDC` | Takes a block from the effect heap. |
 | [EffectHeap_Free](../functions/EffectHeap_Free.md) | `0x14038DC58` | Returns a block to the effect heap: removes it from its class's list of live blocks and puts it back into the address-sorted free list, merging with free neighbours. |
 | [EffectModel_Draw](../functions/EffectModel_Draw.md) | `0x140310CE4` | Draws one sub-effect object chosen by an index; the fifth argument is the effect kind record's parameter word, of which only the low byte is used. |
 | [EffectNxd_AdjustSpriteKind](../functions/EffectNxd_AdjustSpriteKind.md) | `0x1400D2D30` | Changes an effect sprite's draw kind when the effect row's flag asks for it. |
@@ -395,6 +396,7 @@ Functions: 798, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [EffectObject_Step](../functions/EffectObject_Step.md) | `0x140387FB4` | Advances one effect object by a frame: moves it, updates its motion vectors, steps its small frame script, runs a per-frame helper and reports whether it is still alive. |
 | [EffectPalette_Step](../functions/EffectPalette_Step.md) | `0x140315620` | Sequence kind 18 handler: a full screen palette effect that starts from six seed colours. |
 | [EffectParticle_StepPhysics](../functions/EffectParticle_StepPhysics.md) | `0x140388170` | Moves every effect particle one step: position by velocity, velocity by gravity, drag and force, force by its change or by homing. |
+| [EffectPools_Init](../functions/EffectPools_Init.md) | `0x14038DD00` | Sets up the working memory of a battle effect before its script starts: the script contexts, the particles, the sprite nodes and the ring its draw packets are written to. |
 | [EffectScript_OpAddCounter](../functions/EffectScript_OpAddCounter.md) | `0x14031B604` | Effect script opcode 0x22: adds a value to a counter. |
 | [EffectScript_OpCallCallback](../functions/EffectScript_OpCallCallback.md) | `0x14031AC98` | Effect script opcode: runs one effect callback at once. |
 | [EffectScript_OpDecCounter](../functions/EffectScript_OpDecCounter.md) | `0x14031B5A0` | Effect script opcode 0x21: subtracts 1 from a counter. |
@@ -1022,7 +1024,7 @@ Functions: 798, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (203)
+## Observed behaviours (204)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1056,6 +1058,7 @@ Functions: 798, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [AnActionAppliesToAtMostSixteenTargets](../behaviors/AnActionAppliesToAtMostSixteenTargets.md) | engine (battle action results) | An action is worked out for every unit on its marked tiles (up to 21), but only the first 16 of the list go into the result record that the action is applied and shown from. |
 | [AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget](../behaviors/AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget.md) | engine | The acting unit's EXP for an action is set while each target's result is applied: Battle_ApplyActionResult passes 'did this target change' to BattleResult_RaiseActionExp, which keeps the largest EXP amount in a... |
 | [AnActionsStrikes](../behaviors/AnActionsStrikes.md) |  | How many times an action strikes: BattlePreview_BuildAction writes the count into the strike block, and the battle runs the whole action once per strike. |
+| [AnEffectsMemoryIsForSixteenTargets](../behaviors/AnEffectsMemoryIsForSixteenTargets.md) | engine (battle effects) | The game plays one battle effect at a time, from one set of script contexts, particles, sprite nodes and heap. |
 | [ArrowArcChoice](../behaviors/ArrowArcChoice.md) |  | How a bow's shot chooses between its two arcs (`ProjectilePath_Solve`): the low one when it arrives, else the high one when that arrives, else by the side of the units the two meet (the shooter's +5 against the... |
 | [AStealOnTheCastersOwnSideDoesNothing](../behaviors/AStealOnTheCastersOwnSideDoesNothing.md) | engine | A steal aimed at a unit of the caster's own side forecasts '??%' and takes nothing: Formula_38_StealEquipment never runs for that target, neither in the forecast nor when the action is carried out. |
 | [AttackWeaponReach](../behaviors/AttackWeaponReach.md) | battle: the tiles the Attack command can target, from the equipped weapon or bare hands | Which tiles a unit's basic Attack can target: one weapon is chosen, its flag byte picks one of four shapes (strike, lunge, direct, arc), heights are compared in half-steps, the unit's own tile and some flagged tiles... |
