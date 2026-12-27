@@ -2,9 +2,9 @@
 
 The timed dispatch system: records, scoring, rewards, start and finish.
 
-Functions: 36, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tables: 11.
+Functions: 39, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tables: 11.
 
-## Functions (36)
+## Functions (39)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -17,7 +17,7 @@ Functions: 36, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tab
 | [Errand_BuildBoard](../functions/Errand_BuildBoard.md) | `0x1402ED078` | Builds the list of errands the tavern board shows: one entry per errand record, marked as available, dispatched or returning, with the preview of the units on a dispatched errand. |
 | [Errand_BuildBoardEntry](../functions/Errand_BuildBoardEntry.md) | `0x1402EE0F0` | Decides whether an errand that is not dispatched goes on the tavern board and fills its board entry. |
 | [Errand_ComputeRewards](../functions/Errand_ComputeRewards.md) | `0x1402D29C0` | Computes JP and gil rewards, the grade and the bonus loot for one active errand when it ends. |
-| [Errand_ConfirmDialogInput](../functions/Errand_ConfirmDialogInput.md) | `0x1402EDCC0` | Per-frame input handler of a two-choice confirmation dialog in the errand screens: moves the choice, then on confirm tests the errand list with `sub_1402EE37C` (I: that an errand is free) and that the player has... |
+| [Errand_ConfirmDialogInput](../functions/Errand_ConfirmDialogInput.md) | `0x1402EDCC0` | Per-frame input handler of a two-choice confirmation dialog in the errand screens: moves the choice, then on confirm tests that some unit can be sent (`Errand_GetDispatchableRecord`) and that the player has enough gil. |
 | [Errand_Finish](../functions/Errand_Finish.md) | `0x14036FF30` | Ends an active errand: totals the gil, queues a result entry and applies the result. |
 | [Errand_GetDispatchableRecord](../functions/Errand_GetDispatchableRecord.md) | `0x1402EE37C` | Returns the save record of a unit an errand may take, or null: a live, present generic unit; story characters, the leader and the units of the 0x20 kind are refused. |
 | [Errand_GetTownState](../functions/Errand_GetTownState.md) | `0x140340F84` | Tells whether a town has an errand under way or a report waiting. |
@@ -34,6 +34,9 @@ Functions: 36, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tab
 | [ErrandDays_Open](../functions/ErrandDays_Open.md) | `0x1401A2A94` | Opens the errand day picker for a board entry: copies the entry into the screen and shows its day period and the first day. |
 | [ErrandDays_Set](../functions/ErrandDays_Set.md) | `0x1401A33D0` | Sets the chosen number of days, formats it into the picker's text and greys the arrow at either end of the range. |
 | [ErrandDays_Step](../functions/ErrandDays_Step.md) | `0x1401A2A14` | Moves the chosen number of days by one step, clamped or wrapped between the errand's two day bounds. |
+| [ErrandPicker_OnConfirm](../functions/ErrandPicker_OnConfirm.md) | `0x1401A2E90` | Turns the unit picker's button (back, pick, confirm) into the picker's result code. |
+| [ErrandPicker_TogglePick](../functions/ErrandPicker_TogglePick.md) | `0x1401A2C80` | Picks or unpicks a unit on the errand's unit picker (at most 3). |
+| [ErrandUnitPick_Open](../functions/ErrandUnitPick_Open.md) | `0x14036D084` | Opens the unit picker of an errand. |
 | [sub_14016E60C](../functions/sub_14016E60C.md) | `0x14016E60C` | Event handler of an errand screen: on event 0x10001 shows the two treasure-progress gauges (milestone counts). |
 | [sub_14016E7F4](../functions/sub_14016E7F4.md) | `0x14016E7F4` | Builds the list of the Chronicle's errand page: one 8-byte entry (errand id, sort value) for each errand completed with success, sorted by the sort value. |
 | [sub_14016FFC8](../functions/sub_14016FFC8.md) | `0x14016FFC8` | Opens the errand report: resets the cursor, and shows the report window's title from the selected errand's Profit row. |

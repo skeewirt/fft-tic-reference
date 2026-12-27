@@ -14,7 +14,8 @@ Dismisses the selected party unit (the Status screen's Dismiss, after its confir
 
 ## Behavior
 
-- V: only when the menu record byte +114 is not 1..3 and the save index (word +44) is below 50.
+- V: only when the menu record byte +114 (the character byte) is not 1..3 and the save index (word +44) is below 50.
+- V: it does not test whether the unit is away on an errand.
 - V: Party_SetSlotItem(unit, kind, 0) for kinds 0..4 (each item back to the inventory).
 - V: the save record's byte +1 (g_UnitSaveData + 600 * index + 1) = 0xFF.
 - V: then the roster order byte +290 of every record still in use is renumbered 0, 1, 2 ... from the lowest old value (54 records).
@@ -34,4 +35,4 @@ Was sub_140284830. Read in IDA (2026-12-11); the write of +1 caught live with a 
 
 ## Open questions
 
-? what the menu record byte +114 marks (values 1..3 cannot be dismissed).
+? whether the Dismiss confirm can be opened for a unit that is away on an errand.

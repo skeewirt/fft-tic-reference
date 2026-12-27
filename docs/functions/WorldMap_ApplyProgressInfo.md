@@ -18,6 +18,7 @@ Applies the world-map progress rows that the story counters select to the world-
 - V: for each GameProgress (nxd 92) counter index i: counter = g_UserSituation +24 + 4i; row = GameProgress (i, counter); then the WorldMapProgressInfo (nxd 123) row named by the GameProgress columns world_map_progress_info (+0x08) and world_map_progress_info_2 (+0x0C).
 - V: when that row's +0x1C (column user_situation) is 0 or UserSituation_IsMet holds, its +8 (column town) and +0xC (column town_2; 47 = none) give the story marks: mark 3 = town and mark 2 = town_2 of counter 0's row, mark 1 = town of the other counters' rows (the last one met). A value 47 leaves the mark at its start value -1.
 - V: the marks are stored in three bytes (g_WorldStoryMarks): 0x1411A73F6 = column town of counter 0's row, 0x1411A73F5 = its town_2, 0x1411A73F4 = town of the other counters' rows; sub_14033FB84 resets them to -1. The map screen (+2472, four dwords) is handed only the marks that changed (-1 = unchanged).
+- V: the Locations list (sub_14036E5DC) takes its own two story places from the columns town and town_2 of counter 0's row without testing that row's user_situation.
 
 ## State touched
 

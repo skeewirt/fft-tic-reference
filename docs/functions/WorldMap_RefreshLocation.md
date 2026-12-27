@@ -16,6 +16,7 @@ Makes the world map show a place as it is now: on the map or not, its errand mar
 
 - V: does nothing for place 47. Builds the 16-byte state record WorldMapNode_SetLocationState takes: byte +8 = Town_IsMarked, dword +4 = Errand_GetTownState, byte +0 = 1, 2 or 3 when the place is the first, second or third of the story marks (three signed bytes at 0x1411A73F4), byte +9 = 1, except for the third mark while the second names a place (not negative, not 47): 0.
 - V: applies it when the map screen exists (the agent's +64).
+- V: the three mark bytes are tried in order, so when two marks name one place the later one (3 over 2 over 1) stands.
 
 ## State touched
 

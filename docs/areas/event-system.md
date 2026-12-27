@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 381, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29.
+Functions: 383, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29.
 
-## Functions (381)
+## Functions (383)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -343,6 +343,8 @@ Functions: 381, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flo
 | [SubtitlesTimeline_SetText](../functions/SubtitlesTimeline_SetText.md) | `0x1401816FC` | Sets the text of the subtitle component a UISubtitlesTimeline row names. |
 | [Tavern_HasNewEntries](../functions/Tavern_HasNewEntries.md) | `0x140344B68` | I: tells whether the tavern has an entry still marked new (rumours and errands), for the marker of the town menu. |
 | [Tavern_Leave](../functions/Tavern_Leave.md) | `0x1402D50E4` | Closes the tavern and brings the town menu back. |
+| [Tavern_Open](../functions/Tavern_Open.md) | `0x1402D4A3C` | Opens the tavern from the town: the screen, its music, the greeting and the top page's input step. |
+| [Tavern_Say](../functions/Tavern_Say.md) | `0x1402D541C` | Shows the tavernmaster's line, or puts it away. |
 | [TavernMenu_BuildItems](../functions/TavernMenu_BuildItems.md) | `0x1402D4C60` | Builds the item list and the window of the old tavern menu. |
 | [TavernMenu_OnCommand](../functions/TavernMenu_OnCommand.md) | `0x14019D548` | I: the tavern screens' command handler: marks a rumour or an errand as read, takes a quest rumour, and forwards the other commands of the tavern pages. |
 | [TavernRumour_IsAvailable](../functions/TavernRumour_IsAvailable.md) | `0x14036F53C` | Answers whether rumour `id` may be listed in the tavern of `town`. |

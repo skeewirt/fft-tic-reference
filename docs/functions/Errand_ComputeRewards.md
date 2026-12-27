@@ -22,6 +22,7 @@ Computes JP and gil rewards, the grade and the bonus loot for one active errand 
 - V: the days elapsed minus the record's base day count, clamped to 0..9, indexes a day-bonus table that scales JP and gil of every unit by a percentage (about 100 to 120 for JP, 100 to 150 for gil); a negative difference gives no scaling.
 - I: the featured unit appears to drive the pose or text shown in the result scene.
 - V: the day index (now day - days_base) is used only when it is >= 0 and is clamped to 9; the errand's days upper bound (record word 7) is not used here, only by the day picker (ErrandDays_Step).
+- V: it runs when a report is opened, and the score (Errand_ScoreParty) is made inside it, before the rewards.
 
 ## State touched
 

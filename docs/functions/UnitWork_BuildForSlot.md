@@ -29,6 +29,8 @@ Builds a unit work record for a party slot from the save record, then applies th
 - V: modes 100 and 103 test the record's save index (+0x2C) against 50 at 0x1402851DC and leave the unit out when it is 50 or more; mode 102 makes the same test at 0x1402851C0.
 - V (seen live 2026-12-13, Sand Rat's Sietch replayed): while the battle loads it is called in mode 100 twice, from Deployment_PrepareCandidates and once more after it; the deployment carousel lists the later list's units.
 - V (seen live 2026-12-13): entering the Warriors' Guild, its Rename list and the Outfitter's Fitting list call it with mode 0; a direct call in mode 10 left out Ramza (byte 1) and the two guests in records 50 and 51 (bytes 4 and 7), and mode 0 listed every unit, the guests included.
+- V (2026-12-27): ErrandUnitPick_Open sets g_SelectedShopIndex to 0, the case in which sub_1402BB37C asks for mode 10 (while the screen's dword at +152 is not negative).
+- I: the errand unit picker's list is built in mode 10, and the bit 0x04 of +112 it refuses is the egg flag (save record byte +4).
 
 ## State touched
 

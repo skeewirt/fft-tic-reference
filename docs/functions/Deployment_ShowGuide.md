@@ -16,6 +16,7 @@ Picks the footer row of the deployment screen.
 
 - V: rows 2187 (one area) and 2178 / 2182 (two areas) are used for the leader when he cannot be removed.
 - V: the choice between 2182 and 2183 tests party record 0 without testing event variable 511.
+- V: the chosen row is handed to UIGuide_SetRow at 0x1401F5AD3.
 
 ## State touched
 

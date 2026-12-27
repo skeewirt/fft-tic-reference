@@ -15,6 +15,7 @@ Finds the scene object standing on a tile.
 ## Behavior
 
 - V: walks g_SceneObjectList and returns the first object on (x, y, level), or null.
+- V: there is no test for a unit: a sprite stood on a tile without one occupies it for this lookup.
 
 ## Referenced by
 

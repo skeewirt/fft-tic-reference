@@ -2,9 +2,9 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 250, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 7, Flows: 7, Observed behaviours: 86, Tables: 47.
+Functions: 251, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 7, Flows: 7, Observed behaviours: 86, Tables: 47.
 
-## Functions (250)
+## Functions (251)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -91,6 +91,7 @@ Functions: 250, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [LookPool_ClaimForSprite](../functions/LookPool_ClaimForSprite.md) | `0x140268FF4` | Finds or claims the look pool record for a sprite number and returns its index, or 0xFFFF when all 15 records are in use. |
 | [LookPool_ResetForBattleLoad](../functions/LookPool_ResetForBattleLoad.md) | `0x14026F5CC` | Clears the scene-unit in-use flags and the look pool claims before a battle load, and resets the load state machine. |
 | [LookQueue_Add](../functions/LookQueue_Add.md) | `0x1403041A4` | Appends one entry to the 16-entry look load queue that CharaPalette_ReloadForShape later turns into scene units. |
+| [LookQueue_AddFreeSprite](../functions/LookQueue_AddFreeSprite.md) | `0x1402730C4` | Queues the look of a sprite that belongs to no unit, for a scene slot that is free. |
 | [MapAnim_LookupStep](../functions/MapAnim_LookupStep.md) | `0x1400C7734` | Looks up the animation entry for an animation id among the entries the map's RefinedBgAnim rows produced and returns the two step values and their masks. |
 | [MapMesh_NodeFlag16](../functions/MapMesh_NodeFlag16.md) | `0x1400C92C8` | Returns the byte +0x16 of a mesh node's RefinedBgMeshNode row (0 when there is no row): whether the node takes part in overlays and mouse picking. |
 | [MapMesh_NodeIsInvisible](../functions/MapMesh_NodeIsInvisible.md) | `0x1400C9244` | Tests a mesh node's two invisibility thresholds against a value and says whether its primitive is skipped. |

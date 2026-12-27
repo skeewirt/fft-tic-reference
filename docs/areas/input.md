@@ -2,14 +2,16 @@
 
 Pointer polling and input state.
 
-Functions: 30, Structures: 12, Globals: 1, Registries: 4, Flows: 1, Observed behaviours: 3, Tables: 9.
+Functions: 33, Structures: 12, Globals: 1, Registries: 4, Flows: 1, Observed behaviours: 3, Tables: 9.
 
-## Functions (30)
+## Functions (33)
 
 | Name | Address | Purpose |
 |---|---|---|
 | [GUIInput_IsPointerOverLayer](../functions/GUIInput_IsPointerOverLayer.md) | `0x1400FE2D0` | Tells whether the mouse pointer is over a widget and hits a target tagged with the given id. |
 | [GUIWidget_FindKeyIconImage](../functions/GUIWidget_FindKeyIconImage.md) | `0x1403DB5B4` | Finds the layout resource of a key icon from its icon id (1100..1265) and returns the resource's id. |
+| [Input_ClearActionRow](../functions/Input_ClearActionRow.md) | `0x1400F1124` | Empties one action's row, and with it every other row that is bound to the same button or key. |
+| [Input_ClearActionRows](../functions/Input_ClearActionRows.md) | `0x1400F10EC` | Empties all 256 action rows of the input module for this frame, so that no screen sees a button any more. |
 | [Input_IsActionHeld](../functions/Input_IsActionHeld.md) | `0x1400F0D4C` | True while any of the three bindings of an action row (one pad button, two keys) is held down. |
 | [Input_IsCtrlHeld](../functions/Input_IsCtrlHeld.md) | `0x140021F2C` | Returns true when Ctrl is held **and** Shift is not, no Windows key is down, and a pad state bit is clear. |
 | [Input_IsShiftHeld](../functions/Input_IsShiftHeld.md) | `0x140021F9C` | Returns true when Shift is held and Ctrl is not, no Windows key is down, and the ctx pad bit is clear. |
@@ -35,6 +37,7 @@ Functions: 30, Structures: 12, Globals: 1, Registries: 4, Flows: 1, Observed beh
 | [InputRows_Rebuild](../functions/InputRows_Rebuild.md) | `0x1400F1720` | Rebuilds the input module's action bindings after a change of the pad / keyboard glyph set or the button layout. |
 | [Pad_Poll](../functions/Pad_Poll.md) | `0x1400200F8` | Polls pad number pad+608 with XInputGetState and fills one output block: sticks, triggers, buttons. |
 | [Pad_ReadSticks](../functions/Pad_ReadSticks.md) | `0x1400201F4` | Turns the two thumb sticks of one XInput state into four signed bytes in -100 .. 100. |
+| [PadState_Clear](../functions/PadState_Clear.md) | `0x14001CFBC` | Sets a pad's state to nothing pressed and both sticks at rest. |
 | [PauseManager_Pop](../functions/PauseManager_Pop.md) | `0x1400B4760` | Pops the top pause id and restores the previous pause (or unpauses). |
 | [PauseManager_Push](../functions/PauseManager_Push.md) | `0x1400B4618` | Pushes a pause id onto the PauseManager's small stack (max depth 3), applying the previous top's "off" controls and the new top's "on" controls. |
 | [PauseManager_Tick](../functions/PauseManager_Tick.md) | `0x1400B467C` | Ticks the pause overlay: when a pause is on the stack, loads its duration from NXD table 282 into the remaining-time float. |

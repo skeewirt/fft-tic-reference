@@ -29,7 +29,7 @@ Maps a shop number to the UI table row that holds its name and description: the 
 
 ## Referenced by
 
-- Called by: [Shop_Open](Shop_Open.md)
+- Called by: [Shop_Open](Shop_Open.md), [TavernTop_OnInput](TavernTop_OnInput.md)
 
 ## Notes
 

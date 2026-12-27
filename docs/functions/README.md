@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3555 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3579 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -232,8 +232,13 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleCommand_StoreCursorRow](BattleCommand_StoreCursorRow.md) | `0x1402EB828` | [Battle](../areas/battle.md) | Remembers the cursor row of the current battle command menu for the acting unit. |
 | [BattleCommandUi_SetEntry](BattleCommandUi_SetEntry.md) | `0x1400E4BDC` | [Battle](../areas/battle.md) | Stores one row of the Abilities menu (its name token and its flags) in the Enhanced command screen; rows past 3 are dropped. |
 | [BattleControl_FrameUpdate](BattleControl_FrameUpdate.md) | `0x1401EA110` | [Battle](../areas/battle.md) | Per-frame update of the battle control object; its first part sets the fast-forward level in battle straight from the held buttons. |
+| [BattleDialog_IsOpen](BattleDialog_IsOpen.md) | `0x140140160` | [Battle](../areas/battle.md) | Tells whether the battle dialog is up. |
+| [BattleDialog_Place](BattleDialog_Place.md) | `0x1401402BC` | [Battle](../areas/battle.md) | Puts the battle dialog at the top, centre or bottom of the screen. |
+| [BattleDialog_SetArgs](BattleDialog_SetArgs.md) | `0x140140184` | [Battle](../areas/battle.md) | Gives the battle dialog's current message new format arguments. |
 | [BattleDialog_SetDialog](BattleDialog_SetDialog.md) | `0x14014D4CC` | [UI framework](../areas/ui-framework.md) | Loads a UIDialog row into the battle dialog's first confirm window and copies its message and option count. |
 | [BattleDialog_SetSecondDialog](BattleDialog_SetSecondDialog.md) | `0x14013FFFC` | [UI framework](../areas/ui-framework.md) | Loads UIDialog row 100 into the battle dialog's second confirm window. |
+| [BattleDialog_SetTextWithArgs](BattleDialog_SetTextWithArgs.md) | `0x1401401D4` | [Battle](../areas/battle.md) | Sets the battle dialog's message to a UI text with format arguments. |
+| [BattleDialog_Show](BattleDialog_Show.md) | `0x140140078` | [Battle](../areas/battle.md) | Opens or closes the battle dialog (the question window with up to three answers). |
 | [BattleEntry_LoadFile](BattleEntry_LoadFile.md) | `0x140284098` | [Battle](../areas/battle.md) | Loads the battle entry file that holds the current battle's unit entries: one of five files of the game data pack, chosen by the battle key. |
 | [BattleEvent_StartFromVar39](BattleEvent_StartFromVar39.md) | `0x140236378` | [Event system](../areas/event-system.md) | Starts the event script whose number is in scene variable 39 as task 1 of the second task table, from inside a running battle. |
 | [BattleEventCond_Eval](BattleEventCond_Eval.md) | `0x140239294` | [Event system](../areas/event-system.md) | Evaluates one word of the battle trigger-condition list: the opcode and the next four words (sign-extended). |
@@ -841,7 +846,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Errand_BuildBoard](Errand_BuildBoard.md) | `0x1402ED078` | [Errands](../areas/errands.md) | Builds the list of errands the tavern board shows: one entry per errand record, marked as available, dispatched or returning, with the preview of the units on a dispatched errand. |
 | [Errand_BuildBoardEntry](Errand_BuildBoardEntry.md) | `0x1402EE0F0` | [Errands](../areas/errands.md) | Decides whether an errand that is not dispatched goes on the tavern board and fills its board entry. |
 | [Errand_ComputeRewards](Errand_ComputeRewards.md) | `0x1402D29C0` | [Errands](../areas/errands.md) | Computes JP and gil rewards, the grade and the bonus loot for one active errand when it ends. |
-| [Errand_ConfirmDialogInput](Errand_ConfirmDialogInput.md) | `0x1402EDCC0` | [Errands](../areas/errands.md) | Per-frame input handler of a two-choice confirmation dialog in the errand screens: moves the choice, then on confirm tests the errand list with `sub_1402EE37C` (I: that an errand is free) and that the player has... |
+| [Errand_ConfirmDialogInput](Errand_ConfirmDialogInput.md) | `0x1402EDCC0` | [Errands](../areas/errands.md) | Per-frame input handler of a two-choice confirmation dialog in the errand screens: moves the choice, then on confirm tests that some unit can be sent (`Errand_GetDispatchableRecord`) and that the player has enough gil. |
 | [Errand_Finish](Errand_Finish.md) | `0x14036FF30` | [Errands](../areas/errands.md) | Ends an active errand: totals the gil, queues a result entry and applies the result. |
 | [Errand_FinishDayPage](Errand_FinishDayPage.md) | `0x140379180` | [UI framework](../areas/ui-framework.md) | Step of the page of an entry of list 41 (table index 42): shows the day text of the entry, then returns to the list. |
 | [Errand_FinishListInput](Errand_FinishListInput.md) | `0x140378E10` | [UI framework](../areas/ui-framework.md) | Input step of a list (table index 41): confirm opens the entry's page (kind 42). |
@@ -873,7 +878,10 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [ErrandDays_Open](ErrandDays_Open.md) | `0x1401A2A94` | [Errands](../areas/errands.md) | Opens the errand day picker for a board entry: copies the entry into the screen and shows its day period and the first day. |
 | [ErrandDays_Set](ErrandDays_Set.md) | `0x1401A33D0` | [Errands](../areas/errands.md) | Sets the chosen number of days, formats it into the picker's text and greys the arrow at either end of the range. |
 | [ErrandDays_Step](ErrandDays_Step.md) | `0x1401A2A14` | [Errands](../areas/errands.md) | Moves the chosen number of days by one step, clamped or wrapped between the errand's two day bounds. |
+| [ErrandPicker_OnConfirm](ErrandPicker_OnConfirm.md) | `0x1401A2E90` | [Errands](../areas/errands.md) | Turns the unit picker's button (back, pick, confirm) into the picker's result code. |
+| [ErrandPicker_TogglePick](ErrandPicker_TogglePick.md) | `0x1401A2C80` | [Errands](../areas/errands.md) | Picks or unpicks a unit on the errand's unit picker (at most 3). |
 | [ErrandUnitPick_Input](ErrandUnitPick_Input.md) | `0x14036CC50` | [UI framework](../areas/ui-framework.md) | Input step of the unit picker of the errand board (table index 36): reads the unit grid's result code and starts the errand when it is confirmed. |
+| [ErrandUnitPick_Open](ErrandUnitPick_Open.md) | `0x14036D084` | [Errands](../areas/errands.md) | Opens the unit picker of an errand. |
 | [ErrorBanner_Show](ErrorBanner_Show.md) | `0x14015293C` | [Battle](../areas/battle.md) | Shows a battle refusal message as the timed red banner. |
 | [EventAngle_Quantize](EventAngle_Quantize.md) | `0x140240408` | [Event system](../areas/event-system.md) | Stores a copy of an angle rounded down to a multiple of 4096 in a global, for angles from -16384 to 16383. |
 | [EventBalloon_MeasureWidth](EventBalloon_MeasureWidth.md) | `0x140221C00` | [Event system](../areas/event-system.md) | Works out the width of an event balloon. |
@@ -1581,6 +1589,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [IdRemap_Lookup](IdRemap_Lookup.md) | `0x1402BA9C8` | [Event system](../areas/event-system.md) | Remaps an id above 0xA7 through the 406-row table `g_IdRemapPairs` (7 pairs of two dwords per row, 56 bytes); returns the replacement, or the id itself when it is not in the table. |
 | [ImageDissolve_Step](ImageDissolve_Step.md) | `0x140372518` | [UI framework](../areas/ui-framework.md) | One step of a dissolve that reveals an image through scattered pixels. |
 | [Input_ApplyPadAssignments](Input_ApplyPadAssignments.md) | `0x1400F2344` | [UI framework](../areas/ui-framework.md) | Applies the settings screen's pad button choices to the input module's action rows. |
+| [Input_ClearActionRow](Input_ClearActionRow.md) | `0x1400F1124` | [Input](../areas/input.md) | Empties one action's row, and with it every other row that is bound to the same button or key. |
+| [Input_ClearActionRows](Input_ClearActionRows.md) | `0x1400F10EC` | [Input](../areas/input.md) | Empties all 256 action rows of the input module for this frame, so that no screen sees a button any more. |
 | [Input_IsActionHeld](Input_IsActionHeld.md) | `0x1400F0D4C` | [Input](../areas/input.md) | True while any of the three bindings of an action row (one pad button, two keys) is held down. |
 | [Input_IsCtrlHeld](Input_IsCtrlHeld.md) | `0x140021F2C` | [Input](../areas/input.md) | Returns true when Ctrl is held **and** Shift is not, no Windows key is down, and a pad state bit is clear. |
 | [Input_IsShiftHeld](Input_IsShiftHeld.md) | `0x140021F9C` | [Input](../areas/input.md) | Returns true when Shift is held and Ctrl is not, no Windows key is down, and the ctx pad bit is clear. |
@@ -1785,6 +1795,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [LookPool_ClaimForSprite](LookPool_ClaimForSprite.md) | `0x140268FF4` | [Graphics](../areas/graphics.md) | Finds or claims the look pool record for a sprite number and returns its index, or 0xFFFF when all 15 records are in use. |
 | [LookPool_ResetForBattleLoad](LookPool_ResetForBattleLoad.md) | `0x14026F5CC` | [Graphics](../areas/graphics.md) | Clears the scene-unit in-use flags and the look pool claims before a battle load, and resets the load state machine. |
 | [LookQueue_Add](LookQueue_Add.md) | `0x1403041A4` | [Graphics](../areas/graphics.md) | Appends one entry to the 16-entry look load queue that CharaPalette_ReloadForShape later turns into scene units. |
+| [LookQueue_AddFreeSprite](LookQueue_AddFreeSprite.md) | `0x1402730C4` | [Graphics](../areas/graphics.md) | Queues the look of a sprite that belongs to no unit, for a scene slot that is free. |
 | [LoreDictionary_BuildList](LoreDictionary_BuildList.md) | `0x1401E412C` | [UI framework](../areas/ui-framework.md) | Builds the glossary list of one category. |
 | [LoreDictionary_ClearNewMarks](LoreDictionary_ClearNewMarks.md) | `0x1401E4B24` | [UI framework](../areas/ui-framework.md) | Clears the new mark of every listed glossary entry. |
 | [LoreDictionary_CompareEntries](LoreDictionary_CompareEntries.md) | `0x1401E4370` | [UI framework](../areas/ui-framework.md) | Comparator of two glossary list entries. |
@@ -2041,6 +2052,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [PackFile_ReadEntry](PackFile_ReadEntry.md) | `0x1403D25D8` | [Resource](../areas/resource.md) | Copies (and, when needed, inflates) one entry of an index-addressed pack into a caller buffer. |
 | [Pad_Poll](Pad_Poll.md) | `0x1400200F8` | [Input](../areas/input.md) | Polls pad number pad+608 with XInputGetState and fills one output block: sticks, triggers, buttons. |
 | [Pad_ReadSticks](Pad_ReadSticks.md) | `0x1400201F4` | [Input](../areas/input.md) | Turns the two thumb sticks of one XInput state into four signed bytes in -100 .. 100. |
+| [PadState_Clear](PadState_Clear.md) | `0x14001CFBC` | [Input](../areas/input.md) | Sets a pad's state to nothing pressed and both sticks at rest. |
 | [PagedText_DrawPage](PagedText_DrawPage.md) | `0x14037A940` | [UI framework](../areas/ui-framework.md) | Draws one page of a paged message window starting at a given line: rebuilds the window rectangle, positions the extra marker, draws the text and copies the window to the video page. |
 | [PagedText_Init](PagedText_Init.md) | `0x14037A168` | [UI framework](../areas/ui-framework.md) | Sets up a paged message window: reserves four sprite records and one window record, positions them from the info block, measures the message and draws its first page. |
 | [PagedText_Step](PagedText_Step.md) | `0x14037A3F0` | [UI framework](../areas/ui-framework.md) | Per-frame input of a paged message window: confirm turns to the next page, cancel closes it, and holding action 57 scrolls the text line by line. |
@@ -2196,6 +2208,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Rng_Percent](Rng_Percent.md) | `0x140278E68` | [Battle formulas](../areas/formulas.md) | Draws a battle random number and tells whether it reaches a threshold on a given scale. |
 | [RootSignature_CreateWithSampler](RootSignature_CreateWithSampler.md) | `0x140042E64` | [Graphics](../areas/graphics.md) | Builds one Direct3D 12 root signature (optional root constants, one SRV descriptor table, optional UAV descriptor table, at most one static sampler decoded from a sampler word), serialises and creates it on the... |
 | [RosterCell_RefreshUnit](RosterCell_RefreshUnit.md) | `0x1402C2778` | [UI framework](../areas/ui-framework.md) | Rebuilds a party unit's roster cell (job, name, sprite, the combat set badge, the away state) and hands it to the roster. |
+| [RumourList_OnInput](RumourList_OnInput.md) | `0x1401A0100` | [UI framework](../areas/ui-framework.md) | Input of the tavern's rumour page: the list, and the tavernmaster's talk window over it. |
 | [Sampler_BuildDesc](Sampler_BuildDesc.md) | `0x14004BC90` | [Graphics](../areas/graphics.md) | Builds one GPU sampler per sampler state word: filter, address modes, LOD bias, anisotropy, comparison and LOD range. |
 | [Sampler_DescFromWord](Sampler_DescFromWord.md) | `0x140068D54` | [Graphics](../areas/graphics.md) | Decodes a 32-bit packed sampler word (the words kept in the draw state at +5704 + 4 * slot) into a D3D12 static sampler description. |
 | [SamplerCache_Get](SamplerCache_Get.md) | `0x14004BA58` | [Graphics](../areas/graphics.md) | Finds a run of sampler state words in the cache (or adds it, building the samplers) and returns its index. |
@@ -3024,15 +3037,23 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TabRow_SetSubTabs](TabRow_SetSubTabs.md) | `0x1402A876C` | [UI framework](../areas/ui-framework.md) | Fills the tab-row gadget from a UISubTab set. |
 | [Tavern_HasNewEntries](Tavern_HasNewEntries.md) | `0x140344B68` | [Event system](../areas/event-system.md) | I: tells whether the tavern has an entry still marked new (rumours and errands), for the marker of the town menu. |
 | [Tavern_Leave](Tavern_Leave.md) | `0x1402D50E4` | [Event system](../areas/event-system.md) | Closes the tavern and brings the town menu back. |
+| [Tavern_Open](Tavern_Open.md) | `0x1402D4A3C` | [Event system](../areas/event-system.md) | Opens the tavern from the town: the screen, its music, the greeting and the top page's input step. |
 | [Tavern_RumorsListInput](Tavern_RumorsListInput.md) | `0x14036F07C` | [UI framework](../areas/ui-framework.md) | Input step of the tavern rumor list (table index 6): reads the list widget's result and opens the chosen rumor. |
 | [Tavern_RumorTextWait](Tavern_RumorTextWait.md) | `0x14036F398` | [UI framework](../areas/ui-framework.md) | Step of the rumor text screen (table index 8): runs the paged text widget, then returns to the rumor list. |
+| [Tavern_Say](Tavern_Say.md) | `0x1402D541C` | [Event system](../areas/event-system.md) | Shows the tavernmaster's line, or puts it away. |
 | [Tavern_TopInput](Tavern_TopInput.md) | `0x1402D5210` | [Errands](../areas/errands.md) | The tavern top screen's input step: rumors, errands, or leave. |
+| [TavernErrands_WriteTitle](TavernErrands_WriteTitle.md) | `0x1401A1600` | [UI framework](../areas/ui-framework.md) | Writes the word over the tavern's errand list into its text node. |
 | [TavernMenu_BuildItems](TavernMenu_BuildItems.md) | `0x1402D4C60` | [Event system](../areas/event-system.md) | Builds the item list and the window of the old tavern menu. |
 | [TavernMenu_OnCommand](TavernMenu_OnCommand.md) | `0x14019D548` | [Event system](../areas/event-system.md) | I: the tavern screens' command handler: marks a rumour or an errand as read, takes a quest rumour, and forwards the other commands of the tavern pages. |
 | [TavernRumour_IsAvailable](TavernRumour_IsAvailable.md) | `0x14036F53C` | [Event system](../areas/event-system.md) | Answers whether rumour `id` may be listed in the tavern of `town`. |
 | [TavernRumour_NotifyNew](TavernRumour_NotifyNew.md) | `0x14036F440` | [Event system](../areas/event-system.md) | Counts the rumours a town the player knows has begun to tell and queues the message about them. |
 | [TavernRumourPage_Show](TavernRumourPage_Show.md) | `0x1401A041C` | [UI framework](../areas/ui-framework.md) | Shows a rumour's text and picture. |
 | [TavernRumours_BuildList](TavernRumours_BuildList.md) | `0x14036EE50` | [Event system](../areas/event-system.md) | Builds the tavern's Rumors list: walks rumour ids 0..63, keeps the ones the current town may show, and pushes each into the list widget with its new marker. |
+| [TavernRumours_WriteTitle](TavernRumours_WriteTitle.md) | `0x1401A00E4` | [UI framework](../areas/ui-framework.md) | Writes the word over the tavern's rumour list into its text node. |
+| [TavernScreen_SetState](TavernScreen_SetState.md) | `0x14019DCD4` | [UI framework](../areas/ui-framework.md) | Moves the tavern screen to a new state: tells its pages, and sets the footer guide and the background for it. |
+| [TavernTop_OnInput](TavernTop_OnInput.md) | `0x14019F498` | [UI framework](../areas/ui-framework.md) | Input of the tavern's top page: turns the button pressed into a request that Tavern_TopInput carries out. |
+| [TavernTop_OnStateChange](TavernTop_OnStateChange.md) | `0x14019F694` | [UI framework](../areas/ui-framework.md) | The tavern top page's answer to a new state of the screen: its caption, focus and background. |
+| [TavernTop_StepCursor](TavernTop_StepCursor.md) | `0x14019F438` | [UI framework](../areas/ui-framework.md) | Steps the button cursor of the tavern's top page. |
 | [TecFile_Parse](TecFile_Parse.md) | `0x1403A33F0` | [Graphics](../areas/graphics.md) | Parses a .tec shader technique file held in memory and fills a ShaderTechnique: the selector, program-state, program and shader-index tables, the shader reflections, one shader program object per matching program... |
 | [Technique_Create](Technique_Create.md) | `0x14039EB08` | [Graphics](../areas/graphics.md) | Creates an 80-byte Technique selector object for one selector slot of a parsed .tec technique and initialises it from that slot's 32-byte record. |
 | [Technique_InitSlot](Technique_InitSlot.md) | `0x14039EBC4` | [Graphics](../areas/graphics.md) | Binds a Technique selector object to one 32-byte selector record of a parsed .tec technique and caches the six table pointers the selector applies. |
@@ -3249,6 +3270,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [UIGadgetFFTOVScrollText_Refit](UIGadgetFFTOVScrollText_Refit.md) | `0x1402AB174` | [UI framework](../areas/ui-framework.md) | After the text of a scroll-text gadget changed: lays the text out, sizes the text node to its laid-out height and sets up the scroll bar (range = text height, page = viewport height, position 0, bar visible only when... |
 | [UIGuide_GetKey](UIGuide_GetKey.md) | `0x1400EB70C` | [UI framework](../areas/ui-framework.md) | Returns the guide key currently shown. |
 | [UIGuide_Set](UIGuide_Set.md) | `0x1400EB65C` | [UI framework](../areas/ui-framework.md) | Sets the guide bar's key and sub-row mask. |
+| [UIGuide_SetRow](UIGuide_SetRow.md) | `0x1400EB6B4` | [UI framework](../areas/ui-framework.md) | Sets the footer guide's row and entry mask, to be laid out later. |
 | [UIGuide_Show](UIGuide_Show.md) | `0x1400EB5F4` | [UI framework](../areas/ui-framework.md) | Shows or hides the guide bar (calls the guide agent's 0x14013C740). |
 | [UIImage_DrawTiled](UIImage_DrawTiled.md) | `0x1403E0E80` | [UI framework](../areas/ui-framework.md) | Fills a node rectangle with copies of a texture part, optionally mirroring every second column and row, emitting one quad (4 vertices of 24 bytes) per cell. |
 | [UIImage_ResolvePart](UIImage_ResolvePart.md) | `0x1403E95E0` | [UI framework](../areas/ui-framework.md) | Finds the texture slot and part rectangle for an Image node texture reference and part index. |
@@ -3523,6 +3545,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [WorldMapLocation_FillIconAndNames](WorldMapLocation_FillIconAndNames.md) | `0x140158CB0` | [UI framework](../areas/ui-framework.md) | Fills a location's icon, name and description nodes from its Town row. |
 | [WorldMapLocationPanel_Fill](WorldMapLocationPanel_Fill.md) | `0x1401607D4` | [UI framework](../areas/ui-framework.md) | Fills the world-map location info panel from a location record. |
 | [WorldMapLocationPanel_Init](WorldMapLocationPanel_Init.md) | `0x14015F730` | [UI framework](../areas/ui-framework.md) | Binds the location panel's nodes (worldmap_base_info.uib) once: the list, the tab buttons, the field and town info, and one node per item category. |
+| [WorldMapNode_GetMarkName](WorldMapNode_GetMarkName.md) | `0x14015CC3C` | [UI framework](../areas/ui-framework.md) | The name of the child node that shows a story mark on a world-map place. |
 | [WorldMapNode_PlayTexChange](WorldMapNode_PlayTexChange.md) | `0x140158E30` | [UI framework](../areas/ui-framework.md) | Plays the texture-change state of a location's base node. |
 | [WorldMapNode_SetLocationState](WorldMapNode_SetLocationState.md) | `0x14015AE14` | [UI framework](../areas/ui-framework.md) | Applies a location's 16-byte state record to its world-map node: shown or hidden, greyed or normal, and the state of three child nodes. |
 | [WorldMapProgress_GetObjectiveCaption](WorldMapProgress_GetObjectiveCaption.md) | `0x14015E0FC` | [UI framework](../areas/ui-framework.md) | Returns the world-map objective line for a progress row. |
@@ -3543,6 +3566,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [WorldMenu_RunTopOpenHook](WorldMenu_RunTopOpenHook.md) | `0x1402D0458` | [UI framework](../areas/ui-framework.md) | Calls the first-table hook of the world-menu control on top of the control stack (V: callers such as Errand_BoardInput run it right after decrementing the stack depth; I: the hook re-initialises the control that... |
 | [WorldMenu_SetFade](WorldMenu_SetFade.md) | `0x1402CD714` | [UI framework](../areas/ui-framework.md) | Requests a UI fade state and then sets the world-menu mode word. |
 | [WorldMenu_SetRecordsFrozen](WorldMenu_SetRecordsFrozen.md) | `0x1402CCC38` | [UI framework](../areas/ui-framework.md) | Sets or clears bit 3 (value 8) of the flag word of every registered world-menu record: set when the argument is 0, cleared otherwise. |
+| [WorldMenu_SetWindowStates](WorldMenu_SetWindowStates.md) | `0x1402D5068` | [UI framework](../areas/ui-framework.md) | Sets the states of a classic menu control's two window records and one bar record, before a page is opened over it. |
 | [WorldMenu_ShowPagedMessage](WorldMenu_ShowPagedMessage.md) | `0x1403460C8` | [Event system](../areas/event-system.md) | Opens a paged message window of the old world menu for an event text id and pushes it as screen kind 51. |
 | [WorldRoad_FindByTowns](WorldRoad_FindByTowns.md) | `0x140341B64` | [Event system](../areas/event-system.md) | Finds the road between two towns and prepares its animation data. |
 | [WorldRoads_BuildMarkers](WorldRoads_BuildMarkers.md) | `0x140341788` | [Event system](../areas/event-system.md) | Builds the drawable marker points of every open road on the world map. |

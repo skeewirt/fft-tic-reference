@@ -18,6 +18,7 @@ Draws one row of the Locations list addon (struct WorldMapBaseList) from a locat
 - V: 'Title' (a text part) gets the place name of row +20 (PlaceName_GetText, GUITextNode_SetTextExpandedTemp).
 - V: 'IconBase' byte +416 = row byte +48; a nonzero icon plays its texture change.
 - V: 'Next' is shown when record byte +51 is 3, 'MidwayPoint' when it is 2; 'Current' follows record byte +63 and, when shown, its 'Unit' image is set to a texture path from sub_1400FD0E4; 'Facility' follows record byte +62.
+- V: the row has no part for a side story's mark (mark 1, 'Quest'): only 'Next' and 'MidwayPoint' are set.
 
 ## State touched
 

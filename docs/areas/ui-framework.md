@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1113, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
+Functions: 1123, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
 
-## Functions (1113)
+## Functions (1123)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -680,6 +680,7 @@ Functions: 1113, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [ProfitResultPanel_Fill](../functions/ProfitResultPanel_Fill.md) | `0x1401A5398` | Fills the result panel of a profit / bonus line: the bonus item's name or the obtained book / collection title, and the gil amount. |
 | [RangeOverlay_BuildRowMasks](../functions/RangeOverlay_BuildRowMasks.md) | `0x140389B50` | Builds the 18 row words of the range overlay diamond for a given distance. |
 | [RosterCell_RefreshUnit](../functions/RosterCell_RefreshUnit.md) | `0x1402C2778` | Rebuilds a party unit's roster cell (job, name, sprite, the combat set badge, the away state) and hands it to the roster. |
+| [RumourList_OnInput](../functions/RumourList_OnInput.md) | `0x1401A0100` | Input of the tavern's rumour page: the list, and the tavernmaster's talk window over it. |
 | [ScreenReopen_Step](../functions/ScreenReopen_Step.md) | `0x1403797F8` | Step of a short controller (table index 49) that waits a few frames, then re-opens the screen whose kind is in its first dword. |
 | [ScrollBar_SetPosition](../functions/ScrollBar_SetPosition.md) | `0x14040B994` | Game setter for the native scroll bar component (vtable 0x140722238, kind 8 at node+536). |
 | [ScrollHelper_Bind](../functions/ScrollHelper_Bind.md) | `0x1402AADD8` | Binds a screen's scrolling gadget: finds the child named `VScroll` (a scroll bar node, type 8) and its guide part, records the binding and refits the gadget. |
@@ -824,7 +825,13 @@ Functions: 1113, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [TabRow_SetSubTabs](../functions/TabRow_SetSubTabs.md) | `0x1402A876C` | Fills the tab-row gadget from a UISubTab set. |
 | [Tavern_RumorsListInput](../functions/Tavern_RumorsListInput.md) | `0x14036F07C` | Input step of the tavern rumor list (table index 6): reads the list widget's result and opens the chosen rumor. |
 | [Tavern_RumorTextWait](../functions/Tavern_RumorTextWait.md) | `0x14036F398` | Step of the rumor text screen (table index 8): runs the paged text widget, then returns to the rumor list. |
+| [TavernErrands_WriteTitle](../functions/TavernErrands_WriteTitle.md) | `0x1401A1600` | Writes the word over the tavern's errand list into its text node. |
 | [TavernRumourPage_Show](../functions/TavernRumourPage_Show.md) | `0x1401A041C` | Shows a rumour's text and picture. |
+| [TavernRumours_WriteTitle](../functions/TavernRumours_WriteTitle.md) | `0x1401A00E4` | Writes the word over the tavern's rumour list into its text node. |
+| [TavernScreen_SetState](../functions/TavernScreen_SetState.md) | `0x14019DCD4` | Moves the tavern screen to a new state: tells its pages, and sets the footer guide and the background for it. |
+| [TavernTop_OnInput](../functions/TavernTop_OnInput.md) | `0x14019F498` | Input of the tavern's top page: turns the button pressed into a request that Tavern_TopInput carries out. |
+| [TavernTop_OnStateChange](../functions/TavernTop_OnStateChange.md) | `0x14019F694` | The tavern top page's answer to a new state of the screen: its caption, focus and background. |
+| [TavernTop_StepCursor](../functions/TavernTop_StepCursor.md) | `0x14019F438` | Steps the button cursor of the tavern's top page. |
 | [TelemetryAchievementAccessor_GetField0C](../functions/TelemetryAchievementAccessor_GetField0C.md) | `0x1400E16CC` | Returns the +0x0C number of a TelemetryAchievement row. |
 | [TelemetryAchievementAccessor_GetField24](../functions/TelemetryAchievementAccessor_GetField24.md) | `0x1400E163C` | Returns the +0x24 number of a TelemetryAchievement row. |
 | [TelemetryAchievementAccessor_GetField28](../functions/TelemetryAchievementAccessor_GetField28.md) | `0x1400E175C` | Returns the +0x28 number of a TelemetryAchievement row. |
@@ -969,6 +976,7 @@ Functions: 1113, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [UIGadgetFFTOVScrollText_Refit](../functions/UIGadgetFFTOVScrollText_Refit.md) | `0x1402AB174` | After the text of a scroll-text gadget changed: lays the text out, sizes the text node to its laid-out height and sets up the scroll bar (range = text height, page = viewport height, position 0, bar visible only when... |
 | [UIGuide_GetKey](../functions/UIGuide_GetKey.md) | `0x1400EB70C` | Returns the guide key currently shown. |
 | [UIGuide_Set](../functions/UIGuide_Set.md) | `0x1400EB65C` | Sets the guide bar's key and sub-row mask. |
+| [UIGuide_SetRow](../functions/UIGuide_SetRow.md) | `0x1400EB6B4` | Sets the footer guide's row and entry mask, to be laid out later. |
 | [UIGuide_Show](../functions/UIGuide_Show.md) | `0x1400EB5F4` | Shows or hides the guide bar (calls the guide agent's 0x14013C740). |
 | [UIImage_DrawTiled](../functions/UIImage_DrawTiled.md) | `0x1403E0E80` | Fills a node rectangle with copies of a texture part, optionally mirroring every second column and row, emitting one quad (4 vertices of 24 bytes) per cell. |
 | [UIImage_ResolvePart](../functions/UIImage_ResolvePart.md) | `0x1403E95E0` | Finds the texture slot and part rectangle for an Image node texture reference and part index. |
@@ -1095,6 +1103,7 @@ Functions: 1113, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [WorldMapLocation_FillIconAndNames](../functions/WorldMapLocation_FillIconAndNames.md) | `0x140158CB0` | Fills a location's icon, name and description nodes from its Town row. |
 | [WorldMapLocationPanel_Fill](../functions/WorldMapLocationPanel_Fill.md) | `0x1401607D4` | Fills the world-map location info panel from a location record. |
 | [WorldMapLocationPanel_Init](../functions/WorldMapLocationPanel_Init.md) | `0x14015F730` | Binds the location panel's nodes (worldmap_base_info.uib) once: the list, the tab buttons, the field and town info, and one node per item category. |
+| [WorldMapNode_GetMarkName](../functions/WorldMapNode_GetMarkName.md) | `0x14015CC3C` | The name of the child node that shows a story mark on a world-map place. |
 | [WorldMapNode_PlayTexChange](../functions/WorldMapNode_PlayTexChange.md) | `0x140158E30` | Plays the texture-change state of a location's base node. |
 | [WorldMapNode_SetLocationState](../functions/WorldMapNode_SetLocationState.md) | `0x14015AE14` | Applies a location's 16-byte state record to its world-map node: shown or hidden, greyed or normal, and the state of three child nodes. |
 | [WorldMapProgress_GetObjectiveCaption](../functions/WorldMapProgress_GetObjectiveCaption.md) | `0x14015E0FC` | Returns the world-map objective line for a progress row. |
@@ -1113,6 +1122,7 @@ Functions: 1113, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [WorldMenu_RunTopOpenHook](../functions/WorldMenu_RunTopOpenHook.md) | `0x1402D0458` | Calls the first-table hook of the world-menu control on top of the control stack (V: callers such as Errand_BoardInput run it right after decrementing the stack depth; I: the hook re-initialises the control that... |
 | [WorldMenu_SetFade](../functions/WorldMenu_SetFade.md) | `0x1402CD714` | Requests a UI fade state and then sets the world-menu mode word. |
 | [WorldMenu_SetRecordsFrozen](../functions/WorldMenu_SetRecordsFrozen.md) | `0x1402CCC38` | Sets or clears bit 3 (value 8) of the flag word of every registered world-menu record: set when the argument is 0, cleared otherwise. |
+| [WorldMenu_SetWindowStates](../functions/WorldMenu_SetWindowStates.md) | `0x1402D5068` | Sets the states of a classic menu control's two window records and one bar record, before a page is opened over it. |
 | [WorldSituationBalloon_Layout](../functions/WorldSituationBalloon_Layout.md) | `0x1401790BC` | Places and animates the situation balloons of the current Chronicle period on the world-map board, from the WorldSituationBalloon rows. |
 | [WorldSituationBalloon_StoreAnchors](../functions/WorldSituationBalloon_StoreAnchors.md) | `0x140174878` | Part of the world-map Chronicle board setup: stores the position of each balloon part the WorldSituationBalloon table names. |
 | [ZodiacStone_AnyMet](../functions/ZodiacStone_AnyMet.md) | `0x14016BC30` | Tells whether any ZodiacStone row has its user_situation met. |

@@ -21,6 +21,7 @@ Sequence kind 20 handler: flies an item from a start point to an end point in a 
 - V: at 0 it frees the effect object, updates dword_1418732C8 (1 -> 0 after the same call, or 1 -> 2 when the entry has no +28 word and its sub-kind +33 is not 3 or 4) and sets state 3; states 1 and 2 return 1, any other 0.
 - I: an item thrown at a unit (the Throw command): the entry carries an item id, a -1 kind draws that item's own icon, and the flight is a straight line rather than the ground-following projectile of kind 1.
 - V: compares the low byte of the effect kind's parameter word with 0 and 1 and the whole word with -1 (0xFFFF = none); the word is read at 0x140315F13 (the other readers are 0x140313656, 0x140314809, 0x140315860 and 0x140315C71), all through an image-relative displacement.
+- V: state 1 prepares the item's drawing record (0x14186D838 + 488 per effect object) and copies it for the second buffer (+136): page 30 at +30, the picture's corners (16 x 16 texels) at +20, +28, +36 and +44, its colours at +22, the header at +10, -1 at +56, the rest 0.
 
 ## State touched
 

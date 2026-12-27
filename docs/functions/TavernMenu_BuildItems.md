@@ -24,6 +24,7 @@ Builds the item list and the window of the old tavern menu.
 
 ## Referenced by
 
+- Called by: [Tavern_Open](Tavern_Open.md)
 - Observed behaviours: [ErrandTownIsAByte](../behaviors/ErrandTownIsAByte.md)
 
 ## Open questions

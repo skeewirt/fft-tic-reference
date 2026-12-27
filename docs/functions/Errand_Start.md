@@ -19,6 +19,7 @@ Starts an errand from the prepared board selection: pays the fee, creates the ac
 - V: appends a 9-byte active record: flag 1, errand index, days elapsed 0, chosen days, town, unit count and the unit ids; the active count is incremented.
 - V: each party unit's busy byte in its save record is set to 1.
 - V: then sets bit 2 (started) in the errand's event variable and sends the start notification to the achievement system.
+- V: the unit count and ids are copied as given; the count is not tested here (the 9-byte record has room for three ids).
 
 ## State touched
 

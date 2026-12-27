@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 802, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94.
+Functions: 807, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94.
 
-## Functions (802)
+## Functions (807)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -167,6 +167,11 @@ Functions: 802, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [BattleCommand_StoreCursorRow](../functions/BattleCommand_StoreCursorRow.md) | `0x1402EB828` | Remembers the cursor row of the current battle command menu for the acting unit. |
 | [BattleCommandUi_SetEntry](../functions/BattleCommandUi_SetEntry.md) | `0x1400E4BDC` | Stores one row of the Abilities menu (its name token and its flags) in the Enhanced command screen; rows past 3 are dropped. |
 | [BattleControl_FrameUpdate](../functions/BattleControl_FrameUpdate.md) | `0x1401EA110` | Per-frame update of the battle control object; its first part sets the fast-forward level in battle straight from the held buttons. |
+| [BattleDialog_IsOpen](../functions/BattleDialog_IsOpen.md) | `0x140140160` | Tells whether the battle dialog is up. |
+| [BattleDialog_Place](../functions/BattleDialog_Place.md) | `0x1401402BC` | Puts the battle dialog at the top, centre or bottom of the screen. |
+| [BattleDialog_SetArgs](../functions/BattleDialog_SetArgs.md) | `0x140140184` | Gives the battle dialog's current message new format arguments. |
+| [BattleDialog_SetTextWithArgs](../functions/BattleDialog_SetTextWithArgs.md) | `0x1401401D4` | Sets the battle dialog's message to a UI text with format arguments. |
+| [BattleDialog_Show](../functions/BattleDialog_Show.md) | `0x140140078` | Opens or closes the battle dialog (the question window with up to three answers). |
 | [BattleEntry_LoadFile](../functions/BattleEntry_LoadFile.md) | `0x140284098` | Loads the battle entry file that holds the current battle's unit entries: one of five files of the game data pack, chosen by the battle key. |
 | [BattleInput_Ctor](../functions/BattleInput_Ctor.md) | `0x1401F6C6C` | Initialises the battle input object and builds its list of mouse-collision widgets from the UIMouseCollision table. |
 | [BattleLabel_ShowNumber](../functions/BattleLabel_ShowNumber.md) | `0x14014B4B8` | Draws the number label over a unit (damage or recovery of HP or MP) and plays the label state that styles it: HPDamage, MPDamage, HPHeal or MPHeal. |

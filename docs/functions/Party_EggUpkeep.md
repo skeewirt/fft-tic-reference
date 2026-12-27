@@ -23,6 +23,7 @@ Per-step upkeep of monster eggs over the 54 save slots: counts down existing egg
 - I: Egg row +20 acts as a modulus: n = random % value + 1 (minimum 2); the egg timer stored at A+5 is 17 * n (reset to 1 when above 0x16D).
 - V: the Egg row byte +0x14 (hatch_days_max) is read as a u8 at 0x140289D7E; the new egg's countdown is n = rng % value + 1 (at least 2): the low nibble of save record +5 = n, the byte is 17 x n, or 1 when above 365, which also sets the egg's zodiac through sub_140279328.
 - I: the unit is days: the caller sub_1402CCEE0 is the calendar step (it ticks the tracked dates and the birthdays).
+- V: it does not read the save record's byte +286: the egg of a unit that is away on an errand goes on counting down.
 
 ## State touched
 

@@ -20,7 +20,7 @@ Sets or clears bit 3 (value 8) of the flag word of every registered world-menu r
 
 ## Referenced by
 
-- Called by: [sub_1403793DC](sub_1403793DC.md)
+- Called by: [Tavern_Open](Tavern_Open.md), [sub_1403793DC](sub_1403793DC.md)
 
 ## Notes
 

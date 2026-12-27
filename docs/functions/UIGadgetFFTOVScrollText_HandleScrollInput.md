@@ -24,6 +24,10 @@ Mouse wheel / stick scrolling of a scroll-text gadget: moves the scroll bar by 2
 - Calls: [ScrollBar_SetPosition](ScrollBar_SetPosition.md)
 - Reads: [g_GUICore](../globals/g_GUICore.md)
 
+## Referenced by
+
+- Called by: [RumourList_OnInput](RumourList_OnInput.md)
+
 ## Notes
 
 Name proposed (IDB: sub_1402AB0B8). The stick axis term is scaled by a float at g_GUICore+2100 (per-frame scroll speed; value not read).

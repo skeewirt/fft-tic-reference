@@ -77,8 +77,8 @@ The event script language: one flat data record per opcode (format: docs/guides/
 | `0x44` | ClaimPreviewUnit | 2 | V | Resolves the operand to a slot and, if found, runs ScenePreview_ClaimForUnit on it, which draws the unit (seen live: a unit brought on by opcode 0x45 with operand 3 = 1 stays undrawn until this runs); only while... |
 | `0x45` | ShowPreviewUnit | 3 | V | Finds the preview entry for the id; when it is usable and the unit has no slot, shows it with ScenePreview_ShowEntry using operand 3 and sets the pending flag; when the unit has a slot, runs ScenePreview_ClaimForUnit... |
 | `0x46` | SetUnitFlag156 | 2 | V | Resolves the operand to a slot and, if found, runs SceneUnit_SetFlag156 on it; in event 325 at one script position it does the same for slots 0 to 19, and while a global counter equals 2 it appends an entry to a list. |
-| `0x47` | StartEffectInFreeSlot | 8 | V | Takes the first free slot out of 21, records it in the word table at operand 3, starts an effect there with the other operands and sets a pending flag; when all 21 slots are busy the instruction is retried. |
-| `0x48` | WaitForEffectPending | 0 | V | Waits one frame at a time until the pending flag set by opcodes 0x45 and 0x47 is clear. |
+| `0x47` | StartEffectInFreeSlot | 8 | V | Stands a sprite that is no unit on a tile: takes the first free drawing slot, keeps its number in g_EventCharaDrawSlots under operand 3, queues the sprite set for loading there and sets a pending flag; when every... |
+| `0x48` | WaitForEffectPending | 0 | V | Waits one frame at a time until the pending flag set by opcodes 0x45 and 0x47 is clear: the sprite asked for has been loaded. |
 | `0x49` | StartParallelBlockC | 0 | V | Starts a task that runs the instructions that follow, and continues the main script at the next 0x4A instruction, skipping the instructions between. |
 | `0x4A` | EndParallelBlockC | 0 | V | Does nothing when executed; it is the end marker of the block that opcode 0x49 starts. |
 | `0x4B` | WaitForNoTaskTag14 | 0 | V | Waits one frame at a time until no task other than the running one has tag 14. |

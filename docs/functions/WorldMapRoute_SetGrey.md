@@ -15,6 +15,7 @@ Plays a route's grey or default colour state.
 ## Behavior
 
 - V: plays 'R_%s_Color_Grayout' when grey is non-zero, else 'R_%s_Color_Default' (and stops the other) on the route node at screen +512.
+- V: the two states set the colour of the road's picture in the map layout: white (#FFFFFF) or grey (#5A5A5A).
 
 ## State touched
 
