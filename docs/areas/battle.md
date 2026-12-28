@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 807, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94.
+Functions: 812, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94.
 
-## Functions (807)
+## Functions (812)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -44,6 +44,7 @@ Functions: 807, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [Ai_PlanUnitPairs](../functions/Ai_PlanUnitPairs.md) | `0x140388ABC` | For an action that moves its target: tries the tile on the far side of each unit from each other candidate, where the acting unit can stand. |
 | [Ai_ReachChosenOnly](../functions/Ai_ReachChosenOnly.md) | `0x14038DB1C` | Makes the step's reach set its chosen tile and the unit's own tile only. |
 | [Ai_ReachWithinDistance](../functions/Ai_ReachWithinDistance.md) | `0x140321540` | Makes the step's reach set the tiles of reach set 0 within a distance of the target; with none, a copy of set 0. |
+| [Ai_ReconsiderChargedAction](../functions/Ai_ReconsiderChargedAction.md) | `0x140320C4C` | For a unit of the AI that is charging: is what it could do now worth more than going on? |
 | [Ai_RestoreTrialUnits](../functions/Ai_RestoreTrialUnits.md) | `0x14038B104` | Puts back what Ai_SaveTrialUnits saved. |
 | [Ai_SaveTrialUnits](../functions/Ai_SaveTrialUnits.md) | `0x14038AED4` | Saves the parts of every battle unit that a trial run may change. |
 | [Ai_SearchTargetTiles](../functions/Ai_SearchTargetTiles.md) | `0x140389160` | Resumable search of the tiles an AI action may be aimed at: either every candidate tile or a scored shortlist. |
@@ -224,6 +225,7 @@ Functions: 807, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [BattleStart_ObjectiveTask](../functions/BattleStart_ObjectiveTask.md) | `0x1402CA3AC` | The battle-start task that announces the objective (part read). |
 | [BattleState_AllowsMouseSelect](../functions/BattleState_AllowsMouseSelect.md) | `0x1401F8618` | Answers whether the mouse may select a unit or tile in the current battle state. |
 | [BattleState_ShowGrowth](../functions/BattleState_ShowGrowth.md) | `0x140205F28` | Battle state 40: the banners after an action for a unit that has grown (level up, job level up) and the message about JP that another unit gets. |
+| [BattleTarget_PickTileStep](../functions/BattleTarget_PickTileStep.md) | `0x14020C7F8` | Battle state 23: the player moves the cursor and picks the tile an action is aimed at. |
 | [BattleTask_ActorForecastPanel](../functions/BattleTask_ActorForecastPanel.md) | `0x140229DD4` | Scene task entry for the battle status panel's acting-unit variant B: refreshes the shared status work area, runs the acting unit's pending secondary action, pre-seeds the panel's projected HP/MP and tail-calls... |
 | [BattleTask_Slot13Entry](../functions/BattleTask_Slot13Entry.md) | `0x140229D24` | One battle scene task, started as slot 13 by the battle program records 2, 3 and 6: refreshes scene state, seeds the panel counters and hands the slot to the mode-0 (actor-side) variant of the alternate battle unit... |
 | [BattleTask_StatusPanelMode3](../functions/BattleTask_StatusPanelMode3.md) | `0x140229D84` | A battle display task: refreshes the scene and starts the alternate unit status panel in mode 3 (the second target-side panel). |
@@ -776,11 +778,14 @@ Functions: 807, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [Unit_FindChargeToCancel](../functions/Unit_FindChargeToCancel.md) | `0x140271C50` | Finds the charge a hit unit (or the unit it is linked to) is preparing that a knockback breaks, and optionally cancels it. |
 | [Unit_GetActionGateState](../functions/Unit_GetActionGateState.md) | `0x14030DD1C` | Tells whether a battle unit may act, react and evade where it stands: 0 yes, 1 it is kept from acting, 2 it stands in deep water. |
 | [Unit_GetGeomancyAbility](../functions/Unit_GetGeomancyAbility.md) | `0x14030EB44` | The Geomancy ability a unit can use where it stands: the ability of its tile's terrain when the unit's usable Geomancy list holds it. |
+| [Unit_GetMovementKind](../functions/Unit_GetMovementKind.md) | `0x140283AB8` | Answers how a unit moves, as one byte of bits, for everything that draws it: the walk, a slide, its height in water. |
 | [Unit_GetReachHeight](../functions/Unit_GetReachHeight.md) | `0x14027EDA4` | The height (in half-steps) the weapon reach rules measure from: the unit's own tile without its water depth, raised when the unit is mounted or floating, with the depth added back for some movement flags. |
 | [Unit_GetVoicePatternId](../functions/Unit_GetVoicePatternId.md) | `0x1401EDD50` | Returns the voice pattern id of a unit: from its job row, else by a rule over the CharaName rows. |
 | [Unit_GrowStats](../functions/Unit_GrowStats.md) | `0x140278C1C` | Moves a battle unit's five raw stats (HP, MP, Speed, PA, MA) by one level, up or down, and builds the unit's derived values again. |
+| [Unit_HasMonsterSkillNeighbor](../functions/Unit_HasMonsterSkillNeighbor.md) | `0x14030ED60` | Counts the units beside a monster that let it use its fourth ability. |
 | [Unit_HasStatusGroup](../functions/Unit_HasStatusGroup.md) | `0x140278FA8` | Tests whether a unit carries any status of one of the ten party-wide status groups by ANDing its five status bytes against that group's five-byte mask. |
 | [Unit_InitBattleStatusState](../functions/Unit_InitBattleStatusState.md) | `0x140278E0C` | Sets up the status state of a unit that has just been built into the battle: the applied set, the countdowns and the KO counter. |
+| [Unit_IsMonsterSkillAt](../functions/Unit_IsMonsterSkillAt.md) | `0x14030EE00` | Whether the unit on a tile is one whose support ability opens a neighbouring monster's fourth ability. |
 | [Unit_IsSetAbilityLearned](../functions/Unit_IsSetAbilityLearned.md) | `0x1403170CC` | Answers whether a battle unit has learned slot `slot` of skillset `skillset`: 1 learned (or not tested), 0 not learned. |
 | [Unit_LevelUpFromExp](../functions/Unit_LevelUpFromExp.md) | `0x140278AD8` | Gives a battle unit one level when its EXP has reached 100, and drops the rest of its EXP. |
 | [Unit_ListAimAbilities](../functions/Unit_ListAimAbilities.md) | `0x14030EFE4` | The list of the charge command (command kind 10, Aim): the usable-ability list into the caller's word list and two of its byte lists. |

@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3579 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3585 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -79,6 +79,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Ai_PlanUnitPairs](Ai_PlanUnitPairs.md) | `0x140388ABC` | [Battle](../areas/battle.md) | For an action that moves its target: tries the tile on the far side of each unit from each other candidate, where the acting unit can stand. |
 | [Ai_ReachChosenOnly](Ai_ReachChosenOnly.md) | `0x14038DB1C` | [Battle](../areas/battle.md) | Makes the step's reach set its chosen tile and the unit's own tile only. |
 | [Ai_ReachWithinDistance](Ai_ReachWithinDistance.md) | `0x140321540` | [Battle](../areas/battle.md) | Makes the step's reach set the tiles of reach set 0 within a distance of the target; with none, a copy of set 0. |
+| [Ai_ReconsiderChargedAction](Ai_ReconsiderChargedAction.md) | `0x140320C4C` | [Battle](../areas/battle.md) | For a unit of the AI that is charging: is what it could do now worth more than going on? |
 | [Ai_RestoreTrialUnits](Ai_RestoreTrialUnits.md) | `0x14038B104` | [Battle](../areas/battle.md) | Puts back what Ai_SaveTrialUnits saved. |
 | [Ai_SaveTrialUnits](Ai_SaveTrialUnits.md) | `0x14038AED4` | [Battle](../areas/battle.md) | Saves the parts of every battle unit that a trial run may change. |
 | [Ai_SearchTargetTiles](Ai_SearchTargetTiles.md) | `0x140389160` | [Battle](../areas/battle.md) | Resumable search of the tiles an AI action may be aimed at: either every candidate tile or a scored shortlist. |
@@ -314,6 +315,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleStart_ObjectiveTask](BattleStart_ObjectiveTask.md) | `0x1402CA3AC` | [Battle](../areas/battle.md) | The battle-start task that announces the objective (part read). |
 | [BattleState_AllowsMouseSelect](BattleState_AllowsMouseSelect.md) | `0x1401F8618` | [Battle](../areas/battle.md) | Answers whether the mouse may select a unit or tile in the current battle state. |
 | [BattleState_ShowGrowth](BattleState_ShowGrowth.md) | `0x140205F28` | [Battle](../areas/battle.md) | Battle state 40: the banners after an action for a unit that has grown (level up, job level up) and the message about JP that another unit gets. |
+| [BattleTarget_PickTileStep](BattleTarget_PickTileStep.md) | `0x14020C7F8` | [Battle](../areas/battle.md) | Battle state 23: the player moves the cursor and picks the tile an action is aimed at. |
 | [BattleTask_ActorForecastPanel](BattleTask_ActorForecastPanel.md) | `0x140229DD4` | [Battle](../areas/battle.md) | Scene task entry for the battle status panel's acting-unit variant B: refreshes the shared status work area, runs the acting unit's pending secondary action, pre-seeds the panel's projected HP/MP and tail-calls... |
 | [BattleTask_Slot13Entry](BattleTask_Slot13Entry.md) | `0x140229D24` | [Battle](../areas/battle.md) | One battle scene task, started as slot 13 by the battle program records 2, 3 and 6: refreshes scene state, seeds the panel counters and hands the slot to the mode-0 (actor-side) variant of the alternate battle unit... |
 | [BattleTask_StatusPanelMode3](BattleTask_StatusPanelMode3.md) | `0x140229D84` | [Battle](../areas/battle.md) | A battle display task: refreshes the scene and starts the alternate unit status panel in mode 3 (the second target-side panel). |
@@ -1698,6 +1700,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [JobMenu2_BuildJobList](JobMenu2_BuildJobList.md) | `0x14039250C` | [Job data](../areas/job-data.md) | Builds the job list of the unit qword_141D3B778 points at into word_143C521A0 (ended by -1) for the job menu whose rows sub_14039297C fills: its own job first, then each unlocked job. |
 | [JobMenu2_ReadNextLevelJp](JobMenu2_ReadNextLevelJp.md) | `0x1403928D4` | [Job data](../areas/job-data.md) | The second copy of JobMenu_ReadNextLevelJp: the next-level JP threshold of one job row, or a 'no next level' flag at level 8. |
 | [JobMenu_ReadNextLevelJp](JobMenu_ReadNextLevelJp.md) | `0x1402B9044` | [Job data](../areas/job-data.md) | The job screen's next-level JP of one row: the JP threshold of the next level, or a 'no next level' flag at level 8. |
+| [JobPage_ListInput](JobPage_ListInput.md) | `0x1401312C8` | [Job tree](../areas/job-tree.md) | Reads the pad while the Learn Abilities list has the focus: scrolling, tabs, and confirm on a row. |
 | [JobPageList_AddRow](JobPageList_AddRow.md) | `0x140116140` | [UI framework](../areas/ui-framework.md) | Adds one 180-byte ability row to the job page's list: the list gadget's count grows by one and the row is appended to its row array. |
 | [JobRecord_FillIconAndGenericFlag](JobRecord_FillIconAndGenericFlag.md) | `0x1400FBEB8` | [Job tree](../areas/job-tree.md) | Looks up the Job row, then the JobType table (id 0xC8) row, and stores an icon id (male/female) at out[0]; out[4] = 'not a generic job' flag. |
 | [JobRecord_FromJobId](JobRecord_FromJobId.md) | `0x1400FBB7C` | [Job data](../areas/job-data.md) | Builds the 148-byte job record used by the job tree and job-change screens from a job key and the unit's job arrays. |
@@ -3400,14 +3403,17 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Unit_GetActionGateState](Unit_GetActionGateState.md) | `0x14030DD1C` | [Battle](../areas/battle.md) | Tells whether a battle unit may act, react and evade where it stands: 0 yes, 1 it is kept from acting, 2 it stands in deep water. |
 | [Unit_GetFaceIndex](Unit_GetFaceIndex.md) | `0x1402896B8` | [Unit data](../areas/unit-data.md) | Maps a unit job and its variant byte to the face index the portrait and unit panel draw. |
 | [Unit_GetGeomancyAbility](Unit_GetGeomancyAbility.md) | `0x14030EB44` | [Battle](../areas/battle.md) | The Geomancy ability a unit can use where it stands: the ability of its tile's terrain when the unit's usable Geomancy list holds it. |
+| [Unit_GetMovementKind](Unit_GetMovementKind.md) | `0x140283AB8` | [Battle](../areas/battle.md) | Answers how a unit moves, as one byte of bits, for everything that draws it: the walk, a slide, its height in water. |
 | [Unit_GetReachHeight](Unit_GetReachHeight.md) | `0x14027EDA4` | [Battle](../areas/battle.md) | The height (in half-steps) the weapon reach rules measure from: the unit's own tile without its water depth, raised when the unit is mounted or floating, with the depth added back for some movement flags. |
 | [Unit_GetSpriteSetId](Unit_GetSpriteSetId.md) | `0x1402C06D4` | [Unit rendering](../areas/unit-rendering.md) | Resolves a unit's sprite number for the event and scene code. |
 | [Unit_GetVoicePatternId](Unit_GetVoicePatternId.md) | `0x1401EDD50` | [Battle](../areas/battle.md) | Returns the voice pattern id of a unit: from its job row, else by a rule over the CharaName rows. |
 | [Unit_GrowStats](Unit_GrowStats.md) | `0x140278C1C` | [Battle](../areas/battle.md) | Moves a battle unit's five raw stats (HP, MP, Speed, PA, MA) by one level, up or down, and builds the unit's derived values again. |
+| [Unit_HasMonsterSkillNeighbor](Unit_HasMonsterSkillNeighbor.md) | `0x14030ED60` | [Battle](../areas/battle.md) | Counts the units beside a monster that let it use its fourth ability. |
 | [Unit_HasStatusGroup](Unit_HasStatusGroup.md) | `0x140278FA8` | [Battle](../areas/battle.md) | Tests whether a unit carries any status of one of the ten party-wide status groups by ANDing its five status bytes against that group's five-byte mask. |
 | [Unit_InitAbilitiesFromJob](Unit_InitAbilitiesFromJob.md) | `0x1402771C8` | [Unit data](../areas/unit-data.md) | Gives a unit built from a spawn record its first command, the abilities it has learned in the generic jobs, its innate abilities and its reaction, support and movement. |
 | [Unit_InitBattleStatusState](Unit_InitBattleStatusState.md) | `0x140278E0C` | [Battle](../areas/battle.md) | Sets up the status state of a unit that has just been built into the battle: the applied set, the countdowns and the KO counter. |
 | [Unit_InitJobJp](Unit_InitJobJp.md) | `0x1402770BC` | [Unit data](../areas/unit-data.md) | A new unit's starting JP in one job: the GeneralJob curve's value at the job's level plus a random part. |
+| [Unit_IsMonsterSkillAt](Unit_IsMonsterSkillAt.md) | `0x14030EE00` | [Battle](../areas/battle.md) | Whether the unit on a tile is one whose support ability opens a neighbouring monster's fourth ability. |
 | [Unit_IsSetAbilityLearned](Unit_IsSetAbilityLearned.md) | `0x1403170CC` | [Battle](../areas/battle.md) | Answers whether a battle unit has learned slot `slot` of skillset `skillset`: 1 learned (or not tested), 0 not learned. |
 | [Unit_LevelUpFromExp](Unit_LevelUpFromExp.md) | `0x140278AD8` | [Battle](../areas/battle.md) | Gives a battle unit one level when its EXP has reached 100, and drops the rest of its EXP. |
 | [Unit_ListAimAbilities](Unit_ListAimAbilities.md) | `0x14030EFE4` | [Battle](../areas/battle.md) | The list of the charge command (command kind 10, Aim): the usable-ability list into the caller's word list and two of its byte lists. |

@@ -33,6 +33,7 @@ Builds the seven-byte cursor record a unit contributes to the targeting display:
 
 ## Referenced by
 
+- Called by: [Unit_HasMonsterSkillNeighbor](Unit_HasMonsterSkillNeighbor.md), [Unit_IsMonsterSkillAt](Unit_IsMonsterSkillAt.md)
 - Observed behaviours: [MountsAreTheChocoboJobRange](../behaviors/MountsAreTheChocoboJobRange.md), [SomeUnitNumbersShareTheirByteWithFlags](../behaviors/SomeUnitNumbersShareTheirByteWithFlags.md), [ThrustAndBlowBodies](../behaviors/ThrustAndBlowBodies.md)
 
 ## Notes

@@ -29,6 +29,7 @@ Builds the runtime job list `g_RuntimeJobList` (uint16[], length `g_RuntimeJobLi
 - V: mode 3 (jobs screen): bit set gives the plain job id; bit clear gives id | 0x2000 when Job_IsLockedForParty says no party member has it, otherwise id | 0x4000.
 - V: mode 2: bit clear skips the job when no party member has it, else adds 0x4000; the unit's own job is marked 0x4000 in this mode.
 - V: when Job_IsHiddenFromTree(unit job) is true and the unit flag 0x20 is set (or the caller's fourth info byte is nonzero), the list is only the unit's own job.
+- V: it ends after the first entry when the caller's monster flag is set, and also when the unit's job is hidden and the unit is a monster (kind bit 0x20).
 
 ## State touched
 

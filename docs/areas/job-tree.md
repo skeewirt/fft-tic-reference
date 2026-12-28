@@ -2,12 +2,13 @@
 
 The Job Tree screen: JobTree_* and JobRecord_* pages.
 
-Functions: 43, Structures: 4, Flows: 1, Observed behaviours: 10.
+Functions: 44, Structures: 4, Flows: 1, Observed behaviours: 10.
 
-## Functions (43)
+## Functions (44)
 
 | Name | Address | Purpose |
 |---|---|---|
+| [JobPage_ListInput](../functions/JobPage_ListInput.md) | `0x1401312C8` | Reads the pad while the Learn Abilities list has the focus: scrolling, tabs, and confirm on a row. |
 | [JobRecord_FillIconAndGenericFlag](../functions/JobRecord_FillIconAndGenericFlag.md) | `0x1400FBEB8` | Looks up the Job row, then the JobType table (id 0xC8) row, and stores an icon id (male/female) at out[0]; out[4] = 'not a generic job' flag. |
 | [JobScreen_BuildAbilityTabList](../functions/JobScreen_BuildAbilityTabList.md) | `0x14028A770` | Builds the ability list of one tab for the party member the job screen has selected, then hands it to the job screen list builder. |
 | [JobScreen_BuildLearnList](../functions/JobScreen_BuildLearnList.md) | `0x1402B9598` | Builds the Learn page of the job screen: the job ability list, the JP cost and the learn action for the selected party unit. |

@@ -18,6 +18,7 @@ Sets which of the four action states Readying, Jumping, Evading, Performing (sta
 - V: state 5 / 6 / 7 / 8 selects the bit 0x08 / 0x04 / 0x02 / 0x01 (status 4 Readying, 5 Jumping, 6 Evading, 7 Performing); state 8 also sets +0x1BD and the charge counter +0x18D from byte +12 & 0x7F of the action record of the word at +0x1A2 (AbilityAction_GetRecord); state 0 sets the charge counter to 0xFF.
 - V: byte 0 of the applied set +0x1EF keeps its high nibble, its low nibble becomes the selected bit only; byte 0 of the effective set +0x61 becomes byte 0 of +0x57 OR that byte.
 - V: for the statuses 4..7 whose effective bit changed it calls BattleUnit_SetStatusVisual(id + 1, 0 or 1, slot) (off when it was set before), unless g_BattleSimulating is set.
+- V: a song or dance ends here when its unit acts: BattleAction_ApplyRequest calls it with state 0 for every action carried out at once. The menu's own commands 2 (Defend, state 7) and 3 (Reequip, state 0) call it directly, the player's in sub_14020A7F0 and the AI's in sub_14020AD64. Moving, waiting and a unit's reactions do not.
 
 ## State touched
 

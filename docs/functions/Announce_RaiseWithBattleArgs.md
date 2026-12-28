@@ -22,7 +22,7 @@ Raises a UIAnnounce row with its format arguments filled from the battle message
 
 ## Referenced by
 
-- Called by: [Deployment_DropHeldUnit](Deployment_DropHeldUnit.md), [Deployment_HandleInput](Deployment_HandleInput.md), [Deployment_StepState](Deployment_StepState.md), [ErrandPicker_OnConfirm](ErrandPicker_OnConfirm.md), [ErrandPicker_TogglePick](ErrandPicker_TogglePick.md)
+- Called by: [BattleTarget_PickTileStep](BattleTarget_PickTileStep.md), [Deployment_DropHeldUnit](Deployment_DropHeldUnit.md), [Deployment_HandleInput](Deployment_HandleInput.md), [Deployment_StepState](Deployment_StepState.md), [ErrandPicker_OnConfirm](ErrandPicker_OnConfirm.md), [ErrandPicker_TogglePick](ErrandPicker_TogglePick.md), [JobPage_ListInput](JobPage_ListInput.md)
 
 ## Open questions
 

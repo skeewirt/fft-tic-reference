@@ -1350,6 +1350,24 @@
       },
       "doc": "docs/functions/Ai_ReachWithinDistance.md"
     },
+    "Ai_ReconsiderChargedAction": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:79454092f1fdfd7199d009477b6a352f1a766f543620a79579e52eacb319b477",
+            "insn_count": 48,
+            "mnemonics": "sha256:6c4e3a205d0244ca451c984df41600f3c5824c57ad6f4350dbab84822c26514a",
+            "size": 458
+          },
+          "nargs": 0,
+          "rva": "0x320c4c",
+          "size": 458
+        }
+      },
+      "doc": "docs/functions/Ai_ReconsiderChargedAction.md"
+    },
     "Ai_RestoreTrialUnits": {
       "area": "battle",
       "builds": {
@@ -4409,6 +4427,24 @@
         }
       },
       "doc": "docs/functions/BattleState_ShowGrowth.md"
+    },
+    "BattleTarget_PickTileStep": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 29,
+            "calls": "sha256:fae93734dae2b2e0e2da69bb4106467472c2797a4c32ce226c72c0564f116f5c",
+            "insn_count": 48,
+            "mnemonics": "sha256:ac38d54efe3cb3e15f4f246a0a280ae4facbbf89594f000e41425074ee9b4e40",
+            "size": 706
+          },
+          "nargs": 3,
+          "rva": "0x20c7f8",
+          "size": 706
+        }
+      },
+      "doc": "docs/functions/BattleTarget_PickTileStep.md"
     },
     "BattleTask_ActorForecastPanel": {
       "area": "battle",
@@ -30286,6 +30322,24 @@
       },
       "doc": "docs/functions/JobPageList_AddRow.md"
     },
+    "JobPage_ListInput": {
+      "area": "job-tree",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 12,
+            "calls": "sha256:e4df0a398681d7a3fe6831b5ad4b9d065c9b22a9797246833fc47a6f8ce028e5",
+            "insn_count": 48,
+            "mnemonics": "sha256:0c5e71a2c5edf6507a119a505b3aba6698da2b1e6c6f6e225e5146f18ee9b8f4",
+            "size": 622
+          },
+          "nargs": 4,
+          "rva": "0x1312c8",
+          "size": 622
+        }
+      },
+      "doc": "docs/functions/JobPage_ListInput.md"
+    },
     "JobRecord_FillIconAndGenericFlag": {
       "area": "job-tree",
       "builds": {
@@ -53889,6 +53943,24 @@
       },
       "doc": "docs/functions/Unit_GetGeomancyAbility.md"
     },
+    "Unit_GetMovementKind": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:0d17865a00de44075e3d5722135ac01daadd942cffb766668634316a923a90ae",
+            "size": 190
+          },
+          "nargs": 1,
+          "rva": "0x283ab8",
+          "size": 190
+        }
+      },
+      "doc": "docs/functions/Unit_GetMovementKind.md"
+    },
     "Unit_GetReachHeight": {
       "area": "battle",
       "builds": {
@@ -53961,6 +54033,24 @@
       },
       "doc": "docs/functions/Unit_GrowStats.md"
     },
+    "Unit_HasMonsterSkillNeighbor": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:c6a96c005a96cdb38886675c9b452db820bc9e2885999c9e3da6da3663406cb8",
+            "insn_count": 48,
+            "mnemonics": "sha256:96e3901032539d34fe6f485fac50e3dac3e49f577dc7320ad128fc3cd3c3295a",
+            "size": 159
+          },
+          "nargs": 1,
+          "rva": "0x30ed60",
+          "size": 159
+        }
+      },
+      "doc": "docs/functions/Unit_HasMonsterSkillNeighbor.md"
+    },
     "Unit_HasStatusGroup": {
       "area": "battle",
       "builds": {
@@ -54032,6 +54122,24 @@
         }
       },
       "doc": "docs/functions/Unit_InitJobJp.md"
+    },
+    "Unit_IsMonsterSkillAt": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:6ad376757a1ee019463876b7e5b9ba765f28b1c16f04fcc53f8e7fab53bc5760",
+            "insn_count": 48,
+            "mnemonics": "sha256:0c56e50b654432e4533047a013a0a2bf75b9ea587a0de30ec64b7ca1abde7c9c",
+            "size": 240
+          },
+          "nargs": 4,
+          "rva": "0x30ee00",
+          "size": 240
+        }
+      },
+      "doc": "docs/functions/Unit_IsMonsterSkillAt.md"
     },
     "Unit_IsSetAbilityLearned": {
       "area": "battle",

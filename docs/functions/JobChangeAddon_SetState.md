@@ -26,7 +26,7 @@ Switches the job-change list addon (UIAddonFFTOUnitJobChange2) to a new mode and
 
 ## Referenced by
 
-- Called by: [JobList_SelectEntry](JobList_SelectEntry.md)
+- Called by: [JobList_SelectEntry](JobList_SelectEntry.md), [JobPage_ListInput](JobPage_ListInput.md)
 
 ## Notes
 

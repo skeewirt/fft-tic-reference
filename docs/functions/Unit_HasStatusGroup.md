@@ -42,7 +42,7 @@ Tests whether a unit carries any status of one of the ten party-wide status grou
 
 ## Referenced by
 
-- Called by: [Ai_BuildTargetTileMasks](Ai_BuildTargetTileMasks.md), [Ai_TileAllowsChosenAction](Ai_TileAllowsChosenAction.md), [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md), [BattleEventCond_Eval](BattleEventCond_Eval.md), [Battle_CheckOutcome](Battle_CheckOutcome.md), [Battle_IsTileOccupied](Battle_IsTileOccupied.md), [Battle_MoveRangeSetup](Battle_MoveRangeSetup.md), [Battle_PreviewUnitAction](Battle_PreviewUnitAction.md), [Formula_ReactionPrecheck](Formula_ReactionPrecheck.md), [Reaction_RollHitEvades](Reaction_RollHitEvades.md), [Unit_ApplyAfterMoveBonus](Unit_ApplyAfterMoveBonus.md)
+- Called by: [Ai_BuildTargetTileMasks](Ai_BuildTargetTileMasks.md), [Ai_TileAllowsChosenAction](Ai_TileAllowsChosenAction.md), [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md), [BattleEventCond_Eval](BattleEventCond_Eval.md), [Battle_CheckOutcome](Battle_CheckOutcome.md), [Battle_IsTileOccupied](Battle_IsTileOccupied.md), [Battle_MoveRangeSetup](Battle_MoveRangeSetup.md), [Battle_PreviewUnitAction](Battle_PreviewUnitAction.md), [Formula_ReactionPrecheck](Formula_ReactionPrecheck.md), [Reaction_RollHitEvades](Reaction_RollHitEvades.md), [Unit_ApplyAfterMoveBonus](Unit_ApplyAfterMoveBonus.md), [Unit_IsMonsterSkillAt](Unit_IsMonsterSkillAt.md)
 - Observed behaviours: [MountsAreTheChocoboJobRange](../behaviors/MountsAreTheChocoboJobRange.md)
 
 ## Notes

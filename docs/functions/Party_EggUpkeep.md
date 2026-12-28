@@ -24,6 +24,7 @@ Per-step upkeep of monster eggs over the 54 save slots: counts down existing egg
 - V: the Egg row byte +0x14 (hatch_days_max) is read as a u8 at 0x140289D7E; the new egg's countdown is n = rng % value + 1 (at least 2): the low nibble of save record +5 = n, the byte is 17 x n, or 1 when above 365, which also sets the egg's zodiac through sub_140279328.
 - I: the unit is days: the caller sub_1402CCEE0 is the calendar step (it ticks the tracked dates and the birthdays).
 - V: it does not read the save record's byte +286: the egg of a unit that is away on an errand goes on counting down.
+- V: a parent is any unit of the party that is no egg and whose Job row names an egg; the child's level is that of a random unit of the whole party, humans included (0x140289A8E). The egg row's job is written into the child's record as one byte (0x140289E6B).
 
 ## State touched
 

@@ -52,7 +52,7 @@ steps), scores the outcome and restores the engine state.
 
 ## Referenced by
 
-- Called by: [Ai_WeighReachTiles](Ai_WeighReachTiles.md), [Battle_AITurnPrepare](Battle_AITurnPrepare.md)
+- Called by: [Ai_ReconsiderChargedAction](Ai_ReconsiderChargedAction.md), [Ai_WeighReachTiles](Ai_WeighReachTiles.md), [Battle_AITurnPrepare](Battle_AITurnPrepare.md)
 - Observed behaviours: [AiJudgesEachStatusItWouldGive](../behaviors/AiJudgesEachStatusItWouldGive.md), [AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable](../behaviors/AiJudgesStatusesThroughTheFortyBitSetsAndAValueTable.md), [AiPlanningRunsToItsEnd](../behaviors/AiPlanningRunsToItsEnd.md), [AiSumsOverAllUnitsAreNarrow](../behaviors/AiSumsOverAllUnitsAreNarrow.md), [TheAiHandlesSixteenUnitsOnTheField](../behaviors/TheAiHandlesSixteenUnitsOnTheField.md), [WalksOverTheUnitTableEndAtAFieldOffset](../behaviors/WalksOverTheUnitTableEndAtAFieldOffset.md)
 
 ## Notes

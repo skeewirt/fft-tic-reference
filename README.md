@@ -2,13 +2,13 @@
 
 Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS: The Ivalice Chronicles** (`FFT_enhanced.exe`): functions, runtime structures, globals, registries, shaders, render targets, file formats, flows and observed behaviours, every fact tagged by how it was established.
 
-6340 records in 12 kinds; 3579 functions.
+6346 records in 12 kinds; 3585 functions.
 
 ## By kind
 
 | Kind | Records | What it covers |
 |---|---|---|
-| [Functions](docs/functions/README.md) | 3579 | Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes. |
+| [Functions](docs/functions/README.md) | 3585 | Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes. |
 | [Event opcodes](docs/opcodes/README.md) | 242 | The event script language: one flat data record per opcode (format: docs/guides/opcodes-format.md). Index page only; the records are the documentation. |
 | [Structures](docs/structs/README.md) | 635 | Runtime records: objects and blocks the game keeps in memory, field by field, with who writes and who reads each field. |
 | [Globals](docs/globals/README.md) | 418 | Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json). |
@@ -27,7 +27,7 @@ Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS:
 |---|---|
 | [Ability data](docs/areas/ability-data.md) | Functions: 6, Structures: 12, Registries: 2, Flows: 1, Observed behaviours: 9, Tables: 14 |
 | [Application and startup](docs/areas/app-startup.md) | Functions: 75, Structures: 6, Globals: 2, Registries: 1, Flows: 9, Observed behaviours: 7, Tables: 3 |
-| [Battle](docs/areas/battle.md) | Functions: 807, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94 |
+| [Battle](docs/areas/battle.md) | Functions: 812, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94 |
 | [Data access](docs/areas/data.md) | Functions: 62, Structures: 112, Globals: 2, Registries: 4, File formats: 7, Flows: 3, Observed behaviours: 24, Tables: 116 |
 | [Display](docs/areas/display.md) | Functions: 3, Structures: 5, Tables: 5 |
 | [Errands](docs/areas/errands.md) | Functions: 39, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tables: 11 |
@@ -39,7 +39,7 @@ Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS:
 | [Items and shops](docs/areas/items.md) | Functions: 113, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 23, Tables: 33 |
 | [Job data](docs/areas/job-data.md) | Functions: 53, Structures: 17, Globals: 2, Registries: 1, Flows: 1, Observed behaviours: 37, Tables: 15 |
 | [Job list and unlock](docs/areas/job-list.md) | Functions: 22, Structures: 3, Observed behaviours: 1, Tables: 1 |
-| [Job tree](docs/areas/job-tree.md) | Functions: 43, Structures: 4, Flows: 1, Observed behaviours: 10 |
+| [Job tree](docs/areas/job-tree.md) | Functions: 44, Structures: 4, Flows: 1, Observed behaviours: 10 |
 | [Math](docs/areas/math.md) | Functions: 8, Structures: 5, Tables: 7 |
 | [Resource](docs/areas/resource.md) | Functions: 46, Structures: 7, Observed behaviours: 1, Tables: 15 |
 | [Save data](docs/areas/save-data.md) | Functions: 152, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flows: 4, Observed behaviours: 10, Tables: 10 |

@@ -42,7 +42,7 @@ the formula handler and leaves a 40-byte result record for the apply step. This 
 - V: a Charge clamp for command type 10 sits at 0x140309EB8.
 - V (2026-12-06): the inflict copy: the 6 bytes of g_InflictRecords row g_FormulaBlock +0x0D (row 0 for formula 3) go to qword_1407B07B0 through Mem_CopyChecked (0x140309DEC); when its flags have 0x10, its five status bytes go to g_ActionRemovedStatuses (0x14186B028 / 0x14186B02C, 0x140309DF1..0x140309E0C), read by sub_14030A11C.
 - V: command kind 4 (the terrain command): the ability is tbl_TerrainProperties[kind of the caster's tile] (read at 0x140309CF1); an id of 368 or more is replaced by 0, the ability's action record is fetched (0x140309D41) and copied into the current-action block, and it supplies the formula (+8) and the inflict data like any ability.
-- V: the same tile fetch stores the caster's terrain kind in byte +15 of the formula block (0x140309AC0, block base 0x1407B0760); no direct read of that byte was found in the executable.
+- V: before that, the target's tile (the unit in g_BattleActingUnit) is fetched the same way and its terrain kind stored in byte +15 of the formula block (0x140309AC0, block base 0x1407B0760); no direct read of that byte was found in the executable.
 - V: the weapon sub-record (8 bytes) is copied to 0x1407B07A8; of that copy, byte +1 is read at 0x140306E38, +2 at 0x14030D724, +4 in several formulas (for example 0x140305AB3) and +6 at 0x140305BC2; bytes +0, +3, +5 and +7 of the copy are read by nothing.
 
 ## State touched
