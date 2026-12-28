@@ -20,6 +20,10 @@ Puts the battle dialog at the top, centre or bottom of the screen.
 
 - Calls: [UIName_Key](UIName_Key.md), [GUINode_FindState](GUINode_FindState.md), [GUINode_PlayState](GUINode_PlayState.md), [UIName_ReleaseKey](UIName_ReleaseKey.md)
 
+## Referenced by
+
+- Called by: [BattleMsg_AskYesNo](BattleMsg_AskYesNo.md)
+
 ## Notes
 
 Was sub_1401402BC.

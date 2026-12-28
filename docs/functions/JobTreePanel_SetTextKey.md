@@ -24,7 +24,7 @@ Points a name-board text binding at a text key and clears the text node's fixed 
 
 ## Referenced by
 
-- Called by: [ItemCell_BindIconAndName](ItemCell_BindIconAndName.md), [JobTreePanel_SetJobIcon](JobTreePanel_SetJobIcon.md)
+- Called by: [ItemCell_BindIconAndName](ItemCell_BindIconAndName.md), [JobTreePanel_SetJobIcon](JobTreePanel_SetJobIcon.md), [UICell_SetAbilityIcon](UICell_SetAbilityIcon.md), [UICell_SetCommandIcon](UICell_SetCommandIcon.md)
 
 ## Notes
 

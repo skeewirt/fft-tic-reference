@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1130, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
+Functions: 1132, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
 
-## Functions (1130)
+## Functions (1132)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -968,6 +968,8 @@ Functions: 1130, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [UIAttributive_FrenchForm](../functions/UIAttributive_FrenchForm.md) | `0x1400F4430` | Returns one French word form of a UIAttributive row, or an empty string. |
 | [UIAttributive_GermanForm](../functions/UIAttributive_GermanForm.md) | `0x1400F40D8` | Returns one German word form of a UIAttributive row, or an empty string. |
 | [UIButton_BindTexturePart](../functions/UIButton_BindTexturePart.md) | `0x1403DC7BC` | Binds the texture part of a UIButton row to a widget slot group. |
+| [UICell_SetAbilityIcon](../functions/UICell_SetAbilityIcon.md) | `0x14029AE60` | Draws an ability's icon and name into a cell. |
+| [UICell_SetCommandIcon](../functions/UICell_SetCommandIcon.md) | `0x14029AF64` | Draws a job command's icon and name into a cell. |
 | [UIColor_CombineSlot](../functions/UIColor_CombineSlot.md) | `0x1403EE35C` | Colour combiner used by GUITextNode_Draw for each of the four font palette layers: picks or multiplies the draw colour, the node's per-layer colour and the UIFontSet row colour according to a mode. |
 | [UICommand_Append](../functions/UICommand_Append.md) | `0x1403C4794` | Appends one 64-byte command record (type dword, then the draw state at +8) to the per-thread command block and reserves its vertex range. |
 | [UICommand_ExecuteBatches](../functions/UICommand_ExecuteBatches.md) | `0x1403C1004` | Walks the frame sorted command list and draws it in batches, flushing a batch whenever the pipeline/state key changes. |

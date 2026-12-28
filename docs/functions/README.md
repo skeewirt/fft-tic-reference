@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3608 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3612 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -238,6 +238,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleDialog_Place](BattleDialog_Place.md) | `0x1401402BC` | [Battle](../areas/battle.md) | Puts the battle dialog at the top, centre or bottom of the screen. |
 | [BattleDialog_SetArgs](BattleDialog_SetArgs.md) | `0x140140184` | [Battle](../areas/battle.md) | Gives the battle dialog's current message new format arguments. |
 | [BattleDialog_SetDialog](BattleDialog_SetDialog.md) | `0x14014D4CC` | [UI framework](../areas/ui-framework.md) | Loads a UIDialog row into the battle dialog's first confirm window and copies its message and option count. |
+| [BattleDialog_SetMessage](BattleDialog_SetMessage.md) | `0x14014024C` | [Battle](../areas/battle.md) | Sets the battle dialog's message to the text of a battle message. |
 | [BattleDialog_SetSecondDialog](BattleDialog_SetSecondDialog.md) | `0x14013FFFC` | [UI framework](../areas/ui-framework.md) | Loads UIDialog row 100 into the battle dialog's second confirm window. |
 | [BattleDialog_SetTextWithArgs](BattleDialog_SetTextWithArgs.md) | `0x1401401D4` | [Battle](../areas/battle.md) | Sets the battle dialog's message to a UI text with format arguments. |
 | [BattleDialog_Show](BattleDialog_Show.md) | `0x140140078` | [Battle](../areas/battle.md) | Opens or closes the battle dialog (the question window with up to three answers). |
@@ -274,6 +275,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleMessage_TickVoiceDelay](BattleMessage_TickVoiceDelay.md) | `0x1401627B8` | [Battle](../areas/battle.md) | Per-frame step of the battle message panel: counts down the voice delay and plays the line's voice when it runs out (the rest of the step drives the panel's fade states). |
 | [BattleMove_TakeBack](BattleMove_TakeBack.md) | `0x14020B6DC` | [Battle](../areas/battle.md) | Puts a unit back where it stood before its move (the command menu's 'Reset Move'), with the mount it had left or the mount it had got on. |
 | [BattleMsg_AnnounceAction](BattleMsg_AnnounceAction.md) | `0x140238444` | [Battle](../areas/battle.md) | When a unit starts an action: the caster's chant (battle message kind 5, a spell quote and its voice line) or the plain message of kind 7. |
+| [BattleMsg_AskYesNo](BattleMsg_AskYesNo.md) | `0x1400E6C44` | [Battle](../areas/battle.md) | Asks a battle message as a Yes / No question in the battle dialog. |
 | [BattleMsg_BannerHandlerA](BattleMsg_BannerHandlerA.md) | `0x1400E8930` | [UI framework](../areas/ui-framework.md) | Handler body that shows the centre banner after its agent's vfunc +16 returns true: it calls UIMessageBanner_Show with the battle banner object, the descriptor and the enable flag. |
 | [BattleMsg_BannerHandlerB](BattleMsg_BannerHandlerB.md) | `0x1400E8A84` | [UI framework](../areas/ui-framework.md) | Second handler body on the banner path: like BattleMsg_BannerHandlerA it calls UIMessageBanner_Show with the battle banner object, the descriptor and the enable flag after its agent's vfunc +16 test. |
 | [BattleMsg_BuildArgs](BattleMsg_BuildArgs.md) | `0x1400F79D0` | [Data access](../areas/data.md) | Fills the format-argument vector for a message descriptor: selects the message id, then pushes the values that replace the template's <string=lstrN> and <num=...> placeholders. |
@@ -3274,6 +3276,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [UIBlur_Run](UIBlur_Run.md) | `0x1403B1A10` | [Graphics](../areas/graphics.md) | Runs the layer blur for one effect radius: chooses a downscale level from the radius and runs separable Gaussian passes through the render-target chain. |
 | [UIBlur_TapCount](UIBlur_TapCount.md) | `0x1403ACA7C` | [Graphics](../areas/graphics.md) | Returns the tap count of the Gaussian kernel for (sigma, tail) and throws the weights away. |
 | [UIButton_BindTexturePart](UIButton_BindTexturePart.md) | `0x1403DC7BC` | [UI framework](../areas/ui-framework.md) | Binds the texture part of a UIButton row to a widget slot group. |
+| [UICell_SetAbilityIcon](UICell_SetAbilityIcon.md) | `0x14029AE60` | [UI framework](../areas/ui-framework.md) | Draws an ability's icon and name into a cell. |
+| [UICell_SetCommandIcon](UICell_SetCommandIcon.md) | `0x14029AF64` | [UI framework](../areas/ui-framework.md) | Draws a job command's icon and name into a cell. |
 | [UIColor_CombineSlot](UIColor_CombineSlot.md) | `0x1403EE35C` | [UI framework](../areas/ui-framework.md) | Colour combiner used by GUITextNode_Draw for each of the four font palette layers: picks or multiplies the draw colour, the node's per-layer colour and the UIFontSet row colour according to a mode. |
 | [UICommand_Append](UICommand_Append.md) | `0x1403C4794` | [UI framework](../areas/ui-framework.md) | Appends one 64-byte command record (type dword, then the draw state at +8) to the per-thread command block and reserves its vertex range. |
 | [UICommand_ExecuteBatches](UICommand_ExecuteBatches.md) | `0x1403C1004` | [UI framework](../areas/ui-framework.md) | Walks the frame sorted command list and draws it in batches, flushing a batch whenever the pipeline/state key changes. |

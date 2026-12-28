@@ -4,7 +4,7 @@
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `char AbilityCard_ShowAbility(void *card, void *row)`
 - **Callers:** EquipAbilityList_ShowEntryDetail, JobChangeAddon_OnListEvent, StatusPanel_ShowSlotDetail, sub_140101888, sub_140101F7C, sub_1401282F8, sub_14013297C
-- **Callees:** AbilityHelp_SetCostSpeedElement, Ability_GetAuxRecord, GUINode_PlayShowHide, GUINode_SetPosition, GUINode_SetSize, GUITextNode_UpdateLayout, JobTreePanel_FillTexts, sub_1400F5828, sub_14029AE60, sub_14029F3F8, sub_1402A1DA0, sub_1402A26B4
+- **Callees:** AbilityHelp_SetCostSpeedElement, Ability_GetAuxRecord, GUINode_PlayShowHide, GUINode_SetPosition, GUINode_SetSize, GUITextNode_UpdateLayout, JobTreePanel_FillTexts, sub_1400F5828, UICell_SetAbilityIcon, sub_14029F3F8, sub_1402A1DA0, sub_1402A26B4
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -21,7 +21,7 @@ Fills the card that explains an ability: name, icon, text, MP cost, speed, eleme
 
 ## State touched
 
-- Calls: [AbilityHelp_SetCostSpeedElement](AbilityHelp_SetCostSpeedElement.md), [Ability_GetAuxRecord](Ability_GetAuxRecord.md), [GUINode_PlayShowHide](GUINode_PlayShowHide.md), [GUINode_SetPosition](GUINode_SetPosition.md), [GUINode_SetSize](GUINode_SetSize.md), [GUITextNode_UpdateLayout](GUITextNode_UpdateLayout.md), [JobTreePanel_FillTexts](JobTreePanel_FillTexts.md)
+- Calls: [AbilityHelp_SetCostSpeedElement](AbilityHelp_SetCostSpeedElement.md), [Ability_GetAuxRecord](Ability_GetAuxRecord.md), [GUINode_PlayShowHide](GUINode_PlayShowHide.md), [GUINode_SetPosition](GUINode_SetPosition.md), [GUINode_SetSize](GUINode_SetSize.md), [GUITextNode_UpdateLayout](GUITextNode_UpdateLayout.md), [JobTreePanel_FillTexts](JobTreePanel_FillTexts.md), [UICell_SetAbilityIcon](UICell_SetAbilityIcon.md)
 
 ## Open questions
 

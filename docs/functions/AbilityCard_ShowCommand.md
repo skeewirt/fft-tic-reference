@@ -4,7 +4,7 @@
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `char AbilityCard_ShowCommand(void *card, void *record)`
 - **Callers:** BattleMenuWindows_ShowCommandCard, JobChangeAddon_OnListEvent, JobCommandList_SetRecord, sub_140129B60
-- **Callees:** AbilityHelp_SetCostSpeedElement, GUINode_PlayStateAtFrame, GUINode_SetSize, GUINode_StopState, GUITextNode_UpdateLayout, JobTreePanel_FillTexts, UIName_Key, UIName_ReleaseKey, sub_1400F5828, sub_14029AF64, sub_14029F3F8, sub_1402A20A4, sub_1402A26B4
+- **Callees:** AbilityHelp_SetCostSpeedElement, GUINode_PlayStateAtFrame, GUINode_SetSize, GUINode_StopState, GUITextNode_UpdateLayout, JobTreePanel_FillTexts, UIName_Key, UIName_ReleaseKey, sub_1400F5828, UICell_SetCommandIcon, sub_14029F3F8, sub_1402A20A4, sub_1402A26B4
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -19,7 +19,7 @@ Fills the same card for a job command instead of an ability.
 
 ## State touched
 
-- Calls: [AbilityHelp_SetCostSpeedElement](AbilityHelp_SetCostSpeedElement.md), [GUINode_PlayStateAtFrame](GUINode_PlayStateAtFrame.md), [GUINode_SetSize](GUINode_SetSize.md), [GUINode_StopState](GUINode_StopState.md), [GUITextNode_UpdateLayout](GUITextNode_UpdateLayout.md), [JobTreePanel_FillTexts](JobTreePanel_FillTexts.md), [UIName_Key](UIName_Key.md), [UIName_ReleaseKey](UIName_ReleaseKey.md), [sub_1402A20A4](sub_1402A20A4.md)
+- Calls: [AbilityHelp_SetCostSpeedElement](AbilityHelp_SetCostSpeedElement.md), [GUINode_PlayStateAtFrame](GUINode_PlayStateAtFrame.md), [GUINode_SetSize](GUINode_SetSize.md), [GUINode_StopState](GUINode_StopState.md), [GUITextNode_UpdateLayout](GUITextNode_UpdateLayout.md), [JobTreePanel_FillTexts](JobTreePanel_FillTexts.md), [UIName_Key](UIName_Key.md), [UIName_ReleaseKey](UIName_ReleaseKey.md), [UICell_SetCommandIcon](UICell_SetCommandIcon.md), [sub_1402A20A4](sub_1402A20A4.md)
 
 ## Open questions
 

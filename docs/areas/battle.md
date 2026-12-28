@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 818, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94.
+Functions: 820, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94.
 
-## Functions (818)
+## Functions (820)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -172,6 +172,7 @@ Functions: 818, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [BattleDialog_IsOpen](../functions/BattleDialog_IsOpen.md) | `0x140140160` | Tells whether the battle dialog is up. |
 | [BattleDialog_Place](../functions/BattleDialog_Place.md) | `0x1401402BC` | Puts the battle dialog at the top, centre or bottom of the screen. |
 | [BattleDialog_SetArgs](../functions/BattleDialog_SetArgs.md) | `0x140140184` | Gives the battle dialog's current message new format arguments. |
+| [BattleDialog_SetMessage](../functions/BattleDialog_SetMessage.md) | `0x14014024C` | Sets the battle dialog's message to the text of a battle message. |
 | [BattleDialog_SetTextWithArgs](../functions/BattleDialog_SetTextWithArgs.md) | `0x1401401D4` | Sets the battle dialog's message to a UI text with format arguments. |
 | [BattleDialog_Show](../functions/BattleDialog_Show.md) | `0x140140078` | Opens or closes the battle dialog (the question window with up to three answers). |
 | [BattleEntry_LoadFile](../functions/BattleEntry_LoadFile.md) | `0x140284098` | Loads the battle entry file that holds the current battle's unit entries: one of five files of the game data pack, chosen by the battle key. |
@@ -195,6 +196,7 @@ Functions: 818, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [BattleMessage_TickVoiceDelay](../functions/BattleMessage_TickVoiceDelay.md) | `0x1401627B8` | Per-frame step of the battle message panel: counts down the voice delay and plays the line's voice when it runs out (the rest of the step drives the panel's fade states). |
 | [BattleMove_TakeBack](../functions/BattleMove_TakeBack.md) | `0x14020B6DC` | Puts a unit back where it stood before its move (the command menu's 'Reset Move'), with the mount it had left or the mount it had got on. |
 | [BattleMsg_AnnounceAction](../functions/BattleMsg_AnnounceAction.md) | `0x140238444` | When a unit starts an action: the caster's chant (battle message kind 5, a spell quote and its voice line) or the plain message of kind 7. |
+| [BattleMsg_AskYesNo](../functions/BattleMsg_AskYesNo.md) | `0x1400E6C44` | Asks a battle message as a Yes / No question in the battle dialog. |
 | [BattleMsg_Dispatch](../functions/BattleMsg_Dispatch.md) | `0x1402387C4` | Fills the battle message record from an event: switches on the message kind and writes the kind and id of up to three record entries, starts the message scene tasks and resets the action-list widget states. |
 | [BattleMsg_PopQueue](../functions/BattleMsg_PopQueue.md) | `0x14020558C` | Shows the newest entry of the battle message queue: sets the battle state to 47 and hands the last entry to BattleMsg_Dispatch(17, code, unit, value, 1, 0). |
 | [BattleMsg_QueueTargetResults](../functions/BattleMsg_QueueTargetResults.md) | `0x1402055FC` | Adds the one-line battle messages of one target's action result to the battle message queue (g_BattleMsgQueue, 16 entries of 16 bytes: code byte, unit byte, value qword at +8; count in g_BattleMsgQueueCount). |

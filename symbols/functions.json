@@ -3042,6 +3042,24 @@
       },
       "doc": "docs/functions/BattleDialog_SetDialog.md"
     },
+    "BattleDialog_SetMessage": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:4962e641a2bd04d3d3fb6251bb96549cf23aab83ccb4e478b7b78c046b8ed0c8",
+            "insn_count": 32,
+            "mnemonics": "sha256:73e2f8d81ef8d560fe8b5c68e94cb523a65f976f5acbeb7c2d5fe7493d380f0e",
+            "size": 111
+          },
+          "nargs": 3,
+          "rva": "0x14024c",
+          "size": 111
+        }
+      },
+      "doc": "docs/functions/BattleDialog_SetMessage.md"
+    },
     "BattleDialog_SetSecondDialog": {
       "area": "ui-framework",
       "builds": {
@@ -3089,7 +3107,7 @@
             "mnemonics": "sha256:1b4041032aeeb1c62218287b900bcf355885a1c0266cad0928f98049d4340e18",
             "size": 230
           },
-          "nargs": 3,
+          "nargs": 2,
           "rva": "0x140078",
           "size": 230
         }
@@ -3689,6 +3707,24 @@
         }
       },
       "doc": "docs/functions/BattleMsg_AnnounceAction.md"
+    },
+    "BattleMsg_AskYesNo": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 7,
+            "calls": "sha256:e6602fead592a3435549a4c395778d3b37a8f887509069941799a5b49ad116cf",
+            "insn_count": 48,
+            "mnemonics": "sha256:a0ec4c71f39a3d147c8eef0009254580d4b18ff7895323f71967b1a4d206a9b1",
+            "size": 594
+          },
+          "nargs": 4,
+          "rva": "0xe6c44",
+          "size": 594
+        }
+      },
+      "doc": "docs/functions/BattleMsg_AskYesNo.md"
     },
     "BattleMsg_BannerHandlerA": {
       "area": "ui-framework",
@@ -50668,6 +50704,42 @@
         }
       },
       "doc": "docs/functions/UIButton_BindTexturePart.md"
+    },
+    "UICell_SetAbilityIcon": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:3b63fae8185898d098480cd4e53153f8fcec96b376ff7d1d498f9ac00deb68a8",
+            "insn_count": 48,
+            "mnemonics": "sha256:d96949667efef1a564779d90feb0adcfafa31396964eb2dd14f9d52702d191ed",
+            "size": 260
+          },
+          "nargs": 6,
+          "rva": "0x29ae60",
+          "size": 260
+        }
+      },
+      "doc": "docs/functions/UICell_SetAbilityIcon.md"
+    },
+    "UICell_SetCommandIcon": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:31bbda05b0e0dc1d467c9c292f6c823a3b333d60e9bedd71323ed1a4056c4844",
+            "insn_count": 48,
+            "mnemonics": "sha256:654f56f901af1bf8bbb7232e4b17fcbd137dfcb7be6365759394b4e69ff06129",
+            "size": 239
+          },
+          "nargs": 6,
+          "rva": "0x29af64",
+          "size": 239
+        }
+      },
+      "doc": "docs/functions/UICell_SetCommandIcon.md"
     },
     "UIColor_CombineSlot": {
       "area": "ui-framework",

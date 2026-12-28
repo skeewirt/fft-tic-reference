@@ -3,7 +3,7 @@
 - **Address:** `0x14014D4CC`
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `int BattleDialog_SetDialog(UIAddonFFTOBattleDialog *dlg, int dialog_row)`
-- **Callers:** EventPanel_ShowWaitTask, sub_1400E6C44, sub_1400E6E98, sub_1400E70AC, sub_1400E7358, sub_1400E760C, sub_1400EE640, sub_1400EEC18, sub_1400EF12C, sub_1400EF5DC, sub_1400EF9EC, sub_1401F5CEC, sub_140206F90, sub_140209F40, sub_14020D29C
+- **Callers:** EventPanel_ShowWaitTask, BattleMsg_AskYesNo, sub_1400E6E98, sub_1400E70AC, sub_1400E7358, sub_1400E760C, sub_1400EE640, sub_1400EEC18, sub_1400EF12C, sub_1400EF5DC, sub_1400EF9EC, sub_1401F5CEC, sub_140206F90, sub_140209F40, sub_14020D29C
 - **Callees:** ConfirmWindow_SetDialog, UITable_GetRow, sub_14028F754
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -26,7 +26,7 @@ Loads a UIDialog row into the battle dialog's first confirm window and copies it
 
 ## Referenced by
 
-- Called by: [Deployment_ConfirmPlacement](Deployment_ConfirmPlacement.md), [EventPanel_ShowWaitTask](EventPanel_ShowWaitTask.md), [sub_1400EEC18](sub_1400EEC18.md), [sub_140206F90](sub_140206F90.md)
+- Called by: [BattleMsg_AskYesNo](BattleMsg_AskYesNo.md), [Deployment_ConfirmPlacement](Deployment_ConfirmPlacement.md), [EventPanel_ShowWaitTask](EventPanel_ShowWaitTask.md), [sub_1400EEC18](sub_1400EEC18.md), [sub_140206F90](sub_140206F90.md)
 
 ## Notes
 

@@ -18,6 +18,7 @@ Decides an AI-controlled unit's turn and writes the chosen move and action. It i
 - V (2026-12-26): no stage of this version stops half way (behaviour AiPlanningRunsToItsEnd), so every trial of a turn runs inside one call, in one frame.
 - V (2026-12-26): it answers 2 (no action) at once when the unit itself, or any unit whose record is in use (+1 is not 0xFF), has an AI number (g_AiUnitNumber) of 16 or more (0x14031F1BC, 0x14031F1D9): the AI plays with 16 units in use at the most, though there are 21 records.
 - V: before the first stage it sets g_BattleSimulating (0x14186AF80) to 1 and saves the 32-byte state at xmmword_14186AFA0; when the planner is done it clears the flag and puts the state back.
+- V (2026-12-27): when it plans: the low byte of dword_141872EC4 is 0xFF once a plan is made (0x14031F2E8) and 0 before (Battle_CommandTask and three other places store 0x80010000, the battle's AI setup sub_1403166C0 a 0). It looks again only when that byte is not 0xFF or the unit's +0x1B9 or +0x1BA differs from the copies kept at the last look (byte_14187306A, byte_141873069), and then plans anew only when the byte is 0 or the unit has acted; otherwise the kept plan (0x141872EAC the tile, 0x141872EB0 the action) is written out once more.
 - V: the result: out +0 = 0 with the target tile (x, y, layer) at +4 / +6 / +8, or 1 with a copied action block, or 2 (no action); the chosen tile is also written to the acting unit +79 / +80 / +81 bit 7.
 
 ## State touched

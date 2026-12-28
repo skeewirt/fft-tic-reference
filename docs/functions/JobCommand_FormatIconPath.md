@@ -29,7 +29,7 @@ Writes the icon path of command (skillset) `set`: jc_<n>_uitx of its JobCommand 
 
 ## Notes
 
-sub_14029AF64 (job screen command cells) formats a number it is given with JobCommandIcon_FormatPath directly, without this range test.
+UICell_SetCommandIcon (job screen command cells) formats a number it is given with JobCommandIcon_FormatPath directly, without this range test.
 
 ## Open questions
 

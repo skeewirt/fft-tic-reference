@@ -25,6 +25,10 @@ Builds the Abilities menu of the acting unit: the command list, the menu rows an
 - Calls: [Unit_ListBattleCommands](Unit_ListBattleCommands.md), [Unit_GetActionGateState](Unit_GetActionGateState.md), [sub_140226208](sub_140226208.md), [BattleCommandUi_SetEntry](BattleCommandUi_SetEntry.md), [SceneVar_Read](SceneVar_Read.md)
 - Reads: [g_BattleUnitTable](../globals/g_BattleUnitTable.md), [g_BattleMsgObject](../globals/g_BattleMsgObject.md)
 
+## Referenced by
+
+- Called by: [BattleMsg_UnitTurnScene](BattleMsg_UnitTurnScene.md)
+
 ## Notes
 
 Was sub_1402371F8 (its hand-written sheet merged here). That sheet named the caller sub_140237494 and guessed the builder could emit only three rows; the 2026-12-09 read gives BattleMsg_UnitTurnScene as the caller and up to 6 rows.

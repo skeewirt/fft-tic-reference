@@ -25,6 +25,10 @@ Opens or closes the battle dialog (the question window with up to three answers)
 
 - Calls: [ConfirmWindow_ShowHide](ConfirmWindow_ShowHide.md), [UIGuide_Show](UIGuide_Show.md)
 
+## Referenced by
+
+- Called by: [BattleMsg_AskYesNo](BattleMsg_AskYesNo.md)
+
 ## Notes
 
 Was sub_140140078.
