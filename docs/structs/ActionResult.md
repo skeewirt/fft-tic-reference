@@ -38,6 +38,7 @@ The result of one action on one target, filled by the formula handler and read b
 | <a id="kind_bits"></a>`0x27` | kind_bits | `uint8` | V | Result-kind bits: 0x80 HP damage, 0x40 HP heal, 0x20 MP damage, 0x10 MP heal, 0x08 status change pending, 0x01 another change (stat, gil, CT, EXP). Every routing block sets the matching bit with the amount. | [Formula_DamageAB](../functions/Formula_DamageAB.md), [Formula_HealSwap](../functions/Formula_HealSwap.md) | [PoisonAndRegenActAtTheEndOfTheUnitsTurn](../behaviors/PoisonAndRegenActAtTheEndOfTheUnitsTurn.md) |
 | <a id="reaction_copy"></a>`0x28` | reaction_copy | `uint16` | I | A copy of the reaction ability id (formula 99 writes 450 here and at +0x10); read by the message and reaction code. |  |  |
 | <a id="exp_delta"></a>`0x2A` | exp_delta | `uint8` | V | EXP change: the amount ORed with 0x80 on the target's block (Formula_40_StealEXP). |  |  |
+| <a id="jp_gain"></a>`0x2B` | jp_gain | `uint8` | V | The JP Accrue JP gives after a move (Unit_ApplyAfterMoveBonus writes the amount, doubled when a passive bit of the unit's +0x99 or bit 0x800 of its dword +0x1F8 is set); not 0: Battle_ApplyActionResult runs Battle_AwardActorJp. |  |  |
 | <a id="hit_percent"></a>`0x2C` | hit_percent | `int16` | V | The hit percent the preview shows and sub_14030A11C tests for 0 (it then clears the hit flag). Battle_ResultReset stores 100; Formula_EvadeRoll, Formula_BardDancerGate, Formula_ChanceRoll and Formula_56_StatusOnlyApplication scale it. | [Formula_ChanceRoll](../functions/Formula_ChanceRoll.md), [Formula_EvadeRoll](../functions/Formula_EvadeRoll.md), [Formula_ZeroResult](../functions/Formula_ZeroResult.md) |  |
 
 ## Behavior
@@ -65,4 +66,4 @@ Read 2026-11-12. Offsets are relative to the start of the block, which is unit +
 
 ## Open questions
 
-? the meaning of +0x1A (action_class) and of the bytes +0x03, +0x1C, +0x28, +0x29 and +0x2B; what the five-byte array at 0x14186B028 holds (I: a staging copy of the pending status set).
+? the meaning of +0x1A (action_class) and of the bytes +0x03, +0x1C, +0x28 and +0x29; what the five-byte array at 0x14186B028 holds (I: a staging copy of the pending status set).

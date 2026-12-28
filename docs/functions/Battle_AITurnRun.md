@@ -45,6 +45,8 @@ steps), scores the outcome and restores the engine state.
   off too, 255 answers at most.
 - V (2026-12-26): its way back into a trial left half done asks the byte 0x141872596, which no instruction writes: every trial starts anew
   and runs to its end.
+- V (seen live 2026-12-28): the division HP x 128 / max HP (0x14038A844) is made for every unit the AI has a number for, without a test:
+  a unit whose greatest HP is 0 closes the game (integer divide by zero).
 
 ## State touched
 

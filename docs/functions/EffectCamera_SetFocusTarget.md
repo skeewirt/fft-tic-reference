@@ -15,6 +15,7 @@ Sets the effect camera's target focus point from a camera key, by the mode in bi
 ## Behavior
 
 - V: the second argument is the target index, as for EffectCamera_SetAnglesTarget. Mode 0 takes that target's point: a tile (28 x + 14, -12 x height, 28 y + 14 through BattleMap_GetTileRecord) or its unit's scene object; the key's three words are added; the result goes to xmmword_143C51CB8.
+- V: when SceneObject_FindBySlot answers null (no unit of that number), it reads the point from the addresses 0, 2 and 4: a fault at 0x1403822F5 (seen live 2026-12-28).
 
 ## State touched
 

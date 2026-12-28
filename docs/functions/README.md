@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3612 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3615 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1961,6 +1961,9 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MessageGlyph_DrawScene](MessageGlyph_DrawScene.md) | `0x14031E50C` | [UI framework](../areas/ui-framework.md) | Scene-task message glyph blitter: the same 10 x 14, 2-bit unpacking as the event blitters, reading from the scene-task font base and BitReader_ReadBits. |
 | [MessageGlyph_Read2](MessageGlyph_Read2.md) | `0x14039EA0C` | [UI framework](../areas/ui-framework.md) | Reads bitCount bits (MSB first) from the message-glyph bit stream and advances the stream cursor. |
 | [MessageGlyph_Read2Alt](MessageGlyph_Read2Alt.md) | `0x14039EA84` | [UI framework](../areas/ui-framework.md) | Second message-glyph bit reader, identical to MessageGlyph_Read2 but over the scene-task stream pointer and state. |
+| [MessageGroup_Clear](MessageGroup_Clear.md) | `0x1401DF028` | [Event system](../areas/event-system.md) | Empties the groups of dialogue lines. |
+| [MessageGroup_FindByLine](MessageGroup_FindByLine.md) | `0x1401DF084` | [Event system](../areas/event-system.md) | The group of dialogue lines that share one balloon, by any of its lines. |
+| [MessageGroup_ReadScript](MessageGroup_ReadScript.md) | `0x1401DEC14` | [Event system](../areas/event-system.md) | Reads an event script from start to end before it runs and makes the groups of dialogue lines that share one balloon. |
 | [MessageWindow_GetStateNames](MessageWindow_GetStateNames.md) | `0x14013AD68` | [Event system](../areas/event-system.md) | Resolves a MessageWindowAnimationType row to the two state-name strings it holds. |
 | [MessageWindow_OpenMode0](MessageWindow_OpenMode0.md) | `0x1402E092C` | [Battle](../areas/battle.md) | Opens the legacy unit info message window for the acting unit with level and experience (mode 0). |
 | [MessageWindow_OpenMode1](MessageWindow_OpenMode1.md) | `0x1402E09DC` | [Battle](../areas/battle.md) | Opens the legacy unit info message window for the acting unit with the hit chance, after a preview of the action (mode 1). |

@@ -30,6 +30,7 @@ Resolves the unit's queued action against its targets and fills the scene object
 - V (2026-12-26): when the byte 0x1407B0792 is a unit's number and either the word 0x1407B076A is not 0 or the byte 0x1407B0790 has bit 7, every tile mark is cleared and only that unit's tile is marked, so the action has that one unit.
 - V (2026-12-26): a result is worked out for every unit of the list; the cut to the first 16 comes after that (0x140281EEA).
 - V (2026-12-26): the result block (+0x1BE) of a unit that falls to that cut stays filled (Battle_ResolveAction fills it).
+- V: a push is a pass of its own: with bit 7 of the byte 0x1407B0790 set at its end it asks for another pass (summary +24 = 1) and does not count the strike (0x1407B0763); that pass has the one unit named at 0x1407B0792 as its target, and ends with the word 512 at summary +20.
 
 ## State touched
 

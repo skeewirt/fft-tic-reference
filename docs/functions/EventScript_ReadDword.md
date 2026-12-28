@@ -19,6 +19,10 @@ Reads a 4-byte little-endian operand from script memory. EventScript_Run uses it
 - V: the code is a four-iteration loop with no branches and no global access. The enhanced-edition flag `dword_1407D453C` is not read here; the disassembly has no reference to that address.
 - V: EventScript_Run passes addresses of the form script base (`qword_140D40A90`) + instruction offset + k, with k of 1, 2, 3, 5, 9 or 13 in the calls read.
 
+## Referenced by
+
+- Called by: [MessageGroup_ReadScript](MessageGroup_ReadScript.md)
+
 ## Notes
 
 I: any difference between the editions in operand size is handled by the callers, not by this function.

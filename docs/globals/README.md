@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-420 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+421 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -260,6 +260,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [g_MenuList](g_MenuList.md) | `0x141811470` | `uint16[256]` | The display list shared by the shop and the equip screens: up to 256 packed words, 0xFFFF-terminated, rebuilt whenever a screen opens and never saved. |
 | [g_MessageArgBlock](g_MessageArgBlock.md) | `0x140783210` | `uint32[16]` | The current-message argument vector: 0x40 bytes, sixteen dwords. |
 | [g_MessageDescriptor](g_MessageDescriptor.md) | `0x140783210` | `uint8[?]` | The current battle message descriptor: the message word at +0, the item id at +4 and the text id at +8. |
+| [g_MessageGroupManager](g_MessageGroupManager.md) | `0x143CD9E08` | `void *` | The dialogue lines of the running event script in groups, one group for each balloon and the lines that replace one another in it: a list at +24 of nodes with 16 lines each. |
 | [g_MonsterFaceIndexByJob](g_MonsterFaceIndexByJob.md) | `0x1407154F0` | `int32[48]` | Face record index per monster job 94..141 (values 62 to 77, three jobs per family); Unit_GetFaceIndex reads it through the virtual base 0x140715378, 392 bytes inside the HD sheet entry table before it (2026-11-08). |
 | [g_MoveBlockers](g_MoveBlockers.md) | `0x141882680` | `uint8[112]` | Up to 16 entries of 7 bytes, one per other unit on the map (record MoveBlockerRecord); an unused entry has id 0xFF. |
 | [g_MoveFindTakenBits](g_MoveFindTakenBits.md) | `0x1411A7680` | `data` | uint8[128]: taken bits of the Move-Find hidden tiles, four per map, two maps per byte, byte = scene variable 51 / 2, bit 0x80 >> (tile slot + 4 x (id & 1)); saved and restored whole; directly followed by... |

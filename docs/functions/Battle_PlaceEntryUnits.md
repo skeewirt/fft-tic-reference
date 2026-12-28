@@ -22,6 +22,7 @@ Builds battle unit i (g_PreviewUnitTable + 512 x i) from entry i for the 16 entr
 - V: the presence bits (work +5 & 0xC0, from the entry's byte +24; the decompiler shows them as a masked and shifted value, so 0x80 is the top-bit pattern of the pair): 0x00 leaves the unit off the field (+437 = 0, +1 = 0xFF, tile kept) unless the dword at 0x142FF9E2C is 1 and a preview unit with the same marker exists, in which case it is placed; 0x40 lets one random bit choose; 0x80 places it (sub_140271178, sub_140271844 and the placement count cap may still drop it); 0xC0 builds the unit and queues its look but leaves +1 = 0xFF and +437 = 0 and does not count it.
 - V: an entry byte +32 other than 0xFF goes to work +401; otherwise +401 comes from a running counter that starts at 0xFE.
 - V (2026-12-26): the running number for entries without an event number (0xFE and down) skips the numbers the other entries bring themselves.
+- V (seen live 2026-12-28): the answer of Unit_BuildFromRecord is not looked at. An entry that asks for a guest record (+1 bit 3) which no save record holds stands on the field with every value 0: job 0, HP 0 of 0. On the first turn an AI unit plans, Battle_AITurnRun divides by that greatest HP (0x14038A844) and the game closes.
 
 ## State touched
 

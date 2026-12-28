@@ -35173,6 +35173,60 @@
       },
       "doc": "docs/functions/MessageGlyph_Read2Alt.md"
     },
+    "MessageGroup_Clear": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 27,
+            "mnemonics": "sha256:f0ec1fdadfc8754fe264f41245c55f07b614e75d6ebb77624d0d4139dbbe26a8",
+            "size": 91
+          },
+          "nargs": 1,
+          "rva": "0x1df028",
+          "size": 91
+        }
+      },
+      "doc": "docs/functions/MessageGroup_Clear.md"
+    },
+    "MessageGroup_FindByLine": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 21,
+            "mnemonics": "sha256:d290b3086145dd57cb58aa3a737af650082e0ba99df8fdace0c20b4581bd814e",
+            "size": 60
+          },
+          "nargs": 2,
+          "rva": "0x1df084",
+          "size": 60
+        }
+      },
+      "doc": "docs/functions/MessageGroup_FindByLine.md"
+    },
+    "MessageGroup_ReadScript": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 7,
+            "calls": "sha256:7492d5e6288f8e23d4b37519a95c5f7b6975000cd7b7024e7828434951fac81c",
+            "insn_count": 48,
+            "mnemonics": "sha256:184e7a74ac818d2fb15d8e6adeef3dcd37cde14ccf00ad2fce7d09673e2a3a44",
+            "size": 1043
+          },
+          "nargs": 5,
+          "rva": "0x1dec14",
+          "size": 1043
+        }
+      },
+      "doc": "docs/functions/MessageGroup_ReadScript.md"
+    },
     "MessageWindowAnimation_DurationFrames": {
       "area": "event-system",
       "builds": {

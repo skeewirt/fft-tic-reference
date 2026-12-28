@@ -2286,6 +2286,15 @@
       },
       "doc": "docs/globals/g_MessageDescriptor.md"
     },
+    "g_MessageGroupManager": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x3cd9e08"
+        }
+      },
+      "doc": "docs/globals/g_MessageGroupManager.md"
+    },
     "g_MonsterFaceIndexByJob": {
       "area": "",
       "builds": {

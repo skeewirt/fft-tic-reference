@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 383, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29.
+Functions: 386, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29.
 
-## Functions (383)
+## Functions (386)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -180,6 +180,9 @@ Functions: 383, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flo
 | [Jingle_Play](../functions/Jingle_Play.md) | `0x1401D964C` | Plays a jingle: records its sound id in the playing list and starts the sound entry. |
 | [Jingle_Stop](../functions/Jingle_Stop.md) | `0x1401D7F4C` | Stops a jingle: removes its entries from the playing list and sets its sound entry state. |
 | [JingleMap_Build](../functions/JingleMap_Build.md) | `0x1401D93FC` | Builds the map from music track numbers to Jingle ids, so that a track that is a jingle plays the jingle. |
+| [MessageGroup_Clear](../functions/MessageGroup_Clear.md) | `0x1401DF028` | Empties the groups of dialogue lines. |
+| [MessageGroup_FindByLine](../functions/MessageGroup_FindByLine.md) | `0x1401DF084` | The group of dialogue lines that share one balloon, by any of its lines. |
+| [MessageGroup_ReadScript](../functions/MessageGroup_ReadScript.md) | `0x1401DEC14` | Reads an event script from start to end before it runs and makes the groups of dialogue lines that share one balloon. |
 | [MessageWindow_GetStateNames](../functions/MessageWindow_GetStateNames.md) | `0x14013AD68` | Resolves a MessageWindowAnimationType row to the two state-name strings it holds. |
 | [MessageWindow_PlayTalkAnimation](../functions/MessageWindow_PlayTalkAnimation.md) | `0x14013946C` | Starts the speaker's talking animation on the message window's face part and applies the animation row's speed. |
 | [MessageWindow_StateA_IsPlaying](../functions/MessageWindow_StateA_IsPlaying.md) | `0x140138774` | Returns whether the show state named by the animation row (row +4) is still playing on the message window. |

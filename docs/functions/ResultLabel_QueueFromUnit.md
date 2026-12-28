@@ -22,6 +22,7 @@ Fills a unit's label task from the unit's action-result block: which number and 
 - V: when block +0 is zero it sets task +472 bit 22, 23 or 24 (with bit instructions) from the byte at unit +448 (block +2, the miss reason) instead: reasons 1, 2, 3, 7 and 11 set bit 22 when the low two bits of unit +472 (block +26) are 1 and bit 23 otherwise; reason 13 sets bit 24; any other non-zero reason except 8 and 9 sets bit 22.
 - V (seen live 2026-12-02): the texts these kinds end in are BattleSignal rows drawn by BattleLabel_ShowReactionSignal: Weapon parry! over a unit with the parry bit whose sword (first hand, its evade set to 95 for the test) made the hit miss, Shield parry! over one whose shield (second hand) did (I: reasons 2 and 3, rows 61 and 62).
 - V (tested 2026-11-17): only statuses of the 40-bit sets reach this queue; an entry written into the queue after the walk (task +476, count +469) with a BattleSignal id beyond the stock rows is shown like the stock entries (the styled name with its icon).
+- V: it does not test the pointer at +328. The scene object of a sprite that is no unit has 0 there, and the read of the result block (0x140268068) then faults; EffectScript_StartTargetPhase calls it for whatever object an effect is aimed at.
 
 ## State touched
 
