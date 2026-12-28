@@ -23,6 +23,7 @@ Runs one dialogue balloon of the event window in the Enhanced build, from its op
 - V: it types its line: the bytes typed are the dword +1560 of the balloon record (struct EventBalloonRecord); the line copy is capped at 519 bytes. EventBalloon_StartTyping starts it and EventBalloon_TypeStep advances it, at most one step per pass of the loop.
 - V: a step is due when the accumulated frame time passes the next multiple of a fixed time set by the language and the window kind: 0.025 s (ja, cs, ct, ko), 0.015 s (en, fr, de); a choice balloon 0.01 / 0.005 s; the box with no portrait 0.06 / 0.02 s.
 - V: the whole line appears at once on fast-forward, on a forced-draw animation flag, or on a confirm press unless the window's flags forbid it.
+- V: whether the finished balloon waits for a press is the dword at g_CharaRenderMgr + 12064 + 664 x window: 1 = it closes by itself once the line is typed and its voice has ended. The spell chant's task (sub_140233588) writes 1 there after it has set the window up. The confirm test is sub_14022169C (sub_1402D9394 for the world map's balloons): the dword at +12080 + 664 x window holds the buttons that are not to count, the byte at +12084 says the balloon counts as pressed.
 
 ## State touched
 
