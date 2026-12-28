@@ -1,5 +1,23 @@
 {
   "globals": {
+    "dword_140C6AD8C": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xc6ad8c"
+        }
+      },
+      "doc": "docs/globals/dword_140C6AD8C.md"
+    },
+    "dword_140CF873C": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0xcf873c"
+        }
+      },
+      "doc": "docs/globals/dword_140CF873C.md"
+    },
     "dword_143D1AC68": {
       "area": "items",
       "builds": {

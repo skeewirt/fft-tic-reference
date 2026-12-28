@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 812, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94.
+Functions: 818, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94.
 
-## Functions (812)
+## Functions (818)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -87,6 +87,7 @@ Functions: 812, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [Battle_IsTileOccupied](../functions/Battle_IsTileOccupied.md) | `0x140282A7C` | Tests a map tile for the targeting cursor: bounds, terrain passability, the unit standing there and the mount exception for jobs 94..96 (the Chocobos). |
 | [Battle_MenuClose](../functions/Battle_MenuClose.md) | `0x1402100F4` | Closes the command menu for the acting unit. |
 | [Battle_MenuHidePage](../functions/Battle_MenuHidePage.md) | `0x140154308` | Hides the page for a menu id (or all six pages when `menuId == -1`). |
+| [Battle_MenuIdOfUnit](../functions/Battle_MenuIdOfUnit.md) | `0x14030DBAC` | Answers the command menu's id for a unit, with the pages of a rider. |
 | [Battle_MenuOpen](../functions/Battle_MenuOpen.md) | `0x140210184` | Opens the command menu for the acting unit. |
 | [Battle_MenuPageOfCommand](../functions/Battle_MenuPageOfCommand.md) | `0x140154248` | Maps a battle command/menu id to one of the six `BattleMenu` page numbers. |
 | [Battle_MenuShowPage](../functions/Battle_MenuShowPage.md) | `0x140154624` | Shows one of the six command-menu pages and binds its radio buttons, icon and title. |
@@ -111,7 +112,7 @@ Functions: 812, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [Battle_MoveRange_OutOfBounds](../functions/Battle_MoveRange_OutOfBounds.md) | `0x14027BA88` | True when the target coordinates in the scratch (two signed words) are outside the map. |
 | [Battle_MoveRange_WeatherCost](../functions/Battle_MoveRange_WeatherCost.md) | `0x14027AD6C` | The movement cost of the weather-dependent terrains: 1, 2 or 3 from event variable 35 and two bits of dword_140D3A830. |
 | [Battle_MoveRangeSetup](../functions/Battle_MoveRangeSetup.md) | `0x14027ADB8` | Prepares the globals the move-range expansion reads: it copies the acting unit move, jump, stance and status data into the range scratch block and fills the sixteen-entry blocker table. |
-| [Battle_PreviewUnitAction](../functions/Battle_PreviewUnitAction.md) | `0x140282BDC` | Rebuilds the preview of the action a battle unit currently holds: it resets the per-unit target flags, resolves the action mode and range, and refills the preview block. |
+| [Battle_PreviewUnitAction](../functions/Battle_PreviewUnitAction.md) | `0x140282BDC` | Builds the reaction that strikes before the action a unit holds (First Strike and its like): the target's answer is built as a request of its own and resolved ahead of the action. |
 | [Battle_RebuildUnitInPlace](../functions/Battle_RebuildUnitInPlace.md) | `0x14030ADE4` | Turns a battle unit into a Malboro (job 130) where it stands: the end of Malboro Spores. |
 | [Battle_RebuildUnitTable](../functions/Battle_RebuildUnitTable.md) | `0x1401F0AFC` | Rebuilds the battle records of the placed party units from their roster records. |
 | [Battle_ResolveAction](../functions/Battle_ResolveAction.md) | `0x1403099B0` | Resolves one action request against one target: selects the formula from the action type / ability, runs the formula handler and leaves a 40-byte result record for the apply step. |
@@ -186,6 +187,7 @@ Functions: 812, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [BattleMenu_BuildAbilityCommands](../functions/BattleMenu_BuildAbilityCommands.md) | `0x1402371F8` | Builds the Abilities menu of the acting unit: the command list, the menu rows and the entries of the Enhanced command screen. |
 | [BattleMenu_ConfirmListEntry](../functions/BattleMenu_ConfirmListEntry.md) | `0x140237CD0` | Runs when the player confirms an entry of a battle command's list (an ability, an item, ...): decides whether the entry may be used now and, if not, which refusal to show; shows it through the battle message window... |
 | [BattleMenu_ConfirmRow](../functions/BattleMenu_ConfirmRow.md) | `0x140237B18` | Acts on a confirmed battle command menu row: picks the follow-up screen code and starts the scene task that shows it. |
+| [BattleMenu_PageOfUnit](../functions/BattleMenu_PageOfUnit.md) | `0x14030DC34` | Picks the page of the command menu from whose turn it is and what the unit has done. |
 | [BattleMenu_RunCommandPicker](../functions/BattleMenu_RunCommandPicker.md) | `0x140236F14` | Runs the follow-up screens of the confirmed command row: it opens the command's list screen through BattleMenu_ConfirmRow, waits for the choice, remembers the cursor row per unit and repeats for the nested list levels. |
 | [BattleMenu_RunStep](../functions/BattleMenu_RunStep.md) | `0x1402381C4` | Runs one step of the battle menu step table: sets the current menu and starts the step's task. |
 | [BattleMenuB_ConfirmListEntry](../functions/BattleMenuB_ConfirmListEntry.md) | `0x1402EBA70` | The twin of BattleMenu_ConfirmListEntry over the second menu family's globals: decides whether a confirmed list entry may be used now and, if not, which refusal to show. |
@@ -232,6 +234,7 @@ Functions: 812, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [BattleTask_TargetForecastPanel](../functions/BattleTask_TargetForecastPanel.md) | `0x14022A024` | Scene task entry for the battle status panel's target variant B: waits for the acting-unit panel task, refreshes the target's layout, projects the target's HP/MP from the pending result and tail-calls... |
 | [BattleTurn_BuildStartVoice](../functions/BattleTurn_BuildStartVoice.md) | `0x140205498` | Builds the voice request of a unit's turn start; returns 0 when there is to be no voice. |
 | [BattleTurn_EnterNextStep](../functions/BattleTurn_EnterNextStep.md) | `0x140203FDC` | Sets battle state 37, the step that decides what follows a unit's turn step (its command menu again, the AI's next step or the end of the turn), and refreshes the selected unit. |
+| [BattleTurn_ReturnToMenu](../functions/BattleTurn_ReturnToMenu.md) | `0x140202864` | Leaves a sub-step of a turn: the view and the control go back to the acting unit. |
 | [BattleUI_SetZodiacPercent](../functions/BattleUI_SetZodiacPercent.md) | `0x1400E52CC` | Puts the zodiac percent of a class (the figure beside the hit chance) into the battle panel text. |
 | [BattleUnit_BuildCursorRecord](../functions/BattleUnit_BuildCursorRecord.md) | `0x140281248` | Builds the seven-byte cursor record a unit contributes to the targeting display: slot and flags, level, terrain height and the tile the cursor should sit on. |
 | [BattleUnit_GetControlKind](../functions/BattleUnit_GetControlKind.md) | `0x1400FC904` | Tells the menus who plays a battle unit: the player, the other side, a guest, or the player's unit under an Auto-battle order. |
@@ -262,6 +265,7 @@ Functions: 812, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [BraveStoryVoice_OpenLine](../functions/BraveStoryVoice_OpenLine.md) | `0x1401E3B90` | Picks a BraveStoryVoice entry for a story message line and opens the line's text with its labels. |
 | [BraveStoryVoice_SetVoiceDelay](../functions/BraveStoryVoice_SetVoiceDelay.md) | `0x1401E3F18` | Reads the delay of a story line's voice from the BraveStoryVoice row and arms the countdown, or plays the voice at once when the delay is 0. |
 | [BTurn_FinishUnit](../functions/BTurn_FinishUnit.md) | `0x140310650` | Ends one unit's turn: clears the active flag and applies the post-turn CT bonus. |
+| [BTurn_IsTurnClosed](../functions/BTurn_IsTurnClosed.md) | `0x1403107A4` | Answers whether a unit no longer has its turn. |
 | [BTurn_IsUnitDone](../functions/BTurn_IsUnitDone.md) | `0x140310704` | Decides whether the active unit has nothing left to do this turn, including the two-unit (partner) case. |
 | [BTurn_MarkActionDone](../functions/BTurn_MarkActionDone.md) | `0x1403105B0` | Records that a unit has used its action and ends the turn if the move was already used. |
 | [BTurn_MarkMoveDone](../functions/BTurn_MarkMoveDone.md) | `0x140310548` | Records that a unit has finished its move (and/or given up its action) and ends the turn when everything required is done. |
@@ -600,6 +604,7 @@ Functions: 812, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [SceneObject_FindAtTile](../functions/SceneObject_FindAtTile.md) | `0x1402607E4` | Finds the scene object standing on a tile. |
 | [SceneObject_GetLookHeightBySlot](../functions/SceneObject_GetLookHeightBySlot.md) | `0x140273698` | Returns the sprite height byte of the look of the scene object in a slot, or 0 when the object is missing or hidden. |
 | [SceneObject_GetLookHeightByUnitIndex](../functions/SceneObject_GetLookHeightByUnitIndex.md) | `0x1402736D0` | The same accessor as SceneObject_GetLookHeightBySlot, finding the scene object by unit index. |
+| [SceneObject_GetSelected](../functions/SceneObject_GetSelected.md) | `0x1402607C0` | Returns the scene object of the selected unit. |
 | [SceneObjects_DrawAll](../functions/SceneObjects_DrawAll.md) | `0x14026DEF8` | Each frame, draws every battle unit of the scene object list. |
 | [SceneObjects_StepStates](../functions/SceneObjects_StepStates.md) | `0x14026E194` | Per-update pass over the drawn units: runs three per-unit helpers and, for a unit whose two state bits read 'gone', takes it off the field and releases its drawing. |
 | [SceneUnit_BuildExtraPageList](../functions/SceneUnit_BuildExtraPageList.md) | `0x14026AB20` | Writes a frame's pieces into a piece list for one of the two extra sprite pages (the attack page of the unit that is acting). |
@@ -618,6 +623,7 @@ Functions: 812, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [SceneUnit_LetRiderGo](../functions/SceneUnit_LetRiderGo.md) | `0x1401FB338` | Takes a rider off its mount in the picture, without refreshing the two units' status visuals. |
 | [SceneUnit_MountAtMoveEnd](../functions/SceneUnit_MountAtMoveEnd.md) | `0x1401FD2D0` | At the end of a drawn unit's walk: a unit that ends on a mount gets on it, a mount that walked with a rider keeps it. |
 | [SceneUnit_MoveAlongFacing](../functions/SceneUnit_MoveAlongFacing.md) | `0x14026B2CC` | Shifts a unit's sprite offset forward along its facing by a signed amount (a sprite sequence step). |
+| [SceneUnit_PlaceUnseatedRider](../functions/SceneUnit_PlaceUnseatedRider.md) | `0x140268F68` | Puts a rider that left its mount on its own tile and breaks the pair. |
 | [SceneUnit_PlayWeaponSound](../functions/SceneUnit_PlayWeaponSound.md) | `0x140269554` | Plays the sound of the unit's weapon: its swing (which = 0) or the sound of the blow on each target (which = 1). |
 | [SceneUnit_Release](../functions/SceneUnit_Release.md) | `0x14026E0F4` | Frees a drawn unit's scene unit (drawing slot) and, when no other drawn unit uses the same look pool record, frees that record too. |
 | [SceneUnit_RequestMotion](../functions/SceneUnit_RequestMotion.md) | `0x140272A04` | Asks a unit's sprite to start a motion: stores value + 1 in the scene object's request word, which SceneUnit_UpdateMotion turns into a sequence on the next frame. |

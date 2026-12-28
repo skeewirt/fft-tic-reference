@@ -2,10 +2,12 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-418 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+420 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
+| [dword_140C6AD8C](dword_140C6AD8C.md) | `0x140C6AD8C` | `u32` | Number of the acting scene unit; BattleAct_GetActorObject looks it up. |
+| [dword_140CF873C](dword_140CF873C.md) | `0x140CF873C` | `u32` | Number of the selected scene unit (its object's byte +8); SceneObject_GetSelected looks it up. |
 | [dword_143D1AC68](dword_143D1AC68.md) | `0x143D1AC68` | `int32` | Running price accumulator of an Outfitter equip visit: a positive charge for equipment bought or applied during the visit, added to gil and zeroed by the commit handler. |
 | [g_AbilityAnim](g_AbilityAnim.md) | `0x140672DA0` | `battle action data` | 454 x 3 bytes (ability ids 0..453, .rdata): charge / cast effect type, motion, battle text; indexed by the scene object's effect word (+0x142, +0x18C). |
 | [g_AbilityEffectNumber](g_AbilityEffectNumber.md) | `0x140683500` | `battle action data` | 454 x s16 (ability ids 0..453): effect number, -1 = none. |

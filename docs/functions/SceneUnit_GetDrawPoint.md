@@ -18,6 +18,10 @@ Writes the point a battle unit's sprite is drawn at, in the scene unit's classic
 - V: SceneUnit_Draw calls it for every piece list of the unit (the body and the other layers) and hands the result to SceneUnit_DrawList as the list's position.
 - V (seen live 2026-12-13, a random battle, a unit standing still): the point equalled the tile centre (28 x tile + 14 on x and z) and the ground height; the unit's HD sprite pieces placed it at world = 4 x the point + (-276, 0, 0): the median of 240 drawn frames while the camera turned through all four angles, and a placement on that point stayed on the tile at each angle (the point recovered from the pieces' corners and their offsets in the frame record, 4 world units a classic pixel along the billboard's axes).
 
+## Referenced by
+
+- Called by: [SceneUnit_BuildShadowQuad](SceneUnit_BuildShadowQuad.md)
+
 ## Notes
 
 Read whole in IDA (2026-12-13); was sub_140261F60. The sequence commands write +0x5C..+0x60 (SceneUnit_StepSequence); +0x82 is the small hover SceneUnit_ClampToGround animates.

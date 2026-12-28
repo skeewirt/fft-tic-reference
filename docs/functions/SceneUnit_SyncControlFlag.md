@@ -24,7 +24,7 @@ Copies a battle unit's control byte (+5: team and player control) into its scene
 
 ## Referenced by
 
-- Called by: [Deployment_Start](Deployment_Start.md)
+- Called by: [BattleTurn_ReturnToMenu](BattleTurn_ReturnToMenu.md), [Deployment_Start](Deployment_Start.md)
 - Observed behaviours: [UnitPlayerControlBit](../behaviors/UnitPlayerControlBit.md)
 
 ## Notes

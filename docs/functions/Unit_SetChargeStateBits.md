@@ -19,6 +19,8 @@ Sets which of the four action states Readying, Jumping, Evading, Performing (sta
 - V: byte 0 of the applied set +0x1EF keeps its high nibble, its low nibble becomes the selected bit only; byte 0 of the effective set +0x61 becomes byte 0 of +0x57 OR that byte.
 - V: for the statuses 4..7 whose effective bit changed it calls BattleUnit_SetStatusVisual(id + 1, 0 or 1, slot) (off when it was set before), unless g_BattleSimulating is set.
 - V: a song or dance ends here when its unit acts: BattleAction_ApplyRequest calls it with state 0 for every action carried out at once. The menu's own commands 2 (Defend, state 7) and 3 (Reequip, state 0) call it directly, the player's in sub_14020A7F0 and the AI's in sub_14020AD64. Moving, waiting and a unit's reactions do not.
+- V (2026-12-27): BattleAct_CheckUseAndPayMp calls it with state -1 while g_BattleStateGate is 0: a unit that is not performing loses Readying, Jumping, Evading and Performing and gets the counter 0xFF; a performing unit has its charge loaded again.
+- V (2026-12-27): BattleAction_ApplyRequest calls it with state 0 only when the apply answers 1 and g_BattleStateGate is 0; that function is also run by the AI's trials and by BTurn_PreviewAction while simulating.
 
 ## State touched
 

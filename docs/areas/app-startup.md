@@ -2,9 +2,9 @@
 
 Entry, frame loop, message pump, clock, exception handling and the startup debug/capture gates.
 
-Functions: 75, Structures: 6, Globals: 2, Registries: 1, Flows: 9, Observed behaviours: 7, Tables: 3.
+Functions: 76, Structures: 6, Globals: 2, Registries: 1, Flows: 9, Observed behaviours: 7, Tables: 3.
 
-## Functions (75)
+## Functions (76)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -38,6 +38,7 @@ Functions: 75, Structures: 6, Globals: 2, Registries: 1, Flows: 9, Observed beha
 | [Game_ThreadMain](../functions/Game_ThreadMain.md) | `0x140348658` | The entry installed for the game task thread: on first use it prepares the 4 MB work arena and the 512x272 display state, points every effect base slot at the shared effect buffer, then resets the game state and... |
 | [GameTasks_RunFrameSteps](../functions/GameTasks_RunFrameSteps.md) | `0x1402574E0` | Runs the game's task threads for one displayed frame: the whole per-frame step is repeated GlobalWork_GetSpeedMultiplier times, which is how fast-forward speeds the game up. |
 | [GameWindow_FillCreateParams](../functions/GameWindow_FillCreateParams.md) | `0x140010750` | Listener step that fills the window creation record: class and title text, icon, position, size and style, from the saved settings and the startup switches. |
+| [GlobalWork_Construct](../functions/GlobalWork_Construct.md) | `0x1401E88D4` | Constructor of ffto::Game::GlobalWork. |
 | [GlobalWork_GetFastForwardMode](../functions/GlobalWork_GetFastForwardMode.md) | `0x1401E8A9C` | Returns the fast-forward mode of the current frame after the 'Fast-forward' setting is applied: 0 none, 1 battle, 2 event script, 3 world map. |
 | [GlobalWork_GetSpeedMultiplier](../functions/GlobalWork_GetSpeedMultiplier.md) | `0x1401E8AC4` | The number of game steps per displayed frame: 1 normally, 3 at fast-forward level 1, 5 at level 2. |
 | [Language_AddListener](../functions/Language_AddListener.md) | `0x1400288E8` | Adds a function to call when the text language changes. |

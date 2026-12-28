@@ -23,7 +23,7 @@ Tells whether a battle unit may act, react and evade where it stands: 0 yes, 1 i
 
 ## Referenced by
 
-- Called by: [Ai_TryTargetTile](Ai_TryTargetTile.md), [BTurn_IsUnitDone](BTurn_IsUnitDone.md), [BattleAct_CheckUseAndPayMp](BattleAct_CheckUseAndPayMp.md), [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md), [BattleCommand_BuildMenu](BattleCommand_BuildMenu.md), [BattleCommand_BuildUnitList](BattleCommand_BuildUnitList.md), [BattleMenu_BuildAbilityCommands](BattleMenu_BuildAbilityCommands.md), [Formula_AdjustHitForTargetFlag](Formula_AdjustHitForTargetFlag.md), [Formula_LoadEvadeBytes](Formula_LoadEvadeBytes.md), [Formula_ReactionPrecheck](Formula_ReactionPrecheck.md), [Reaction_RollHitEvades](Reaction_RollHitEvades.md), [sub_14030B1A0](sub_14030B1A0.md), [sub_14030B278](sub_14030B278.md)
+- Called by: [Ai_TryTargetTile](Ai_TryTargetTile.md), [BTurn_IsUnitDone](BTurn_IsUnitDone.md), [BattleAct_CheckUseAndPayMp](BattleAct_CheckUseAndPayMp.md), [BattleAction_ReleaseCharged](BattleAction_ReleaseCharged.md), [BattleCommand_BuildMenu](BattleCommand_BuildMenu.md), [BattleCommand_BuildUnitList](BattleCommand_BuildUnitList.md), [BattleMenu_BuildAbilityCommands](BattleMenu_BuildAbilityCommands.md), [BattleMenu_PageOfUnit](BattleMenu_PageOfUnit.md), [Formula_AdjustHitForTargetFlag](Formula_AdjustHitForTargetFlag.md), [Formula_LoadEvadeBytes](Formula_LoadEvadeBytes.md), [Formula_ReactionPrecheck](Formula_ReactionPrecheck.md), [Reaction_RollHitEvades](Reaction_RollHitEvades.md), [sub_14030B1A0](sub_14030B1A0.md), [sub_14030B278](sub_14030B278.md)
 
 ## Notes
 

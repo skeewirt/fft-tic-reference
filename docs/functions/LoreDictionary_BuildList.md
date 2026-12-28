@@ -23,7 +23,7 @@ Builds the glossary list of one category.
 
 ## Referenced by
 
-- Called by: [LoreDictionary_ClearNewMarks](LoreDictionary_ClearNewMarks.md)
+- Called by: [LoreDictionary_ClearNewMarks](LoreDictionary_ClearNewMarks.md), [Lore_CheckNewMarks](Lore_CheckNewMarks.md)
 - Observed behaviours: [GlossaryPagesAreMetRowsOfOneEntry](../behaviors/GlossaryPagesAreMetRowsOfOneEntry.md)
 
 ## Open questions

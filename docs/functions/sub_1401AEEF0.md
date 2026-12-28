@@ -2,7 +2,7 @@
 
 - **Address:** `0x1401AEEF0`
 - **Area:** [Items and shops](../areas/items.md)
-- **Prototype:** `?` (an equip detail refresh)`
+- **Prototype:** `?` (the Poachers' Den screen's message handler; rcx agent, rdx component, r8 message, r9 index)`
 - **Callers:** none found as a direct call (installed as a UI method)
 - **Callees:** 22 sites, including `sub_1400D6FB0` (poach block), `Item_MenuCategory`, `EquipDetail_Refresh`, `sub_1402B8B00`
 
@@ -20,6 +20,8 @@ Refreshes the equip and possession detail panel for one item, including its shop
 - V: it has no direct caller: the screen's part table holds its address, which is why a call scan finds only its callees.
 - I: the panel shows both the possession count and the "new" badge, which is why it touches the flag block at all.
 - ?: the exact set of panel fields it writes; only the flag and record reads were traced.
+- V (2026-12-27): it is the message handler of the Poachers' Den screen. 100: sort and GUIList_SetCount; 101: the amount; 102: fills the confirm window; 103: sub_1401E30EC; 104: draws a row; 105: the detail panel; 106: clears the new mark for ids up to 0x60; 500: guide 7012.
+- V (2026-12-27): message 101 to process: the largest amount is the smallest of gil / fee, the stock and 99 - held; the division by the fee is signed (0x1401AF20B), so a fee of 0 would fault. To sell it is the stock (row +28) at the price +36.
 
 ## State touched
 

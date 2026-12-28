@@ -20,6 +20,7 @@ Fills the piece-list object of a scene unit's overhead status icon (the two laye
 - V: index 0 (no icon) and a record byte +7 that is not 0xFF: byte +18 comes from the projectile kind table (row at +32 of tbl_ProjectileEffectKinds) and byte +19 from row 0 of SpriteLayerByteRows, indexed by that record byte; with +7 equal to 0xFF it uses rows 1 and 2 at index 0.
 - V: the reader indexes the table with a byte clamped to 0..0x15 and splits the indexes 0x14 and 0x15 off before indexing, so columns 20..23 of every row are never reached.
 - V: it then builds the icon's screen position from unit words +76 / +78 / +80, +100 / +102 / +108..+112 and the signed bytes +882 / +883, steps one pixel up when unit byte +884 has bit 4 set, and (when qword_143CD9DA8 is 0) calls SceneUnit_DrawList with the object's count byte +3.
+- V (2026-12-27): the bytes +0x372 and +0x373 of the scene unit are the icon's signed x and y offsets (added at 0x14026661B and 0x1402665F4).
 
 ## State touched
 

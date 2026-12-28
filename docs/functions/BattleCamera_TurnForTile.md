@@ -24,7 +24,7 @@ Turns the battle camera when the tile of a unit (or of the cursor) cannot be see
 
 ## Referenced by
 
-- Called by: [Deployment_MoveCursorToFreeCell](Deployment_MoveCursorToFreeCell.md)
+- Called by: [BattleTurn_ReturnToMenu](BattleTurn_ReturnToMenu.md), [Deployment_MoveCursorToFreeCell](Deployment_MoveCursorToFreeCell.md)
 
 ## Open questions
 

@@ -24,6 +24,10 @@ Gives the GUI focus to the button under the cursor, or takes it away, and shows 
 - Calls: [GUICore_IsFocusTarget](GUICore_IsFocusTarget.md), [GUICore_FocusNode](GUICore_FocusNode.md), [GUINode_StopState](GUINode_StopState.md), [GUINode_PlayStateAtFrame](GUINode_PlayStateAtFrame.md)
 - Reads: [UIGadgetFFTOMenuButtonLeft](../structs/UIGadgetFFTOMenuButtonLeft.md)
 
+## Referenced by
+
+- Called by: [PoachersDen_TopOnState](PoachersDen_TopOnState.md)
+
 ## Open questions
 
 ? what frame -1 means for GUINode_PlayStateAtFrame here (I: the state's last frame, so the highlight stays on).

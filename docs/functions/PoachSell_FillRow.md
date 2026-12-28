@@ -20,6 +20,10 @@ Fills one row of the poacher sell list.
 
 - Calls: [ShopItemList_SetPrice](ShopItemList_SetPrice.md)
 
+## Referenced by
+
+- Called by: [PoachersDen_AfterSale](PoachersDen_AfterSale.md), [PoachersDen_RouteInput](PoachersDen_RouteInput.md)
+
 ## Open questions
 
 None recorded.

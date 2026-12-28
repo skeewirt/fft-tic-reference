@@ -18,13 +18,17 @@ time, and adds the entries of pending (charging) actions.
 - V: clears 40 entries to `0xFFFFFFFF`.
 - V: unless `mode == 2` or `fillCurrent == 1`, inserts the unit currently marked active (`+0x1B8 != 0`) at time 0.
 - V: for each of the 21 records (`g_BattleUnitTable`, stride 512): skips units for which `sub_14030FE18` returns
-  true (dead/removed/statuses); reads the unit's `+0x64`/`+0x65` status bits and its `+0x6C`/`+0x71` modifier
-  bytes to raise the effective speed, and skips units flagged `+0x61 & 2`.
+  true (dead/removed/statuses); reads the Stop bit (`+0x64 & 0x02`) with the
+  ticks of Stop left (byte `+0x6C`) and the Sleep bit (`+0x65 & 0x10`) with the ticks of Sleep left (`+0x71`).
 - V: the time simulation: `ct = unit[0x41]`, `speed = max(unit[0x40], 1)`; while `ct < 100` add speed (halved by
   Slow via `+0x64 & 4`, x1.5 by Haste via `+0x64 & 8`), incrementing a tick counter; after the tick, `ct %= 100`
   and the entry time is `(tick << 8) - ct + 100`. Up to 40 entries and 255 ticks per unit.
-- V: a pending action (`+0x18D != 0`) adds an entry with `0x40`, its ability low byte and the charge time from
-  `AbilityAction_GetRecord(ability)[12] & 0x7F`, at `tick + charge`; the ability id's bit 8 goes to flag `0x80`.
+- V (2026-12-27): a pending action (counter `+0x18D` not `0xFF`) adds an entry with `0x40` and its ability (bit 8 in
+  flag `0x80`) at time `(T + counter + 1) x 256`, T being the larger of the Stop and Sleep ticks left. The added tick is
+  there when `g_BattleTurnPhasePrev` is 9 (`0x14030FFF6`) and is left out only for a counter of 0 on the unit with the
+  turn in mode 3.
+- V (2026-12-27): a performing unit (`+0x61 & 0x01`) has its entry repeated every charge time of the ability
+  (`AbilityAction_GetRecord(ability)[12] & 0x7F`, also stored at `+0x1BD`) until the tick passes 255 or 39 repeats.
 - V: the second argument is the mode: 1 lists CT turns only (no pending actions), 2 pending actions only; 3 is passed by
   `BTurn_PreviewAction` (`0x14030FF16`). No AI function calls this routine; an earlier reading that mode 3 is the AI
   prediction was wrong.

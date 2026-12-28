@@ -22,6 +22,8 @@ Wrapper that takes a request whose first byte is a unit slot, points at that uni
 - V: the six callers are the command commit, the AI turn, the preview and the save/restore wrapper, so the request shape is shared by player and AI paths.
 - I: the 1 passed to the apply means 'this is a request from the menu', because the AI passes 0 on its own path.
 - ?: whether a slot outside the 21-entry unit table can reach here; the callers are expected to supply a live slot but this body does not test it.
+- V (2026-12-27): sub_140279370 is Unit_SetChargeStateBits(unit, 0), called only when the apply answers 1 and g_BattleStateGate is 0.
+- V (2026-12-27): the AI's trials (Battle_AITurnRun, 0x14038A528 and 0x14038A57B, each followed by Ai_TrialApplyAction) and BTurn_PreviewAction (0x14030FEE3, with g_BattleSimulating 2) run it in simulation.
 
 ## State touched
 

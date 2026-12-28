@@ -52,6 +52,7 @@ It returns an action code `slot | 0x100/0x200/0x300/0x500` (or `0xFF00` on the l
 - I: phases 13-19 are the clean-up of the action (status application, removal, charge resolution); see C4.
 - V: phase 4 (the countdown loop with the tests at 0x14030F273 / 0x14030F27D): for every unit present and not Jumping it decrements the countdown bytes +0x66.. of the statuses 24..38 whose bit is in the applied set and not in innate a (tests at 0x14030F273 / 0x14030F27D on their byte 3, +0x1F2 and +0x5A), queues the removal at 0, and runs Status_FilterPendingSets(0).
 - V: phase 19 (0x14030F595): the unit whose turn ended (g_BattleActiveUnit), unless absent, Crystal, KO, Jumping (+0x61 & 0x64), Stone or Chest (+0x62 & 0x81): Battle_ResultReset, then Poison (+0x64 bit 0x80) writes HP damage = max HP >> 3 at block +6 and 0x80 at block +39, else Regen (bit 0x40) writes the heal max HP >> 3 at +8 and 0x40 (the two shifts at `0x14030F60E` / `0x14030F624`, the only max HP >> 3 in the code); a non-zero +39 returns `slot | 0x300` (the result is applied), else on to the next phase. Phase 19 sets g_BattleTurnPhase to 15 first; phases 15 (BTurn_QueueTerrainPoison) and 17 (BTurn_QueueInvisibilityEnd) jump to the same `jz` with their own result.
+- V (2026-12-27): phase 3 takes a unit with BTurn_StatusFlags & 0xF = 0 and counter +0x18D = 0, sets phase 9 and dword_1407AE2C8 to its slot and returns 0x200 | slot. The counter is set to 0xFF, except for a performing unit (+0x61 & 0x01), whose charge time is loaded again (also written to +0x1BD).
 
 ## State touched
 

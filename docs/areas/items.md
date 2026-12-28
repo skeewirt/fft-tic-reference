@@ -2,9 +2,9 @@
 
 Item records and categories, and the shops.
 
-Functions: 113, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 23, Tables: 33.
+Functions: 120, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed behaviours: 23, Tables: 33.
 
-## Functions (113)
+## Functions (120)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -43,7 +43,14 @@ Functions: 113, Structures: 28, Globals: 29, Registries: 2, Flows: 2, Observed b
 | [Party_AnyItemBelow99](../functions/Party_AnyItemBelow99.md) | `0x1402D6688` | Answers whether any item held by the party has reached a high count. |
 | [Party_GainGil](../functions/Party_GainGil.md) | `0x14030CF38` | Adds gil to the party for a unit on the player side: an amount, plus a quarter of an item's price when an item id is given. |
 | [PoachersDen_AddStock](../functions/PoachersDen_AddStock.md) | `0x140287564` | Adds a signed delta to the Poachers' Den stock count of one item id and returns the resulting count, clamped to the byte range the store uses; the shop list builder calls it with a zero delta, so in the shop path it... |
+| [PoachersDen_AfterProcess](../functions/PoachersDen_AfterProcess.md) | `0x1401AFC20` | Takes the processed carcasses out of the stock and draws the list again. |
+| [PoachersDen_AfterSale](../functions/PoachersDen_AfterSale.md) | `0x1401AFDE4` | The same after a sale of carcasses. |
 | [PoachersDen_OnCommand](../functions/PoachersDen_OnCommand.md) | `0x14036C874` | The Poachers' Den command handler: reads the screen's command and commits Process Carcasses (the item given, the fee paid) and Sell Carcasses (the price paid), the rest of the cases open its pages. |
+| [PoachersDen_RouteInput](../functions/PoachersDen_RouteInput.md) | `0x1401AF7CC` | Hands the input of the Poachers' Den screen to the part that is up, by the state number in g_SceneIdWord. |
+| [PoachersDen_RowDeal](../functions/PoachersDen_RowDeal.md) | `0x1401AFB88` | Answers what a deal on one row of the Den is: item, quantity, total and poach id. |
+| [PoachersDen_TopMenuStep](../functions/PoachersDen_TopMenuStep.md) | `0x1401B0A7C` | Reads the top menu of the Poachers' Den and, on the first visit, runs its introduction. |
+| [PoachersDen_TopOnState](../functions/PoachersDen_TopOnState.md) | `0x1401B07EC` | Sets the title tab and the help line of the Poachers' Den for a new state. |
+| [PoachersDen_TopSetup](../functions/PoachersDen_TopSetup.md) | `0x1401B061C` | Builds the top part of the Poachers' Den screen. |
 | [PoachHeldList_Refresh](../functions/PoachHeldList_Refresh.md) | `0x1401AAD50` | Rebuilds a Den screen's list of held carcasses (24-byte rows) and shows it. |
 | [PoachHeldList_Resort](../functions/PoachHeldList_Resort.md) | `0x1401AB268` | Re-sorts the screen's held-carcass list after the sort mode changed and redraws every row. |
 | [PoachHeldList_SendIds](../functions/PoachHeldList_SendIds.md) | `0x1401AB3C0` | Builds a temporary list of the held poach ids in the saved order and hands each id to the screen's notifier. |

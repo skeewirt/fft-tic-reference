@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3585 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3608 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -144,6 +144,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_JoinUnitAndLoad](Battle_JoinUnitAndLoad.md) | `0x1401F2E4C` | [Graphics](../areas/graphics.md) | The mid-battle join: runs Battle_AddJoinedUnit, then the look loader once per frame until it returns 0. |
 | [Battle_MenuClose](Battle_MenuClose.md) | `0x1402100F4` | [Battle](../areas/battle.md) | Closes the command menu for the acting unit. |
 | [Battle_MenuHidePage](Battle_MenuHidePage.md) | `0x140154308` | [Battle](../areas/battle.md) | Hides the page for a menu id (or all six pages when `menuId == -1`). |
+| [Battle_MenuIdOfUnit](Battle_MenuIdOfUnit.md) | `0x14030DBAC` | [Battle](../areas/battle.md) | Answers the command menu's id for a unit, with the pages of a rider. |
 | [Battle_MenuMoveCursor](Battle_MenuMoveCursor.md) | `0x140155E04` | [UI framework](../areas/ui-framework.md) | Puts the glove on a row of one of the battle menu's command pages. |
 | [Battle_MenuOpen](Battle_MenuOpen.md) | `0x140210184` | [Battle](../areas/battle.md) | Opens the command menu for the acting unit. |
 | [Battle_MenuPageOfCommand](Battle_MenuPageOfCommand.md) | `0x140154248` | [Battle](../areas/battle.md) | Maps a battle command/menu id to one of the six `BattleMenu` page numbers. |
@@ -170,7 +171,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_MoveRange_WeatherCost](Battle_MoveRange_WeatherCost.md) | `0x14027AD6C` | [Battle](../areas/battle.md) | The movement cost of the weather-dependent terrains: 1, 2 or 3 from event variable 35 and two bits of dword_140D3A830. |
 | [Battle_MoveRangeSetup](Battle_MoveRangeSetup.md) | `0x14027ADB8` | [Battle](../areas/battle.md) | Prepares the globals the move-range expansion reads: it copies the acting unit move, jump, stance and status data into the range scratch block and fills the sixteen-entry blocker table. |
 | [Battle_PlaceEntryUnits](Battle_PlaceEntryUnits.md) | `0x14027128C` | [Unit data](../areas/unit-data.md) | Builds battle unit i (g_PreviewUnitTable + 512 x i) from entry i for the 16 entries of a battle, decides who is placed and queues each placed unit's look. |
-| [Battle_PreviewUnitAction](Battle_PreviewUnitAction.md) | `0x140282BDC` | [Battle](../areas/battle.md) | Rebuilds the preview of the action a battle unit currently holds: it resets the per-unit target flags, resolves the action mode and range, and refills the preview block. |
+| [Battle_PreviewUnitAction](Battle_PreviewUnitAction.md) | `0x140282BDC` | [Battle](../areas/battle.md) | Builds the reaction that strikes before the action a unit holds (First Strike and its like): the target's answer is built as a request of its own and resolved ahead of the action. |
 | [Battle_Rand15](Battle_Rand15.md) | `0x14030D088` | [Battle formulas](../areas/formulas.md) | The battle's random number: a 15-bit value, fixed while a forecast runs. |
 | [Battle_RebuildUnitInPlace](Battle_RebuildUnitInPlace.md) | `0x14030ADE4` | [Battle](../areas/battle.md) | Turns a battle unit into a Malboro (job 130) where it stands: the end of Malboro Spores. |
 | [Battle_RebuildUnitTable](Battle_RebuildUnitTable.md) | `0x1401F0AFC` | [Battle](../areas/battle.md) | Rebuilds the battle records of the placed party units from their roster records. |
@@ -262,6 +263,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleMenu_ClearCommandList](BattleMenu_ClearCommandList.md) | `0x1402366C0` | [UI framework](../areas/ui-framework.md) | Clears the battle menu list object g_ListAlias names, and its flag words, before a command menu is built. |
 | [BattleMenu_ConfirmListEntry](BattleMenu_ConfirmListEntry.md) | `0x140237CD0` | [Battle](../areas/battle.md) | Runs when the player confirms an entry of a battle command's list (an ability, an item, ...): decides whether the entry may be used now and, if not, which refusal to show; shows it through the battle message window... |
 | [BattleMenu_ConfirmRow](BattleMenu_ConfirmRow.md) | `0x140237B18` | [Battle](../areas/battle.md) | Acts on a confirmed battle command menu row: picks the follow-up screen code and starts the scene task that shows it. |
+| [BattleMenu_PageOfUnit](BattleMenu_PageOfUnit.md) | `0x14030DC34` | [Battle](../areas/battle.md) | Picks the page of the command menu from whose turn it is and what the unit has done. |
 | [BattleMenu_RunCommandPicker](BattleMenu_RunCommandPicker.md) | `0x140236F14` | [Battle](../areas/battle.md) | Runs the follow-up screens of the confirmed command row: it opens the command's list screen through BattleMenu_ConfirmRow, waits for the choice, remembers the cursor row per unit and repeats for the nested list levels. |
 | [BattleMenu_RunStep](BattleMenu_RunStep.md) | `0x1402381C4` | [Battle](../areas/battle.md) | Runs one step of the battle menu step table: sets the current menu and starts the step's task. |
 | [BattleMenuB_BuildCommandList](BattleMenuB_BuildCommandList.md) | `0x1402EA58C` | [UI framework](../areas/ui-framework.md) | The twin of BattleMenu_BuildCommandList over the other family's globals. |
@@ -324,6 +326,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleTurn_EndEventCheck](BattleTurn_EndEventCheck.md) | `0x140204B78` | [Event system](../areas/event-system.md) | The battle's event check at the end of a unit's turn: probes the battle's end check and starts the event it parks, else lets the battle go on to the next turn. |
 | [BattleTurn_EnterNextStep](BattleTurn_EnterNextStep.md) | `0x140203FDC` | [Battle](../areas/battle.md) | Sets battle state 37, the step that decides what follows a unit's turn step (its command menu again, the AI's next step or the end of the turn), and refreshes the selected unit. |
 | [BattleTurn_EventCheck](BattleTurn_EventCheck.md) | `0x14020261C` | [Event system](../areas/event-system.md) | One of the battle's event checks during a unit's turn (the battle's end check, BattleMsg_Dispatch kind 8, for the unit of the turn object): at the turn's start and after each move or action; when the check starts an... |
+| [BattleTurn_ReturnToMenu](BattleTurn_ReturnToMenu.md) | `0x140202864` | [Battle](../areas/battle.md) | Leaves a sub-step of a turn: the view and the control go back to the acting unit. |
 | [BattleUI_SetZodiacPercent](BattleUI_SetZodiacPercent.md) | `0x1400E52CC` | [Battle](../areas/battle.md) | Puts the zodiac percent of a class (the figure beside the hit chance) into the battle panel text. |
 | [BattleUnit_BuildCursorRecord](BattleUnit_BuildCursorRecord.md) | `0x140281248` | [Battle](../areas/battle.md) | Builds the seven-byte cursor record a unit contributes to the targeting display: slot and flags, level, terrain height and the tile the cursor should sit on. |
 | [BattleUnit_BuildJobRecord](BattleUnit_BuildJobRecord.md) | `0x1400FCF80` | [Job data](../areas/job-data.md) | Builds the 148-byte job record of battle unit `slot` for the battle panels: its job, levels and JP, through JobRecord_FromJobId. |
@@ -364,9 +367,12 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BlendDesc_FromWords](BlendDesc_FromWords.md) | `0x140051284` | [Graphics](../areas/graphics.md) | Unpacks packed render-target blend words into the Direct3D 12 blend description array of a pipeline state. |
 | [BonusEntitlement_IsOwned](BonusEntitlement_IsOwned.md) | `0x1401006F4` | [Application and startup](../areas/app-startup.md) | Answers whether the bonus entitlement of a SystemBonusEntitlement row is owned. |
 | [BonusEntitlements_Setup](BonusEntitlements_Setup.md) | `0x1400FFE14` | [Application and startup](../areas/app-startup.md) | Builds the application's entitlement list from the SystemBonusEntitlement table and collects the bonus content paths of each entitlement. |
+| [Book_IsAvailable](Book_IsAvailable.md) | `0x140165FCC` | [UI framework](../areas/ui-framework.md) | Answers whether a book of the Chronicle is on the shelf. |
 | [Book_ShowGuide](Book_ShowGuide.md) | `0x14016620C` | [UI framework](../areas/ui-framework.md) | Opens the guide that explains the reading shelf. |
 | [BookProgress_ResetConfirmInput](BookProgress_ResetConfirmInput.md) | `0x140372990` | [UI framework](../areas/ui-framework.md) | Two-row question about the record of a book (table index 20): one answer clears the book's progress record. |
+| [BookShelf_Build](BookShelf_Build.md) | `0x140166058` | [UI framework](../areas/ui-framework.md) | Gathers the books that are available and fills the shelf. |
 | [BookShelf_Fill](BookShelf_Fill.md) | `0x140166E08` | [UI framework](../areas/ui-framework.md) | Fills the five slots of the Reading Materials shelf. |
+| [BookShelf_RefreshBookmarks](BookShelf_RefreshBookmarks.md) | `0x1401662B0` | [UI framework](../areas/ui-framework.md) | Shows or hides the bookmark of each book on the shelf. |
 | [Boot_CloseUI](Boot_CloseUI.md) | `0x1401DE0C4` | [Application and startup](../areas/app-startup.md) | Removes the boot UI when the boot launcher is left: the startup add-on, the title cushion, the launcher and the second system agent's add-on. |
 | [Boot_EnterState4](Boot_EnterState4.md) | `0x1401E7C0C` | [Application and startup](../areas/app-startup.md) | Enters boot state 4, first handing its four values to the render-command submitter and, when /return was given, storing 256 in a boot field. |
 | [Boot_Frame](Boot_Frame.md) | `0x1400B5A7C` | [Application and startup](../areas/app-startup.md) | One frame of the boot sequence: the per-frame dispatcher for boot states 0..4. |
@@ -379,6 +385,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BraveStoryVoice_SetVoiceDelay](BraveStoryVoice_SetVoiceDelay.md) | `0x1401E3F18` | [Battle](../areas/battle.md) | Reads the delay of a story line's voice from the BraveStoryVoice row and arms the countdown, or plays the voice at once when the delay is 0. |
 | [Brightness_ApplyRow](Brightness_ApplyRow.md) | `0x1400B6CF8` | [Graphics](../areas/graphics.md) | Fetches the Brightness row of the chosen setting and hands its value to the renderer. |
 | [BTurn_FinishUnit](BTurn_FinishUnit.md) | `0x140310650` | [Battle](../areas/battle.md) | Ends one unit's turn: clears the active flag and applies the post-turn CT bonus. |
+| [BTurn_IsTurnClosed](BTurn_IsTurnClosed.md) | `0x1403107A4` | [Battle](../areas/battle.md) | Answers whether a unit no longer has its turn. |
 | [BTurn_IsUnitDone](BTurn_IsUnitDone.md) | `0x140310704` | [Battle](../areas/battle.md) | Decides whether the active unit has nothing left to do this turn, including the two-unit (partner) case. |
 | [BTurn_MarkActionDone](BTurn_MarkActionDone.md) | `0x1403105B0` | [Battle](../areas/battle.md) | Records that a unit has used its action and ends the turn if the move was already used. |
 | [BTurn_MarkMoveDone](BTurn_MarkMoveDone.md) | `0x140310548` | [Battle](../areas/battle.md) | Records that a unit has finished its move (and/or given up its action) and ends the turn when everything required is done. |
@@ -1285,8 +1292,10 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [GameUIManager_Destroy](GameUIManager_Destroy.md) | `0x1400D6984` | [UI framework](../areas/ui-framework.md) | Takes the UI manager's controllers down in the reverse order of GameUIManager_Construct (the vtables put back to their base classes, the manager's list emptied). |
 | [GameWindow_FillCreateParams](GameWindow_FillCreateParams.md) | `0x140010750` | [Application and startup](../areas/app-startup.md) | Listener step that fills the window creation record: class and title text, icon, position, size and style, from the saved settings and the startup switches. |
 | [GaussianKernel_Build](GaussianKernel_Build.md) | `0x1403ABD50` | [Graphics](../areas/graphics.md) | Builds the normalised one-sided 64-entry Gaussian weight table for the UI blur and returns the tap count. |
+| [Gfx_ScaleVertexColour](Gfx_ScaleVertexColour.md) | `0x140257A08` | [Graphics](../areas/graphics.md) | Multiplies a vertex colour by a factor and splits off what does not fit in a byte. |
 | [GfxPacket_QueueRect](GfxPacket_QueueRect.md) | `0x140395698` | [Graphics](../areas/graphics.md) | Takes the next 32-byte packet from the draw packet pool, fills it with a rectangle and a value and links it at the head of an ordering list. |
 | [GlareChain_Rebuild](GlareChain_Rebuild.md) | `0x1400D1CB8` | [UI framework](../areas/ui-framework.md) | Rebuilds the sixteen levels of the glare blur chain: four-float position records per level, spaced by the glare spread value. |
+| [GlobalWork_Construct](GlobalWork_Construct.md) | `0x1401E88D4` | [Application and startup](../areas/app-startup.md) | Constructor of ffto::Game::GlobalWork. |
 | [GlobalWork_GetFastForwardMode](GlobalWork_GetFastForwardMode.md) | `0x1401E8A9C` | [Application and startup](../areas/app-startup.md) | Returns the fast-forward mode of the current frame after the 'Fast-forward' setting is applied: 0 none, 1 battle, 2 event script, 3 world map. |
 | [GlobalWork_GetSpeedMultiplier](GlobalWork_GetSpeedMultiplier.md) | `0x1401E8AC4` | [Application and startup](../areas/app-startup.md) | The number of game steps per displayed frame: 1 normally, 3 at fast-forward level 1, 5 at level 2. |
 | [Glossary_OnSortInput](Glossary_OnSortInput.md) | `0x140173AC4` | [UI framework](../areas/ui-framework.md) | Handles the glossary's sort command. |
@@ -1741,6 +1750,9 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [JobTreePanel_Init](JobTreePanel_Init.md) | `0x1401334D0` | [Job tree](../areas/job-tree.md) | Constructor of one 456-byte panel record of the tree addon: clears the node pointers and empties the requirement and dependent entries. |
 | [JobTreePanel_SetJobIcon](JobTreePanel_SetJobIcon.md) | `0x14029B054` | [UI framework](../areas/ui-framework.md) | Formats the job icon image path (j_NNN) of a tree panel from its job record; a LockUnreleased job gets the placeholder icon 24 instead. |
 | [JobTreePanel_SetTextKey](JobTreePanel_SetTextKey.md) | `0x14029BC00` | [UI framework](../areas/ui-framework.md) | Points a name-board text binding at a text key and clears the text node's fixed text id so the keyed text is used. |
+| [Journal_CheckNewMarks](Journal_CheckNewMarks.md) | `0x140169B98` | [UI framework](../areas/ui-framework.md) | Answers whether a Journal entry that is met has not been seen. |
+| [Journal_InitMarks](Journal_InitMarks.md) | `0x14016A194` | [UI framework](../areas/ui-framework.md) | Starts the Journal's marks over. |
+| [Journal_MarksMatchRows](Journal_MarksMatchRows.md) | `0x14016A308` | [UI framework](../areas/ui-framework.md) | Answers whether the stored Journal keys are still those of the table. |
 | [JournalDetail_Fill](JournalDetail_Fill.md) | `0x14016B49C` | [UI framework](../areas/ui-framework.md) | Fills the Events detail panel. |
 | [JournalList_Build](JournalList_Build.md) | `0x140169D28` | [UI framework](../areas/ui-framework.md) | Builds the Chronicle Events list from the Journal rows that are met. |
 | [JournalList_DrawRow](JournalList_DrawRow.md) | `0x14016B0D4` | [UI framework](../areas/ui-framework.md) | Draws one row of the Events list. |
@@ -1799,6 +1811,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [LookPool_ResetForBattleLoad](LookPool_ResetForBattleLoad.md) | `0x14026F5CC` | [Graphics](../areas/graphics.md) | Clears the scene-unit in-use flags and the look pool claims before a battle load, and resets the load state machine. |
 | [LookQueue_Add](LookQueue_Add.md) | `0x1403041A4` | [Graphics](../areas/graphics.md) | Appends one entry to the 16-entry look load queue that CharaPalette_ReloadForShape later turns into scene units. |
 | [LookQueue_AddFreeSprite](LookQueue_AddFreeSprite.md) | `0x1402730C4` | [Graphics](../areas/graphics.md) | Queues the look of a sprite that belongs to no unit, for a scene slot that is free. |
+| [Lore_CheckNewMarks](Lore_CheckNewMarks.md) | `0x1401705E0` | [UI framework](../areas/ui-framework.md) | Marks the lore entries whose text changed since they were read and answers whether any is marked. |
 | [LoreDictionary_BuildList](LoreDictionary_BuildList.md) | `0x1401E412C` | [UI framework](../areas/ui-framework.md) | Builds the glossary list of one category. |
 | [LoreDictionary_ClearNewMarks](LoreDictionary_ClearNewMarks.md) | `0x1401E4B24` | [UI framework](../areas/ui-framework.md) | Clears the new mark of every listed glossary entry. |
 | [LoreDictionary_CompareEntries](LoreDictionary_CompareEntries.md) | `0x1401E4370` | [UI framework](../areas/ui-framework.md) | Comparator of two glossary list entries. |
@@ -2116,7 +2129,14 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [PlaceName_GetText](PlaceName_GetText.md) | `0x1400FB44C` | [Battle](../areas/battle.md) | Returns the text of a PlaceName row (table 85) by its key, or the empty string. |
 | [Poach_GiveResult](Poach_GiveResult.md) | `0x14030AB70` | [Battle](../areas/battle.md) | Gives the result of a Poach action: an item, or gil when the stock is full, and sends the poach notification. |
 | [PoachersDen_AddStock](PoachersDen_AddStock.md) | `0x140287564` | [Items and shops](../areas/items.md) | Adds a signed delta to the Poachers' Den stock count of one item id and returns the resulting count, clamped to the byte range the store uses; the shop list builder calls it with a zero delta, so in the shop path it... |
+| [PoachersDen_AfterProcess](PoachersDen_AfterProcess.md) | `0x1401AFC20` | [Items and shops](../areas/items.md) | Takes the processed carcasses out of the stock and draws the list again. |
+| [PoachersDen_AfterSale](PoachersDen_AfterSale.md) | `0x1401AFDE4` | [Items and shops](../areas/items.md) | The same after a sale of carcasses. |
 | [PoachersDen_OnCommand](PoachersDen_OnCommand.md) | `0x14036C874` | [Items and shops](../areas/items.md) | The Poachers' Den command handler: reads the screen's command and commits Process Carcasses (the item given, the fee paid) and Sell Carcasses (the price paid), the rest of the cases open its pages. |
+| [PoachersDen_RouteInput](PoachersDen_RouteInput.md) | `0x1401AF7CC` | [Items and shops](../areas/items.md) | Hands the input of the Poachers' Den screen to the part that is up, by the state number in g_SceneIdWord. |
+| [PoachersDen_RowDeal](PoachersDen_RowDeal.md) | `0x1401AFB88` | [Items and shops](../areas/items.md) | Answers what a deal on one row of the Den is: item, quantity, total and poach id. |
+| [PoachersDen_TopMenuStep](PoachersDen_TopMenuStep.md) | `0x1401B0A7C` | [Items and shops](../areas/items.md) | Reads the top menu of the Poachers' Den and, on the first visit, runs its introduction. |
+| [PoachersDen_TopOnState](PoachersDen_TopOnState.md) | `0x1401B07EC` | [Items and shops](../areas/items.md) | Sets the title tab and the help line of the Poachers' Den for a new state. |
+| [PoachersDen_TopSetup](PoachersDen_TopSetup.md) | `0x1401B061C` | [Items and shops](../areas/items.md) | Builds the top part of the Poachers' Den screen. |
 | [PoachHeldList_Refresh](PoachHeldList_Refresh.md) | `0x1401AAD50` | [Items and shops](../areas/items.md) | Rebuilds a Den screen's list of held carcasses (24-byte rows) and shows it. |
 | [PoachHeldList_Resort](PoachHeldList_Resort.md) | `0x1401AB268` | [Items and shops](../areas/items.md) | Re-sorts the screen's held-carcass list after the sort mode changed and redraws every row. |
 | [PoachHeldList_SendIds](PoachHeldList_SendIds.md) | `0x1401AB3C0` | [Items and shops](../areas/items.md) | Builds a temporary list of the held poach ids in the saved order and hands each id to the screen's notifier. |
@@ -2316,6 +2336,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneObject_GetDirection16](SceneObject_GetDirection16.md) | `0x140272AE0` | [Graphics](../areas/graphics.md) | The way the unit in a drawing slot faces, in sixteenths of a turn. |
 | [SceneObject_GetLookHeightBySlot](SceneObject_GetLookHeightBySlot.md) | `0x140273698` | [Battle](../areas/battle.md) | Returns the sprite height byte of the look of the scene object in a slot, or 0 when the object is missing or hidden. |
 | [SceneObject_GetLookHeightByUnitIndex](SceneObject_GetLookHeightByUnitIndex.md) | `0x1402736D0` | [Battle](../areas/battle.md) | The same accessor as SceneObject_GetLookHeightBySlot, finding the scene object by unit index. |
+| [SceneObject_GetSelected](SceneObject_GetSelected.md) | `0x1402607C0` | [Battle](../areas/battle.md) | Returns the scene object of the selected unit. |
 | [SceneObject_SnapFieldBands](SceneObject_SnapFieldBands.md) | `0x140272B6C` | [Event system](../areas/event-system.md) | Walks the linked list at qword_140D3A410 and sets a 16-bit field of each entry from that entry's low 12 bits of another field; EventScript_Run calls it at the start of the 0xE3 transition path. |
 | [SceneObjects_DrawAll](SceneObjects_DrawAll.md) | `0x14026DEF8` | [Battle](../areas/battle.md) | Each frame, draws every battle unit of the scene object list. |
 | [SceneObjects_StepStates](SceneObjects_StepStates.md) | `0x14026E194` | [Battle](../areas/battle.md) | Per-update pass over the drawn units: runs three per-unit helpers and, for a unit whose two state bits read 'gone', takes it off the field and releases its drawing. |
@@ -2346,6 +2367,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_BuildLightRequest](SceneUnit_BuildLightRequest.md) | `0x1402705E0` | [Graphics](../areas/graphics.md) | Builds the 24-byte light request of a scene unit and hands it to CharaRender_UnitLight. |
 | [SceneUnit_BuildPalette](SceneUnit_BuildPalette.md) | `0x14026C858` | [Event system](../areas/event-system.md) | The body of opcode 0xA8: when the unit exists, builds 16 packed 15-bit words from the table 302 row selected by the unit's byte +343 and passes them to `sub_1402F7594` with the index 3. |
 | [SceneUnit_BuildPoint](SceneUnit_BuildPoint.md) | `0x140272BD0` | [Event system](../areas/event-system.md) | Builds the three-word world point (x, height, z) of a unit from its live record. |
+| [SceneUnit_BuildShadowQuad](SceneUnit_BuildShadowQuad.md) | `0x140261FCC` | [Graphics](../areas/graphics.md) | Builds the four points of a scene unit's ground shadow. |
 | [SceneUnit_BuildStatusIconPieces](SceneUnit_BuildStatusIconPieces.md) | `0x1402664C8` | [Battle](../areas/battle.md) | Fills the piece-list object of a scene unit's overhead status icon (the two layer bytes and the draw arguments) and submits it to SceneUnit_DrawList. |
 | [SceneUnit_BuildStrikeRecord](SceneUnit_BuildStrikeRecord.md) | `0x1401FAAC8` | [Battle](../areas/battle.md) | Fills the 234-byte record a strike's or projectile's effect sequence entry is made from: who strikes, whom, with what result, with which item. |
 | [SceneUnit_CallbackSend19](SceneUnit_CallbackSend19.md) | `0x140273810` | [Event system](../areas/event-system.md) | The callback that opcode 0x98 installs in the global qword_140D40940: for one unit key it sends the value 0x13 to the unit's sub-record and returns whether the unit exists. |
@@ -2369,6 +2391,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_MountAtMoveEnd](SceneUnit_MountAtMoveEnd.md) | `0x1401FD2D0` | [Battle](../areas/battle.md) | At the end of a drawn unit's walk: a unit that ends on a mount gets on it, a mount that walked with a rider keeps it. |
 | [SceneUnit_MoveAlongFacing](SceneUnit_MoveAlongFacing.md) | `0x14026B2CC` | [Battle](../areas/battle.md) | Shifts a unit's sprite offset forward along its facing by a signed amount (a sprite sequence step). |
 | [SceneUnit_Oscillate120](SceneUnit_Oscillate120.md) | `0x140240A78` | [Event system](../areas/event-system.md) | Runs a 120-frame sequence on one unit: a callback, a helper call, two SceneUnit_ResetAndQueue4 calls with +31 and then -31, waits of 10, 50 and 60 frames, and a final clear of two bytes of the unit's preview record. |
+| [SceneUnit_PlaceUnseatedRider](SceneUnit_PlaceUnseatedRider.md) | `0x140268F68` | [Battle](../areas/battle.md) | Puts a rider that left its mount on its own tile and breaks the pair. |
 | [SceneUnit_PlayWeaponSound](SceneUnit_PlayWeaponSound.md) | `0x140269554` | [Battle](../areas/battle.md) | Plays the sound of the unit's weapon: its swing (which = 0) or the sound of the blow on each target (which = 1). |
 | [SceneUnit_Release](SceneUnit_Release.md) | `0x14026E0F4` | [Battle](../areas/battle.md) | Frees a drawn unit's scene unit (drawing slot) and, when no other drawn unit uses the same look pool record, frees that record too. |
 | [SceneUnit_ReleasePartner](SceneUnit_ReleasePartner.md) | `0x1401FB398` | [Event system](../areas/event-system.md) | When the unit node's low status bits equal 1, clears the unit's and its partner's status fields and calls the release routine for both. |

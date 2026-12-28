@@ -21,6 +21,10 @@ Fills the five slots of the Reading Materials shelf.
 
 - Calls: [GuiImage_SetIconById](GuiImage_SetIconById.md), [GUINode_PlayState](GUINode_PlayState.md)
 
+## Referenced by
+
+- Called by: [BookShelf_Build](BookShelf_Build.md)
+
 ## Open questions
 
 None recorded.

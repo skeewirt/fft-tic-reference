@@ -27,7 +27,7 @@ Binds a facility top menu to its GUI nodes: the help text, the left menu buttons
 
 ## Referenced by
 
-- Called by: [BarTop_Setup](BarTop_Setup.md)
+- Called by: [BarTop_Setup](BarTop_Setup.md), [PoachersDen_TopSetup](PoachersDen_TopSetup.md)
 
 ## Notes
 

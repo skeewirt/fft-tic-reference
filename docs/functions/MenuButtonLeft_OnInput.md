@@ -24,6 +24,10 @@ Input of the left menu buttons: confirm answers the cursor, back answers 100, ot
 - Reads: [UIGadgetFFTOMenuButtonLeft](../structs/UIGadgetFFTOMenuButtonLeft.md)
 - Writes: [UIGadgetFFTOMenuButtonLeft](../structs/UIGadgetFFTOMenuButtonLeft.md)
 
+## Referenced by
+
+- Called by: [PoachersDen_TopMenuStep](PoachersDen_TopMenuStep.md)
+
 ## Open questions
 
 None recorded.

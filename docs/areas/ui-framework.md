@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1123, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
+Functions: 1130, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
 
-## Functions (1123)
+## Functions (1130)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -60,9 +60,12 @@ Functions: 1123, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [BgmMode_PlaySelected](../functions/BgmMode_PlaySelected.md) | `0x1401C811C` | Plays the track under the cursor of the music player. |
 | [BgmMode_SwitchTab](../functions/BgmMode_SwitchTab.md) | `0x1401C8308` | Moves the music player between its two lists on the tab input actions. |
 | [BgmMode_ToggleTitleLanguage](../functions/BgmMode_ToggleTitleLanguage.md) | `0x1401C8438` | Toggles the alternate track titles of the music player. |
+| [Book_IsAvailable](../functions/Book_IsAvailable.md) | `0x140165FCC` | Answers whether a book of the Chronicle is on the shelf. |
 | [Book_ShowGuide](../functions/Book_ShowGuide.md) | `0x14016620C` | Opens the guide that explains the reading shelf. |
 | [BookProgress_ResetConfirmInput](../functions/BookProgress_ResetConfirmInput.md) | `0x140372990` | Two-row question about the record of a book (table index 20): one answer clears the book's progress record. |
+| [BookShelf_Build](../functions/BookShelf_Build.md) | `0x140166058` | Gathers the books that are available and fills the shelf. |
 | [BookShelf_Fill](../functions/BookShelf_Fill.md) | `0x140166E08` | Fills the five slots of the Reading Materials shelf. |
+| [BookShelf_RefreshBookmarks](../functions/BookShelf_RefreshBookmarks.md) | `0x1401662B0` | Shows or hides the bookmark of each book on the shelf. |
 | [Boot_MovieFrame](../functions/Boot_MovieFrame.md) | `0x1402F2E40` | Per-frame handler of the boot movie: ends it on the skip rules and copies the decoded frame into three textures. |
 | [ButtonIcon_Draw](../functions/ButtonIcon_Draw.md) | `0x1402BE284` | Draws one animated button icon: the sprite pieces of an icon group with a press animation. |
 | [CharaMenu_ApplyState](../functions/CharaMenu_ApplyState.md) | `0x1400EBFC4` | Makes the unit menus' requested state current and shows or hides the menu addons that state uses. |
@@ -535,6 +538,9 @@ Functions: 1123, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [JobTreePanel_FillTexts](../functions/JobTreePanel_FillTexts.md) | `0x14029B140` | Fills the texts of one tree panel's name board from its job record: the job icon (JobTreePanel_SetJobIcon) and the level texts. |
 | [JobTreePanel_SetJobIcon](../functions/JobTreePanel_SetJobIcon.md) | `0x14029B054` | Formats the job icon image path (j_NNN) of a tree panel from its job record; a LockUnreleased job gets the placeholder icon 24 instead. |
 | [JobTreePanel_SetTextKey](../functions/JobTreePanel_SetTextKey.md) | `0x14029BC00` | Points a name-board text binding at a text key and clears the text node's fixed text id so the keyed text is used. |
+| [Journal_CheckNewMarks](../functions/Journal_CheckNewMarks.md) | `0x140169B98` | Answers whether a Journal entry that is met has not been seen. |
+| [Journal_InitMarks](../functions/Journal_InitMarks.md) | `0x14016A194` | Starts the Journal's marks over. |
+| [Journal_MarksMatchRows](../functions/Journal_MarksMatchRows.md) | `0x14016A308` | Answers whether the stored Journal keys are still those of the table. |
 | [JournalDetail_Fill](../functions/JournalDetail_Fill.md) | `0x14016B49C` | Fills the Events detail panel. |
 | [JournalList_Build](../functions/JournalList_Build.md) | `0x140169D28` | Builds the Chronicle Events list from the Journal rows that are met. |
 | [JournalList_DrawRow](../functions/JournalList_DrawRow.md) | `0x14016B0D4` | Draws one row of the Events list. |
@@ -580,6 +586,7 @@ Functions: 1123, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [ListRow_SetGrayout](../functions/ListRow_SetGrayout.md) | `0x1402A45DC` | Plays a list row's node state 'Grayout' when the flag is set, else 'Default'. |
 | [ListScroll_HandleStick](../functions/ListScroll_HandleStick.md) | `0x14028E5D0` | Mouse wheel or right stick scrolls a component list by whole rows, independent of the cursor. |
 | [ListScroll_Step](../functions/ListScroll_Step.md) | `0x14028E720` | Scrolls a component list vertically by rows x row height, then re-homes the focus when the focused item left the view. |
+| [Lore_CheckNewMarks](../functions/Lore_CheckNewMarks.md) | `0x1401705E0` | Marks the lore entries whose text changed since they were read and answers whether any is marked. |
 | [LoreDictionary_BuildList](../functions/LoreDictionary_BuildList.md) | `0x1401E412C` | Builds the glossary list of one category. |
 | [LoreDictionary_ClearNewMarks](../functions/LoreDictionary_ClearNewMarks.md) | `0x1401E4B24` | Clears the new mark of every listed glossary entry. |
 | [LoreDictionary_CompareEntries](../functions/LoreDictionary_CompareEntries.md) | `0x1401E4370` | Comparator of two glossary list entries. |

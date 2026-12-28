@@ -34,6 +34,7 @@ At a scene start, applies the scenario setup record of the scene's event to the 
 - V: bytes +5 (music) and +6 (music_2) are 1-based music ids stored in the scene words 0x140D407C4/C8 and consumed by Scene_StartMusic; 665 of the 887 rows carry music and 221 carry music_2. The 713 nonzero event ids (1..743) are unique; the 174 tail rows are zero.
 - V: the word of an event says what follows it: bytes +18 and +19 (bits 0..1) are the next event's number, byte +20 what follows it: 0 the battle goes on, 0x80 the world map, 0x81 the next event's scene, 0x82 Game Over, 0x83 unused in the stock records. The mid-event refresh therefore reads bytes +13 / +14 of the next event's record.
 - V: words 401 and 403 are 0, 402 is 0x8000; 400 and 404 are 0x8200, or 0x8000 while event variable 510 is set.
+- V (2026-12-27): at the first scene setup of a new game (byte_1407829FA set; 0x1402FB9C9..0x1402FB9FA), when the dword at g_GlobalWork+0x80 is not -1 it loads that save slot into g_SaveWorkCurrent, calls SaveWork_UnpackToLive_Repair and writes -1 back: this is the carry-over of New Game+.
 
 ## State touched
 

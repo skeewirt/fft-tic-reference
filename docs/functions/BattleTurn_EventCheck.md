@@ -26,7 +26,7 @@ One of the battle's event checks during a unit's turn (the battle's end check, B
 
 ## Referenced by
 
-- Called by: [Battle_CommandTask](Battle_CommandTask.md)
+- Called by: [BattleTurn_ReturnToMenu](BattleTurn_ReturnToMenu.md), [Battle_CommandTask](Battle_CommandTask.md)
 - Observed behaviours: [BattleEventChecksPerTurn](../behaviors/BattleEventChecksPerTurn.md), [EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping](../behaviors/EventIdRowOfTheCurrentEventIsReadWithoutANullTestWhenSkipping.md)
 
 ## Notes

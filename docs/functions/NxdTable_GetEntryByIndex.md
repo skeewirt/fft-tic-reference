@@ -24,7 +24,7 @@ Returns the entry at a row position; null when the position is not below the row
 
 ## Referenced by
 
-- Called by: [BonusEntitlements_Setup](BonusEntitlements_Setup.md), [ConfigMenu_MapValuesToOptionIndices](ConfigMenu_MapValuesToOptionIndices.md), [GuideLessons_UpdateUnlocked](GuideLessons_UpdateUnlocked.md), [GuideList_BuildLessons](GuideList_BuildLessons.md), [GuideMenu_FillTabTexts](GuideMenu_FillTabTexts.md), [Input_ApplyPadAssignments](Input_ApplyPadAssignments.md), [LoreDictionary_SetCategoryTabs](LoreDictionary_SetCategoryTabs.md), [NxdTable_GetRowById](NxdTable_GetRowById.md), [StatusLists_BuildOrder](StatusLists_BuildOrder.md), [TileOverlay_Rebuild](TileOverlay_Rebuild.md), [UIModal_BuildRecords](UIModal_BuildRecords.md)
+- Called by: [BonusEntitlements_Setup](BonusEntitlements_Setup.md), [ConfigMenu_MapValuesToOptionIndices](ConfigMenu_MapValuesToOptionIndices.md), [GuideLessons_UpdateUnlocked](GuideLessons_UpdateUnlocked.md), [GuideList_BuildLessons](GuideList_BuildLessons.md), [GuideMenu_FillTabTexts](GuideMenu_FillTabTexts.md), [Input_ApplyPadAssignments](Input_ApplyPadAssignments.md), [Journal_CheckNewMarks](Journal_CheckNewMarks.md), [Journal_InitMarks](Journal_InitMarks.md), [Journal_MarksMatchRows](Journal_MarksMatchRows.md), [LoreDictionary_SetCategoryTabs](LoreDictionary_SetCategoryTabs.md), [NxdTable_GetRowById](NxdTable_GetRowById.md), [StatusLists_BuildOrder](StatusLists_BuildOrder.md), [TileOverlay_Rebuild](TileOverlay_Rebuild.md), [UIModal_BuildRecords](UIModal_BuildRecords.md)
 - Reads file formats: [NxdMultiKeyIndex](../formats/NxdMultiKeyIndex.md)
 
 ## Notes

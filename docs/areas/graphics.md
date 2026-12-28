@@ -2,9 +2,9 @@
 
 The renderer: scene targets, glare/bloom, shader techniques and programs, sampler state, render contexts, the UI blur, layer effects and composite passes.
 
-Functions: 251, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 7, Flows: 7, Observed behaviours: 86, Tables: 47.
+Functions: 253, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 7, Flows: 7, Observed behaviours: 86, Tables: 47.
 
-## Functions (251)
+## Functions (253)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -50,6 +50,7 @@ Functions: 251, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [FrequentUtilRenderer_Construct](../functions/FrequentUtilRenderer_Construct.md) | `0x1403AA900` | Constructor of the FrequentUtilRenderer (copy, blur, mip-generation and model-buffer utility passes): sets its vtable and resets all fields. |
 | [FrequentUtilRenderer_CreateResources](../functions/FrequentUtilRenderer_CreateResources.md) | `0x1403AAA84` | FrequentUtilRenderer set-up: loads shader/FrequentUtil.tec, creates six small constant buffers, loads 16 blue-noise textures, builds a 36-index buffer, looks up 18 texture slots and 10 constant-buffer slots, then... |
 | [GaussianKernel_Build](../functions/GaussianKernel_Build.md) | `0x1403ABD50` | Builds the normalised one-sided 64-entry Gaussian weight table for the UI blur and returns the tap count. |
+| [Gfx_ScaleVertexColour](../functions/Gfx_ScaleVertexColour.md) | `0x140257A08` | Multiplies a vertex colour by a factor and splits off what does not fit in a byte. |
 | [GfxPacket_QueueRect](../functions/GfxPacket_QueueRect.md) | `0x140395698` | Takes the next 32-byte packet from the draw packet pool, fills it with a rectangle and a value and links it at the head of an ordering list. |
 | [Gpu_SetDepthState](../functions/Gpu_SetDepthState.md) | `0x1403D13C8` | Sets the depth state of the current draw: depth test on or off, depth write on or off and the compare function, packed into the low five bits of the thread's render-state word; nothing is written when the state is... |
 | [GraphicsRenderer_AppendShaderRecord](../functions/GraphicsRenderer_AppendShaderRecord.md) | `0x1403AA8BC` | Renderer vtable slot 8 (shared by SDFFontRenderer and FrequentUtilRenderer): appends a 16-byte record {r+24, 0} (the renderer's shader) to a caller-supplied vector. |
@@ -156,6 +157,7 @@ Functions: 251, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader p
 | [SceneUnit_ApplyStatusVisuals](../functions/SceneUnit_ApplyStatusVisuals.md) | `0x1401FAF54` | Applies a scene unit's status visual set / clear masks and redraws the pose. |
 | [SceneUnit_BuildFromQueueEntry](../functions/SceneUnit_BuildFromQueueEntry.md) | `0x14026EB74` | Builds the scene unit of one look queue entry: takes a scene-unit slot, claims the look pool record of the sprite, picks the palette row, loads the pool's palette and frames, sets the HD sheet slot and links the unit... |
 | [SceneUnit_BuildLightRequest](../functions/SceneUnit_BuildLightRequest.md) | `0x1402705E0` | Builds the 24-byte light request of a scene unit and hands it to CharaRender_UnitLight. |
+| [SceneUnit_BuildShadowQuad](../functions/SceneUnit_BuildShadowQuad.md) | `0x140261FCC` | Builds the four points of a scene unit's ground shadow. |
 | [SceneUnit_EntryById](../functions/SceneUnit_EntryById.md) | `0x1402EFF34` | Returns a scene unit entry of the selector scenes (564 bytes each at 0x1408E6CB0) by its id, or null. |
 | [SceneUnit_FillSpriteRecord](../functions/SceneUnit_FillSpriteRecord.md) | `0x1402C2520` | Builds a work record from the selector-scene unit entry named by the object's byte +180 and fills the object's sprite record (+188) with its preview shape. |
 | [SceneUnit_IsOnScreen](../functions/SceneUnit_IsOnScreen.md) | `0x1400CB780` | Tells whether a drawn unit is on the screen, by the place the old picture gave it. |

@@ -27,6 +27,10 @@ Sorts the Poachers' Den list (48-byte PoachListEntry records) by the sort type o
 - Reads: [PoachListEntry](../structs/PoachListEntry.md)
 - Writes: [PoachListEntry](../structs/PoachListEntry.md)
 
+## Referenced by
+
+- Called by: [PoachersDen_AfterProcess](PoachersDen_AfterProcess.md), [PoachersDen_AfterSale](PoachersDen_AfterSale.md), [PoachersDen_RouteInput](PoachersDen_RouteInput.md)
+
 ## Notes
 
 The entry offsets are those of the structure PoachListEntry. I: the flag is 1 for the buy list because the buy sort uses price and the sell sort sell_price.

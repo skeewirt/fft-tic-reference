@@ -28,6 +28,7 @@ Builds the scene unit of one look queue entry: takes a scene-unit slot, claims t
 - V: in load mode 1 (resume) it calls LookPool_ClaimForSprite(sprite) but takes the pool index from g_UnitLookPoolIndex[unit +444] (0x14026ED8D), not from the claim; the scene slot comes from g_UnitSceneSlotIndex[unit +444] (0x14026ECB5; none -> no build), the in-use flag is tested (0x14026ECFB) and the record is not linked again when it was in use (the `!v87` test before `*v13 = qword_140D3A410`). In mode 0 it takes the scene slot named by its slot argument (refused when a slot with that id is in use) and links it.
 - V: the queue entry layout: bytes +0 / +1 / +2 = x, y, layer, word +4 facing, +6 sprite, +8 palette, +0xA slot, qword +0x10 unit, dword +0x18 flag; the loader passes them in that order.
 - V (2026-12-26): the test for a wanted slot is a signed compare with 16 (0x14026EBEB). Battle_PlaceEntryUnits gives the unit's event number for it, so a unit whose event number is below 16 is drawn in the drawing slot of that number or not at all; Battle_BuildRosterTeam gives 0xFF, any free slot.
+- V (2026-12-27): the body's piece list (scene unit +0x238) starts with the colour 80 80 80 (0x14026F351).
 
 ## State touched
 

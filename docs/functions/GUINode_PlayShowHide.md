@@ -26,7 +26,7 @@ Plays a node's Show or Hide animation (default state names 'Show' and 'Hide'): s
 
 ## Referenced by
 
-- Called by: [AbilityCard_ShowAbility](AbilityCard_ShowAbility.md), [ConfirmWindow_BindByName](ConfirmWindow_BindByName.md), [ErrandDays_Set](ErrandDays_Set.md), [FacilityTop_BindNodes](FacilityTop_BindNodes.md), [Guild_ScreenAction](Guild_ScreenAction.md), [JobList_ApplyCellRecord](JobList_ApplyCellRecord.md), [TavernRumourPage_Show](TavernRumourPage_Show.md), [TavernTop_OnStateChange](TavernTop_OnStateChange.md), [WorldMapAgent_SetState](WorldMapAgent_SetState.md), [WorldMapBaseList_DrawRow](WorldMapBaseList_DrawRow.md), [WorldMapBaseList_SelectTab](WorldMapBaseList_SelectTab.md), [WorldMapNode_SetLocationState](WorldMapNode_SetLocationState.md), [sub_1402A20A4](sub_1402A20A4.md)
+- Called by: [AbilityCard_ShowAbility](AbilityCard_ShowAbility.md), [ConfirmWindow_BindByName](ConfirmWindow_BindByName.md), [ErrandDays_Set](ErrandDays_Set.md), [FacilityTop_BindNodes](FacilityTop_BindNodes.md), [Guild_ScreenAction](Guild_ScreenAction.md), [JobList_ApplyCellRecord](JobList_ApplyCellRecord.md), [PoachersDen_TopMenuStep](PoachersDen_TopMenuStep.md), [PoachersDen_TopOnState](PoachersDen_TopOnState.md), [TavernRumourPage_Show](TavernRumourPage_Show.md), [TavernTop_OnStateChange](TavernTop_OnStateChange.md), [WorldMapAgent_SetState](WorldMapAgent_SetState.md), [WorldMapBaseList_DrawRow](WorldMapBaseList_DrawRow.md), [WorldMapBaseList_SelectTab](WorldMapBaseList_SelectTab.md), [WorldMapNode_SetLocationState](WorldMapNode_SetLocationState.md), [sub_1402A20A4](sub_1402A20A4.md)
 
 ## Notes
 

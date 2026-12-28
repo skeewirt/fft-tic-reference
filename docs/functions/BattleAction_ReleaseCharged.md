@@ -25,6 +25,7 @@ Starts the next reaction a result left pending: finds a unit whose reaction word
 - V: on success it writes the reaction id to *reactionOut and returns the reacting unit's slot; with no pending reaction it writes 0 and returns -1.
 - V (seen live 2026-12-12): it can take a reaction out of the word (cleared at 0x140282F31) and still return -1 when building it fails: a Chemist's Counter Tackle (436) aimed at an adjacent ally attacker was cleared and refused every time. sub_140206344 then adds 1 to the action phase (dword_142FCE87C, 2 -> 3) and the reactions of that action end, for every unit, whatever other unit still holds a word.
 - V: for the pending reaction word 437 it reads the unit's tile terrain ability (0x140283105), sets the command to 17 (0x14028310E) and calls BattleAction_BuildUnitRequest (0x140283014) with command 17 and that ability; word 435 uses the unit's word +486 and 436 uses ability 147 with a different command.
+- V (2026-12-27): despite the name, what it carries out is a pending reaction (the word +0x1CE). A charge that is due goes through BattleAct_CheckUseAndPayMp.
 
 ## State touched
 

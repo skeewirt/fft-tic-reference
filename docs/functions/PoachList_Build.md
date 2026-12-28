@@ -15,6 +15,7 @@ Builds the poacher shop's list: one 48-byte entry for each poach id (1..96) with
 ## Behavior
 
 - V: for poach ids 1..96 with a non-zero count (unk_1411A7A1B), builds a 48-byte entry (see PoachListEntry): +0 item id (PoachItem +0x2C), +4 equipped count, +8 index, +16 total held, +24 poach id, +28 count, +32 PoachItem +0x24 (price), +36 PoachItem +0x28 (sell price), +40 new flag (unk_1411A7B3F).
+- V (2026-12-27): PoachersDen_AfterProcess and PoachersDen_AfterSale build the list again after a deal, the stock already lowered by PoachStock_Add.
 
 ## State touched
 
@@ -22,6 +23,7 @@ Builds the poacher shop's list: one 48-byte entry for each poach id (1..96) with
 
 ## Referenced by
 
+- Called by: [PoachersDen_AfterProcess](PoachersDen_AfterProcess.md), [PoachersDen_AfterSale](PoachersDen_AfterSale.md)
 - Observed behaviours: [PoachIdsPastNinetySixAreDropped](../behaviors/PoachIdsPastNinetySixAreDropped.md), [PoachListSortOrders](../behaviors/PoachListSortOrders.md), [PoachersDenNewFlags](../behaviors/PoachersDenNewFlags.md)
 
 ## Notes

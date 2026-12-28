@@ -18,7 +18,7 @@ Maps a glossary first key to its entry index (below 150).
 
 ## Referenced by
 
-- Called by: [LoreDictionary_ClearNewMarks](LoreDictionary_ClearNewMarks.md)
+- Called by: [LoreDictionary_ClearNewMarks](LoreDictionary_ClearNewMarks.md), [Lore_CheckNewMarks](Lore_CheckNewMarks.md)
 
 ## Open questions
 

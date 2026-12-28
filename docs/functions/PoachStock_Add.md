@@ -27,6 +27,7 @@ Adds count to the Poachers' Den stock of one poach id (at most 99) and keeps the
 
 ## Referenced by
 
+- Called by: [PoachersDen_AfterProcess](PoachersDen_AfterProcess.md), [PoachersDen_AfterSale](PoachersDen_AfterSale.md)
 - Observed behaviours: [PoachersDenFirstVisit](../behaviors/PoachersDenFirstVisit.md)
 
 ## Notes

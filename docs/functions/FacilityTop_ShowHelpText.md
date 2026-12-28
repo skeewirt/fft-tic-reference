@@ -21,6 +21,10 @@ Shows the help text of one left menu button in the facility top's text area.
 
 - Reads: [UIFFTOFacilityTopBase](../structs/UIFFTOFacilityTopBase.md), [MenuButtonSlot](../structs/MenuButtonSlot.md)
 
+## Referenced by
+
+- Called by: [PoachersDen_TopMenuStep](PoachersDen_TopMenuStep.md), [PoachersDen_TopOnState](PoachersDen_TopOnState.md)
+
 ## Open questions
 
 None recorded.

@@ -25,10 +25,11 @@ its CT increment.
   meaning is **?**.
 - V: `sub_140278FA8(unit, 3)` is the same guard used by the event/unit code for "unit is gone".
 - V (2026-12-26): phase 1 of Battle_TurnEngine asks for all 21 records on every pass (0x14030F362), before it looks at a unit's CT; the answer matters only for a unit with a CT above the highest so far or with bit 0x400 of +0x1F8 set. The function only reads.
+- V (2026-12-27): bit 0x40 of +0x1B4 means the unit is ridden: it gets no CT and its charge does not count down.
 
 ## Referenced by
 
-- Called by: [BattleTurn_EndEventCheck](BattleTurn_EndEventCheck.md), [Battle_TurnEngine](Battle_TurnEngine.md)
+- Called by: [BTurn_IsTurnClosed](BTurn_IsTurnClosed.md), [BattleTurn_EndEventCheck](BattleTurn_EndEventCheck.md), [Battle_TurnEngine](Battle_TurnEngine.md)
 
 ## Notes
 
@@ -36,4 +37,4 @@ The return value is a bit set, not an enum: the engine tests individual bits (`&
 
 ## Open questions
 
-The meaning of `sub_140278FA8`'s second argument (3) and of `unit[0x1B4] & 0x40`.
+The meaning of `sub_140278FA8`'s second argument (3).
