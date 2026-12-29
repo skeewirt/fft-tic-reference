@@ -17,6 +17,7 @@ Initialises the second task group: clears its task table and points its table, v
 - V: sets the second task table `off_140783088` to `unk_140D40AA0`, the event buffer pointer `qword_140D40A90` to `unk_140D3CD50` and the variable store `off_1407830D8` to `unk_140D40060`, which is the same store the first group uses.
 - V: clears the whole task table (0x8800 bytes, 17 blocks of 2048), sets the current index `dword_140D40948` to 0 and marks block 0 runnable (the flag at +144).
 - V: picks a per-language table from the language-info field and stores it in `qword_140D40950`, copies two blocks of default scene records, and initialises a 63-entry record array whose flag is set only for entries 24, 25 and 58.
+- V: sets the 16-bit state of the random source (`dword_142FF8284`, event variable 33 in SceneVar_Alu) to 0. Seen live 2026-12-29: a scene that draws got the same numbers in the same order each of the three times it ran.
 - V: called once from `sub_14020E578`.
 
 ## State touched

@@ -30,7 +30,7 @@ One event character sprite: a pose library of one character (or a prop set) for 
 - V (game data, 2026-12-07): the HD picture of block n (g2d entry EventSpriteHdTextures[n]) is 113,152 bytes: 512 x 442 pixels, 4 bits each, two a byte with the left pixel in the low nibble; rows 0..399 are the 256 x 200 picture at twice the size, in the same frame layout; rows 400..441 are filler (0, 15 or a few other values).
 - V (game data, 2026-12-07): the second entry EventSprite_LoadTask names (EventSpriteHdTextures[n] + 140) is all 0 for 136 of the 143 blocks; for blocks 41, 66, 80, 85, 88, 123 and 135 it holds data (113,152 or 226,304 bytes).
 - V (seen live 2026-12-07, Enhanced HD): a picture of one's own placed at +2432 of block 79's bytes, copied into a page, with the HD slots naming an entry that holds the same picture at twice the size, drew on a battle unit in HD frame by frame in the block's frame layout (frames 0xD2.. on the unit).
-- V (seen live 2026-12-06, the 143 pictures drawn with palette 0): nearly every block is the special poses of one named character (sitting, kneeling, lying, crying, wounded, praying, carried); a few hold props or marks: speech balloons (2), black silhouettes (16), letters (36), weapons (12, 13, 51, 127), books (128, 129), a chest (57), blood spray (110, 121) and a grid of numbers (131).
+- V (seen live 2026-12-06, the 143 pictures drawn with palette 0): nearly every block is the special poses of one named character (sitting, kneeling, lying, crying, wounded, praying, carried); a few hold props or marks: speech balloons (2), black silhouettes (16), letters (36), weapons (12, 13, 51, 127), books (128, 129), blood spray (110, 121) and a grid of numbers (131).
 
 ## Referenced by
 

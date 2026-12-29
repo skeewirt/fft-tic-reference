@@ -26,7 +26,7 @@ Evaluates one word of the battle trigger-condition list: the opcode and the next
 - V: ops 31 / 32 (0x1F / 0x20): the situation flag byte n = a2 of g_UserSituation (+152 + n when +16 bit 0 is set, else +72 + n): 31 is true when it is set, 32 when it is clear.
 - V: ops 33 / 34 (0x21 / 0x22): r = Unit_FindByCharacter(a2); 33: r >= 0 or r == -4; 34: r >= 0.
 - V: op 35 (0x23): a ScenePreview entry with key a2 exists and has a slot below 21.
-- V: op 37 (0x25): any scene object whose preview unit has +79 == a3, +80 == a4, +81 >> 7 == a5 and byte +4 == a2.
+- V: op 37 (0x25): any scene object whose preview unit has +79 == a3, +80 == a4, +81 >> 7 == a5 and byte +4 == a2 (+4 is the colour row of the unit's look, from byte +0x17 of its entry; not its side: a treasure chest listed as a unit has one too).
 - V: any other opcode (2, 3, 9, 10, 12..21, 23, 26, 27, 36, 38, 39 ...): false.
 
 ## State touched
@@ -47,4 +47,4 @@ Reads SceneVar, g_PreviewUnitTable (0x141853CE0, 21 x 512), g_UserSituation and 
 
 ## Open questions
 
-? what unit byte +4 is (op 37 compares it with a CharaControlId byte that is 0 in the stock rows); ? who acts on GlobalWork +108.
+? who acts on GlobalWork +108.
