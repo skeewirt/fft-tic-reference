@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 821, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94.
+Functions: 822, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94.
 
-## Functions (821)
+## Functions (822)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -498,6 +498,7 @@ Functions: 821, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [ErrorBanner_Show](../functions/ErrorBanner_Show.md) | `0x14015293C` | Shows a battle refusal message as the timed red banner. |
 | [EventPreview_RunJobChangeScreen](../functions/EventPreview_RunJobChangeScreen.md) | `0x140214828` | Opens the in-battle job change screen (the two-figure 'before / after' view) when two battle units carry the job-change flags, and runs it to its end. |
 | [EventUnitStatus_DispatchActiveIcons](../functions/EventUnitStatus_DispatchActiveIcons.md) | `0x140241080` | For one preview unit of an event scene, sends the status icon updater a message for every status the unit currently has. |
+| [EventUnitStatus_PutBack](../functions/EventUnitStatus_PutBack.md) | `0x14024138C` | When an event script in a battle ends (or an instruction asks for it), gives a unit back what EventUnitStatus_SaveAndHide stored: its statuses, HP, side and counters. |
 | [EventUnitStatus_SaveAndHide](../functions/EventUnitStatus_SaveAndHide.md) | `0x140241128` | For an event scene, saves the status state of a unit into the event unit store and clears the statuses the scene must not show. |
 | [EventView_ReadCamera](../functions/EventView_ReadCamera.md) | `0x14023A7AC` | Copies where the battle camera is into the event view state (event variables 26 to 32), so that an event's camera moves start from there. |
 | [FacilityVoice_PickLine](../functions/FacilityVoice_PickLine.md) | `0x1401D8E90` | Rolls a facility voice line from a FacilityVoicePattern row: each entry of the row's list has a percent chance. |

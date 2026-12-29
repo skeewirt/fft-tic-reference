@@ -27,12 +27,12 @@ Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS:
 |---|---|
 | [Ability data](docs/areas/ability-data.md) | Functions: 6, Structures: 12, Registries: 2, Flows: 1, Observed behaviours: 9, Tables: 14 |
 | [Application and startup](docs/areas/app-startup.md) | Functions: 76, Structures: 6, Globals: 2, Registries: 1, Flows: 9, Observed behaviours: 7, Tables: 3 |
-| [Battle](docs/areas/battle.md) | Functions: 821, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94 |
+| [Battle](docs/areas/battle.md) | Functions: 822, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94 |
 | [Data access](docs/areas/data.md) | Functions: 62, Structures: 112, Globals: 2, Registries: 4, File formats: 7, Flows: 3, Observed behaviours: 24, Tables: 116 |
 | [Display](docs/areas/display.md) | Functions: 3, Structures: 5, Tables: 5 |
 | [Errands](docs/areas/errands.md) | Functions: 41, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tables: 11 |
 | [Event commands](docs/areas/event-commands.md) | Functions: 59 |
-| [Event system](docs/areas/event-system.md) | Functions: 388, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29 |
+| [Event system](docs/areas/event-system.md) | Functions: 387, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29 |
 | [Battle formulas](docs/areas/formulas.md) | Functions: 162, Globals: 2, Observed behaviours: 7 |
 | [Graphics](docs/areas/graphics.md) | Functions: 253, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 7, Flows: 7, Observed behaviours: 86, Tables: 47 |
 | [Input](docs/areas/input.md) | Functions: 33, Structures: 12, Globals: 1, Registries: 4, Flows: 1, Observed behaviours: 3, Tables: 9 |

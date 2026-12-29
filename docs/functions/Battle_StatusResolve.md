@@ -3,7 +3,7 @@
 - **Address:** `0x14030C87C`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `int64 Battle_StatusResolve(int slot, unsigned int mode)`
-- **Callers:** Battle_ApplyActionResult (three calls), sub_140271AC0; also started through the scene callback slot by sub_14024138C and EventUnitStatus_SetBit
+- **Callers:** Battle_ApplyActionResult (three calls), sub_140271AC0; also started through the scene callback slot by EventUnitStatus_PutBack and EventUnitStatus_SetBit
 - **Callees:** Mem_CopyChecked, Status_FilterPendingSets, Battle_StatusRefresh, Battle_StatusApply
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -28,7 +28,7 @@ Applies the pending status adds and removes of one battle unit: filters them, cl
 
 ## Referenced by
 
-- Called by: [Battle_ApplyActionResult](Battle_ApplyActionResult.md), [EventUnitStatus_SetBit](EventUnitStatus_SetBit.md), [sub_140271AC0](sub_140271AC0.md)
+- Called by: [Battle_ApplyActionResult](Battle_ApplyActionResult.md), [EventUnitStatus_PutBack](EventUnitStatus_PutBack.md), [EventUnitStatus_SetBit](EventUnitStatus_SetBit.md), [sub_140271AC0](sub_140271AC0.md)
 - Observed behaviours: [AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget](../behaviors/AnActionEarnsExpAndJpOnlyWhenItChangedItsTarget.md), [CrystalStatusMakesACrystalFromAnyUnit](../behaviors/CrystalStatusMakesACrystalFromAnyUnit.md), [EventViewerReplayBattle](../behaviors/EventViewerReplayBattle.md), [StatusBitWritersAndTheRemovalPath](../behaviors/StatusBitWritersAndTheRemovalPath.md), [StatusLoopsInflictCopyAndBattleTableLifetime](../behaviors/StatusLoopsInflictCopyAndBattleTableLifetime.md), [StatusesAreFortyBitSetsInEightRegions](../behaviors/StatusesAreFortyBitSetsInEightRegions.md)
 
 ## Notes

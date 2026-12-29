@@ -3,7 +3,7 @@
 - **Address:** `0x14027294C`
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `void EventUnitStatus_RefreshNode(int16_t slot)`
-- **Callers:** EventUnitBlock_RunTask (call at 0x140235EA4); EventScript_Run (call at 0x14023C629); sub_14024138C (call at 0x140241697); EventUnitStatus_RunMembers (call at 0x1402417CD); EventUnitStatus_ApplyTask (calls at 0x1402419F6, 0x140241A65 and 0x140241B29). It is also stored as the callback at 0x140235E91, 0x14023C615, 0x14023C83B, 0x14023CAAF, 0x140241673, 0x1402417B8, 0x1402419DF, 0x140241A4F and 0x140241B16.
+- **Callers:** EventUnitBlock_RunTask (call at 0x140235EA4); EventScript_Run (call at 0x14023C629); EventUnitStatus_PutBack (call at 0x140241697); EventUnitStatus_RunMembers (call at 0x1402417CD); EventUnitStatus_ApplyTask (calls at 0x1402419F6, 0x140241A65 and 0x140241B29). It is also stored as the callback at 0x140235E91, 0x14023C615, 0x14023C83B, 0x14023CAAF, 0x140241673, 0x1402417B8, 0x1402419DF, 0x140241A4F and 0x140241B16.
 - **Callees:** SceneObject_FindBySlot, `sub_1401FAF54`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -27,7 +27,7 @@ The unit-end callback installed by the 0x92 status paths: finds the unit node fo
 
 ## Referenced by
 
-- Called by: [EventUnitStatus_ApplyTask](EventUnitStatus_ApplyTask.md), [EventUnitStatus_RunMembers](EventUnitStatus_RunMembers.md), [sub_14024138C](sub_14024138C.md)
+- Called by: [EventUnitStatus_ApplyTask](EventUnitStatus_ApplyTask.md), [EventUnitStatus_PutBack](EventUnitStatus_PutBack.md), [EventUnitStatus_RunMembers](EventUnitStatus_RunMembers.md)
 - Called by event opcodes: [0x92](../opcodes/README.md)
 
 ## Notes
