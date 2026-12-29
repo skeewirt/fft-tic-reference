@@ -64,7 +64,7 @@ Functions: 387, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flo
 | [EventIdDatabase_Construct](../functions/EventIdDatabase_Construct.md) | `0x1401DBFF8` | Constructor of the EventIdDatabase object kept in qword_143CD9DF0 (created in sub_1400B2738). |
 | [EventIdDatabase_GetScenario](../functions/EventIdDatabase_GetScenario.md) | `0x1401DC2B8` | Returns the ScenarioId row key of an event number. |
 | [EventIdDatabase_HasScenario](../functions/EventIdDatabase_HasScenario.md) | `0x1401DC240` | Tells whether an event number has a ScenarioId row. |
-| [EventLookSet_Select](../functions/EventLookSet_Select.md) | `0x1402459E0` | Makes one of the eight generic look sets the active pool for an event's placeholder actors. |
+| [EventLookSet_Select](../functions/EventLookSet_Select.md) | `0x1402459E0` | Chooses the set of eight portraits an event's balloons can show in place of their speakers' own. |
 | [EventMapTitle_DrawSweep](../functions/EventMapTitle_DrawSweep.md) | `0x140302318` | Builds four 184-byte map-title draw records for one sweep value into a 736-byte buffer and links them into the draw list; the layout argument (0 or 1) chooses the record variant and the link order. |
 | [EventMapTitle_LoadTexture](../functions/EventMapTitle_LoadTexture.md) | `0x140302B68` | Loads the map-title texture file chosen by scene variable 51 (maptitle_%03d.tex) into a 10,240-byte buffer, unless the enhanced-build test says it is not needed; the 0x91 handler calls it before starting the sweep task. |
 | [EventMapTitle_SweepTask](../functions/EventMapTitle_SweepTask.md) | `0x14030299C` | The task started by event opcode 0x91: runs three sweeps of a 0-to-255 value over frames (up, hold at 255, sweep again with the second layout), one draw and one frame per value, using the operand 3 step, and ends... |
@@ -559,7 +559,7 @@ Functions: 387, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flo
 |---|---|---|---|---|
 | [CalendarTrackedDates](../tables/CalendarTrackedDates.md) | Executable |  | 64 rows of 2 bytes | Month and day of 63 tracked dates; slot 0 is the player's date from event variables 95 and 96. |
 | [EventCommandHandlers](../tables/EventCommandHandlers.md) | Executable |  | 54 rows of 8 bytes | Handler registry read by EventCmd_Run: one function pointer per event command. |
-| [EventGenericLookSets](../tables/EventGenericLookSets.md) | Executable |  | 8 rows of 32 bytes | Eight sets of generic sprite sheets that event scenes give to their placeholder actors. |
+| [EventGenericLookSets](../tables/EventGenericLookSets.md) | Executable |  | 8 rows of 32 bytes | Eight sets of eight portraits a speech balloon can show in place of its speaker's own. |
 | [EventOperandLengths](../tables/EventOperandLengths.md) | Executable |  | 256 rows of 1 byte | Operand byte count of every event script opcode; the instruction length reader and three other event functions use it. |
 | [EventPanelRowsDefault](../tables/EventPanelRowsDefault.md) | Executable (initialised data) |  | 14 rows of 56 bytes | Event panel rows used by the 0x7D event task, for every language except language 0. |
 | [EventPanelRowsLanguage0](../tables/EventPanelRowsLanguage0.md) | Executable (initialised data) |  | 14 rows of 56 bytes | Event panel rows for language 0. |

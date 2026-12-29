@@ -14,7 +14,7 @@ One row of the EventGenericLookSets table.
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="look[8]"></a>`0x0` | look[8] | `bytes[32]` | V | sprite sheet id for generic event actor slots 0..7 (u32 each) |
+| <a id="look[8]"></a>`0x0` | look[8] | `bytes[32]` | V | face numbers of the portraits 1 to 8 (u32 each) |
 
 ## Referenced by
 

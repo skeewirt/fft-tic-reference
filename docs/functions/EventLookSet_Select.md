@@ -10,15 +10,16 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Makes one of the eight generic look sets the active pool for an event's placeholder actors.
+Chooses the set of eight portraits an event's balloons can show in place of their speakers' own.
 
 ## Behavior
 
-- V: copies 32 bytes (eight sprite sheet ids) of the set from the generic look set table (0x1407141E0) into the active pool (0x1437A1348).
+- V: copies 32 bytes (eight face numbers) of the set from the table EventGenericLookSets (0x1407141E0) into the active set (0x1437A1348), which EventBalloon_FaceOfUnit reads.
 - V: an id above 7 fills the pool from a default constant instead.
 
 ## Referenced by
 
+- Called by event opcodes: [0x50](../opcodes/README.md)
 - Reads tables: [EventGenericLookSets](../tables/EventGenericLookSets.md)
 
 ## Open questions

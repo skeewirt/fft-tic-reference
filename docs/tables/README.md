@@ -125,7 +125,7 @@ Where the game keeps its data tables, NXD files and the fixed tables inside the 
 | [ErrandTreasureMilestones](ErrandTreasureMilestones.md) | Executable |  | 8 rows of 1 byte | Treasure-count milestones of the artefact pool (rising from 1 to 31); event variables 801.. are the counters. |
 | [ErrandTreasureMilestones2](ErrandTreasureMilestones2.md) | Executable |  | 8 rows of 1 byte | Treasure-count milestones of the second pool (rising from 1 to 16). |
 | [EventCommandHandlers](EventCommandHandlers.md) | Executable |  | 54 rows of 8 bytes | Handler registry read by EventCmd_Run: one function pointer per event command. |
-| [EventGenericLookSets](EventGenericLookSets.md) | Executable |  | 8 rows of 32 bytes | Eight sets of generic sprite sheets that event scenes give to their placeholder actors. |
+| [EventGenericLookSets](EventGenericLookSets.md) | Executable |  | 8 rows of 32 bytes | Eight sets of eight portraits a speech balloon can show in place of its speaker's own. |
 | [EventMenuNodesDefault](EventMenuNodesDefault.md) | Executable (initialised data) |  | 63 rows of 88 bytes | Legacy menu node array of the event task group, default language. |
 | [EventMenuNodesLanguage0](EventMenuNodesLanguage0.md) | Executable (initialised data) |  | 63 rows of 88 bytes | Legacy menu node array of the event task group, language 0 (63 nodes of 88 bytes, mutable at run time). |
 | [EventMenuNodesLanguage2](EventMenuNodesLanguage2.md) | Executable (initialised data) |  | 63 rows of 88 bytes | Legacy menu node array of the event task group, language 2. |
