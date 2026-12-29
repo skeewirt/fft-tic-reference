@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3616 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3617 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -324,6 +324,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleTask_Slot13Entry](BattleTask_Slot13Entry.md) | `0x140229D24` | [Battle](../areas/battle.md) | One battle scene task, started as slot 13 by the battle program records 2, 3 and 6: refreshes scene state, seeds the panel counters and hands the slot to the mode-0 (actor-side) variant of the alternate battle unit... |
 | [BattleTask_StatusPanelMode3](BattleTask_StatusPanelMode3.md) | `0x140229D84` | [Battle](../areas/battle.md) | A battle display task: refreshes the scene and starts the alternate unit status panel in mode 3 (the second target-side panel). |
 | [BattleTask_TargetForecastPanel](BattleTask_TargetForecastPanel.md) | `0x14022A024` | [Battle](../areas/battle.md) | Scene task entry for the battle status panel's target variant B: waits for the acting-unit panel task, refreshes the target's layout, projects the target's HP/MP from the pending result and tail-calls... |
+| [BattleTile_FromFacingOffset](BattleTile_FromFacingOffset.md) | `0x14030D3F0` | [Battle](../areas/battle.md) | The tile that lies at an offset from a unit, the offset turned with the unit's facing, and which of the tile's two levels is meant. |
 | [BattleTurn_BuildStartVoice](BattleTurn_BuildStartVoice.md) | `0x140205498` | [Battle](../areas/battle.md) | Builds the voice request of a unit's turn start; returns 0 when there is to be no voice. |
 | [BattleTurn_EndEventCheck](BattleTurn_EndEventCheck.md) | `0x140204B78` | [Event system](../areas/event-system.md) | The battle's event check at the end of a unit's turn: probes the battle's end check and starts the event it parks, else lets the battle go on to the next turn. |
 | [BattleTurn_EnterNextStep](BattleTurn_EnterNextStep.md) | `0x140203FDC` | [Battle](../areas/battle.md) | Sets battle state 37, the step that decides what follows a unit's turn step (its command menu again, the AI's next step or the end of the turn), and refreshes the selected unit. |

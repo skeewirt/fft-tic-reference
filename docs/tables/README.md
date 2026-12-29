@@ -559,7 +559,7 @@ Where the game keeps its data tables, NXD files and the fixed tables inside the 
 | [PrimeNumbers](PrimeNumbers.md) | Executable |  | 54 rows of 1 byte | Primes below 256. |
 | [RandomEncounters](RandomEncounters.md) | Executable (initialised data) |  | 57 rows of 24 bytes | Random encounters: per battleground and arrival road, the chance and formations by story progress. |
 | [RangeRowMasks](RangeRowMasks.md) | Executable |  | 8 rows of 2 bytes | Bit-run masks (a triangle) used to build the diamond of the range overlay; 8 distances. |
-| [ReactionGates](ReactionGates.md) | Executable |  | 32 bytes | One byte per reaction id: the reaction executor refuses an id whose byte has 1 in its low two bits. |
+| [ReactionGates](ReactionGates.md) | Executable |  | 32 bytes | One byte per reaction id: the kind of result (low two bits), whether it lands on the unit itself (0x04) or on its action's own targets (0x08), whether it is only shown (0x10) or sets off an action (0x20). |
 | [RecordBlockSectors](RecordBlockSectors.md) | Executable |  | 93 rows of 4 bytes | Sector start of each block of a packed data file that event commands load. |
 | [RecordBlockSectors767](RecordBlockSectors767.md) | Executable (initialised data) |  | 115 rows of 4 bytes | Sector starts of 114 blocks of 16 sectors (32 KiB) of a second packed file; block 112 is empty. |
 | [ResultLabelScaleCurves](ResultLabelScaleCurves.md) | Executable |  | 10 blocks of 16 bytes | The scale curves of the battle result label pop-in: 16-bit fixed point (4096 = full size), read two blocks at a time as 16 frames. |

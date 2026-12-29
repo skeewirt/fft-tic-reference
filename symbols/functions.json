@@ -4590,6 +4590,24 @@
       },
       "doc": "docs/functions/BattleTask_TargetForecastPanel.md"
     },
+    "BattleTile_FromFacingOffset": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:2c14fcf528acfb45d022aa47a33e9e13e4319e96ad6932cb12cf329860dc0138",
+            "size": 335
+          },
+          "nargs": 7,
+          "rva": "0x30d3f0",
+          "size": 335
+        }
+      },
+      "doc": "docs/functions/BattleTile_FromFacingOffset.md"
+    },
     "BattleTurn_BuildStartVoice": {
       "area": "battle",
       "builds": {

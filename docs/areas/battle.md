@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 820, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94.
+Functions: 821, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94.
 
-## Functions (820)
+## Functions (821)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -234,6 +234,7 @@ Functions: 820, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [BattleTask_Slot13Entry](../functions/BattleTask_Slot13Entry.md) | `0x140229D24` | One battle scene task, started as slot 13 by the battle program records 2, 3 and 6: refreshes scene state, seeds the panel counters and hands the slot to the mode-0 (actor-side) variant of the alternate battle unit... |
 | [BattleTask_StatusPanelMode3](../functions/BattleTask_StatusPanelMode3.md) | `0x140229D84` | A battle display task: refreshes the scene and starts the alternate unit status panel in mode 3 (the second target-side panel). |
 | [BattleTask_TargetForecastPanel](../functions/BattleTask_TargetForecastPanel.md) | `0x14022A024` | Scene task entry for the battle status panel's target variant B: waits for the acting-unit panel task, refreshes the target's layout, projects the target's HP/MP from the pending result and tail-calls... |
+| [BattleTile_FromFacingOffset](../functions/BattleTile_FromFacingOffset.md) | `0x14030D3F0` | The tile that lies at an offset from a unit, the offset turned with the unit's facing, and which of the tile's two levels is meant. |
 | [BattleTurn_BuildStartVoice](../functions/BattleTurn_BuildStartVoice.md) | `0x140205498` | Builds the voice request of a unit's turn start; returns 0 when there is to be no voice. |
 | [BattleTurn_EnterNextStep](../functions/BattleTurn_EnterNextStep.md) | `0x140203FDC` | Sets battle state 37, the step that decides what follows a unit's turn step (its command menu again, the AI's next step or the end of the turn), and refreshes the selected unit. |
 | [BattleTurn_ReturnToMenu](../functions/BattleTurn_ReturnToMenu.md) | `0x140202864` | Leaves a sub-step of a turn: the view and the control go back to the acting unit. |
@@ -986,7 +987,7 @@ Functions: 820, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [g_MoveTerrainCostSets](../globals/g_MoveTerrainCostSets.md) | `0x14067F5B0` | `uint8[6][64]` | Six constant cost sets by terrain type: walking, open (Fly / Teleport), float, water (two modes), one more water mode, lava walking. |
 | [g_MoveTileFlags](../globals/g_MoveTileFlags.md) | `0x141882880` | `uint8[512]` | Per-tile flag byte of the move-range builder: 0x01 frontier, 0x02 one-axis slope, 0x04 occupied, 0x08 unit that can be stepped onto, 0x10 standable, 0x20 mountable ally, 0x40 steep, 0x80 blocked. |
 | [g_PostBattleCalc](../globals/g_PostBattleCalc.md) | `0x143CDA750` | `PostBattleCalc *` | Pointer to the PostBattleCalc object of the running battle: 106 per-formula post-processing rows. |
-| [g_ReactionGateTable](../globals/g_ReactionGateTable.md) | `0x14067F730` | `uint8[32]` | One byte per reaction id 422..453: the reaction executor refuses (returns 0 at once) an id whose byte has 1 in its low two bits. |
+| [g_ReactionGateTable](../globals/g_ReactionGateTable.md) | `0x14067F730` | `uint8[32]` | How the game carries out each reaction, one byte per reaction id 422..453: what kind of result it has, whom it lands on, whether it is only shown, whether it sets off an action. |
 | [g_RefinedEffectTexturesOn](../globals/g_RefinedEffectTexturesOn.md) | `0x142E801FC` | `int` | Non-zero when the refined effect textures are on; with it the effects whose RefinedVFXTexture own_texture byte is set use their own texture. |
 | [g_SceneTaskSlots](../globals/g_SceneTaskSlots.md) | `0x14114B150` | `uint8[1512]` | Nine scene-task data records of 0xA8 bytes, parsed from u16 token streams during the battle map setup and captured in a kind-1 snapshot. |
 | [g_StatusGroupMasks](../globals/g_StatusGroupMasks.md) | `0x1411A6A70` | `uint8[10][5]` | The ten party-wide status group masks, five bytes each: a group test ANDs these bytes against the unit status bytes at +0x61..+0x65. |
@@ -1320,7 +1321,7 @@ Functions: 820, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [NxdDataSortieConfirm](../tables/NxdDataSortieConfirm.md) | NXD file | 54 | 375 rows of 48 bytes | Sortie confirmation screens (375): map link, UI text keys for event, max units and threat rating. |
 | [PopupBounceCurve](../tables/PopupBounceCurve.md) | Executable |  | 13 rows of 2 bytes | Arc of offsets for a bouncing pop-up over 13 frames. |
 | [RangeRowMasks](../tables/RangeRowMasks.md) | Executable |  | 8 rows of 2 bytes | Bit-run masks (a triangle) used to build the diamond of the range overlay; 8 distances. |
-| [ReactionGates](../tables/ReactionGates.md) | Executable |  | 32 bytes | One byte per reaction id: the reaction executor refuses an id whose byte has 1 in its low two bits. |
+| [ReactionGates](../tables/ReactionGates.md) | Executable |  | 32 bytes | One byte per reaction id: the kind of result (low two bits), whether it lands on the unit itself (0x04) or on its action's own targets (0x08), whether it is only shown (0x10) or sets off an action (0x20). |
 | [ResultLabelScaleCurves](../tables/ResultLabelScaleCurves.md) | Executable |  | 10 blocks of 16 bytes | The scale curves of the battle result label pop-in: 16-bit fixed point (4096 = full size), read two blocks at a time as 16 frames. |
 | [SceneTaskSlots](../tables/SceneTaskSlots.md) | Executable (filled at run time) |  | 1512 entries of 1 byte | Nine scene-task data records of 0xA8 bytes, parsed from u16 token streams during the battle map setup and captured in a kind-1 snapshot. |
 | [ScriptedActorPresets](../tables/ScriptedActorPresets.md) | Executable |  | 6 rows of 8 bytes | Corner weld list of battle map 50: a null-terminated list of 6 record pointers; each record welds a map quad corner to a map triangle vertex (not unit presets). |
