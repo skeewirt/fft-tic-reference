@@ -2,13 +2,13 @@
 
 Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS: The Ivalice Chronicles** (`FFT_enhanced.exe`): functions, runtime structures, globals, registries, shaders, render targets, file formats, flows and observed behaviours, every fact tagged by how it was established.
 
-6379 records in 12 kinds; 3615 functions.
+6380 records in 12 kinds; 3616 functions.
 
 ## By kind
 
 | Kind | Records | What it covers |
 |---|---|---|
-| [Functions](docs/functions/README.md) | 3615 | Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes. |
+| [Functions](docs/functions/README.md) | 3616 | Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes. |
 | [Event opcodes](docs/opcodes/README.md) | 242 | The event script language: one flat data record per opcode (format: docs/guides/opcodes-format.md). Index page only; the records are the documentation. |
 | [Structures](docs/structs/README.md) | 635 | Runtime records: objects and blocks the game keeps in memory, field by field, with who writes and who reads each field. |
 | [Globals](docs/globals/README.md) | 421 | Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json). |
@@ -32,7 +32,7 @@ Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS:
 | [Display](docs/areas/display.md) | Functions: 3, Structures: 5, Tables: 5 |
 | [Errands](docs/areas/errands.md) | Functions: 39, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tables: 11 |
 | [Event commands](docs/areas/event-commands.md) | Functions: 59 |
-| [Event system](docs/areas/event-system.md) | Functions: 386, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29 |
+| [Event system](docs/areas/event-system.md) | Functions: 387, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29 |
 | [Battle formulas](docs/areas/formulas.md) | Functions: 162, Globals: 2, Observed behaviours: 7 |
 | [Graphics](docs/areas/graphics.md) | Functions: 253, Structures: 69, Globals: 14, Registries: 5, Shaders: 9, Shader programs: 4, Render targets: 8, File formats: 7, Flows: 7, Observed behaviours: 86, Tables: 47 |
 | [Input](docs/areas/input.md) | Functions: 33, Structures: 12, Globals: 1, Registries: 4, Flows: 1, Observed behaviours: 3, Tables: 9 |

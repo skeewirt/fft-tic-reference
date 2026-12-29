@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 386, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29.
+Functions: 387, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29.
 
-## Functions (386)
+## Functions (387)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -31,6 +31,7 @@ Functions: 386, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flo
 | [Errand_IsAnnounced](../functions/Errand_IsAnnounced.md) | `0x1402EDF58` | Whether a new errand is told to the player. |
 | [Errand_NotifyNew](../functions/Errand_NotifyNew.md) | `0x1402EDF94` | Counts the errands a town the player knows has begun to offer and queues the message about them. |
 | [EventAngle_Quantize](../functions/EventAngle_Quantize.md) | `0x140240408` | Stores a copy of an angle rounded down to a multiple of 4096 in a global, for angles from -16384 to 16383. |
+| [EventBalloon_FaceOfUnit](../functions/EventBalloon_FaceOfUnit.md) | `0x140221798` | The face number and colour an event balloon shows beside its text. |
 | [EventBalloon_MeasureWidth](../functions/EventBalloon_MeasureWidth.md) | `0x140221C00` | Works out the width of an event balloon. |
 | [EventBalloon_StartTyping](../functions/EventBalloon_StartTyping.md) | `0x1402F0E04` | Starts the typing of a balloon record (EventBalloonRecord). |
 | [EventBalloon_TypeStep](../functions/EventBalloon_TypeStep.md) | `0x1402F0E68` | One step of the typing of a balloon record. |

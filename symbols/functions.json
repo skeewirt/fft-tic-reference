@@ -15998,6 +15998,24 @@
       },
       "doc": "docs/functions/EventAngle_Quantize.md"
     },
+    "EventBalloon_FaceOfUnit": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:e221c552786a3fcdf1bb0270f050310d7a615cb030608adb5ee6687f57000c5c",
+            "insn_count": 48,
+            "mnemonics": "sha256:ae0bcf9867711eaf797daa8ac9b2bf8997efafeaeff2df1f05a2a8d7c9ac956b",
+            "size": 505
+          },
+          "nargs": 3,
+          "rva": "0x221798",
+          "size": 505
+        }
+      },
+      "doc": "docs/functions/EventBalloon_FaceOfUnit.md"
+    },
     "EventBalloon_MeasureWidth": {
       "area": "event-system",
       "builds": {

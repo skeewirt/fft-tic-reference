@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3615 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3616 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -895,6 +895,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [ErrandUnitPick_Open](ErrandUnitPick_Open.md) | `0x14036D084` | [Errands](../areas/errands.md) | Opens the unit picker of an errand. |
 | [ErrorBanner_Show](ErrorBanner_Show.md) | `0x14015293C` | [Battle](../areas/battle.md) | Shows a battle refusal message as the timed red banner. |
 | [EventAngle_Quantize](EventAngle_Quantize.md) | `0x140240408` | [Event system](../areas/event-system.md) | Stores a copy of an angle rounded down to a multiple of 4096 in a global, for angles from -16384 to 16383. |
+| [EventBalloon_FaceOfUnit](EventBalloon_FaceOfUnit.md) | `0x140221798` | [Event system](../areas/event-system.md) | The face number and colour an event balloon shows beside its text. |
 | [EventBalloon_MeasureWidth](EventBalloon_MeasureWidth.md) | `0x140221C00` | [Event system](../areas/event-system.md) | Works out the width of an event balloon. |
 | [EventBalloon_StartTyping](EventBalloon_StartTyping.md) | `0x1402F0E04` | [Event system](../areas/event-system.md) | Starts the typing of a balloon record (EventBalloonRecord). |
 | [EventBalloon_TypeStep](EventBalloon_TypeStep.md) | `0x1402F0E68` | [Event system](../areas/event-system.md) | One step of the typing of a balloon record. |

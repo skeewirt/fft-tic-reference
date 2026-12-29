@@ -4,7 +4,7 @@
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `int64_t EventBalloon_MeasureWidth(int64_t a1, int64_t a2, int64_t a3, uint32_t a4)`
 - **Callers:** EventMessage_ShowBalloon
-- **Callees:** MessageGroup_FindByLine, EventText_GetLine, EventRef_ResolveSlot, SceneObject_FindBySlot, Unit_ScreenSpan
+- **Callees:** MessageGroup_FindByLine, EventBalloon_FaceOfUnit, EventText_GetLine, EventRef_ResolveSlot, SceneObject_FindBySlot, Unit_ScreenSpan
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -20,7 +20,7 @@ Works out the width of an event balloon.
 
 ## State touched
 
-- Calls: [MessageGroup_FindByLine](MessageGroup_FindByLine.md), [EventText_GetLine](EventText_GetLine.md), [EventRef_ResolveSlot](EventRef_ResolveSlot.md), [SceneObject_FindBySlot](SceneObject_FindBySlot.md), [Unit_ScreenSpan](Unit_ScreenSpan.md)
+- Calls: [MessageGroup_FindByLine](MessageGroup_FindByLine.md), [EventBalloon_FaceOfUnit](EventBalloon_FaceOfUnit.md), [EventText_GetLine](EventText_GetLine.md), [EventRef_ResolveSlot](EventRef_ResolveSlot.md), [SceneObject_FindBySlot](SceneObject_FindBySlot.md), [Unit_ScreenSpan](Unit_ScreenSpan.md)
 
 ## Open questions
 
