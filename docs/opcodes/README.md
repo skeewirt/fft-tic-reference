@@ -82,7 +82,7 @@ The event script language: one flat data record per opcode (format: docs/guides/
 | `0x49` | StartParallelBlockC | 0 | V | Starts a task that runs the instructions that follow, and continues the main script at the next 0x4A instruction, skipping the instructions between. |
 | `0x4A` | EndParallelBlockC | 0 | V | Does nothing when executed; it is the end marker of the block that opcode 0x49 starts. |
 | `0x4B` | WaitForNoTaskTag14 | 0 | V | Waits one frame at a time until no task other than the running one has tag 14. |
-| `0x4C` |  | 2 | V | Stores the operand in a 16-bit global, waits two frames, then calls a helper that resets a set of globals. |
+| `0x4C` | LoadMapWithUnits | 2 | V | Loads another battle map in the middle of a scene, with new units: EventScene_ServiceRequests takes the number as g_BattleMapId and sets g_BattleState 56, which fades out and then runs the battle load from its start... |
 | `0x4D` | StartScreenFade | 1 | I | Stores the operand in a 16-bit global and waits two frames (no wait in one event); the scene's per-frame service then puts the battle state machine in state 58 with a step of 256 divided by the operand. |
 | `0x4E` | SetUnitByte792 | 3 | V | Resolves operand 1 to a unit slot and, if the scene object exists, writes operand 3 into the object's byte at +792 (0x318). |
 | `0x4F` |  | 1 | V | Stores the operand in a 16-bit global, waits two frames, then waits until another 16-bit global is zero. |
