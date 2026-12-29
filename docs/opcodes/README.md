@@ -176,12 +176,12 @@ The event script language: one flat data record per opcode (format: docs/guides/
 | `0xA7` | SetEntryStateById | 4 | V | Sets the state byte to 4 for every entry in the global object's entry list whose id equals the operand, passing each matching entry's resource pointer to a helper first when one is held. |
 | `0xA8` | SetUnitPalette | 6 | V | If the unit exists, stores the low byte of the operand in the unit's byte +343, then calls SceneUnit_BuildPalette, which builds 16 packed 15-bit palette words from the table 302 row for that byte and passes them with... |
 | `0xA9` | SetUnitFlag12C | 6 | V | If the unit exists, stores the low byte of the operand in the unit's byte +345, clears bit 0x40 of the unit's byte +300, and sets that bit to bit 0 of byte +8 of the table 305 row for that key when the row exists. |
-| `0xAA` | SetUiFlag46 | 1 | V | Sets a one-byte flag of a global object to 1 when the operand is nonzero, otherwise to 0. |
+| `0xAA` | SetUiFlag46 | 1 | V | Keeps the row of buttons at the bottom of the scene on the screen (not 0), or lets it go five seconds after the last input (0). |
 | `0xAB` | ShowPanelAndWait | 4 | V | Only when the enhanced-edition flag is 1, starts a task and stores the operand in its record; otherwise does nothing. |
 | `0xAC` | RunSubquestPanel | 4 | V | Creates a sub-quest UI panel object holding the operand, waits until input key 0x15, 0x1A or 0x1B is active, then releases the panel, waits for its hide state to end, and resets the interface flags it set on entry. |
 | `0xAD` | CharaRenderLoadTargetA | 8 | V | Loads the table-284 record for the first operand into the target fields of the first renderer sub-block, copies that block's first 32 bytes over the following 32 bytes, clears one dword, and stores the second operand... |
 | `0xAE` | CharaRenderLoadTargetB | 8 | V | Loads the table-285 record for the first operand into the target fields of the second renderer sub-block, copies that block's first 12 bytes over the following 12 bytes, clears one dword, and stores the second... |
-| `0xAF` | EventStateSetKey | 4 | V | Stores the operand as the current key of the event-state object and, when the key changes, sets a flag on that object to 1 if any table-33 entry for the key has the value 91 in one of two fields, otherwise 0. |
+| `0xAF` | EventStateSetKey | 4 | V | Gives the scene a row of buttons of its own at the bottom of the screen, in place of the event's 501 / 504 / 506 (EventControl_SetGuide). |
 | `0xB0` | VarAdd | 4 | V | Adds a literal to a variable. |
 | `0xB1` | VarAddVar | 4 | V | Adds another variable to a variable. |
 | `0xB2` | VarSub | 4 | V | Subtracts a literal from a variable. |
@@ -237,7 +237,7 @@ The event script language: one flat data record per opcode (format: docs/guides/
 | `0xE4` |  | 1 | V | No handler: the interpreter steps over the instruction by its length and then ends the script run. |
 | `0xE5` | WaitForTaskKey | 2 | V | While the mode dword is zero, waits one frame at a time until one of the 16 task slots is running with a key equal to the operand; when the mode dword is 1 it continues without waiting. |
 | `0xE6` |  | variable | V | No handler: the interpreter steps over the instruction by its variable length and then ends the script run. |
-| `0xE7` | ApplyUiTextById | 4 | V | Looks up the 4-byte id in table 87 and, when the panel at offset 80 of the global UI object exists, sets its text lines from table 86 (type code 115, one line) or table 85 (type code 113, one or two lines) and plays... |
+| `0xE7` | ApplyUiTextById | 4 | V | Shows a caption at the left of the screen, plain text without a balloon: the name of the scene's place. |
 | `0xE8` | SetUiByte174OnLanguage | 1 | V | Only when the enhanced-edition flag is 1 and a check of the operand against the current language succeeds, sets the byte at offset 174 of a global UI object to 1. |
 | `0xE9` | SetSettingDword | 8 | V | Stores operand 2 in the dword slot given by operand 1 of a global settings object, then notifies registered observers. |
 | `0xEA` | SetSettingBool | 5 | V | Stores a boolean (operand 2 equals 1) in the byte slot given by operand 1 of the same settings object, then notifies registered observers. |

@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1132, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
+Functions: 1142, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
 
-## Functions (1132)
+## Functions (1142)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -680,6 +680,11 @@ Functions: 1132, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [PauseManager_ApplyOff](../functions/PauseManager_ApplyOff.md) | `0x1400B47B4` | Switches a pause off: clears the eight controls and stops the row's sound. |
 | [PauseManager_ApplyOn](../functions/PauseManager_ApplyOn.md) | `0x1400B4968` | Switches a pause on: plays the row's sound and applies its eight control bytes. |
 | [PauseManager_SetControl](../functions/PauseManager_SetControl.md) | `0x1400B4894` | Sets or clears one of the eight pause controls. |
+| [PlaceCaption_Bind](../functions/PlaceCaption_Bind.md) | `0x14013B07C` | Finds the parts of the scene's caption in its layout and makes the clock that hides it. |
+| [PlaceCaption_Hide](../functions/PlaceCaption_Hide.md) | `0x14013B024` | Takes a scene's caption away at once. |
+| [PlaceCaption_OnEvent](../functions/PlaceCaption_OnEvent.md) | `0x14013B21C` | Hides the scene's caption when its clock has run out. |
+| [PlaceCaption_Play](../functions/PlaceCaption_Play.md) | `0x14013AFA4` | Starts the time a scene's caption stays, and shows its widget. |
+| [PlaceCaption_SetOneLine](../functions/PlaceCaption_SetOneLine.md) | `0x14013AE64` | Shows the scene's caption with one line. |
 | [PlaceCaption_SetTwoLines](../functions/PlaceCaption_SetTwoLines.md) | `0x14013AEE0` | Sets the caption of an event unit's place label to one or two lines. |
 | [PlaceName_GetMapLabel](../functions/PlaceName_GetMapLabel.md) | `0x1400FB4DC` | Returns the label a world-map node shows for a place: the long form when the row has one, else the plain name. |
 | [PostEffectDepthLut_Step](../functions/PostEffectDepthLut_Step.md) | `0x1400CE8B4` | Advances the depth-lookup block's transition: blends its start values toward its target values by elapsed / duration and snaps to the target when the time is up. |
@@ -832,12 +837,16 @@ Functions: 1132, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [TabRow_SetSubTabs](../functions/TabRow_SetSubTabs.md) | `0x1402A876C` | Fills the tab-row gadget from a UISubTab set. |
 | [Tavern_RumorsListInput](../functions/Tavern_RumorsListInput.md) | `0x14036F07C` | Input step of the tavern rumor list (table index 6): reads the list widget's result and opens the chosen rumor. |
 | [Tavern_RumorTextWait](../functions/Tavern_RumorTextWait.md) | `0x14036F398` | Step of the rumor text screen (table index 8): runs the paged text widget, then returns to the rumor list. |
+| [TavernErrands_OnStateChange](../functions/TavernErrands_OnStateChange.md) | `0x1401A1848` | The tavern's errand list answers a new state of the screen: it shows, hides or goes behind a dialog. |
 | [TavernErrands_WriteTitle](../functions/TavernErrands_WriteTitle.md) | `0x1401A1600` | Writes the word over the tavern's errand list into its text node. |
 | [TavernRumourPage_Show](../functions/TavernRumourPage_Show.md) | `0x1401A041C` | Shows a rumour's text and picture. |
+| [TavernRumours_FillRow](../functions/TavernRumours_FillRow.md) | `0x14019FE2C` | Fills one row of the tavern's rumour list: the new mark, the title, the look of a row with something to take. |
+| [TavernRumours_OnStateChange](../functions/TavernRumours_OnStateChange.md) | `0x1401A0338` | The tavern's rumour page answers a new state of the screen: it shows, hides or loses the focus. |
 | [TavernRumours_WriteTitle](../functions/TavernRumours_WriteTitle.md) | `0x1401A00E4` | Writes the word over the tavern's rumour list into its text node. |
 | [TavernScreen_SetState](../functions/TavernScreen_SetState.md) | `0x14019DCD4` | Moves the tavern screen to a new state: tells its pages, and sets the footer guide and the background for it. |
 | [TavernTop_OnInput](../functions/TavernTop_OnInput.md) | `0x14019F498` | Input of the tavern's top page: turns the button pressed into a request that Tavern_TopInput carries out. |
 | [TavernTop_OnStateChange](../functions/TavernTop_OnStateChange.md) | `0x14019F694` | The tavern top page's answer to a new state of the screen: its caption, focus and background. |
+| [TavernTop_ShowSlotsLeft](../functions/TavernTop_ShowSlotsLeft.md) | `0x14019F8F4` | Writes the header's "Who will you send?" with the number of units that can still be picked. |
 | [TavernTop_StepCursor](../functions/TavernTop_StepCursor.md) | `0x14019F438` | Steps the button cursor of the tavern's top page. |
 | [TelemetryAchievementAccessor_GetField0C](../functions/TelemetryAchievementAccessor_GetField0C.md) | `0x1400E16CC` | Returns the +0x0C number of a TelemetryAchievement row. |
 | [TelemetryAchievementAccessor_GetField24](../functions/TelemetryAchievementAccessor_GetField24.md) | `0x1400E163C` | Returns the +0x24 number of a TelemetryAchievement row. |
@@ -890,6 +899,7 @@ Functions: 1132, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [TitleMenu_MoveCursor](../functions/TitleMenu_MoveCursor.md) | `0x1401C4154` | Moves the current row by a delta, wrapping when its flag is set, and focuses the row's button node. |
 | [TitleMenu_SelectKind](../functions/TitleMenu_SelectKind.md) | `0x1401C4448` | Sets the current row to the first row of a given kind (-1 when there is none). |
 | [TitleMenu_StampInput](../functions/TitleMenu_StampInput.md) | `0x1401C40C8` | Records the time of the last input for the idle timeout. |
+| [TopBar_ShowGil](../functions/TopBar_ShowGil.md) | `0x1400EC5F4` | Writes the party's gil at the top right of the screen. |
 | [Town_GetMapPosition](../functions/Town_GetMapPosition.md) | `0x14015CC00` | Returns a location's map position. |
 | [Transition_GetParams](../functions/Transition_GetParams.md) | `0x1401DDFA4` | Reads the parameters of one Transition row. |
 | [TurnPanel_RefreshUnit](../functions/TurnPanel_RefreshUnit.md) | `0x140216C78` | Fills one battle unit's tag on the field again (its place in the turn order, a pending action, its HP and statuses) when the unit is marked for it. |

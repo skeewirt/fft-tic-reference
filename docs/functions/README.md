@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3617 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3630 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -891,6 +891,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [ErrandDays_Set](ErrandDays_Set.md) | `0x1401A33D0` | [Errands](../areas/errands.md) | Sets the chosen number of days, formats it into the picker's text and greys the arrow at either end of the range. |
 | [ErrandDays_Step](ErrandDays_Step.md) | `0x1401A2A14` | [Errands](../areas/errands.md) | Moves the chosen number of days by one step, clamped or wrapped between the errand's two day bounds. |
 | [ErrandPicker_OnConfirm](ErrandPicker_OnConfirm.md) | `0x1401A2E90` | [Errands](../areas/errands.md) | Turns the unit picker's button (back, pick, confirm) into the picker's result code. |
+| [ErrandPicker_OnStateChange](ErrandPicker_OnStateChange.md) | `0x1401A2FC8` | [Errands](../areas/errands.md) | The errand's unit picker page answers a new state of the tavern screen: the grid, the days, the confirm windows. |
+| [ErrandPicker_SetGuide](ErrandPicker_SetGuide.md) | `0x14019E1C8` | [Errands](../areas/errands.md) | Sets the footer of the errand's unit grid by what is picked. |
 | [ErrandPicker_TogglePick](ErrandPicker_TogglePick.md) | `0x1401A2C80` | [Errands](../areas/errands.md) | Picks or unpicks a unit on the errand's unit picker (at most 3). |
 | [ErrandUnitPick_Input](ErrandUnitPick_Input.md) | `0x14036CC50` | [UI framework](../areas/ui-framework.md) | Input step of the unit picker of the errand board (table index 36): reads the unit grid's result code and starts the errand when it is confirmed. |
 | [ErrandUnitPick_Open](ErrandUnitPick_Open.md) | `0x14036D084` | [Errands](../areas/errands.md) | Opens the unit picker of an errand. |
@@ -973,6 +975,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EventControl_PausedTick](EventControl_PausedTick.md) | `0x1401DB978` | [Event system](../areas/event-system.md) | Paused frame of the event overlay: accepts the completed hold as a skip (state 3) or resumes on the pause / back action. |
 | [EventControl_Reset](EventControl_Reset.md) | `0x1401DB370` | [Event system](../areas/event-system.md) | Clears the event pause overlay state on frames where no event script tick ran. |
 | [EventControl_RunningTick](EventControl_RunningTick.md) | `0x1401DB6C4` | [Event system](../areas/event-system.md) | The unpaused frame of the event overlay: toggles dialogue auto-advance on action 91 and runs the fast-forward hold (actions 89 / 90) with its press gate and its one-second ramp. |
+| [EventControl_SetGuide](EventControl_SetGuide.md) | `0x1401DB560` | [Event system](../areas/event-system.md) | Gives a running scene a row of buttons of its own. |
 | [EventControl_ShowFastForwardLabel](EventControl_ShowFastForwardLabel.md) | `0x1401DBD14` | [Event system](../areas/event-system.md) | Shows or hides the fast-forward indicator of the dialogue window and remembers it in EventControl +44. |
 | [EventControl_TryOpenPause](EventControl_TryOpenPause.md) | `0x1401DBC24` | [Event system](../areas/event-system.md) | Opens the event pause overlay on the pause action and picks its button hints: with Skip when EventSkip_IsAvailable is true, without it otherwise. |
 | [EventControl_Update](EventControl_Update.md) | `0x1401DB3CC` | [Event system](../areas/event-system.md) | Per-frame state machine of the event pause overlay (state 0 off, 1 running, 2 paused, 3 skip chosen). |
@@ -2131,6 +2134,11 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [PendingMovie_Select](PendingMovie_Select.md) | `0x140257384` | [Battle](../areas/battle.md) | Looks up a movie key in the PSPMovieFile table and remembers the movie that goes with the current shop-mode gate as the movie to play next. |
 | [PermanentVfx_InitTables](PermanentVfx_InitTables.md) | `0x1403107EC` | [Graphics](../areas/graphics.md) | Builds the permanent-effect tables and copies the 22 draw-flag words of RefinedPermanentVFX into the renderer. |
 | [Pixels_ExpandToRgba](Pixels_ExpandToRgba.md) | `0x14041DDB0` | [Graphics](../areas/graphics.md) | Expands a block of 4-, 8-, 16- or 32-bit pixels into 32-bit texels. |
+| [PlaceCaption_Bind](PlaceCaption_Bind.md) | `0x14013B07C` | [UI framework](../areas/ui-framework.md) | Finds the parts of the scene's caption in its layout and makes the clock that hides it. |
+| [PlaceCaption_Hide](PlaceCaption_Hide.md) | `0x14013B024` | [UI framework](../areas/ui-framework.md) | Takes a scene's caption away at once. |
+| [PlaceCaption_OnEvent](PlaceCaption_OnEvent.md) | `0x14013B21C` | [UI framework](../areas/ui-framework.md) | Hides the scene's caption when its clock has run out. |
+| [PlaceCaption_Play](PlaceCaption_Play.md) | `0x14013AFA4` | [UI framework](../areas/ui-framework.md) | Starts the time a scene's caption stays, and shows its widget. |
+| [PlaceCaption_SetOneLine](PlaceCaption_SetOneLine.md) | `0x14013AE64` | [UI framework](../areas/ui-framework.md) | Shows the scene's caption with one line. |
 | [PlaceCaption_SetTwoLines](PlaceCaption_SetTwoLines.md) | `0x14013AEE0` | [UI framework](../areas/ui-framework.md) | Sets the caption of an event unit's place label to one or two lines. |
 | [PlaceName_GetMapLabel](PlaceName_GetMapLabel.md) | `0x1400FB4DC` | [UI framework](../areas/ui-framework.md) | Returns the label a world-map node shows for a place: the long form when the row has one, else the plain name. |
 | [PlaceName_GetText](PlaceName_GetText.md) | `0x1400FB44C` | [Battle](../areas/battle.md) | Returns the text of a PlaceName row (table 85) by its key, or the empty string. |
@@ -3075,6 +3083,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Tavern_RumorTextWait](Tavern_RumorTextWait.md) | `0x14036F398` | [UI framework](../areas/ui-framework.md) | Step of the rumor text screen (table index 8): runs the paged text widget, then returns to the rumor list. |
 | [Tavern_Say](Tavern_Say.md) | `0x1402D541C` | [Event system](../areas/event-system.md) | Shows the tavernmaster's line, or puts it away. |
 | [Tavern_TopInput](Tavern_TopInput.md) | `0x1402D5210` | [Errands](../areas/errands.md) | The tavern top screen's input step: rumors, errands, or leave. |
+| [TavernErrands_OnStateChange](TavernErrands_OnStateChange.md) | `0x1401A1848` | [UI framework](../areas/ui-framework.md) | The tavern's errand list answers a new state of the screen: it shows, hides or goes behind a dialog. |
 | [TavernErrands_WriteTitle](TavernErrands_WriteTitle.md) | `0x1401A1600` | [UI framework](../areas/ui-framework.md) | Writes the word over the tavern's errand list into its text node. |
 | [TavernMenu_BuildItems](TavernMenu_BuildItems.md) | `0x1402D4C60` | [Event system](../areas/event-system.md) | Builds the item list and the window of the old tavern menu. |
 | [TavernMenu_OnCommand](TavernMenu_OnCommand.md) | `0x14019D548` | [Event system](../areas/event-system.md) | I: the tavern screens' command handler: marks a rumour or an errand as read, takes a quest rumour, and forwards the other commands of the tavern pages. |
@@ -3082,10 +3091,13 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TavernRumour_NotifyNew](TavernRumour_NotifyNew.md) | `0x14036F440` | [Event system](../areas/event-system.md) | Counts the rumours a town the player knows has begun to tell and queues the message about them. |
 | [TavernRumourPage_Show](TavernRumourPage_Show.md) | `0x1401A041C` | [UI framework](../areas/ui-framework.md) | Shows a rumour's text and picture. |
 | [TavernRumours_BuildList](TavernRumours_BuildList.md) | `0x14036EE50` | [Event system](../areas/event-system.md) | Builds the tavern's Rumors list: walks rumour ids 0..63, keeps the ones the current town may show, and pushes each into the list widget with its new marker. |
+| [TavernRumours_FillRow](TavernRumours_FillRow.md) | `0x14019FE2C` | [UI framework](../areas/ui-framework.md) | Fills one row of the tavern's rumour list: the new mark, the title, the look of a row with something to take. |
+| [TavernRumours_OnStateChange](TavernRumours_OnStateChange.md) | `0x1401A0338` | [UI framework](../areas/ui-framework.md) | The tavern's rumour page answers a new state of the screen: it shows, hides or loses the focus. |
 | [TavernRumours_WriteTitle](TavernRumours_WriteTitle.md) | `0x1401A00E4` | [UI framework](../areas/ui-framework.md) | Writes the word over the tavern's rumour list into its text node. |
 | [TavernScreen_SetState](TavernScreen_SetState.md) | `0x14019DCD4` | [UI framework](../areas/ui-framework.md) | Moves the tavern screen to a new state: tells its pages, and sets the footer guide and the background for it. |
 | [TavernTop_OnInput](TavernTop_OnInput.md) | `0x14019F498` | [UI framework](../areas/ui-framework.md) | Input of the tavern's top page: turns the button pressed into a request that Tavern_TopInput carries out. |
 | [TavernTop_OnStateChange](TavernTop_OnStateChange.md) | `0x14019F694` | [UI framework](../areas/ui-framework.md) | The tavern top page's answer to a new state of the screen: its caption, focus and background. |
+| [TavernTop_ShowSlotsLeft](TavernTop_ShowSlotsLeft.md) | `0x14019F8F4` | [UI framework](../areas/ui-framework.md) | Writes the header's "Who will you send?" with the number of units that can still be picked. |
 | [TavernTop_StepCursor](TavernTop_StepCursor.md) | `0x14019F438` | [UI framework](../areas/ui-framework.md) | Steps the button cursor of the tavern's top page. |
 | [TecFile_Parse](TecFile_Parse.md) | `0x1403A33F0` | [Graphics](../areas/graphics.md) | Parses a .tec shader technique file held in memory and fills a ShaderTechnique: the selector, program-state, program and shader-index tables, the shader reflections, one shader program object per matching program... |
 | [Technique_Create](Technique_Create.md) | `0x14039EB08` | [Graphics](../areas/graphics.md) | Creates an 80-byte Technique selector object for one selector slot of a parsed .tec technique and initialises it from that slot's 32-byte record. |
@@ -3178,6 +3190,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TitleScene_Start](TitleScene_Start.md) | `0x1402F0864` | [Application and startup](../areas/app-startup.md) | The title scene's start function: it resets the game and party state for a fresh title session, allocates the eight-byte title scene frame, shows the title menu (or seeds the save-return result), and pushes scene... |
 | [TitleScene_Task](TitleScene_Task.md) | `0x1402F0944` | [Application and startup](../areas/app-startup.md) | Scene task id 14: it runs `TitleScene_Update` once per dispatch and turns the result into the next scene task id, or ends the scene for the outer loop. |
 | [TitleScene_Update](TitleScene_Update.md) | `0x1401DE744` | [Application and startup](../areas/app-startup.md) | The title scene's state machine. |
+| [TopBar_ShowGil](TopBar_ShowGil.md) | `0x1400EC5F4` | [UI framework](../areas/ui-framework.md) | Writes the party's gil at the top right of the screen. |
 | [TopLevelExceptionFilter](TopLevelExceptionFilter.md) | `0x14002EAE0` | [Application and startup](../areas/app-startup.md) | The unhandled-exception filter installed by Startup_InstallExceptionHandling. |
 | [Town_CountsForNotices](Town_CountsForNotices.md) | `0x1401DF5B4` | [Event system](../areas/event-system.md) | Whether what is new at a town (stock, rumours, errands) is told to the player. |
 | [Town_GetMapPosition](Town_GetMapPosition.md) | `0x14015CC00` | [UI framework](../areas/ui-framework.md) | Returns a location's map position. |

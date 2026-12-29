@@ -15278,6 +15278,42 @@
       },
       "doc": "docs/functions/ErrandPicker_OnConfirm.md"
     },
+    "ErrandPicker_OnStateChange": {
+      "area": "errands",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 9,
+            "calls": "sha256:4dba7e916800cbc35b0f51378928f238b188329fd4ed5e872645b6d9293c6ef3",
+            "insn_count": 48,
+            "mnemonics": "sha256:347e8f10aaab95677b982e182fe4456a22b5552513a381d50f40bf8f1b3752a2",
+            "size": 1030
+          },
+          "nargs": 3,
+          "rva": "0x1a2fc8",
+          "size": 1030
+        }
+      },
+      "doc": "docs/functions/ErrandPicker_OnStateChange.md"
+    },
+    "ErrandPicker_SetGuide": {
+      "area": "errands",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:50369eaf714412167cd0dcf550a234402f863cab24268006b26b79369f6e5807",
+            "insn_count": 40,
+            "mnemonics": "sha256:9ea25c4622fdacfd1a7afe71fb2863e7b775c39ddf51d2a849ed45b629074220",
+            "size": 143
+          },
+          "nargs": 1,
+          "rva": "0x19e1c8",
+          "size": 143
+        }
+      },
+      "doc": "docs/functions/ErrandPicker_SetGuide.md"
+    },
     "ErrandPicker_TogglePick": {
       "area": "errands",
       "builds": {
@@ -17401,6 +17437,24 @@
         }
       },
       "doc": "docs/functions/EventControl_RunningTick.md"
+    },
+    "EventControl_SetGuide": {
+      "area": "event-system",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 5,
+            "calls": "sha256:4a45c8c50d09f25fb90483a2f2eeb7668a7ce33eae34ae372040ec798a13e651",
+            "insn_count": 48,
+            "mnemonics": "sha256:69354f3de83af308e6a493f4e6d41357fe625cadeb7d120c2d276cabb022d927",
+            "size": 356
+          },
+          "nargs": 4,
+          "rva": "0x1db560",
+          "size": 356
+        }
+      },
+      "doc": "docs/functions/EventControl_SetGuide.md"
     },
     "EventControl_ShowFastForwardLabel": {
       "area": "event-system",
@@ -38232,6 +38286,96 @@
       },
       "doc": "docs/functions/Pixels_ExpandToRgba.md"
     },
+    "PlaceCaption_Bind": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 7,
+            "calls": "sha256:7abb3eadd2ec0ad0728220184dd2c207ef44188baa1bf0cba640fe8d4b00bcee",
+            "insn_count": 48,
+            "mnemonics": "sha256:4825cdbab49e43b594704325d50e08bc048c158a835f4c1b4efe4a6d7169db1a",
+            "size": 413
+          },
+          "nargs": 1,
+          "rva": "0x13b07c",
+          "size": 413
+        }
+      },
+      "doc": "docs/functions/PlaceCaption_Bind.md"
+    },
+    "PlaceCaption_Hide": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:167b2e033419aebc7f044a9d6bbfeab6ee192c20466cf978e02c46dfb3b0d095",
+            "insn_count": 25,
+            "mnemonics": "sha256:b0d3565b4a309206af93bf19f28ce72fe0c395875f8c20ceb24cd43d8b9cbd73",
+            "size": 86
+          },
+          "nargs": 1,
+          "rva": "0x13b024",
+          "size": 86
+        }
+      },
+      "doc": "docs/functions/PlaceCaption_Hide.md"
+    },
+    "PlaceCaption_OnEvent": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:37bdf7a7495cdd8a3909b76383424464d77cd203251b9675dd7c5691da5da021",
+            "insn_count": 23,
+            "mnemonics": "sha256:3eaf621463929b34c80aee5aaf441f9da7c155383071a41dba0d6dde097ddf77",
+            "size": 77
+          },
+          "nargs": 3,
+          "rva": "0x13b21c",
+          "size": 77
+        }
+      },
+      "doc": "docs/functions/PlaceCaption_OnEvent.md"
+    },
+    "PlaceCaption_Play": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 6,
+            "calls": "sha256:e6b6f34f8eff8f5e7b18c8291fd5901eb87f19bb8e19f6121daf16887e4b9d6d",
+            "insn_count": 33,
+            "mnemonics": "sha256:5eb79126046430ab8348fcc0552985a231f9a228bca059714fea851799b62873",
+            "size": 125
+          },
+          "nargs": 1,
+          "rva": "0x13afa4",
+          "size": 125
+        }
+      },
+      "doc": "docs/functions/PlaceCaption_Play.md"
+    },
+    "PlaceCaption_SetOneLine": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 6,
+            "calls": "sha256:7cd32fb8e29952279f5f2439187ebeffdeb7f17ac797376df7cc2d84b8bc8b2b",
+            "insn_count": 32,
+            "mnemonics": "sha256:1cfb9020ff12a4ea1046d33762dd9b07407186176238028c3337e649c73b1ad6",
+            "size": 123
+          },
+          "nargs": 2,
+          "rva": "0x13ae64",
+          "size": 123
+        }
+      },
+      "doc": "docs/functions/PlaceCaption_SetOneLine.md"
+    },
     "PlaceCaption_SetTwoLines": {
       "area": "ui-framework",
       "builds": {
@@ -47015,6 +47159,24 @@
       },
       "doc": "docs/functions/TabRow_SetSubTabs.md"
     },
+    "TavernErrands_OnStateChange": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 14,
+            "calls": "sha256:41308cc35b49a9d6da51b63e6f4690ed9ff96996e0a4db97af29d1c9adbe2326",
+            "insn_count": 48,
+            "mnemonics": "sha256:0e98aa9700fe35adf705496b011ac4f89e13213124f777e0006f90ae403386d6",
+            "size": 668
+          },
+          "nargs": 3,
+          "rva": "0x1a1848",
+          "size": 668
+        }
+      },
+      "doc": "docs/functions/TavernErrands_OnStateChange.md"
+    },
     "TavernErrands_WriteTitle": {
       "area": "ui-framework",
       "builds": {
@@ -47141,6 +47303,42 @@
       },
       "doc": "docs/functions/TavernRumours_BuildList.md"
     },
+    "TavernRumours_FillRow": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 12,
+            "calls": "sha256:f32e933e85ed0433fec6bdccef5478238360dfdbf6a52dd800ce9f3694bd231a",
+            "insn_count": 48,
+            "mnemonics": "sha256:0e3515f116344a0a297945fff2565f5d2660aa70b52156b476b4bd0b2be3ebd0",
+            "size": 695
+          },
+          "nargs": 3,
+          "rva": "0x19fe2c",
+          "size": 695
+        }
+      },
+      "doc": "docs/functions/TavernRumours_FillRow.md"
+    },
+    "TavernRumours_OnStateChange": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 7,
+            "calls": "sha256:5d5da3833b3e4b0e5bedaf9dd03d49f38c81109de8d2da163c5fcb2a59ab0bd7",
+            "insn_count": 48,
+            "mnemonics": "sha256:7c0b52081dee171b4e4a9218a60eeeb2624217e95a235f1c8763dec062a051d9",
+            "size": 227
+          },
+          "nargs": 2,
+          "rva": "0x1a0338",
+          "size": 227
+        }
+      },
+      "doc": "docs/functions/TavernRumours_OnStateChange.md"
+    },
     "TavernRumours_WriteTitle": {
       "area": "ui-framework",
       "builds": {
@@ -47212,6 +47410,24 @@
         }
       },
       "doc": "docs/functions/TavernTop_OnStateChange.md"
+    },
+    "TavernTop_ShowSlotsLeft": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:81f2077d9dd56361c70f1c98bc135a2c9711cba217efefe104e1d195779360ad",
+            "insn_count": 48,
+            "mnemonics": "sha256:345fdadef59a541046859dbba92050764166f5c8be7ef07b1a4157cff55627fc",
+            "size": 254
+          },
+          "nargs": 2,
+          "rva": "0x19f8f4",
+          "size": 254
+        }
+      },
+      "doc": "docs/functions/TavernTop_ShowSlotsLeft.md"
     },
     "TavernTop_StepCursor": {
       "area": "ui-framework",
@@ -48994,6 +49210,24 @@
         }
       },
       "doc": "docs/functions/TitleScene_Update.md"
+    },
+    "TopBar_ShowGil": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:abc0299e574d10074968578e019d9b8953104bfc2bd5f5eb8c4667c418a317e9",
+            "insn_count": 31,
+            "mnemonics": "sha256:34e356d7a832faa0da6afc78976000973542a7044105afa5b85e881b7c74619e",
+            "size": 132
+          },
+          "nargs": 2,
+          "rva": "0xec5f4",
+          "size": 132
+        }
+      },
+      "doc": "docs/functions/TopBar_ShowGil.md"
     },
     "TopLevelExceptionFilter": {
       "area": "app-startup",

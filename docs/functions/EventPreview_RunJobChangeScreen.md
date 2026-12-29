@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void EventPreview_RunJobChangeScreen(void)`
 - **Callers:** EventPreviewUnits_RunFrames (at its end, after the betrayal pass)
-- **Callees:** sub_1402B20C0, sub_14013B024, sub_1401DB4E4, sub_14013C188, sub_1401CA03C, UIAddon_LoadByRow, UnitInfo_FillFromBattleUnit, UIGuide_Show, sub_1400FC800, sub_1401D1EAC, sub_1400EDC68, UIAgent_DetachAddon, SceneTask_WaitFrame
+- **Callees:** sub_1402B20C0, PlaceCaption_Hide, sub_1401DB4E4, sub_14013C188, sub_1401CA03C, UIAddon_LoadByRow, UnitInfo_FillFromBattleUnit, UIGuide_Show, sub_1400FC800, sub_1401D1EAC, sub_1400EDC68, UIAgent_DetachAddon, SceneTask_WaitFrame
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -21,7 +21,7 @@ Opens the in-battle job change screen (the two-figure 'before / after' view) whe
 
 ## State touched
 
-- Calls: [UIAddon_LoadByRow](UIAddon_LoadByRow.md), [UnitInfo_FillFromBattleUnit](UnitInfo_FillFromBattleUnit.md), [UIGuide_Show](UIGuide_Show.md), [sub_1401D1EAC](sub_1401D1EAC.md), [UIAgent_DetachAddon](UIAgent_DetachAddon.md), [SceneTask_WaitFrame](SceneTask_WaitFrame.md)
+- Calls: [PlaceCaption_Hide](PlaceCaption_Hide.md), [UIAddon_LoadByRow](UIAddon_LoadByRow.md), [UnitInfo_FillFromBattleUnit](UnitInfo_FillFromBattleUnit.md), [UIGuide_Show](UIGuide_Show.md), [sub_1401D1EAC](sub_1401D1EAC.md), [UIAgent_DetachAddon](UIAgent_DetachAddon.md), [SceneTask_WaitFrame](SceneTask_WaitFrame.md)
 - Reads: [g_PreviewUnitTable](../globals/g_PreviewUnitTable.md)
 
 ## Referenced by

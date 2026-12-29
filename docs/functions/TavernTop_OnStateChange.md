@@ -4,7 +4,7 @@
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `void TavernTop_OnStateChange(void *page, int newState, int oldState)`
 - **Callers:** TavernScreen_SetState (vtable call)
-- **Callees:** sub_1402AC964, sub_1402AC8E8, sub_1402AB9A8, sub_1402A91E4, sub_1402AC7E0, GUICore_FocusNode, MainTab_SelectTab, sub_14019F8F4, GUINode_PlayShowHide
+- **Callees:** sub_1402AC964, sub_1402AC8E8, sub_1402AB9A8, sub_1402A91E4, sub_1402AC7E0, GUICore_FocusNode, MainTab_SelectTab, TavernTop_ShowSlotsLeft, GUINode_PlayShowHide
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -21,7 +21,7 @@ The tavern top page's answer to a new state of the screen: its caption, focus an
 
 ## State touched
 
-- Calls: [sub_1402A91E4](sub_1402A91E4.md), [GUICore_FocusNode](GUICore_FocusNode.md), [MainTab_SelectTab](MainTab_SelectTab.md), [GUINode_PlayShowHide](GUINode_PlayShowHide.md)
+- Calls: [sub_1402A91E4](sub_1402A91E4.md), [GUICore_FocusNode](GUICore_FocusNode.md), [MainTab_SelectTab](MainTab_SelectTab.md), [TavernTop_ShowSlotsLeft](TavernTop_ShowSlotsLeft.md), [GUINode_PlayShowHide](GUINode_PlayShowHide.md)
 
 ## Notes
 

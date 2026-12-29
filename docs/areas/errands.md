@@ -2,9 +2,9 @@
 
 The timed dispatch system: records, scoring, rewards, start and finish.
 
-Functions: 39, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tables: 11.
+Functions: 41, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tables: 11.
 
-## Functions (39)
+## Functions (41)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -35,6 +35,8 @@ Functions: 39, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tab
 | [ErrandDays_Set](../functions/ErrandDays_Set.md) | `0x1401A33D0` | Sets the chosen number of days, formats it into the picker's text and greys the arrow at either end of the range. |
 | [ErrandDays_Step](../functions/ErrandDays_Step.md) | `0x1401A2A14` | Moves the chosen number of days by one step, clamped or wrapped between the errand's two day bounds. |
 | [ErrandPicker_OnConfirm](../functions/ErrandPicker_OnConfirm.md) | `0x1401A2E90` | Turns the unit picker's button (back, pick, confirm) into the picker's result code. |
+| [ErrandPicker_OnStateChange](../functions/ErrandPicker_OnStateChange.md) | `0x1401A2FC8` | The errand's unit picker page answers a new state of the tavern screen: the grid, the days, the confirm windows. |
+| [ErrandPicker_SetGuide](../functions/ErrandPicker_SetGuide.md) | `0x14019E1C8` | Sets the footer of the errand's unit grid by what is picked. |
 | [ErrandPicker_TogglePick](../functions/ErrandPicker_TogglePick.md) | `0x1401A2C80` | Picks or unpicks a unit on the errand's unit picker (at most 3). |
 | [ErrandUnitPick_Open](../functions/ErrandUnitPick_Open.md) | `0x14036D084` | Opens the unit picker of an errand. |
 | [sub_14016E60C](../functions/sub_14016E60C.md) | `0x14016E60C` | Event handler of an errand screen: on event 0x10001 shows the two treasure-progress gauges (milestone counts). |

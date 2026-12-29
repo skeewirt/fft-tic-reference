@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 387, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29.
+Functions: 388, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29.
 
-## Functions (387)
+## Functions (388)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -49,6 +49,7 @@ Functions: 387, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flo
 | [EventControl_PausedTick](../functions/EventControl_PausedTick.md) | `0x1401DB978` | Paused frame of the event overlay: accepts the completed hold as a skip (state 3) or resumes on the pause / back action. |
 | [EventControl_Reset](../functions/EventControl_Reset.md) | `0x1401DB370` | Clears the event pause overlay state on frames where no event script tick ran. |
 | [EventControl_RunningTick](../functions/EventControl_RunningTick.md) | `0x1401DB6C4` | The unpaused frame of the event overlay: toggles dialogue auto-advance on action 91 and runs the fast-forward hold (actions 89 / 90) with its press gate and its one-second ramp. |
+| [EventControl_SetGuide](../functions/EventControl_SetGuide.md) | `0x1401DB560` | Gives a running scene a row of buttons of its own. |
 | [EventControl_ShowFastForwardLabel](../functions/EventControl_ShowFastForwardLabel.md) | `0x1401DBD14` | Shows or hides the fast-forward indicator of the dialogue window and remembers it in EventControl +44. |
 | [EventControl_TryOpenPause](../functions/EventControl_TryOpenPause.md) | `0x1401DBC24` | Opens the event pause overlay on the pause action and picks its button hints: with Skip when EventSkip_IsAvailable is true, without it otherwise. |
 | [EventControl_Update](../functions/EventControl_Update.md) | `0x1401DB3CC` | Per-frame state machine of the event pause overlay (state 0 off, 1 running, 2 paused, 3 skip chosen). |

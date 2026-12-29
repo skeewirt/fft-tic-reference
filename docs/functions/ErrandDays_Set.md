@@ -29,7 +29,7 @@ Sets the chosen number of days, formats it into the picker's text and greys the 
 
 ## Notes
 
-Read in the decompilation. The confirm copy is in sub_1401A2FC8 (case 9).
+Read in the decompilation. The confirm copy is in ErrandPicker_OnStateChange (case 9).
 
 ## Open questions
 

@@ -18,6 +18,7 @@ Returns the guide key currently shown.
 
 ## Referenced by
 
+- Called by: [ErrandPicker_SetGuide](ErrandPicker_SetGuide.md)
 - Observed behaviours: [GuideBarLayout](../behaviors/GuideBarLayout.md)
 
 ## Open questions
