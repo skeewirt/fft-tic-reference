@@ -10,8 +10,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Records that a unit has finished its move (and/or given up its action) and ends the turn when everything required
-is done.
+Records that a unit has moved and / or has used or given up its action, and ends the turn when everything required is done.
 
 ## Behavior
 
@@ -32,10 +31,11 @@ is done.
 
 ## Notes
 
-The name reflects the two call patterns: movement completion uses `moved=1`, Wait/end-of-turn uses `moved=0, ended=1`.
+V (read 2026-12-29): all four calls in the game pass `moved = 0, ended = 1` (Wait, an action, giving up the turn). The end of a
+walk does not call this function: `sub_14020B90C` has its own copy of it for `moved = 1, ended = 0`, built in by the compiler
+(`0x14020BA65`..`0x14020BA8B`): bit 0 of `unit[0x1B9]`, then `BTurn_IsUnitDone` and `BTurn_FinishUnit`.
 `BTurn_MarkActionDone` (`0x1403105B0`) is the sibling that sets bit 1.
 
 ## Open questions
 
-Which caller sets `moved=1, ended=1` (the "move and act then end" path) — `sub_14020A7F0`/`sub_140210AF0` call it but
-were not traced.
+None.

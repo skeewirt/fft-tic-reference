@@ -270,8 +270,8 @@ Functions: 822, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [BTurn_FinishUnit](../functions/BTurn_FinishUnit.md) | `0x140310650` | Ends one unit's turn: clears the active flag and applies the post-turn CT bonus. |
 | [BTurn_IsTurnClosed](../functions/BTurn_IsTurnClosed.md) | `0x1403107A4` | Answers whether a unit no longer has its turn. |
 | [BTurn_IsUnitDone](../functions/BTurn_IsUnitDone.md) | `0x140310704` | Decides whether the active unit has nothing left to do this turn, including the two-unit (partner) case. |
-| [BTurn_MarkActionDone](../functions/BTurn_MarkActionDone.md) | `0x1403105B0` | Records that a unit has used its action and ends the turn if the move was already used. |
-| [BTurn_MarkMoveDone](../functions/BTurn_MarkMoveDone.md) | `0x140310548` | Records that a unit has finished its move (and/or given up its action) and ends the turn when everything required is done. |
+| [BTurn_MarkActionDone](../functions/BTurn_MarkActionDone.md) | `0x1403105B0` | Marks a unit's move as final (it cannot be taken back any more) and ends the turn when everything required is done. |
+| [BTurn_MarkMoveDone](../functions/BTurn_MarkMoveDone.md) | `0x140310548` | Records that a unit has moved and / or has used or given up its action, and ends the turn when everything required is done. |
 | [BTurn_OnTurnStartStatus](../functions/BTurn_OnTurnStartStatus.md) | `0x14030F9A0` | Runs the statuses that act when a unit's turn starts: Reraise, the Doom countdown, the end of Evading, low Brave, and for a KO'd unit its countdown and what it turns into (a Crystal, a Chest, or an Undead unit... |
 | [BTurn_PreviewAction](../functions/BTurn_PreviewAction.md) | `0x14030FE60` | Previews what a unit's pending action does to the turn order: applies the request in simulation mode, builds the timeline and puts the unit back as it was. |
 | [BTurn_QueueInvisibilityEnd](../functions/BTurn_QueueInvisibilityEnd.md) | `0x14030C240` | Queues the removal of Invisibility from a unit whose turn has ended, when the other conditions hold. |

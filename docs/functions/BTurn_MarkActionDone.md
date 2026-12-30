@@ -10,14 +10,19 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Records that a unit has used its action and ends the turn if the move was already used.
+Marks a unit's move as final (it cannot be taken back any more) and ends the turn when everything required is done. The name
+is older than that reading.
 
 ## Behavior
 
 - V: an empty slot (`unit[1] == 0xFF`) returns `-1`.
 - V: sets bit 1 of `unit[0x1B9]` (`|= 2`).
 - V: then calls `BTurn_IsUnitDone`; when true, `BTurn_FinishUnit(slot)` runs.
-- V: called from the post-move handler `sub_14020B90C` at `0x14020BBB9` when the unit also used an action.
+- V: called from the end of a walk, `sub_14020B90C`, at `0x14020BBB9`: when the after-move step (`sub_140271AC0`: Lifefont and the
+  like, a crystal or chest) returned something, or when bit 3 of the scene object's byte `+0x125` is set and its type bits are not 1.
+- V: called from `sub_140206CE8` (`0x140206EC9`) once an action is carried out, and from `BattleTurn_EventCheck` for a unit that has
+  moved when a battle event starts.
+- V (seen live): with `+0x1B9` = 1 the first row of the unit's menu reads "Reset Move", with 3 it reads "Move".
 
 ## State touched
 
