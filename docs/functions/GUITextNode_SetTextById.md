@@ -24,7 +24,7 @@ Looks up a localised text id and sets it on the node with argument expansion.
 
 ## Referenced by
 
-- Called by: [AnnounceBanner_Show](AnnounceBanner_Show.md), [Launcher_FillControls](Launcher_FillControls.md), [MapTitleLabel_SetText](MapTitleLabel_SetText.md), [PoachersDen_TopOnState](PoachersDen_TopOnState.md), [SaveLoadList_FillItem](SaveLoadList_FillItem.md), [ShopItemList_SetPrice](ShopItemList_SetPrice.md), [StatusScreen_SetSummary](StatusScreen_SetSummary.md), [TavernRumours_FillRow](TavernRumours_FillRow.md), [TextSlot_Apply](TextSlot_Apply.md), [UIGadgetFFTOJobDetailWindow_SetJob](UIGadgetFFTOJobDetailWindow_SetJob.md), [UnitEquipPanel_Refresh](UnitEquipPanel_Refresh.md)
+- Called by: [AnnounceBanner_Show](AnnounceBanner_Show.md), [Launcher_FillControls](Launcher_FillControls.md), [MapTitleLabel_SetText](MapTitleLabel_SetText.md), [PoachersDen_TopOnState](PoachersDen_TopOnState.md), [SaveLoadList_FillItem](SaveLoadList_FillItem.md), [ShopItemList_SetPrice](ShopItemList_SetPrice.md), [StatusScreen_SetSummary](StatusScreen_SetSummary.md), [TavernRumours_FillRow](TavernRumours_FillRow.md), [TextSlot_Apply](TextSlot_Apply.md), [TitlePlaymode_ShowBirthSign](TitlePlaymode_ShowBirthSign.md), [UIGadgetFFTOJobDetailWindow_SetJob](UIGadgetFFTOJobDetailWindow_SetJob.md), [UnitEquipPanel_Refresh](UnitEquipPanel_Refresh.md)
 
 ## Notes
 

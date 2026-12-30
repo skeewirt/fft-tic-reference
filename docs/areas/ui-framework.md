@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1143, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
+Functions: 1148, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
 
-## Functions (1143)
+## Functions (1148)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -42,6 +42,7 @@ Functions: 1143, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [Battle_MenuMoveCursor](../functions/Battle_MenuMoveCursor.md) | `0x140155E04` | Puts the glove on a row of one of the battle menu's command pages. |
 | [BattleDialog_SetDialog](../functions/BattleDialog_SetDialog.md) | `0x14014D4CC` | Loads a UIDialog row into the battle dialog's first confirm window and copies its message and option count. |
 | [BattleDialog_SetSecondDialog](../functions/BattleDialog_SetSecondDialog.md) | `0x14013FFFC` | Loads UIDialog row 100 into the battle dialog's second confirm window. |
+| [BattleJoinAddon_Show](../functions/BattleJoinAddon_Show.md) | `0x140143EA8` | Opens (mode 0 or 1) or closes (2 and up) the screen with Recruit / Refuse after a battle (ffto_battle_join.uib). |
 | [BattleMain_MarkPanelChanged](../functions/BattleMain_MarkPanelChanged.md) | `0x1401014A8` | Marks a side's unit panel as changed, so that the next frame fills it. |
 | [BattleMain_UpdateFrame](../functions/BattleMain_UpdateFrame.md) | `0x1401069B4` | The battle screen's work of every frame: fills the unit panel of a side whose figures changed and refreshes the marks over the units and the turn bar. |
 | [BattleMenu_BuildCommandList](../functions/BattleMenu_BuildCommandList.md) | `0x14023678C` | Builds the list a battle command opens (a set's abilities, the Items, Throw, Iaido or Aim list, the Arithmeticks queries and spells) into the battle menu list object, with each entry's numbers and greying, and lays... |
@@ -619,6 +620,7 @@ Functions: 1143, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [MapTitleLabel_SetText](../functions/MapTitleLabel_SetText.md) | `0x140149148` | Fills the 'Text' and 'Text00' nodes of the 'TextMapGrade' label of a window and plays its 'En' or 'Ja' state. |
 | [MapUITextures_GetSheetGrid](../functions/MapUITextures_GetSheetGrid.md) | `0x1400CB45C` | Returns the reciprocal of the map UI texture sheet's column and row counts: the factors that turn a frame index into texture coordinates. |
 | [MarkerSprite_Animate](../functions/MarkerSprite_Animate.md) | `0x1400FD49C` | Animates the walking marker sprite on the continuous-battle map. |
+| [MarkerSprite_SetPart](../functions/MarkerSprite_SetPart.md) | `0x1400FD238` | Shows the picture of a marker's sheet for its direction and step. |
 | [MenuButtonLeft_BindNodes](../functions/MenuButtonLeft_BindNodes.md) | `0x1402AB7E8` | Binds the left menu button gadget to its GUI nodes and fills it from a UIMenuButtonLeft row. |
 | [MenuButtonLeft_Ctor](../functions/MenuButtonLeft_Ctor.md) | `0x1402AB6F4` | Constructor of the left menu button gadget (UIGadgetFFTOMenuButtonLeft). |
 | [MenuButtonLeft_OnInput](../functions/MenuButtonLeft_OnInput.md) | `0x1402ABED0` | Input of the left menu buttons: confirm answers the cursor, back answers 100, other input moves the cursor. |
@@ -677,6 +679,7 @@ Functions: 1143, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [Party_DismissSelected](../functions/Party_DismissSelected.md) | `0x140284830` | Dismisses the selected party unit (the Status screen's Dismiss, after its confirm): its five items go back to the inventory, its save record is emptied and the roster order is renumbered. |
 | [Party_FindItemWearer](../functions/Party_FindItemWearer.md) | `0x140289FAC` | Finds a party unit wearing an item in one of its five equipment words, to take it from: the unit index (0xFFFF when none) and the slot kind in *out_kind. |
 | [PartyLoader_OpenPrompt](../functions/PartyLoader_OpenPrompt.md) | `0x14034637C` | Opens the party loader of the old world menu: a number entry 0..999 with caption text 47142, and the kind 52 screen that applies it. |
+| [PartyMarker_GetTextureRow](../functions/PartyMarker_GetTextureRow.md) | `0x1400FD0E4` | The row of nxd table 143 (UILoadTexturePath) with the party's figure for the world map: always Ramza, by chapter and colour skin. |
 | [PauseManager_ApplyOff](../functions/PauseManager_ApplyOff.md) | `0x1400B47B4` | Switches a pause off: clears the eight controls and stops the row's sound. |
 | [PauseManager_ApplyOn](../functions/PauseManager_ApplyOn.md) | `0x1400B4968` | Switches a pause on: plays the row's sound and applies its eight control bytes. |
 | [PauseManager_SetControl](../functions/PauseManager_SetControl.md) | `0x1400B4894` | Sets or clears one of the eight pause controls. |
@@ -784,7 +787,7 @@ Functions: 1143, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [sub_1402BBBCC](../functions/sub_1402BBBCC.md) | `0x1402BBBCC` | The equip screen's confirm/refresh path. |
 | [sub_1402C0554](../functions/sub_1402C0554.md) | `0x1402C0554` | Restores a list's cursor when the list is built again: it reads the list's saved entry (row, scroll, word) from the table at word_143760800 and puts the cursor back on the row that holds the saved word. |
 | [sub_1402C20F0](../functions/sub_1402C20F0.md) | `0x1402C20F0` | Applies an item id to the first slot that does not already hold it and updates the equip block and the stat readout. |
-| [sub_1402CD168](../functions/sub_1402CD168.md) | `0x1402CD168` | Posts a parameterised UI message from a kind and a value, after checking both against the small pair table the message system accepts. |
+| [sub_1402CD168](../functions/sub_1402CD168.md) | `0x1402CD168` | Turns a date into a star sign and the day of that sign, in place. |
 | [sub_1402D57C0](../functions/sub_1402D57C0.md) | `0x1402D57C0` | The Outfitter entry handler: it prepares and calls the menu function at 0x1402BE7E8, then runs the per-frame dispatcher. |
 | [sub_1402D5818](../functions/sub_1402D5818.md) | `0x1402D5818` | A second Outfitter entry handler; it only clears the entry byte once and runs the per-frame dispatcher. |
 | [sub_1402D58EC](../functions/sub_1402D58EC.md) | `0x1402D58EC` | The Outfitter slot-list handler: it tracks the selected slot, shows its help id, and on confirm either undoes a pending bit-15 purchase or opens the equip-change preview for the slot. |
@@ -899,6 +902,7 @@ Functions: 1143, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [TitleMenu_MoveCursor](../functions/TitleMenu_MoveCursor.md) | `0x1401C4154` | Moves the current row by a delta, wrapping when its flag is set, and focuses the row's button node. |
 | [TitleMenu_SelectKind](../functions/TitleMenu_SelectKind.md) | `0x1401C4448` | Sets the current row to the first row of a given kind (-1 when there is none). |
 | [TitleMenu_StampInput](../functions/TitleMenu_StampInput.md) | `0x1401C40C8` | Records the time of the last input for the idle timeout. |
+| [TitlePlaymode_ShowBirthSign](../functions/TitlePlaymode_ShowBirthSign.md) | `0x1401C6720` | Shows the star sign and its day for the birthday chosen at a new game. |
 | [TopBar_ShowGil](../functions/TopBar_ShowGil.md) | `0x1400EC5F4` | Writes the party's gil at the top right of the screen. |
 | [Town_GetMapPosition](../functions/Town_GetMapPosition.md) | `0x14015CC00` | Returns a location's map position. |
 | [Transition_GetParams](../functions/Transition_GetParams.md) | `0x1401DDFA4` | Reads the parameters of one Transition row. |
@@ -1136,6 +1140,7 @@ Functions: 1143, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [WorldMapScreen_SetProgress](../functions/WorldMapScreen_SetProgress.md) | `0x14015A754` | Stores the current story progress on the world-map screen and shows the objective line. |
 | [WorldMapScreen_SetRoute](../functions/WorldMapScreen_SetRoute.md) | `0x140157D74` | Records the route being opened on the world-map screen. |
 | [WorldMapScreen_StepRouteWalk](../functions/WorldMapScreen_StepRouteWalk.md) | `0x14015D364` | Moves the world-map walking marker one frame along the waypoints of the current route (MapRouteTable) and ends the walk at the destination town. |
+| [WorldMapTop_SetPartyMarker](../functions/WorldMapTop_SetPartyMarker.md) | `0x14015EC04` | Gives the walking figure of the world map its picture and stands it still. |
 | [WorldMenu_AllocOverlayRecord](../functions/WorldMenu_AllocOverlayRecord.md) | `0x1403426F8` | Takes the next 36-byte world-menu record from a fixed array, registers it and returns its index. |
 | [WorldMenu_AllocWindowRecord](../functions/WorldMenu_AllocWindowRecord.md) | `0x14034275C` | Takes the next 56-byte world-menu window record, registers it and returns its index. |
 | [WorldMenu_RunTopCloseHook](../functions/WorldMenu_RunTopCloseHook.md) | `0x1402D0488` | Calls the second-table hook of the world-menu control on top of the control stack (V: callers run it right after decrementing the stack depth; I: it is the counterpart of the open hook). |

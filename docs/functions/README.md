@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3631 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3637 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -248,6 +248,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleEventCond_FindUnit](BattleEventCond_FindUnit.md) | `0x140239144` | [Event system](../areas/event-system.md) | Finds the battle unit record a battle condition names: by event unit number first, by character number second. |
 | [BattleFormation_DrawUnits](BattleFormation_DrawUnits.md) | `0x140216EB4` | [Graphics](../areas/graphics.md) | The battle formation draw (called from sub_140213F14): per unit index 0..20 it reads the CharShape row of the scene object's sprite byte for the draw height. |
 | [BattleInput_Ctor](BattleInput_Ctor.md) | `0x1401F6C6C` | [Battle](../areas/battle.md) | Initialises the battle input object and builds its list of mouse-collision widgets from the UIMouseCollision table. |
+| [BattleJoinAddon_Show](BattleJoinAddon_Show.md) | `0x140143EA8` | [UI framework](../areas/ui-framework.md) | Opens (mode 0 or 1) or closes (2 and up) the screen with Recruit / Refuse after a battle (ffto_battle_join.uib). |
 | [BattleLabel_ShowNumber](BattleLabel_ShowNumber.md) | `0x14014B4B8` | [Battle](../areas/battle.md) | Draws the number label over a unit (damage or recovery of HP or MP) and plays the label state that styles it: HPDamage, MPDamage, HPHeal or MPHeal. |
 | [BattleLabel_ShowReactionSignal](BattleLabel_ShowReactionSignal.md) | `0x14014BFFC` | [Battle](../areas/battle.md) | Draws a plain text label (a BattleSignal title) over a unit, in the TextReaction node. |
 | [BattleLabel_ShowStatusSignal](BattleLabel_ShowStatusSignal.md) | `0x14014B87C` | [Battle](../areas/battle.md) | Draws a styled status label over a unit: the BattleSignal row's title with the icon of the status that names the row. |
@@ -1917,6 +1918,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MapUITextures_GetSheetGrid](MapUITextures_GetSheetGrid.md) | `0x1400CB45C` | [UI framework](../areas/ui-framework.md) | Returns the reciprocal of the map UI texture sheet's column and row counts: the factors that turn a frame index into texture coordinates. |
 | [MapUITextures_Load](MapUITextures_Load.md) | `0x1400CAF20` | [Graphics](../areas/graphics.md) | Loads the map's user-interface texture slots (1..19) from RefinedBgUITexture and RefinedBgUITextureFrames rows and fills the per-slot animation arrays. |
 | [MarkerSprite_Animate](MarkerSprite_Animate.md) | `0x1400FD49C` | [UI framework](../areas/ui-framework.md) | Animates the walking marker sprite on the continuous-battle map. |
+| [MarkerSprite_SetPart](MarkerSprite_SetPart.md) | `0x1400FD238` | [UI framework](../areas/ui-framework.md) | Shows the picture of a marker's sheet for its direction and step. |
 | [Math_BuildRotationMatrix](Math_BuildRotationMatrix.md) | `0x14027471C` | [Math](../areas/math.md) | Builds a 3x3 fixed-point rotation matrix (nine 16-bit values, scale 4096) from three angles using the sine and cosine tables. |
 | [Math_RotateTranslateVector](Math_RotateTranslateVector.md) | `0x140274BC0` | [Math](../areas/math.md) | Transforms a 3-component 16-bit vector by the current rotation matrix and translation held in globals and returns the result as three 32-bit values. |
 | [Matrix2x3_Invert](Matrix2x3_Invert.md) | `0x1403D8208` | [Math](../areas/math.md) | Inverts a 2x3 affine matrix (1/det with det = m0*m3 - m1*m2). |
@@ -2112,6 +2114,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Party_WriteBackAll](Party_WriteBackAll.md) | `0x140285A6C` | [Unit data](../areas/unit-data.md) | Writes every party unit's menu record back to its save record (PartyUnit_WriteBackToSave for each). |
 | [Party_WriteCharacterStateVar](Party_WriteCharacterStateVar.md) | `0x1402C50E4` | [Unit data](../areas/unit-data.md) | Writes a story character's state variable: the scene variable the game keeps for that character, found from its character byte. |
 | [PartyLoader_OpenPrompt](PartyLoader_OpenPrompt.md) | `0x14034637C` | [UI framework](../areas/ui-framework.md) | Opens the party loader of the old world menu: a number entry 0..999 with caption text 47142, and the kind 52 screen that applies it. |
+| [PartyMarker_GetTextureRow](PartyMarker_GetTextureRow.md) | `0x1400FD0E4` | [UI framework](../areas/ui-framework.md) | The row of nxd table 143 (UILoadTexturePath) with the party's figure for the world map: always Ramza, by chapter and colour skin. |
 | [PartyMenu_EquipAbilityWord](PartyMenu_EquipAbilityWord.md) | `0x140333338` | [Unit data](../areas/unit-data.md) | Equips one ability list word into an ability slot of the selected party unit (the Equip & Abilities lists and the combat sets): it checks the word's list flags, then stores the plain id through PartyUnit_SetAbilityWord. |
 | [PartyUnit_BuildJobRecord](PartyUnit_BuildJobRecord.md) | `0x1402B5644` | [Graphics](../areas/graphics.md) | Returns the classic-graphics face value of a save unit record: it finds the record's portrait code the way sub_14032AB3C does (marker, job byte, job row), from its own copy of the code words, and turns the code into... |
 | [PartyUnit_BuildPreviewStats](PartyUnit_BuildPreviewStats.md) | `0x140286FEC` | [Unit data](../areas/unit-data.md) | Fills two small stat blocks with what a party unit would have after a job, equipment or ability change, through UnitWork_BuildPreview and PartyUnit_FillFromWork. |
@@ -2879,8 +2882,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_1402C53F0](sub_1402C53F0.md) | `0x1402C53F0` | [Battle](../areas/battle.md) | Run as a task by EventMode_DispatchTask; the part read picks the top unit of the placed party for a result page. |
 | [sub_1402C8010](sub_1402C8010.md) | `0x1402C8010` | [Items and shops](../areas/items.md) | Sells the equipment a unit owns beyond the 99-per-item cap, the equip-side twin of the inventory overflow pass. |
 | [sub_1402C80D8](sub_1402C80D8.md) | `0x1402C80D8` | [Items and shops](../areas/items.md) | Sells the equipment a battle unit holds beyond what the party may own (the same as sub_1402C8010) and shows the message about it. |
-| [sub_1402CCEE0](sub_1402CCEE0.md) | `0x1402CCEE0` | [Errands](../areas/errands.md) | Checks the errand state on a world tick: it reads the active errand slots and their delay bytes, ages the eggs, and posts the result message when an errand is due. |
-| [sub_1402CD168](sub_1402CD168.md) | `0x1402CD168` | [UI framework](../areas/ui-framework.md) | Posts a parameterised UI message from a kind and a value, after checking both against the small pair table the message system accepts. |
+| [sub_1402CCEE0](sub_1402CCEE0.md) | `0x1402CCEE0` | [Errands](../areas/errands.md) | Checks the errand state on a world tick: it reads the active errand slots and their delay bytes, ages the eggs, and queues the notice of errands that are due. |
+| [sub_1402CD168](sub_1402CD168.md) | `0x1402CD168` | [UI framework](../areas/ui-framework.md) | Turns a date into a star sign and the day of that sign, in place. |
 | [sub_1402CEEE8](sub_1402CEEE8.md) | `0x1402CEEE8` | [Save data](../areas/save-data.md) | The checkpoint writer: it builds a fresh work copy of the party, stores it in the checkpoint copy, and then overwrites the checkpoint copy's unit area and many other fields with the live state, so the checkpoint... |
 | [sub_1402CF768](sub_1402CF768.md) | `0x1402CF768` | [Save data](../areas/save-data.md) | The checkpoint reader, the reverse of sub_1402CEEE8: it puts the party and the world back as they were when the checkpoint was written. |
 | [sub_1402D0080](sub_1402D0080.md) | `0x1402D0080` | [Save data](../areas/save-data.md) | Adds one battle unit's preview record to a save payload header when the unit passes its filter. |
@@ -3087,6 +3090,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TavernErrands_WriteTitle](TavernErrands_WriteTitle.md) | `0x1401A1600` | [UI framework](../areas/ui-framework.md) | Writes the word over the tavern's errand list into its text node. |
 | [TavernMenu_BuildItems](TavernMenu_BuildItems.md) | `0x1402D4C60` | [Event system](../areas/event-system.md) | Builds the item list and the window of the old tavern menu. |
 | [TavernMenu_OnCommand](TavernMenu_OnCommand.md) | `0x14019D548` | [Event system](../areas/event-system.md) | I: the tavern screens' command handler: marks a rumour or an errand as read, takes a quest rumour, and forwards the other commands of the tavern pages. |
+| [TavernReport_Open](TavernReport_Open.md) | `0x1402D3838` | [Errands](../areas/errands.md) | Opens the page of the tavern that shows how an errand went. |
 | [TavernRumour_IsAvailable](TavernRumour_IsAvailable.md) | `0x14036F53C` | [Event system](../areas/event-system.md) | Answers whether rumour `id` may be listed in the tavern of `town`. |
 | [TavernRumour_NotifyNew](TavernRumour_NotifyNew.md) | `0x14036F440` | [Event system](../areas/event-system.md) | Counts the rumours a town the player knows has begun to tell and queues the message about them. |
 | [TavernRumourPage_Show](TavernRumourPage_Show.md) | `0x1401A041C` | [UI framework](../areas/ui-framework.md) | Shows a rumour's text and picture. |
@@ -3185,6 +3189,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TitleMenu_MoveCursor](TitleMenu_MoveCursor.md) | `0x1401C4154` | [UI framework](../areas/ui-framework.md) | Moves the current row by a delta, wrapping when its flag is set, and focuses the row's button node. |
 | [TitleMenu_SelectKind](TitleMenu_SelectKind.md) | `0x1401C4448` | [UI framework](../areas/ui-framework.md) | Sets the current row to the first row of a given kind (-1 when there is none). |
 | [TitleMenu_StampInput](TitleMenu_StampInput.md) | `0x1401C40C8` | [UI framework](../areas/ui-framework.md) | Records the time of the last input for the idle timeout. |
+| [TitlePlaymode_ShowBirthSign](TitlePlaymode_ShowBirthSign.md) | `0x1401C6720` | [UI framework](../areas/ui-framework.md) | Shows the star sign and its day for the birthday chosen at a new game. |
 | [TitleScene_DemoReturn](TitleScene_DemoReturn.md) | `0x14037F354` | [Application and startup](../areas/app-startup.md) | Scene task 11: the return from the title's attract demo. |
 | [TitleScene_NewGameHandoff](TitleScene_NewGameHandoff.md) | `0x1402F0C14` | [Application and startup](../areas/app-startup.md) | Scene task 15: the title's new-game hand-off. |
 | [TitleScene_Start](TitleScene_Start.md) | `0x1402F0864` | [Application and startup](../areas/app-startup.md) | The title scene's start function: it resets the game and party state for a fresh title session, allocates the eight-byte title scene frame, shows the title menu (or seeds the save-return result), and pushes scene... |
@@ -3612,6 +3617,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [WorldMapScreen_SetProgress](WorldMapScreen_SetProgress.md) | `0x14015A754` | [UI framework](../areas/ui-framework.md) | Stores the current story progress on the world-map screen and shows the objective line. |
 | [WorldMapScreen_SetRoute](WorldMapScreen_SetRoute.md) | `0x140157D74` | [UI framework](../areas/ui-framework.md) | Records the route being opened on the world-map screen. |
 | [WorldMapScreen_StepRouteWalk](WorldMapScreen_StepRouteWalk.md) | `0x14015D364` | [UI framework](../areas/ui-framework.md) | Moves the world-map walking marker one frame along the waypoints of the current route (MapRouteTable) and ends the walk at the destination town. |
+| [WorldMapTop_SetPartyMarker](WorldMapTop_SetPartyMarker.md) | `0x14015EC04` | [UI framework](../areas/ui-framework.md) | Gives the walking figure of the world map its picture and stands it still. |
 | [WorldMenu_AllocOverlayRecord](WorldMenu_AllocOverlayRecord.md) | `0x1403426F8` | [UI framework](../areas/ui-framework.md) | Takes the next 36-byte world-menu record from a fixed array, registers it and returns its index. |
 | [WorldMenu_AllocWindowRecord](WorldMenu_AllocWindowRecord.md) | `0x14034275C` | [UI framework](../areas/ui-framework.md) | Takes the next 56-byte world-menu window record, registers it and returns its index. |
 | [WorldMenu_RunTopCloseHook](WorldMenu_RunTopCloseHook.md) | `0x1402D0488` | [UI framework](../areas/ui-framework.md) | Calls the second-table hook of the world-menu control on top of the control stack (V: callers run it right after decrementing the stack depth; I: it is the counterpart of the open hook). |

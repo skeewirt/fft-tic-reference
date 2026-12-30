@@ -3,7 +3,7 @@
 - **Address:** `0x1400B4618`
 - **Area:** [Input](../areas/input.md)
 - **Prototype:** `__int64 sub_1400B4618(PauseManager *pm, unsigned id)`
-- **Callers:** `sub_1400EB0A4`, `sub_1400EB228`, `sub_140101D0C`, `sub_140122A14`, `sub_140134EC8`, `sub_14014129C`, `sub_140142398`, `sub_140143EA8`, `sub_14014A57C`, `sub_14014A870`, `sub_1401A9000`, `sub_1401DBC24`, `sub_1402037A0`
+- **Callers:** `sub_1400EB0A4`, `sub_1400EB228`, `sub_140101D0C`, `sub_140122A14`, `sub_140134EC8`, `sub_14014129C`, `sub_140142398`, `BattleJoinAddon_Show`, `sub_14014A57C`, `sub_14014A870`, `sub_1401A9000`, `sub_1401DBC24`, `sub_1402037A0`
 - **Callees:** `sub_1400B47B4`, `sub_1400B4968`
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -20,7 +20,7 @@ Pushes a pause id onto the PauseManager's small stack (max depth 3), applying th
 
 ## Referenced by
 
-- Called by: [EventControl_TryOpenPause](EventControl_TryOpenPause.md), [Guide_OpenWindow](Guide_OpenWindow.md)
+- Called by: [BattleJoinAddon_Show](BattleJoinAddon_Show.md), [EventControl_TryOpenPause](EventControl_TryOpenPause.md), [Guide_OpenWindow](Guide_OpenWindow.md)
 
 ## Notes
 

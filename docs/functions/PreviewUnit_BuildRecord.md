@@ -3,7 +3,7 @@
 - **Address:** `0x1400FB164`
 - **Area:** [Unit rendering](../areas/unit-rendering.md)
 - **Prototype:** `__int64 PreviewUnit_BuildRecord(SpriteRecord *out, int partyIndex, int previewIndex, int a4, int a5, int slotArg, char applyAltRow)`
-- **Callers:** Unit_BuildPreviewSpriteRecord (when unk_142FF9F30 and qword_142FF9F34 are both 0, i.e. always in normal play), sub_140143EA8, sub_140147268, sub_140218F78, sub_1402D0108, sub_1402D3838, sub_1402ED078
+- **Callers:** Unit_BuildPreviewSpriteRecord (when unk_142FF9F30 and qword_142FF9F34 are both 0, i.e. always in normal play), BattleJoinAddon_Show, sub_140147268, sub_140218F78, sub_1402D0108, TavernReport_Open, sub_1402ED078
 - **Callees:** Unit_ResolvePreviewShape, SpriteRecord_Fill, UITable_GetRowByKey, sub_1401E39BC, sub_140275C70
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -25,7 +25,7 @@ Normal-play builder of a unit's sprite record: creates the preview unit, resolve
 
 ## Referenced by
 
-- Called by: [Errand_BuildBoard](Errand_BuildBoard.md), [SaveHeader_FillBattleFields](SaveHeader_FillBattleFields.md), [SaveWork_PackFromLive](SaveWork_PackFromLive.md), [Unit_BuildPreviewSpriteRecord](Unit_BuildPreviewSpriteRecord.md)
+- Called by: [BattleJoinAddon_Show](BattleJoinAddon_Show.md), [Errand_BuildBoard](Errand_BuildBoard.md), [SaveHeader_FillBattleFields](SaveHeader_FillBattleFields.md), [SaveWork_PackFromLive](SaveWork_PackFromLive.md), [TavernReport_Open](TavernReport_Open.md), [Unit_BuildPreviewSpriteRecord](Unit_BuildPreviewSpriteRecord.md)
 - Observed behaviours: [CharacterSkinChoiceOnTheStatusScreen](../behaviors/CharacterSkinChoiceOnTheStatusScreen.md), [JobTreePanelSprite](../behaviors/JobTreePanelSprite.md)
 
 ## Notes

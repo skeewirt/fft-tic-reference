@@ -3222,6 +3222,23 @@
       },
       "doc": "docs/functions/BattleInput_Ctor.md"
     },
+    "BattleJoinAddon_Show": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 14,
+            "calls": "sha256:132421846f477c828de59262601d28a64c08beacd44cc06611c0f4b333e58e94",
+            "insn_count": 48,
+            "mnemonics": "sha256:813a8cf5be4fe9f8eb7885db0a237c58d060c6684dc189ffb870d31f3161ca2d",
+            "size": 593
+          },
+          "rva": "0x143ea8",
+          "size": 593
+        }
+      },
+      "doc": "docs/functions/BattleJoinAddon_Show.md"
+    },
     "BattleLabel_ShowNumber": {
       "area": "battle",
       "builds": {
@@ -34381,6 +34398,23 @@
       },
       "doc": "docs/functions/MarkerSprite_Animate.md"
     },
+    "MarkerSprite_SetPart": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:edaf508817be478276c957109255930ba11932de897f4bfe7137be0143fd05b7",
+            "insn_count": 36,
+            "mnemonics": "sha256:4c156d0eeacefeba9b3aac9a51abc04f765aeae125925832f6ca24616589d516",
+            "size": 129
+          },
+          "rva": "0xfd238",
+          "size": 129
+        }
+      },
+      "doc": "docs/functions/MarkerSprite_SetPart.md"
+    },
     "Math_BuildRotationMatrix": {
       "area": "math",
       "builds": {
@@ -37529,6 +37563,23 @@
         }
       },
       "doc": "docs/functions/PartyLoader_OpenPrompt.md"
+    },
+    "PartyMarker_GetTextureRow": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:3974182483444b8f865a20b5de269d4cedad6094b94ef632f21054b2160dc5ce",
+            "insn_count": 34,
+            "mnemonics": "sha256:5f8cf1126bdd438541c2b63696f9473553f9d324755d118a4aa821dba1151367",
+            "size": 107
+          },
+          "rva": "0xfd0e4",
+          "size": 107
+        }
+      },
+      "doc": "docs/functions/PartyMarker_GetTextureRow.md"
     },
     "PartyMenu_EquipAbilityWord": {
       "area": "unit-data",
@@ -47248,6 +47299,23 @@
       },
       "doc": "docs/functions/TavernMenu_OnCommand.md"
     },
+    "TavernReport_Open": {
+      "area": "errands",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:1b2a04832c2e1f55a9490ebb3442ec43beaec151cdafd0f9d41a873545ecd7d8",
+            "insn_count": 42,
+            "mnemonics": "sha256:8a2d0c7ec259a18cba5319a1b73ffe911ed396f675bd69360335022c1b4f0fdb",
+            "size": 178
+          },
+          "rva": "0x2d3838",
+          "size": 178
+        }
+      },
+      "doc": "docs/functions/TavernReport_Open.md"
+    },
     "TavernRumourPage_Show": {
       "area": "ui-framework",
       "builds": {
@@ -49137,6 +49205,23 @@
         }
       },
       "doc": "docs/functions/TitleMenu_StampInput.md"
+    },
+    "TitlePlaymode_ShowBirthSign": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 9,
+            "calls": "sha256:5183902a8a0d1adf0cf435fef296fada8d3108e1dff10bec3a152d3a88199c94",
+            "insn_count": 48,
+            "mnemonics": "sha256:8d911741c0efbfe6481fecdcc0550d35eda3d068a2adb811b67f3f9ced2a6555",
+            "size": 497
+          },
+          "rva": "0x1c6720",
+          "size": 497
+        }
+      },
+      "doc": "docs/functions/TitlePlaymode_ShowBirthSign.md"
     },
     "TitleScene_DemoReturn": {
       "area": "app-startup",
@@ -56496,6 +56581,23 @@
       },
       "doc": "docs/functions/WorldMapScreen_StepRouteWalk.md"
     },
+    "WorldMapTop_SetPartyMarker": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 8,
+            "calls": "sha256:3e86ac64d2bb5c2e312393917fcb60b8bc389731f872fbe65141f669a1e4da71",
+            "insn_count": 48,
+            "mnemonics": "sha256:75e2259246e106f34340912b63c78f43e738099edb59c670a29611e6391214a8",
+            "size": 261
+          },
+          "rva": "0x15ec04",
+          "size": 261
+        }
+      },
+      "doc": "docs/functions/WorldMapTop_SetPartyMarker.md"
+    },
     "WorldMap_ApplyProgressInfo": {
       "area": "event-system",
       "builds": {
@@ -62105,7 +62207,6 @@
             "mnemonics": "sha256:f8b3396f1694661a4f70248512a7ee788e85340b353bf818aa8c206624019698",
             "size": 267
           },
-          "nargs": 2,
           "rva": "0x2cd168",
           "size": 267
         }

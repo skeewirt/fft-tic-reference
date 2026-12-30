@@ -18,7 +18,7 @@ Binds a facility top menu to its GUI nodes: the help text, the left menu buttons
 - V: the help text shows button 0's help text id (+464) at once; GUINode_PlayShowHide(root, show 0, instant 1, 'ShowBlur', 'HideBlur').
 - V: background ('BG' node): the period index is 0 when user situation 1010 holds, else 1 when 1020 holds, else 2 (situation 1030 is tested but its answer is not used); the picture of UITexturePath row texture_row + index goes into the 'ImageBG' image part (kind 2) after GUIWidget_EnsureSlotGroup registers it; the part is kept at +624.
 - V: CharaColorSkin_Resolve(.., 1) gives a colour skin; 'ShowColorChange' / 'HideColorChange' plays on the BG node by whether it is non-zero, and a non-zero skin plays the state 'Ramza%02d_%02d' with (period index + 1, skin + 8).
-- I: situations 1010 / 1020 / 1030 are the story-period bands that also choose Ramza's look elsewhere (sub_1400FD0E4).
+- I: situations 1010 / 1020 / 1030 are the story-period bands that also choose Ramza's look elsewhere (PartyMarker_GetTextureRow).
 
 ## State touched
 

@@ -2,9 +2,9 @@
 
 The timed dispatch system: records, scoring, rewards, start and finish.
 
-Functions: 41, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tables: 11.
+Functions: 42, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tables: 11.
 
-## Functions (41)
+## Functions (42)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -45,9 +45,10 @@ Functions: 41, Structures: 11, Globals: 3, Flows: 1, Observed behaviours: 6, Tab
 | [sub_1401A161C](../functions/sub_1401A161C.md) | `0x1401A161C` | The menu screen's decide step: it counts the entries in a list owned by the screen, reads the selected record's kind and switches the screen to the matching sub-state or help page. |
 | [sub_1401A1D78](../functions/sub_1401A1D78.md) | `0x1401A1D78` | Fills the errand detail panel: the errand's title and description, and the client's name. |
 | [sub_1401A4188](../functions/sub_1401A4188.md) | `0x1401A4188` | Fills the errand report window: the title line and the report text chosen by the grade of the result. |
-| [sub_1402CCEE0](../functions/sub_1402CCEE0.md) | `0x1402CCEE0` | Checks the errand state on a world tick: it reads the active errand slots and their delay bytes, ages the eggs, and posts the result message when an errand is due. |
+| [sub_1402CCEE0](../functions/sub_1402CCEE0.md) | `0x1402CCEE0` | Checks the errand state on a world tick: it reads the active errand slots and their delay bytes, ages the eggs, and queues the notice of errands that are due. |
 | [sub_14036A294](../functions/sub_14036A294.md) | `0x14036A294` | Errand board painter: it seeds the board object, fills the 0x5C-byte board record and lays out the title, counter and per-errand text cells. |
 | [Tavern_TopInput](../functions/Tavern_TopInput.md) | `0x1402D5210` | The tavern top screen's input step: rumors, errands, or leave. |
+| [TavernReport_Open](../functions/TavernReport_Open.md) | `0x1402D3838` | Opens the page of the tavern that shows how an errand went. |
 | [TownMenu_BuildItems](../functions/TownMenu_BuildItems.md) | `0x1403449B0` | Lists the town menu items of a settlement (Outfitter, Tavern, Warriors' Guild, Poachers' Den). |
 
 ## Structures (11)

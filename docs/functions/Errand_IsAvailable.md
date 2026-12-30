@@ -16,7 +16,7 @@ Decides whether an errand is offered at a town right now.
 
 - V: loads the errand record; if its town word (16) is non-zero it must equal the given town.
 - V: condition bit 0: event variable 111 (story progress) must be at least the record's story threshold (word 21).
-- V: condition bit 1: a pair of world values (event variables 46 and 47) is converted and its first value must equal the record's reference word (22).
+- V: condition bit 1: today's date (event variables 46 and 47) is turned into its star sign (sub_1402CD168, 1 Aries to 12 Pisces), which must be the record's reference word (22).
 - V: condition bit 2: event variable 864 + reference (word 22) must have bit 4 set, i.e. the prerequisite errand has been completed with success.
 - V: all active conditions must hold; otherwise it returns false.
 
@@ -31,8 +31,8 @@ Decides whether an errand is offered at a town right now.
 
 ## Notes
 
-Bit 2 of the condition flags reuses the reference word as a prerequisite errand number, bit 1 reuses it as a world value.
+Bit 2 of the condition flags reuses the reference word as a prerequisite errand number, bit 1 reuses it as a star sign.
 
 ## Open questions
 
-What the conversion in `sub_1402CD168` represents.
+None recorded.

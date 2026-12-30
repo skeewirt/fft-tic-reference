@@ -26,7 +26,7 @@ Moves the tavern screen to a new state: tells its pages, and sets the footer gui
 
 ## Referenced by
 
-- Called by: [ErrandUnitPick_Open](ErrandUnitPick_Open.md)
+- Called by: [ErrandUnitPick_Open](ErrandUnitPick_Open.md), [TavernReport_Open](TavernReport_Open.md)
 
 ## Notes
 

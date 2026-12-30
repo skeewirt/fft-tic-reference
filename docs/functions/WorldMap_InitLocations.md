@@ -25,6 +25,8 @@ Sets up the world-map screen: the sprite piece list, the location markers and th
 - V: the road loop reads event variable 556 + i for i = 0..50 and calls WorldMapRoute_Refresh: variable 556 + the road id opens a road.
 - V: the table walk reads the template block through its own address only; no other function reads SpritePieceTemplates.
 - V: second half: when event variable 84 is not 0, that many days pass (sub_14039DA58) and it is set to 0. WorldMapScreen_SetProgress gets event variable 49 and situation counter 0, the date comes from variables 46 and 47; then WorldMap_ApplyProgressInfo runs, then every place and every road.
+- V: the figure of the party is a fixed picture, not a member of the party: the dword 0x140D4940C becomes 2 when event variable 105 is 1, 3 when it is 2, and 0 otherwise.
+- V (corrects the line above): that dword is the picture of the original version's figure (+20 of the record at 0x140D493F8); the enhanced version's comes from PartyMarker_GetTextureRow.
 
 ## State touched
 

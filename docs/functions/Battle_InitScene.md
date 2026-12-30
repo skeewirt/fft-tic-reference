@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void Battle_InitScene(void)`
 - **Callers:** sub_1402CB9E8
-- **Callees:** AfterBattle_StoreUnits, SceneTask_Terminate, sub_1402F7E90, Resource_GetSlotObject, sub_1402C4D1C, sub_1401DB4E4, sub_1401442FC, sub_1402B20C0, sub_140103C50, sub_1402CBCA0, sub_1400EB3AC, sub_1400EB408, sub_140143EA8, UIName_Key, GUINode_FindDescendant, UIName_ReleaseKey, GUINode_StopState, GUINode_PlayStateAtFrame, sub_1400F4BCC, SceneTask_WaitFrame, GUINode_FindState, GUINode_PlayState, sub_1401FA5F0, sub_140226208, sub_140220E5C, sub_1402C83C0, sub_1402C7E2C, GUINode_FindPartByName, sub_1401440FC, sub_140144974, sub_1400FC6D8, Input_TestAction, sub_1400F5B0C, UIAgentCursor_Show, sub_14013F634, sub_1402C8440
+- **Callees:** AfterBattle_StoreUnits, SceneTask_Terminate, sub_1402F7E90, Resource_GetSlotObject, sub_1402C4D1C, sub_1401DB4E4, sub_1401442FC, sub_1402B20C0, sub_140103C50, sub_1402CBCA0, sub_1400EB3AC, sub_1400EB408, BattleJoinAddon_Show, UIName_Key, GUINode_FindDescendant, UIName_ReleaseKey, GUINode_StopState, GUINode_PlayStateAtFrame, sub_1400F4BCC, SceneTask_WaitFrame, GUINode_FindState, GUINode_PlayState, sub_1401FA5F0, sub_140226208, sub_140220E5C, sub_1402C83C0, sub_1402C7E2C, GUINode_FindPartByName, sub_1401440FC, sub_140144974, sub_1400FC6D8, Input_TestAction, sub_1400F5B0C, UIAgentCursor_Show, sub_14013F634, sub_1402C8440
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -30,7 +30,7 @@ The after-battle 'New Party Member' screen, started by event opcode 0x78 mode 7 
 
 ## State touched
 
-- Calls: [AfterBattle_StoreUnits](AfterBattle_StoreUnits.md), [SceneTask_Terminate](SceneTask_Terminate.md), [Resource_GetSlotObject](Resource_GetSlotObject.md), [sub_1402C4D1C](sub_1402C4D1C.md), [UIName_Key](UIName_Key.md), [GUINode_FindDescendant](GUINode_FindDescendant.md), [UIName_ReleaseKey](UIName_ReleaseKey.md), [GUINode_StopState](GUINode_StopState.md), [GUINode_PlayStateAtFrame](GUINode_PlayStateAtFrame.md), [sub_1400F4BCC](sub_1400F4BCC.md), [SceneTask_WaitFrame](SceneTask_WaitFrame.md), [GUINode_FindState](GUINode_FindState.md), [GUINode_PlayState](GUINode_PlayState.md), [sub_140226208](sub_140226208.md), [GUINode_FindPartByName](GUINode_FindPartByName.md), [sub_1400FC6D8](sub_1400FC6D8.md), [Input_TestAction](Input_TestAction.md), [sub_1400F5B0C](sub_1400F5B0C.md), [UIAgentCursor_Show](UIAgentCursor_Show.md)
+- Calls: [AfterBattle_StoreUnits](AfterBattle_StoreUnits.md), [SceneTask_Terminate](SceneTask_Terminate.md), [Resource_GetSlotObject](Resource_GetSlotObject.md), [sub_1402C4D1C](sub_1402C4D1C.md), [BattleJoinAddon_Show](BattleJoinAddon_Show.md), [UIName_Key](UIName_Key.md), [GUINode_FindDescendant](GUINode_FindDescendant.md), [UIName_ReleaseKey](UIName_ReleaseKey.md), [GUINode_StopState](GUINode_StopState.md), [GUINode_PlayStateAtFrame](GUINode_PlayStateAtFrame.md), [sub_1400F4BCC](sub_1400F4BCC.md), [SceneTask_WaitFrame](SceneTask_WaitFrame.md), [GUINode_FindState](GUINode_FindState.md), [GUINode_PlayState](GUINode_PlayState.md), [sub_140226208](sub_140226208.md), [GUINode_FindPartByName](GUINode_FindPartByName.md), [sub_1400FC6D8](sub_1400FC6D8.md), [Input_TestAction](Input_TestAction.md), [sub_1400F5B0C](sub_1400F5B0C.md), [UIAgentCursor_Show](UIAgentCursor_Show.md)
 
 ## Referenced by
 

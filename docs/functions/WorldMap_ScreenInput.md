@@ -19,6 +19,8 @@ Input step of the world map screen (table index 0): moves between locations, ope
 - V: with the window test zero, a confirm builds the town menu directly (TownMenu_BuildItems) and the encounter roll is not reached.
 - V: a button toggles mask 0x2 of the dword 0x140D49AA0, which slides the map camera between two framings over dword_140D49AA8 steps (cues 15 and 16).
 - V: other interface cues are 1, 2, 0x65 and 0x66.
+- V: the roll for an encounter by searching uses the place and the road of the party's last walk (dwords 0x140D8DBC8 and 0x140D8DC1C), not event variable 49, the place the party stands on.
+- V (seen live 2026-12-30): with event variable 49 written by hand the search did nothing at the new place; after a walk away and back it worked at once.
 
 ## State touched
 
