@@ -17,7 +17,7 @@ After a successful errand, reports whether the number of treasures found has rea
 - V: returns 0 unless the grade is 0 and a treasure was won (loot kind 1 or 2).
 - V: counts the owned treasures of the pool (event variables 801..831 for kind 1, 848..863 for kind 2).
 - V: compares the count with an 8-entry milestone byte table of that pool and returns index + 1 on a match, else 0.
-- I: the non-zero result selects a special notification instead of the normal one.
+- V: a result other than 0 is a new level: the errand then ends with the page 'Level up!' (TavernLevelUp_Open; seen live: the first treasure gives 'Treasure Hunter Level 1').
 
 ## State touched
 
@@ -34,4 +34,4 @@ The two pool operands are 0x1402D358D (pool 1 at 0x1406806B8) and 0x1402D35D0 (p
 
 ## Open questions
 
-What each milestone grants.
+None recorded.

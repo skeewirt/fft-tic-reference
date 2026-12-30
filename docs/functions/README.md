@@ -3088,9 +3088,9 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Tavern_TopInput](Tavern_TopInput.md) | `0x1402D5210` | [Errands](../areas/errands.md) | The tavern top screen's input step: rumors, errands, or leave. |
 | [TavernErrands_OnStateChange](TavernErrands_OnStateChange.md) | `0x1401A1848` | [UI framework](../areas/ui-framework.md) | The tavern's errand list answers a new state of the screen: it shows, hides or goes behind a dialog. |
 | [TavernErrands_WriteTitle](TavernErrands_WriteTitle.md) | `0x1401A1600` | [UI framework](../areas/ui-framework.md) | Writes the word over the tavern's errand list into its text node. |
+| [TavernLevelUp_Open](TavernLevelUp_Open.md) | `0x1402D3838` | [Errands](../areas/errands.md) | Opens the tavern's page 'Level up!' with the party's leader and a new level for the treasures or the wonders found. |
 | [TavernMenu_BuildItems](TavernMenu_BuildItems.md) | `0x1402D4C60` | [Event system](../areas/event-system.md) | Builds the item list and the window of the old tavern menu. |
 | [TavernMenu_OnCommand](TavernMenu_OnCommand.md) | `0x14019D548` | [Event system](../areas/event-system.md) | I: the tavern screens' command handler: marks a rumour or an errand as read, takes a quest rumour, and forwards the other commands of the tavern pages. |
-| [TavernReport_Open](TavernReport_Open.md) | `0x1402D3838` | [Errands](../areas/errands.md) | Opens the page of the tavern that shows how an errand went. |
 | [TavernRumour_IsAvailable](TavernRumour_IsAvailable.md) | `0x14036F53C` | [Event system](../areas/event-system.md) | Answers whether rumour `id` may be listed in the tavern of `town`. |
 | [TavernRumour_NotifyNew](TavernRumour_NotifyNew.md) | `0x14036F440` | [Event system](../areas/event-system.md) | Counts the rumours a town the player knows has begun to tell and queues the message about them. |
 | [TavernRumourPage_Show](TavernRumourPage_Show.md) | `0x1401A041C` | [UI framework](../areas/ui-framework.md) | Shows a rumour's text and picture. |

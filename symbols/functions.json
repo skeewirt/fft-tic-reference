@@ -47263,6 +47263,23 @@
       },
       "doc": "docs/functions/TavernErrands_WriteTitle.md"
     },
+    "TavernLevelUp_Open": {
+      "area": "errands",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:1b2a04832c2e1f55a9490ebb3442ec43beaec151cdafd0f9d41a873545ecd7d8",
+            "insn_count": 42,
+            "mnemonics": "sha256:8a2d0c7ec259a18cba5319a1b73ffe911ed396f675bd69360335022c1b4f0fdb",
+            "size": 178
+          },
+          "rva": "0x2d3838",
+          "size": 178
+        }
+      },
+      "doc": "docs/functions/TavernLevelUp_Open.md"
+    },
     "TavernMenu_BuildItems": {
       "area": "event-system",
       "builds": {
@@ -47298,23 +47315,6 @@
         }
       },
       "doc": "docs/functions/TavernMenu_OnCommand.md"
-    },
-    "TavernReport_Open": {
-      "area": "errands",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 3,
-            "calls": "sha256:1b2a04832c2e1f55a9490ebb3442ec43beaec151cdafd0f9d41a873545ecd7d8",
-            "insn_count": 42,
-            "mnemonics": "sha256:8a2d0c7ec259a18cba5319a1b73ffe911ed396f675bd69360335022c1b4f0fdb",
-            "size": 178
-          },
-          "rva": "0x2d3838",
-          "size": 178
-        }
-      },
-      "doc": "docs/functions/TavernReport_Open.md"
     },
     "TavernRumourPage_Show": {
       "area": "ui-framework",
