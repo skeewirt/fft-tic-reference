@@ -20,6 +20,8 @@ Returns the availability state of one party slot: usable, absent, blocked or a s
 - V: party unit +0x70 bit 2 returns -4.
 - V: a job of 0x5D (93) returns -6 instead of 1.
 - V: the normal usable result is 1.
+- V: its callers read the answer in two ways: the equipment page (sub_1403358FC) and the command menu above it (sub_140332DB0) refuse a value below 0, the older pages (sub_140333974, sub_1403343E4) anything but 0 and 1; Party_GetSlotStateSpecial, which a job or ability change asks, wants exactly 1.
+- V (seen live): for a unit away on an errand the card says 'Units on errands cannot change equipment or abilities.' and the job grid 'Units on errands cannot change jobs or learn abilities.'
 - V: the four negative codes and the two positive values are the whole return set; there is no other branch.
 - I: the codes are the party/errand list states: -1 bad slot, -2 absent, -3 blocked, -4 in use, -6 special job.
 - ?: which screen maps which code to which label; the consumer switches were not read.

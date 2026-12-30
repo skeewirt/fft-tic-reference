@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3630 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3631 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -3511,6 +3511,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [UnitPanel_SetSignalList](UnitPanel_SetSignalList.md) | `0x14010A284` | [Battle](../areas/battle.md) | Turns a status list (ids, bit 0x80 = removed) into the panel's list of BattleSignal ids. |
 | [UnitPanel_SetStatusBytes](UnitPanel_SetStatusBytes.md) | `0x14010A42C` | [Battle](../areas/battle.md) | Fills a battle unit panel's status byte list (the icons on the panel) from a five-byte status set. |
 | [UnitSprite_DepthSort](UnitSprite_DepthSort.md) | `0x14026D9C8` | [Battle](../areas/battle.md) | Computes the depth value of a unit sprite for sorting. |
+| [UnitSummary_GetState](UnitSummary_GetState.md) | `0x1402C17F4` | [UI framework](../areas/ui-framework.md) | Gives the state of a party unit for the Status, Job and Equipment screens: free to change, a guest, a monster, away on an errand and so on. |
 | [UnitTag_BindParts](UnitTag_BindParts.md) | `0x140105230` | [UI framework](../areas/ui-framework.md) | Binds the parts of one unit's tag on the field: finds them by name in the tag's component and notes them in the window's UnitTagBlock. |
 | [UnitTag_LightOff](UnitTag_LightOff.md) | `0x1401018E0` | [UI framework](../areas/ui-framework.md) | Puts out the light of a unit's tag on the field. |
 | [UnitTag_LightOn](UnitTag_LightOn.md) | `0x1401EAAF8` | [UI framework](../areas/ui-framework.md) | Lights a unit on the field and its tag: the unit's colours fade and the tag plays its lit state. |

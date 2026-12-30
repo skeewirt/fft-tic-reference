@@ -2,13 +2,13 @@
 
 Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS: The Ivalice Chronicles** (`FFT_enhanced.exe`): functions, runtime structures, globals, registries, shaders, render targets, file formats, flows and observed behaviours, every fact tagged by how it was established.
 
-6394 records in 12 kinds; 3630 functions.
+6395 records in 12 kinds; 3631 functions.
 
 ## By kind
 
 | Kind | Records | What it covers |
 |---|---|---|
-| [Functions](docs/functions/README.md) | 3630 | Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes. |
+| [Functions](docs/functions/README.md) | 3631 | Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes. |
 | [Event opcodes](docs/opcodes/README.md) | 242 | The event script language: one flat data record per opcode (format: docs/guides/opcodes-format.md). Index page only; the records are the documentation. |
 | [Structures](docs/structs/README.md) | 635 | Runtime records: objects and blocks the game keeps in memory, field by field, with who writes and who reads each field. |
 | [Globals](docs/globals/README.md) | 421 | Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json). |
@@ -43,7 +43,7 @@ Reverse-engineering reference for the Steam remaster of **FINAL FANTASY TACTICS:
 | [Math](docs/areas/math.md) | Functions: 8, Structures: 5, Tables: 7 |
 | [Resource](docs/areas/resource.md) | Functions: 46, Structures: 7, Observed behaviours: 1, Tables: 15 |
 | [Save data](docs/areas/save-data.md) | Functions: 152, Structures: 14, Globals: 8, Registries: 2, File formats: 4, Flows: 4, Observed behaviours: 10, Tables: 10 |
-| [UI framework](docs/areas/ui-framework.md) | Functions: 1142, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233 |
+| [UI framework](docs/areas/ui-framework.md) | Functions: 1143, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233 |
 | [Unit data](docs/areas/unit-data.md) | Functions: 100, Structures: 5, Globals: 9, Registries: 4, Observed behaviours: 23, Tables: 1 |
 | [Unit rendering](docs/areas/unit-rendering.md) | Functions: 39, Structures: 18, Observed behaviours: 1, Tables: 20 |
 

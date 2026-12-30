@@ -29,8 +29,8 @@ The Status screen's per-frame input on the Equip & Abilities card (state 1200): 
 
 ## Notes
 
-Read whole (2026-12-11). The row decides only equipment (1201) against ability (1301); which list opens is decided later from the row by the list builders.
+Read whole (2026-12-11). The row decides only equipment (1201) against ability (1301); which list opens is decided later from the row by the list builders. The byte addon +7264 is the state of the unit shown (UnitSummary_GetState); with 4 (away on an errand) every row answers message 17, and Party_GetSlotState is not asked before a list opens.
 
 ## Open questions
 
-? the modes held in addon +7264, +7272 and +7348.
+? the modes held in addon +7272 and +7348.

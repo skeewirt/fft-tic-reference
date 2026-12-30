@@ -53907,6 +53907,24 @@
       },
       "doc": "docs/functions/UnitSprite_DepthSort.md"
     },
+    "UnitSummary_GetState": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:e9291ff17db91434bc2523ce0457a9153d087e0eeec487cc3c09be71da740691",
+            "insn_count": 33,
+            "mnemonics": "sha256:583ad6a3903f6fd50675bde1792dd4971423bfe50ad85267d28971a3860fc8ea",
+            "size": 104
+          },
+          "nargs": 3,
+          "rva": "0x2c17f4",
+          "size": 104
+        }
+      },
+      "doc": "docs/functions/UnitSummary_GetState.md"
+    },
     "UnitTag_BindParts": {
       "area": "ui-framework",
       "builds": {

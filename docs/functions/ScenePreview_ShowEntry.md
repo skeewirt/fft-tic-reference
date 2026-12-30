@@ -19,6 +19,7 @@ Shows the preview-table entry for a slot: clears the preview globals, claims the
 - V: calls BattleUnit_RevealOnField(slot): the preview table is the battle unit table, so a parked entry record (slot byte 0xFF, on-field byte 0) is put on the field.
 - V: calls sub_1403041A4 with the record's byte +79, byte +80, byte +81 bit 7, byte +81 low nibble, the word from +399 (0x18F) as the fifth argument, the word from +400 (0x190) as the sixth, 255 as the seventh, the record pointer as the eighth and flag as the ninth.
 - V: returns 1.
+- V: CharaPalette_ReloadForShape works through the queued entries, three passes each, a step a frame. A second call before it is through empties the queue under it: the first unit stays on the field without a scene object (SceneObject_FindByUnitIndex answers 0) and its balloons have no portrait and no pointer (seen live). EventUnitBlock_RunTask waits for the word 0x140D407D0 after each unit of its block; two blocks run beside each other.
 
 ## State touched
 
@@ -36,4 +37,4 @@ sub_1403041A4 appends an 8-dword entry to the list at dword_141856720 (the count
 
 ## Open questions
 
-What consumes the queued entries, what the record bytes +79, +80 and +81 mean, and what the flag argument selects.
+What the record bytes +79, +80 and +81 mean, and what the flag argument selects.

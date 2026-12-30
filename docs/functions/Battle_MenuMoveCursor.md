@@ -16,6 +16,7 @@ Puts the glove on a row of one of the battle menu's command pages.
 
 - V: finds the page's node with Battle_MenuPageNode, its six row buttons by name (RadioButton01 to RadioButton06) and the layout of the page with Battle_MenuPageOfCommand, and hands them with the row to the function that moves the cursor (sub_1400F5B0C).
 - V: with the fourth argument set, no component is named as the one to focus.
+- V (seen live): the unit's own menu (page 0) gets it with row 1 (Abilities) when a command of the Abilities list is picked and again on the way back from the list, and with row -1 when the menu gives way to the target.
 
 ## State touched
 

@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1142, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
+Functions: 1143, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
 
-## Functions (1142)
+## Functions (1143)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -1095,6 +1095,7 @@ Functions: 1142, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [UnitEquipPanel_StepCursor](../functions/UnitEquipPanel_StepCursor.md) | `0x140295EE0` | Moves the Equip & Abilities card's cursor row one step for the pad, and to the row under the pointer; the only per-frame writer of the row. |
 | [UnitFlytext_HideLabels](../functions/UnitFlytext_HideLabels.md) | `0x14014B47C` | Hides the eight labels a unit has for damage numbers and the like. |
 | [UnitInfoPanel_Fill](../functions/UnitInfoPanel_Fill.md) | `0x140291490` | Writes one unit's figures into a unit panel: face, name and job line, level, EXP, HP, MP, CT, Brave, Faith, zodiac sign and the three gauges. |
+| [UnitSummary_GetState](../functions/UnitSummary_GetState.md) | `0x1402C17F4` | Gives the state of a party unit for the Status, Job and Equipment screens: free to change, a guest, a monster, away on an errand and so on. |
 | [UnitTag_BindParts](../functions/UnitTag_BindParts.md) | `0x140105230` | Binds the parts of one unit's tag on the field: finds them by name in the tag's component and notes them in the window's UnitTagBlock. |
 | [UnitTag_LightOff](../functions/UnitTag_LightOff.md) | `0x1401018E0` | Puts out the light of a unit's tag on the field. |
 | [UnitTag_LightOn](../functions/UnitTag_LightOn.md) | `0x1401EAAF8` | Lights a unit on the field and its tag: the unit's colours fade and the tag plays its lit state. |
