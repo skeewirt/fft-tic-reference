@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 822, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 204, Tables: 94.
+Functions: 822, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 205, Tables: 94.
 
 ## Functions (822)
 
@@ -368,11 +368,11 @@ Functions: 822, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [EffectCb_EventPointEmitters](../functions/EffectCb_EventPointEmitters.md) | `0x14035DDAC` | Starts motion 1 of a battle map's moving pieces 1 to 6 and every step of the effect spawns child effect emitters at points of the map's moving pieces, picked by each emitter record's type number (types 1-12 one point... |
 | [EffectCb_EventPointEmitters3](../functions/EffectCb_EventPointEmitters3.md) | `0x14035E3A8` | As EffectCb_EventPointEmitters, an effect that shoots from the points of the moving pieces of a battle map, with a point for each of the first three emitter types only. |
 | [EffectCb_ParticleEmitterSpawner](../functions/EffectCb_ParticleEmitterSpawner.md) | `0x1403569A8` | Runs the same random particle bursts as the ribbon-trail callback but draws nothing itself; it only moves up to four invisible particles and starts child effect emitters at them each step and when they end. |
-| [EffectCb_ProfiledTubeMesh](../functions/EffectCb_ProfiledTubeMesh.md) | `0x140350DE4` | Draws a spinning column-like 3D mesh whose radius along its height follows a fixed profile table, mirrored above and below the middle, with scrolling texture and eased colour. |
+| [EffectCb_ProfiledTubeMesh](../functions/EffectCb_ProfiledTubeMesh.md) | `0x140350DE4` | Draws a ball: 9 rings of 8 points, widest in the middle and closed at both ends, its height a share of its radius. |
 | [EffectCb_RibbonBurst4x16](../functions/EffectCb_RibbonBurst4x16.md) | `0x1403523D4` | Same ribbon-trail callback design as EffectCb_RibbonBurst8x8 but with four particles leaving 16-segment ribbons over a 17-point ring. |
 | [EffectCb_RibbonBurst8x8](../functions/EffectCb_RibbonBurst8x8.md) | `0x140348924` | Throws up to eight ribbon particles from an anchor point and draws each as one camera-facing quad per segment along a nine-point trail whose colour follows the emitter's colour curves and an ease row. |
 | [EffectCb_RibbonBurstWithHeads](../functions/EffectCb_RibbonBurstWithHeads.md) | `0x140358CCC` | Ribbon-trail callback with eight particles and nine-point trails that draws two layered quads per segment; in the special projection mode both layers are linked at the fixed ordering-table bucket 16 (drawn in front). |
-| [EffectCb_RoundMesh16x8](../functions/EffectCb_RoundMesh16x8.md) | `0x1403554C4` | Draws a full-circle 3D mesh of 16 columns by 8 rows (a bowl, cone or dome shape) that spins, grows and scrolls its texture. |
+| [EffectCb_RoundMesh16x8](../functions/EffectCb_RoundMesh16x8.md) | `0x1403554C4` | Draws a dome: 9 rings of 16 points from the rim up to a point, its height a share of its radius. |
 | [EffectCb_ScrollGrid16x8](../functions/EffectCb_ScrollGrid16x8.md) | `0x1403585D4` | Draws a 16 by 8 grid of 128 sprite quads showing a scrolling texture window with edge-shaded colour. |
 | [EffectCb_ScrollGrid2x2](../functions/EffectCb_ScrollGrid2x2.md) | `0x14035D5F0` | Draws a grid of 2 by 2 sprite quads showing a scrolling texture window with edge-shaded colour. |
 | [EffectCb_ScrollGrid6x4](../functions/EffectCb_ScrollGrid6x4.md) | `0x14034FB4C` | Draws a grid of 6 by 4 sprite quads that show a scrolling texture window, with colour shading that fades toward the cell edges. |
@@ -380,9 +380,9 @@ Functions: 822, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [EffectCb_SpiralAtUnit](../functions/EffectCb_SpiralAtUnit.md) | `0x14035E5E8` | Draws the four-fold symmetric spiral of 80 scrolling quads like EffectCb_SpiralOverlay, but centred on the screen position of an anchored scene object (a unit) and accelerating outward. |
 | [EffectCb_SpiralOverlay](../functions/EffectCb_SpiralOverlay.md) | `0x14034CC14` | Draws a screen-space four-fold symmetric spiral or tunnel of 80 scrolling textured quads (20 rings, each copied four times at 90 degree steps) with animated radius, twist, scroll and colour. |
 | [EffectCb_StartTimer](../functions/EffectCb_StartTimer.md) | `0x14035E33C` | Effect callback (entry 148 of the effect callback table): on start it sets one global from the script record and the block at `g_EffectTimelineTracks`, zeroes a second and stores 150 in a third. |
-| [EffectCb_SweptSurfaceMesh](../functions/EffectCb_SweptSurfaceMesh.md) | `0x14034DE90` | Draws a spinning, accelerating curved 3D surface (dome, funnel or bowl) built from a quarter turn of 9 points per ring that is repeated four times, with scrolling texture and eased colour. |
-| [EffectCb_SweptSurfaceMeshHalf](../functions/EffectCb_SweptSurfaceMeshHalf.md) | `0x14035C330` | Draws the same spinning curved surface as EffectCb_SweptSurfaceMesh but with 32 quads per buffer. |
-| [EffectCb_TubeMesh8x8](../functions/EffectCb_TubeMesh8x8.md) | `0x14034B9F0` | Draws a spinning tube-like 3D mesh of 8 rings by 8 quads whose radius, height and colour change over time, positioned at a tile or an anchor point. |
+| [EffectCb_SweptSurfaceMesh](../functions/EffectCb_SweptSurfaceMesh.md) | `0x14034DE90` | Draws a round surface of 3 rings of 32 columns (2 rows of 32 quads) around an upright axis, rounder than the tube and with fewer rings. |
+| [EffectCb_SweptSurfaceMeshHalf](../functions/EffectCb_SweptSurfaceMeshHalf.md) | `0x14035C330` | Draws one row of the surface EffectCb_SweptSurfaceMesh draws: 2 rings of 32 columns, 32 quads. |
+| [EffectCb_TubeMesh8x8](../functions/EffectCb_TubeMesh8x8.md) | `0x14034B9F0` | Draws a tube of 9 rings of 8 points (8 rows of 8 quads) around an upright axis; every ring's radius and height, the turn, the texture scroll and the growth over time come from the emitter record. |
 | [EffectCb_WavyScrollGrid16x8](../functions/EffectCb_WavyScrollGrid16x8.md) | `0x140350250` | Draws a 16 by 8 grid of scrolling textured quads whose corner positions are displaced by moving sine waves, giving a rippling, wavy texture overlay. |
 | [EffectCb_WorkCmd71](../functions/EffectCb_WorkCmd71.md) | `0x14035D598` | Effect callback: on its set-up state runs EventWork_RunCommand(113, 0, 0, 0) once and waits for the end state. |
 | [EffectCb_WorkCmd72](../functions/EffectCb_WorkCmd72.md) | `0x14035D540` | Effect callback: on its set-up state runs EventWork_RunCommand(114, 0, 0, 0) once and waits for the end state. |
@@ -1046,7 +1046,7 @@ Functions: 822, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (204)
+## Observed behaviours (205)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1128,6 +1128,7 @@ Functions: 822, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [EffectLayersPlayTheEffectFileSequences](../behaviors/EffectLayersPlayTheEffectFileSequences.md) | engine (battle unit sprites, the effect layers 2 and 3) | Sprite layers 2 and 3 of every battle unit (scene unit +0x288 and +0x2D0) read the effect tables, g_EffectSpriteTables: the frames of fftpack/unit/battle_eff1_shp.bin and the 26 sequences of battle_eff1_seq.bin... |
 | [EffectPaletteSeedPacking](../behaviors/EffectPaletteSeedPacking.md) | engine (effect palette seeds, 6 x 3 bytes) | How EffectPalette_Step turns a seed colour (r, g, b bytes) into a 16-bit colour word: the bytes are not masked, so their upper bits spill into neighbouring channels. |
 | [EffectRibbonTrails](../behaviors/EffectRibbonTrails.md) | engine (effect callbacks 1, 23, 72, 91, 93, 96, 98, 101..103, 108, 112..114, 118, 120, 131, 150, 153, 156, 162, 165) | Three effect callbacks draw a trail along a ring of past points of a ballistic particle: EffectCb_RibbonBurst8x8 (8 particles, 9-point ring, 8 segments), EffectCb_RibbonBurst4x16 (4 particles, 17-point ring, 16... |
+| [EffectShapesDrawnInCode](../behaviors/EffectShapesDrawnInCode.md) | engine (the effect callbacks EffectCb_TubeMesh8x8, EffectCb_SweptSurfaceMesh, EffectCb_SweptSurfaceMeshHalf, EffectCb_RoundMesh16x8 and EffectCb_ProfiledTubeMesh) | Five effect callbacks draw a round shape around an upright axis from one emitter record: a tube (9 rings of 8 points), a swept surface (3 rings of 32), one row of it (2 rings of 32), a dome (9 rings of 16) and a ball... |
 | [EffectSpritesTakeElementPalettes](../behaviors/EffectSpritesTakeElementPalettes.md) | engine (battle effect sprites: hit sparks, bursts, rings) | The battle's small effect sprites are frames of the effect page (video memory x 512; the burst picture of fftpack/unit/battle_wep_spr.bin fills rows 112..255) drawn additively in a palette of bank 11 (the file's... |
 | [EmptyUnitRecordsKeepTheirNumber](../behaviors/EmptyUnitRecordsKeepTheirNumber.md) | engine (battle unit records) | A battle unit record says twice which record it is. |
 | [EnhancedBattleMapFilesAreNamedByMapId](../behaviors/EnhancedBattleMapFilesAreNamedByMapId.md) | engine (enhanced renderer map load) | The enhanced renderer loads the battle map's mesh and animation by file name built from the map id (three digits at least), and reads one row of the data table 'Map' (registry table 60, keys 0..128) by the map id for... |

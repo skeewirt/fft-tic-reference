@@ -10,13 +10,13 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Draws a full-circle 3D mesh of 16 columns by 8 rows (a bowl, cone or dome shape) that spins, grows and scrolls its texture.
+Draws a dome: 9 rings of 16 points from the rim up to a point, its height a share of its radius.
 
 ## Behavior
 
 - V: an effect callback (tbl_EffectCallbacks, 198 slots), attached to a live callback slot by effect script opcode 0x06 or called at once by 0x07; it runs as a small state machine on the context's per-slot state byte (+38 + slot): 1 = set up, 2 = every frame, 3 = end. Registry: EffectCallbacks.
 - V (state 1): frees old buffer, allocates 47136 bytes (2 x 128 sprite records of 184 bytes) and initialises them like the others; counters zeroed; state 2.
-- V (state 2): blends emitter values (position +40..+50, spin +112..+116, radius growth +120..+160, UV scroll +64..+72, +52/+54 UV size) via the curve rows; computes 9 rings with a 17-point circle (angle step 256 of 4096 up to 4352) into the scratch (unk_1418826C4, unk_1418826CE, dword_141882604..) and projects them (sub_1400D42A8 in the special mode, otherwise Math_RotateTranslateVector); then writes colours with tbl_EaseCurvesSetA times colour curves and links 128 sprite quads by depth with EffectNxd_SpriteKindA. g_CurrentEffectNumber 71, 74, 452 and 464 adjust UV size by 1 or 3.
+- V (state 2, read in full 2026-12-30): ring k stands at the angle 128 k of 4096: its radius is the dome's x the cosine, its height the dome's radius x the sine x the height value / 256 (upwards), so ring 0 is the rim and ring 8 the top; the height value grows by a second one at every ring. 16 columns, 256 of 4096 apart. Colour per ring from tbl_EaseCurvesSetA (row = record +60). Effects 71, 74, 452 and 464 move the picture's corner by 1 or 3. Every place it reads and the arithmetic: behavior EffectShapesDrawnInCode.
 - V (state 3): two-call delayed free (flag at buffer +47132).
 - V: 128 quads per buffer through EffectNxd_SpriteKindA after sub_1400D42A8 / Math_RotateTranslateVector.
 
@@ -24,10 +24,14 @@ Draws a full-circle 3D mesh of 16 columns by 8 rows (a bowl, cone or dome shape)
 
 - Calls: [EffectHeap_Free](EffectHeap_Free.md), [EffectAnchor_GetPoint](EffectAnchor_GetPoint.md), [BattleMap_GetTileRecord](BattleMap_GetTileRecord.md), [Math_RotateTranslateVector](Math_RotateTranslateVector.md), [EffectNxd_SpriteKindA](EffectNxd_SpriteKindA.md)
 
+## Referenced by
+
+- Observed behaviours: [EffectShapesDrawnInCode](../behaviors/EffectShapesDrawnInCode.md)
+
 ## Notes
 
-Read at purpose level (buffer sizes and record counts checked against the code). Name is ours (was sub_1403554C4). Callback ids: 27, 33, 88, 94, 100, 129, 159, 176, 179, 182, 185, 188. Larger relative of EffectCb_TubeMesh8x8 (8 columns, 64 quads); this one has 16 columns and 128 quads per buffer.
+Buffer sizes and record counts checked against the code; state 2 read in full 2026-12-30. Name is ours (was sub_1403554C4). Callback ids: 27, 33, 88, 94, 100, 129, 159, 176, 179, 182, 185, 188. Larger relative of EffectCb_TubeMesh8x8 (8 columns, 64 quads); this one has 16 columns and 128 quads per buffer.
 
 ## Open questions
 
-? Which effects show a cone or a bowl was not checked.
+? Which effects rely on the changed corner of the picture (by 1 or 3).

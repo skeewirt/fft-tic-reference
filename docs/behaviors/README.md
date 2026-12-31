@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-586 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+587 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -156,6 +156,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [EffectPaletteSeedPacking](EffectPaletteSeedPacking.md) | engine (effect palette seeds, 6 x 3 bytes) | How EffectPalette_Step turns a seed colour (r, g, b bytes) into a 16-bit colour word: the bytes are not masked, so their upper bits spill into neighbouring channels. |
 | [EffectPassesInheritDefaultSampler](EffectPassesInheritDefaultSampler.md) | engine | Layer effect passes read their textures through g_Sampler without setting it; because they are packed before the UI draws that set it, they always get the default word (point filter, wrap). |
 | [EffectRibbonTrails](EffectRibbonTrails.md) | engine (effect callbacks 1, 23, 72, 91, 93, 96, 98, 101..103, 108, 112..114, 118, 120, 131, 150, 153, 156, 162, 165) | Three effect callbacks draw a trail along a ring of past points of a ballistic particle: EffectCb_RibbonBurst8x8 (8 particles, 9-point ring, 8 segments), EffectCb_RibbonBurst4x16 (4 particles, 17-point ring, 16... |
+| [EffectShapesDrawnInCode](EffectShapesDrawnInCode.md) | engine (the effect callbacks EffectCb_TubeMesh8x8, EffectCb_SweptSurfaceMesh, EffectCb_SweptSurfaceMeshHalf, EffectCb_RoundMesh16x8 and EffectCb_ProfiledTubeMesh) | Five effect callbacks draw a round shape around an upright axis from one emitter record: a tube (9 rings of 8 points), a swept surface (3 rings of 32), one row of it (2 rings of 32), a dome (9 rings of 16) and a ball... |
 | [EffectSpritesTakeElementPalettes](EffectSpritesTakeElementPalettes.md) | engine (battle effect sprites: hit sparks, bursts, rings) | The battle's small effect sprites are frames of the effect page (video memory x 512; the burst picture of fftpack/unit/battle_wep_spr.bin fills rows 112..255) drawn additively in a palette of bank 11 (the file's... |
 | [EggsAreCountedDownAndLaidOncePerCalendarStep](EggsAreCountedDownAndLaidOncePerCalendarStep.md) | engine (Egg table, save records) | Once per calendar step every egg record counts down and hatches at 0; then a random roll may add a new egg from a monster parent. |
 | [EightErrandsAtOnce](EightErrandsAtOnce.md) | engine (the tavern's errand board) | The tavern refuses a new errand while eight are running. |
