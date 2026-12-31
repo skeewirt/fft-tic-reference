@@ -21,7 +21,7 @@ Takes an entry off the effect sequence free list and puts it at the head of the 
 
 ## Referenced by
 
-- Called by: [EffectSequence_Add](EffectSequence_Add.md), [EffectSequence_AddProjectile](EffectSequence_AddProjectile.md), [EffectSequence_AddWeaponHit](EffectSequence_AddWeaponHit.md)
+- Called by: [EffectSequence_Add](EffectSequence_Add.md), [EffectSequence_AddProjectile](EffectSequence_AddProjectile.md), [EffectSequence_AddWeaponHit](EffectSequence_AddWeaponHit.md), [EffectSequence_ProjectileFlight](EffectSequence_ProjectileFlight.md)
 
 ## Notes
 

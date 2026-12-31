@@ -2,7 +2,7 @@
 
 Behaviour of the engine, driver or GPU that no single function owns (conversion rules, ordering effects, inherited state), with the evidence.
 
-587 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
+589 records. Format of a record: [kinds/behavior.json](../../kinds/behavior.json). Data: [data/behaviors.jsonl](../../data/behaviors.jsonl).
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -157,6 +157,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [EffectPassesInheritDefaultSampler](EffectPassesInheritDefaultSampler.md) | engine | Layer effect passes read their textures through g_Sampler without setting it; because they are packed before the UI draws that set it, they always get the default word (point filter, wrap). |
 | [EffectRibbonTrails](EffectRibbonTrails.md) | engine (effect callbacks 1, 23, 72, 91, 93, 96, 98, 101..103, 108, 112..114, 118, 120, 131, 150, 153, 156, 162, 165) | Three effect callbacks draw a trail along a ring of past points of a ballistic particle: EffectCb_RibbonBurst8x8 (8 particles, 9-point ring, 8 segments), EffectCb_RibbonBurst4x16 (4 particles, 17-point ring, 16... |
 | [EffectShapesDrawnInCode](EffectShapesDrawnInCode.md) | engine (the effect callbacks EffectCb_TubeMesh8x8, EffectCb_SweptSurfaceMesh, EffectCb_SweptSurfaceMeshHalf, EffectCb_RoundMesh16x8 and EffectCb_ProfiledTubeMesh) | Five effect callbacks draw a round shape around an upright axis from one emitter record: a tube (9 rings of 8 points), a swept surface (3 rings of 32), one row of it (2 rings of 32), a dome (9 rings of 16) and a ball... |
+| [EffectShapesDrawnOnThePicture](EffectShapesDrawnOnThePicture.md) | engine (the effect callbacks EffectCb_ScrollGrid6x4, EffectCb_ScrollGrid16x8, EffectCb_ScrollGrid2x2, EffectCb_WavyScrollGrid16x8, EffectCb_SpiralOverlay and EffectCb_SpiralAtUnit) | Six effect callbacks draw a flat shape on the picture itself from one emitter record: three grids that cover the screen, a grid with running waves, and a spiral in the middle or around a unit. |
 | [EffectSpritesTakeElementPalettes](EffectSpritesTakeElementPalettes.md) | engine (battle effect sprites: hit sparks, bursts, rings) | The battle's small effect sprites are frames of the effect page (video memory x 512; the burst picture of fftpack/unit/battle_wep_spr.bin fills rows 112..255) drawn additively in a palette of bank 11 (the file's... |
 | [EggsAreCountedDownAndLaidOncePerCalendarStep](EggsAreCountedDownAndLaidOncePerCalendarStep.md) | engine (Egg table, save records) | Once per calendar step every egg record counts down and hatches at 0; then a random roll may add a new egg from a monster parent. |
 | [EightErrandsAtOnce](EightErrandsAtOnce.md) | engine (the tavern's errand board) | The tavern refuses a new errand while eight are running. |
@@ -514,6 +515,7 @@ Behaviour of the engine, driver or GPU that no single function owns (conversion 
 | [TheMoveRangeListsSixteenOtherUnits](TheMoveRangeListsSixteenOtherUnits.md) | engine (battle movement) | The list of standing units that movement and paths work from has 16 places. |
 | [TheOverhandThrowSharesItsPosesWithTheClothAttack](TheOverhandThrowSharesItsPosesWithTheClothAttack.md) | engine (battle sprites, attack motions of human bodies) | Every human body kind has an overhand throw, motion 76 (body sequences 152 from the front, 153 from behind), which the Throw command plays; it goes through the same body poses as the cloth attack and the level sword... |
 | [TheWeaponSheetHoldsPicturesNoWeaponShows](TheWeaponSheetHoldsPicturesNoWeaponShows.md) | engine (battle sprites, the weapon a unit holds) | The held weapon sheet (g2d entry 161) has pictures no stock item draws: a boomerang, a round disc above it and two dolls in the top left corner. |
+| [ThrownAndShotThingsFly](ThrownAndShotThingsFly.md) | engine (bows, crossbows, Throw Stone, Throw and thrown items) | What flies from a unit to its target, how fast, along what way, and at which moment of the motion it starts. |
 | [ThrustAndBlowBodies](ThrustAndBlowBodies.md) |  | The body a blow or a thrust meets. |
 | [TileListsOnTheStack](TileListsOnTheStack.md) | engine (battle map size) | Four functions keep a list with one entry a tile (512) in their own stack frame: sub_14027DDB8 and sub_14027E5D4 a byte, TileOverlay_Rebuild a float, Unit_MouseHitTest 16 bytes. |
 | [TileMarkObjectLayout](TileMarkObjectLayout.md) | engine (battle map size) | The tile mark object (g_TileMarkObject, EnhancedMarkingUtility) is 0x300 bytes: ten 24-byte place records from +8, one flag byte a tile for 512 tiles from +0xF8, and a 'changed' byte at +0x2F8. |

@@ -2,7 +2,7 @@
 
 Global variables and singletons at fixed addresses of the current build (build-aware RVAs in symbols/globals.json).
 
-421 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
+422 records. Format of a record: [kinds/global.json](../../kinds/global.json). Data: [data/globals.jsonl](../../data/globals.jsonl).
 
 | Name | Address | Type | Summary |
 |---|---|---|---|
@@ -415,6 +415,7 @@ Global variables and singletons at fixed addresses of the current build (build-a
 | [tbl_CharacterMessageRows](tbl_CharacterMessageRows.md) | `0x140680DB0` | `data` | Rows of three character bytes, 73 rows (the walk ends at 0x140680E8B); the row a character byte is found in is added to a message base by AfterBattle_ListBraveFaithWarnings and AfterBattle_ListLeavingUnits. |
 | [tbl_CharacterStateVars](tbl_CharacterStateVars.md) | `0x140680E90` | `data` | Story characters' state variables: rows of eight bytes (three character numbers, then the scene variable number, each a 16-bit word), read by Party_WriteCharacterStateVar through the variable word; 11 rows, the walk... |
 | [tbl_ChargeEffectKinds](tbl_ChargeEffectKinds.md) | `0x140682B98` | `battle effects` | uint8[14]: per ability charge type (g_AbilityAnim byte 0), the effect kind Effect_SelectForAbility queues as an effect starts (0 = none; stock 1 -> 2, the screen flash; 2 -> 5, the ring). |
+| [tbl_EffectModels](tbl_EffectModels.md) | `0x140683078` | `battle effects` | pointer[4]: the small models EffectModel_Draw draws: 0 the arrow, 1 the stone, 2 a textured dome, 3 the throwing star |
 | [tbl_EffectObjectFrameScripts](tbl_EffectObjectFrameScripts.md) | `0x1407B07C0` | `int16[17] + scripts` | Frame scripts of the battle effect sprites: a word offset per script (from the table start), then at each a word count and (frame << 8 \| wait) words; spawn group byte +0 picks one (EffectSprites_Spawn... |
 | [tbl_GlossaryTabCategory](tbl_GlossaryTabCategory.md) | `0x14070E768` | `UI system` | dword per glossary tab: the LoreDictionary_BuildList category of the tab (4 = all). |
 | [tbl_HdFixedSheetEntry](tbl_HdFixedSheetEntry.md) | `0x140722908` | `int32[7]` | The g2d entry of each fixed HD sheet request row: 153, 153, 153, 153, 162, 163, 159 (sub_14041E05C). |

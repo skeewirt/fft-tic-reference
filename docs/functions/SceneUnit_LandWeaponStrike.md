@@ -22,6 +22,10 @@ A shot or thrown thing reaches its target: the blow's sound, the target's reacti
 
 - Calls: [SceneUnit_PlayWeaponSound](SceneUnit_PlayWeaponSound.md), [Unit_ReactionVoiceAllowed](Unit_ReactionVoiceAllowed.md), [sub_14026A7B8](sub_14026A7B8.md), [SceneObject_FindBySlot](SceneObject_FindBySlot.md), [ResultLabel_QueueFromUnit](ResultLabel_QueueFromUnit.md), [EffectSequence_AddWeaponHit](EffectSequence_AddWeaponHit.md)
 
+## Referenced by
+
+- Called by: [EffectSequence_ProjectileFlight](EffectSequence_ProjectileFlight.md)
+
 ## Notes
 
 Name is ours (was sub_1401FAEE8). The damage itself was worked out before the motion started; this is what shows it.

@@ -12,12 +12,12 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-Easing curve set e: 72 samples (8 curves of 9), the shapes of set a plus a decay curve. Verdict: engine-data.
+Easing curve set e: 7 curves of 9 samples (up, down, S up, S down, bright in the middle, dark in the middle, full), then other values. Verdict: engine-data.
 
 ## Behavior
 
 - V: dword samples in 0..0x1000; the curves repeat a few shapes (ramp up, ramp down, ease-in-out up and down, bump, constant 1.0); readers multiply a distance by the sample and shift right by 12
-- V: sub_140350250, sub_1403585D4 and sub_140350DE4: curve * 9 + step
+- V: EffectCb_WavyScrollGrid16x8 and EffectCb_ScrollGrid16x8: curve * 9 + row corner; the curve is the emitter record's +78 (behavior EffectShapesDrawnOnThePicture)
 
 ## Notes
 

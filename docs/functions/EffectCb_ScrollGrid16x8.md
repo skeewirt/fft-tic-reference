@@ -10,24 +10,28 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Draws a 16 by 8 grid of 128 sprite quads showing a scrolling texture window with edge-shaded colour.
+Draws a flat grid of 16 by 8 textured quads over the whole picture, each showing the same scrolling part of the texture, with a brightness from top to bottom.
 
 ## Behavior
 
 - V: an effect callback (tbl_EffectCallbacks, 198 slots), attached to a live callback slot by effect script opcode 0x06 or called at once by 0x07; it runs as a small state machine on the context's per-slot state byte (+38 + slot): 1 = set up, 2 = every frame, 3 = end. Registry: EffectCallbacks.
-- V (state 1): allocates 47136 bytes (2 x 128 sprite records of 184 bytes; 8 rows by 16 columns, 32 pixel steps, columns from x 101, rows from y 32); sets scroll start from emitter +40/+42 plus 0, 1 or 3 depending on g_CurrentEffectNumber (230 gives +1, a list of numbers gives +3); state 2.
-- V (state 2): same scroll integration as EffectCb_ScrollGrid6x4 (speed from +112/+116, angle +66/+72, wrap by +188/+190 / 2), colour curves from +36, 128 default; for each of the 8 rows and 16 columns writes UV and edge-shaded colours using the 9-int-stride rows at image-base+1866540 (indexed by emitter +98), calls EffectNxd_SpriteKindA, links into the ordering table at depth +104 (clamped 4..383, 1 in the special mode). Toggles the buffer.
+- V: every place below is the emitter record's own (format EffectEmitters); the code reads them 20 bytes further from its base (record +76 is +96 there).
+- V (state 1): allocates 47136 bytes (2 x 128 sprite records of 184 bytes); the cells are 32 x 32 from x 69, y 0; blend as EffectCb_ScrollGrid6x4; the picture's corner from +20 / +22, 1 further in both for effect 230, 3 further for effects 473 to 478. Every place it reads and the arithmetic: behavior EffectShapesDrawnOnThePicture.
+- V (state 2): on a step's first frame the picture's place moves by record +92..+96 along the angle +46..+52 and wraps at half of +168 / +170; the colours are the record's three colour curves when flags bit 0x40 is set, else 128, times the brightness row +78 of tbl_EaseCurvesSetE (9 values) (one value for each row corner). Links the quads in the ordering table at the depth +84 (held in 4..383; 1 with the free camera). After the step's last frame the age counter goes up by one; the buffers swap.
 - V (state 3): two-call delayed free (flag at buffer +47132).
-- V: 128 quads per buffer through EffectNxd_SpriteKindA.
 
 ## State touched
 
 - Calls: [EffectHeap_Free](EffectHeap_Free.md), [EffectNxd_SpriteKindA](EffectNxd_SpriteKindA.md)
 
+## Referenced by
+
+- Observed behaviours: [EffectShapesDrawnOnThePicture](../behaviors/EffectShapesDrawnOnThePicture.md)
+
 ## Notes
 
-Read at purpose level (buffer sizes and record counts checked against the code). Name is ours (was sub_1403585D4). Callback ids: 62, 173, 174, 177, 180, 183, 186. Same design as EffectCb_ScrollGrid6x4 (6 by 4) and EffectCb_ScrollGrid2x2 (2 by 2); it differs in grid size and edge-shading table.
+Name is ours (was sub_1403585D4). Callback ids: 62, 173, 174, 177, 180, 183, 186.
 
 ## Open questions
 
-? The exact effect numbers that choose the +3 offset were not enumerated (derived from a subtraction chain).
+None recorded.

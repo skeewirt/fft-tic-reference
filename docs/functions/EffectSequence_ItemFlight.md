@@ -20,12 +20,17 @@ Sequence kind 20 handler: flies an item from a start point to an end point in a 
 - V: when the count reaches 2, unless dword_1437A5C10 is -1, the item's category is 33 or 34, or entry +44 is 0, it looks up the scene objects of the unit slots at +20 and +32 and calls sub_1401FAEE8 (as EffectSequence_ProjectileFlight does); the count goes down by one a frame.
 - V: at 0 it frees the effect object, updates dword_1418732C8 (1 -> 0 after the same call, or 1 -> 2 when the entry has no +28 word and its sub-kind +33 is not 3 or 4) and sets state 3; states 1 and 2 return 1, any other 0.
 - I: an item thrown at a unit (the Throw command): the entry carries an item id, a -1 kind draws that item's own icon, and the flight is a straight line rather than the ground-following projectile of kind 1.
+- V: the speed 0x8000 is 8 scene units a step, a step each game step (60 a second); seen live 2026-12-31 with a crossbow, Throw Stone and a thrown knife. Categories 32, 33 and 34 are the throwing stars, the bombs and the chemist's items: a star is drawn as model 3 of tbl_EffectModels, the others by their icon. Behavior: ThrownAndShotThingsFly.
 - V: compares the low byte of the effect kind's parameter word with 0 and 1 and the whole word with -1 (0xFFFF = none); the word is read at 0x140315F13 (the other readers are 0x140313656, 0x140314809, 0x140315860 and 0x140315C71), all through an image-relative displacement.
 - V: state 1 prepares the item's drawing record (0x14186D838 + 488 per effect object) and copies it for the second buffer (+136): page 30 at +30, the picture's corners (16 x 16 texels) at +20, +28, +36 and +44, its colours at +22, the header at +10, -1 at +56, the rest 0.
 
 ## State touched
 
 - Calls: [Fixed_Sqrt](Fixed_Sqrt.md), [ResourcePool_AllocBlocks](ResourcePool_AllocBlocks.md), [Item_GetRecord](Item_GetRecord.md), [ItemIcon_Set](ItemIcon_Set.md), [EffectObject_Alloc](EffectObject_Alloc.md), [EffectObject_Free](EffectObject_Free.md), [sub_140311CB0](sub_140311CB0.md), [SceneObject_FindBySlot](SceneObject_FindBySlot.md)
+
+## Referenced by
+
+- Observed behaviours: [ThrownAndShotThingsFly](../behaviors/ThrownAndShotThingsFly.md)
 
 ## Notes
 

@@ -4,8 +4,8 @@
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Storage:** Executable
 - **Address:** `0x14071EFE0`
-- **Rows:** 5 rows of 12 bytes
-- **Keyed by:** curve 0..4, 3 samples
+- **Rows:** 7 rows of 12 bytes
+- **Keyed by:** curve 0..6, 3 samples
 - **Row layout:** [EaseSample3](../structs/EaseSample3.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -16,7 +16,8 @@ Short 3-sample curves; the 0x80-byte object ends with a list of byte pairs (cell
 
 ## Behavior
 
-- V: address computed as table + index * 12 in sub_14035D5F0
+- V: address computed as table + index * 12 in EffectCb_ScrollGrid2x2; the curve is the emitter record's +78 (behavior EffectShapesDrawnOnThePicture)
+- V (2026-12-31): the curves: up, down, up, down, bright in the middle, dark in the middle, full
 - V: sub_14035D5F0 and sub_14035DDAC: row stride 12 (index * 3 dwords)
 
 ## Notes

@@ -1528,13 +1528,13 @@ Functions: 1152, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [BattleSceneWindowTemplatesLang0](../tables/BattleSceneWindowTemplatesLang0.md) | Executable |  | 800 bytes of window records | Old window records (rectangles, flags, pointers) of the after-battle 'New Party Member' screen, text language 0. |
 | [CharGridOrder](../tables/CharGridOrder.md) | Executable |  | 97 rows of 1 bytes | Which symbol each cell of the 97-cell character selection grid shows. |
 | [EaseCurvesSetA](../tables/EaseCurvesSetA.md) | Executable |  | 56 rows of 4 bytes | Easing curve set for legacy screen animations: 6 curves of 9 samples (linear up, linear down, ease up, ease down, bump, constant 1.0) plus a short tail. |
-| [EaseCurvesSetB](../tables/EaseCurvesSetB.md) | Executable |  | 44 rows of 4 bytes | Easing curve set b: 44 samples in 9-sample curves (five-step ramps, S-curves and two bumps). |
-| [EaseCurvesSetC](../tables/EaseCurvesSetC.md) | Executable |  | 20 rows of 4 bytes | Easing curve set c: 20 samples of small step curves (0, 0x800, 0x1000 ramps). |
-| [EaseCurvesSetD](../tables/EaseCurvesSetD.md) | Executable |  | 36 rows of 4 bytes | Easing curve set d: 36 samples (4 curves of 9: ramp, S-curve, bumps). |
-| [EaseCurvesSetE](../tables/EaseCurvesSetE.md) | Executable |  | 72 rows of 4 bytes | Easing curve set e: 72 samples (8 curves of 9), the shapes of set a plus a decay curve. |
+| [EaseCurvesSetB](../tables/EaseCurvesSetB.md) | Executable |  | 44 rows of 4 bytes | Easing curve set b: 7 curves of 6 samples (up, down, S up, S down, bright in the middle, dark in the middle, full) and two spare samples. |
+| [EaseCurvesSetC](../tables/EaseCurvesSetC.md) | Executable |  | 20 rows of 4 bytes | Easing curve set c: 6 curves of 3 samples (up, down, up, down, bright in the middle, dark in the middle) and two spare samples. |
+| [EaseCurvesSetD](../tables/EaseCurvesSetD.md) | Executable |  | 36 rows of 4 bytes | Easing curve set d: 7 curves of 5 samples (up, down, S up, S down, bright in the middle, dark in the middle, full) and one spare sample. |
+| [EaseCurvesSetE](../tables/EaseCurvesSetE.md) | Executable |  | 72 rows of 4 bytes | Easing curve set e: 7 curves of 9 samples (up, down, S up, S down, bright in the middle, dark in the middle, full), then other values. |
 | [EaseCurvesSetF](../tables/EaseCurvesSetF.md) | Executable |  | 120 rows of 4 bytes | Easing curve set f: 120 samples, curves of 33 steps (long ramps and S-curves) for slower animations. |
 | [EaseCurvesSetG](../tables/EaseCurvesSetG.md) | Executable |  | 6 rows of 8 bytes | Six start and end factors (0 to 1.0, 1.0 to 0, ...) used as ramp endpoints. |
-| [EaseCurvesSetH](../tables/EaseCurvesSetH.md) | Executable |  | 5 rows of 12 bytes | Short 3-sample curves; the 0x80-byte object ends with a list of byte pairs (cell step offsets) that this reader does not use. |
+| [EaseCurvesSetH](../tables/EaseCurvesSetH.md) | Executable |  | 7 rows of 12 bytes | Short 3-sample curves; the 0x80-byte object ends with a list of byte pairs (cell step offsets) that this reader does not use. |
 | [EquipPanelCellsLanguage0V0](../tables/EquipPanelCellsLanguage0V0.md) | Executable (initialised data) |  | 19 rows of 12 bytes | Sprite cells of the equip screen panel, language 0, variant 0 (19 cells). |
 | [EquipPanelCellsLanguage0V1](../tables/EquipPanelCellsLanguage0V1.md) | Executable (initialised data) |  | 19 rows of 12 bytes | Sprite cells of the equip screen panel, language 0, variant 1 (19 cells). |
 | [EquipPanelCellsLanguage0V2](../tables/EquipPanelCellsLanguage0V2.md) | Executable (initialised data) |  | 19 rows of 12 bytes | Sprite cells of the equip screen panel, language 0, variant 2 (19 cells). |

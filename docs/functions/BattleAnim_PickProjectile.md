@@ -23,7 +23,7 @@ Chooses the projectile of a throw motion by the effect word.
 ## Referenced by
 
 - Called by: [EquipSprite_BuildPieces](EquipSprite_BuildPieces.md), [SceneUnit_StepSequence](SceneUnit_StepSequence.md)
-- Observed behaviours: [TheOverhandThrowSharesItsPosesWithTheClothAttack](../behaviors/TheOverhandThrowSharesItsPosesWithTheClothAttack.md)
+- Observed behaviours: [TheOverhandThrowSharesItsPosesWithTheClothAttack](../behaviors/TheOverhandThrowSharesItsPosesWithTheClothAttack.md), [ThrownAndShotThingsFly](../behaviors/ThrownAndShotThingsFly.md)
 
 ## Notes
 

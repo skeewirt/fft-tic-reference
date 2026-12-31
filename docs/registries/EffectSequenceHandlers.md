@@ -16,7 +16,7 @@ The 23 sequence kind handlers of the battle effect sequence: the kind byte at +3
 | Id | Name | Value | Conf | Meaning |
 |---|---|---|---|---|
 | <a id="no-op stub 0"></a>0 | `no-op stub 0` | `stub at 0x140010FA4 (returns 0)` | V | Returns 0 at once, so an entry of this kind is retired on its first frame. |
-| <a id="effectsequence_projectileflight"></a>1 | `EffectSequence_ProjectileFlight` | `0x14031342C` | V | Flies a model along a heading over the ground height and queues a short kind 5 entry when it ends. |
+| <a id="effectsequence_projectileflight"></a>1 | `EffectSequence_ProjectileFlight` | `0x14031342C` | V | Flies the arrow of a bow along its arc and queues a short kind 5 entry when it ends. |
 | <a id="effectsequence_hitflashsprites"></a>2 | `EffectSequence_HitFlashSprites` | `0x1403138DC` | V | Flashes the unit palette and spawns sprite groups 0 and 1 (9 for sub-kind 3). |
 | <a id="effectsequence_spawngroup16"></a>3 | `EffectSequence_SpawnGroup16` | `0x140313E10` | V | Plays the sprites of effect sprite group 16. |
 | <a id="effectflash_start"></a>4 | `EffectFlash_Start` | `0x140313F34` | V | The screen flash tinted by an element colour. |

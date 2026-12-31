@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 823, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 205, Tables: 94.
+Functions: 824, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 207, Tables: 94.
 
-## Functions (823)
+## Functions (824)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -49,7 +49,7 @@ Functions: 823, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [Ai_SaveTrialUnits](../functions/Ai_SaveTrialUnits.md) | `0x14038AED4` | Saves the parts of every battle unit that a trial run may change. |
 | [Ai_SearchTargetTiles](../functions/Ai_SearchTargetTiles.md) | `0x140389160` | Resumable search of the tiles an AI action may be aimed at: either every candidate tile or a scored shortlist. |
 | [Ai_SimulateActionOnTargets](../functions/Ai_SimulateActionOnTargets.md) | `0x14038ABA4` | Simulates the current AI action on the units it would hit and scores the result by side. |
-| [Ai_SolveArcs](../functions/Ai_SolveArcs.md) | `0x1403122E4` | Computes the two launch angles of an arcing action between two points, kept under the tile ceiling. |
+| [Ai_SolveArcs](../functions/Ai_SolveArcs.md) | `0x1403122E4` | Computes the tangents of the two launch angles that bring an arcing shot to a point of the target unit. |
 | [Ai_StatusLastsTurns](../functions/Ai_StatusLastsTurns.md) | `0x14038BAB4` | Tells the battle AI whether a unit has a status and will still have it after the given number of its turns. |
 | [Ai_SurveyTargets](../functions/Ai_SurveyTargets.md) | `0x14031FD40` | Before planning, goes over every unit and every action in the acting unit's action list and notes what those actions could do to each unit (hurt it, help it), then marks which of its own actions are worth planning with. |
 | [Ai_TakeLowestTargetTile](../functions/Ai_TakeLowestTargetTile.md) | `0x1403893E4` | Takes the target tile of the lowest worth out of the target set and makes it g_AiTargetTile. |
@@ -374,17 +374,17 @@ Functions: 823, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [EffectCb_RibbonBurst8x8](../functions/EffectCb_RibbonBurst8x8.md) | `0x140348924` | Throws up to eight ribbon particles from an anchor point and draws each as one camera-facing quad per segment along a nine-point trail whose colour follows the emitter's colour curves and an ease row. |
 | [EffectCb_RibbonBurstWithHeads](../functions/EffectCb_RibbonBurstWithHeads.md) | `0x140358CCC` | Ribbon-trail callback with eight particles and nine-point trails that draws two layered quads per segment; in the special projection mode both layers are linked at the fixed ordering-table bucket 16 (drawn in front). |
 | [EffectCb_RoundMesh16x8](../functions/EffectCb_RoundMesh16x8.md) | `0x1403554C4` | Draws a dome: 9 rings of 16 points from the rim up to a point, its height a share of its radius. |
-| [EffectCb_ScrollGrid16x8](../functions/EffectCb_ScrollGrid16x8.md) | `0x1403585D4` | Draws a 16 by 8 grid of 128 sprite quads showing a scrolling texture window with edge-shaded colour. |
-| [EffectCb_ScrollGrid2x2](../functions/EffectCb_ScrollGrid2x2.md) | `0x14035D5F0` | Draws a grid of 2 by 2 sprite quads showing a scrolling texture window with edge-shaded colour. |
-| [EffectCb_ScrollGrid6x4](../functions/EffectCb_ScrollGrid6x4.md) | `0x14034FB4C` | Draws a grid of 6 by 4 sprite quads that show a scrolling texture window, with colour shading that fades toward the cell edges. |
+| [EffectCb_ScrollGrid16x8](../functions/EffectCb_ScrollGrid16x8.md) | `0x1403585D4` | Draws a flat grid of 16 by 8 textured quads over the whole picture, each showing the same scrolling part of the texture, with a brightness from top to bottom. |
+| [EffectCb_ScrollGrid2x2](../functions/EffectCb_ScrollGrid2x2.md) | `0x14035D5F0` | Draws a flat grid of 2 by 2 textured quads over the whole picture, each showing the same scrolling part of the texture, with a brightness from top to bottom. |
+| [EffectCb_ScrollGrid6x4](../functions/EffectCb_ScrollGrid6x4.md) | `0x14034FB4C` | Draws a flat grid of 6 by 4 textured quads over the whole picture, each showing the same scrolling part of the texture, with a brightness from top to bottom. |
 | [EffectCb_SixRequests](../functions/EffectCb_SixRequests.md) | `0x14035E214` | Effect callback (entry 139 of the effect callback table): on its first call it issues six requests through `EventWork_RunCommand` and moves its state byte to running; on a finish request it resets the state. |
-| [EffectCb_SpiralAtUnit](../functions/EffectCb_SpiralAtUnit.md) | `0x14035E5E8` | Draws the four-fold symmetric spiral of 80 scrolling quads like EffectCb_SpiralOverlay, but centred on the screen position of an anchored scene object (a unit) and accelerating outward. |
-| [EffectCb_SpiralOverlay](../functions/EffectCb_SpiralOverlay.md) | `0x14034CC14` | Draws a screen-space four-fold symmetric spiral or tunnel of 80 scrolling textured quads (20 rings, each copied four times at 90 degree steps) with animated radius, twist, scroll and colour. |
+| [EffectCb_SpiralAtUnit](../functions/EffectCb_SpiralAtUnit.md) | `0x14035E5E8` | Draws the flat spiral of EffectCb_SpiralOverlay around the place of a unit on the picture. |
+| [EffectCb_SpiralOverlay](../functions/EffectCb_SpiralOverlay.md) | `0x14034CC14` | Draws a flat spiral on the picture: 6 rings of 16 points, 5 bands of 16 textured quads between them, with radius, twist, centre, scroll and colour from the emitter record. |
 | [EffectCb_StartTimer](../functions/EffectCb_StartTimer.md) | `0x14035E33C` | Effect callback (entry 148 of the effect callback table): on start it sets one global from the script record and the block at `g_EffectTimelineTracks`, zeroes a second and stores 150 in a third. |
 | [EffectCb_SweptSurfaceMesh](../functions/EffectCb_SweptSurfaceMesh.md) | `0x14034DE90` | Draws a round surface of 3 rings of 32 columns (2 rows of 32 quads) around an upright axis, rounder than the tube and with fewer rings. |
 | [EffectCb_SweptSurfaceMeshHalf](../functions/EffectCb_SweptSurfaceMeshHalf.md) | `0x14035C330` | Draws one row of the surface EffectCb_SweptSurfaceMesh draws: 2 rings of 32 columns, 32 quads. |
 | [EffectCb_TubeMesh8x8](../functions/EffectCb_TubeMesh8x8.md) | `0x14034B9F0` | Draws a tube of 9 rings of 8 points (8 rows of 8 quads) around an upright axis; every ring's radius and height, the turn, the texture scroll and the growth over time come from the emitter record. |
-| [EffectCb_WavyScrollGrid16x8](../functions/EffectCb_WavyScrollGrid16x8.md) | `0x140350250` | Draws a 16 by 8 grid of scrolling textured quads whose corner positions are displaced by moving sine waves, giving a rippling, wavy texture overlay. |
+| [EffectCb_WavyScrollGrid16x8](../functions/EffectCb_WavyScrollGrid16x8.md) | `0x140350250` | Draws a flat grid of 16 by 8 textured quads, larger than the picture, whose corners are moved up and down and left and right by running sine waves. |
 | [EffectCb_WorkCmd71](../functions/EffectCb_WorkCmd71.md) | `0x14035D598` | Effect callback: on its set-up state runs EventWork_RunCommand(113, 0, 0, 0) once and waits for the end state. |
 | [EffectCb_WorkCmd72](../functions/EffectCb_WorkCmd72.md) | `0x14035D540` | Effect callback: on its set-up state runs EventWork_RunCommand(114, 0, 0, 0) once and waits for the end state. |
 | [EffectCb_WorkCmd80Six](../functions/EffectCb_WorkCmd80Six.md) | `0x14035E144` | Effect callback: on its set-up state runs EventWork_RunCommand(128, n, 2, 1) for n = 1..6 once and waits for the end state. |
@@ -396,7 +396,7 @@ Functions: 823, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [EffectFlash_Start](../functions/EffectFlash_Start.md) | `0x140313F34` | Sequence kind 4 handler: the screen flash effect that tints the view with an element colour. |
 | [EffectHeap_Alloc](../functions/EffectHeap_Alloc.md) | `0x14038DBDC` | Takes a block from the effect heap. |
 | [EffectHeap_Free](../functions/EffectHeap_Free.md) | `0x14038DC58` | Returns a block to the effect heap: removes it from its class's list of live blocks and puts it back into the address-sorted free list, merging with free neighbours. |
-| [EffectModel_Draw](../functions/EffectModel_Draw.md) | `0x140310CE4` | Draws one sub-effect object chosen by an index; the fifth argument is the effect kind record's parameter word, of which only the low byte is used. |
+| [EffectModel_Draw](../functions/EffectModel_Draw.md) | `0x140310CE4` | Draws one of four small models (the arrow, the stone, a dome, the throwing star), turned, scaled and placed; the fifth argument is the effect kind record's parameter word, of which only the low byte is used. |
 | [EffectNxd_AdjustSpriteKind](../functions/EffectNxd_AdjustSpriteKind.md) | `0x1400D2D30` | Changes an effect sprite's draw kind when the effect row's flag asks for it. |
 | [EffectNxd_DepthBiasFloat](../functions/EffectNxd_DepthBiasFloat.md) | `0x1400D2D6C` | Returns the depth bias float of a DepthBias table row. |
 | [EffectNxd_HasFlag24](../functions/EffectNxd_HasFlag24.md) | `0x1400D2AB8` | Reports whether the RefinedVFXTexture row of an effect has its byte at +24 set. |
@@ -477,7 +477,7 @@ Functions: 823, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [EffectSequence_HitFlashSprites](../functions/EffectSequence_HitFlashSprites.md) | `0x1403138DC` | Sequence kind 2 handler: flashes the target unit's palette and spawns two sets of sprites, with extra screen values set on the first, third and fifth frames of one sub-kind. |
 | [EffectSequence_HoldTwoFrames](../functions/EffectSequence_HoldTwoFrames.md) | `0x140314A40` | Sequence kind 5 handler: a placeholder entry that only counts its state up and ends on the third frame. |
 | [EffectSequence_ItemFlight](../functions/EffectSequence_ItemFlight.md) | `0x140315B10` | Sequence kind 20 handler: flies an item from a start point to an end point in a straight line, drawn as the item's icon or as a model, then ends the entry. |
-| [EffectSequence_ProjectileFlight](../functions/EffectSequence_ProjectileFlight.md) | `0x14031342C` | Sequence kind 1 handler: flies a model along a heading from a start point towards an end point, following the ground height, and ends the flight on arrival. |
+| [EffectSequence_ProjectileFlight](../functions/EffectSequence_ProjectileFlight.md) | `0x14031342C` | Sequence kind 1 handler: flies the arrow of a bow along its arc from the shooter towards the target and ends the flight on arrival. |
 | [EffectSequence_Run](../functions/EffectSequence_Run.md) | `0x14031A3DC` | Per frame driver of the effect sequence entries: runs the handler of every active entry and retires finished ones. |
 | [EffectSequence_SpawnGroup10WithCue](../functions/EffectSequence_SpawnGroup10WithCue.md) | `0x140314A74` | Sequence kind handler: plays the sprites of effect sprite group 10 for the length of that group's frame window and plays sound cue 7 when it starts. |
 | [EffectSequence_SpawnGroup11](../functions/EffectSequence_SpawnGroup11.md) | `0x140316160` | Sequence kind handler: plays the sprites of effect sprite group 11 for the length of that group's frame window. |
@@ -591,6 +591,7 @@ Functions: 823, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [PlaceName_GetText](../functions/PlaceName_GetText.md) | `0x1400FB44C` | Returns the text of a PlaceName row (table 85) by its key, or the empty string. |
 | [Poach_GiveResult](../functions/Poach_GiveResult.md) | `0x14030AB70` | Gives the result of a Poach action: an item, or gil when the stock is full, and sends the poach notification. |
 | [PreviewUnit_CommandCardKind](../functions/PreviewUnit_CommandCardKind.md) | `0x1400FBB0C` | Which help card a command row of the battle menu gets: 5 when the set is the unit's job command, 6 when it is its second command, 0 otherwise (-1 for a slot past 20). |
+| [ProjectileArc_HeightAt](../functions/ProjectileArc_HeightAt.md) | `0x140312424` | The height of a shot's arc over its start at a flat distance. |
 | [ProjectilePath_HitTest](../functions/ProjectilePath_HitTest.md) | `0x1403125D0` | Tells whether a point of a projectile's path lies inside a tile of the map or inside a unit. |
 | [ProjectilePath_Solve](../functions/ProjectilePath_Solve.md) | `0x1403129E0` | Finds which of the two arcs of a shot reaches a unit or a tile, and what stops it. |
 | [ProjectilePath_SolveStraight](../functions/ProjectilePath_SolveStraight.md) | `0x140312ED0` | Solves the path of a straight shot from a unit to a target unit or tile: stores its start, end, pitch and what it runs into. |
@@ -1047,7 +1048,7 @@ Functions: 823, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [SpokenAbilityLine](../flows/SpokenAbilityLine.md) | How a unit speaks a line when it starts an ability: from the action start to the balloon and voice. |
 | [StatusLabelOverAHitUnit](../flows/StatusLabelOverAHitUnit.md) | How a status an action added or removed is shown over the hit unit (the styled name with its icon): the unit's label task queues one BattleSignal id per status from the result block's two 40-bit sets, then pops and... |
 
-## Observed behaviours (205)
+## Observed behaviours (207)
 
 | Name | Scope | Summary |
 |---|---|---|
@@ -1130,6 +1131,7 @@ Functions: 823, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [EffectPaletteSeedPacking](../behaviors/EffectPaletteSeedPacking.md) | engine (effect palette seeds, 6 x 3 bytes) | How EffectPalette_Step turns a seed colour (r, g, b bytes) into a 16-bit colour word: the bytes are not masked, so their upper bits spill into neighbouring channels. |
 | [EffectRibbonTrails](../behaviors/EffectRibbonTrails.md) | engine (effect callbacks 1, 23, 72, 91, 93, 96, 98, 101..103, 108, 112..114, 118, 120, 131, 150, 153, 156, 162, 165) | Three effect callbacks draw a trail along a ring of past points of a ballistic particle: EffectCb_RibbonBurst8x8 (8 particles, 9-point ring, 8 segments), EffectCb_RibbonBurst4x16 (4 particles, 17-point ring, 16... |
 | [EffectShapesDrawnInCode](../behaviors/EffectShapesDrawnInCode.md) | engine (the effect callbacks EffectCb_TubeMesh8x8, EffectCb_SweptSurfaceMesh, EffectCb_SweptSurfaceMeshHalf, EffectCb_RoundMesh16x8 and EffectCb_ProfiledTubeMesh) | Five effect callbacks draw a round shape around an upright axis from one emitter record: a tube (9 rings of 8 points), a swept surface (3 rings of 32), one row of it (2 rings of 32), a dome (9 rings of 16) and a ball... |
+| [EffectShapesDrawnOnThePicture](../behaviors/EffectShapesDrawnOnThePicture.md) | engine (the effect callbacks EffectCb_ScrollGrid6x4, EffectCb_ScrollGrid16x8, EffectCb_ScrollGrid2x2, EffectCb_WavyScrollGrid16x8, EffectCb_SpiralOverlay and EffectCb_SpiralAtUnit) | Six effect callbacks draw a flat shape on the picture itself from one emitter record: three grids that cover the screen, a grid with running waves, and a spiral in the middle or around a unit. |
 | [EffectSpritesTakeElementPalettes](../behaviors/EffectSpritesTakeElementPalettes.md) | engine (battle effect sprites: hit sparks, bursts, rings) | The battle's small effect sprites are frames of the effect page (video memory x 512; the burst picture of fftpack/unit/battle_wep_spr.bin fills rows 112..255) drawn additively in a palette of bank 11 (the file's... |
 | [EmptyUnitRecordsKeepTheirNumber](../behaviors/EmptyUnitRecordsKeepTheirNumber.md) | engine (battle unit records) | A battle unit record says twice which record it is. |
 | [EnhancedBattleMapFilesAreNamedByMapId](../behaviors/EnhancedBattleMapFilesAreNamedByMapId.md) | engine (enhanced renderer map load) | The enhanced renderer loads the battle map's mesh and animation by file name built from the map id (three digits at least), and reads one row of the data table 'Map' (registry table 60, keys 0..128) by the map id for... |
@@ -1235,6 +1237,7 @@ Functions: 823, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [TheMoveRangeListsSixteenOtherUnits](../behaviors/TheMoveRangeListsSixteenOtherUnits.md) | engine (battle movement) | The list of standing units that movement and paths work from has 16 places. |
 | [TheOverhandThrowSharesItsPosesWithTheClothAttack](../behaviors/TheOverhandThrowSharesItsPosesWithTheClothAttack.md) | engine (battle sprites, attack motions of human bodies) | Every human body kind has an overhand throw, motion 76 (body sequences 152 from the front, 153 from behind), which the Throw command plays; it goes through the same body poses as the cloth attack and the level sword... |
 | [TheWeaponSheetHoldsPicturesNoWeaponShows](../behaviors/TheWeaponSheetHoldsPicturesNoWeaponShows.md) | engine (battle sprites, the weapon a unit holds) | The held weapon sheet (g2d entry 161) has pictures no stock item draws: a boomerang, a round disc above it and two dolls in the top left corner. |
+| [ThrownAndShotThingsFly](../behaviors/ThrownAndShotThingsFly.md) | engine (bows, crossbows, Throw Stone, Throw and thrown items) | What flies from a unit to its target, how fast, along what way, and at which moment of the motion it starts. |
 | [ThrustAndBlowBodies](../behaviors/ThrustAndBlowBodies.md) |  | The body a blow or a thrust meets. |
 | [TileListsOnTheStack](../behaviors/TileListsOnTheStack.md) | engine (battle map size) | Four functions keep a list with one entry a tile (512) in their own stack frame: sub_14027DDB8 and sub_14027E5D4 a byte, TileOverlay_Rebuild a float, Unit_MouseHitTest 16 bytes. |
 | [TileNumberLevelEntersThreeWays](../behaviors/TileNumberLevelEntersThreeWays.md) | engine (battle map size) | Outside the range and move builders and the AI, the level of a tile enters its number or address in three ways: a shift by 8, the upper half named in a displacement (+0x800 bytes), or a test against 0x100. |

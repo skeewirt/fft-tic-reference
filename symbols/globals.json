@@ -3681,6 +3681,15 @@
       },
       "doc": "docs/globals/tbl_ChargeEffectKinds.md"
     },
+    "tbl_EffectModels": {
+      "area": "",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "rva": "0x683078"
+        }
+      },
+      "doc": "docs/globals/tbl_EffectModels.md"
+    },
     "tbl_EffectObjectFrameScripts": {
       "area": "",
       "builds": {

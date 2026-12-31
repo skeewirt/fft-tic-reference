@@ -10,24 +10,28 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-Draws a grid of 6 by 4 sprite quads that show a scrolling texture window, with colour shading that fades toward the cell edges.
+Draws a flat grid of 6 by 4 textured quads over the whole picture, each showing the same scrolling part of the texture, with a brightness from top to bottom.
 
 ## Behavior
 
 - V: an effect callback (tbl_EffectCallbacks, 198 slots), attached to a live callback slot by effect script opcode 0x06 or called at once by 0x07; it runs as a small state machine on the context's per-slot state byte (+38 + slot): 1 = set up, 2 = every frame, 3 = end. Registry: EffectCallbacks.
-- V (state 1): frees old buffer, allocates 8960 bytes: 2 buffers of 24 sprite records of 184 bytes (4 rows by 6 columns, 64 pixel row step and 64 pixel column step from x 133), initialises type 42, flag 31488, colour words -1, blend value from emitter +96. Sets scroll start from emitter +40/+42 plus 3 in both axes and the state to 2.
-- V (state 2): when not paused and the step bit 1 is set, adds a speed (emitter +112/+116 blended by curve nibble +28>>28, times 16) along an angle (emitter +66/+72 blended by curve nibble +28 bits 8-11) to the scroll position (buffer +8936/+8940), wrapped modulo the texture window size (emitter +188/+190 divided by 2). Colours come from three curve values (emitter +36) or 128 if flag 0x40 of +26 is clear. For the 24 cells it writes the UV rectangle (scroll position plus the half-size) and colour values multiplied by the rows of tbl_EaseCurvesSetD (selected by emitter +98) shifting by cell, calls EffectNxd_SpriteKindA and links each record in the ordering table at the depth of emitter +104 (clamped 1..383). On step bit 4 it increments the age counter at buffer +8952. Toggles the buffer.
+- V: every place below is the emitter record's own (format EffectEmitters); the code reads them 20 bytes further from its base (record +76 is +96 there).
+- V (state 1): allocates 8960 bytes (2 x 24 sprite records of 184 bytes); the cells are 64 x 64 from x 69, y 0; the blend mode from record +76 bits 0-1, opaque when its bit 2 is set; the picture's corner from +20 / +22, always 3 further in both. Every place it reads and the arithmetic: behavior EffectShapesDrawnOnThePicture.
+- V (state 2): on a step's first frame the picture's place moves by record +92..+96 along the angle +46..+52 and wraps at half of +168 / +170; the colours are the record's three colour curves when flags bit 0x40 is set, else 128, times the brightness row +78 of tbl_EaseCurvesSetD (5 values) (one value for each row corner). Links the quads in the ordering table at the depth +84 (held in 1..383; 1 with the free camera). After the step's last frame the age counter goes up by one; the buffers swap. Effect 242 gives every quad a picture of size 0.
 - V (state 3): two-call delayed free (flag at buffer +8956).
-- V: 24 sprite quads per buffer by EffectNxd_SpriteKindA, ordering table qword_140DE2BC8+1769640.
 
 ## State touched
 
 - Calls: [EffectHeap_Free](EffectHeap_Free.md), [EffectNxd_SpriteKindA](EffectNxd_SpriteKindA.md)
 
+## Referenced by
+
+- Observed behaviours: [EffectShapesDrawnOnThePicture](../behaviors/EffectShapesDrawnOnThePicture.md)
+
 ## Notes
 
-Read at purpose level (buffer sizes and record counts checked against the code). Name is ours (was sub_14034FB4C). Callback ids: 9, 15, 16, 20, 25, 26, 28, 31, 42, 57, 60, 63, 66, 68, 70, 73, 78, 90, 109, 110, 115, 121, 122, 138, 147, 149, 189. EffectCb_ScrollGrid2x2 (2 by 2 grid), EffectCb_ScrollGrid16x8 (16 by 8 grid) and EffectCb_WavyScrollGrid16x8 (16 by 8 grid with waving vertices) are the same scrolling-texture design with different grid sizes.
+Name is ours (was sub_14034FB4C). Callback ids: 9, 15, 16, 20, 25, 26, 28, 31, 42, 57, 60, 63, 66, 68, 70, 73, 78, 90, 109, 110, 115, 121, 122, 138, 147, 149, 189. EffectCb_ScrollGrid2x2, EffectCb_ScrollGrid16x8 and EffectCb_WavyScrollGrid16x8 are the same design.
 
 ## Open questions
 
-? The vertex coordinates of the quads are stored by the initial pass only; what screen area the 6 by 4 grid covers depends on the preset coordinates written in state 1 (columns from 133, rows of 64 pixels).
+None recorded.

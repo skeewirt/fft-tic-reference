@@ -39253,6 +39253,24 @@
       },
       "doc": "docs/functions/ProfitResultPanel_Fill.md"
     },
+    "ProjectileArc_HeightAt": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 48,
+            "mnemonics": "sha256:b4dd260945f892eda190d51254ec33479467f7f6e5b0f5c8f178e591ac1b8b5a",
+            "size": 194
+          },
+          "nargs": 2,
+          "rva": "0x312424",
+          "size": 194
+        }
+      },
+      "doc": "docs/functions/ProjectileArc_HeightAt.md"
+    },
     "ProjectilePath_HitTest": {
       "area": "battle",
       "builds": {
