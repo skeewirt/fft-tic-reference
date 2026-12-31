@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3637 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3644 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -185,6 +185,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Battle_ShowJobLevelUp](Battle_ShowJobLevelUp.md) | `0x1402041D8` | [Battle](../areas/battle.md) | Shows the job level-up banner over the acting unit when its action raised its job level. |
 | [Battle_ShowUnitLevelUp](Battle_ShowUnitLevelUp.md) | `0x14020401C` | [Battle](../areas/battle.md) | Shows the level-up banner over the acting unit when its action raised its unit level. |
 | [Battle_SnapshotLiveState](Battle_SnapshotLiveState.md) | `0x140279BF4` | [Save data](../areas/save-data.md) | Captures or restores the live save state the battle image carries: the item stores and the unit save records, copied between the live globals and a save work block in the direction the second argument selects. |
+| [Battle_StateConfirmAction](Battle_StateConfirmAction.md) | `0x14020C30C` | [Battle](../areas/battle.md) | Battle state 25: the action's preview is open and waits for the answer. |
 | [Battle_StateFrameCommon](Battle_StateFrameCommon.md) | `0x140236468` | [Battle](../areas/battle.md) | The step many battle states run each frame: the cursor tile's surface and depth for the HUD, the event skip tick and the fade of a screen tint. |
 | [Battle_StatusApply](Battle_StatusApply.md) | `0x14030CAA8` | [Battle](../areas/battle.md) | Converts the pending status sets of one unit's action result block into applied status bits, after filtering them against the unit's innate/immunity sets. |
 | [Battle_StatusRefresh](Battle_StatusRefresh.md) | `0x14030CA00` | [Battle](../areas/battle.md) | Applies the pending status clears of a unit and recomputes the effective 40-bit status set. |
@@ -1289,7 +1290,9 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [GameSoundManager_IsCuePlaying](GameSoundManager_IsCuePlaying.md) | `0x1401D6DB0` | [Event system](../areas/event-system.md) | Checks whether the layer-0 resource on a channel is active and is playing a given common-bank sound id. |
 | [GameSoundManager_SetVolumeSlider](GameSoundManager_SetVolumeSlider.md) | `0x1401D6E48` | [Event system](../areas/event-system.md) | Stores one of the five user volume slider values and applies it to the matching SEAD categories on the SUserConfig layer. |
 | [GameSoundManager_StopCue](GameSoundManager_StopCue.md) | `0x1401D80EC` | [Event system](../areas/event-system.md) | Stops a channel's resource and clears its recorded sound id, either unconditionally (sound_id 0) or when the channel currently holds that id. |
+| [GameSoundResource_Construct](GameSoundResource_Construct.md) | `0x1401D5E2C` | [Event system](../areas/event-system.md) | Makes the 56-byte resource of one playing sound and opens its bank. |
 | [GameSoundResource_OpenBank](GameSoundResource_OpenBank.md) | `0x1401D5EB0` | [Event system](../areas/event-system.md) | Initialises a 56-byte GameSoundResource: stores channel and sound id, opens the named SAB bank resource and runs the first resource step. |
+| [GameSoundResource_Release](GameSoundResource_Release.md) | `0x1401D5F34` | [Event system](../areas/event-system.md) | Ends a sound's resource: its sound and its bank are given back. |
 | [GameSoundResource_StartCue](GameSoundResource_StartCue.md) | `0x1401D736C` | [Event system](../areas/event-system.md) | Replaces the layer-0 resource on a channel with a new common-bank cue and links it into the manager's active resource list. |
 | [GameSoundResource_Step](GameSoundResource_Step.md) | `0x1401D5FA4` | [Event system](../areas/event-system.md) | Per-frame step of a game sound resource: waits for its bank, starts its cue and releases it when it ends. |
 | [GameState_ResetJobFlags](GameState_ResetJobFlags.md) | `0x14028433C` | [Job data](../areas/job-data.md) | New-game reset that initialises byte_1411A7490: 125 per-jobtype flags (at +21) to 1 and 21 per-generic-job flags (at +0) to (GeneralJob byte +0x78 == 0), then clears a block of party/story state. |
@@ -1398,6 +1401,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Guide_TryAutoShow](Guide_TryAutoShow.md) | `0x1400D6DAC` | [UI framework](../areas/ui-framework.md) | The entry point that shows a guide automatically when the game reaches its moment. |
 | [GuideBar_Layout](GuideBar_Layout.md) | `0x14013D758` | [UI framework](../areas/ui-framework.md) | Rebuilds the guide bar: hides and resets all 8 slots, then lays out the visible rows of table 33 in two passes (left-aligned, then right-aligned). |
 | [GuideBar_LayoutRow](GuideBar_LayoutRow.md) | `0x14013D844` | [UI framework](../areas/ui-framework.md) | Configures one guide slot for table 33 row `row`: sets the text, the up to four button icons (keyboard / pad variants), places the slot at x and starts its on-animation. |
+| [GuideBar_QueuePage](GuideBar_QueuePage.md) | `0x14013D6AC` | [UI framework](../areas/ui-framework.md) | Gives the button bar at the bottom of the screen another page of nxd.UIButtonGuide, to be laid out with the bar's next frame. |
 | [GuideBar_SetPage](GuideBar_SetPage.md) | `0x14013D5F4` | [UI framework](../areas/ui-framework.md) | Selects the page of the button-guide bar: sets table key (+2224) and enabled-row bitmask (+2228) and rebuilds it with GuideBar_Layout. |
 | [GuideEntry_Fill](GuideEntry_Fill.md) | `0x1400F74F4` | [UI framework](../areas/ui-framework.md) | Fills a guide entry (label and one or two buttons) of a window from a UIButtonGuide row. |
 | [GuideIcon_ToGlyph](GuideIcon_ToGlyph.md) | `0x1400F681C` | [UI framework](../areas/ui-framework.md) | Maps a guide-bar icon number (UIButtonGuide guide_icon / guide_icon_2) and a variant byte to a glyph and draws it. |
@@ -3079,7 +3083,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TabRow_OnInput](TabRow_OnInput.md) | `0x1402A8A84` | [UI framework](../areas/ui-framework.md) | Moves the selected tab with the previous / next tab actions (39 / 40). |
 | [TabRow_SelectTab](TabRow_SelectTab.md) | `0x1402A89C0` | [UI framework](../areas/ui-framework.md) | Selects one tab of the tab row (or none) and shows its title. |
 | [TabRow_SetSubTabs](TabRow_SetSubTabs.md) | `0x1402A876C` | [UI framework](../areas/ui-framework.md) | Fills the tab-row gadget from a UISubTab set. |
-| [Tavern_HasNewEntries](Tavern_HasNewEntries.md) | `0x140344B68` | [Event system](../areas/event-system.md) | I: tells whether the tavern has an entry still marked new (rumours and errands), for the marker of the town menu. |
+| [Tavern_HasNewEntries](Tavern_HasNewEntries.md) | `0x140344B68` | [Event system](../areas/event-system.md) | Opens a town's menu (Outfitter, Tavern, Warriors' Guild, Poachers' Den), with the marks for what is new in each. |
 | [Tavern_Leave](Tavern_Leave.md) | `0x1402D50E4` | [Event system](../areas/event-system.md) | Closes the tavern and brings the town menu back. |
 | [Tavern_Open](Tavern_Open.md) | `0x1402D4A3C` | [Event system](../areas/event-system.md) | Opens the tavern from the town: the screen, its music, the greeting and the top page's input step. |
 | [Tavern_RumorsListInput](Tavern_RumorsListInput.md) | `0x14036F07C` | [UI framework](../areas/ui-framework.md) | Input step of the tavern rumor list (table index 6): reads the list widget's result and opens the chosen rumor. |
@@ -3214,6 +3218,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [TurnPanel_ResetRows](TurnPanel_ResetRows.md) | `0x140216C04` | [UI framework](../areas/ui-framework.md) | Takes down the turn list's display: 21 rows are emptied and nothing is left marked for a refresh. |
 | [TurnPanel_SetTag](TurnPanel_SetTag.md) | `0x140215540` | [Battle](../areas/battle.md) | Fills one tag of the turn-order panel from a list entry: the unit's portrait data and, for a pending action, the ability name. |
 | [TurnPanel_SetUnitPanel](TurnPanel_SetUnitPanel.md) | `0x140214FB4` | [Battle](../areas/battle.md) | Fills the unit panel shown for a turn-order entry, with the pending ability's name when the entry is an action. |
+| [TurnRow_Refresh](TurnRow_Refresh.md) | `0x14010ABE4` | [UI framework](../areas/ui-framework.md) | Draws one row of the turn list from its record, for what has changed since the last time (all: everything). |
+| [TurnRow_SetData](TurnRow_SetData.md) | `0x14010AAFC` | [UI framework](../areas/ui-framework.md) | Stores what one row of the turn list is to show in the battle screen's record of that row. |
 | [UI_FrameUpdate](UI_FrameUpdate.md) | `0x1400E3B20` | [UI framework](../areas/ui-framework.md) | Per-frame update of the UI: sets the UI frame time, runs a pending cursor restart, updates the agents (the hand's glide) and hands the frame time to the GUI core. |
 | [UI_GetHelpSlotState](UI_GetHelpSlotState.md) | `0x1402BB604` | [UI framework](../areas/ui-framework.md) | Decides whether the shared help-description slot is visible and returns a masked UI state word for the caller. |
 | [UIAddon_ApplyRowToWidget](UIAddon_ApplyRowToWidget.md) | `0x1401D1C6C` | [UI framework](../areas/ui-framework.md) | After a screen's layout is loaded, copies the add-on's UIAddon row (table 24) flags into its root widget and activates it. |
@@ -3491,10 +3497,11 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Unit_SpendJp](Unit_SpendJp.md) | `0x1402B9AD0` | [Job data](../areas/job-data.md) | Subtracts the ability's JP cost from the unit's JP of the given job: *(u16 *)(g_PartyUnits[unit] + 2 * Job_IdToIndex(jobId) + 202) -= cost. |
 | [Unit_TryLearnAbility](Unit_TryLearnAbility.md) | `0x1402780B0` | [Unit data](../areas/unit-data.md) | Attempts to mark one ability of a job as learned in a work record, optionally charging JP and rolling the ability's learn chance. |
 | [UnitCard_FillBattleValues](UnitCard_FillBattleValues.md) | `0x1402C25E0` | [UI framework](../areas/ui-framework.md) | Fills the part of a unit's card in the menus that only a battle has: its statuses with their timers, and who plays it. |
-| [UnitCard_ShowChangedParams](UnitCard_ShowChangedParams.md) | `0x14011C940` | [UI framework](../areas/ui-framework.md) | Fills the unit card of the equipment preview with the parameters that change. |
+| [UnitCard_ShowChangedParams](UnitCard_ShowChangedParams.md) | `0x14011C940` | [UI framework](../areas/ui-framework.md) | Draws one place of a list of units (the roster and the lists like it) from its record: how the unit stands there, and the parameters that change. |
 | [UnitClut_TintRow](UnitClut_TintRow.md) | `0x1402F7628` | [Graphics](../areas/graphics.md) | The battle side's tint rule: turns one 16-colour palette row into a unit slot's colours in bank 3 of the palette manager. |
 | [UnitClut_TintRowPlain](UnitClut_TintRowPlain.md) | `0x1402F78A4` | [Graphics](../areas/graphics.md) | Calls UnitClut_TintRow with mode 8 (the channels as they are plus the offsets) for a row and a slot. |
 | [UnitCommunMessage_Find](UnitCommunMessage_Find.md) | `0x1400F8AE8` | [Battle](../areas/battle.md) | Finds the UnitCommunMessage row a voice pattern speaks now: the first row whose situation is met. |
+| [UnitDismissWindow_Show](UnitDismissWindow_Show.md) | `0x140121144` | [UI framework](../areas/ui-framework.md) | Opens or closes the window of the party screen that asks about a unit that leaves, and the one that says it has left. |
 | [UnitEquipPanel_BindRows](UnitEquipPanel_BindRows.md) | `0x140294A44` | [UI framework](../areas/ui-framework.md) | Finds the card's 12 row nodes by name and records each row's parts; registers every row with the panel's radio-button menu (UIGadgetFFTORadioButtonMenu_Event reports a pointer on it). |
 | [UnitEquipPanel_FillSlot](UnitEquipPanel_FillSlot.md) | `0x14029643C` | [Unit data](../areas/unit-data.md) | Fills one row of the Equip & Abilities panel: an equipment row (kind 0) with its item cell, or an ability row (kind 1) with the name and icon of the ability or command its slot holds. |
 | [UnitEquipPanel_Init](UnitEquipPanel_Init.md) | `0x140294824` | [UI framework](../areas/ui-framework.md) | Constructs the Equip & Abilities card's panel object: clears the cursor row, the hand-layout byte and the radio-button menu. |

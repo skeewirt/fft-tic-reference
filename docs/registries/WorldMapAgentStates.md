@@ -19,6 +19,7 @@ States of the world map UI agent (agent 20, state dword +228) set by WorldMapAge
 | <a id="state 2"></a>2 | `state 2` | `guide 3006` | V | Shows the main map and frame menu; hides the Locations list. |
 | <a id="locations list"></a>3 | `Locations list` | `guide 3002` | V | Shows the main map, frame menu and the Locations list (addon +80). |
 | <a id="deep dungeon menu"></a>4 | `deep dungeon menu` | `guide 3005` | V | Shows the main map, frame menu and the deep dungeon menu (addon +96). |
+| <a id="no header"></a>7 | `no header` | `-` | V | Seen live 2026-12-31: the date and the objective line are gone, everything else stays as it was. |
 | <a id="state 9"></a>9 | `state 9` | `no guide` | V | Hides all four; WorldMapAgent_IsMapShown still answers true in it. |
 
 ## Behavior
@@ -28,4 +29,4 @@ States of the world map UI agent (agent 20, state dword +228) set by WorldMapAge
 
 ## Open questions
 
-? states 5, 6 and 8 (they change only the frame menu).
+? states 5, 6 and 8 (they change only the frame menu, as 7 does).

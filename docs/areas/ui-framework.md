@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1148, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
+Functions: 1152, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
 
-## Functions (1148)
+## Functions (1152)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -345,6 +345,7 @@ Functions: 1148, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [Guide_TryAutoShow](../functions/Guide_TryAutoShow.md) | `0x1400D6DAC` | The entry point that shows a guide automatically when the game reaches its moment. |
 | [GuideBar_Layout](../functions/GuideBar_Layout.md) | `0x14013D758` | Rebuilds the guide bar: hides and resets all 8 slots, then lays out the visible rows of table 33 in two passes (left-aligned, then right-aligned). |
 | [GuideBar_LayoutRow](../functions/GuideBar_LayoutRow.md) | `0x14013D844` | Configures one guide slot for table 33 row `row`: sets the text, the up to four button icons (keyboard / pad variants), places the slot at x and starts its on-animation. |
+| [GuideBar_QueuePage](../functions/GuideBar_QueuePage.md) | `0x14013D6AC` | Gives the button bar at the bottom of the screen another page of nxd.UIButtonGuide, to be laid out with the bar's next frame. |
 | [GuideBar_SetPage](../functions/GuideBar_SetPage.md) | `0x14013D5F4` | Selects the page of the button-guide bar: sets table key (+2224) and enabled-row bitmask (+2228) and rebuilds it with GuideBar_Layout. |
 | [GuideEntry_Fill](../functions/GuideEntry_Fill.md) | `0x1400F74F4` | Fills a guide entry (label and one or two buttons) of a window from a UIButtonGuide row. |
 | [GuideIcon_ToGlyph](../functions/GuideIcon_ToGlyph.md) | `0x1400F681C` | Maps a guide-bar icon number (UIButtonGuide guide_icon / guide_icon_2) and a variant byte to a glyph and draws it. |
@@ -908,6 +909,8 @@ Functions: 1148, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [Transition_GetParams](../functions/Transition_GetParams.md) | `0x1401DDFA4` | Reads the parameters of one Transition row. |
 | [TurnPanel_RefreshUnit](../functions/TurnPanel_RefreshUnit.md) | `0x140216C78` | Fills one battle unit's tag on the field again (its place in the turn order, a pending action, its HP and statuses) when the unit is marked for it. |
 | [TurnPanel_ResetRows](../functions/TurnPanel_ResetRows.md) | `0x140216C04` | Takes down the turn list's display: 21 rows are emptied and nothing is left marked for a refresh. |
+| [TurnRow_Refresh](../functions/TurnRow_Refresh.md) | `0x14010ABE4` | Draws one row of the turn list from its record, for what has changed since the last time (all: everything). |
+| [TurnRow_SetData](../functions/TurnRow_SetData.md) | `0x14010AAFC` | Stores what one row of the turn list is to show in the battle screen's record of that row. |
 | [UI_FrameUpdate](../functions/UI_FrameUpdate.md) | `0x1400E3B20` | Per-frame update of the UI: sets the UI frame time, runs a pending cursor restart, updates the agents (the hand's glide) and hands the frame time to the GUI core. |
 | [UI_GetHelpSlotState](../functions/UI_GetHelpSlotState.md) | `0x1402BB604` | Decides whether the shared help-description slot is visible and returns a masked UI state word for the caller. |
 | [UIAddon_ApplyRowToWidget](../functions/UIAddon_ApplyRowToWidget.md) | `0x1401D1C6C` | After a screen's layout is loaded, copies the add-on's UIAddon row (table 24) flags into its root widget and activates it. |
@@ -1090,7 +1093,8 @@ Functions: 1148, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [UITitleMenu_BindNodes](../functions/UITitleMenu_BindNodes.md) | `0x1401C3EB0` | The title menu add-on's node binding (vtable slot 4): finds the TitleEnhanced and Menu nodes and the six MenuButton nodes, and tags them for the event handler. |
 | [UIWidget_IsPointerTarget](../functions/UIWidget_IsPointerTarget.md) | `0x1401D21EC` | Tells whether a widget is the one the pointer input reaches: shown, pointer input on, and no input barrier in front of it. |
 | [UnitCard_FillBattleValues](../functions/UnitCard_FillBattleValues.md) | `0x1402C25E0` | Fills the part of a unit's card in the menus that only a battle has: its statuses with their timers, and who plays it. |
-| [UnitCard_ShowChangedParams](../functions/UnitCard_ShowChangedParams.md) | `0x14011C940` | Fills the unit card of the equipment preview with the parameters that change. |
+| [UnitCard_ShowChangedParams](../functions/UnitCard_ShowChangedParams.md) | `0x14011C940` | Draws one place of a list of units (the roster and the lists like it) from its record: how the unit stands there, and the parameters that change. |
+| [UnitDismissWindow_Show](../functions/UnitDismissWindow_Show.md) | `0x140121144` | Opens or closes the window of the party screen that asks about a unit that leaves, and the one that says it has left. |
 | [UnitEquipPanel_BindRows](../functions/UnitEquipPanel_BindRows.md) | `0x140294A44` | Finds the card's 12 row nodes by name and records each row's parts; registers every row with the panel's radio-button menu (UIGadgetFFTORadioButtonMenu_Event reports a pointer on it). |
 | [UnitEquipPanel_Init](../functions/UnitEquipPanel_Init.md) | `0x140294824` | Constructs the Equip & Abilities card's panel object: clears the cursor row, the hand-layout byte and the radio-button menu. |
 | [UnitEquipPanel_PlayRowHighlight](../functions/UnitEquipPanel_PlayRowHighlight.md) | `0x140296158` | Plays the highlight state of one card row and stops the others. |

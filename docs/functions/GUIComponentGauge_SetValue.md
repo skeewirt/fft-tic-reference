@@ -3,7 +3,7 @@
 - **Address:** `0x14040DC90`
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `__int64 GUIComponentGauge_SetValue(GUIComponentGauge *g, int value, unsigned char atOnce)`
-- **Callers:** UnitInfoPanel_Fill, sub_14010ABE4, sub_14010C088, sub_14011E7A0, sub_14029366C, sub_1403F2BD4
+- **Callers:** UnitInfoPanel_Fill, TurnRow_Refresh, sub_14010C088, sub_14011E7A0, sub_14029366C, sub_1403F2BD4
 - **Callees:** GUINode_FindState, GUINode_PlayStateAtFrame, sub_14040E1B8
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -25,7 +25,7 @@ Gives a gauge its value, with the movement of a gain or a loss or at once.
 
 ## Referenced by
 
-- Called by: [UnitInfoPanel_Fill](UnitInfoPanel_Fill.md)
+- Called by: [TurnRow_Refresh](TurnRow_Refresh.md), [UnitInfoPanel_Fill](UnitInfoPanel_Fill.md)
 
 ## Open questions
 

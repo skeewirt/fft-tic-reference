@@ -3,7 +3,7 @@
 - **Address:** `0x1400F8338`
 - **Area:** [Graphics](../areas/graphics.md)
 - **Prototype:** `int FaceNumber_Remap(int face)`
-- **Callers:** FaceWidget_SetFace, sub_14010ABE4, sub_1401389C4, sub_140144E24, SortieScreen_SetArea0Face, SortieScreen_SetArea1Face
+- **Callers:** FaceWidget_SetFace, TurnRow_Refresh, sub_1401389C4, sub_140144E24, SortieScreen_SetArea0Face, SortieScreen_SetArea1Face
 - **Callees:** not recorded
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -21,7 +21,7 @@ Replaces a few face numbers by the face the UI shows for them; every other numbe
 ## Referenced by
 
 - Appears in flows: [PartyMenuFaceChain](../flows/PartyMenuFaceChain.md)
-- Called by: [EventWindow_LayoutBalloon](EventWindow_LayoutBalloon.md), [FaceWidget_SetFace](FaceWidget_SetFace.md), [SortieConfirmWindow_Fill](SortieConfirmWindow_Fill.md), [SortieScreen_SetArea0Face](SortieScreen_SetArea0Face.md), [SortieScreen_SetArea1Face](SortieScreen_SetArea1Face.md)
+- Called by: [EventWindow_LayoutBalloon](EventWindow_LayoutBalloon.md), [FaceWidget_SetFace](FaceWidget_SetFace.md), [SortieConfirmWindow_Fill](SortieConfirmWindow_Fill.md), [SortieScreen_SetArea0Face](SortieScreen_SetArea0Face.md), [SortieScreen_SetArea1Face](SortieScreen_SetArea1Face.md), [TurnRow_Refresh](TurnRow_Refresh.md)
 
 ## Notes
 

@@ -19,7 +19,7 @@ Returns the scene object of the selected unit.
 
 ## Referenced by
 
-- Called by: [BattleTurn_ReturnToMenu](BattleTurn_ReturnToMenu.md)
+- Called by: [BattleTurn_ReturnToMenu](BattleTurn_ReturnToMenu.md), [Battle_StateConfirmAction](Battle_StateConfirmAction.md)
 
 ## Notes
 

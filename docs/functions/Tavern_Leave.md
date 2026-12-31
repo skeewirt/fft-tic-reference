@@ -14,7 +14,8 @@ Closes the tavern and brings the town menu back.
 
 ## Behavior
 
-- V: pops the menu, builds the town menu's rows again (TownMenu_BuildItems, Tavern_HasNewEntries) and starts track 27.
+- V: pops the menu, builds the town menu's rows again (TownMenu_BuildItems), starts track 27 and opens the town's menu (Tavern_HasNewEntries). It does so for the place 0x140D493E8 whatever it is: after a tavern opened on a battlefield's place a town menu stands there (seen live 2026-12-31).
+- V: at its end it clears the bits 0x408 and 0x800 of dword 0x1437FC2C0 and takes the map's checkpoint (WorldCheckpoint_Take): what was done in the tavern is kept.
 - V: with the world map set up (bit 0 of dword 0x141D32E14) it first runs WorldMap_ApplyProgressInfo and WorldMap_RefreshLocation for places 0 to 46, so a new errand's mark is on the map at once.
 
 ## State touched

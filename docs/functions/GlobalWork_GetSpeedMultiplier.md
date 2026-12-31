@@ -3,7 +3,7 @@
 - **Address:** `0x1401E8AC4`
 - **Area:** [Application and startup](../areas/app-startup.md)
 - **Prototype:** `int GlobalWork_GetSpeedMultiplier(GlobalWork *gw)`
-- **Callers:** GameTasks_RunFrameSteps, UI_FrameUpdate, sub_1400FD49C, sub_14010C624, sub_14013B7C4, sub_14015CE18, sub_14020C30C, sub_140216EB4, sub_14022280C, sub_14022284C, sub_14022347C, sub_1402DA018, sub_1402DAC54
+- **Callers:** GameTasks_RunFrameSteps, UI_FrameUpdate, sub_1400FD49C, sub_14010C624, sub_14013B7C4, sub_14015CE18, Battle_StateConfirmAction, sub_140216EB4, sub_14022280C, sub_14022284C, sub_14022347C, sub_1402DA018, sub_1402DAC54
 - **Callees:** GlobalWork_GetFastForwardMode
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -24,7 +24,7 @@ The number of game steps per displayed frame: 1 normally, 3 at fast-forward leve
 
 ## Referenced by
 
-- Called by: [EventMessage_ShowBalloon](EventMessage_ShowBalloon.md), [GameTasks_RunFrameSteps](GameTasks_RunFrameSteps.md)
+- Called by: [Battle_StateConfirmAction](Battle_StateConfirmAction.md), [EventMessage_ShowBalloon](EventMessage_ShowBalloon.md), [GameTasks_RunFrameSteps](GameTasks_RunFrameSteps.md)
 - Observed behaviours: [AnAttackRunsTurnStandingThenOneSwingSequence](../behaviors/AnAttackRunsTurnStandingThenOneSwingSequence.md), [FastForwardState](../behaviors/FastForwardState.md)
 
 ## Open questions

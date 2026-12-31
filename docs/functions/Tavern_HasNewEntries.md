@@ -2,25 +2,26 @@
 
 - **Address:** `0x140344B68`
 - **Area:** [Event system](../areas/event-system.md)
-- **Prototype:** `bool Tavern_HasNewEntries(...)`
-- **Callers:** WorldMap_ScreenInput, sub_1402D50E4, sub_140345FE4
-- **Callees:** TavernRumour_IsAvailable, sub_1401DF5B4
+- **Prototype:** `int Tavern_HasNewEntries(int town)`
+- **Callers:** WorldMap_ScreenInput, Tavern_Leave, sub_140345FE4
+- **Callees:** TavernRumour_IsAvailable, Errand_IsOffered, Errand_IsAnnounced, Errand_GetTownState, Town_CountsForNotices, Item_GetRecord, WorldMapLocation_FillIconAndNames, WorldMenu_AllocOverlayRecord, WorldMenu_AllocWindowRecord
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-I: tells whether the tavern has an entry still marked new (rumours and errands), for the marker of the town menu.
+Opens a town's menu (Outfitter, Tavern, Warriors' Guild, Poachers' Den), with the marks for what is new in each. (Its name tells only the marks.)
 
 ## Behavior
 
-- V: one loop walks rumour ids 0..63 and, for each, the towns 0..42, calling TavernRumour_IsAvailable(id, town); an available id whose new flag (low-byte guard as in TavernRumours_BuildList) differs from r12b (0) makes it return.
-- V: a second loop walks rumour ids 0..63 for the current town and tests the same flag the same way.
-- V: two further loops read the errand new flags (g_ErrandNewFlags) the same way.
+- V: readies the menu's picture and window records of the old menu (kind 4 in 0x140D4C948), raises the menu depth 0x140D8DBA0 by one and answers the depth from before.
+- V: with the Enhanced interface the four marks go to the town menu of the map's agent (+472 on it), with the town's name and picture (WorldMapLocation_FillIconAndNames) and its errand mark (Errand_GetTownState).
+- V: the marks: new goods (g_ItemNewFlags), new rumours or errands (g_RumourNewFlags, g_ErrandNewFlags), new carcasses (g_PoachNewFlags). First the whole world is looked through, towns 0..14 for goods and 0..42 for the others (Town_CountsForNotices); a kind with nothing new anywhere has its byte of 0x1411A7280 cleared. Then this town alone.
+- V (seen live 2026-12-31): it opens a town's menu wherever the party stands on the map, on a battlefield's place too.
 
 ## State touched
 
-- Calls: [TavernRumour_IsAvailable](TavernRumour_IsAvailable.md)
+- Calls: [TavernRumour_IsAvailable](TavernRumour_IsAvailable.md), [Errand_IsOffered](Errand_IsOffered.md), [Errand_IsAnnounced](Errand_IsAnnounced.md), [Errand_GetTownState](Errand_GetTownState.md), [Town_CountsForNotices](Town_CountsForNotices.md), [Item_GetRecord](Item_GetRecord.md), [WorldMapLocation_FillIconAndNames](WorldMapLocation_FillIconAndNames.md), [WorldMenu_AllocOverlayRecord](WorldMenu_AllocOverlayRecord.md), [WorldMenu_AllocWindowRecord](WorldMenu_AllocWindowRecord.md)
 
 ## Referenced by
 
@@ -29,8 +30,8 @@ I: tells whether the tavern has an entry still marked new (rumours and errands),
 
 ## Notes
 
-Only the rumour loops were read in full.
+The name is from an earlier reading of its rumour loops alone.
 
 ## Open questions
 
-? the meaning of sub_1401DF5B4(town) in the first loop (a town test before the availability call).
+None recorded.

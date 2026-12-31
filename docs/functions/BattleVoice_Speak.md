@@ -16,6 +16,7 @@ Speaks a line unless the speaker's statuses forbid it (controller virtual, slot 
 
 - V: skips when the speaker's status bytes (unit +97..+101 bits) forbid speech; line 21 always passes.
 - V: otherwise calls BattleVoice_RollAndPlay.
+- V (seen live 2026-12-31): line 21 is the cry of a unit that falls, line 20 the one of a unit that is badly hurt; both are the voice pattern's lines, no effects: a unit without a voice falls silently.
 
 ## Referenced by
 

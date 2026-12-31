@@ -22,7 +22,7 @@ Whether a new errand is told to the player.
 
 ## Referenced by
 
-- Called by: [Errand_NotifyNew](Errand_NotifyNew.md)
+- Called by: [Errand_NotifyNew](Errand_NotifyNew.md), [Tavern_HasNewEntries](Tavern_HasNewEntries.md)
 - Observed behaviours: [TownNewsMessages](../behaviors/TownNewsMessages.md)
 
 ## Open questions

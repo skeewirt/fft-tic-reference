@@ -22,6 +22,10 @@ Opens the tavern from the town: the screen, its music, the greeting and the top 
 
 - Calls: [WorldMenu_SetRecordsFrozen](WorldMenu_SetRecordsFrozen.md), [Guide_TryAutoShow](Guide_TryAutoShow.md), [Tavern_Say](Tavern_Say.md), [TavernMenu_BuildItems](TavernMenu_BuildItems.md), [EventVar_Read](EventVar_Read.md), [EventTask_Start](EventTask_Start.md), [EventThread_Yield](EventThread_Yield.md), [EventThread_PumpAudioWhileBusy](EventThread_PumpAudioWhileBusy.md), [PanzerText_Open](PanzerText_Open.md)
 
+## Referenced by
+
+- Called by: [WorldMap_StartAfterSetUp](WorldMap_StartAfterSetUp.md)
+
 ## Notes
 
 Was sub_1402D4A3C.

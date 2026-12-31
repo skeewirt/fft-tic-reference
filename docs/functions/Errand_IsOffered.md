@@ -24,7 +24,7 @@ Whether an errand is offered at a town now: not dispatched, not completed, no de
 
 ## Referenced by
 
-- Called by: [Errand_NotifyNew](Errand_NotifyNew.md)
+- Called by: [Errand_NotifyNew](Errand_NotifyNew.md), [Tavern_HasNewEntries](Tavern_HasNewEntries.md)
 - Observed behaviours: [ErrandStateIsSpreadOverFiveStores](../behaviors/ErrandStateIsSpreadOverFiveStores.md)
 
 ## Notes

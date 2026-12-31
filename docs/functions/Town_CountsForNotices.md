@@ -23,7 +23,7 @@ Whether what is new at a town (stock, rumours, errands) is told to the player.
 
 ## Referenced by
 
-- Called by: [Errand_NotifyNew](Errand_NotifyNew.md), [TavernRumour_NotifyNew](TavernRumour_NotifyNew.md)
+- Called by: [Errand_NotifyNew](Errand_NotifyNew.md), [TavernRumour_NotifyNew](TavernRumour_NotifyNew.md), [Tavern_HasNewEntries](Tavern_HasNewEntries.md)
 - Observed behaviours: [TownNewsMessages](../behaviors/TownNewsMessages.md)
 
 ## Open questions

@@ -26,7 +26,7 @@ The step many battle states run each frame: the cursor tile's surface and depth 
 
 ## Referenced by
 
-- Called by: [BattleTarget_PickTileStep](BattleTarget_PickTileStep.md), [Battle_TimelineFocusCamera](Battle_TimelineFocusCamera.md), [sub_14020C704](sub_14020C704.md), [sub_14020CC50](sub_14020CC50.md)
+- Called by: [BattleTarget_PickTileStep](BattleTarget_PickTileStep.md), [Battle_StateConfirmAction](Battle_StateConfirmAction.md), [Battle_TimelineFocusCamera](Battle_TimelineFocusCamera.md), [sub_14020C704](sub_14020C704.md), [sub_14020CC50](sub_14020CC50.md)
 
 ## Open questions
 

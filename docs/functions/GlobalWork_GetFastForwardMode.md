@@ -3,7 +3,7 @@
 - **Address:** `0x1401E8A9C`
 - **Area:** [Application and startup](../areas/app-startup.md)
 - **Prototype:** `uint32 GlobalWork_GetFastForwardMode(GlobalWork *gw)`
-- **Callers:** 25 call sites: EventControl_RunningTick, EventControl_UpdateGuide, EventControl_IsAutoAdvancing, GlobalWork_GetSpeedMultiplier, BattleControl_FrameUpdate, WorldMap_UpdateFastForward, EventControl_CarryToNextEvent, EventMessage_Task, EventMessage_Scripted, EventVoice_PlayTask, sub_1400F08E8, sub_14013B7C4, sub_14014DC80, sub_140157864, sub_140157C30, sub_14015B7C4, sub_14015CE18, sub_1401D6988, sub_1401EC958, sub_14020C30C, sub_140222688, sub_14022284C, sub_140247A4C, ClassicMenu_PushScreenWipe, sub_1402DA018
+- **Callers:** 25 call sites: EventControl_RunningTick, EventControl_UpdateGuide, EventControl_IsAutoAdvancing, GlobalWork_GetSpeedMultiplier, BattleControl_FrameUpdate, WorldMap_UpdateFastForward, EventControl_CarryToNextEvent, EventMessage_Task, EventMessage_Scripted, EventVoice_PlayTask, sub_1400F08E8, sub_14013B7C4, sub_14014DC80, sub_140157864, sub_140157C30, sub_14015B7C4, sub_14015CE18, sub_1401D6988, sub_1401EC958, Battle_StateConfirmAction, sub_140222688, sub_14022284C, sub_140247A4C, ClassicMenu_PushScreenWipe, sub_1402DA018
 - **Callees:** none
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -26,7 +26,7 @@ Returns the fast-forward mode of the current frame after the 'Fast-forward' sett
 
 ## Referenced by
 
-- Called by: [BattleControl_FrameUpdate](BattleControl_FrameUpdate.md), [BattleVoice_RollAndPlay](BattleVoice_RollAndPlay.md), [EventControl_CarryToNextEvent](EventControl_CarryToNextEvent.md), [EventControl_IsAutoAdvancing](EventControl_IsAutoAdvancing.md), [EventControl_RunningTick](EventControl_RunningTick.md), [EventControl_UpdateGuide](EventControl_UpdateGuide.md), [EventMessage_ShowBalloon](EventMessage_ShowBalloon.md), [GlobalWork_GetSpeedMultiplier](GlobalWork_GetSpeedMultiplier.md), [SoundManager_Update](SoundManager_Update.md), [WorldMapAgent_SetState](WorldMapAgent_SetState.md), [WorldMap_UpdateFastForward](WorldMap_UpdateFastForward.md)
+- Called by: [BattleControl_FrameUpdate](BattleControl_FrameUpdate.md), [BattleVoice_RollAndPlay](BattleVoice_RollAndPlay.md), [Battle_StateConfirmAction](Battle_StateConfirmAction.md), [EventControl_CarryToNextEvent](EventControl_CarryToNextEvent.md), [EventControl_IsAutoAdvancing](EventControl_IsAutoAdvancing.md), [EventControl_RunningTick](EventControl_RunningTick.md), [EventControl_UpdateGuide](EventControl_UpdateGuide.md), [EventMessage_ShowBalloon](EventMessage_ShowBalloon.md), [GlobalWork_GetSpeedMultiplier](GlobalWork_GetSpeedMultiplier.md), [SoundManager_Update](SoundManager_Update.md), [WorldMapAgent_SetState](WorldMapAgent_SetState.md), [WorldMap_UpdateFastForward](WorldMap_UpdateFastForward.md)
 - Observed behaviours: [FastForwardState](../behaviors/FastForwardState.md)
 
 ## Notes

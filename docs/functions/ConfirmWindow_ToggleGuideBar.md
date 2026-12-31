@@ -20,6 +20,10 @@ Hides or restores the guide bar when the window shows or hides.
 
 - Calls: [UIGuide_Show](UIGuide_Show.md)
 
+## Referenced by
+
+- Called by: [UnitDismissWindow_Show](UnitDismissWindow_Show.md)
+
 ## Open questions
 
 None recorded.

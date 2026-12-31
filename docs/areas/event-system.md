@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 387, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29.
+Functions: 389, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29.
 
-## Functions (387)
+## Functions (389)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -175,7 +175,9 @@ Functions: 387, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flo
 | [GameSoundManager_IsCuePlaying](../functions/GameSoundManager_IsCuePlaying.md) | `0x1401D6DB0` | Checks whether the layer-0 resource on a channel is active and is playing a given common-bank sound id. |
 | [GameSoundManager_SetVolumeSlider](../functions/GameSoundManager_SetVolumeSlider.md) | `0x1401D6E48` | Stores one of the five user volume slider values and applies it to the matching SEAD categories on the SUserConfig layer. |
 | [GameSoundManager_StopCue](../functions/GameSoundManager_StopCue.md) | `0x1401D80EC` | Stops a channel's resource and clears its recorded sound id, either unconditionally (sound_id 0) or when the channel currently holds that id. |
+| [GameSoundResource_Construct](../functions/GameSoundResource_Construct.md) | `0x1401D5E2C` | Makes the 56-byte resource of one playing sound and opens its bank. |
 | [GameSoundResource_OpenBank](../functions/GameSoundResource_OpenBank.md) | `0x1401D5EB0` | Initialises a 56-byte GameSoundResource: stores channel and sound id, opens the named SAB bank resource and runs the first resource step. |
+| [GameSoundResource_Release](../functions/GameSoundResource_Release.md) | `0x1401D5F34` | Ends a sound's resource: its sound and its bank are given back. |
 | [GameSoundResource_StartCue](../functions/GameSoundResource_StartCue.md) | `0x1401D736C` | Replaces the layer-0 resource on a channel with a new common-bank cue and links it into the manager's active resource list. |
 | [GameSoundResource_Step](../functions/GameSoundResource_Step.md) | `0x1401D5FA4` | Per-frame step of a game sound resource: waits for its bank, starts its cue and releases it when it ends. |
 | [IdRemap_Lookup](../functions/IdRemap_Lookup.md) | `0x1402BA9C8` | Remaps an id above 0xA7 through the 406-row table `g_IdRemapPairs` (7 pairs of two dwords per row, 56 bytes); returns the replacement, or the id itself when it is not in the table. |
@@ -345,7 +347,7 @@ Functions: 387, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flo
 | [sub_14039DA58](../functions/sub_14039DA58.md) | `0x14039DA58` | Advances the calendar held in event variables 0x67 (year), 0x2E (month) and 0x2F (day) by a number of days and updates the 64 date-keyed bytes and records beside it. |
 | [SubtitlesTimeline_Play](../functions/SubtitlesTimeline_Play.md) | `0x1401817A4` | Plays one step of the subtitle timeline on a subtitle component: optionally clears the text, then plays the state the row names. |
 | [SubtitlesTimeline_SetText](../functions/SubtitlesTimeline_SetText.md) | `0x1401816FC` | Sets the text of the subtitle component a UISubtitlesTimeline row names. |
-| [Tavern_HasNewEntries](../functions/Tavern_HasNewEntries.md) | `0x140344B68` | I: tells whether the tavern has an entry still marked new (rumours and errands), for the marker of the town menu. |
+| [Tavern_HasNewEntries](../functions/Tavern_HasNewEntries.md) | `0x140344B68` | Opens a town's menu (Outfitter, Tavern, Warriors' Guild, Poachers' Den), with the marks for what is new in each. |
 | [Tavern_Leave](../functions/Tavern_Leave.md) | `0x1402D50E4` | Closes the tavern and brings the town menu back. |
 | [Tavern_Open](../functions/Tavern_Open.md) | `0x1402D4A3C` | Opens the tavern from the town: the screen, its music, the greeting and the top page's input step. |
 | [Tavern_Say](../functions/Tavern_Say.md) | `0x1402D541C` | Shows the tavernmaster's line, or puts it away. |

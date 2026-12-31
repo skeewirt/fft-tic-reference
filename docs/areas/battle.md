@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 822, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 205, Tables: 94.
+Functions: 823, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 205, Tables: 94.
 
-## Functions (822)
+## Functions (823)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -121,6 +121,7 @@ Functions: 822, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [Battle_ScaleByDifficulty](../functions/Battle_ScaleByDifficulty.md) | `0x140309FB8` | Scales the HP and MP damage of a resolved action by the play mode's percentages: the row of the DifficultyLevel table that the configuration names, one percentage for one side of the target and another for the other. |
 | [Battle_ShowJobLevelUp](../functions/Battle_ShowJobLevelUp.md) | `0x1402041D8` | Shows the job level-up banner over the acting unit when its action raised its job level. |
 | [Battle_ShowUnitLevelUp](../functions/Battle_ShowUnitLevelUp.md) | `0x14020401C` | Shows the level-up banner over the acting unit when its action raised its unit level. |
+| [Battle_StateConfirmAction](../functions/Battle_StateConfirmAction.md) | `0x14020C30C` | Battle state 25: the action's preview is open and waits for the answer. |
 | [Battle_StateFrameCommon](../functions/Battle_StateFrameCommon.md) | `0x140236468` | The step many battle states run each frame: the cursor tile's surface and depth for the HUD, the event skip tick and the fade of a screen tint. |
 | [Battle_StatusApply](../functions/Battle_StatusApply.md) | `0x14030CAA8` | Converts the pending status sets of one unit's action result block into applied status bits, after filtering them against the unit's innate/immunity sets. |
 | [Battle_StatusRefresh](../functions/Battle_StatusRefresh.md) | `0x14030CA00` | Applies the pending status clears of a unit and recomputes the effective 40-bit status set. |

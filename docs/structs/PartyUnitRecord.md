@@ -26,6 +26,7 @@ A unit as the party, status and job screens read it (55 records at g_PartyUnitRe
 | <a id="job_levels"></a>`0xBD` | job_levels | `uint8[12]` | V | Job level nibbles. |
 | <a id="jp"></a>`0xCA` | jp | `uint16[23]` | V | Current JP per job index (JobMenu_ReadJp, Unit_SpendJp). |
 | <a id="total_jp"></a>`0xF8` | total_jp | `uint16[23]` | V | Total JP per job index. |
+| <a id="away"></a>`0x167` | away | `uint8` | V | Not 0: the unit is away (save record +286): RosterCell_RefreshUnit, Party_FindItemWearer. |
 
 ## Behavior
 

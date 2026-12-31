@@ -3,7 +3,7 @@
 - **Address:** `0x1401D5EB0`
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `__int64 __fastcall GameSoundResource_OpenBank(GameSoundResource *res, const char *bank_path, int channel, int sound_id)`
-- **Callers:** sub_1401D5E2C, EventSoundEntry_Append
+- **Callers:** GameSoundResource_Construct, EventSoundEntry_Append
 - **Callees:** sub_140037CA4, Resource_FindOrOpen, sub_140032208, GameSoundResource_Step
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -16,7 +16,7 @@ Initialises a 56-byte GameSoundResource: stores channel and sound id, opens the 
 
 - V: writes channel at res+24 and sound id at res+28, sets state byte +36 to 0, and calls Resource_FindOrOpen(qword_143CD9B88, bank_path, ...) storing the result at res+8.
 - V: calls sub_140032208 on the 32-byte local search object and then GameSoundResource_Step(res).
-- V: callers pass the bank path in rdx (hidden after the decompiler's one-argument prototype of sub_1401D5E2C): sound/common/sound.sab for game cues, sound/music/music_%05u.sab for music, sound/common/novel.sab for novel SE, sound/movie/... for movie banks, or a SoundEnhancedResource path for event entries.
+- V: callers pass the bank path in rdx (hidden after the decompiler's one-argument prototype of GameSoundResource_Construct): sound/common/sound.sab for game cues, sound/music/music_%05u.sab for music, sound/common/novel.sab for novel SE, sound/movie/... for movie banks, or a SoundEnhancedResource path for event entries.
 
 ## State touched
 
@@ -24,7 +24,7 @@ Initialises a 56-byte GameSoundResource: stores channel and sound id, opens the 
 
 ## Referenced by
 
-- Called by: [EventMusic_LoadTrack](EventMusic_LoadTrack.md)
+- Called by: [EventMusic_LoadTrack](EventMusic_LoadTrack.md), [GameSoundResource_Construct](GameSoundResource_Construct.md)
 - Reads file formats: [SoundBankSab](../formats/SoundBankSab.md)
 
 ## Notes

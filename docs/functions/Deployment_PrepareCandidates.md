@@ -20,6 +20,7 @@ Battle setup step that builds the deployment candidate list from the roster and,
 - V (seen live 2026-12-13, Sand Rat's Sietch replayed, entry key 386): it runs before Battle_PlaceEntryUnits; when it runs, event variable 50 already holds the battle's entry key while the entry builder's key (the dword at 0x141856930) still reads 0.
 - V (seen live 2026-12-13, the same battle, UnitWork_BuildForSlot traced): the party list is built in mode 100 twice while the battle loads, once in this function and once more by another caller after it; the deployment screen's unit carousel lists the units of that later list.
 - V: it scans the placement records for the one whose byte +9 equals the map id (0x1402FB6CB) and rewrites that record's +8 to 4 (0x1402FB77D); it reads +8 at 0x1402FB75D.
+- V (seen live 2026-12-31): a unit away on an errand is not offered when units are placed for a battle.
 
 ## State touched
 

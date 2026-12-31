@@ -22,6 +22,7 @@ Fills a location's icon, name and description nodes from its Town row.
 
 ## Referenced by
 
+- Called by: [Tavern_HasNewEntries](Tavern_HasNewEntries.md)
 - Observed behaviours: [TownRowColumnsWorldMapReads](../behaviors/TownRowColumnsWorldMapReads.md)
 
 ## Notes

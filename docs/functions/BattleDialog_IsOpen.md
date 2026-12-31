@@ -16,6 +16,10 @@ Tells whether the battle dialog is up.
 
 - V: returns byte +416 of the node at add-on +944 (the add-on at owner +160); false without either.
 
+## Referenced by
+
+- Called by: [Battle_StateConfirmAction](Battle_StateConfirmAction.md)
+
 ## Notes
 
 Was sub_140140160.

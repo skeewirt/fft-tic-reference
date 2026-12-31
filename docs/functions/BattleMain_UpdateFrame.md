@@ -4,7 +4,7 @@
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `void BattleMain_UpdateFrame(void *addon)`
 - **Callers:** vtable of UIAddonFFTOBattleMain4 (method 14)
-- **Callees:** UnitInfoPanel_Fill, GUINode_FindPartByName, TurnPanel_CycleStatusIcons, UIName_Key, UIName_ReleaseKey, sub_1400F5828, sub_14010A550, sub_14010A858, sub_14010ABE4, sub_14010C624
+- **Callees:** UnitInfoPanel_Fill, GUINode_FindPartByName, TurnPanel_CycleStatusIcons, UIName_Key, UIName_ReleaseKey, sub_1400F5828, sub_14010A550, sub_14010A858, TurnRow_Refresh, sub_14010C624
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -21,7 +21,7 @@ The battle screen's work of every frame: fills the unit panel of a side whose fi
 
 ## State touched
 
-- Calls: [UnitInfoPanel_Fill](UnitInfoPanel_Fill.md), [GUINode_FindPartByName](GUINode_FindPartByName.md), [TurnPanel_CycleStatusIcons](TurnPanel_CycleStatusIcons.md), [UIName_Key](UIName_Key.md), [UIName_ReleaseKey](UIName_ReleaseKey.md)
+- Calls: [UnitInfoPanel_Fill](UnitInfoPanel_Fill.md), [GUINode_FindPartByName](GUINode_FindPartByName.md), [TurnPanel_CycleStatusIcons](TurnPanel_CycleStatusIcons.md), [UIName_Key](UIName_Key.md), [UIName_ReleaseKey](UIName_ReleaseKey.md), [TurnRow_Refresh](TurnRow_Refresh.md)
 
 ## Open questions
 

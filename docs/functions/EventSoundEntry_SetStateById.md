@@ -20,7 +20,7 @@ The body of opcode 0xA7: for every entry in the sound object's entry list whose 
 - V: for every match it sets the byte at resource +36 to 4.
 - V: there is no early exit; every entry is visited. Nothing changes when no entry matches.
 - V: the return value is whatever the last call left in rax; the caller does not use it.
-- I: state 4 is later acted on by `sub_1401D5FA4`, which releases the entry through `sub_1401D5F34` when byte +37 is non-zero (not traced here).
+- I: state 4 is later acted on by `sub_1401D5FA4`, which releases the entry through `GameSoundResource_Release` when byte +37 is non-zero (not traced here).
 
 ## Referenced by
 

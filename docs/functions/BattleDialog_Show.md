@@ -27,7 +27,7 @@ Opens or closes the battle dialog (the question window with up to three answers)
 
 ## Referenced by
 
-- Called by: [BattleMsg_AskYesNo](BattleMsg_AskYesNo.md)
+- Called by: [BattleMsg_AskYesNo](BattleMsg_AskYesNo.md), [Battle_StateConfirmAction](Battle_StateConfirmAction.md)
 
 ## Notes
 

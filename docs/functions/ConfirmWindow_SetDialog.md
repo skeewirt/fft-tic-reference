@@ -18,7 +18,7 @@ Loads a UIDialog row into the confirm window gadget.
 
 ## Referenced by
 
-- Called by: [BattleDialog_SetDialog](BattleDialog_SetDialog.md), [BattleDialog_SetSecondDialog](BattleDialog_SetSecondDialog.md), [ErrandPicker_OnStateChange](ErrandPicker_OnStateChange.md), [EventWindow_ChoiceInput](EventWindow_ChoiceInput.md), [PoachersDen_TopSetup](PoachersDen_TopSetup.md), [UILauncher_Update](UILauncher_Update.md)
+- Called by: [BattleDialog_SetDialog](BattleDialog_SetDialog.md), [BattleDialog_SetSecondDialog](BattleDialog_SetSecondDialog.md), [ErrandPicker_OnStateChange](ErrandPicker_OnStateChange.md), [EventWindow_ChoiceInput](EventWindow_ChoiceInput.md), [PoachersDen_TopSetup](PoachersDen_TopSetup.md), [UILauncher_Update](UILauncher_Update.md), [UnitDismissWindow_Show](UnitDismissWindow_Show.md)
 - Observed behaviours: [ConfirmWindowRowColumns](../behaviors/ConfirmWindowRowColumns.md)
 
 ## Notes
