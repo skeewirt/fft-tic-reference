@@ -12,16 +12,17 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-Six start and end factors (0 to 1.0, 1.0 to 0, ...) used as ramp endpoints. Verdict: engine-data.
+Brightness curves of the effect surface with one row (two rings): 6 pairs of samples (up, down, up, down, none, full). Verdict: engine-data.
 
 ## Behavior
 
-- V: 0x30 bytes up to the next table; two reads of dword [index * 2] and [index * 2 + 1]
-- V: sub_14035C330: reads the pair at [index * 8] and [index * 8 + 4] and scales a distance by it
+- V: samples 0..0x1000; a reader multiplies the colour by the sample of a ring, corner or piece and shifts right by 12.
+- V: read only by EffectCb_SweptSurfaceMeshHalf: curve * 2 + ring; the curve is the emitter record's +60 (behavior EffectShapesDrawnInCode)
+- V (data): curve 4 is 0, 0: with it the surface has no brightness
 
 ## Notes
 
-Our names. Tags: V layout, I meaning.
+Our names. Tags: V. Corrected 2026-12-31: it was described as a curve of old menu screens.
 
 ## Open questions
 

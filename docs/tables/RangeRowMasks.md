@@ -13,7 +13,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-Bit-run masks (a triangle) used to build the diamond of the range overlay; 8 distances. Verdict: engine-data.
+Bit-run masks (a triangle) used to build the diamond of tiles the AI searches around a tile; 8 distances. Verdict: engine-data.
 
 ## Behavior
 

@@ -14,7 +14,7 @@ One row of the LegacyListRowSlot table.
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="slot"></a>`0x0` | slot | `uint8` | I | 0 = the row is skipped; 1..5 = a slot number for rows 0x11..0x14 and 0x1F |
+| <a id="slot"></a>`0x0` | slot | `uint8` | V | 0 = no book; 1..5 = the book (treasures 18 to 21 and 32) |
 
 ## Referenced by
 

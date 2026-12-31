@@ -12,17 +12,18 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-Easing curve set f: 120 samples, curves of 33 steps (long ramps and S-curves) for slower animations. Verdict: engine-data.
+Brightness curves of the effect ribbon with 16 pieces: 7 curves of 17 samples (up, down, S up, S down, bright in the middle, dark in the middle, full for 9 samples and black for 8) and one spare sample. Verdict: engine-data.
 
 ## Behavior
 
-- V: dword samples in 0..0x1000; the curves repeat a few shapes (ramp up, ramp down, ease-in-out up and down, bump, constant 1.0); readers multiply a distance by the sample and shift right by 12
-- V: sub_1403523D4: index curve * 33 + step
+- V: samples 0..0x1000; a reader multiplies the colour by the sample of a ring, corner or piece and shifts right by 12.
+- V: read only by EffectCb_RibbonBurst4x16: curve * 17 + piece; the curve is the emitter record's +78 (behavior EffectRibbonTrails)
+- V (data): curve 6 is 4096 for its first 9 samples and 0 for the other 8: with it only one half of a ribbon is bright
 
 ## Notes
 
-Our names. Tags: V layout, I meaning.
+Our names. Tags: V. Corrected 2026-12-31: it was described as a curve of old menu screens. The curves were said to have 33 steps.
 
 ## Open questions
 
-- ?: which animation uses which curve row
+None recorded.

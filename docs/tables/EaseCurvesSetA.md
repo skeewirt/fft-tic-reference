@@ -12,17 +12,17 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-Easing curve set for legacy screen animations: 6 curves of 9 samples (linear up, linear down, ease up, ease down, bump, constant 1.0) plus a short tail. Verdict: engine-data.
+Brightness curves of the effect shapes with 9 rings or 8 pieces, set a: 6 curves of 9 samples (up, down, S up, S down, bright in the middle, full) and two spare samples. Verdict: engine-data.
 
 ## Behavior
 
-- V: dword samples in 0..0x1000; the curves repeat a few shapes (ramp up, ramp down, ease-in-out up and down, bump, constant 1.0); readers multiply a distance by the sample and shift right by 12
-- V: sub_140348924, sub_14034B9F0, sub_140358CCC, sub_1403554C4 and sub_140350DE4: index (curve * 9 + step) to interpolate positions and scales
+- V: samples 0..0x1000; a reader multiplies the colour by the sample of a ring or piece and shifts right by 12.
+- V: read only by effect callbacks: EffectCb_TubeMesh8x8, EffectCb_RoundMesh16x8, EffectCb_ProfiledTubeMesh, EffectCb_RibbonBurst8x8 and EffectCb_RibbonBurstWithHeads; the row is the emitter record +60 of the shapes (seen live 2026-12-31: read by EffectCb_TubeMesh8x8 while a tube was drawn).
 
 ## Notes
 
-Our names. Tags: V layout, I meaning.
+Our names. Tags: V. Corrected 2026-12-31: it was described as a curve of old menu screens.
 
 ## Open questions
 
-- ?: which animation uses which curve row
+None recorded.

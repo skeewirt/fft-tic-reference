@@ -12,18 +12,18 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-Short 3-sample curves; the 0x80-byte object ends with a list of byte pairs (cell step offsets) that this reader does not use. Verdict: engine-data.
+Brightness curves of the 2 x 2 effect grid: 7 curves of 3 samples (up, down, up, down, bright in the middle, dark in the middle, full), one a row corner from top to bottom. Other data follows from +84. Verdict: engine-data.
 
 ## Behavior
 
-- V: address computed as table + index * 12 in EffectCb_ScrollGrid2x2; the curve is the emitter record's +78 (behavior EffectShapesDrawnOnThePicture)
-- V (2026-12-31): the curves: up, down, up, down, bright in the middle, dark in the middle, full
-- V: sub_14035D5F0 and sub_14035DDAC: row stride 12 (index * 3 dwords)
+- V: samples 0..0x1000; a reader multiplies the colour by the sample of a ring, corner or piece and shifts right by 12.
+- V: EffectCb_ScrollGrid2x2: table + curve * 12 + 4 x row corner; the curve is the emitter record's +78 (behavior EffectShapesDrawnOnThePicture)
+- V (data): 44 bytes with small numbers follow; EffectCb_EventPointEmitters and EffectCb_EventPointEmitters3 have references into this object
 
 ## Notes
 
-Our names. Tags: V layout, ? tail.
+Our names. Tags: V. Corrected 2026-12-31: it was described as a curve of old menu screens.
 
 ## Open questions
 
-- ?: the byte pairs at the end of the object
+- ?: what the bytes from +84 mean

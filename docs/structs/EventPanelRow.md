@@ -14,10 +14,10 @@ One row of the EventPanelRows tables.
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="arg_a"></a>`0x0` | arg_a | `uint32` | I | small selector (0, 1, 2, 3 seen) |
-| <a id="arg_b"></a>`0x4` | arg_b | `uint32` | I | second selector (0 or 0xFFFFFFFF seen) |
+| <a id="arg_a"></a>`0x0` | arg_a | `uint32` | V | kind: 0 a chapter title, 1 a queued wait, 2 nothing |
+| <a id="arg_b"></a>`0x4` | arg_b | `uint32` | I | 0 to 3 in the title rows, 0xFFFFFFFF in the others |
 | <a id="data_ptr"></a>`0x8` | data_ptr | `pointer` | V | pointer to the row's data record |
-| <a id="code"></a>`0x10` | code | `uint32` | I | message or panel code (0x15..0x1F seen) |
+| <a id="code"></a>`0x10` | code | `uint32` | I | message or panel code (0x15..0x19 and 0x1F..0x23) |
 | <a id="flags"></a>`0x14` | flags | `uint32` | I | flag word (0x2000, 0x10000, 0x20000 seen) |
 | <a id="ptr_a"></a>`0x18` | ptr_a | `pointer` | I | pointer to a layout record |
 | <a id="ptr_b"></a>`0x20` | ptr_b | `pointer` | I | pointer to a layout record |

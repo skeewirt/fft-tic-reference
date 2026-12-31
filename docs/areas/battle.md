@@ -1326,7 +1326,7 @@ Functions: 824, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [NxdDataPause](../tables/NxdDataPause.md) | NXD file | 282 | 13 rows of 24 bytes | Pause overlay settings (13) with a sound event link. |
 | [NxdDataSortieConfirm](../tables/NxdDataSortieConfirm.md) | NXD file | 54 | 375 rows of 48 bytes | Sortie confirmation screens (375): map link, UI text keys for event, max units and threat rating. |
 | [PopupBounceCurve](../tables/PopupBounceCurve.md) | Executable |  | 13 rows of 2 bytes | Arc of offsets for a bouncing pop-up over 13 frames. |
-| [RangeRowMasks](../tables/RangeRowMasks.md) | Executable |  | 8 rows of 2 bytes | Bit-run masks (a triangle) used to build the diamond of the range overlay; 8 distances. |
+| [RangeRowMasks](../tables/RangeRowMasks.md) | Executable |  | 8 rows of 2 bytes | Bit-run masks (a triangle) used to build the diamond of tiles the AI searches around a tile; 8 distances. |
 | [ReactionGates](../tables/ReactionGates.md) | Executable |  | 32 bytes | One byte per reaction id: the kind of result (low two bits), whether it lands on the unit itself (0x04) or on its action's own targets (0x08), whether it is only shown (0x10) or sets off an action (0x20). |
 | [ResultLabelScaleCurves](../tables/ResultLabelScaleCurves.md) | Executable |  | 10 blocks of 16 bytes | The scale curves of the battle result label pop-in: 16-bit fixed point (4096 = full size), read two blocks at a time as 16 frames. |
 | [SceneTaskSlots](../tables/SceneTaskSlots.md) | Executable (filled at run time) |  | 1512 entries of 1 byte | Nine scene-task data records of 0xA8 bytes, parsed from u16 token streams during the battle map setup and captured in a kind-1 snapshot. |

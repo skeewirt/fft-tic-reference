@@ -12,17 +12,17 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-Easing curve set d: 7 curves of 5 samples (up, down, S up, S down, bright in the middle, dark in the middle, full) and one spare sample. Verdict: engine-data.
+Brightness curves of the 6 x 4 effect grid: 7 curves of 5 samples (up, down, S up, S down, bright in the middle, dark in the middle, full), one a row corner from top to bottom, and one spare sample. Verdict: engine-data.
 
 ## Behavior
 
-- V: dword samples in 0..0x1000; the curves repeat a few shapes (ramp up, ramp down, ease-in-out up and down, bump, constant 1.0); readers multiply a distance by the sample and shift right by 12
-- V (corrected 2026-12-31): EffectCb_ScrollGrid6x4: curve * 5 + row corner; the curve is the emitter record's +78, the value the brightness of a row corner from top to bottom (behavior EffectShapesDrawnOnThePicture)
+- V: samples 0..0x1000; a reader multiplies the colour by the sample of a ring, corner or piece and shifts right by 12.
+- V: read only by EffectCb_ScrollGrid6x4: curve * 5 + row corner; the curve is the emitter record's +78 (behavior EffectShapesDrawnOnThePicture)
 
 ## Notes
 
-Our names. Tags: V layout, I meaning.
+Our names. Tags: V. Corrected 2026-12-31: it was described as a curve of old menu screens.
 
 ## Open questions
 
-- ?: which animation uses which curve row
+None recorded.

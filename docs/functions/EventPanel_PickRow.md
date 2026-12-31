@@ -35,7 +35,7 @@ The second half of the 0x7D task: reads the row number the task stored in its bl
 
 ## Notes
 
-The table holds rows 0 to 13 in the 784 bytes from unk_1407B4720 to unk_1407B4A30. In both tables rows 0 to 6 have kind 0, row 7 has kind 1 and rows 8 to 12 have kind 2.
+The table holds rows 0 to 13 in the 784 bytes from unk_1407B4720 to unk_1407B4A30. In both tables rows 0 to 6 have kind 0 (the chapter titles), row 7 has kind 1 and rows 8 to 12 have kind 2; only rows 0 to 11 hold pointers. Seen live 2026-12-31: it ran as the title of Chapter 1 came up in event 8.
 
 ## Open questions
 

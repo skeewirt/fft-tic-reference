@@ -12,17 +12,17 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-Easing curve set c: 6 curves of 3 samples (up, down, up, down, bright in the middle, dark in the middle) and two spare samples. Verdict: engine-data.
+Brightness curves of the swept effect surface: 6 curves of 3 samples (up, down, up, down, bright in the middle, full) and two spare samples. Verdict: engine-data.
 
 ## Behavior
 
-- V: dword samples in 0..0x1000; the curves repeat a few shapes (ramp up, ramp down, ease-in-out up and down, bump, constant 1.0); readers multiply a distance by the sample and shift right by 12
-- V (corrected 2026-12-31): EffectCb_SweptSurfaceMesh: curve * 3 + ring; the curve is the emitter record's +60 (behavior EffectShapesDrawnInCode)
+- V: samples 0..0x1000; a reader multiplies the colour by the sample of a ring, corner or piece and shifts right by 12.
+- V: read only by EffectCb_SweptSurfaceMesh: curve * 3 + ring; the curve is the emitter record's +60 (behavior EffectShapesDrawnInCode)
 
 ## Notes
 
-Our names. Tags: V layout, I meaning.
+Our names. Tags: V. Corrected 2026-12-31: it was described as a curve of old menu screens. Curve 5 was said to be dark in the middle; it is full.
 
 ## Open questions
 
-- ?: which animation uses which curve row
+None recorded.

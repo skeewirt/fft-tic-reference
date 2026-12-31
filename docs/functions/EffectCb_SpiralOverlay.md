@@ -20,7 +20,7 @@ Draws a flat spiral on the picture: 6 rings of 16 points, 5 bands of 16 textured
 - V (state 2): works out four neighbouring points of each of the 6 rings, a sixteenth of a turn apart, and draws each band's four quads four times, turned by a quarter turn (x and y swapped with signs). Every place it reads and the arithmetic: behavior EffectShapesDrawnOnThePicture.
 - V (state 2): 59 is added to the centre's x for effects 4, 33, 35, 65, 70, 77, 176, 193, 233, 240, 241, 242, 245, 384, 408, 409, 453, 454, 461, 462, 463, 465 and 466 (128, the middle of a picture 256 wide, becomes 187, the middle of 374); then 69 for every effect.
 - V (state 2): changes the record itself for five effects: the start radius +32 from 52 to 60 for effects 33 and 35; +32 and +34 to 40 for effects 384 (from 8, 8) and 409 (from 1, 1 with +36 not 0).
-- V (state 2): colours from the three curves or 128, times the brightness row +78 of tbl_EaseCurvesSetB (6 values, one a ring). Depth +84, held in 4..383; with the free camera 382 when it is 256 or more, else 1.
+- V (state 2): colours from the three curves or 128, times the brightness row +78 of tbl_EaseCurvesSetB (6 values, one a ring). Depth +84, held in 4..383; with the free view (always on in a battle) 382 when it is 256 or more, else 1.
 - V (state 3): two-call delayed free using the flag at buffer +29588.
 
 ## State touched

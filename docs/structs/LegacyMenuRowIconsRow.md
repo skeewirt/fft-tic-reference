@@ -14,7 +14,7 @@ One row of the LegacyMenuRowIcons table.
 
 | Offset | Field | Type | Conf | Meaning |
 |---|---|---|---|---|
-| <a id="code"></a>`0x0` | code | `uint8` | V | value 0x11..0x20 (row index + 0x11) passed to the row draw helper sub_1403436C0 |
+| <a id="code"></a>`0x0` | code | `uint8` | V | the record block of the wonder, 0x11..0x20 (wonder + 0x11), passed to PackedBlock766_Load |
 
 ## Referenced by
 

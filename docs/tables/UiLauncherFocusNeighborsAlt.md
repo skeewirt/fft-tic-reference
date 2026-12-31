@@ -17,6 +17,7 @@ Directional focus neighbours of the seven buttons of the start launcher, alterna
 ## Behavior
 
 - V: the launcher reads row 24 * button from 0x14070A8D0, or from this table when its byte +4165 is non-zero
+- V (seen live 2026-12-31): read at each press of a direction on the mode select
 
 ## Notes
 

@@ -5,26 +5,26 @@
 - **Storage:** Executable
 - **Address:** `0x140692F20`
 - **Rows:** 16 rows of 1 bytes
-- **Keyed by:** menu row 0..15
+- **Keyed by:** wonder 0..15
 - **Row layout:** [LegacyMenuRowIconsRow](../structs/LegacyMenuRowIconsRow.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-A run of 16 consecutive row codes followed by a table of 88 u16 cell ids: menu row decoration data of the legacy menus. Verdict: designer-data.
+The record block of each of the 16 wonders of the errands: the last 16 bytes of the list of errand finds at 0x140692EC0; a table of 88 u16 cell ids of the opening follows. Verdict: designer-data.
 
 ## Behavior
 
-- V: 0xC0 = 16 + 176 bytes; the byte part is the identity run 0x11..0x20; the word part starts at 0x140692F30
-- V: Errand_ReportDialogueStep and sub_140374484: read byte [row] and pass it to sub_1403436C0
-- V: sub_14037C2EC reads the 88 u16 cell ids that follow (from +0x10) through sub_14031EB60
+- V: bytes 96 to 111 of the list at 0x140692EC0, 0x11 to 0x20; the first 48 bytes are the blocks of the treasures (0x21..0x4D), the 48 between them say which treasure is a book (LegacyListRowSlot).
+- V: Errand_ReportDialogueStep: when the errand found a treasure (grade word 1) it loads block list[find], for a wonder (2) block list[96 + find] with PackedBlock766_Load; sub_140374484 (the old list of wonders) loads the same.
+- V: the u16 cell ids start at 0x140692F30; sub_14037C2EC reads them through sub_14031EB60.
 
 ## Notes
 
-Our names. Tags: V layout, ? meaning.
+Our names, given before the use was known (it holds no icons). Tags: V.
 
 ## Open questions
 
 - ?: what the 88 cell ids draw
-- ?: which legacy menu rows use the 16 codes
+- ?: whether the Enhanced errand report shows anything of the loaded block

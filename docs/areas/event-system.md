@@ -563,8 +563,8 @@ Functions: 389, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flo
 | [EventCommandHandlers](../tables/EventCommandHandlers.md) | Executable |  | 54 rows of 8 bytes | Handler registry read by EventCmd_Run: one function pointer per event command. |
 | [EventGenericLookSets](../tables/EventGenericLookSets.md) | Executable |  | 8 rows of 32 bytes | Eight sets of eight portraits a speech balloon can show in place of its speaker's own. |
 | [EventOperandLengths](../tables/EventOperandLengths.md) | Executable |  | 256 rows of 1 byte | Operand byte count of every event script opcode; the instruction length reader and three other event functions use it. |
-| [EventPanelRowsDefault](../tables/EventPanelRowsDefault.md) | Executable (initialised data) |  | 14 rows of 56 bytes | Event panel rows used by the 0x7D event task, for every language except language 0. |
-| [EventPanelRowsLanguage0](../tables/EventPanelRowsLanguage0.md) | Executable (initialised data) |  | 14 rows of 56 bytes | Event panel rows for language 0. |
+| [EventPanelRowsDefault](../tables/EventPanelRowsDefault.md) | Executable (initialised data) |  | 12 rows of 56 bytes | Rows of the event instruction 0x7D: the chapter titles (rows 0 to 6), a wait (7) and rows that open nothing (8 to 11); for every language except language 0. |
+| [EventPanelRowsLanguage0](../tables/EventPanelRowsLanguage0.md) | Executable (initialised data) |  | 12 rows of 56 bytes | Rows of the event instruction 0x7D (chapter titles and a wait) for language 0. |
 | [EventPoseCodeFlags](../tables/EventPoseCodeFlags.md) | Executable |  | 83 rows of 1 bytes | Face code to portrait cell remap read by the unit status portrait page builder (index = face code, value = cell index). |
 | [EventSideYawTargets](../tables/EventSideYawTargets.md) | Executable |  | 4 rows of 2 bytes | The four facing yaw angles an event turn command may snap to. |
 | [EventSoundGroups](../tables/EventSoundGroups.md) | Executable |  | 56 rows of 4 bytes | Four sound effect numbers per group, played together by one event command. |
