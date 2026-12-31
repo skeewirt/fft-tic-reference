@@ -10,7 +10,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Purpose
 
-The second half of the 0x7D task: reads the row number the task stored in its block, picks that row of a language-dependent panel table and runs the branch for the row kind.
+The second half of the 0x7D task: shows the full screen picture the row number stands for (a chapter title, Game Over, a picture of the ending) and runs the branch for the kind of the row.
 
 ## Behavior
 
@@ -31,12 +31,13 @@ The second half of the 0x7D task: reads the row number the task stored in its bl
 
 ## Referenced by
 
+- Observed behaviours: [ChapterPictureFromChapterFile](../behaviors/ChapterPictureFromChapterFile.md)
 - Reads tables: [EventPanelRowsDefault](../tables/EventPanelRowsDefault.md), [EventPanelRowsLanguage0](../tables/EventPanelRowsLanguage0.md)
 
 ## Notes
 
-The table holds rows 0 to 13 in the 784 bytes from unk_1407B4720 to unk_1407B4A30. In both tables rows 0 to 6 have kind 0 (the chapter titles), row 7 has kind 1 and rows 8 to 12 have kind 2; only rows 0 to 11 hold pointers. Seen live 2026-12-31: it ran as the title of Chapter 1 came up in event 8.
+The two addresses read here are the kind (+48) of row 0: the table itself (EventPanelRowsDefault, EventPanelRowsLanguage0) begins 48 bytes earlier, at the file names, and has 13 rows. Rows 0 to 6 have kind 0 (the chapter titles), row 7 has kind 1 (Game Over) and rows 8 to 12 have kind 2 (the pictures of the ending, which ChapterPicture_Show has shown already). Seen live 2026-12-31: it ran as the title of Chapter 1 came up in event 8.
 
 ## Open questions
 
-What sub_14013B3AC does with the row number (it passes it on to two text routines); the meaning of the other dwords of each row; what the table holds past row 13, which an operand of 14 or more would read; what the flag at +33 gates in other code.
+What sub_14013B3AC does with the row number beyond choosing the texts of the title; what the flag at +33 gates in other code.

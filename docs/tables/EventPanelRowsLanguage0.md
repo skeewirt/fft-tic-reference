@@ -3,26 +3,25 @@
 - **Kind:** table
 - **Area:** [Event system](../areas/event-system.md)
 - **Storage:** Executable (initialised data)
-- **Address:** `0x1407B4A30`
-- **Rows:** 12 rows of 56 bytes
-- **Keyed by:** panel row number
-- **Read by:** [EventPanel_PickRow](../functions/EventPanel_PickRow.md)
+- **Address:** `0x1407B4A00`
+- **Rows:** 13 rows of 56 bytes
+- **Keyed by:** picture number
+- **Read by:** [ChapterPicture_Show](../functions/ChapterPicture_Show.md), [EventPanel_PickRow](../functions/EventPanel_PickRow.md)
 - **Row layout:** [EventPanelRow](../structs/EventPanelRow.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-Rows of the event instruction 0x7D (chapter titles and a wait) for language 0. Verdict: designer-data.
+The full screen pictures of the event instruction 0x7D (chapter titles, Game Over, the ending) for language 0. Verdict: designer-data.
 
 ## Behavior
 
-- V: EventPanel_PickRow: used when the text language is 0
-- V: language switch: v5 == 0 -> this table, otherwise the default table 0x1407B4720; same 12 rows
+- V: used when the text language is 0, otherwise EventPanelRowsDefault is; the same 13 rows with the same files, only the place of the chapter titles differs
 
 ## Notes
 
-Our names. Tags: V, I count. In the title rows one layout pointer differs from the default table.
+Our names. Tags: V.
 
 ## Open questions
 

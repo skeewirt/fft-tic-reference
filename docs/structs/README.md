@@ -122,7 +122,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [EventGenericLookSet](EventGenericLookSet.md) | 32 | [Event system](../areas/event-system.md) | One row of the EventGenericLookSets table. |
 | [EventIdDatabase](EventIdDatabase.md) |  | [Event system](../areas/event-system.md) | The object in g_EventIdDatabase: a map from event number to the ScenarioId row that holds its dialogue file, with the group lists used to load the texts of related events together. |
 | [EventOperandLengthRow](EventOperandLengthRow.md) | 1 | [Event system](../areas/event-system.md) | Operand length of one opcode. |
-| [EventPanelRow](EventPanelRow.md) | 56 | [Event system](../areas/event-system.md) | One row of the EventPanelRows tables. |
+| [EventPanelRow](EventPanelRow.md) | 56 | [Event system](../areas/event-system.md) | One row of the EventPanelRows tables: a full screen picture. |
 | [EventSideYaw](EventSideYaw.md) | 2 | [Event system](../areas/event-system.md) | One row of the EventSideYawTargets table. |
 | [EventSoundGroup](EventSoundGroup.md) | 4 | [Event system](../areas/event-system.md) | One row of the EventSoundGroups table: four sound effect numbers played together. |
 | [EventViewerEntry](EventViewerEntry.md) | 2 | [Event system](../areas/event-system.md) | One row of the EventViewerList table. |

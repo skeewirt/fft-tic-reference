@@ -1,21 +1,26 @@
 # ChapterPictureFromChapterFile
 
 - **Kind:** observed behaviour
-- **Scope:** engine (chapter title pictures)
+- **Scope:** engine (chapter titles, Game Over, the ending)
 - **Area:** [Event system](../areas/event-system.md)
-- **Affects:** [ChapterPicture_Show](../functions/ChapterPicture_Show.md)
+- **Affects:** [ChapterPicture_Show](../functions/ChapterPicture_Show.md), [EventPanel_PickRow](../functions/EventPanel_PickRow.md)
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
 ## Summary
 
-A ChapterFile row tells the chapter intro whether to show a chapter picture and which picture index to use.
+The event instruction 0x7D shows one of 13 full screen pictures; the ChapterFile row of the same number says whether Enhanced draws a picture of its own with it: for the first four pictures of the ending.
 
 ## Behavior
 
-- V: row byte +4 (picture) = 1 makes the routine create the chapter-picture add-on and load the chapter's .tex and .clut files; byte +5 (chapter) is passed to sub_14013BE7C once the add-on is ready.
-- M: rows 8..11 are the four chapters that have a picture.
+- V: the number is the operand of 0x7D: 0 to 6 a chapter title, 7 Game Over, 8 to 12 the pictures of the ending (files: table EventPanelRowsDefault).
+- V: row byte +4 (picture) = 1 makes the routine create UIAddonFFTOChapterPicture; row byte +5 (chapter) is the number in its texture's name, ui/ffto/system/textureparts/c%d_uitx (UILoadTexturePath row 19). 0 loads no texture.
+- V (data): rows 8 to 11 have picture 1 and the numbers 1 to 4; every other row has 0 and 0.
+
+## Notes
+
+Corrected 2026-12-31: rows 8 to 11 were taken for the titles of the four chapters.
 
 ## Open questions
 
-? the exact use of the picture index in sub_14013BE7C.
+None recorded.

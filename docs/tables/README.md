@@ -131,8 +131,8 @@ Where the game keeps its data tables, NXD files and the fixed tables inside the 
 | [EventMenuNodesLanguage2](EventMenuNodesLanguage2.md) | Executable (initialised data) |  | 63 rows of 88 bytes | Legacy menu node array of the event task group, language 2. |
 | [EventMenuNodesLanguage3](EventMenuNodesLanguage3.md) | Executable (initialised data) |  | 63 rows of 88 bytes | Legacy menu node array of the event task group, language 3. |
 | [EventOperandLengths](EventOperandLengths.md) | Executable |  | 256 rows of 1 byte | Operand byte count of every event script opcode; the instruction length reader and three other event functions use it. |
-| [EventPanelRowsDefault](EventPanelRowsDefault.md) | Executable (initialised data) |  | 12 rows of 56 bytes | Rows of the event instruction 0x7D: the chapter titles (rows 0 to 6), a wait (7) and rows that open nothing (8 to 11); for every language except language 0. |
-| [EventPanelRowsLanguage0](EventPanelRowsLanguage0.md) | Executable (initialised data) |  | 12 rows of 56 bytes | Rows of the event instruction 0x7D (chapter titles and a wait) for language 0. |
+| [EventPanelRowsDefault](EventPanelRowsDefault.md) | Executable (initialised data) |  | 13 rows of 56 bytes | The full screen pictures of the event instruction 0x7D: the chapter titles (rows 0 to 6), Game Over (7) and the five pictures of the ending (8 to 12); for every language except language 0. |
+| [EventPanelRowsLanguage0](EventPanelRowsLanguage0.md) | Executable (initialised data) |  | 13 rows of 56 bytes | The full screen pictures of the event instruction 0x7D (chapter titles, Game Over, the ending) for language 0. |
 | [EventPoseCodeFlags](EventPoseCodeFlags.md) | Executable |  | 83 rows of 1 bytes | Face code to portrait cell remap read by the unit status portrait page builder (index = face code, value = cell index). |
 | [EventSideYawTargets](EventSideYawTargets.md) | Executable |  | 4 rows of 2 bytes | The four facing yaw angles an event turn command may snap to. |
 | [EventSoundGroups](EventSoundGroups.md) | Executable |  | 56 rows of 4 bytes | Four sound effect numbers per group, played together by one event command. |
