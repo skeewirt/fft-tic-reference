@@ -13,6 +13,7 @@ Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 ## Referenced by
 
 - Described by tables: [AbilityEffectNumbers](../tables/AbilityEffectNumbers.md)
+- Observed behaviours: [ThrownAndShotThingsFly](../behaviors/ThrownAndShotThingsFly.md)
 
 ## Open questions
 

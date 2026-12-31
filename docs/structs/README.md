@@ -2,7 +2,7 @@
 
 Runtime records: objects and blocks the game keeps in memory, field by field, with who writes and who reads each field.
 
-635 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
+636 records. Format of a record: [kinds/struct.json](../../kinds/struct.json). Data: [data/structs.jsonl](../../data/structs.jsonl).
 
 | Name | Size (bytes) | Area | Summary |
 |---|---|---|---|
@@ -585,6 +585,7 @@ Runtime records: objects and blocks the game keeps in memory, field by field, wi
 | [TrigSample](TrigSample.md) | 4 | [Math](../areas/math.md) | One row of the CosineTable table. |
 | [TurnListEntry](TurnListEntry.md) | 4 | [Battle](../areas/battle.md) | One entry of a turn order list. |
 | [UIAddonFFTOBattleDialog](UIAddonFFTOBattleDialog.md) |  | [UI framework](../areas/ui-framework.md) | The battle dialog add-on (constructor sub_14014CA6C): two confirm windows with their message text areas, used by battle and event code to ask questions. |
+| [UIAddonFFTOBattleSystemMenu](UIAddonFFTOBattleSystemMenu.md) |  | [Battle](../areas/battle.md) | The battle's System Menu (ffto_battle_system_menu_02.uib): the rows Units, Retry, Load, Settings, Return to World Map and Return to Title Screen, and the line of help below them. |
 | [UIAddonFFTOBraveStoryWorldSituation](UIAddonFFTOBraveStoryWorldSituation.md) |  | [UI framework](../areas/ui-framework.md) | The Chronicle world-situation screen: the chart fields that the character list and the chart zoom use. |
 | [UIAddonFFTOConfig](UIAddonFFTOConfig.md) | 3416 | [UI framework](../areas/ui-framework.md) | The General Options screen object (3416 bytes, `Mem_Alloc(3416)` in 0x140182478): base `UIAddonMenuBase`, vtable 0x14070DB30 with 18 entries (RTTI locator at 0x14070DB28). |
 | [UIAddonFFTORamzaJobChange](UIAddonFFTORamzaJobChange.md) | 136 | [UI framework](../areas/ui-framework.md) | The in-battle job change addon (vtable 0x140710E28, layout ffto_ramza_jobchange.uib): two sprite slots and two 'Unit' parts, one per figure. |

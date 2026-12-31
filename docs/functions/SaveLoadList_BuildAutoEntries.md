@@ -26,7 +26,8 @@ Rebuilds vector B, the auto-row list of the save/load add-on, from the agent's f
 - V: the row pointer is appended to vector B (+480 begin, +488 end, +496 capacity); a full vector grows through the allocator at +472 and copies the existing eight-byte pointers.
 - V: there is no sort here; vector B keeps the descriptor order. The sort at the end of `SaveLoadList_BuildEntries` runs on vector A after any copy from vector B.
 - I: for an auto row the +0 number is a resume-descriptor ordinal rather than a cache slot (rests on the selection handler forwarding row +233 with the row number, and on state 5 choosing the resume loader when that auto flag is set).
-- ?: what +235 marks, and what descriptor +41 and +44 identify beyond their use as location ids.
+- V (seen live 2026-12-31): what the row shows: +234 = 1 the crossed swords and 'Mid-battle' with row +20 taken as a battle map, +235 = 1 as well 'Pre-battle'; both 0 'World Map' with +20 taken as a world map place. The one descriptor that gets +235 is ordinal 1, the copy made when a battle starts.
+- ?: what descriptor +41 identifies beyond its use as a location id.
 
 ## State touched
 
@@ -43,4 +44,4 @@ Whole body read (775 bytes). The accept test, the field stores, the six-record c
 
 ## Open questions
 
-? what row +235 means; ? what descriptor +41 and +44 identify beyond serving as location ids; ? whether the five descriptor ordinals have fixed roles (save slot, checkpoint, ...).
+? what descriptor +41 identifies beyond serving as a location id; ? whether the five descriptor ordinals have fixed roles (save slot, checkpoint, ...).

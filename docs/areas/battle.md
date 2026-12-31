@@ -2,7 +2,7 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 824, Structures: 86, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 207, Tables: 94.
+Functions: 824, Structures: 87, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 207, Tables: 94.
 
 ## Functions (824)
 
@@ -833,7 +833,7 @@ Functions: 824, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [VramPage_CopyRect](../functions/VramPage_CopyRect.md) | `0x14025FA60` | Copies a rectangle of 16-bit pixels into the 1024 by 512 video page (g_SaveYoxPage) and marks that area for upload. |
 | [WorldEncounter_StartBattle](../functions/WorldEncounter_StartBattle.md) | `0x140248254` | Starts the random battle WorldEncounter_Roll picked: writes the scene variables the battle load reads (the entry, one deployment area and its row) and clears the story event number. |
 
-## Structures (86)
+## Structures (87)
 
 | Name | Size (bytes) | Summary |
 |---|---|---|
@@ -919,6 +919,7 @@ Functions: 824, Structures: 86, Globals: 70, Registries: 12, File formats: 10, F
 | [SurfacePairConstant](../structs/SurfacePairConstant.md) | 2 | One row of the SurfacePairConstants table. |
 | [TerrainPropertiesRow](../structs/TerrainPropertiesRow.md) | 1 | One byte of a TerrainProperties block (two blocks of 64). |
 | [TurnListEntry](../structs/TurnListEntry.md) | 4 | One entry of a turn order list. |
+| [UIAddonFFTOBattleSystemMenu](../structs/UIAddonFFTOBattleSystemMenu.md) |  | The battle's System Menu (ffto_battle_system_menu_02.uib): the rows Units, Retry, Load, Settings, Return to World Map and Return to Title Screen, and the line of help below them. |
 | [UiNumberField](../structs/UiNumberField.md) | 32 | One row of the StatusNumbersActorA table and the tables that share its shape. |
 | [UnitActionRequest](../structs/UnitActionRequest.md) | 20 | What a unit is about to do: who, which command and ability, and the unit or tile it is aimed at. |
 | [UnitPanelLayoutTable](../structs/UnitPanelLayoutTable.md) | 64 | The eight slots of a language's unit status panel layout (exe.ui.status_panel_layouts and exe.ui.panel_cell_group_pointers, 8 pointers per language): rect lists of panel kinds 0..3 and the frame piece lists. |
