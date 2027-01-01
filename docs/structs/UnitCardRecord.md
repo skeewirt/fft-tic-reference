@@ -35,7 +35,7 @@ One unit's card on the menus' unit lists (made by sub_140115024). Only some of i
 
 ## Behavior
 
-- V: RosterCell_RefreshUnit makes it and sub_14011ACDC takes it into the list.
+- V: RosterCell_RefreshUnit makes it and RosterList_StoreCell takes it into the list.
 - V: on the roster the button of the errand page (input action 0x90) is read only for a cell in state 4; in the states 1 to 3 the button there does nothing.
 
 ## Referenced by

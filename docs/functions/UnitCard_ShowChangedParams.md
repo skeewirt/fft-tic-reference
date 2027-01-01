@@ -3,7 +3,7 @@
 - **Address:** `0x14011C940`
 - **Area:** [UI framework](../areas/ui-framework.md)
 - **Prototype:** `int64_t UnitCard_ShowChangedParams(void *list, void *node, UnitCardRecord *card)`
-- **Callers:** sub_1401199CC, sub_14011ACDC, sub_14011BA58
+- **Callers:** sub_1401199CC, RosterList_StoreCell, sub_14011BA58
 - **Callees:** GUINode_FindState, GUINode_PlayState, GUINode_StopState, GUINode_FindPartByName, GUITextNode_SetTextById, UITable_GetRowByKeys
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.

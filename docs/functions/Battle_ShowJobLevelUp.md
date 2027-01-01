@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `__int64 Battle_ShowJobLevelUp(__int64 task)`
 - **Callers:** sub_14020435C, sub_140205F28
-- **Callees:** BattleMsg_Dispatch, sub_140269AAC, sub_1401FA7D4, sub_1401FAE5C, sub_1401D964C, sub_1401FF578, sub_1400D6DAC
+- **Callees:** BattleMsg_Dispatch, sub_140269AAC, sub_1401FA7D4, sub_1401FAE5C, sub_1401D964C, SceneUnit_IsNotOwn, sub_1400D6DAC
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -21,7 +21,7 @@ Shows the job level-up banner over the acting unit when its action raised its jo
 
 ## State touched
 
-- Calls: [BattleMsg_Dispatch](BattleMsg_Dispatch.md)
+- Calls: [BattleMsg_Dispatch](BattleMsg_Dispatch.md), [SceneUnit_IsNotOwn](SceneUnit_IsNotOwn.md)
 
 ## Referenced by
 

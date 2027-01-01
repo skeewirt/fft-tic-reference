@@ -35332,6 +35332,24 @@
       },
       "doc": "docs/functions/MenuCtl_ListCursorStep.md"
     },
+    "MenuEntry_IsGuest": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:011b23ccac15f6e11affb4c82f31c757538b643ff6f76f9983dfde4523fef7d0",
+            "insn_count": 24,
+            "mnemonics": "sha256:42dddc6c9806cb7cf25ca716d0f4a06c435ad3ebaa77ea272c8e56da378d7ae2",
+            "size": 79
+          },
+          "nargs": 1,
+          "rva": "0x2c064c",
+          "size": 79
+        }
+      },
+      "doc": "docs/functions/MenuEntry_IsGuest.md"
+    },
     "MenuEntry_IsOffered": {
       "area": "ui-framework",
       "builds": {
@@ -38031,6 +38049,24 @@
       },
       "doc": "docs/functions/PartyUnit_GetFaceRecord.md"
     },
+    "PartyUnit_IsGuest": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 22,
+            "mnemonics": "sha256:e2443b77933961dfe8df325cbfe90817dae1098cb92df28fae676a3f05a9b6af",
+            "size": 68
+          },
+          "nargs": 1,
+          "rva": "0x2c0608",
+          "size": 68
+        }
+      },
+      "doc": "docs/functions/PartyUnit_IsGuest.md"
+    },
     "PartyUnit_ReloadEquipment": {
       "area": "unit-data",
       "builds": {
@@ -40692,6 +40728,42 @@
         }
       },
       "doc": "docs/functions/RosterCell_RefreshUnit.md"
+    },
+    "RosterList_RegisterFigures": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 11,
+            "calls": "sha256:55a7e299ee7293c163d85862bd9cdd8d90024c643cf4c57232982d8159ccc7a6",
+            "insn_count": 48,
+            "mnemonics": "sha256:521d4ff52e946044525a10b0c446f9887b2030ba5a3b962b6c8145eb50a2dcb1",
+            "size": 567
+          },
+          "nargs": 2,
+          "rva": "0x119108",
+          "size": 567
+        }
+      },
+      "doc": "docs/functions/RosterList_RegisterFigures.md"
+    },
+    "RosterList_StoreCell": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:5a8b2240f255bd653724ed6d641c3d388560e4cd0f8b4ab35feb26d7c03882d2",
+            "insn_count": 48,
+            "mnemonics": "sha256:fd8a167e88466698df1c718cd9a06c7889ad2ec3eead6b77fd9a94a81100f338",
+            "size": 310
+          },
+          "nargs": 2,
+          "rva": "0x11acdc",
+          "size": 310
+        }
+      },
+      "doc": "docs/functions/RosterList_StoreCell.md"
     },
     "RumourList_OnInput": {
       "area": "ui-framework",
@@ -43626,6 +43698,24 @@
         }
       },
       "doc": "docs/functions/SceneUnit_GetDrawPoint.md"
+    },
+    "SceneUnit_IsNotOwn": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:daec61ac66210f461beefa6f627075a3151b78a2a3f18e8a315a6e357b8a431e",
+            "insn_count": 26,
+            "mnemonics": "sha256:d2c412c08ae89b51c04bb11057f081160a7ff1de9749efd713e05bd65358c41d",
+            "size": 78
+          },
+          "nargs": 1,
+          "rva": "0x1ff578",
+          "size": 78
+        }
+      },
+      "doc": "docs/functions/SceneUnit_IsNotOwn.md"
     },
     "SceneUnit_IsOnScreen": {
       "area": "graphics",

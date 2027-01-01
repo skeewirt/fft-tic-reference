@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3657 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3662 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -1972,6 +1972,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MenuCtl_Entry53](MenuCtl_Entry53.md) | `0x1402D1ABC` | [UI framework](../areas/ui-framework.md) | Step of the world-map road animation (table index 53): walks the segments of one road forward (opening it) or back (closing it) and writes the road's open flag in the event variables. |
 | [MenuCtl_Entry54](MenuCtl_Entry54.md) | `0x1402D1DA8` | [UI framework](../areas/ui-framework.md) | Step of a one-shot window controller (table index 54): a state dword starts a window action, then it pops. |
 | [MenuCtl_ListCursorStep](MenuCtl_ListCursorStep.md) | `0x140378B88` | [UI framework](../areas/ui-framework.md) | Moves the cursor of a vertical list screen by one row on an up or down press. |
+| [MenuEntry_IsGuest](MenuEntry_IsGuest.md) | `0x1402C064C` | [UI framework](../areas/ui-framework.md) | The test of PartyUnit_IsGuest for an entry of a menu that names its unit by the save record's number at +10. |
 | [MenuEntry_IsOffered](MenuEntry_IsOffered.md) | `0x140162D38` | [UI framework](../areas/ui-framework.md) | Whether an entry of the Chronicle menu is offered (1) or not (0). |
 | [MenuEntry_UpdateCompleteMark](MenuEntry_UpdateCompleteMark.md) | `0x140163968` | [UI framework](../areas/ui-framework.md) | Sets the 'complete' flag of a chronicle-menu entry (part read: the Collection and one further case). |
 | [MessageGlyph_DrawDigits](MessageGlyph_DrawDigits.md) | `0x1403619DC` | [UI framework](../areas/ui-framework.md) | Draws a decimal number in the message font, digit by digit, advancing the pen and returning the pen update. |
@@ -2140,6 +2141,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [PartyUnit_FillFromWork](PartyUnit_FillFromWork.md) | `0x140284A08` | [Unit data](../areas/unit-data.md) | Builds the 640-byte party record B from a work record C and the save record A. B is the record the status and job screens read, including the job unlock mask they test. |
 | [PartyUnit_FillFromWorkRecord](PartyUnit_FillFromWorkRecord.md) | `0x140360048` | [Unit data](../areas/unit-data.md) | Builds a party record B from a work record C alone (the per-job arrays come from C). |
 | [PartyUnit_GetFaceRecord](PartyUnit_GetFaceRecord.md) | `0x140289548` | [Unit data](../areas/unit-data.md) | Selects the face / portrait record of a party unit and writes it to the output: 12 bytes copied from `g_PartyFaceRecords` plus a rebuilt face-variant word. |
+| [PartyUnit_IsGuest](PartyUnit_IsGuest.md) | `0x1402C0608` | [UI framework](../areas/ui-framework.md) | Whether the menus treat a unit of their list as a guest: one they show apart and do not count among the members. |
 | [PartyUnit_ReloadEquipment](PartyUnit_ReloadEquipment.md) | `0x1402BD924` | [Unit data](../areas/unit-data.md) | Rebuilds the selected unit's work record from its save row and refreshes the three screen records: the 0x1407B27xx party record, the 0x141876E90 panel block and the per-unit stat block. |
 | [PartyUnit_SetAbilityWord](PartyUnit_SetAbilityWord.md) | `0x14028916C` | [Unit data](../areas/unit-data.md) | Stores one word in a party unit's ability slots (job command, second command, reaction, support, movement), writes every party unit back to its save record and, when asked, picks the unit's gear again. |
 | [PartyUnit_WriteBackToSave](PartyUnit_WriteBackToSave.md) | `0x140285744` | [Unit data](../areas/unit-data.md) | Writes one party unit's record back into its 600-byte save row. |
@@ -2268,6 +2270,8 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Rng_Percent](Rng_Percent.md) | `0x140278E68` | [Battle formulas](../areas/formulas.md) | Draws a battle random number and tells whether it reaches a threshold on a given scale. |
 | [RootSignature_CreateWithSampler](RootSignature_CreateWithSampler.md) | `0x140042E64` | [Graphics](../areas/graphics.md) | Builds one Direct3D 12 root signature (optional root constants, one SRV descriptor table, optional UAV descriptor table, at most one static sampler decoded from a sampler word), serialises and creates it on the... |
 | [RosterCell_RefreshUnit](RosterCell_RefreshUnit.md) | `0x1402C2778` | [UI framework](../areas/ui-framework.md) | Rebuilds a party unit's roster cell (job, name, sprite, the combat set badge, the away state) and hands it to the roster. |
+| [RosterList_RegisterFigures](RosterList_RegisterFigures.md) | `0x140119108` | [UI framework](../areas/ui-framework.md) | Gives every cell of the roster list its figure again: each record's figure slot is registered with the cell's picture. |
+| [RosterList_StoreCell](RosterList_StoreCell.md) | `0x14011ACDC` | [UI framework](../areas/ui-framework.md) | Stores a roster cell's record in the roster list and shows it in the list's own cell. |
 | [RumourList_OnInput](RumourList_OnInput.md) | `0x1401A0100` | [UI framework](../areas/ui-framework.md) | Input of the tavern's rumour page: the list, and the tavernmaster's talk window over it. |
 | [Sampler_BuildDesc](Sampler_BuildDesc.md) | `0x14004BC90` | [Graphics](../areas/graphics.md) | Builds one GPU sampler per sampler state word: filter, address modes, LOD bias, anisotropy, comparison and LOD range. |
 | [Sampler_DescFromWord](Sampler_DescFromWord.md) | `0x140068D54` | [Graphics](../areas/graphics.md) | Decodes a 32-bit packed sampler word (the words kept in the draw state at +5704 + 4 * slot) into a D3D12 static sampler description. |
@@ -2420,6 +2424,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_FillSpriteRecord](SceneUnit_FillSpriteRecord.md) | `0x1402C2520` | [Graphics](../areas/graphics.md) | Builds a work record from the selector-scene unit entry named by the object's byte +180 and fills the object's sprite record (+188) with its preview shape. |
 | [SceneUnit_FrameRecord](SceneUnit_FrameRecord.md) | `0x14026AC58` | [Battle](../areas/battle.md) | Picks the record of one frame of a battle unit's sprite: the plain one, or its variant for a unit standing in water. |
 | [SceneUnit_GetDrawPoint](SceneUnit_GetDrawPoint.md) | `0x140261F60` | [Battle](../areas/battle.md) | Writes the point a battle unit's sprite is drawn at, in the scene unit's classic units: its position plus the offsets its sequence and its other motion add. |
+| [SceneUnit_IsNotOwn](SceneUnit_IsNotOwn.md) | `0x1401FF578` | [Battle](../areas/battle.md) | Whether a unit of the battlefield is somebody other than the player's own party: an enemy, or a guest. |
 | [SceneUnit_IsOnScreen](SceneUnit_IsOnScreen.md) | `0x1400CB780` | [Graphics](../areas/graphics.md) | Tells whether a drawn unit is on the screen, by the place the old picture gave it. |
 | [SceneUnit_LandWeaponStrike](SceneUnit_LandWeaponStrike.md) | `0x1401FAEE8` | [Battle](../areas/battle.md) | A shot or thrown thing reaches its target: the blow's sound, the target's reaction, its result label and the hit effect. |
 | [SceneUnit_LetRiderGo](SceneUnit_LetRiderGo.md) | `0x1401FB338` | [Battle](../areas/battle.md) | Takes a rider off its mount in the picture, without refreshing the two units' status visuals. |

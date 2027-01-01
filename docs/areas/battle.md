@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 824, Structures: 87, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 207, Tables: 94.
+Functions: 825, Structures: 87, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 207, Tables: 94.
 
-## Functions (824)
+## Functions (825)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -625,6 +625,7 @@ Functions: 824, Structures: 87, Globals: 70, Registries: 12, File formats: 10, F
 | [SceneUnit_FaceToward](../functions/SceneUnit_FaceToward.md) | `0x140204CDC` | Turns a scene unit toward another scene unit, or toward a target tile when other is null. |
 | [SceneUnit_FrameRecord](../functions/SceneUnit_FrameRecord.md) | `0x14026AC58` | Picks the record of one frame of a battle unit's sprite: the plain one, or its variant for a unit standing in water. |
 | [SceneUnit_GetDrawPoint](../functions/SceneUnit_GetDrawPoint.md) | `0x140261F60` | Writes the point a battle unit's sprite is drawn at, in the scene unit's classic units: its position plus the offsets its sequence and its other motion add. |
+| [SceneUnit_IsNotOwn](../functions/SceneUnit_IsNotOwn.md) | `0x1401FF578` | Whether a unit of the battlefield is somebody other than the player's own party: an enemy, or a guest. |
 | [SceneUnit_LandWeaponStrike](../functions/SceneUnit_LandWeaponStrike.md) | `0x1401FAEE8` | A shot or thrown thing reaches its target: the blow's sound, the target's reaction, its result label and the hit effect. |
 | [SceneUnit_LetRiderGo](../functions/SceneUnit_LetRiderGo.md) | `0x1401FB338` | Takes a rider off its mount in the picture, without refreshing the two units' status visuals. |
 | [SceneUnit_MountAtMoveEnd](../functions/SceneUnit_MountAtMoveEnd.md) | `0x1401FD2D0` | At the end of a drawn unit's walk: a unit that ends on a mount gets on it, a mount that walked with a rider keeps it. |

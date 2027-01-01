@@ -16,7 +16,7 @@ The 100-byte unit summary built by sub_1402C1628 and kept by the status screen a
 |---|---|---|---|---|
 | <a id="unit_kind"></a>`0x0` | unit_kind | `uint8` | V | The unit kind byte; the tabs refresh by it. |
 | <a id="chara_color_skin"></a>`0x4` | chara_color_skin | `int32` | V | The Chara chara_color_skin of the unit's character (the character byte is the save record +0). |
-| <a id="value_8"></a>`0x8` | value_8 | `int32` | ? | The value of sub_1402C064C / sub_14036099C; its meaning is open. |
+| <a id="value_8"></a>`0x8` | value_8 | `int32` | ? | The value of MenuEntry_IsGuest / sub_14036099C; its meaning is open. |
 | <a id="stats"></a>`0x14` | stats | `uint32[15]` | V | Stat dwords (+20..), copied from the caller's word list; StatusScreen_ShowStatDeltas adds the screen's base stats to them. |
 
 ## Behavior

@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1164, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
+Functions: 1168, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
 
-## Functions (1164)
+## Functions (1168)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -655,6 +655,7 @@ Functions: 1164, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [MenuCtl_Entry53](../functions/MenuCtl_Entry53.md) | `0x1402D1ABC` | Step of the world-map road animation (table index 53): walks the segments of one road forward (opening it) or back (closing it) and writes the road's open flag in the event variables. |
 | [MenuCtl_Entry54](../functions/MenuCtl_Entry54.md) | `0x1402D1DA8` | Step of a one-shot window controller (table index 54): a state dword starts a window action, then it pops. |
 | [MenuCtl_ListCursorStep](../functions/MenuCtl_ListCursorStep.md) | `0x140378B88` | Moves the cursor of a vertical list screen by one row on an up or down press. |
+| [MenuEntry_IsGuest](../functions/MenuEntry_IsGuest.md) | `0x1402C064C` | The test of PartyUnit_IsGuest for an entry of a menu that names its unit by the save record's number at +10. |
 | [MenuEntry_IsOffered](../functions/MenuEntry_IsOffered.md) | `0x140162D38` | Whether an entry of the Chronicle menu is offered (1) or not (0). |
 | [MenuEntry_UpdateCompleteMark](../functions/MenuEntry_UpdateCompleteMark.md) | `0x140163968` | Sets the 'complete' flag of a chronicle-menu entry (part read: the Collection and one further case). |
 | [MessageGlyph_DrawDigits](../functions/MessageGlyph_DrawDigits.md) | `0x1403619DC` | Draws a decimal number in the message font, digit by digit, advancing the pen and returning the pen update. |
@@ -693,6 +694,7 @@ Functions: 1164, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [Party_FindItemWearer](../functions/Party_FindItemWearer.md) | `0x140289FAC` | Finds a party unit wearing an item in one of its five equipment words, to take it from: the unit index (0xFFFF when none) and the slot kind in *out_kind. |
 | [PartyLoader_OpenPrompt](../functions/PartyLoader_OpenPrompt.md) | `0x14034637C` | Opens the party loader of the old world menu: a number entry 0..999 with caption text 47142, and the kind 52 screen that applies it. |
 | [PartyMarker_GetTextureRow](../functions/PartyMarker_GetTextureRow.md) | `0x1400FD0E4` | The row of nxd table 143 (UILoadTexturePath) with the party's figure for the world map: always Ramza, by chapter and colour skin. |
+| [PartyUnit_IsGuest](../functions/PartyUnit_IsGuest.md) | `0x1402C0608` | Whether the menus treat a unit of their list as a guest: one they show apart and do not count among the members. |
 | [PauseManager_ApplyOff](../functions/PauseManager_ApplyOff.md) | `0x1400B47B4` | Switches a pause off: clears the eight controls and stops the row's sound. |
 | [PauseManager_ApplyOn](../functions/PauseManager_ApplyOn.md) | `0x1400B4968` | Switches a pause on: plays the row's sound and applies its eight control bytes. |
 | [PauseManager_SetControl](../functions/PauseManager_SetControl.md) | `0x1400B4894` | Sets or clears one of the eight pause controls. |
@@ -708,6 +710,8 @@ Functions: 1164, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [ProfitResultPanel_Fill](../functions/ProfitResultPanel_Fill.md) | `0x1401A5398` | Fills the result panel of a profit / bonus line: the bonus item's name or the obtained book / collection title, and the gil amount. |
 | [RangeOverlay_BuildRowMasks](../functions/RangeOverlay_BuildRowMasks.md) | `0x140389B50` | Builds the 18 row words of the range overlay diamond for a given distance. |
 | [RosterCell_RefreshUnit](../functions/RosterCell_RefreshUnit.md) | `0x1402C2778` | Rebuilds a party unit's roster cell (job, name, sprite, the combat set badge, the away state) and hands it to the roster. |
+| [RosterList_RegisterFigures](../functions/RosterList_RegisterFigures.md) | `0x140119108` | Gives every cell of the roster list its figure again: each record's figure slot is registered with the cell's picture. |
+| [RosterList_StoreCell](../functions/RosterList_StoreCell.md) | `0x14011ACDC` | Stores a roster cell's record in the roster list and shows it in the list's own cell. |
 | [RumourList_OnInput](../functions/RumourList_OnInput.md) | `0x1401A0100` | Input of the tavern's rumour page: the list, and the tavernmaster's talk window over it. |
 | [ScreenReopen_Step](../functions/ScreenReopen_Step.md) | `0x1403797F8` | Step of a short controller (table index 49) that waits a few frames, then re-opens the screen whose kind is in its first dword. |
 | [ScrollBar_SetPosition](../functions/ScrollBar_SetPosition.md) | `0x14040B994` | Game setter for the native scroll bar component (vtable 0x140722238, kind 8 at node+536). |

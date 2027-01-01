@@ -3,7 +3,7 @@
 - **Address:** `0x1400ED9F8`
 - **Area:** [Unit rendering](../areas/unit-rendering.md)
 - **Prototype:** `bool CharaRender_RegisterSlot(CharaRenderMgr *m, SlotRecord *r, GUINode *imageNode)`
-- **Callers:** JobTree_SetPanelRecord and about thirteen other screen builders (job change list, unit status, party screens: sub_140114D74, sub_1401151EC, sub_14011545C, sub_140119108, sub_14011C4EC, sub_14011C940, sub_140123170, sub_140125C88, sub_140131E4C, sub_14013BF8C, sub_14013C238, sub_14013FAB0, sub_140142884)
+- **Callers:** JobTree_SetPanelRecord and about thirteen other screen builders (job change list, unit status, party screens: sub_140114D74, sub_1401151EC, sub_14011545C, RosterList_RegisterFigures, sub_14011C4EC, sub_14011C940, sub_140123170, sub_140125C88, sub_140131E4C, sub_14013BF8C, sub_14013C238, sub_14013FAB0, sub_140142884)
 - **Callees:** CharaRender_SetSlotRequest, CharaRender_PlaceSlotImage, sub_1400ED768
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -23,7 +23,7 @@ Registers a UI image node as the display for one unit render slot and applies th
 
 ## Referenced by
 
-- Called by: [AfterBattle_ShowBraveFaithWarnings](AfterBattle_ShowBraveFaithWarnings.md), [AfterBattle_ShowLeavingUnits](AfterBattle_ShowLeavingUnits.md), [BattleJoinAddon_Show](BattleJoinAddon_Show.md), [JobList_ApplyCellRecord](JobList_ApplyCellRecord.md), [JobTree_SetPanelRecord](JobTree_SetPanelRecord.md), [SaveLoadList_FillItem](SaveLoadList_FillItem.md), [UIAddonRamzaJobChange_BindNodes](UIAddonRamzaJobChange_BindNodes.md), [UIAddonRamzaJobChange_SetUnits](UIAddonRamzaJobChange_SetUnits.md)
+- Called by: [AfterBattle_ShowBraveFaithWarnings](AfterBattle_ShowBraveFaithWarnings.md), [AfterBattle_ShowLeavingUnits](AfterBattle_ShowLeavingUnits.md), [BattleJoinAddon_Show](BattleJoinAddon_Show.md), [JobList_ApplyCellRecord](JobList_ApplyCellRecord.md), [JobTree_SetPanelRecord](JobTree_SetPanelRecord.md), [RosterList_RegisterFigures](RosterList_RegisterFigures.md), [SaveLoadList_FillItem](SaveLoadList_FillItem.md), [UIAddonRamzaJobChange_BindNodes](UIAddonRamzaJobChange_BindNodes.md), [UIAddonRamzaJobChange_SetUnits](UIAddonRamzaJobChange_SetUnits.md)
 - Observed behaviours: [UnitFigureRenderSlotNumbers](../behaviors/UnitFigureRenderSlotNumbers.md)
 
 ## Notes
