@@ -24,6 +24,10 @@ Class 5 handler: switches the backdrop to the one numbered by argument byte 9, l
 
 - Calls: [EventThread_Yield](EventThread_Yield.md), [EventThread_PumpAudioWhileBusy](EventThread_PumpAudioWhileBusy.md)
 
+## Referenced by
+
+- Called by: [EventCmd_StartBookScript](EventCmd_StartBookScript.md)
+
 ## Notes
 
 Byte 9 is the only argument read. Byte 9 is a backdrop number used in the file name bk%03d.tex. Bytes 10 and 11 are not used.

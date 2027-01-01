@@ -6926,6 +6926,24 @@
       },
       "doc": "docs/functions/BookProgress_ResetConfirmInput.md"
     },
+    "BookShelf_AskBookmark": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 14,
+            "calls": "sha256:4be8cc1109ec1224f64cd0761aa7a74ca2487faae842270bdc92c7d562efe3db",
+            "insn_count": 48,
+            "mnemonics": "sha256:e7a038f79207aaa033940111b32b7880c95ab343e2cead68d69f93d5ed68ff8c",
+            "size": 582
+          },
+          "nargs": 2,
+          "rva": "0x167058",
+          "size": 582
+        }
+      },
+      "doc": "docs/functions/BookShelf_AskBookmark.md"
+    },
     "BookShelf_Build": {
       "area": "ui-framework",
       "builds": {
@@ -6962,6 +6980,60 @@
       },
       "doc": "docs/functions/BookShelf_Fill.md"
     },
+    "BookShelf_HandleInput": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 2,
+            "calls": "sha256:d09eda61a6d3d912fcd7d50fd26fd7d5bb268a11de9beda21b5328f525b1d7b4",
+            "insn_count": 48,
+            "mnemonics": "sha256:fee16eb8d1d318819d809b64b2f504a8f4fb06aeddb8933bdc4a69475a2c71da",
+            "size": 193
+          },
+          "nargs": 2,
+          "rva": "0x166d44",
+          "size": 193
+        }
+      },
+      "doc": "docs/functions/BookShelf_HandleInput.md"
+    },
+    "BookShelf_OnAction": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 17,
+            "calls": "sha256:e421e40b5dfe2a53861318b604dd97b26133235f7b1a013330a64b5de5b4b5ef",
+            "insn_count": 48,
+            "mnemonics": "sha256:3079b6fbc75b7ce07f812c71a0293d0ce60d7fc271f6ef2a5f982f876c22add2",
+            "size": 946
+          },
+          "nargs": 4,
+          "rva": "0x165c18",
+          "size": 946
+        }
+      },
+      "doc": "docs/functions/BookShelf_OnAction.md"
+    },
+    "BookShelf_Open": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 6,
+            "calls": "sha256:7ba62ac6ffd2b38a34fd8ced33031eb51e5c20b096b2d05d867d7efc1c7b3a72",
+            "insn_count": 48,
+            "mnemonics": "sha256:0303f83442e2bdcfe7cafd40006f82ae1a853ec8a4762d370409becb6e9f7ec4",
+            "size": 258
+          },
+          "nargs": 2,
+          "rva": "0x165aac",
+          "size": 258
+        }
+      },
+      "doc": "docs/functions/BookShelf_Open.md"
+    },
     "BookShelf_RefreshBookmarks": {
       "area": "ui-framework",
       "builds": {
@@ -6979,6 +7051,24 @@
         }
       },
       "doc": "docs/functions/BookShelf_RefreshBookmarks.md"
+    },
+    "BookShelf_ShowBook": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 9,
+            "calls": "sha256:27a111351ce61dc4c8124c54bd112a7bef105fe7cfb57d74eff5ae6f01e030fe",
+            "insn_count": 48,
+            "mnemonics": "sha256:9a1b7997dc56d01c46899ba26636465628f224972bba512a8763b0046f0ded34",
+            "size": 470
+          },
+          "nargs": 4,
+          "rva": "0x1672a0",
+          "size": 470
+        }
+      },
+      "doc": "docs/functions/BookShelf_ShowBook.md"
     },
     "Book_IsAvailable": {
       "area": "ui-framework",
@@ -17149,6 +17239,24 @@
       },
       "doc": "docs/functions/EventCmd_SnapFade.md"
     },
+    "EventCmd_StartBookScript": {
+      "area": "event-commands",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 13,
+            "calls": "sha256:fd80c1975a2738c8c0052710d659a8d3ed8fdf601c6f57cbe37ddbd476a972c8",
+            "insn_count": 48,
+            "mnemonics": "sha256:cc5a4b5444c4ad34285aca8874940fc04132f325445e0e5c82d389fd8ca567ab",
+            "size": 975
+          },
+          "nargs": 1,
+          "rva": "0x2f109c",
+          "size": 975
+        }
+      },
+      "doc": "docs/functions/EventCmd_StartBookScript.md"
+    },
     "EventCmd_StartMessage": {
       "area": "event-commands",
       "builds": {
@@ -23141,6 +23249,24 @@
         }
       },
       "doc": "docs/functions/GUIComponentList_LayoutSlots.md"
+    },
+    "GUIComponentList_MeasureCells": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 4,
+            "calls": "sha256:0b016169e24b56cee9707f7d66403d0dcf60a5f5bcfcd764127852af384b8c0b",
+            "insn_count": 48,
+            "mnemonics": "sha256:64ab49f0d2a77effd32ef6d0b9517bb135ec2a3aa87ba0c189ad202b89a4fa00",
+            "size": 331
+          },
+          "nargs": 1,
+          "rva": "0x40c604",
+          "size": 331
+        }
+      },
+      "doc": "docs/functions/GUIComponentList_MeasureCells.md"
     },
     "GUIComponentList_ScrollToItem": {
       "area": "ui-framework",
@@ -36106,6 +36232,24 @@
       },
       "doc": "docs/functions/NovelIcon_SetStates.md"
     },
+    "NovelReader_HistoryText": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 10,
+            "calls": "sha256:0140f54dd92b96f6eed47ce37174ac98847dbe0080b2d864351a429e1f5b40ae",
+            "insn_count": 48,
+            "mnemonics": "sha256:bdbe0a8b9296c9ed255f85607fb85a2b68b8543bc4f9f04fba9ebd01d95ccad0",
+            "size": 324
+          },
+          "nargs": 2,
+          "rva": "0x1e198c",
+          "size": 324
+        }
+      },
+      "doc": "docs/functions/NovelReader_HistoryText.md"
+    },
     "NovelReader_Open": {
       "area": "ui-framework",
       "builds": {
@@ -36142,6 +36286,24 @@
       },
       "doc": "docs/functions/NovelReader_SendReadThrough.md"
     },
+    "NovelReader_SetState": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 25,
+            "mnemonics": "sha256:4013fca432abff131be4b461f1a1eecdc193fe05f176e166f2e08fdc9381f488",
+            "size": 82
+          },
+          "nargs": 2,
+          "rva": "0x1e2774",
+          "size": 82
+        }
+      },
+      "doc": "docs/functions/NovelReader_SetState.md"
+    },
     "NovelReader_ShowPage": {
       "area": "ui-framework",
       "builds": {
@@ -36159,6 +36321,78 @@
         }
       },
       "doc": "docs/functions/NovelReader_ShowPage.md"
+    },
+    "NovelReader_StateLoad": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 6,
+            "calls": "sha256:b31e47f1bbbc8f67011cf8d790132b3b4bf4729fffb5d30b643d98efc6af99a1",
+            "insn_count": 48,
+            "mnemonics": "sha256:80413019671518e8641ec8b2a8487c9dab051657a0d58d35517c5f6ef0f19863",
+            "size": 429
+          },
+          "nargs": 2,
+          "rva": "0x1e13ec",
+          "size": 429
+        }
+      },
+      "doc": "docs/functions/NovelReader_StateLoad.md"
+    },
+    "NovelReader_StateRead": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:537be3e3b81fd4169f11091b3a1fea2fee6229e66e1e24de835ebffd48b46902",
+            "insn_count": 48,
+            "mnemonics": "sha256:fae4b6eb1c90e0915248ae230025439e7349250cce9eddb98e4b75cf99b967db",
+            "size": 191
+          },
+          "nargs": 2,
+          "rva": "0x1e1618",
+          "size": 191
+        }
+      },
+      "doc": "docs/functions/NovelReader_StateRead.md"
+    },
+    "NovelScreen_OnAction": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 8,
+            "calls": "sha256:2675240074c52d32d95357f1e68e43c96f67f101a5877cf0e135f846f7e4d355",
+            "insn_count": 48,
+            "mnemonics": "sha256:c02f1e7ef86420cea817db7942b16dcfcfbd68281e7cad8a313e4f3a1a679e8a",
+            "size": 304
+          },
+          "nargs": 4,
+          "rva": "0x17dd1c",
+          "size": 304
+        }
+      },
+      "doc": "docs/functions/NovelScreen_OnAction.md"
+    },
+    "NovelScreen_ShowBook": {
+      "area": "ui-framework",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 9,
+            "calls": "sha256:970f47181520448d6122480891519cb5e4757a20f6a5303fd1eca7f2d775e20d",
+            "insn_count": 48,
+            "mnemonics": "sha256:eee40c5b8597b63b0c47d5db4ffd9e381c790a4c8759338e86c9953087e701c5",
+            "size": 300
+          },
+          "nargs": 4,
+          "rva": "0x17e244",
+          "size": 300
+        }
+      },
+      "doc": "docs/functions/NovelScreen_ShowBook.md"
     },
     "Novel_GetPageText": {
       "area": "ui-framework",
@@ -59819,24 +60053,6 @@
         }
       },
       "doc": "docs/functions/sub_1401DF120.md"
-    },
-    "sub_1401E1618": {
-      "area": "event-system",
-      "builds": {
-        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
-          "fingerprint": {
-            "call_count": 3,
-            "calls": "sha256:537be3e3b81fd4169f11091b3a1fea2fee6229e66e1e24de835ebffd48b46902",
-            "insn_count": 48,
-            "mnemonics": "sha256:fae4b6eb1c90e0915248ae230025439e7349250cce9eddb98e4b75cf99b967db",
-            "size": 191
-          },
-          "nargs": 2,
-          "rva": "0x1e1618",
-          "size": 191
-        }
-      },
-      "doc": "docs/functions/sub_1401E1618.md"
     },
     "sub_1401E7EF8": {
       "area": "save-data",

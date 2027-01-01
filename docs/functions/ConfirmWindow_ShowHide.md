@@ -18,7 +18,7 @@ Shows or hides the confirm window.
 
 ## Referenced by
 
-- Called by: [BattleDialog_Show](BattleDialog_Show.md), [ConfigMenu_OnDefaultsConfirm](ConfigMenu_OnDefaultsConfirm.md), [ErrandPicker_OnStateChange](ErrandPicker_OnStateChange.md), [EventWindow_ChoiceInput](EventWindow_ChoiceInput.md), [UILauncher_Update](UILauncher_Update.md)
+- Called by: [BattleDialog_Show](BattleDialog_Show.md), [BookShelf_AskBookmark](BookShelf_AskBookmark.md), [ConfigMenu_OnDefaultsConfirm](ConfigMenu_OnDefaultsConfirm.md), [ErrandPicker_OnStateChange](ErrandPicker_OnStateChange.md), [EventWindow_ChoiceInput](EventWindow_ChoiceInput.md), [UILauncher_Update](UILauncher_Update.md)
 
 ## Open questions
 

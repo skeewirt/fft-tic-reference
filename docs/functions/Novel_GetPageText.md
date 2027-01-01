@@ -24,7 +24,7 @@ Returns the text of a book page from the Novel table the book names.
 
 ## Referenced by
 
-- Called by: [NovelReader_ShowPage](NovelReader_ShowPage.md)
+- Called by: [NovelReader_HistoryText](NovelReader_HistoryText.md), [NovelReader_ShowPage](NovelReader_ShowPage.md)
 - Observed behaviours: [BookPageTextIsReadFromTheNovelTableOfPageTable](../behaviors/BookPageTextIsReadFromTheNovelTableOfPageTable.md)
 
 ## Open questions

@@ -2,7 +2,7 @@
 
 Layouts of the game's file formats (described, never copied): headers, records, string pools.
 
-43 records. Format of a record: [kinds/format.json](../../kinds/format.json). Data: [data/formats.jsonl](../../data/formats.jsonl).
+44 records. Format of a record: [kinds/format.json](../../kinds/format.json). Data: [data/formats.jsonl](../../data/formats.jsonl).
 
 | Name | Extension | Summary |
 |---|---|---|
@@ -11,6 +11,7 @@ Layouts of the game's file formats (described, never copied): headers, records, 
 | [BattleResumeImage](BattleResumeImage.md) | `.sav` | The payload of a resume entry of `autoenhanced.png`. |
 | [BattleSequenceFile](BattleSequenceFile.md) | `seq` | A classic battle sequence file (battle_<kind>_seq.bin): two header words, 256 sequence offsets into one copied block of frame and command bytes. |
 | [BattleWepFile](BattleWepFile.md) |  | fftpack/unit/battle_wep_spr.bin (85,504 bytes): the held-weapon picture and the attack-effect pictures of battle, each with its own palettes. |
+| [BookScript](BookScript.md) |  | How a book of the Reading Materials is played: a list of steps, each a run of 4-byte commands. |
 | [ClassicTextList](ClassicTextList.md) | `.mes` | `fftpack/text_sys/9999_sys_*.<lang>.mes` (English in pack `0002.en.pac`): the Classic mode's name lists, one entry per id, each entry ended by the byte 0xFE, in the Classic character code (not UTF-8). |
 | [ConfigCategoryTable](ConfigCategoryTable.md) | `.nxd` | `configcategory.nxd` (nxd 249): the tabs of the settings screens; `config_items` are the rows of a tab and `name_text` its title. |
 | [ConfigItemTable](ConfigItemTable.md) | `.nxd` | `configitem.nxd` (nxd 250): one row per setting of the settings screens. |

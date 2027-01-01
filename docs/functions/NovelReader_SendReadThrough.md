@@ -19,6 +19,7 @@ Reports that the book was read to the end.
 
 ## Referenced by
 
+- Called by: [NovelReader_StateRead](NovelReader_StateRead.md)
 - Observed behaviours: [BookPageTextIsReadFromTheNovelTableOfPageTable](../behaviors/BookPageTextIsReadFromTheNovelTableOfPageTable.md)
 
 ## Open questions

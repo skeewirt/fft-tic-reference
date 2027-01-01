@@ -16,6 +16,7 @@ Sets up the Chronicle timeline bar from the unlocked periods.
 
 - V: builds the unlocked period list with ChroniclePeriod_ListUnlocked and finds the index of the current period (the low byte of the word at save block +7778, capped at 28).
 - V: counts the listed periods by timeline_section (+0x10) values 2..6 and calls ChronicleTimeline_LayoutChapters(bar, n2, n3, n4, n5, n6), then sub_140178F84(bar, index).
+- V: the 28 is also the place the page opens on when a newer period is open: the list's rows after the 28th are reached by stepping only.
 
 ## State touched
 

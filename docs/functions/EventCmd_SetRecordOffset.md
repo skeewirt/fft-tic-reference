@@ -27,6 +27,10 @@ Class 10 handler: loads three argument bytes into the command registers and, in 
 
 - Calls: [EventThread_PumpAudioWhileBusy](EventThread_PumpAudioWhileBusy.md), [WinRec_SetSource](WinRec_SetSource.md)
 
+## Referenced by
+
+- Called by: [EventCmd_StartBookScript](EventCmd_StartBookScript.md)
+
 ## Notes
 
 Byte 9 selects a data block (mode zero) and is kept in the second command register. Bytes 10 and 11 become offsets biased by -120 and -128 in the record. The record index comes from a word not set by this handler.

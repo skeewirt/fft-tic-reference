@@ -20,7 +20,7 @@ Loads a screen's layout: row of UI table 24 (`uiaddon.nxd`), whose `path` names 
 ## Referenced by
 
 - Appears in flows: [ScreenAddonCreation](../flows/ScreenAddonCreation.md)
-- Called by: [Boot_Update](Boot_Update.md), [ChapterPicture_Show](ChapterPicture_Show.md), [ContinuousBattle_PickRow](ContinuousBattle_PickRow.md), [EventPreview_RunJobChangeScreen](EventPreview_RunJobChangeScreen.md), [Guide_OpenWindow](Guide_OpenWindow.md), [TitleScene_Update](TitleScene_Update.md), [UISaveLoad_StateEnter](UISaveLoad_StateEnter.md), [WorldMapAgent_CreateAddons](WorldMapAgent_CreateAddons.md), [sub_140183658](sub_140183658.md)
+- Called by: [BookShelf_Open](BookShelf_Open.md), [Boot_Update](Boot_Update.md), [ChapterPicture_Show](ChapterPicture_Show.md), [ContinuousBattle_PickRow](ContinuousBattle_PickRow.md), [EventPreview_RunJobChangeScreen](EventPreview_RunJobChangeScreen.md), [Guide_OpenWindow](Guide_OpenWindow.md), [NovelReader_StateLoad](NovelReader_StateLoad.md), [TitleScene_Update](TitleScene_Update.md), [UISaveLoad_StateEnter](UISaveLoad_StateEnter.md), [WorldMapAgent_CreateAddons](WorldMapAgent_CreateAddons.md), [sub_140183658](sub_140183658.md)
 - Observed behaviours: [UIAddonRowFlagsAreCopiedToTheRootWidget](../behaviors/UIAddonRowFlagsAreCopiedToTheRootWidget.md)
 - Resolves registries: [UIAddonRows](../registries/UIAddonRows.md)
 

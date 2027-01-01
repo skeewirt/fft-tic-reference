@@ -22,6 +22,10 @@ Opens the guide that explains the reading shelf.
 - Calls: [UIGuide_Show](UIGuide_Show.md)
 - Reads: [g_BookProgressWords](../globals/g_BookProgressWords.md)
 
+## Referenced by
+
+- Called by: [BookShelf_OnAction](BookShelf_OnAction.md)
+
 ## Open questions
 
 ? what the word at 0x1411A756E + 56 * id holds.

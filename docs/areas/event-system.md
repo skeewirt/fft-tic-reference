@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 389, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flows: 8, Observed behaviours: 53, Tables: 29.
+Functions: 388, Structures: 41, Globals: 15, Registries: 6, File formats: 5, Flows: 8, Observed behaviours: 53, Tables: 29.
 
-## Functions (389)
+## Functions (388)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -316,7 +316,6 @@ Functions: 389, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flo
 | [sub_1401D9174](../functions/sub_1401D9174.md) | `0x1401D9174` | Starts a background music transition: looks the transition up in the BGMTransition table and binds the music id of the sound entry it names to slot 1. |
 | [sub_1401DEC14](../functions/sub_1401DEC14.md) | `0x1401DEC14` | Walks the inline text of an event instruction: it steps byte by byte, handles the three control codes it knows, measures each text run and advances to the next instruction. |
 | [sub_1401DF120](../functions/sub_1401DF120.md) | `0x1401DF120` | Answers whether a text needs two or more lines at a given width: it decodes the text, measures it and divides the measurement by the width. |
-| [sub_1401E1618](../functions/sub_1401E1618.md) | `0x1401E1618` | One step of the event command task: it starts the task, runs one queued command per step, and tears the task down when the script ends. |
 | [sub_1401EA2F0](../functions/sub_1401EA2F0.md) | `0x1401EA2F0` | The objective camera tour of a battle: visits each unit marked as an objective target, an attack target or a boss, holding the camera on it for 120 frames with a sound. |
 | [sub_1402BAB78](../functions/sub_1402BAB78.md) | `0x1402BAB78` | Applies the pending music request: starts the requested track, stops the current one, and runs the pending fade. |
 | [sub_1402DF374](../functions/sub_1402DF374.md) | `0x1402DF374` | Builds and runs an event message scene: it resolves the message text, places the speaking units and their sprites, and waits frame by frame until the message ends. |
@@ -475,10 +474,11 @@ Functions: 389, Structures: 41, Globals: 15, Registries: 6, File formats: 4, Flo
 | [SeDefineLinkTypes](../registries/SeDefineLinkTypes.md) | The link type words of a SeDefine row (the user-interface sound table) and what the play and stop routines do with the linked id. |
 | [SettlementConditionOpcodes](../registries/SettlementConditionOpcodes.md) | The 44 opcodes of the settlement condition words (the EnhancedWorldEvent condition column): each is a test (it can fail the entry), an action (it sets result bits that the caller asking for them acts on), or a skip... |
 
-## File formats (4)
+## File formats (5)
 
 | Name | Extension | Summary |
 |---|---|---|
+| [BookScript](../formats/BookScript.md) |  | How a book of the Reading Materials is played: a list of steps, each a run of 4-byte commands. |
 | [EvtchrBlock](../formats/EvtchrBlock.md) |  | One event character sprite: a pose library of one character (or a prop set) for story scenes, with its own sequences, frame records, 16 palettes and a 4-bit picture. |
 | [SeadConfigFile](../formats/SeadConfigFile.md) | `.config` | Driver configuration for the SEAD sound engine (sound/driverconfig/sead.config, 8,912 bytes): a 'scnf' container with 13 chunks for the category tree, mixer buses, category layers, events, effect presets, curves and... |
 | [SoundBankSab](../formats/SoundBankSab.md) | `.sab` | SEAD sound bank (tag sabf, version 2): every sound effect, music track, voice line and movie soundtrack of the game. |

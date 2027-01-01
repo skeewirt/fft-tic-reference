@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3645 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3657 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -375,9 +375,14 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Book_IsAvailable](Book_IsAvailable.md) | `0x140165FCC` | [UI framework](../areas/ui-framework.md) | Answers whether a book of the Chronicle is on the shelf. |
 | [Book_ShowGuide](Book_ShowGuide.md) | `0x14016620C` | [UI framework](../areas/ui-framework.md) | Opens the guide that explains the reading shelf. |
 | [BookProgress_ResetConfirmInput](BookProgress_ResetConfirmInput.md) | `0x140372990` | [UI framework](../areas/ui-framework.md) | Two-row question about the record of a book (table index 20): one answer clears the book's progress record. |
+| [BookShelf_AskBookmark](BookShelf_AskBookmark.md) | `0x140167058` | [UI framework](../areas/ui-framework.md) | Asks whether to go on from the bookmark. |
 | [BookShelf_Build](BookShelf_Build.md) | `0x140166058` | [UI framework](../areas/ui-framework.md) | Gathers the books that are available and fills the shelf. |
 | [BookShelf_Fill](BookShelf_Fill.md) | `0x140166E08` | [UI framework](../areas/ui-framework.md) | Fills the five slots of the Reading Materials shelf. |
+| [BookShelf_HandleInput](BookShelf_HandleInput.md) | `0x140166D44` | [UI framework](../areas/ui-framework.md) | Moves the hand along the shelf. |
+| [BookShelf_OnAction](BookShelf_OnAction.md) | `0x140165C18` | [UI framework](../areas/ui-framework.md) | Carries out what the player does on the shelf. |
+| [BookShelf_Open](BookShelf_Open.md) | `0x140165AAC` | [UI framework](../areas/ui-framework.md) | Opens the Reading Materials shelf and takes the new marks off its books. |
 | [BookShelf_RefreshBookmarks](BookShelf_RefreshBookmarks.md) | `0x1401662B0` | [UI framework](../areas/ui-framework.md) | Shows or hides the bookmark of each book on the shelf. |
+| [BookShelf_ShowBook](BookShelf_ShowBook.md) | `0x1401672A0` | [UI framework](../areas/ui-framework.md) | Shows the title and the description of the book under the hand. |
 | [Boot_CloseUI](Boot_CloseUI.md) | `0x1401DE0C4` | [Application and startup](../areas/app-startup.md) | Removes the boot UI when the boot launcher is left: the startup add-on, the title cushion, the launcher and the second system agent's add-on. |
 | [Boot_EnterState4](Boot_EnterState4.md) | `0x1401E7C0C` | [Application and startup](../areas/app-startup.md) | Enters boot state 4, first handing its four values to the render-command submitter and, when /return was given, storing 256 in a boot field. |
 | [Boot_Frame](Boot_Frame.md) | `0x1400B5A7C` | [Application and startup](../areas/app-startup.md) | One frame of the boot sequence: the per-frame dispatcher for boot states 0..4. |
@@ -959,6 +964,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EventCmd_SetTimerFrames](EventCmd_SetTimerFrames.md) | `0x1402F29B8` | [Event commands](../areas/event-commands.md) | Class 46 handler: stores a byte in dword_140D4CC10, sets dword_140D8DBA8 to 60 times a 16-bit count, clears dword_140D4CA04, and returns byte 11. |
 | [EventCmd_ShowMessage](EventCmd_ShowMessage.md) | `0x1402F2000` | [Event commands](../areas/event-commands.md) | Class 13: shows a scripted event message. |
 | [EventCmd_SnapFade](EventCmd_SnapFade.md) | `0x1402F27CC` | [Event commands](../areas/event-commands.md) | Class 42 handler. |
+| [EventCmd_StartBookScript](EventCmd_StartBookScript.md) | `0x1402F109C` | [Event commands](../areas/event-commands.md) | Starts a book's script (or the first version's page script), from its record when it has one. |
 | [EventCmd_StartMessage](EventCmd_StartMessage.md) | `0x1402F1B2C` | [Event commands](../areas/event-commands.md) | The command handler (class 3) that opens a message window: it starts EventMessage_Scripted as the task in slot 14 and stores which message to show. |
 | [EventCmd_Stop](EventCmd_Stop.md) | `0x1402F1AD8` | [Event commands](../areas/event-commands.md) | Class 0 handler: sets the stop bit in the status word and, depending on the mode flag, either marks the state of the script runner or passes the record to a helper. |
 | [EventCmd_StoreByte9Continue](EventCmd_StoreByte9Continue.md) | `0x1402F256C` | [Event commands](../areas/event-commands.md) | Class 33: stores argument byte 9 in the word at offset 12 of xmmword_141862460 and sets the continue bit. |
@@ -1361,6 +1367,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [GUIComponentList_IsItemVisible](GUIComponentList_IsItemVisible.md) | `0x14040C2FC` | [UI framework](../areas/ui-framework.md) | True when the item's cell lies inside the list's viewport with at most half a cell cut off at each edge. |
 | [GUIComponentList_ItemToSlot](GUIComponentList_ItemToSlot.md) | `0x14040C158` | [UI framework](../areas/ui-framework.md) | Maps an item index to the recycled slot (a 'ListItem#n' node) that currently shows it, or -1 when the item is outside the window of shown items. |
 | [GUIComponentList_LayoutSlots](GUIComponentList_LayoutSlots.md) | `0x14040CB60` | [UI framework](../areas/ui-framework.md) | Places the recycled slot nodes of a list for the current scroll offset, re-binds slots that now show a different item (resetting their visuals and clearing focus / cursor on them) and posts event 31. |
+| [GUIComponentList_MeasureCells](GUIComponentList_MeasureCells.md) | `0x14040C604` | [UI framework](../areas/ui-framework.md) | Takes a list's cell size and view from its layout and works out how many row slots it needs. |
 | [GUIComponentList_ScrollToItem](GUIComponentList_ScrollToItem.md) | `0x14040C7D8` | [UI framework](../areas/ui-framework.md) | Scrolls a component list the least amount that brings an item fully into view. |
 | [GUIComponentList_SetItemCount](GUIComponentList_SetItemCount.md) | `0x14040CA1C` | [UI framework](../areas/ui-framework.md) | Sets the number of list items; when it changed, invalidates the bound slots and marks both the scroll bars and the layout dirty. |
 | [GUIComponentList_SetScrollX](GUIComponentList_SetScrollX.md) | `0x14040C8B0` | [UI framework](../areas/ui-framework.md) | Sets the list's horizontal scroll offset, through the horizontal bar when there is one, and marks the layout dirty. |
@@ -2014,9 +2021,15 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Novel_GetPageText](Novel_GetPageText.md) | `0x1401E1C10` | [UI framework](../areas/ui-framework.md) | Returns the text of a book page from the Novel table the book names. |
 | [NovelIcon_Apply](NovelIcon_Apply.md) | `0x14017E000` | [Data access](../areas/data.md) | Applies a NovelIcon row to a novel page: icon image, the pin position state and the opaque or translucent background state. |
 | [NovelIcon_SetStates](NovelIcon_SetStates.md) | `0x14017F44C` | [Data access](../areas/data.md) | Plays the pin-position state and the background state of a novel page icon node, but only when the value changed. |
+| [NovelReader_HistoryText](NovelReader_HistoryText.md) | `0x1401E198C` | [UI framework](../areas/ui-framework.md) | Returns the text of a page for the reader's log, from the pages shown last or the book's table. |
 | [NovelReader_Open](NovelReader_Open.md) | `0x1401DFCD4` | [UI framework](../areas/ui-framework.md) | Opens the book reader on a book (vtable slot at 0x143D36220). |
 | [NovelReader_SendReadThrough](NovelReader_SendReadThrough.md) | `0x1401DFF60` | [UI framework](../areas/ui-framework.md) | Reports that the book was read to the end. |
+| [NovelReader_SetState](NovelReader_SetState.md) | `0x1401E2774` | [UI framework](../areas/ui-framework.md) | Changes the book reader's state. |
 | [NovelReader_ShowPage](NovelReader_ShowPage.md) | `0x1401DFED0` | [UI framework](../areas/ui-framework.md) | Shows one page of the open book (vtable slot at 0x143D36238). |
+| [NovelReader_StateLoad](NovelReader_StateLoad.md) | `0x1401E13EC` | [UI framework](../areas/ui-framework.md) | The book reader's loading state: makes the page's screen and starts the book's script. |
+| [NovelReader_StateRead](NovelReader_StateRead.md) | `0x1401E1618` | [UI framework](../areas/ui-framework.md) | The book reader's reading state: runs the book's script each frame. |
+| [NovelScreen_OnAction](NovelScreen_OnAction.md) | `0x14017DD1C` | [UI framework](../areas/ui-framework.md) | Carries out what the player does on a book's page. |
+| [NovelScreen_ShowBook](NovelScreen_ShowBook.md) | `0x14017E244` | [UI framework](../areas/ui-framework.md) | Prepares the page's screen for the open book: its title and the look of its title page. |
 | [NumberFields_Draw](NumberFields_Draw.md) | `0x140242C84` | [UI framework](../areas/ui-framework.md) | Draws a list of number fields (32-byte records) into a staging buffer. |
 | [NxdEntries_Search2](NxdEntries_Search2.md) | `0x1403D4304` | [Data access](../areas/data.md) | Binary search of bound 16-byte entries by (key1, key2), packed as key1 \| key2 << 32. |
 | [NxdEntries_Search3](NxdEntries_Search3.md) | `0x1403D43C0` | [Data access](../areas/data.md) | Binary search of bound 16-byte entries by (key1, key2, key3), recursive on the half that can hold the keys. |
@@ -2748,7 +2761,6 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_1401D9174](sub_1401D9174.md) | `0x1401D9174` | [Event system](../areas/event-system.md) | Starts a background music transition: looks the transition up in the BGMTransition table and binds the music id of the sound entry it names to slot 1. |
 | [sub_1401DEC14](sub_1401DEC14.md) | `0x1401DEC14` | [Event system](../areas/event-system.md) | Walks the inline text of an event instruction: it steps byte by byte, handles the three control codes it knows, measures each text run and advances to the next instruction. |
 | [sub_1401DF120](sub_1401DF120.md) | `0x1401DF120` | [Event system](../areas/event-system.md) | Answers whether a text needs two or more lines at a given width: it decodes the text, measures it and divides the measurement by the width. |
-| [sub_1401E1618](sub_1401E1618.md) | `0x1401E1618` | [Event system](../areas/event-system.md) | One step of the event command task: it starts the task, runs one queued command per step, and tears the task down when the script ends. |
 | [sub_1401E7EF8](sub_1401E7EF8.md) | `0x1401E7EF8` | [Save data](../areas/save-data.md) | Probes the SYSTEM save area for `settings.sav` while the title and continue paths set themselves up, and applies what it reads. |
 | [sub_1401EA2F0](sub_1401EA2F0.md) | `0x1401EA2F0` | [Event system](../areas/event-system.md) | The objective camera tour of a battle: visits each unit marked as an objective target, an attack target or a boss, holding the camera on it for 120 frames with a sound. |
 | [sub_1401EA910](sub_1401EA910.md) | `0x1401EA910` | [Unit data](../areas/unit-data.md) | Adds an OverrideEntryData row's HP and Speed growth bonuses to a unit work record, by the play mode (the configuration byte +196). |

@@ -19,7 +19,7 @@ Plays the pin-position state and the background state of a novel page icon node,
 
 ## Referenced by
 
-- Called by: [NovelIcon_Apply](NovelIcon_Apply.md)
+- Called by: [NovelIcon_Apply](NovelIcon_Apply.md), [NovelScreen_ShowBook](NovelScreen_ShowBook.md)
 
 ## Open questions
 

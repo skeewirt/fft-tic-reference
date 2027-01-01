@@ -2,9 +2,9 @@
 
 GUI nodes, text/font rendering, widgets, input, hit testing and the UI render/command pipeline.
 
-Functions: 1152, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
+Functions: 1164, Structures: 180, Globals: 10, Registries: 35, File formats: 11, Flows: 9, Observed behaviours: 81, Tables: 233.
 
-## Functions (1152)
+## Functions (1164)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -64,9 +64,14 @@ Functions: 1152, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [Book_IsAvailable](../functions/Book_IsAvailable.md) | `0x140165FCC` | Answers whether a book of the Chronicle is on the shelf. |
 | [Book_ShowGuide](../functions/Book_ShowGuide.md) | `0x14016620C` | Opens the guide that explains the reading shelf. |
 | [BookProgress_ResetConfirmInput](../functions/BookProgress_ResetConfirmInput.md) | `0x140372990` | Two-row question about the record of a book (table index 20): one answer clears the book's progress record. |
+| [BookShelf_AskBookmark](../functions/BookShelf_AskBookmark.md) | `0x140167058` | Asks whether to go on from the bookmark. |
 | [BookShelf_Build](../functions/BookShelf_Build.md) | `0x140166058` | Gathers the books that are available and fills the shelf. |
 | [BookShelf_Fill](../functions/BookShelf_Fill.md) | `0x140166E08` | Fills the five slots of the Reading Materials shelf. |
+| [BookShelf_HandleInput](../functions/BookShelf_HandleInput.md) | `0x140166D44` | Moves the hand along the shelf. |
+| [BookShelf_OnAction](../functions/BookShelf_OnAction.md) | `0x140165C18` | Carries out what the player does on the shelf. |
+| [BookShelf_Open](../functions/BookShelf_Open.md) | `0x140165AAC` | Opens the Reading Materials shelf and takes the new marks off its books. |
 | [BookShelf_RefreshBookmarks](../functions/BookShelf_RefreshBookmarks.md) | `0x1401662B0` | Shows or hides the bookmark of each book on the shelf. |
+| [BookShelf_ShowBook](../functions/BookShelf_ShowBook.md) | `0x1401672A0` | Shows the title and the description of the book under the hand. |
 | [Boot_MovieFrame](../functions/Boot_MovieFrame.md) | `0x1402F2E40` | Per-frame handler of the boot movie: ends it on the skip rules and copies the decoded frame into three textures. |
 | [ButtonIcon_Draw](../functions/ButtonIcon_Draw.md) | `0x1402BE284` | Draws one animated button icon: the sprite pieces of an icon group with a press animation. |
 | [CharaMenu_ApplyState](../functions/CharaMenu_ApplyState.md) | `0x1400EBFC4` | Makes the unit menus' requested state current and shows or hides the menu addons that state uses. |
@@ -305,6 +310,7 @@ Functions: 1152, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [GUIComponentList_IsItemVisible](../functions/GUIComponentList_IsItemVisible.md) | `0x14040C2FC` | True when the item's cell lies inside the list's viewport with at most half a cell cut off at each edge. |
 | [GUIComponentList_ItemToSlot](../functions/GUIComponentList_ItemToSlot.md) | `0x14040C158` | Maps an item index to the recycled slot (a 'ListItem#n' node) that currently shows it, or -1 when the item is outside the window of shown items. |
 | [GUIComponentList_LayoutSlots](../functions/GUIComponentList_LayoutSlots.md) | `0x14040CB60` | Places the recycled slot nodes of a list for the current scroll offset, re-binds slots that now show a different item (resetting their visuals and clearing focus / cursor on them) and posts event 31. |
+| [GUIComponentList_MeasureCells](../functions/GUIComponentList_MeasureCells.md) | `0x14040C604` | Takes a list's cell size and view from its layout and works out how many row slots it needs. |
 | [GUIComponentList_ScrollToItem](../functions/GUIComponentList_ScrollToItem.md) | `0x14040C7D8` | Scrolls a component list the least amount that brings an item fully into view. |
 | [GUIComponentList_SetItemCount](../functions/GUIComponentList_SetItemCount.md) | `0x14040CA1C` | Sets the number of list items; when it changed, invalidates the bound slots and marks both the scroll bars and the layout dirty. |
 | [GUIComponentList_SetScrollX](../functions/GUIComponentList_SetScrollX.md) | `0x14040C8B0` | Sets the list's horizontal scroll offset, through the horizontal bar when there is one, and marks the layout dirty. |
@@ -665,9 +671,15 @@ Functions: 1152, Structures: 180, Globals: 10, Registries: 35, File formats: 11,
 | [MovieSound_LoadBank](../functions/MovieSound_LoadBank.md) | `0x1401D7608` | Loads one sound bank of a movie. |
 | [MsgWindow_BuildFrame](../functions/MsgWindow_BuildFrame.md) | `0x14022BFEC` | Sets up the frame primitives of a message window and its decoration cells by window kind and language. |
 | [Novel_GetPageText](../functions/Novel_GetPageText.md) | `0x1401E1C10` | Returns the text of a book page from the Novel table the book names. |
+| [NovelReader_HistoryText](../functions/NovelReader_HistoryText.md) | `0x1401E198C` | Returns the text of a page for the reader's log, from the pages shown last or the book's table. |
 | [NovelReader_Open](../functions/NovelReader_Open.md) | `0x1401DFCD4` | Opens the book reader on a book (vtable slot at 0x143D36220). |
 | [NovelReader_SendReadThrough](../functions/NovelReader_SendReadThrough.md) | `0x1401DFF60` | Reports that the book was read to the end. |
+| [NovelReader_SetState](../functions/NovelReader_SetState.md) | `0x1401E2774` | Changes the book reader's state. |
 | [NovelReader_ShowPage](../functions/NovelReader_ShowPage.md) | `0x1401DFED0` | Shows one page of the open book (vtable slot at 0x143D36238). |
+| [NovelReader_StateLoad](../functions/NovelReader_StateLoad.md) | `0x1401E13EC` | The book reader's loading state: makes the page's screen and starts the book's script. |
+| [NovelReader_StateRead](../functions/NovelReader_StateRead.md) | `0x1401E1618` | The book reader's reading state: runs the book's script each frame. |
+| [NovelScreen_OnAction](../functions/NovelScreen_OnAction.md) | `0x14017DD1C` | Carries out what the player does on a book's page. |
+| [NovelScreen_ShowBook](../functions/NovelScreen_ShowBook.md) | `0x14017E244` | Prepares the page's screen for the open book: its title and the look of its title page. |
 | [NumberFields_Draw](../functions/NumberFields_Draw.md) | `0x140242C84` | Draws a list of number fields (32-byte records) into a staging buffer. |
 | [Opening_LoadMessageSprites](../functions/Opening_LoadMessageSprites.md) | `0x14037DB9C` | Loads the opening message textures and selects the language's sprite list for the opening text. |
 | [OpeningMessage_DrawLines](../functions/OpeningMessage_DrawLines.md) | `0x14039E43C` | Draws the revealed part of the current opening message page: two textured quads per line. |

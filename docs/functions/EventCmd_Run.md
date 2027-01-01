@@ -23,6 +23,7 @@ Runs the 4-byte scripted command loop: it services pending requests, fetches the
 - V: when flag bit 4 is set it fetches the next command: it clears bit 2 and sets bit 4 of the flags (0x10), takes the script index from the high word of the register and the position from the low word of `xmmword_141862450`, finds the script's start as `dword_140D4CC70[index] >> 2`, loads the 32-bit command at that start plus the position into the register's dword at +8 (class in byte 8, three operand bytes in bytes 9 to 11), and advances the position by one.
 - V: so the command stream is an array of 32-bit commands with a table of script start offsets at its head; each command is 4 bytes, unlike the variable-length byte-opcode event scripts.
 - I: this is a separate small script language with 54 command classes, probably the world-map or scene script; it is not the byte-opcode battle-event interpreter.
+- V: this is the language of the Chronicle's books (format BookScript). Flag 2 = go to the next step: the step's number (+14) goes up by one, its bit is set in 0x1411A7030 (256 a book, not checked) and, for a book below 5, the state is kept in the book's record before the step begins: the bookmark.
 
 ## State touched
 
@@ -30,8 +31,9 @@ Runs the 4-byte scripted command loop: it services pending requests, fetches the
 
 ## Referenced by
 
-- Called by: [sub_1401E1618](sub_1401E1618.md), [sub_140372F9C](sub_140372F9C.md)
+- Called by: [NovelReader_StateRead](NovelReader_StateRead.md), [sub_140372F9C](sub_140372F9C.md)
 - Observed behaviours: [EventSoundGroupAndMusicSlotOperandWidths](../behaviors/EventSoundGroupAndMusicSlotOperandWidths.md)
+- Reads file formats: [BookScript](../formats/BookScript.md)
 - Reads tables: [EventCommandHandlers](../tables/EventCommandHandlers.md)
 
 ## Notes

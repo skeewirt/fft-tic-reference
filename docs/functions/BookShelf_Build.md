@@ -21,6 +21,10 @@ Gathers the books that are available and fills the shelf.
 
 - Calls: [Book_IsAvailable](Book_IsAvailable.md), [BookShelf_Fill](BookShelf_Fill.md), [NxdRegistry_Find](NxdRegistry_Find.md), [NxdTable_GetRowById](NxdTable_GetRowById.md), [NxdEntry_GetRow](NxdEntry_GetRow.md)
 
+## Referenced by
+
+- Called by: [BookShelf_OnAction](BookShelf_OnAction.md)
+
 ## Notes
 
 Was sub_140166058.

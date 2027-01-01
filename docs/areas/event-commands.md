@@ -2,9 +2,9 @@
 
 The 4-byte command language: the handlers EventCmd_Run calls through its class table.
 
-Functions: 59.
+Functions: 60.
 
-## Functions (59)
+## Functions (60)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -57,6 +57,7 @@ Functions: 59.
 | [EventCmd_SetTimerFrames](../functions/EventCmd_SetTimerFrames.md) | `0x1402F29B8` | Class 46 handler: stores a byte in dword_140D4CC10, sets dword_140D8DBA8 to 60 times a 16-bit count, clears dword_140D4CA04, and returns byte 11. |
 | [EventCmd_ShowMessage](../functions/EventCmd_ShowMessage.md) | `0x1402F2000` | Class 13: shows a scripted event message. |
 | [EventCmd_SnapFade](../functions/EventCmd_SnapFade.md) | `0x1402F27CC` | Class 42 handler. |
+| [EventCmd_StartBookScript](../functions/EventCmd_StartBookScript.md) | `0x1402F109C` | Starts a book's script (or the first version's page script), from its record when it has one. |
 | [EventCmd_StartMessage](../functions/EventCmd_StartMessage.md) | `0x1402F1B2C` | The command handler (class 3) that opens a message window: it starts EventMessage_Scripted as the task in slot 14 and stores which message to show. |
 | [EventCmd_Stop](../functions/EventCmd_Stop.md) | `0x1402F1AD8` | Class 0 handler: sets the stop bit in the status word and, depending on the mode flag, either marks the state of the script runner or passes the record to a helper. |
 | [EventCmd_StoreByte9Continue](../functions/EventCmd_StoreByte9Continue.md) | `0x1402F256C` | Class 33: stores argument byte 9 in the word at offset 12 of xmmword_141862460 and sets the continue bit. |

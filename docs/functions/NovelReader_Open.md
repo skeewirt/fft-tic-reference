@@ -19,6 +19,7 @@ Opens the book reader on a book (vtable slot at 0x143D36220).
 
 ## Referenced by
 
+- Called by: [BookShelf_OnAction](BookShelf_OnAction.md)
 - Observed behaviours: [BookPageTextIsReadFromTheNovelTableOfPageTable](../behaviors/BookPageTextIsReadFromTheNovelTableOfPageTable.md)
 
 ## Open questions

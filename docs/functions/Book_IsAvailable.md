@@ -22,7 +22,7 @@ Answers whether a book of the Chronicle is on the shelf.
 
 ## Referenced by
 
-- Called by: [BookShelf_Build](BookShelf_Build.md), [BookShelf_RefreshBookmarks](BookShelf_RefreshBookmarks.md)
+- Called by: [BookShelf_Build](BookShelf_Build.md), [BookShelf_Open](BookShelf_Open.md), [BookShelf_RefreshBookmarks](BookShelf_RefreshBookmarks.md)
 
 ## Notes
 
