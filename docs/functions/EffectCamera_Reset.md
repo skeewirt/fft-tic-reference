@@ -18,7 +18,7 @@ Takes the camera as it is now for the effect camera's angles, focus and zoom: as
 
 ## Referenced by
 
-- Called by: [EffectSequence_HitFlashSprites](EffectSequence_HitFlashSprites.md), [Effect_ClearCurrent](Effect_ClearCurrent.md), [Effect_RunStateMachine](Effect_RunStateMachine.md), [EventFlagWait_Task](EventFlagWait_Task.md), [PermanentVfx_InitTables](PermanentVfx_InitTables.md)
+- Called by: [EffectSequence_HitFlashSprites](EffectSequence_HitFlashSprites.md), [Effect_ClearCurrent](Effect_ClearCurrent.md), [Effect_RunStateMachine](Effect_RunStateMachine.md), [PermanentVfx_InitTables](PermanentVfx_InitTables.md)
 
 ## Notes
 
