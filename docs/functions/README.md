@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3669 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3670 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -2430,6 +2430,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_FillSpriteRecord](SceneUnit_FillSpriteRecord.md) | `0x1402C2520` | [Graphics](../areas/graphics.md) | Builds a work record from the selector-scene unit entry named by the object's byte +180 and fills the object's sprite record (+188) with its preview shape. |
 | [SceneUnit_FrameRecord](SceneUnit_FrameRecord.md) | `0x14026AC58` | [Battle](../areas/battle.md) | Picks the record of one frame of a battle unit's sprite: the plain one, or its variant for a unit standing in water. |
 | [SceneUnit_GetDrawPoint](SceneUnit_GetDrawPoint.md) | `0x140261F60` | [Battle](../areas/battle.md) | Writes the point a battle unit's sprite is drawn at, in the scene unit's classic units: its position plus the offsets its sequence and its other motion add. |
+| [SceneUnit_GetFacingQuarter](SceneUnit_GetFacingQuarter.md) | `0x140272AA8` | [Battle](../areas/battle.md) | Gives the way a scene unit faces as a number from 0 to 3, by its drawing slot. |
 | [SceneUnit_IsNotOwn](SceneUnit_IsNotOwn.md) | `0x1401FF578` | [Battle](../areas/battle.md) | Whether a unit of the battlefield is somebody other than the player's own party: an enemy, or a guest. |
 | [SceneUnit_IsOnScreen](SceneUnit_IsOnScreen.md) | `0x1400CB780` | [Graphics](../areas/graphics.md) | Tells whether a drawn unit is on the screen, by the place the old picture gave it. |
 | [SceneUnit_LandWeaponStrike](SceneUnit_LandWeaponStrike.md) | `0x1401FAEE8` | [Battle](../areas/battle.md) | A shot or thrown thing reaches its target: the blow's sound, the target's reaction, its result label and the hit effect. |

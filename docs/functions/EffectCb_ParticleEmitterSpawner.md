@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `long EffectCb_ParticleEmitterSpawner(short ctx, int slot, int emitter, int frame)`
 - **Callers:** EffectScript_OpSetCallback / EffectScript_OpCallCallback (through the callback table)
-- **Callees:** EffectHeap_Free, sub_140272AA8, Math_BuildRotationMatrix, EffectAnchor_GetPoint, BattleMap_GetTileRecord, Math_RotateTranslateVector, sub_140274B34, EffectEmitter_Spawn, sub_14038DBDC
+- **Callees:** EffectHeap_Free, SceneUnit_GetFacingQuarter, Math_BuildRotationMatrix, EffectAnchor_GetPoint, BattleMap_GetTileRecord, Math_RotateTranslateVector, sub_140274B34, EffectEmitter_Spawn, sub_14038DBDC
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -22,7 +22,7 @@ Runs the same random particle bursts as the ribbon-trail callback but draws noth
 
 ## State touched
 
-- Calls: [EffectHeap_Free](EffectHeap_Free.md), [Math_BuildRotationMatrix](Math_BuildRotationMatrix.md), [EffectAnchor_GetPoint](EffectAnchor_GetPoint.md), [BattleMap_GetTileRecord](BattleMap_GetTileRecord.md), [Math_RotateTranslateVector](Math_RotateTranslateVector.md), [EffectEmitter_Spawn](EffectEmitter_Spawn.md)
+- Calls: [EffectHeap_Free](EffectHeap_Free.md), [SceneUnit_GetFacingQuarter](SceneUnit_GetFacingQuarter.md), [Math_BuildRotationMatrix](Math_BuildRotationMatrix.md), [EffectAnchor_GetPoint](EffectAnchor_GetPoint.md), [BattleMap_GetTileRecord](BattleMap_GetTileRecord.md), [Math_RotateTranslateVector](Math_RotateTranslateVector.md), [EffectEmitter_Spawn](EffectEmitter_Spawn.md)
 
 ## Notes
 

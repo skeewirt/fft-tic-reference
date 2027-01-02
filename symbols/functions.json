@@ -43807,6 +43807,24 @@
       },
       "doc": "docs/functions/SceneUnit_GetDrawPoint.md"
     },
+    "SceneUnit_GetFacingQuarter": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:cdb9a74ace07ff4056ded9832e9a47200c8d0970ff8d2a84c7463a8d6ac9b5f8",
+            "insn_count": 18,
+            "mnemonics": "sha256:d56abf8feac38d5581a44c2884a6aaf64b66a337a0eadfbfdc08e5030513c4f6",
+            "size": 54
+          },
+          "nargs": 1,
+          "rva": "0x272aa8",
+          "size": 54
+        }
+      },
+      "doc": "docs/functions/SceneUnit_GetFacingQuarter.md"
+    },
     "SceneUnit_IsNotOwn": {
       "area": "battle",
       "builds": {
