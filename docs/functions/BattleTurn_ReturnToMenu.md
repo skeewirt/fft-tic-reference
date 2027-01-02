@@ -21,6 +21,10 @@ Leaves a sub-step of a turn: the view and the control go back to the acting unit
 
 - Calls: [BattleAct_GetActorObject](BattleAct_GetActorObject.md), [SceneObject_GetSelected](SceneObject_GetSelected.md), [SceneUnit_SyncControlFlag](SceneUnit_SyncControlFlag.md), [BattleTurn_EventCheck](BattleTurn_EventCheck.md), [BattleCamera_TurnForTile](BattleCamera_TurnForTile.md)
 
+## Referenced by
+
+- Called by: [sub_14020A7F0](sub_14020A7F0.md)
+
 ## Notes
 
 Was sub_140202864. I: the name (the callers are the steps a player backs out of).

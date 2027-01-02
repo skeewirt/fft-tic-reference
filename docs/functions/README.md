@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3662 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3669 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -321,6 +321,10 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleStart_ObjectiveTask](BattleStart_ObjectiveTask.md) | `0x1402CA3AC` | [Battle](../areas/battle.md) | The battle-start task that announces the objective (part read). |
 | [BattleState_AllowsMouseSelect](BattleState_AllowsMouseSelect.md) | `0x1401F8618` | [Battle](../areas/battle.md) | Answers whether the mouse may select a unit or tile in the current battle state. |
 | [BattleState_ShowGrowth](BattleState_ShowGrowth.md) | `0x140205F28` | [Battle](../areas/battle.md) | Battle state 40: the banners after an action for a unit that has grown (level up, job level up) and the message about JP that another unit gets. |
+| [BattleTarget_AnswerStep](BattleTarget_AnswerStep.md) | `0x14020C5C0` | [Battle](../areas/battle.md) | The frame step of the question whether the unit or the tile is meant (g_BattleState 27, asked by BattleTarget_AskAnchor): writes what the action is aimed at. |
+| [BattleTarget_AskAnchor](BattleTarget_AskAnchor.md) | `0x1402072F8` | [Battle](../areas/battle.md) | After the forecast is accepted: asks whether the unit or the tile is meant, where that makes a difference. |
+| [BattleTarget_Begin](BattleTarget_Begin.md) | `0x1402071F4` | [Battle](../areas/battle.md) | Begins the aim of the chosen ability by the kind of its range. |
+| [BattleTarget_Open](BattleTarget_Open.md) | `0x140204F60` | [Battle](../areas/battle.md) | An ability has been chosen that needs a target: the step that leads to the choice of a tile. |
 | [BattleTarget_PickTileStep](BattleTarget_PickTileStep.md) | `0x14020C7F8` | [Battle](../areas/battle.md) | Battle state 23: the player moves the cursor and picks the tile an action is aimed at. |
 | [BattleTask_ActorForecastPanel](BattleTask_ActorForecastPanel.md) | `0x140229DD4` | [Battle](../areas/battle.md) | Scene task entry for the battle status panel's acting-unit variant B: refreshes the shared status work area, runs the acting unit's pending secondary action, pre-seeds the panel's projected HP/MP and tail-calls... |
 | [BattleTask_Slot13Entry](BattleTask_Slot13Entry.md) | `0x140229D24` | [Battle](../areas/battle.md) | One battle scene task, started as slot 13 by the battle program records 2, 3 and 6: refreshes scene state, seeds the panel counters and hands the slot to the mode-0 (actor-side) variant of the alternate battle unit... |
@@ -331,6 +335,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [BattleTurn_EndEventCheck](BattleTurn_EndEventCheck.md) | `0x140204B78` | [Event system](../areas/event-system.md) | The battle's event check at the end of a unit's turn: probes the battle's end check and starts the event it parks, else lets the battle go on to the next turn. |
 | [BattleTurn_EnterNextStep](BattleTurn_EnterNextStep.md) | `0x140203FDC` | [Battle](../areas/battle.md) | Sets battle state 37, the step that decides what follows a unit's turn step (its command menu again, the AI's next step or the end of the turn), and refreshes the selected unit. |
 | [BattleTurn_EventCheck](BattleTurn_EventCheck.md) | `0x14020261C` | [Event system](../areas/event-system.md) | One of the battle's event checks during a unit's turn (the battle's end check, BattleMsg_Dispatch kind 8, for the unit of the turn object): at the turn's start and after each move or action; when the check starts an... |
+| [BattleTurn_PlayMenuSound](BattleTurn_PlayMenuSound.md) | `0x1402035A8` | [Battle](../areas/battle.md) | The sound of a command menu that opens on the unit under the cursor. |
 | [BattleTurn_ReturnToMenu](BattleTurn_ReturnToMenu.md) | `0x140202864` | [Battle](../areas/battle.md) | Leaves a sub-step of a turn: the view and the control go back to the acting unit. |
 | [BattleUI_SetZodiacPercent](BattleUI_SetZodiacPercent.md) | `0x1400E52CC` | [Battle](../areas/battle.md) | Puts the zodiac percent of a class (the figure beside the hit chance) into the battle panel text. |
 | [BattleUnit_BuildCursorRecord](BattleUnit_BuildCursorRecord.md) | `0x140281248` | [Battle](../areas/battle.md) | Builds the seven-byte cursor record a unit contributes to the targeting display: slot and flags, level, terrain height and the tile the cursor should sit on. |
@@ -1975,6 +1980,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [MenuEntry_IsGuest](MenuEntry_IsGuest.md) | `0x1402C064C` | [UI framework](../areas/ui-framework.md) | The test of PartyUnit_IsGuest for an entry of a menu that names its unit by the save record's number at +10. |
 | [MenuEntry_IsOffered](MenuEntry_IsOffered.md) | `0x140162D38` | [UI framework](../areas/ui-framework.md) | Whether an entry of the Chronicle menu is offered (1) or not (0). |
 | [MenuEntry_UpdateCompleteMark](MenuEntry_UpdateCompleteMark.md) | `0x140163968` | [UI framework](../areas/ui-framework.md) | Sets the 'complete' flag of a chronicle-menu entry (part read: the Collection and one further case). |
+| [MenuWindow_TestConfirm](MenuWindow_TestConfirm.md) | `0x14022BA70` | [Battle](../areas/battle.md) | Tests the confirm button for a menu window of the battle and acts on its row. |
 | [MessageGlyph_DrawDigits](MessageGlyph_DrawDigits.md) | `0x1403619DC` | [UI framework](../areas/ui-framework.md) | Draws a decimal number in the message font, digit by digit, advancing the pen and returning the pen update. |
 | [MessageGlyph_DrawEvent](MessageGlyph_DrawEvent.md) | `0x14038F918` | [UI framework](../areas/ui-framework.md) | Draws one 10 x 14 message glyph from the font/font.bin glyph records into a 4-bit destination buffer through the 2-bit glyph reader, then returns the glyph's advance width. |
 | [MessageGlyph_DrawEventAlt](MessageGlyph_DrawEventAlt.md) | `0x140395A64` | [UI framework](../areas/ui-framework.md) | Second event message glyph blitter: the same 10 x 14, 2-bit unpacking as MessageGlyph_DrawEvent through MessageGlyph_Read2Alt. |
@@ -2563,6 +2569,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [Sound_CreateFromBank](Sound_CreateFromBank.md) | `0x14050A470` | [Event system](../areas/event-system.md) | Builds the driver's Sound object for one sound of a loaded bank and starts it. |
 | [Sound_GetOutputBuses](Sound_GetOutputBuses.md) | `0x140541D10` | [Event system](../areas/event-system.md) | Lists the mixer buses one voice plays into, each with its volume. |
 | [Sound_PlayNovelSe](Sound_PlayNovelSe.md) | `0x1402BA7C4` | [Resource](../areas/resource.md) | Plays one of the common novel sound effects by id: it finds a free channel, loads the sound from the shared novel sound bank and starts it. |
+| [SoundBank_HasSound](SoundBank_HasSound.md) | `0x1404F6AA0` | [Event system](../areas/event-system.md) | Tells whether a loaded sound bank can play a sound number. |
 | [SoundBank_ReadSoundPreset](SoundBank_ReadSoundPreset.md) | `0x1404FD7E0` | [Event system](../areas/event-system.md) | Copies one SabFile::Sound header into the driver sound preset used to start playback. |
 | [SoundBase_AddSequence](SoundBase_AddSequence.md) | `0x140504640` | [Event system](../areas/event-system.md) | Creates the runtime sequence object for one SabFile::Sequence and refreshes the SoundBase's sequence/track state. |
 | [SoundBase_LoadSequences](SoundBase_LoadSequences.md) | `0x14053EC60` | [Event system](../areas/event-system.md) | Loads the SoundSequenceInfo entries listed in the sound's selected-index array (sound+1560..1688) into the runtime sequence list. |
@@ -2776,7 +2783,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_1401F5AFC](sub_1401F5AFC.md) | `0x1401F5AFC` | [Battle](../areas/battle.md) | Tests whether the unit the cursor refers to counts as valid: its slot byte +1 is 0xFF or its flag dword +504 has bit 1. |
 | [sub_1401F92A8](sub_1401F92A8.md) | `0x1401F92A8` | [Battle](../areas/battle.md) | Fills the 106 rows of the PostBattleCalc object, one per formula id: the 12 formulas with an after-damage rule get a hook row, every other row holds the do-nothing marker. |
 | [sub_1401F9CC4](sub_1401F9CC4.md) | `0x1401F9CC4` | [Battle](../areas/battle.md) | A small preview of an item's effect amount: it repeats the HP-item formula's arithmetic but only when the battle state is in an item-preview phase, and writes the result into the same result block. |
-| [sub_14020327C](sub_14020327C.md) | `0x14020327C` | [Battle](../areas/battle.md) | Confirm handler for a battle command: it stores the chosen value in the command request and starts battle program 3. |
+| [sub_14020327C](sub_14020327C.md) | `0x14020327C` | [Battle](../areas/battle.md) | Opens the selected unit's command menu. |
 | [sub_140203450](sub_140203450.md) | `0x140203450` | [Battle](../areas/battle.md) | The unit-targeting confirm handler: it stores the chosen value in the command request and starts battle program 3 for a found unit node. |
 | [sub_14020435C](sub_14020435C.md) | `0x14020435C` | [Battle](../areas/battle.md) | Runs the first pending tile event of the flag word dword_142FCE878 (set when a unit has stopped on a tile): crystal or chest pickup, map item, trap and the other terrain events. |
 | [sub_140206344](sub_140206344.md) | `0x140206344` | [Battle](../areas/battle.md) | Runs a battle reaction notification and reads the inventory, so a reaction that consumes an item can be shown. |
@@ -2784,7 +2791,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [sub_140206CE8](sub_140206CE8.md) | `0x140206CE8` | [Battle](../areas/battle.md) | Carries out the action the selected unit has been given, by the player's command or by the AI: marks the unit as having acted, turns it to its target and applies the request. |
 | [sub_140206F90](sub_140206F90.md) | `0x140206F90` | [Battle](../areas/battle.md) | Validates and commits the chosen ability command, then puts the unit into its charge pose. |
 | [sub_1402083B4](sub_1402083B4.md) | `0x1402083B4` | [UI framework](../areas/ui-framework.md) | The ending-save add-on: it shows its panel, records the cleared game through the options writer and offers the resume path. |
-| [sub_14020A7F0](sub_14020A7F0.md) | `0x14020A7F0` | [Battle](../areas/battle.md) | One of the battle command handlers: it reads the command request and runs the chosen row, ending the turn for the wait/auto ids. |
+| [sub_14020A7F0](sub_14020A7F0.md) | `0x14020A7F0` | [Battle](../areas/battle.md) | The frame step of the command menu (g_BattleState 4): reads what the menus answered and starts what was chosen. |
 | [sub_14020AD64](sub_14020AD64.md) | `0x14020AD64` | [Battle](../areas/battle.md) | The auto-battle style command handler: it finishes the unit without a player choice and hands the turn over. |
 | [sub_14020B90C](sub_14020B90C.md) | `0x14020B90C` | [Battle](../areas/battle.md) | Finishes a unit's move and then looks for a tile event where it stopped. |
 | [sub_14020BCF0](sub_14020BCF0.md) | `0x14020BCF0` | [Battle](../areas/battle.md) | The turn-end facing prompt: the player turns the unit with the d-pad and confirms to finish its turn. |

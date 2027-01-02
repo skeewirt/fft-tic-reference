@@ -2,9 +2,9 @@
 
 The event variable store, the cooperative task and thread scheduler, the event interpreter with its script loader and scanners, the dialogue, sprite, colour and camera tasks, and the helpers the event opcodes share.
 
-Functions: 388, Structures: 41, Globals: 15, Registries: 6, File formats: 5, Flows: 8, Observed behaviours: 53, Tables: 29.
+Functions: 389, Structures: 41, Globals: 15, Registries: 6, File formats: 5, Flows: 8, Observed behaviours: 53, Tables: 29.
 
-## Functions (388)
+## Functions (389)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -301,6 +301,7 @@ Functions: 388, Structures: 41, Globals: 15, Registries: 6, File formats: 5, Flo
 | [SituationCaption_Step](../functions/SituationCaption_Step.md) | `0x14013B7C4` | Counts a situation caption's showing time and hides the caption when it is over. |
 | [Sound_CreateFromBank](../functions/Sound_CreateFromBank.md) | `0x14050A470` | Builds the driver's Sound object for one sound of a loaded bank and starts it. |
 | [Sound_GetOutputBuses](../functions/Sound_GetOutputBuses.md) | `0x140541D10` | Lists the mixer buses one voice plays into, each with its volume. |
+| [SoundBank_HasSound](../functions/SoundBank_HasSound.md) | `0x1404F6AA0` | Tells whether a loaded sound bank can play a sound number. |
 | [SoundBank_ReadSoundPreset](../functions/SoundBank_ReadSoundPreset.md) | `0x1404FD7E0` | Copies one SabFile::Sound header into the driver sound preset used to start playback. |
 | [SoundBase_AddSequence](../functions/SoundBase_AddSequence.md) | `0x140504640` | Creates the runtime sequence object for one SabFile::Sequence and refreshes the SoundBase's sequence/track state. |
 | [SoundBase_LoadSequences](../functions/SoundBase_LoadSequences.md) | `0x14053EC60` | Loads the SoundSequenceInfo entries listed in the sound's selected-index array (sound+1560..1688) into the runtime sequence list. |

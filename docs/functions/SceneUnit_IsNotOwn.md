@@ -21,7 +21,7 @@ Whether a unit of the battlefield is somebody other than the player's own party:
 
 ## Referenced by
 
-- Called by: [Battle_ShowJobLevelUp](Battle_ShowJobLevelUp.md), [Battle_ShowUnitLevelUp](Battle_ShowUnitLevelUp.md)
+- Called by: [Battle_ShowJobLevelUp](Battle_ShowJobLevelUp.md), [Battle_ShowUnitLevelUp](Battle_ShowUnitLevelUp.md), [sub_14020327C](sub_14020327C.md)
 
 ## Notes
 

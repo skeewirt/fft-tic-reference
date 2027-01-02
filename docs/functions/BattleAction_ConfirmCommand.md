@@ -3,7 +3,7 @@
 - **Address:** `0x140203620`
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `void __fastcall BattleAction_ConfirmCommand(char a1)`
-- **Callers:** sub_140210AF0 (battle frame update), Battle_TimelineFocusCamera, sub_140209218 (timeline), sub_140206F90, sub_14020A18C (map cursor), sub_140203690, sub_1402071F4, sub_14020AFA4; data references at 0x143D3748C and 0x143D37498
+- **Callers:** sub_140210AF0 (battle frame update), Battle_TimelineFocusCamera, sub_140209218 (timeline), sub_140206F90, sub_14020A18C (map cursor), sub_140203690, BattleTarget_Begin, sub_14020AFA4; data references at 0x143D3748C and 0x143D37498
 - **Callees:** Battle_FindUnitNodeAt, sub_140203450, sub_14020327C, sub_140202F34
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
@@ -29,7 +29,7 @@ Chooses one of the three command-confirm handlers for the unit under the cursor 
 ## Referenced by
 
 - Appears in flows: [BattleTimelineCameraFlow](../flows/BattleTimelineCameraFlow.md)
-- Called by: [Battle_TimelineFocusCamera](Battle_TimelineFocusCamera.md), [sub_140206F90](sub_140206F90.md)
+- Called by: [BattleTarget_Begin](BattleTarget_Begin.md), [Battle_TimelineFocusCamera](Battle_TimelineFocusCamera.md), [sub_140206F90](sub_140206F90.md)
 
 ## Notes
 

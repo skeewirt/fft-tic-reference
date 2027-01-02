@@ -2,9 +2,9 @@
 
 Battle logic outside the formulas: AI decisions and evaluation, action checks, ranges and targets, action resolution and execution, the turn engine (charge time, turn order, the timeline), the live unit table, status effects, the battle command menu and presentation, the ability and item lists, and the results and learning after a battle.
 
-Functions: 825, Structures: 87, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 207, Tables: 94.
+Functions: 831, Structures: 87, Globals: 70, Registries: 12, File formats: 10, Flows: 12, Observed behaviours: 207, Tables: 94.
 
-## Functions (825)
+## Functions (831)
 
 | Name | Address | Purpose |
 |---|---|---|
@@ -230,6 +230,10 @@ Functions: 825, Structures: 87, Globals: 70, Registries: 12, File formats: 10, F
 | [BattleStart_ObjectiveTask](../functions/BattleStart_ObjectiveTask.md) | `0x1402CA3AC` | The battle-start task that announces the objective (part read). |
 | [BattleState_AllowsMouseSelect](../functions/BattleState_AllowsMouseSelect.md) | `0x1401F8618` | Answers whether the mouse may select a unit or tile in the current battle state. |
 | [BattleState_ShowGrowth](../functions/BattleState_ShowGrowth.md) | `0x140205F28` | Battle state 40: the banners after an action for a unit that has grown (level up, job level up) and the message about JP that another unit gets. |
+| [BattleTarget_AnswerStep](../functions/BattleTarget_AnswerStep.md) | `0x14020C5C0` | The frame step of the question whether the unit or the tile is meant (g_BattleState 27, asked by BattleTarget_AskAnchor): writes what the action is aimed at. |
+| [BattleTarget_AskAnchor](../functions/BattleTarget_AskAnchor.md) | `0x1402072F8` | After the forecast is accepted: asks whether the unit or the tile is meant, where that makes a difference. |
+| [BattleTarget_Begin](../functions/BattleTarget_Begin.md) | `0x1402071F4` | Begins the aim of the chosen ability by the kind of its range. |
+| [BattleTarget_Open](../functions/BattleTarget_Open.md) | `0x140204F60` | An ability has been chosen that needs a target: the step that leads to the choice of a tile. |
 | [BattleTarget_PickTileStep](../functions/BattleTarget_PickTileStep.md) | `0x14020C7F8` | Battle state 23: the player moves the cursor and picks the tile an action is aimed at. |
 | [BattleTask_ActorForecastPanel](../functions/BattleTask_ActorForecastPanel.md) | `0x140229DD4` | Scene task entry for the battle status panel's acting-unit variant B: refreshes the shared status work area, runs the acting unit's pending secondary action, pre-seeds the panel's projected HP/MP and tail-calls... |
 | [BattleTask_Slot13Entry](../functions/BattleTask_Slot13Entry.md) | `0x140229D24` | One battle scene task, started as slot 13 by the battle program records 2, 3 and 6: refreshes scene state, seeds the panel counters and hands the slot to the mode-0 (actor-side) variant of the alternate battle unit... |
@@ -238,6 +242,7 @@ Functions: 825, Structures: 87, Globals: 70, Registries: 12, File formats: 10, F
 | [BattleTile_FromFacingOffset](../functions/BattleTile_FromFacingOffset.md) | `0x14030D3F0` | The tile that lies at an offset from a unit, the offset turned with the unit's facing, and which of the tile's two levels is meant. |
 | [BattleTurn_BuildStartVoice](../functions/BattleTurn_BuildStartVoice.md) | `0x140205498` | Builds the voice request of a unit's turn start; returns 0 when there is to be no voice. |
 | [BattleTurn_EnterNextStep](../functions/BattleTurn_EnterNextStep.md) | `0x140203FDC` | Sets battle state 37, the step that decides what follows a unit's turn step (its command menu again, the AI's next step or the end of the turn), and refreshes the selected unit. |
+| [BattleTurn_PlayMenuSound](../functions/BattleTurn_PlayMenuSound.md) | `0x1402035A8` | The sound of a command menu that opens on the unit under the cursor. |
 | [BattleTurn_ReturnToMenu](../functions/BattleTurn_ReturnToMenu.md) | `0x140202864` | Leaves a sub-step of a turn: the view and the control go back to the acting unit. |
 | [BattleUI_SetZodiacPercent](../functions/BattleUI_SetZodiacPercent.md) | `0x1400E52CC` | Puts the zodiac percent of a class (the figure beside the hit chance) into the battle panel text. |
 | [BattleUnit_BuildCursorRecord](../functions/BattleUnit_BuildCursorRecord.md) | `0x140281248` | Builds the seven-byte cursor record a unit contributes to the targeting display: slot and flags, level, terrain height and the tile the cursor should sit on. |
@@ -566,6 +571,7 @@ Functions: 825, Structures: 87, Globals: 70, Registries: 12, File formats: 10, F
 | [Matrix_PlacePoint](../functions/Matrix_PlacePoint.md) | `0x1400D4170` | Moves a point by a matrix of Matrix_FromFixed. |
 | [Menu_StepRow](../functions/Menu_StepRow.md) | `0x1400E5E0C` | Moves a battle menu's cursor row by delta and tells the Enhanced screen: the new row comes back. |
 | [Menu_StepRowFromInput](../functions/Menu_StepRowFromInput.md) | `0x14022BC78` | One frame of a battle menu's up / down: reads the two directions and steps the row through Menu_StepRow. |
+| [MenuWindow_TestConfirm](../functions/MenuWindow_TestConfirm.md) | `0x14022BA70` | Tests the confirm button for a menu window of the battle and acts on its row. |
 | [MessageWindow_OpenMode0](../functions/MessageWindow_OpenMode0.md) | `0x1402E092C` | Opens the legacy unit info message window for the acting unit with level and experience (mode 0). |
 | [MessageWindow_OpenMode1](../functions/MessageWindow_OpenMode1.md) | `0x1402E09DC` | Opens the legacy unit info message window for the acting unit with the hit chance, after a preview of the action (mode 1). |
 | [MessageWindow_OpenMode2](../functions/MessageWindow_OpenMode2.md) | `0x1402E0C2C` | Opens the legacy unit info message window for the target unit with the hit chance (mode 2). |
@@ -682,14 +688,14 @@ Functions: 825, Structures: 87, Globals: 70, Registries: 12, File formats: 10, F
 | [sub_1401F5AFC](../functions/sub_1401F5AFC.md) | `0x1401F5AFC` | Tests whether the unit the cursor refers to counts as valid: its slot byte +1 is 0xFF or its flag dword +504 has bit 1. |
 | [sub_1401F92A8](../functions/sub_1401F92A8.md) | `0x1401F92A8` | Fills the 106 rows of the PostBattleCalc object, one per formula id: the 12 formulas with an after-damage rule get a hook row, every other row holds the do-nothing marker. |
 | [sub_1401F9CC4](../functions/sub_1401F9CC4.md) | `0x1401F9CC4` | A small preview of an item's effect amount: it repeats the HP-item formula's arithmetic but only when the battle state is in an item-preview phase, and writes the result into the same result block. |
-| [sub_14020327C](../functions/sub_14020327C.md) | `0x14020327C` | Confirm handler for a battle command: it stores the chosen value in the command request and starts battle program 3. |
+| [sub_14020327C](../functions/sub_14020327C.md) | `0x14020327C` | Opens the selected unit's command menu. |
 | [sub_140203450](../functions/sub_140203450.md) | `0x140203450` | The unit-targeting confirm handler: it stores the chosen value in the command request and starts battle program 3 for a found unit node. |
 | [sub_14020435C](../functions/sub_14020435C.md) | `0x14020435C` | Runs the first pending tile event of the flag word dword_142FCE878 (set when a unit has stopped on a tile): crystal or chest pickup, map item, trap and the other terrain events. |
 | [sub_140206344](../functions/sub_140206344.md) | `0x140206344` | Runs a battle reaction notification and reads the inventory, so a reaction that consumes an item can be shown. |
 | [sub_140206C14](../functions/sub_140206C14.md) | `0x140206C14` | Maps an ability's charge type to a charge motion through the charge-motion pair table. |
 | [sub_140206CE8](../functions/sub_140206CE8.md) | `0x140206CE8` | Carries out the action the selected unit has been given, by the player's command or by the AI: marks the unit as having acted, turns it to its target and applies the request. |
 | [sub_140206F90](../functions/sub_140206F90.md) | `0x140206F90` | Validates and commits the chosen ability command, then puts the unit into its charge pose. |
-| [sub_14020A7F0](../functions/sub_14020A7F0.md) | `0x14020A7F0` | One of the battle command handlers: it reads the command request and runs the chosen row, ending the turn for the wait/auto ids. |
+| [sub_14020A7F0](../functions/sub_14020A7F0.md) | `0x14020A7F0` | The frame step of the command menu (g_BattleState 4): reads what the menus answered and starts what was chosen. |
 | [sub_14020AD64](../functions/sub_14020AD64.md) | `0x14020AD64` | The auto-battle style command handler: it finishes the unit without a player choice and hands the turn over. |
 | [sub_14020B90C](../functions/sub_14020B90C.md) | `0x14020B90C` | Finishes a unit's move and then looks for a tile event where it stopped. |
 | [sub_14020BCF0](../functions/sub_14020BCF0.md) | `0x14020BCF0` | The turn-end facing prompt: the player turns the unit with the d-pad and confirms to finish its turn. |

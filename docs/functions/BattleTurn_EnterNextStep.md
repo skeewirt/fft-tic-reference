@@ -25,7 +25,7 @@ Sets battle state 37, the step that decides what follows a unit's turn step (its
 
 ## Referenced by
 
-- Called by: [sub_140206CE8](sub_140206CE8.md)
+- Called by: [sub_140206CE8](sub_140206CE8.md), [sub_14020A7F0](sub_14020A7F0.md)
 
 ## Notes
 
