@@ -4,7 +4,7 @@
 - **Area:** [Graphics](../areas/graphics.md)
 - **Prototype:** `void PermanentVfx_InitTables(void)`
 - **Callers:** sub_140210AF0
-- **Callees:** NxdRegistry_Find, NxdTable_GetRowById, NxdEntry_GetRow, sub_140381A54
+- **Callees:** NxdRegistry_Find, NxdTable_GetRowById, NxdEntry_GetRow, EffectCamera_Reset
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -20,7 +20,7 @@ Builds the permanent-effect tables and copies the 22 draw-flag words of RefinedP
 
 ## State touched
 
-- Calls: [NxdRegistry_Find](NxdRegistry_Find.md), [NxdTable_GetRowById](NxdTable_GetRowById.md), [NxdEntry_GetRow](NxdEntry_GetRow.md)
+- Calls: [NxdRegistry_Find](NxdRegistry_Find.md), [NxdTable_GetRowById](NxdTable_GetRowById.md), [NxdEntry_GetRow](NxdEntry_GetRow.md), [EffectCamera_Reset](EffectCamera_Reset.md)
 
 ## Referenced by
 

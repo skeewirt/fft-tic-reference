@@ -2,7 +2,7 @@
 
 Code: one page per function of the game executable: what it does, whom it calls, and the state it reads and writes.
 
-3670 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
+3674 records. Format of a record: [kinds/function.json](../../kinds/function.json). Data: [data/functions.jsonl](../../data/functions.jsonl).
 
 | Name | Address | Area | Purpose |
 |---|---|---|---|
@@ -707,9 +707,12 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [EffectAnchor_GetPoint](EffectAnchor_GetPoint.md) | `0x140384240` | [Battle](../areas/battle.md) | Gives an effect's caster (index -1) or target (index 0..) position: a unit's scene position or a tile's centre. |
 | [EffectCamera_FindTargetTimelineKey](EffectCamera_FindTargetTimelineKey.md) | `0x1403838F4` | [Battle](../areas/battle.md) | Finds the next camera key of the per-target timeline that sets a camera channel: in the lead-in keys, in the main timeline's keys repeated per target, or in the closing keys. |
 | [EffectCamera_FindTimelineKey](EffectCamera_FindTimelineKey.md) | `0x14038387C` | [Battle](../areas/battle.md) | Finds the next camera key of the main timeline after a frame that sets a camera channel. |
-| [EffectCamera_SetAnglesTarget](EffectCamera_SetAnglesTarget.md) | `0x140381C08` | [Battle](../areas/battle.md) | Sets the effect camera's target angles from a camera key, by the mode in bits 5..8 of the key's mask. |
+| [EffectCamera_Reset](EffectCamera_Reset.md) | `0x140381A54` | [Battle](../areas/battle.md) | Takes the camera as it is now for the effect camera's angles, focus and zoom: as the start of the effect, the start of a movement, its end and the present place. |
+| [EffectCamera_SetAnglesTarget](EffectCamera_SetAnglesTarget.md) | `0x140381C08` | [Battle](../areas/battle.md) | Sets where the effect camera's three angles (viewing angle, direction, roll; 4096 a turn) shall end, from a camera key, by bits 5..8 of the key's mask. |
 | [EffectCamera_SetFocusTarget](EffectCamera_SetFocusTarget.md) | `0x140381F50` | [Battle](../areas/battle.md) | Sets the effect camera's target focus point from a camera key, by the mode in bits 5..8 of the key's mask. |
-| [EffectCamera_SetVector](EffectCamera_SetVector.md) | `0x1403823F0` | [Battle](../areas/battle.md) | Selects the effect view's target vector by a mode in bits 5..8 of the first argument and stores it, with a value and the upper mode bits, in the effect view globals. |
+| [EffectCamera_SetVector](EffectCamera_SetVector.md) | `0x1403823F0` | [Battle](../areas/battle.md) | Sets the zoom the effect camera shall end at (a scale in x, y and z, 4096 = 1), from a camera key, by bits 5..8 of the key's mask. |
+| [EffectCamera_Step](EffectCamera_Step.md) | `0x1403824A4` | [Battle](../areas/battle.md) | Moves the camera one frame along what the last camera keys of an effect asked for, each channel (turn, focus, zoom) for itself. |
+| [EffectCamera_TurnForTile](EffectCamera_TurnForTile.md) | `0x140381B58` | [Battle](../areas/battle.md) | Chooses the camera direction for an effect from which a tile can be seen: takes a tile (x, level, y) and puts the camera's angles in its place. |
 | [EffectCb_ClearFlagAndWait](EffectCb_ClearFlagAndWait.md) | `0x14035E2D4` | [Battle](../areas/battle.md) | Effect callback (entry 143 of the effect callback table): on start it clears `byte_140D4003F`; while running it advances the word `word_142FEC530` from 1 to 2. |
 | [EffectCb_EventPointEmitters](EffectCb_EventPointEmitters.md) | `0x14035DDAC` | [Battle](../areas/battle.md) | Starts motion 1 of a battle map's moving pieces 1 to 6 and every step of the effect spawns child effect emitters at points of the map's moving pieces, picked by each emitter record's type number (types 1-12 one point... |
 | [EffectCb_EventPointEmitters3](EffectCb_EventPointEmitters3.md) | `0x14035E3A8` | [Battle](../areas/battle.md) | As EffectCb_EventPointEmitters, an effect that shoots from the points of the moving pieces of a battle map, with a point for each of the first three emitter types only. |
@@ -2431,6 +2434,7 @@ Code: one page per function of the game executable: what it does, whom it calls,
 | [SceneUnit_FrameRecord](SceneUnit_FrameRecord.md) | `0x14026AC58` | [Battle](../areas/battle.md) | Picks the record of one frame of a battle unit's sprite: the plain one, or its variant for a unit standing in water. |
 | [SceneUnit_GetDrawPoint](SceneUnit_GetDrawPoint.md) | `0x140261F60` | [Battle](../areas/battle.md) | Writes the point a battle unit's sprite is drawn at, in the scene unit's classic units: its position plus the offsets its sequence and its other motion add. |
 | [SceneUnit_GetFacingQuarter](SceneUnit_GetFacingQuarter.md) | `0x140272AA8` | [Battle](../areas/battle.md) | Gives the way a scene unit faces as a number from 0 to 3, by its drawing slot. |
+| [SceneUnit_GetTile](SceneUnit_GetTile.md) | `0x140272D28` | [Battle](../areas/battle.md) | Gives the tile a scene unit stands on by its drawing slot: x, level, y. |
 | [SceneUnit_IsNotOwn](SceneUnit_IsNotOwn.md) | `0x1401FF578` | [Battle](../areas/battle.md) | Whether a unit of the battlefield is somebody other than the player's own party: an enemy, or a guest. |
 | [SceneUnit_IsOnScreen](SceneUnit_IsOnScreen.md) | `0x1400CB780` | [Graphics](../areas/graphics.md) | Tells whether a drawn unit is on the screen, by the place the old picture gave it. |
 | [SceneUnit_LandWeaponStrike](SceneUnit_LandWeaponStrike.md) | `0x1401FAEE8` | [Battle](../areas/battle.md) | A shot or thrown thing reaches its target: the blow's sound, the target's reaction, its result label and the hit effect. |

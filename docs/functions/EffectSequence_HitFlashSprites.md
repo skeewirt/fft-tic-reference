@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `bool EffectSequence_HitFlashSprites(void)`
 - **Callers:** EffectSequence_Run (slot 2 of the effect sequence handler table (0x140682F30))
-- **Callees:** ClutFade_UnitSlot, EffectObject_Alloc, EffectObject_InitMotion, EffectObject_Step, EffectObject_Free, EffectCamera_SetVector, EffectCamera_SetFocusTarget, sub_140381A54, ResourcePool_AllocBlocks, sub_1402F3A04
+- **Callees:** ClutFade_UnitSlot, EffectObject_Alloc, EffectObject_InitMotion, EffectObject_Step, EffectObject_Free, EffectCamera_SetVector, EffectCamera_SetFocusTarget, EffectCamera_Reset, ResourcePool_AllocBlocks, sub_1402F3A04
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -14,7 +14,7 @@ Sequence kind 2 handler: flashes the target unit's palette and spawns two sets o
 
 ## Behavior
 
-- V: state 1: if the sub-kind byte (+33) is 4 it returns 0 at once. Otherwise it frees any buffer at +88, allocates a 0x28-byte buffer there (ResourcePool_AllocBlocks), clears it, sets the state to 2, calls sub_140381A54 and returns 1.
+- V: state 1: if the sub-kind byte (+33) is 4 it returns 0 at once. Otherwise it frees any buffer at +88, allocates a 0x28-byte buffer there (ResourcePool_AllocBlocks), clears it, sets the state to 2, calls EffectCamera_Reset and returns 1.
 - V: state 2 works on that buffer (v4 is read from +88 only in state 2; in state 3 it is null and every buffer block is guarded): dword +0 is a frame counter, +4 a finished flag, +8 the live count of the first sprite set (up to 8 slot bytes at +12), +20 the live count of the second set (up to 16 slot bytes at +24).
 - V: when the sub-kind (+33) is not 3 it calls ClutFade_UnitSlot(5, 0, unit slot, 31, 31, 31) on buffer frame 0 and ClutFade_UnitSlot(8, 2, unit slot, 0, 0, 0) on frame 1 (both calls are inside that test), with the unit slot at entry +32.
 - V: while the frame is below 4 it spawns up to the spawn count (byte +42) of EffectSpriteSpawnRecords group 0 into the first set, and up to the spawn count of group 1 (group 9 when the sub-kind is 3) into the second set, each through a free sprite slot (EffectObject_Alloc) and EffectObject_InitMotion; the first-set sprites take word +4 of the record from the entry's selector word (+6) plus 31424 (entry +4, the effect kind, is only the second argument of the animation-end check EffectObject_Step), the second-set sprites a fixed value (31434).
@@ -27,7 +27,7 @@ Sequence kind 2 handler: flashes the target unit's palette and spawns two sets o
 
 ## State touched
 
-- Calls: [ClutFade_UnitSlot](ClutFade_UnitSlot.md), [EffectObject_Alloc](EffectObject_Alloc.md), [EffectObject_InitMotion](EffectObject_InitMotion.md), [EffectObject_Step](EffectObject_Step.md), [EffectObject_Free](EffectObject_Free.md), [EffectCamera_SetVector](EffectCamera_SetVector.md), [EffectCamera_SetFocusTarget](EffectCamera_SetFocusTarget.md), [ResourcePool_AllocBlocks](ResourcePool_AllocBlocks.md)
+- Calls: [ClutFade_UnitSlot](ClutFade_UnitSlot.md), [EffectObject_Alloc](EffectObject_Alloc.md), [EffectObject_InitMotion](EffectObject_InitMotion.md), [EffectObject_Step](EffectObject_Step.md), [EffectObject_Free](EffectObject_Free.md), [EffectCamera_SetVector](EffectCamera_SetVector.md), [EffectCamera_SetFocusTarget](EffectCamera_SetFocusTarget.md), [EffectCamera_Reset](EffectCamera_Reset.md), [ResourcePool_AllocBlocks](ResourcePool_AllocBlocks.md)
 
 ## Referenced by
 

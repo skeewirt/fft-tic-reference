@@ -12505,6 +12505,24 @@
       },
       "doc": "docs/functions/EffectCamera_FindTimelineKey.md"
     },
+    "EffectCamera_Reset": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 43,
+            "mnemonics": "sha256:9a63e0b46e3610e54f94ecbf5b5c81ed36dc728b6eaebc8088330a138e8afbd9",
+            "size": 259
+          },
+          "nargs": 0,
+          "rva": "0x381a54",
+          "size": 259
+        }
+      },
+      "doc": "docs/functions/EffectCamera_Reset.md"
+    },
     "EffectCamera_SetAnglesTarget": {
       "area": "battle",
       "builds": {
@@ -12558,6 +12576,42 @@
         }
       },
       "doc": "docs/functions/EffectCamera_SetVector.md"
+    },
+    "EffectCamera_Step": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 3,
+            "calls": "sha256:1b0914073a4e68989a00abd6ff158169490b526e0582be0925ff872076fd1128",
+            "insn_count": 48,
+            "mnemonics": "sha256:5578b2c2922c3469847cca0024390b53562f5c61e751b277233d88fa27214b23",
+            "size": 5078
+          },
+          "nargs": 4,
+          "rva": "0x3824a4",
+          "size": 5078
+        }
+      },
+      "doc": "docs/functions/EffectCamera_Step.md"
+    },
+    "EffectCamera_TurnForTile": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 1,
+            "calls": "sha256:6b6e447211d48f2ee27e705c4b249e8335de6d876e217ccdd3869cb4b2d115f7",
+            "insn_count": 45,
+            "mnemonics": "sha256:c3fa536bead81643fcf3ff619ae2a15456f7e99bcf1a595e427e4438b0d2d71d",
+            "size": 176
+          },
+          "nargs": 1,
+          "rva": "0x381b58",
+          "size": 176
+        }
+      },
+      "doc": "docs/functions/EffectCamera_TurnForTile.md"
     },
     "EffectCb_ClearFlagAndWait": {
       "area": "battle",
@@ -43824,6 +43878,24 @@
         }
       },
       "doc": "docs/functions/SceneUnit_GetFacingQuarter.md"
+    },
+    "SceneUnit_GetTile": {
+      "area": "battle",
+      "builds": {
+        "sha256:937233f7fe76182a665c487c8802f5cec6662ddd09967e87cd09fb146fc6b5d5": {
+          "fingerprint": {
+            "call_count": 0,
+            "calls": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "insn_count": 18,
+            "mnemonics": "sha256:7f1c12d134ec664d3d1fa8f6fe929098ce9c46603a052b7b95324d5082da9296",
+            "size": 71
+          },
+          "nargs": 2,
+          "rva": "0x272d28",
+          "size": 71
+        }
+      },
+      "doc": "docs/functions/SceneUnit_GetTile.md"
     },
     "SceneUnit_IsNotOwn": {
       "area": "battle",

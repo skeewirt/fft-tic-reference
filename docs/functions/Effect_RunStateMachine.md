@@ -4,7 +4,7 @@
 - **Area:** [Battle](../areas/battle.md)
 - **Prototype:** `char Effect_RunStateMachine(void)`
 - **Callers:** sub_14031A3DC (at 0x14031A4B8)
-- **Callees:** SceneObject_FindBySlot, sub_1400D258C, EventWork_RunCommand, sub_1402741E0, sub_14031A840, sub_14031A994, sub_14031D658, sub_140381A54, sub_14038DD00
+- **Callees:** SceneObject_FindBySlot, sub_1400D258C, EventWork_RunCommand, sub_1402741E0, sub_14031A840, sub_14031A994, sub_14031D658, EffectCamera_Reset, sub_14038DD00
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -24,7 +24,7 @@ Per-frame state machine of one battle effect: waits for the file load, uploads t
 
 ## State touched
 
-- Calls: [SceneObject_FindBySlot](SceneObject_FindBySlot.md), [EventWork_RunCommand](EventWork_RunCommand.md)
+- Calls: [SceneObject_FindBySlot](SceneObject_FindBySlot.md), [EventWork_RunCommand](EventWork_RunCommand.md), [EffectCamera_Reset](EffectCamera_Reset.md)
 
 ## Referenced by
 

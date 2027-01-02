@@ -4,7 +4,7 @@
 - **Area:** [Event system](../areas/event-system.md)
 - **Prototype:** `int16_t EventMoveTargets_Rewrite(uint8_t *operands, char flag)`
 - **Callers:** EventScript_Run (opcode 0x1F case, after EventAngle_Quantize) and EventStateTrack_RunTask (EventStateTrack_RunTask).
-- **Callees:** EventScript_InstructionLength, EventRef_ResolveSlot, sub_1402269C0, sub_140272D28, BattleMap_GetTileField
+- **Callees:** EventScript_InstructionLength, EventRef_ResolveSlot, sub_1402269C0, SceneUnit_GetTile, BattleMap_GetTileField
 
 Confidence tags: **V** decoded, **M** measured, **I** inferred, **?** unknown.
 
@@ -32,7 +32,7 @@ Rewrites the operands of the next opcode 0x19 from the vectors of two units and,
 
 ## State touched
 
-- Calls: [EventScript_InstructionLength](EventScript_InstructionLength.md), [EventRef_ResolveSlot](EventRef_ResolveSlot.md), [BattleMap_GetTileField](BattleMap_GetTileField.md)
+- Calls: [EventScript_InstructionLength](EventScript_InstructionLength.md), [EventRef_ResolveSlot](EventRef_ResolveSlot.md), [SceneUnit_GetTile](SceneUnit_GetTile.md), [BattleMap_GetTileField](BattleMap_GetTileField.md)
 
 ## Referenced by
 
